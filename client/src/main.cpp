@@ -8,6 +8,7 @@ int main(int argc, char **argv) {
             require(k.substr(0, 2) == "--", "expected option");
             args[k] = (i + 1 < argc && std::string(argv[i + 1]).substr(0, 2) != "--") ? argv[++i] : "1";
         }
+        J profile = args.count("--profile") ? jsonFile(args["--profile"]) : J();
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
@@ -15,7 +16,7 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (args.count("--vectors") || args.count("--loader-tests")) {
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             J output = args.count("--vectors") ? runVectors(v, jsonFile(args["--vectors"]))
                                                : loaderTests(v, "client/spec");
             puts(output.dump().c_str());
@@ -27,7 +28,8 @@ int main(int argc, char **argv) {
         }
         if (args.count("--m1")) {
             require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
+            require(profile.type == J::Object, "M1 requires explicit --profile (client/tools/m1_profile.py)");
             UI ui(v);
             ui.loadContext("FrontEnd", NULL);
             LuaHost lua(ui);
@@ -106,6 +108,7 @@ int main(int argc, char **argv) {
             writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
             writeText("client/out/m1-lua.json", lua.executed.dump() + "\n");
             writeText("client/out/m1-assets.json", v.reads.dump() + "\n");
+            writeText("client/out/m1-mounts.json", v.mountReport().dump() + "\n");
             writeText("client/out/m1-profile.json", render.probe.dump() + "\n");
             J includes = J::array();
             for (size_t i = 0; i < v.includeList.size(); ++i)
@@ -118,7 +121,7 @@ int main(int argc, char **argv) {
             return ui.missing.a.empty() ? 0 : 2;
         }
         if (args.count("--inspect-data")) {
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             Xml x = v.xml(args["--inspect-data"]);
             J result = J::object();
             result["tag"] = x.tag;
@@ -136,7 +139,7 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (args.count("--xml-tree") || args.count("--lua-init")) {
-            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             UI ui(v);
             ui.loadContext("FrontEnd", NULL);
             ui.layout(ui.root);
@@ -150,6 +153,7 @@ int main(int argc, char **argv) {
             writeText("client/out/xml-tree.json", ui.dump(ui.root).dump() + "\n");
             writeText("client/out/xml-missing.json", ui.missing.dump() + "\n");
             writeText("client/out/xml-assets.json", v.reads.dump() + "\n");
+            writeText("client/out/m1-mounts.json", v.mountReport().dump() + "\n");
             printf("XML tree built; %u issues\n", (unsigned)ui.missing.a.size());
             return 0;
         }

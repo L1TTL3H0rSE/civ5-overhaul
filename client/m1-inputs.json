@@ -1,0 +1,26 @@
+{
+  "profile_label": "C3b declared synthetic FrontEnd profile, not owner-session acceptance",
+  "skin_names": ["Expansion1Primary", "Expansion2Primary"],
+  "platforms": ["Common"],
+  "loose_and_packed_override": true,
+  "package_active_types": {"0": true, "1": true, "2": true},
+  "eligible_descriptors_in_order": [
+    "DLC_01/Mongol.Civ5Pkg", "DLC_02/SpainInca.Civ5Pkg", "DLC_03/Polynesia.Civ5Pkg",
+    "DLC_04/Denmark.Civ5Pkg", "DLC_05/Korea.Civ5Pkg", "DLC_06/AncientWonders.Civ5Pkg",
+    "DLC_07/CivComplete.Civ5Pkg", "DLC_Deluxe/Babylon.Civ5Pkg", "DLC_SP_Maps/DLC_SP_Maps.Civ5Pkg",
+    "DLC_SP_Maps_2/DLC_SP_Maps_2.Civ5Pkg", "DLC_SP_Maps_3/DLC_SP_Maps_3.Civ5Pkg",
+    "Expansion/Expansion1.Civ5Pkg", "Expansion2/Expansion2.Civ5Pkg", "Shared/Upgrade1.Civ5Pkg",
+    "VPUI/VPUI_0.Civ5Pkg", "VPUI/VPUI_1.Civ5Pkg", "VPUI/VPUI_2.Civ5Pkg",
+    "UI_bc1/EUI_0.Civ5Pkg", "UI_bc1/EUI_1.Civ5Pkg", "UI_bc1/EUI_2.Civ5Pkg",
+    "UI_4K/UI_4K_0.Civ5Pkg", "UI_4K/UI_4K_1.Civ5Pkg", "UI_4K/UI_4K_2.Civ5Pkg"
+  ],
+  "mods": [],
+  "assumptions": [
+    "MEASURE-C2B-LOAD: supplied eligibility/registration order, EUI after VPUI, Common desktop roots; not native capture",
+    "MEASURE-C2B-LOAD: retain Expansion1 and Expansion2 skin chain; highest eligible descriptor per GUID/platform",
+    "MEASURE-C2B-LOAD: within-mount index uses declared directory order and sorted filesystem enumeration, then FPK table order; native hash chains UNKNOWN",
+    "MEASURE-C2B-LOAD: loose and packed entries supplied as overriding; duplicate within-mount keys use first index entry; native flags UNKNOWN",
+    "MEASURE-C2B-MOD-ACTIVATION: fresh DLC-only state has no active mod imports; last-game cached Enabled/Activated is not current FrontEnd state",
+    "MEASURE-C2B-MOD-ACTIVATION: package flags supplied true for this profile; Tablet excluded; duplicate GUID lookup uses first registry record"
+  ]
+}

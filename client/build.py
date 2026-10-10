@@ -28,11 +28,24 @@ def main():
 <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.VC90.CRT" version="9.0.30729.9635" processorArchitecture="amd64" publicKeyToken="1fc8b3b9a1e18e3b"/></dependentAssembly></dependency>
 <application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware></windowsSettings></application>
 </assembly>''', encoding='utf-8')
-    report = dict(started=time.time(), completed=False, commands=[], inputs={})
+    report = dict(started=time.time(), completed=False, commands=[], inputs={}, memory_gates=[])
     def sha(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
     def call(name, argv):
         argv = list(map(str, argv))
+        while True:
+            probe = subprocess.run(['powershell', '-NoProfile', '-Command',
+                '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
+                capture_output=True, text=True, check=True)
+            free = float(probe.stdout.strip().replace(',', '.'))
+            gate = dict(command=name, time=time.time(), free_commit_mb=free, wait_seconds=0 if free >= 6144 else 60)
+            report['memory_gates'].append(gate)
+            with (out / 'memory-gates.jsonl').open('a', encoding='utf-8') as log:
+                log.write(json.dumps(gate) + '\n')
+            print(f'MEMORY {name}: {free:.0f} MB free commit; ' + ('PASS' if free >= 6144 else 'WAIT 60 s'), flush=True)
+            if free >= 6144:
+                break
+            time.sleep(60)
         result = subprocess.run(argv, env=env, capture_output=True, text=True)
         (out / f'{name}.log').write_text(result.stdout + result.stderr, encoding='utf-8')
         report['commands'].append(dict(name=name, argv=argv, exit=result.returncode))

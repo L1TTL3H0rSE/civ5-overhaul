@@ -195,16 +195,18 @@ bool Node::flow() const {
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL), hooks(NULL), missing(J::array()) {
     if (resources) {
-        const char *cs[] = {"game/Assets/UI/ColorAtlas.xml",
-                            "game/Assets/DLC/Expansion2/UI/ColorAtlas_Expansion2.xml"};
-        for (int i = 0; i < 2; ++i)
-            colorAtlas(vfs.xml(cs[i]));
-        const char *ss[] = {"game/Assets/UI/Styles.xml", "game/Assets/DLC/Expansion/UI/Styles_Expansion1.xml",
-                            "game/Assets/DLC/Expansion2/UI/Styles_Expansion2.xml"};
-        for (int i = 0; i < 3; ++i) {
-            Xml x = vfs.xml(ss[i]);
-            for (size_t n = 0; n < x.children.size(); ++n)
-                styles[x.children[n].tag] = x.children[n];
+        const J &resourceProfile = vfs.profile;
+        if (resourceProfile.type != J::Null) {
+            const J &cs = resourceProfile["colors"], &ss = resourceProfile["styles"];
+            for (size_t i = 0; i < cs.a.size(); ++i) colorAtlas(vfs.xml(cs[i].str()));
+            for (size_t i = 0; i < ss.a.size(); ++i) {
+                Xml x = vfs.xml(ss[i].str());
+                for (size_t n = 0; n < x.children.size(); ++n) styles[x.children[n].tag] = x.children[n];
+            }
+        } else {
+            colorAtlas(vfs.xml("game/Assets/UI/ColorAtlas.xml"));
+            Xml x = vfs.xml("game/Assets/UI/Styles.xml");
+            for (size_t n = 0; n < x.children.size(); ++n) styles[x.children[n].tag] = x.children[n];
         }
         locale.load(vfs);
     }
@@ -455,7 +457,7 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
         return n;
     }
     require(record != NULL, "context not in conditional manifest " + instance);
-    std::string source = (*record)["xml"].str();
+    std::string source = vfs.resolve((*record)["xml"].str());
     require(!source.empty(), "context has ambiguous/missing XML " + instance);
     Xml x = vfs.xml(source);
     if (declaration) {
@@ -467,7 +469,7 @@ Node *UI::loadContext(const std::string &instance, Node *parent, const Xml *decl
     n->type = "Context";
     const J &lua = (*record)["paired_lua_candidates"];
     if (lua.a.size() == 1)
-        n->luaSource = lua[0].str();
+        n->luaSource = vfs.resolve(lua[0].str());
     else if (!lua.a.empty()) {
         try {
             n->luaSource = vfs.resolve(basename(lua[0].str()));
@@ -572,7 +574,7 @@ void UI::setHide(Node *n, bool hide) {
         append(n, x.children, false);
         const J &lua = (*record)["paired_lua_candidates"];
         if (lua.a.size() == 1)
-            n->luaSource = lua[0].str();
+            n->luaSource = vfs.resolve(lua[0].str());
         initialize(n);
     } else if (n->initialized && hooks && n->handlers.count("show")) {
         J a = J::array();

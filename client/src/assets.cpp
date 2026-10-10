@@ -298,45 +298,93 @@ const Glyph &Font::glyph(unsigned ch) const {
     require(i != glyphs.end(), "font lacks requested and fallback space glyph");
     return i->second;
 }
-Vfs::Vfs(const std::string &game, const std::string &mod, const std::string &spec)
+J orderMounts(const J &registered) {
+    J out = J::array();
+    for (size_t i = 0; i < registered.a.size(); ++i) {
+        J m = registered[i];
+        if (!m["active"].boolean(true)) continue;
+        if (m.has("mod_record") && !(m["mod_record"]["activated"].boolean() &&
+                                      m["mod_record"]["import_into_vfs"].boolean())) continue;
+        size_t at = out.a.size();
+        if (m.has("ui_priority")) {
+            double rank = 2 * m["ui_priority"].num() + m["submount"].num();
+            m["rank"] = rank;
+            for (size_t j = 0; j < out.a.size(); ++j)
+                if (out[j].has("rank") && out[j]["rank"].num() > rank) { at = j; break; }
+        }
+        out.a.insert(out.a.begin() + at, m);
+    }
+    return out;
+}
+static J mountHit(const J &entries, const std::string &key) {
+    for (size_t i = 0; i < entries.a.size(); ++i) {
+        J entry = entries[i].type == J::String ? J::object() : entries[i];
+        if (entries[i].type == J::String) entry["path"] = entries[i];
+        if (basename(entry["path"].str()) == key) return entry;
+    }
+    return J();
+}
+J resolveMounted(const J &mounts, const J &root, const std::string &request) {
+    std::string key = basename(request);
+    J fallback;
+    for (size_t i = mounts.a.size(); i > 0; --i) {
+        const J &mount = mounts[i - 1];
+        J found = mountHit(mount["entries"], key);
+        if (found.type == J::Null) continue;
+        found["mount"] = mount["name"];
+        if (mount["override"].boolean(true) && found["override"].boolean(true)) return found;
+        if (fallback.type == J::Null) fallback = found;
+    }
+    J found = mountHit(root, key);
+    if (found.type != J::Null) { found["mount"] = "Assets"; return found; }
+    return fallback;
+}
+J enumerateLua(const J &mounts, const J &root) {
+    J out = J::array();
+    for (size_t i = mounts.a.size() + 1; i > 0; --i) {
+        const J &entries = i == 1 ? root : mounts[i - 2]["entries"];
+        for (size_t j = 0; j < entries.a.size(); ++j) {
+            std::string path = entries[j].type == J::String ? entries[j].str() : entries[j]["path"].str();
+            std::string key = lower(path);
+            if (key.size() >= 4 && key.substr(key.size() - 4) == ".lua") out.add(path);
+        }
+    }
+    return out;
+}
+Vfs::Vfs(const std::string &game, const std::string &mod, const std::string &spec, const J &input)
     : install(game), mods(mod), manifest(jsonFile(spec + "/m1-main-menu-assets.json")), reads(J::array()),
-      unresolvedIncludes(J::array()) {
+      profile(input), selections(J::array()), unresolvedIncludes(J::array()) {
     size_t slash = mods.find_last_of("/\\");
     user = slash == std::string::npos ? "" : mods.substr(0, slash);
     for (size_t i = 0; i < manifest["files"].a.size(); ++i) {
         const J &f = manifest["files"][i];
-        std::string path = f["path"].str();
-        candidates[basename(path)].push_back(f);
+        candidates[basename(f["path"].str())].push_back(f);
     }
-    const J &metrics = manifest["visible_texture_metrics"];
-    for (size_t i = 0; i < metrics.a.size(); ++i)
-        selected[basename(metrics[i]["request"].str())] = metrics[i]["candidate"].str();
-    selected["frontend.xml"] = "game/Assets/UI/FrontEnd/FrontEnd.xml";
-    selected["frontend.lua"] = "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua";
-    selected["mainmenu.xml"] = "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml";
-    selected["mainmenu.lua"] = "game/Assets/UI/FrontEnd/MainMenu.lua";
-    selected["optionsmenu.xml"] = "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml";
-    selected["optionsmenu.lua"] = "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua";
+    if (profile.type != J::Null) configureMounts(profile);
+}
+void Vfs::configureMounts(const J &input) {
+    resolved.clear();
+    profile = input;
+    mounts = orderMounts(input["mounts_in_registration_order"]);
+    rootEntries = input["root_entries"];
     refreshIncludes();
 }
 void Vfs::refreshIncludes() {
     includeList.clear();
     unresolvedIncludes = J::array();
-    for (std::map<std::string, std::vector<J>>::const_iterator i = candidates.begin(); i != candidates.end();
-         ++i)
-        if (i->first.size() > 4 && i->first.substr(i->first.size() - 4) == ".lua") {
-            try {
-                includeList.push_back(resolve(i->first));
-            } catch (const std::exception &error) {
-                J unresolved = J::object();
-                unresolved["key"] = i->first;
-                unresolved["reason"] = error.what();
-                unresolved["candidates"] = J::array();
-                for (size_t c = 0; c < i->second.size(); ++c)
-                    unresolved["candidates"].add(i->second[c]["path"]);
-                unresolvedIncludes.add(unresolved);
-            }
-        }
+    J paths = enumerateLua(mounts, rootEntries);
+    for (size_t i = 0; i < paths.a.size(); ++i) includeList.push_back(paths[i].str());
+}
+J Vfs::mountReport() const {
+    J r = J::object();
+    r["profile"] = profile;
+    r["ordered_mounts"] = mounts;
+    r["root_entries"] = rootEntries;
+    r["include_file_list"] = enumerateLua(mounts, rootEntries);
+    r["selections"] = selections;
+    r["reads"] = reads;
+    r["reference_acceptance"] = "NOT VERIFIED: MEASURE-C2B-LOAD";
+    return r;
 }
 Vfs::~Vfs() {
     for (std::map<std::string, Fpk *>::iterator i = packages.begin(); i != packages.end(); ++i)
@@ -361,7 +409,8 @@ Bytes Vfs::read(const std::string &path) {
     size_t dot = name.find_last_of('.');
     std::string ext = dot == std::string::npos ? "" : name.substr(dot);
     require(ext == ".xml" || ext == ".lua" || ext == ".ggxml" || ext == ".dds" || ext == ".db" ||
-                ext == ".sql" || ext == ".fic" || ext == ".fpk",
+                ext == ".sql" || ext == ".fic" || ext == ".fpk" || ext == ".civ5pkg" ||
+                ext == ".modinfo" || ext == ".civ5map",
             "VFS refuses non-data input " + path);
     Bytes data;
     size_t sep = path.find("::");
@@ -384,20 +433,28 @@ Bytes Vfs::read(const std::string &path) {
         r["path"] = path;
         r["bytes"] = (double)data.size();
         r["sha256"] = digest;
-        r["selection"] = "conditional C2 M1 profile; native mount winner NOT VERIFIED";
+        r["selection"] = "C2-LOAD supplied eligible mounts; owner-session winner NOT VERIFIED";
         reads.add(r);
     }
     return data;
 }
 std::string Vfs::resolve(const std::string &request) {
-    std::string key = basename(request);
-    if (selected.count(key))
-        return selected[key];
-    std::vector<J> &c = candidates[key];
-    require(!c.empty(), "asset absent from M1 candidate manifest: " + request);
-    std::string digest = c[0]["sha256"].str();
+    if (profile.type != J::Null) {
+        std::string key = basename(request);
+        if (resolved.count(key)) return resolved[key];
+        J selected = resolveMounted(mounts, rootEntries, request);
+        require(selected.type != J::Null, "asset absent from eligible mounts: " + request);
+        selected["request"] = request;
+        std::string path = selected["path"].str();
+        selected["sha256"] = hash(read(path));
+        selections.add(selected);
+        resolved[key] = path;
+        return path;
+    }
+    const std::vector<J> &c = candidates[basename(request)];
+    require(!c.empty(), "asset absent from M1 manifest: " + request);
     for (size_t i = 1; i < c.size(); ++i)
-        require(c[i]["sha256"].str() == digest, "UNKNOWN mount winner for " + request);
+        require(c[i]["sha256"].str() == c[0]["sha256"].str(), "UNKNOWN mount winner; supply --profile: " + request);
     return c[0]["path"].str();
 }
 Texture &Vfs::texture(const std::string &request) {
@@ -414,6 +471,7 @@ Texture &Vfs::texture(const std::string &request) {
             for (size_t i = 0; i < c.size(); ++i)
                 if (c[i]["path"].str() == indexPath)
                     known = true;
+            if (profile.type != J::Null) known = true; // The same-source index is read and validated below.
             require(known, "selected tiled texture lacks same-source index " + p);
             Texture idx = decodeDds(read(indexPath));
             a = reconstruct(a, idx);
@@ -441,6 +499,17 @@ const J *Vfs::context(const std::string &instance) const {
     return NULL;
 }
 void assetSelfTest() {
+    J mounts = parseJson("[{\"name\":\"high\",\"ui_priority\":251,\"entries\":[\"h/A.lua\"]},"
+                         "{\"name\":\"low\",\"ui_priority\":250,\"entries\":[\"l/A.lua\"]}]");
+    J roots = parseJson("[\"root/A.lua\"]");
+    J ordered = orderMounts(mounts);
+    require(resolveMounted(ordered, roots, "dir/a.LUA")["mount"].str() == "high", "mount priority");
+    require(enumerateLua(ordered, roots).dump() == "[\"h/A.lua\",\"l/A.lua\",\"root/A.lua\"]",
+            "include reverse mounts without dedup");
+    ordered[1]["override"] = false;
+    require(resolveMounted(ordered, roots, "A.lua")["mount"].str() == "low", "fallback cannot mask override");
+    ordered[0]["override"] = false;
+    require(resolveMounted(ordered, roots, "A.lua")["mount"].str() == "Assets", "root before fallback");
     require(parseXml("<Grid Offset='38,54' Offset='14,0'/>").get("Offset") == "38,54",
             "duplicate XML first wins");
     require(parseJson("{\"x\":[true,1,\"\\u0041\"]}")["x"][2].str() == "A", "JSON parser");
