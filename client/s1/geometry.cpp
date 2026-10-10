@@ -48,6 +48,9 @@ Matrix transform(const J &p, const J &q, const J &s) {
     return out;
 }
 Matrix bindTransform(const J &t) {
+    require(t.type == J::Object && t["flags"].type == J::Number && t["translation"].a.size() == 3 &&
+                t["quaternion"].a.size() == 4 && t["scale_shear"].a.size() == 9,
+            "transform representation");
     unsigned flags = (unsigned)t["flags"].num();
     require(flags <= 7, "transform flags");
     J identity = J::array();

@@ -177,6 +177,7 @@ Gr2::Gr2(const Bytes &bytes, const std::map<unsigned, std::string> &dict) : dict
     crc = u32(bytes, 40);
     tag = u32(bytes, 68);
     marker = u32(bytes, 88);
+    require(tag == 2147483697u, "unsupported GR2 type tag");
     require(version == 7 && fileSize == bytes.size() && crc32(bytes, 104) == crc, "GR2 version/size/CRC");
     unsigned count = u32(bytes, 48);
     require(count > 0 && count <= 64, "GR2 section count");
@@ -461,12 +462,13 @@ J Gr2::dictionaryReport() {
     for (size_t i = 0; i < strings.a.size(); ++i) {
         const J &item = strings[i];
         std::string text;
+        unsigned stringFields = 0;
         for (std::map<std::string, J>::const_iterator f = item.o.begin(); f != item.o.end(); ++f)
             if (f->first[0] != '_' && f->second.type == J::String) {
-                require(text.empty(), "GSD string record ambiguity");
+                ++stringFields;
                 text = f->second.str();
             }
-        require(!text.empty(), "empty GSD string record");
+        require(stringFields == 1, "GSD string record must contain one string (possibly empty)");
         Bytes bytes(text.begin(), text.end());
         unsigned key = ~crc32(bytes);
         require(dictionary.insert(std::make_pair(key, text)).second, "GSD collision");

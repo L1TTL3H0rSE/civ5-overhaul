@@ -1,4 +1,5 @@
 #include "scene.h"
+#include <cerrno>
 namespace s1 {
 static std::vector<std::string> split(const std::string &text, char separator) {
     std::vector<std::string> out;
@@ -15,8 +16,9 @@ static std::vector<std::string> split(const std::string &text, char separator) {
 static unsigned number(const std::string &s) {
     require(!s.empty() && s[0] != '-', "unsigned CSV number");
     char *end;
-    unsigned long n = strtoul(s.c_str(), &end, 10);
-    require(!*end, "CSV number trailing characters");
+    errno = 0;
+    unsigned long n = strtoul(s.c_str(), &end, s.size() > 2 && lower(s.substr(0, 2)) == "0x" ? 16 : 10);
+    require(end != s.c_str() && !*end && errno != ERANGE, "invalid CSV number: " + s);
     return n;
 }
 Piece::Piece(Inputs &in, const std::string &name) : kind(name), lo(65535), hi(0) {

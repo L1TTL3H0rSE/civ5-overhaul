@@ -263,7 +263,7 @@ Skeleton::Skeleton(const J &skeleton, const Mesh &mesh) : bones(skeleton["Bones"
                 "duplicate/empty bone name");
         int parent = (int)bone["ParentIndex"].num();
         require(parent >= -1 && parent < int(i), "invalid/cyclic bone parent");
-        Matrix local = bindTransform(bone["LocalTransform"]);
+        Matrix local = bindTransform(bone["Transform"]);
         bind.push_back(parent < 0 ? local : bind[parent] * local);
         inverse.push_back(inverseBind(bone["InverseWorldTransform"]));
     }
@@ -330,7 +330,7 @@ std::vector<Matrix> Animation::pose(const Skeleton &s, double time) const {
         std::map<std::string, unsigned>::const_iterator found = names.find(bone["Name"].str());
         Matrix local;
         if (found == names.end())
-            local = bindTransform(bone["LocalTransform"]);
+            local = bindTransform(bone["Transform"]);
         else {
             const Track &t = tracks[found->second];
             local = transform(t.position.sample(time), t.orientation.sample(time), t.scale.sample(time));

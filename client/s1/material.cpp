@@ -43,10 +43,21 @@ J materialOperation(Inputs &inputs, Gr2 &unit, const J &in) {
         out["skin_bone_count"] = field(material, "SkinBoneCount");
         out["parameter_names"] = J::array();
         out["parameter_sizes"] = J::array();
-        J dynamic = field(material, "UnitShaderSkinnedDynamicData");
-        for (size_t i = 0; i < dynamic.a.size(); ++i) {
-            out["parameter_names"].add(dynamic[i]["Name"]);
-            out["parameter_sizes"].add(dynamic[i]["Size"]);
+        const J &extended = material["ExtendedData"];
+        const J *dynamic = NULL;
+        for (std::map<std::string, J>::const_iterator i = extended.o.begin(); i != extended.o.end(); ++i)
+            if (i->second["ParamBlock"].str() == "UnitShaderSkinnedDynamicData") {
+                require(dynamic == NULL, "duplicate dynamic parameter block");
+                dynamic = &i->second;
+            }
+        require(dynamic != NULL, "missing dynamic parameter block");
+        const J &names = (*dynamic)["ParamNames"], &sizes = (*dynamic)["ParamSize"];
+        require(names.a.size() == (*dynamic)["ParamCount"].num() && names.a.size() == sizes.a.size(),
+                "dynamic parameter lengths");
+        for (size_t i = 0; i < names.a.size(); ++i) {
+            require(names[i]["String"].type == J::String, "dynamic parameter name");
+            out["parameter_names"].add(names[i]["String"]);
+            out["parameter_sizes"].add(scalar(sizes[i]));
         }
         return out;
     }
@@ -56,7 +67,7 @@ J materialOperation(Inputs &inputs, Gr2 &unit, const J &in) {
     for (size_t i = 0; i < maps.a.size(); ++i)
         if (maps[i]["Usage"].str() == in["sampler"].str()) {
             require(target.empty(), "duplicate sampler relation");
-            target = field(maps[i]["Material"], "FromFileName").str();
+            target = field(maps[i]["Map"], "FromFileName").str();
         }
     require(!target.empty(), "missing sampler relation " + in["sampler"].str());
     out["asset"] = inputs.named(basename(target), "game/Resource/DX9/UnitsTextures.fpk");

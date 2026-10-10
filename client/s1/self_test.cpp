@@ -11,7 +11,7 @@ J selfTest(Models &models) {
     const Bytes &seed = models.inputs.get(models.inputs.named("warrior.gr2"));
     Gr2 original(seed, models.unitStrings.dictionary);
     original.root();
-    for (int mutation = 0; mutation < 6; ++mutation) {
+    for (int mutation = 0; mutation < 7; ++mutation) {
         Bytes data = seed;
         size_t table = 32 + u32(data, 44);
         if (mutation == 0)
@@ -26,6 +26,8 @@ J selfTest(Models &models) {
             put32(data, u32(data, table + 28), u32(data, table + 12));
         if (mutation == 5)
             data.resize(103);
+        if (mutation == 6)
+            put32(data, 68, 0);
         if (data.size() >= 104)
             put32(data, 40, crc32(data, 104));
         bool refused = false;
@@ -39,6 +41,14 @@ J selfTest(Models &models) {
         ++rejected;
     }
     out["malformed_gr2_rejected"] = rejected;
+    bool missingTransformRejected = false;
+    try {
+        bindTransform(J());
+    } catch (const std::exception &) {
+        missingTransformRejected = true;
+    }
+    require(missingTransformRejected, "missing transform accepted");
+    out["missing_transform_rejected"] = missingTransformRejected;
     J root = original.root();
     Mesh mesh(original, root["Meshes"][0]);
     Skeleton skeleton(root["Models"][0]["Skeleton"], mesh);
