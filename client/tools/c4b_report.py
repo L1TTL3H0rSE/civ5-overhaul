@@ -50,7 +50,8 @@ def context_ledger(loads, tree, chunks, calls, missing):
 def observe(directory):
     get = lambda name, fallback: read(directory / ('m2-' + name + '.json'), fallback)
     calls, missing, chunks = get('calls', []), get('missing', []), get('lua', [])
-    ledger = context_ledger(get('context-loads', []), get('tree', {}), chunks, calls, missing)
+    trees = dict(children=[get('tree', {}), get('tooltip-tree', {})])
+    ledger = context_ledger(get('context-loads', []), trees, chunks, calls, missing)
     render = get('render', {})
     frames = render.get('frames', [])
     for frame in frames:

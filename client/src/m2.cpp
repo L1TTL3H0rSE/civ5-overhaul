@@ -139,6 +139,7 @@ class Core {
 static void diagnostics(UI &ui, LuaHost &lua) {
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     writeText("client/out/m2-tree.json", ui.dump(ui.root).dump() + "\n");
+    writeText("client/out/m2-tooltip-tree.json", ui.dump(ui.tooltipContext).dump() + "\n");
     writeText("client/out/m2-lua.json", lua.executed.dump() + "\n");
     writeText("client/out/m2-calls.json", lua.calls.dump() + "\n");
     writeText("client/out/m2-missing.json", ui.missing.dump() + "\n");
