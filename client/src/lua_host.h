@@ -34,6 +34,7 @@ class LuaHost : public Hooks {
     lua_State *state;
     std::map<Node *, LuaContext> contexts;
     int managerRef;
+    std::map<std::string, int> services;
     std::map<std::string, std::vector<Subscription>> subscribers;
     std::vector<PendingEvent> pending;
     J calls;

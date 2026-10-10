@@ -15,6 +15,12 @@
     "UI_4K/UI_4K_0.Civ5Pkg", "UI_4K/UI_4K_1.Civ5Pkg", "UI_4K/UI_4K_2.Civ5Pkg"
   ],
   "mods": [],
+  "environment": {
+    "MapModData": "context-local mutable Lua table; cross-context native identity UNKNOWN",
+    "Game": "exposed absent-gamecore provider table; member access diagnoses",
+    "PreGame": "exposed unresolved provider table; member access diagnoses",
+    "Map": "exposed absent-gamecore provider table; member access diagnoses"
+  },
   "assumptions": [
     "MEASURE-C2B-LOAD: supplied eligibility/registration order, EUI after VPUI, Common desktop roots; not native capture",
     "MEASURE-C2B-LOAD: retain Expansion1 and Expansion2 skin chain; highest eligible descriptor per GUID/platform",

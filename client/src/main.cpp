@@ -12,6 +12,17 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
+            Vfs v("", "", "client/spec");
+            UI ui(v, 3840, 2160, 2, false);
+            Node *a = ui.create(parseXml("<Context ID='A'/>"));
+            Node *b = ui.create(parseXml("<Context ID='B'/>"), a, a);
+            LuaHost lua(ui);
+            require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
+                    "MapModData missing field is nil");
+            require(lua.evaluate(b, "return sentinel==nil and type(Game)=='table' and type(PreGame)=='table'").boolean(),
+                    "context isolation and exposure boundary");
+            require(lua.evaluate(a, "MapModData.UI_bc1={}; return MapModData.UI_bc1~=nil").boolean(),
+                    "MapModData mutable Lua state");
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
         }

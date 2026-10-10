@@ -205,11 +205,12 @@ void LuaHost::environment(Node *n) {
                                "Game",          "Players",
                                "Map",           "GameInfo",
                                "GameInfoTypes", "DB",
-                               "GameDefines",   "MapModData"};
+                               "GameDefines"};
     for (size_t i = 0; i < sizeof(providers) / sizeof(*providers); ++i) {
-        if (std::string(providers[i]) == "UIManager" && managerRef != LUA_NOREF) {
-            lua_rawgeti(L, LUA_REGISTRYINDEX, managerRef);
-            lua_setfield(L, -2, "UIManager");
+        std::string service = providers[i];
+        if (services.count(service)) {
+            lua_rawgeti(L, LUA_REGISTRYINDEX, services[service]);
+            lua_setfield(L, -2, providers[i]);
             continue;
         }
         lua_newtable(L);
@@ -222,12 +223,14 @@ void LuaHost::environment(Node *n) {
         closure(L, n, providers[i], providerIndex);
         lua_setfield(L, -2, "__index");
         lua_setmetatable(L, -2);
-        if (std::string(providers[i]) == "UIManager") {
-            lua_pushvalue(L, -1);
-            managerRef = luaL_ref(L, LUA_REGISTRYINDEX);
-        }
+        lua_pushvalue(L, -1);
+        services[service] = luaL_ref(L, LUA_REGISTRYINDEX);
+        if (service == "UIManager") managerRef = services[service];
         lua_setfield(L, -2, providers[i]);
     }
+    // shortcut: context-local MapModData identity is a declared profile input until MEASURE-C2B-ENV.
+    lua_newtable(L);
+    lua_setfield(L, -2, "MapModData");
     const char *events[] = {"Events", "LuaEvents", "GameEvents"};
     for (int i = 0; i < 3; ++i) {
         lua_newtable(L);
@@ -411,7 +414,12 @@ void LuaHost::pump() {
 int LuaHost::call(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
+    for (std::map<Node *, LuaContext>::const_iterator i = h->contexts.begin(); i != h->contexts.end(); ++i)
+        if (i->second.thread == L) { n = i->first; break; }
     const char *name = lua_tostring(L, lua_upvalueindex(3));
+    if (strncmp(name, "Control.", 8) != 0)
+        for (std::map<Node *, LuaContext>::const_iterator i = h->contexts.begin(); i != h->contexts.end(); ++i)
+            if (i->second.thread == L) { n = i->first; break; }
     try {
         return h->dispatch(L, n, name);
     } catch (const std::exception &e) {
