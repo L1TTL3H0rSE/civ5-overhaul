@@ -690,6 +690,16 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
         int at = luaControl(L, 1) ? 2 : 1;
+        if (method == "SetPercent" || method == "SetPercents") {
+            int count = method == "SetPercent" ? 1 : 2;
+            if (lua_gettop(L) != count + 1 || at != 2) {
+                ui.issue(name, "invalid arity; setter not called", n); return 0;
+            }
+            require(count == 1 || n->type == "Meter" || n->type == "TextureBar", "SetPercents receiver type");
+            ui.setPercent(n, lua_tonumber(L, 2));
+            if (count == 2) ui.setPercent(n, lua_tonumber(L, 3), true);
+            return 0;
+        }
         if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildInstanceForControlAtIndex" || method == "BuildEntry") {
             require(lua_istable(L, at + 1), "UNKNOWN malformed instance output table");
             Node *parent = NULL;

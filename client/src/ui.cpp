@@ -1,5 +1,6 @@
 #include "ui.h"
 namespace c3 {
+std::string m2Ownership(Node *node);
 std::vector<std::string> tokens(const std::string &s) {
     std::vector<std::string> r;
     size_t p = 0;
@@ -223,6 +224,7 @@ Node::Node(const std::string &tag)
       anchorX('L'), anchorY('T'), alpha(1), padding(0), wrap(-1), truncate(-1), leading(0), void1(0),
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
+    percent = nextPercent = 0; percentAssigned = nextPercentAssigned = false;
     if (tag == "GridButton")
         size = Vec(256, 38);
     needsMouse = button();
@@ -402,6 +404,20 @@ void UI::apply(Node *n, const Xml &source) {
         if (x.has(key))
             n->palette[c] = color(x.get(key));
     }
+    if (n->type == "TextButton") {
+        const char *states[] = {"NormalState", "MouseOver", "ButtonDown", "Disabled"};
+        for (int s = 0; s < 4; ++s) {
+            std::string name = x.get(states[s]);
+            require(name.empty() || palettes.count(name), "missing TextButton color set " + name);
+            for (int c = 0; c < 4; ++c)
+                n->buttonPalettes[s][c] = name.empty() ? (s ? n->buttonPalettes[0][c] : n->palette[c]) : palettes[name][c];
+        }
+        for (int c = 0; c < 4; ++c) n->palette[c] = n->buttonPalettes[0][c];
+        bool resolved = resolveMounted(vfs.mounts, vfs.rootEntries, n->font + ".ggxml").type != J::Null;
+        n->font = textButtonFont(x, n->owner ? n->owner->font : "", resolved);
+    }
+    if (n->type == "Bar" || n->type == "TextureBar")
+        n->progressDirection = c3::progressDirection(x.get("Direction"), n->progressDirection);
     n->wrap = atof(x.get("WrapWidth", "-1").c_str());
     n->truncate = atof(x.get("TruncateWidth", "-1").c_str());
     if (x.has("TruncateWidth"))
@@ -495,7 +511,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     static const char *known[] = {"Context",   "LuaContext",  "Grid",       "Box",        "Image",
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
                                   "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
-                                  "CheckBox", "EditBox", "Slider", "PullDown"};
+                                  "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])
@@ -942,12 +958,15 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
     std::set<Node *> failed;
     for (size_t item = 0; item < items.size(); ++item) {
         Node *n = items[item].node;
+        if (vfs.profile["m2"].boolean() && m2Ownership(n) != "screen-hud") continue;
         if (items[item].caption && failed.count(n)) continue;
         const Rect &clip = items[item].clip;
         double opacity = items[item].opacity;
         Color c = n->color;
         c.a *= opacity;
         try {
+            if (n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter")
+                throw std::runtime_error("UNKNOWN C4-PROGRESS-11 raster/crop/shadow; arithmetic state retained");
             if (items[item].caption) {
                 Vec at(n->rect.x, n->rect.y);
                 if (n->type == "GridButton") {
@@ -1033,6 +1052,11 @@ J UI::dump(Node *n) const {
     r["text"] = n->assigned ? J(n->text) : J();
     r["font"] = n->font;
     r["font_style"] = n->fontStyle;
+    if (n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter") {
+        r["percent"] = n->percentAssigned ? J(n->percent) : J();
+        r["next_percent"] = n->nextPercentAssigned ? J(n->nextPercent) : J();
+        r["progress_direction"] = n->progressDirection;
+    }
     r["source"] = n->source;
     r["lua_source"] = n->luaSource;
     r["children"] = J::array();

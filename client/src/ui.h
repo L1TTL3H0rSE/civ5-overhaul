@@ -10,6 +10,10 @@ bool flag(const std::string &value);
 Rect intersect(const Rect &a, const Rect &b);
 bool hit(const Rect &r, Vec point, const Rect &clip);
 Vec mousePoint(Vec physical, double scale);
+double progressPercent(double value);
+std::string progressDirection(const std::string &value, const std::string &previous);
+J progressExtents(const std::string &type, const std::string &direction, Vec size, double percent);
+std::string textButtonFont(const Xml &xml, const std::string &inherited, bool resolved);
 struct TextGlyph {
     const Glyph *glyph;
     const Font *font;
@@ -61,6 +65,10 @@ struct Node {
     Rect rect;
     Color color;
     Color palette[4];
+    Color buttonPalettes[4][4];
+    std::string progressDirection;
+    double percent, nextPercent;
+    bool percentAssigned, nextPercentAssigned;
     bool hidden, disabled, hoverOnly, hover, armed, defer, initialized, luaFailed, alive, popupActive, noClip,
         needsMouse, consume, consumeButton, consumeOver, consumeWheel, noStateChange, assigned;
     bool outsideX, outsideY;
@@ -138,6 +146,7 @@ class UI {
     void calculateScroll(Node *node);
     void calculatePullDown(Node *node);
     void setValue(Node *node, double value);
+    void setPercent(Node *node, double percent, bool next = false);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);

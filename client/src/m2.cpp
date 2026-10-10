@@ -4,6 +4,7 @@
 namespace c3 {
 void startCoreTrace(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
+J m2DrawManifest(UI &ui);
 static double seconds() {
     LARGE_INTEGER now, frequency;
     QueryPerformanceCounter(&now); QueryPerformanceFrequency(&frequency);
@@ -172,6 +173,26 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
     diagnostics(ui, lua);
+    Renderer renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false);
+    renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
+    renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
+    renderer.probe["frames"] = J::array();
+    double previous = seconds();
+    for (int i = 0; i < 3; ++i) {
+        Sleep(600);
+        double now = seconds();
+        ui.tick(ui.root, now-previous); previous = now;
+        try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
+        ui.layout(ui.root);
+        writeText("client/out/m2-draw-ownership.json", m2DrawManifest(ui).dump() + "\n");
+        renderer.begin(); ui.draw(renderer, ui.root);
+        std::string path = "client/out/m2-frame-" + J(i+1).dump() + ".png";
+        renderer.screenshot(path); renderer.present();
+        J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;
+        renderer.probe["frames"].add(frame);
+        writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
+        diagnostics(ui, lua);
+    }
     ui.destroy(ui.root);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
     return ui.missing.a.empty() ? 0 : 2;
