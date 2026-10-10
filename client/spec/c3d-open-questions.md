@@ -67,3 +67,15 @@ physical pixels high relative to the reference, so a text-only baseline
 change is not established. Keep the independent bottom-anchor case in the
 revised geometry vectors. No global menu translation or per-control offset
 was introduced. Rebuild, 390 vectors and three-frame comparison: `a4c-07/`.
+
+## A4c-05: six missing separators
+
+**Disposition: OPEN; the own-renderer cause is established, the replacement rule is not.**
+
+All six Images are visible, initialized, size 300x1, source crop `[0,0,300,1]`, with the real Expansion2 `bar300x2.dds` (logical 512x2, SHA256 `5b5ab8588153d0c6bfbac31025dcad5a58cbf5a32559c434e2e0f4c60741bd07`). C2-DEFAULTS-05 says TextureSize is ignored on this Image path; C2-TEXTURE-03 makes its omitted-stretch source crop equal to control size. They are not zero-size grids, missing resources, or hidden controls.
+
+Own draw order submits each Image after its button. Their physical y positions are 816,906,996,1086,1176,1416; their incoming clips begin at 818,908,998,1088,1178,1418. Each 2-pixel-high quad is wholly above its incoming clip: the shader predicate rejects every sample. The diagnostic intersection assertions retain area zero for all six. Thus drawing under the button and zero nine-slice interiors are not the own cause.
+
+C2-LAYOUT-03/04 defines outside anchoring, C2-STYLE-07 defines creation order and explicitly leaves the clipping pipeline unproved, and C2-SCALE-09 defines the predicate given a clip. None defines how ordinary Grid/GridButton/Stack parents produce that clip, or whether outside anchoring changes it. NoClip defaults to false here.
+
+**Analyst request:** specify clip inheritance for an outside-anchored Image under GridButton, for its ancestor Stack, and the receiver-versus-descendant meaning of NoClip. Supply pixel/clip vectors for inside/outside children with all relevant flag combinations. Separately reconcile the reference y values 840,930,1020,1110,1200,1424 with A4c-06/07; disabling our clip would not resolve those position differences. No clip was guessed or disabled. Repeat evidence: `a4c-05/`.
