@@ -72,6 +72,8 @@ class LuaHost : public Hooks {
     J typed(lua_State *L, int index);
     static bool menuProvider(const std::string &name);
     static bool pregameProvider(const std::string &name);
+    static bool optionsProvider(const std::string &name);
+    int options(lua_State *L, const std::string &name);
     int preGame(lua_State *L, Node *node, const std::string &name);
     void bootstrap();
     void loadPreGameSettings(const std::string &phase);

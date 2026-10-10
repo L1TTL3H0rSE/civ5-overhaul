@@ -174,6 +174,18 @@ void LuaHost::loadPreGameSettings(const std::string &phase) {
 void LuaHost::bootstrap() {
     require(providerState["cold_frontend"].boolean(), "M1 requires declared cold FrontEnd profile");
     require(pregame.type == J::Object, "profile error: initial pregame state required");
+    const J &modes = providerState["mode_list"];
+    require(modes.type == J::Array && !modes.a.empty(), "profile error: full ordered display list required");
+    for (size_t i = 0; i < modes.a.size(); ++i) {
+        require(modes[i].a.size() == 6, "profile error: six-result display tuple required");
+        for (size_t j = 0; j < 6; ++j) require(modes[i][j].type == J::Number, "profile error: numeric display tuple required");
+    }
+    const char *sets[] = {"committed_options", "cached_options"};
+    for (int i = 0; i < 2; ++i) {
+        const J &index = providerState[sets[i]]["GetResolution"];
+        require(index.type == J::Number && index.n == floor(index.n) && index.n >= 0 && index.n < modes.a.size(),
+                "profile error: selected mode index does not belong to supplied ordered list");
+    }
     const char *tables[] = {"Worlds", "GameSpeeds", "Civilizations", "Civilization_Leaders", "Leaders", "PlayerColors", "Colors", "Yields", "Units", "Defines"};
     for (int i = 0; i < 10; ++i) dataView().query(std::string("SELECT * FROM ") + tables[i] + " LIMIT 0");
     require(define("MAX_CIV_PLAYERS") < ui.vfs.profile["pregame_bounds"]["MAX_PLAYERS"].num(), "profile error: inclusive EUI slot bound");

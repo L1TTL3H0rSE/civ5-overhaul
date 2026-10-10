@@ -207,7 +207,7 @@ int LuaHost::providerIndex(lua_State *L) {
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name);
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name);
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -286,6 +286,8 @@ void LuaHost::environment(Node *n) {
                                "GameDefines"};
     for (size_t i = 0; i < sizeof(providers) / sizeof(*providers); ++i) {
         std::string service = providers[i];
+        if (providerState["cold_frontend"].boolean() && (service == "Game" || service == "Map" || service == "Players" || service == "Teams"))
+            continue;
         if (services.count(service)) {
             lua_rawgeti(L, LUA_REGISTRYINDEX, services[service]);
             lua_setfield(L, -2, providers[i]);
@@ -539,6 +541,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (dbResult >= 0) return dbResult;
     int pregameResult = preGame(L, n, name);
     if (pregameResult >= 0) return pregameResult;
+    int optionsResult = options(L, name);
+    if (optionsResult >= 0) return optionsResult;
     int provided = menu(L, n, name);
     if (provided >= 0) return provided;
     if (name == "print") return 0; // Lua console messages are retained in calls, never mixed into vector JSON.

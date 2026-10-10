@@ -21,7 +21,9 @@ int main(int argc, char **argv) {
             LuaHost lua(ui);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
                     "MapModData missing field is nil");
-            require(lua.evaluate(b, "return sentinel==nil and type(Game)=='table' and type(PreGame)=='table'").boolean(),
+            require(lua.evaluate(b, profile["provider_state"]["cold_frontend"].boolean() ?
+                    "return sentinel==nil and Game==nil and Map==nil and Players==nil and Teams==nil and type(PreGame)=='table'" :
+                    "return sentinel==nil and type(Game)=='table' and type(PreGame)=='table'").boolean(),
                     "context isolation and exposure boundary");
             require(lua.evaluate(a, "MapModData.UI_bc1={}; return MapModData.UI_bc1~=nil").boolean(),
                     "MapModData mutable Lua state");
@@ -65,6 +67,11 @@ int main(int argc, char **argv) {
                     "return PreGame.GetCivilization(0)==civ and not pcall(PreGame.GetCivilization,64)").boolean(),
                     "pregame repeated load, advanced civilization, empty overrides and slot bounds");
                 require(lua.pending.empty(), "settings provider must not post RestoreUI");
+                require(lua.evaluate(a, "return select('#',OptionsManager.GetMaxResolution())==2 and "
+                    "select('#',OptionsManager.GetWindowResolution_Cached())==2 and "
+                    "type(OptionsManager.GetFullscreen_Cached())=='boolean' and "
+                    "OptionsManager.GetTurnNotifySmtpPassword_Cached()=='' and "
+                    "not pcall(function() OptionsManager.CommitGameOptions() end)").boolean(), "Options getter arity and unsupported commit");
             }
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
