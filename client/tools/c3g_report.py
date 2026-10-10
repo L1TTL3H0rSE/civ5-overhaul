@@ -26,9 +26,10 @@ def main():
     for name, digest in build['inputs'].items():
         path = REPO / 'client' / name if name.replace('\\', '/').startswith('src/') else OUT / name
         assert identity(path)['sha256'] == digest, 'compiled input changed: ' + name
-    checkpoints = [load(p) for p in sorted((OUT / 'c3g').glob('*/checkpoint.json'))]
+    checkpoints = [load(p) for p in sorted((OUT / 'c3g').glob('*/checkpoint.json'), key=lambda p: p.stat().st_mtime)]
     final = checkpoints[-1]
     assert final['self_test_exit'] == 0, 'final self-test did not pass'
+    assert final['vectors'] == {k:vectors[k] for k in ('total', 'actual_outcomes', 'PASS', 'FAIL')}
     assert final['executable'] == identity(OUT / 'client.exe') and final['profile'] == identity(OUT / 'c3c-profile.json')
     final_dir = OUT / 'c3g' / final['step']
     commands = load(final_dir / 'commands.json')
