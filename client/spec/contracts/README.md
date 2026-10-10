@@ -153,3 +153,13 @@ Lua source; `LoadDefaults` and `EUI.ResetCache` invoke its public functions.
 `resolve_inline_icon` observes the token's data-resolved glyph run without
 asserting a raster or baseline. Color component observations unpack the
 corpus Color representation and do not prescribe a different vector type.
+
+
+## C2d cold-menu frontier
+
+The C3e implementer receives `client/spec` only. Read new C2-AUDIO-menu
+and C2-TOOLTIP and the C2d appendices in LOCALE, ENV, INSTANCE and LOAD.
+The GAMECORE-exposure appendix reviews the three C3c color failures and
+retains their expectations. C2d provenance and remaining measurements are
+in `../c2d-provenance.md` and `../c2d-unresolved.md`. Native area names are
+evidence identifiers only; no private analysis artifact is an input.

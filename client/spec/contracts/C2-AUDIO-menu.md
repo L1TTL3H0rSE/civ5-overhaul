@@ -1,0 +1,23 @@
+# C2-AUDIO-menu — cold Options audio providers
+
+C2d ANALYST, 10 October 2026. These are executable-provided global functions,
+not an `Audio` namespace or gamecore DLL API. The scope is Options construction
+and its stored controls; playback, mixer timing and user interaction are P1.
+Profile values below are declared DATA inputs, not a live audio observation.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-AUDIO-menu-01 | CORPUS | `game-dlc:UI_4K/Fonts/OptionsMenu.lua:83-98,505-523,754-765,1662-1664` | At load, resolve four knob names, assign their IDs to slider Void1, read each value and format it through Locale.ToPercent. BuildPulldowns and UpdateOptionsDisplay execute at top level. Slider callback registration and programmatic SetValue do not authorize invoking the audio mutation callback (C2-EDIT). |
+| C2-AUDIO-menu-02 | BINARY | UI-C2D-AUDIO-LOOKUP | GetVolumeKnobIDFromName(name) returns one integer-valued Lua number. An initialized audio model looks up the uppercased name; the bounded ASCII names are case-insensitive. Unknown names return −1. With no initialized audio model the result is also −1. IDs identify registered knobs; they are not volume percentages. |
+| C2-AUDIO-menu-03 | DATA | `game:Assets/Sounds/XML/AudioParams.xml`, SoundTypes parent/child Name attributes | The four user knobs are USER_VOLUME_MUSIC, USER_VOLUME_SFX, USER_VOLUME_SPEECH and USER_VOLUME_AMBIENCE. Music contains GAME_MUSIC/GAME_MUSIC_STINGS; SFX contains GAME_SFX/GAME_INTERFACE; speech contains GAME_SPEECH/GAME_ADVISOR_SPEECH; ambience contains GAME_AMBIENCE. GAME_TEST is the final sibling. Names and hierarchy are data, not an arbitrary four-entry enumeration. |
+| C2-AUDIO-menu-04 | BINARY | UI-C2D-AUDIO-MODEL | The examined initialization creates MASTER as ID 0 and registers the SoundTypes tree in preorder. With rule 03's file, user knob IDs are music 1, SFX 4, speech 7, ambience 10. GetVolumeKnobValue(id) returns one Lua number: the knob's own stored floating gain, not its product with ancestor gains. An unavailable model or an invalid ID returns 0. Those fallback results do not justify declaring every valid knob absent. |
+| C2-AUDIO-menu-05 | BINARY | UI-C2D-AUDIO-PERSISTENCE | During settings load, read integer volume percentages from the User Settings section, default 100, clamp to 0–100 and convert to normalized gain. Music.Volume maps to USER_VOLUME_MUSIC; Effects.Volume to USER_VOLUME_SFX; Speech.Volume to USER_VOLUME_SPEECH; Ambience.Volume to USER_VOLUME_AMBIENCE. The established menu load range is 0–1 inclusive; this does not establish a clamp for arbitrary later setter input. |
+| C2-AUDIO-menu-06 | DATA | `user:UserSettings.ini`, [User Settings] Music.Volume=44, Effects.Volume=44, Speech.Volume=44, Ambience.Volume=45 | The inspected persisted profile supplies gains 0.44, 0.44, 0.44 and 0.45 after rule 05. It is a separate C2d data observation; it does not replace C3c's pins or establish the live audio model, device availability or pending changes. |
+| C2-AUDIO-menu-07 | BINARY | UI-C2D-AUDIO-SET-SAVE | SetVolumeKnobValue(id,value) has zero Lua results and submits a change to the native audio model; it is not called by a passive getter. SaveAudioOptions() has zero results and explicitly persists registered user volume settings when the model is initialized. The persistence path multiplies the current floating gain by 100, truncates to integer, clamps to 0–100 and writes the corresponding User Settings field. Construction/getters themselves do not save. |
+| C2-AUDIO-menu-08 | CORPUS | `game-dlc:UI_4K/Fonts/OptionsMenu.lua:102-108,128-131,155,479-508` | Cancel/revert, defaults, OK and actual slider input reach setters/save later. Their presence as Lua function bodies does not make them eager provider invocations. M1 must preserve these closures without synthesizing their input events. |
+| C2-AUDIO-menu-09 | UNKNOWN | MEASURE-C2D-AUDIO | Actual initialized/disabled model, live values, setter-to-getter scheduling, invalid setter arguments, save rounding at floating boundaries and audible effects are unmeasured. Later Astra should record model readiness, all four name/ID/value triples before Options construction and after an authorized real slider change, return arity and event order, then compare only the four persisted fields after explicit save. Playback/mixer fidelity is P1; do not play sound or write the owner's settings in this analyst task. |
+
+Single-precision stored gains may not equal the decimal literals bit for bit;
+vector numeric tolerance follows the shared README. No knob data, getters or
+UI formatting need a running gamecore, a synthetic deal or a sound-playback
+engine. Source identities and area purposes are in C2d provenance.
