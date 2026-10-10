@@ -29,4 +29,5 @@ host/crashlogs/
 host/stubs.h
 CvAssert.log
 .env
+client/out/
 

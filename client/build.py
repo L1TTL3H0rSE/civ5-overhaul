@@ -1,0 +1,73 @@
+"""Offline AMD64 client build. Never builds or runs gamecore or accesses game binaries."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+
+def main():
+    here = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--toolchain', type=Path, default=here.parents[1] / 'civ5/toolchain')
+    parser.add_argument('--lua-dir', type=Path, default=here.parents[1] / 'civ5-r10/host/out/x64')
+    parser.add_argument('--lua-include', type=Path, default=here.parents[1] / 'civ5/vp-src/ThirdPartyLibs/Lua51/include')
+    args = parser.parse_args()
+    tc = args.toolchain.resolve()
+    sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
+    vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
+    out = here / 'out'
+    out.mkdir(exist_ok=True)
+    env = dict(os.environ, INCLUDE=f'{sdk / "Include"};{vc / "include"};{args.lua_include}')
+    manifest = out / 'client.manifest'
+    manifest.write_text('''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+<dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.VC90.CRT" version="9.0.30729.9635" processorArchitecture="amd64" publicKeyToken="1fc8b3b9a1e18e3b"/></dependentAssembly></dependency>
+<application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware></windowsSettings></application>
+</assembly>''', encoding='utf-8')
+    report = dict(started=time.time(), completed=False, commands=[], inputs={})
+    def sha(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    def call(name, argv):
+        argv = list(map(str, argv))
+        result = subprocess.run(argv, env=env, capture_output=True, text=True)
+        (out / f'{name}.log').write_text(result.stdout + result.stderr, encoding='utf-8')
+        report['commands'].append(dict(name=name, argv=argv, exit=result.returncode))
+        if result.returncode:
+            raise RuntimeError((result.stdout + result.stderr)[-8000:])
+    try:
+        objects = []
+        for source in sorted((here / 'src').glob('*.cpp')):
+            obj = out / (source.stem + '.obj')
+            report['inputs'][str(source.relative_to(here))] = sha(source)
+            call(source.stem, [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O2',
+                '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-', '/D_SECURE_SCL=0',
+                '/D_HAS_ITERATOR_DEBUGGING=0', '/D_CRT_SECURE_NO_WARNINGS', '/DNOMINMAX',
+                '/DWINVER=0x0601', '/D_WIN32_WINNT=0x0601', '-Wno-deprecated-declarations',
+                source, '/Fo' + str(obj)])
+            objects.append(obj)
+        libs = ['msvcrt', 'msvcprt', 'kernel32', 'user32', 'gdi32', 'advapi32', 'ole32', 'd3d11', 'dxgi']
+        lua_sources = any('lua.h' in p.read_text(encoding='utf-8') for p in (here / 'src').glob('*'))
+        if lua_sources:
+            objects.append(args.lua_dir / 'r1_lua.lib')
+            shutil.copy2(args.lua_dir / 'r1_lua.dll', out / 'r1_lua.dll')
+            report['inputs']['r1_lua.dll'] = sha(out / 'r1_lua.dll')
+        call('link', [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/SUBSYSTEM:CONSOLE',
+            '/OPT:REF', '/OPT:ICF', '/INCREMENTAL:NO', '/NODEFAULTLIB:libcmt.lib', '/NODEFAULTLIB:libcpmt.lib',
+            '/MANIFEST:EMBED', '/MANIFESTINPUT:' + str(manifest), '/OUT:' + str(out / 'client.exe'),
+            '/LIBPATH:' + str(vc / 'lib/amd64'), '/LIBPATH:' + str(sdk / 'Lib/x64'),
+            *[x + '.lib' for x in libs], *objects])
+        report.update(completed=True, executable_sha256=sha(out / 'client.exe'))
+        print('PASS AMD64 client.exe', report['executable_sha256'])
+    finally:
+        for source in (here / 'src').glob('*.h'):
+            report['inputs'][str(source.relative_to(here))] = sha(source)
+        report['elapsed_seconds'] = time.time() - report['started']
+        (out / 'build.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
