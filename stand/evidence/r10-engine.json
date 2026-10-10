@@ -2115,7 +2115,458 @@
       ]
     },
     "3": {
-      "status": "NOT RUN"
+      "status": "PASS",
+      "classification": 2,
+      "field": "CvGame::m_aszGreatPeopleBorn, and same-width destroyed/advisor name hashes",
+      "input_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59",
+      "count_offset": 5469,
+      "hash_offset": 5473,
+      "hash_hex": "ac8d470b",
+      "old_element_bytes": 8,
+      "required_element_bytes": 4,
+      "old_map_rng_offset": 5481,
+      "correct_map_rng_offset": 5477,
+      "old_replay_vector_offset": 5513,
+      "correct_replay_vector_offset": 5509,
+      "raw_bytes": 39866910,
+      "cvgame_end": 183942,
+      "baseline_reason": "FDataStream::Read.short_read [39866909,4,1]",
+      "processes": 4,
+      "controls": {
+        "owner47-trace": {
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-defect-probe\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-defect-probe\\CvGameCore_Expansion2.dll",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-defect-probe",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-trace",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-trace\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-trace\\localization.db",
+            "--mode",
+            "load",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-trace\\input.Civ5Save",
+            "--command",
+            "none",
+            "--intro-greeting",
+            "close",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2"
+          ],
+          "pid": 27396,
+          "exit": 78,
+          "wall_s": 34.83515763282776,
+          "input_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59"
+        },
+        "owner47-fields": {
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-fields-probe\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-fields-probe\\CvGameCore_Expansion2.dll",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-fields-probe",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fields",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fields\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fields\\localization.db",
+            "--mode",
+            "load",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fields\\input.Civ5Save",
+            "--command",
+            "none",
+            "--intro-greeting",
+            "close",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2"
+          ],
+          "pid": 28392,
+          "exit": 78,
+          "wall_s": 41.89226746559143,
+          "input_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59"
+        },
+        "owner47-fixed": {
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-owner-fixed\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-owner-fixed\\CvGameCore_Expansion2.dll",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-owner-fixed",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fixed",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fixed\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fixed\\localization.db",
+            "--mode",
+            "load",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-fixed\\input.Civ5Save",
+            "--command",
+            "none",
+            "--intro-greeting",
+            "close",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2"
+          ],
+          "pid": 19476,
+          "exit": 0,
+          "wall_s": 91.80316400527954,
+          "input_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59"
+        },
+        "owner47-production": {
+          "command": [
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-owner-production\\civ5host64.exe",
+            "--dll",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-owner-production\\CvGameCore_Expansion2.dll",
+            "--game",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\r10-owner-production",
+            "--out",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-production",
+            "--db",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-production\\gameplay.db",
+            "--text",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-production\\localization.db",
+            "--mode",
+            "load",
+            "--save",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\work\\r10\\owner47-production\\input.Civ5Save",
+            "--command",
+            "none",
+            "--intro-greeting",
+            "close",
+            "--observe-players",
+            "0,1",
+            "--observation-version",
+            "2"
+          ],
+          "pid": 12540,
+          "exit": 0,
+          "wall_s": 101.1679298877716,
+          "input_sha256": "cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59"
+        }
+      },
+      "b4_recipe_coverage": "NOT RESTORED: turn 47 is outside 20..40; R-B4-05 retained",
+      "vp_commit": "e3fcd92",
+      "apply_check": {
+        "x86": {
+          "status": "PASS",
+          "checks": [
+            {
+              "patch": "vp_plot_init.patch",
+              "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_plot_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_state_init.patch",
+              "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_state_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_flags.patch",
+              "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_yield_flags.patch",
+              "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_yield_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_unit_name_lifetime.patch",
+              "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_unit_name_lifetime.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_espionage_reader.patch",
+              "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_espionage_reader.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_combat_improvement_init.patch",
+              "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_combat_improvement_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_counter_init.patch",
+              "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x86",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_counter_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            }
+          ]
+        },
+        "x64": {
+          "status": "PASS",
+          "checks": [
+            {
+              "patch": "vp_x64.patch",
+              "sha256": "e211804630b96767c2ec08b5f9fe01ad6c911b6d89020b367f0f6a3f4c4ef3a2",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_x64_save_counts.patch",
+              "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64_save_counts.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_x64_localization.patch",
+              "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64_localization.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trace.patch",
+              "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trace.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_plot_init.patch",
+              "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_plot_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_state_init.patch",
+              "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_state_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_flags.patch",
+              "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_yield_flags.patch",
+              "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_yield_flags.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_unit_name_lifetime.patch",
+              "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_unit_name_lifetime.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_espionage_reader.patch",
+              "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_espionage_reader.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_trait_combat_improvement_init.patch",
+              "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_trait_combat_improvement_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_team_counter_init.patch",
+              "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_team_counter_init.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            },
+            {
+              "patch": "vp_x64_game_name_hashes.patch",
+              "sha256": "6cbc0723b3129f917f6a42e184cb6154f8a003fa4331d2f1221f71bf45eeaa4b",
+              "command": [
+                "git",
+                "-C",
+                "host\\work\\r10\\apply-four-fixes\\apply-x64",
+                "apply",
+                "--check",
+                "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\vp_x64_game_name_hashes.patch"
+              ],
+              "exit_code": 0,
+              "stderr": ""
+            }
+          ]
+        }
+      },
+      "binary_analysis": "none; explicit copied input, native field trace and source/PDB only"
     },
     "4": {
       "status": "PASS",

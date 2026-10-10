@@ -11,6 +11,7 @@ STATE = ['vp_plot_init.patch', 'vp_state_init.patch', 'vp_team_flags.patch', 'vp
 X64 = ['vp_x64.patch', 'vp_x64_save_counts.patch', 'vp_x64_localization.patch', 'vp_trace.patch']
 NAME = ['vp_unit_name_lifetime.patch']
 R10 = ['vp_espionage_reader.patch', 'vp_trait_combat_improvement_init.patch', 'vp_team_counter_init.patch']
+R10_X64 = ['vp_x64_game_name_hashes.patch']
 
 
 def main():
@@ -19,10 +20,10 @@ def main():
     work = parser.parse_args().out
     reference = ROOT.with_name('civ5')/'vp-src'
     files = set()
-    for name in X64+STATE+NAME+R10:
+    for name in X64+STATE+NAME+R10+R10_X64:
         files.update(re.findall(r'^(?:--- a|\+\+\+ b)/(.+)$', (ROOT/'host'/name).read_text(), re.M))
     report = {}
-    for arch, patches in [('x86', STATE+NAME+R10), ('x64', X64+STATE+NAME+R10)]:
+    for arch, patches in [('x86', STATE+NAME+R10), ('x64', X64+STATE+NAME+R10+R10_X64)]:
         directory = work/('apply-'+arch)
         directory.mkdir(parents=True, exist_ok=False)
         for name in files:

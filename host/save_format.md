@@ -1,5 +1,14 @@
 # Runtime save v1 (AMD64)
 
+R10 original-import correction: the three CvGame name-hash containers use the
+original 32-bit hash arithmetic and element width on AMD64 as well. The owner's
+turn-47 copy (`cec9196a706c45a37e419ab25ee714bdf4eb99a0a4672ee2b96777eb23a9ec59`)
+now loads all 39,866,910 bytes. Its single great-person hash at raw offset 5473
+occupied four bytes; the old port read eight and displaced every later record.
+This is a category-2 original-format dependency, fixed by
+`vp_x64_game_name_hashes.patch`. Existing runtime saves remain bound to their
+recorded host/DLL hashes; no cross-DLL reinterpretation or normalization is added.
+
 R6 original-import limit: the copied Casimir turn-371 save (SHA256
 `9abfbce93d43e607f12712a89579a06853ad370de3ed6b31dcfc381f82b996c4`)
 declares Community Patch 112 / VP 16; the accepted B1 input declares CP 151 / VP 17.
