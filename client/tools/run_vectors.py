@@ -48,7 +48,10 @@ def main():
         (out / f'{path.stem}.result.json').write_text(result.stdout, encoding='utf-8')
         try:
             received = json.loads(result.stdout) if result.returncode == 0 else {}
-            actual = {row['id']: row for row in received.get('results', [])}
+            rows = received.get('results', [])
+            actual = {row['id']: row for row in rows}
+            if len(actual) != len(rows) or set(actual) != {v['id'] for v in doc['vectors']}:
+                actual = {}
         except (ValueError, KeyError, TypeError):
             actual = {}
         counts = {'PASS': 0, 'FAIL': 0}

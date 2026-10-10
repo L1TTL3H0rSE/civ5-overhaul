@@ -2,61 +2,340 @@
 #include <d3dcommon.h>
 #define D3DCOMPILE_ENABLE_STRICTNESS (1 << 11)
 namespace c3 {
-template<class T>static void release(T*& p){if(p){p->Release();p=NULL;}}
-static void hr(HRESULT code,const char* what){if(FAILED(code)){char b[80];sprintf(b,"%s HRESULT %08lx",what,(unsigned long)code);throw std::runtime_error(b);}}
-static LRESULT CALLBACK windowProc(HWND window,UINT msg,WPARAM wp,LPARAM lp){if(msg==WM_GETMINMAXINFO){MINMAXINFO* info=(MINMAXINFO*)lp;info->ptMaxTrackSize.x=16384;info->ptMaxTrackSize.y=16384;return 0;}if(msg==WM_CLOSE){DestroyWindow(window);return 0;}if(msg==WM_DESTROY){PostQuitMessage(0);return 0;}return DefWindowProcW(window,msg,wp,lp);}
-struct Vertex {float x,y,u,v,r,g,b,a,cx,cy,cw,ch;};
-static const char* shader=
-"struct V {float2 p:POSITION;float2 uv:TEXCOORD0;float4 c:COLOR0;float4 clip:TEXCOORD1;};"
-"struct P {float4 p:SV_POSITION;float2 uv:TEXCOORD0;float4 c:COLOR0;float4 clip:TEXCOORD1;};"
-"P vertex(V v){P o;o.p=float4(v.p,0,1);o.uv=v.uv;o.c=v.c;o.clip=v.clip;return o;}"
-"Texture2D tex:register(t0);SamplerState samp:register(s0);"
-"float4 pixel(P p):SV_TARGET{if(any(p.p.xy<p.clip.xy)||any(p.p.xy>p.clip.zw))discard;"
-"uint w,h;tex.GetDimensions(w,h);float2 q=clamp(p.uv*float2(w,h)-.5,0,float2(w-1,h-1));"
-"int2 lo=int2(floor(q));float2 f=frac(q);float4 a=tex.Load(int3(lo,0));"
-"float4 b=tex.Load(int3(min(lo+int2(1,0),int2(w-1,h-1)),0));"
-"float4 c=tex.Load(int3(min(lo+int2(1,1),int2(w-1,h-1)),0));"
-"float4 d=tex.Load(int3(min(lo+int2(0,1),int2(w-1,h-1)),0));"
-"float4 weights=float4((1-f.x)*(1-f.y),f.x*(1-f.y),f.x*f.y,(1-f.x)*f.y);"
-"float alpha=1e-9+dot(weights,float4(a.a,b.a,c.a,d.a));"
-"float3 rgb=(a.rgb*a.a*weights.x+b.rgb*b.a*weights.y+c.rgb*c.a*weights.z+d.rgb*d.a*weights.w)/alpha;"
-"return float4(rgb,alpha)*p.c;}";
-Renderer::Renderer(unsigned w,unsigned h,double s,bool visible):device(NULL),context(NULL),swap(NULL),target(NULL),vs(NULL),ps(NULL),layout(NULL),vertices(NULL),blend(NULL),raster(NULL),sampler(NULL),window(NULL),width(w),height(h),scale(s),probe(J::object()){
-    SetProcessDPIAware();WNDCLASSW wc={0};wc.lpfnWndProc=windowProc;wc.hInstance=GetModuleHandleW(NULL);wc.lpszClassName=L"C3OwnClient";wc.hCursor=LoadCursor(NULL,IDC_ARROW);RegisterClassW(&wc);
-    RECT bounds={0,0,(LONG)w,(LONG)h};AdjustWindowRect(&bounds,WS_OVERLAPPEDWINDOW,FALSE);
-    window=CreateWindowW(wc.lpszClassName,L"C3 — own client, conditional M1 / NOT VERIFIED",WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,bounds.right-bounds.left,bounds.bottom-bounds.top,NULL,NULL,wc.hInstance,NULL);require(window!=NULL,"create Win32 window");
-    SetWindowPos(window,NULL,0,0,bounds.right-bounds.left,bounds.bottom-bounds.top,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE);
-    RECT actual;GetClientRect(window,&actual);require(actual.right==(LONG)w&&actual.bottom==(LONG)h,"client pixels differ from M1 profile");
-    DXGI_SWAP_CHAIN_DESC desc={0};desc.BufferDesc.Width=w;desc.BufferDesc.Height=h;desc.BufferDesc.Format=DXGI_FORMAT_R8G8B8A8_UNORM;desc.SampleDesc.Count=1;desc.BufferUsage=DXGI_USAGE_RENDER_TARGET_OUTPUT;desc.BufferCount=1;desc.OutputWindow=window;desc.Windowed=TRUE;desc.SwapEffect=DXGI_SWAP_EFFECT_DISCARD;
-    D3D_FEATURE_LEVEL level;D3D_FEATURE_LEVEL requested[]={D3D_FEATURE_LEVEL_11_0};HRESULT result=D3D11CreateDeviceAndSwapChain(NULL,D3D_DRIVER_TYPE_HARDWARE,NULL,0,requested,1,D3D11_SDK_VERSION,&desc,&swap,&device,&level,&context);probe["driver"]="hardware";
-    if(FAILED(result)){probe["hardware_hresult"]=(double)(unsigned)result;result=D3D11CreateDeviceAndSwapChain(NULL,D3D_DRIVER_TYPE_WARP,NULL,0,requested,1,D3D11_SDK_VERSION,&desc,&swap,&device,&level,&context);probe["driver"]="WARP";}hr(result,"D3D11CreateDeviceAndSwapChain");
-    ID3D11Texture2D* back=NULL;hr(swap->GetBuffer(0,__uuidof(ID3D11Texture2D),(void**)&back),"backbuffer");hr(device->CreateRenderTargetView(back,NULL,&target),"render target");back->Release();
-    wchar_t system[MAX_PATH];GetSystemDirectoryW(system,MAX_PATH);std::wstring compiler=std::wstring(system)+L"\\d3dcompiler_47.dll";HMODULE module=LoadLibraryW(compiler.c_str());require(module!=NULL,"system d3dcompiler_47.dll unavailable");
-    typedef HRESULT (WINAPI* Compile)(LPCVOID,SIZE_T,LPCSTR,const D3D10_SHADER_MACRO*,ID3D10Include*,LPCSTR,LPCSTR,UINT,UINT,ID3D10Blob**,ID3D10Blob**);
-    Compile compile=(Compile)GetProcAddress(module,"D3DCompile");require(compile!=NULL,"D3DCompile export");
-    ID3D10Blob* vb=NULL,*pb=NULL,*error=NULL;result=compile(shader,strlen(shader),"c3-own-shader",NULL,NULL,"vertex","vs_5_0",D3DCOMPILE_ENABLE_STRICTNESS,0,&vb,&error);if(FAILED(result)&&error)fprintf(stderr,"%s\n",(char*)error->GetBufferPointer());release(error);hr(result,"vertex compile");
-    result=compile(shader,strlen(shader),"c3-own-shader",NULL,NULL,"pixel","ps_5_0",D3DCOMPILE_ENABLE_STRICTNESS,0,&pb,&error);if(FAILED(result)&&error)fprintf(stderr,"%s\n",(char*)error->GetBufferPointer());release(error);hr(result,"pixel compile");
-    hr(device->CreateVertexShader(vb->GetBufferPointer(),vb->GetBufferSize(),NULL,&vs),"vertex shader");hr(device->CreatePixelShader(pb->GetBufferPointer(),pb->GetBufferSize(),NULL,&ps),"pixel shader");
-    D3D11_INPUT_ELEMENT_DESC elems[]={{"POSITION",0,DXGI_FORMAT_R32G32_FLOAT,0,0,D3D11_INPUT_PER_VERTEX_DATA,0},{"TEXCOORD",0,DXGI_FORMAT_R32G32_FLOAT,0,8,D3D11_INPUT_PER_VERTEX_DATA,0},{"COLOR",0,DXGI_FORMAT_R32G32B32A32_FLOAT,0,16,D3D11_INPUT_PER_VERTEX_DATA,0},{"TEXCOORD",1,DXGI_FORMAT_R32G32B32A32_FLOAT,0,32,D3D11_INPUT_PER_VERTEX_DATA,0}};
-    hr(device->CreateInputLayout(elems,4,vb->GetBufferPointer(),vb->GetBufferSize(),&layout),"input layout");release(vb);release(pb);FreeLibrary(module);
-    D3D11_BUFFER_DESC bd={0};bd.ByteWidth=6*sizeof(Vertex);bd.Usage=D3D11_USAGE_DYNAMIC;bd.BindFlags=D3D11_BIND_VERTEX_BUFFER;bd.CPUAccessFlags=D3D11_CPU_ACCESS_WRITE;hr(device->CreateBuffer(&bd,NULL,&vertices),"vertices");
-    D3D11_BLEND_DESC bl={0};bl.RenderTarget[0].BlendEnable=TRUE;bl.RenderTarget[0].SrcBlend=D3D11_BLEND_SRC_ALPHA;bl.RenderTarget[0].DestBlend=D3D11_BLEND_INV_SRC_ALPHA;bl.RenderTarget[0].BlendOp=D3D11_BLEND_OP_ADD;bl.RenderTarget[0].SrcBlendAlpha=D3D11_BLEND_ONE;bl.RenderTarget[0].DestBlendAlpha=D3D11_BLEND_INV_SRC_ALPHA;bl.RenderTarget[0].BlendOpAlpha=D3D11_BLEND_OP_ADD;bl.RenderTarget[0].RenderTargetWriteMask=D3D11_COLOR_WRITE_ENABLE_ALL;hr(device->CreateBlendState(&bl,&blend),"blend");
-    D3D11_RASTERIZER_DESC rd={};rd.FillMode=D3D11_FILL_SOLID;rd.CullMode=D3D11_CULL_NONE;rd.DepthClipEnable=TRUE;hr(device->CreateRasterizerState(&rd,&raster),"rasterizer");
-    D3D11_SAMPLER_DESC sd={};sd.Filter=D3D11_FILTER_MIN_MAG_MIP_POINT;sd.AddressU=sd.AddressV=sd.AddressW=D3D11_TEXTURE_ADDRESS_CLAMP;sd.MaxLOD=D3D11_FLOAT32_MAX;hr(device->CreateSamplerState(&sd,&sampler),"sampler");
-    white.w=white.h=1;white.rgba.assign(4,255);probe["physical_client"]=numbers(w,h);probe["logical_screen"]=numbers(ceil(w/s),ceil(h/s));probe["scale"]=s;probe["feature_level"]=(unsigned)level;probe["shader_compiler"]=utf8(compiler);probe["blend"]="straight alpha candidate; C2-STYLE pixel gate UNKNOWN";
-    if(visible)ShowWindow(window,SW_SHOWNOACTIVATE);
+template <class T> static void release(T *&p) {
+    if (p) {
+        p->Release();
+        p = NULL;
+    }
 }
-Renderer::~Renderer(){if(context)context->ClearState();for(std::map<const Texture*,ID3D11ShaderResourceView*>::iterator i=textures.begin();i!=textures.end();++i)release(i->second);release(sampler);release(raster);release(blend);release(vertices);release(layout);release(ps);release(vs);release(target);release(swap);release(context);release(device);if(IsWindow(window))DestroyWindow(window);}
-void Renderer::begin(){float bg[]={0,0,0,1};context->OMSetRenderTargets(1,&target,NULL);context->ClearRenderTargetView(target,bg);D3D11_VIEWPORT vp={0,0,(float)width,(float)height,0,1};context->RSSetViewports(1,&vp);context->RSSetState(raster);float factors[]={1,1,1,1};context->OMSetBlendState(blend,factors,0xffffffff);context->IASetInputLayout(layout);context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);UINT stride=sizeof(Vertex),offset=0;context->IASetVertexBuffers(0,1,&vertices,&stride,&offset);context->VSSetShader(vs,NULL,0);context->PSSetShader(ps,NULL,0);context->PSSetSamplers(0,1,&sampler);}
-void Renderer::sprite(const Texture& t,const Rect& d,const Rect& src,const Color& col,const Rect& clip){if(d.w<=0||d.h<=0)return;ID3D11ShaderResourceView*& view=textures[&t];if(!view){require(t.rgba.size()==size_t(t.w)*t.h*4,"texture RGBA size");D3D11_TEXTURE2D_DESC td={0};td.Width=t.w;td.Height=t.h;td.MipLevels=td.ArraySize=1;td.Format=DXGI_FORMAT_R8G8B8A8_UNORM;td.SampleDesc.Count=1;td.Usage=D3D11_USAGE_IMMUTABLE;td.BindFlags=D3D11_BIND_SHADER_RESOURCE;D3D11_SUBRESOURCE_DATA data={&t.rgba[0],t.w*4,0};ID3D11Texture2D* resource=NULL;hr(device->CreateTexture2D(&td,&data,&resource),"texture create");HRESULT result=device->CreateShaderResourceView(resource,NULL,&view);release(resource);hr(result,"texture view");}
-    Vertex v[6];const int xs[]={0,1,0,0,1,1},ys[]={0,0,1,1,0,1};for(int i=0;i<6;++i){v[i].x=float((d.x+xs[i]*d.w)*2*scale/width-1);v[i].y=float(1-(d.y+ys[i]*d.h)*2*scale/height);v[i].u=float((src.x+xs[i]*src.w)/t.w);v[i].v=float((src.y+ys[i]*src.h)/t.h);v[i].r=(float)col.r;v[i].g=(float)col.g;v[i].b=(float)col.b;v[i].a=(float)col.a;v[i].cx=float(clip.x*scale);v[i].cy=float(clip.y*scale);v[i].cw=float((clip.x+clip.w)*scale);v[i].ch=float((clip.y+clip.h)*scale);}
-    D3D11_MAPPED_SUBRESOURCE mapped;hr(context->Map(vertices,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"map vertices");memcpy(mapped.pData,v,sizeof(v));context->Unmap(vertices,0);context->PSSetShaderResources(0,1,&view);context->Draw(6,0);
+static void hr(HRESULT code, const char *what) {
+    if (FAILED(code)) {
+        char b[80];
+        sprintf(b, "%s HRESULT %08lx", what, (unsigned long)code);
+        throw std::runtime_error(b);
+    }
 }
-void Renderer::box(const Rect& d,const Color& color,const Rect& clip){sprite(white,d,Rect(0,0,1,1),color,clip);}
-void Renderer::present(){hr(swap->Present(1,0),"present");}
-void Renderer::screenshot(const std::string& path){ID3D11Texture2D* back=NULL,*staging=NULL;hr(swap->GetBuffer(0,__uuidof(ID3D11Texture2D),(void**)&back),"capture backbuffer");D3D11_TEXTURE2D_DESC d;back->GetDesc(&d);d.Usage=D3D11_USAGE_STAGING;d.BindFlags=0;d.CPUAccessFlags=D3D11_CPU_ACCESS_READ;hr(device->CreateTexture2D(&d,NULL,&staging),"capture staging");context->CopyResource(staging,back);D3D11_MAPPED_SUBRESOURCE m;hr(context->Map(staging,0,D3D11_MAP_READ,0,&m),"capture map");Bytes pixels(size_t(width)*height*4);for(unsigned y=0;y<height;++y)memcpy(&pixels[size_t(y)*width*4],(Byte*)m.pData+size_t(y)*m.RowPitch,width*4);context->Unmap(staging,0);release(staging);release(back);savePng(path,width,height,pixels);}
-static void be32(Bytes& b,unsigned v){b.push_back(Byte(v>>24));b.push_back(Byte(v>>16));b.push_back(Byte(v>>8));b.push_back(Byte(v));}
-static unsigned crc(const Byte* p,size_t n){unsigned c=0xffffffff;for(size_t i=0;i<n;++i){c^=p[i];for(int k=0;k<8;++k)c=(c>>1)^((c&1)?0xedb88320:0);}return c^0xffffffff;}
-static void chunk(Bytes& png,const char* name,const Bytes& data){be32(png,(unsigned)data.size());size_t start=png.size();png.insert(png.end(),name,name+4);png.insert(png.end(),data.begin(),data.end());be32(png,crc(&png[start],data.size()+4));}
-void savePng(const std::string& path,unsigned w,unsigned h,const Bytes& rgba){require(rgba.size()==size_t(w)*h*4,"PNG dimensions");Bytes scan;scan.reserve(rgba.size()+h);for(unsigned y=0;y<h;++y){scan.push_back(0);scan.insert(scan.end(),rgba.begin()+size_t(y)*w*4,rgba.begin()+size_t(y+1)*w*4);}Bytes z;z.push_back(0x78);z.push_back(0x01);unsigned a=1,b=0;for(size_t p=0;p<scan.size();){unsigned n=(unsigned)std::min(size_t(65535),scan.size()-p);z.push_back(p+n==scan.size()?1:0);z.push_back(Byte(n));z.push_back(Byte(n>>8));z.push_back(Byte(~n));z.push_back(Byte((~n)>>8));z.insert(z.end(),scan.begin()+p,scan.begin()+p+n);for(unsigned i=0;i<n;++i){a=(a+scan[p+i])%65521;b=(b+a)%65521;}p+=n;}be32(z,b*65536+a);Byte sig[]={137,80,78,71,13,10,26,10};Bytes png(sig,sig+8),ihdr;be32(ihdr,w);be32(ihdr,h);ihdr.push_back(8);ihdr.push_back(6);ihdr.insert(ihdr.end(),3,0);chunk(png,"IHDR",ihdr);chunk(png,"IDAT",z);chunk(png,"IEND",Bytes());writeFile(path,png);}
+static LRESULT CALLBACK windowProc(HWND window, UINT msg, WPARAM wp, LPARAM lp) {
+    if (msg == WM_GETMINMAXINFO) {
+        MINMAXINFO *info = (MINMAXINFO *)lp;
+        info->ptMaxTrackSize.x = 16384;
+        info->ptMaxTrackSize.y = 16384;
+        return 0;
+    }
+    if (msg == WM_CLOSE) {
+        DestroyWindow(window);
+        return 0;
+    }
+    if (msg == WM_DESTROY) {
+        PostQuitMessage(0);
+        return 0;
+    }
+    return DefWindowProcW(window, msg, wp, lp);
 }
+struct Vertex {
+    float x, y, u, v, r, g, b, a, cx, cy, cw, ch;
+};
+static const char *shader =
+    "struct V {float2 p:POSITION;float2 uv:TEXCOORD0;float4 c:COLOR0;float4 clip:TEXCOORD1;};"
+    "struct P {float4 p:SV_POSITION;float2 uv:TEXCOORD0;float4 c:COLOR0;float4 clip:TEXCOORD1;};"
+    "P vertex(V v){P o;o.p=float4(v.p,0,1);o.uv=v.uv;o.c=v.c;o.clip=v.clip;return o;}"
+    "Texture2D tex:register(t0);SamplerState samp:register(s0);"
+    "float4 pixel(P p):SV_TARGET{if(any(p.p.xy<p.clip.xy)||any(p.p.xy>p.clip.zw))discard;"
+    "uint w,h;tex.GetDimensions(w,h);float2 q=clamp(p.uv*float2(w,h)-.5,0,float2(w-1,h-1));"
+    "int2 lo=int2(floor(q));float2 f=frac(q);float4 a=tex.Load(int3(lo,0));"
+    "float4 b=tex.Load(int3(min(lo+int2(1,0),int2(w-1,h-1)),0));"
+    "float4 c=tex.Load(int3(min(lo+int2(1,1),int2(w-1,h-1)),0));"
+    "float4 d=tex.Load(int3(min(lo+int2(0,1),int2(w-1,h-1)),0));"
+    "float4 weights=float4((1-f.x)*(1-f.y),f.x*(1-f.y),f.x*f.y,(1-f.x)*f.y);"
+    "float alpha=1e-9+dot(weights,float4(a.a,b.a,c.a,d.a));"
+    "float3 rgb=(a.rgb*a.a*weights.x+b.rgb*b.a*weights.y+c.rgb*c.a*weights.z+d.rgb*d.a*weights.w)/alpha;"
+    "return float4(rgb,alpha)*p.c;}";
+Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
+    : device(NULL), context(NULL), swap(NULL), target(NULL), vs(NULL), ps(NULL), layout(NULL), vertices(NULL),
+      blend(NULL), raster(NULL), sampler(NULL), window(NULL), width(w), height(h), scale(s),
+      probe(J::object()) {
+    SetProcessDPIAware();
+    WNDCLASSW wc = {0};
+    wc.lpfnWndProc = windowProc;
+    wc.hInstance = GetModuleHandleW(NULL);
+    wc.lpszClassName = L"C3OwnClient";
+    wc.hCursor = LoadCursor(NULL, IDC_ARROW);
+    RegisterClassW(&wc);
+    RECT bounds = {0, 0, (LONG)w, (LONG)h};
+    AdjustWindowRect(&bounds, WS_OVERLAPPEDWINDOW, FALSE);
+    window = CreateWindowW(wc.lpszClassName, L"C3 — own client, conditional M1 / NOT VERIFIED",
+                           WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, bounds.right - bounds.left,
+                           bounds.bottom - bounds.top, NULL, NULL, wc.hInstance, NULL);
+    require(window != NULL, "create Win32 window");
+    SetWindowPos(window, NULL, 0, 0, bounds.right - bounds.left, bounds.bottom - bounds.top,
+                 SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+    RECT actual;
+    GetClientRect(window, &actual);
+    require(actual.right == (LONG)w && actual.bottom == (LONG)h, "client pixels differ from M1 profile");
+    DXGI_SWAP_CHAIN_DESC desc = {0};
+    desc.BufferDesc.Width = w;
+    desc.BufferDesc.Height = h;
+    desc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    desc.SampleDesc.Count = 1;
+    desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+    desc.BufferCount = 1;
+    desc.OutputWindow = window;
+    desc.Windowed = TRUE;
+    desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+    D3D_FEATURE_LEVEL level;
+    D3D_FEATURE_LEVEL requested[] = {D3D_FEATURE_LEVEL_11_0};
+    HRESULT result =
+        D3D11CreateDeviceAndSwapChain(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, 0, requested, 1,
+                                      D3D11_SDK_VERSION, &desc, &swap, &device, &level, &context);
+    probe["driver"] = "hardware";
+    if (FAILED(result)) {
+        probe["hardware_hresult"] = (double)(unsigned)result;
+        result = D3D11CreateDeviceAndSwapChain(NULL, D3D_DRIVER_TYPE_WARP, NULL, 0, requested, 1,
+                                               D3D11_SDK_VERSION, &desc, &swap, &device, &level, &context);
+        probe["driver"] = "WARP";
+    }
+    hr(result, "D3D11CreateDeviceAndSwapChain");
+    ID3D11Texture2D *back = NULL;
+    hr(swap->GetBuffer(0, __uuidof(ID3D11Texture2D), (void **)&back), "backbuffer");
+    hr(device->CreateRenderTargetView(back, NULL, &target), "render target");
+    back->Release();
+    wchar_t system[MAX_PATH];
+    GetSystemDirectoryW(system, MAX_PATH);
+    std::wstring compiler = std::wstring(system) + L"\\d3dcompiler_47.dll";
+    HMODULE module = LoadLibraryW(compiler.c_str());
+    require(module != NULL, "system d3dcompiler_47.dll unavailable");
+    typedef HRESULT(WINAPI * Compile)(LPCVOID, SIZE_T, LPCSTR, const D3D10_SHADER_MACRO *, ID3D10Include *,
+                                      LPCSTR, LPCSTR, UINT, UINT, ID3D10Blob **, ID3D10Blob **);
+    Compile compile = (Compile)GetProcAddress(module, "D3DCompile");
+    require(compile != NULL, "D3DCompile export");
+    ID3D10Blob *vb = NULL, *pb = NULL, *error = NULL;
+    result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "vertex", "vs_5_0",
+                     D3DCOMPILE_ENABLE_STRICTNESS, 0, &vb, &error);
+    if (FAILED(result) && error)
+        fprintf(stderr, "%s\n", (char *)error->GetBufferPointer());
+    release(error);
+    hr(result, "vertex compile");
+    result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "pixel", "ps_5_0",
+                     D3DCOMPILE_ENABLE_STRICTNESS, 0, &pb, &error);
+    if (FAILED(result) && error)
+        fprintf(stderr, "%s\n", (char *)error->GetBufferPointer());
+    release(error);
+    hr(result, "pixel compile");
+    hr(device->CreateVertexShader(vb->GetBufferPointer(), vb->GetBufferSize(), NULL, &vs), "vertex shader");
+    hr(device->CreatePixelShader(pb->GetBufferPointer(), pb->GetBufferSize(), NULL, &ps), "pixel shader");
+    D3D11_INPUT_ELEMENT_DESC elems[] = {
+        {"POSITION", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
+        {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 8, D3D11_INPUT_PER_VERTEX_DATA, 0},
+        {"COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 16, D3D11_INPUT_PER_VERTEX_DATA, 0},
+        {"TEXCOORD", 1, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 32, D3D11_INPUT_PER_VERTEX_DATA, 0}};
+    hr(device->CreateInputLayout(elems, 4, vb->GetBufferPointer(), vb->GetBufferSize(), &layout),
+       "input layout");
+    release(vb);
+    release(pb);
+    FreeLibrary(module);
+    D3D11_BUFFER_DESC bd = {0};
+    bd.ByteWidth = 6 * sizeof(Vertex);
+    bd.Usage = D3D11_USAGE_DYNAMIC;
+    bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+    bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+    hr(device->CreateBuffer(&bd, NULL, &vertices), "vertices");
+    D3D11_BLEND_DESC bl = {0};
+    bl.RenderTarget[0].BlendEnable = TRUE;
+    bl.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
+    bl.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
+    bl.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
+    bl.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+    bl.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+    bl.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+    bl.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+    hr(device->CreateBlendState(&bl, &blend), "blend");
+    D3D11_RASTERIZER_DESC rd = {};
+    rd.FillMode = D3D11_FILL_SOLID;
+    rd.CullMode = D3D11_CULL_NONE;
+    rd.DepthClipEnable = TRUE;
+    hr(device->CreateRasterizerState(&rd, &raster), "rasterizer");
+    D3D11_SAMPLER_DESC sd = {};
+    sd.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+    sd.AddressU = sd.AddressV = sd.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
+    sd.MaxLOD = D3D11_FLOAT32_MAX;
+    hr(device->CreateSamplerState(&sd, &sampler), "sampler");
+    white.w = white.h = 1;
+    white.rgba.assign(4, 255);
+    probe["physical_client"] = numbers(w, h);
+    probe["logical_screen"] = numbers(ceil(w / s), ceil(h / s));
+    probe["scale"] = s;
+    probe["feature_level"] = (unsigned)level;
+    probe["shader_compiler"] = utf8(compiler);
+    probe["blend"] = "straight alpha candidate; C2-STYLE pixel gate UNKNOWN";
+    if (visible)
+        ShowWindow(window, SW_SHOWNOACTIVATE);
+}
+Renderer::~Renderer() {
+    if (context)
+        context->ClearState();
+    for (std::map<const Texture *, ID3D11ShaderResourceView *>::iterator i = textures.begin();
+         i != textures.end(); ++i)
+        release(i->second);
+    release(sampler);
+    release(raster);
+    release(blend);
+    release(vertices);
+    release(layout);
+    release(ps);
+    release(vs);
+    release(target);
+    release(swap);
+    release(context);
+    release(device);
+    if (IsWindow(window))
+        DestroyWindow(window);
+}
+void Renderer::begin() {
+    float bg[] = {0, 0, 0, 1};
+    context->OMSetRenderTargets(1, &target, NULL);
+    context->ClearRenderTargetView(target, bg);
+    D3D11_VIEWPORT vp = {0, 0, (float)width, (float)height, 0, 1};
+    context->RSSetViewports(1, &vp);
+    context->RSSetState(raster);
+    float factors[] = {1, 1, 1, 1};
+    context->OMSetBlendState(blend, factors, 0xffffffff);
+    context->IASetInputLayout(layout);
+    context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    UINT stride = sizeof(Vertex), offset = 0;
+    context->IASetVertexBuffers(0, 1, &vertices, &stride, &offset);
+    context->VSSetShader(vs, NULL, 0);
+    context->PSSetShader(ps, NULL, 0);
+    context->PSSetSamplers(0, 1, &sampler);
+}
+void Renderer::sprite(const Texture &t, const Rect &d, const Rect &src, const Color &col, const Rect &clip) {
+    if (d.w <= 0 || d.h <= 0)
+        return;
+    ID3D11ShaderResourceView *&view = textures[&t];
+    if (!view) {
+        require(t.rgba.size() == size_t(t.w) * t.h * 4, "texture RGBA size");
+        D3D11_TEXTURE2D_DESC td = {0};
+        td.Width = t.w;
+        td.Height = t.h;
+        td.MipLevels = td.ArraySize = 1;
+        td.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+        td.SampleDesc.Count = 1;
+        td.Usage = D3D11_USAGE_IMMUTABLE;
+        td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+        D3D11_SUBRESOURCE_DATA data = {&t.rgba[0], t.w * 4, 0};
+        ID3D11Texture2D *resource = NULL;
+        hr(device->CreateTexture2D(&td, &data, &resource), "texture create");
+        HRESULT result = device->CreateShaderResourceView(resource, NULL, &view);
+        release(resource);
+        hr(result, "texture view");
+    }
+    Vertex v[6];
+    const int xs[] = {0, 1, 0, 0, 1, 1}, ys[] = {0, 0, 1, 1, 0, 1};
+    for (int i = 0; i < 6; ++i) {
+        v[i].x = float((d.x + xs[i] * d.w) * 2 * scale / width - 1);
+        v[i].y = float(1 - (d.y + ys[i] * d.h) * 2 * scale / height);
+        v[i].u = float((src.x + xs[i] * src.w) / t.w);
+        v[i].v = float((src.y + ys[i] * src.h) / t.h);
+        v[i].r = (float)col.r;
+        v[i].g = (float)col.g;
+        v[i].b = (float)col.b;
+        v[i].a = (float)col.a;
+        v[i].cx = float(clip.x * scale);
+        v[i].cy = float(clip.y * scale);
+        v[i].cw = float((clip.x + clip.w) * scale);
+        v[i].ch = float((clip.y + clip.h) * scale);
+    }
+    D3D11_MAPPED_SUBRESOURCE mapped;
+    hr(context->Map(vertices, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped), "map vertices");
+    memcpy(mapped.pData, v, sizeof(v));
+    context->Unmap(vertices, 0);
+    context->PSSetShaderResources(0, 1, &view);
+    context->Draw(6, 0);
+}
+void Renderer::box(const Rect &d, const Color &color, const Rect &clip) {
+    sprite(white, d, Rect(0, 0, 1, 1), color, clip);
+}
+void Renderer::present() {
+    hr(swap->Present(1, 0), "present");
+}
+void Renderer::screenshot(const std::string &path) {
+    ID3D11Texture2D *back = NULL, *staging = NULL;
+    hr(swap->GetBuffer(0, __uuidof(ID3D11Texture2D), (void **)&back), "capture backbuffer");
+    D3D11_TEXTURE2D_DESC d;
+    back->GetDesc(&d);
+    d.Usage = D3D11_USAGE_STAGING;
+    d.BindFlags = 0;
+    d.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+    hr(device->CreateTexture2D(&d, NULL, &staging), "capture staging");
+    context->CopyResource(staging, back);
+    D3D11_MAPPED_SUBRESOURCE m;
+    hr(context->Map(staging, 0, D3D11_MAP_READ, 0, &m), "capture map");
+    Bytes pixels(size_t(width) * height * 4);
+    for (unsigned y = 0; y < height; ++y)
+        memcpy(&pixels[size_t(y) * width * 4], (Byte *)m.pData + size_t(y) * m.RowPitch, width * 4);
+    context->Unmap(staging, 0);
+    release(staging);
+    release(back);
+    savePng(path, width, height, pixels);
+}
+static void be32(Bytes &b, unsigned v) {
+    b.push_back(Byte(v >> 24));
+    b.push_back(Byte(v >> 16));
+    b.push_back(Byte(v >> 8));
+    b.push_back(Byte(v));
+}
+static unsigned crc(const Byte *p, size_t n) {
+    unsigned c = 0xffffffff;
+    for (size_t i = 0; i < n; ++i) {
+        c ^= p[i];
+        for (int k = 0; k < 8; ++k)
+            c = (c >> 1) ^ ((c & 1) ? 0xedb88320 : 0);
+    }
+    return c ^ 0xffffffff;
+}
+static void chunk(Bytes &png, const char *name, const Bytes &data) {
+    be32(png, (unsigned)data.size());
+    size_t start = png.size();
+    png.insert(png.end(), name, name + 4);
+    png.insert(png.end(), data.begin(), data.end());
+    be32(png, crc(&png[start], data.size() + 4));
+}
+void savePng(const std::string &path, unsigned w, unsigned h, const Bytes &rgba) {
+    require(rgba.size() == size_t(w) * h * 4, "PNG dimensions");
+    Bytes scan;
+    scan.reserve(rgba.size() + h);
+    for (unsigned y = 0; y < h; ++y) {
+        scan.push_back(0);
+        scan.insert(scan.end(), rgba.begin() + size_t(y) * w * 4, rgba.begin() + size_t(y + 1) * w * 4);
+    }
+    Bytes z;
+    z.push_back(0x78);
+    z.push_back(0x01);
+    unsigned a = 1, b = 0;
+    for (size_t p = 0; p < scan.size();) {
+        unsigned n = (unsigned)std::min(size_t(65535), scan.size() - p);
+        z.push_back(p + n == scan.size() ? 1 : 0);
+        z.push_back(Byte(n));
+        z.push_back(Byte(n >> 8));
+        z.push_back(Byte(~n));
+        z.push_back(Byte((~n) >> 8));
+        z.insert(z.end(), scan.begin() + p, scan.begin() + p + n);
+        for (unsigned i = 0; i < n; ++i) {
+            a = (a + scan[p + i]) % 65521;
+            b = (b + a) % 65521;
+        }
+        p += n;
+    }
+    be32(z, b * 65536 + a);
+    Byte sig[] = {137, 80, 78, 71, 13, 10, 26, 10};
+    Bytes png(sig, sig + 8), ihdr;
+    be32(ihdr, w);
+    be32(ihdr, h);
+    ihdr.push_back(8);
+    ihdr.push_back(6);
+    ihdr.insert(ihdr.end(), 3, 0);
+    chunk(png, "IHDR", ihdr);
+    chunk(png, "IDAT", z);
+    chunk(png, "IEND", Bytes());
+    writeFile(path, png);
+}
+} // namespace c3
