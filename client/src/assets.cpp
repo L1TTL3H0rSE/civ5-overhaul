@@ -499,6 +499,9 @@ const J *Vfs::context(const std::string &instance) const {
     return NULL;
 }
 void assetSelfTest() {
+    require(basename("game/Resource/DX9/UI.fpk::Folder/TopFrame.DDS") == "topframe.dds", "packed entry lookup key");
+    require(resolveMounted(J::array(), parseJson("[\"game/UI.fpk::Logo.dds\"]"), "Art/LOGO.dds")["path"].str()
+            == "game/UI.fpk::Logo.dds", "packed basename resolves through mount index");
     J mounts = parseJson("[{\"name\":\"high\",\"ui_priority\":251,\"entries\":[\"h/A.lua\"]},"
                          "{\"name\":\"low\",\"ui_priority\":250,\"entries\":[\"l/A.lua\"]}]");
     J roots = parseJson("[\"root/A.lua\"]");

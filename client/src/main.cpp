@@ -105,26 +105,7 @@ int main(int argc, char **argv) {
                 previous = now;
                 render.begin();
                 ui.draw(render, ui.root, Rect(0, 0, 1920, 1080));
-                if (!ui.missing.a.empty()) {
-                    Rect clip(0, 0, 1920, 1080);
-                    render.box(Rect(0, 0, 1920, 96), Color(.16, 0, 0, .94), clip);
-                    Node warning("Label");
-                    warning.font = "TwCenMT22";
-                    warning.fontStyle = "Shadow";
-                    warning.assigned = true;
-                    warning.palette[0] = Color(1, 1, 1, 1);
-                    warning.palette[1] = Color(0, 0, 0, 1);
-                    warning.text =
-                        "C3 M1 PARTIAL - unchanged Lua stopped at unsupported "
-                        "contracts[NEWLINE]UI.GetVersionInfo / UI.CheckForCommandLineInvitation: no contract "
-                        "default[NEWLINE]See m1-missing.json. This is not a 1:1 acceptance screenshot.";
-                    try {
-                        ui.calculate(&warning);
-                        ui.drawText(render, &warning, Vec(20, 12), clip, 1);
-                    } catch (const std::exception &e) {
-                        ui.issue("debug-overlay", e.what());
-                    }
-                }
+                // Preserve the real frame; complete eager diagnostics stay in JSON and exit status.
                 if (capture)
                     render.screenshot(args["--screenshot"]);
                 render.present();

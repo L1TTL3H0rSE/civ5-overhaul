@@ -37,8 +37,10 @@ std::string lower(std::string s) {
     return s;
 }
 std::string basename(const std::string &s) {
-    size_t p = s.find_last_of("/\\");
-    return lower(p == std::string::npos ? s : s.substr(p + 1));
+    size_t entry = s.find("::");
+    std::string path = entry == std::string::npos ? s : s.substr(entry + 2);
+    size_t p = path.find_last_of("/\\");
+    return lower(p == std::string::npos ? path : path.substr(p + 1));
 }
 Bytes readFile(const std::string &path) {
     FILE *f = _wfopen(wide(path).c_str(), L"rb");

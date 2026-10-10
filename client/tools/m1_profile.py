@@ -31,6 +31,8 @@ def prepare(game, mods, inputs):
                    if p.suffix.lower() == '.civ5pkg'}
     manifest = json.loads((Path(__file__).resolve().parents[1] / 'spec/m1-main-menu-assets.json').read_text())
     packed_paths = list(dict.fromkeys(r['path'].split('::')[0] for r in manifest['files'] if '::' in r['path']))
+    if not set(inputs['root_paks']).issubset(packed_paths):
+        raise ValueError('declared base FPK missing from the measured DATA inventory')
     packed = {}
     for key in packed_paths:
         path = game / key.removeprefix('game/')
@@ -39,7 +41,7 @@ def prepare(game, mods, inputs):
                        if Path(e['name']).suffix.lower() in DATA]
     root = [corpus.key(p) for p in files if p.is_relative_to(game / 'Assets/UI') and p.suffix.lower() in DATA]
     for key, entries in packed.items():
-        if '/DLC/' not in key:
+        if key in inputs['root_paks']:
             root.extend(entries)
     profile = dict(inputs, root_entries=root, mounts_in_registration_order=[], packages=[],
                    styles=['game/Assets/UI/Styles.xml'], colors=['game/Assets/UI/ColorAtlas.xml'])

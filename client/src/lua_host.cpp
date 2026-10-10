@@ -367,6 +367,11 @@ void LuaHost::initialize(Node *n) {
     }
 }
 J LuaHost::invoke(Node *n, int ref, const J &args) {
+    J trace = J::object(); trace["api"] = "Lua.callback"; trace["context"] = n->instance;
+    trace["args"] = args; trace["diagnostic"] = J(); trace["phase"] = "callback";
+    for (std::map<std::string, int>::const_iterator i = n->handlers.begin(); i != n->handlers.end(); ++i)
+        if (i->second == ref) trace["phase"] = i->first;
+    size_t index = calls.a.size(); calls.add(trace);
     Node *owner = n->isContext() ? n : n->owner;
     if (!owner)
         owner = n;
@@ -381,11 +386,14 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
             push(L, args[i]);
     }
     if (lua_pcall(L, (int)args.a.size(), 1, 0)) {
-        ui.issue("Lua.callback", lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error", n);
+        std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";
+        calls[index]["diagnostic"] = error; calls[index]["completed"] = false;
+        ui.issue("Lua.callback", error, n);
         lua_settop(L, base);
         return J();
     }
     J result = get(L, -1);
+    calls[index]["result"] = typed(L, -1); calls[index]["completed"] = true;
     lua_settop(L, base);
     return result;
 }
@@ -469,6 +477,8 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
     return matches;
 }
 void LuaHost::dispatchEvent(const std::string &name, const J &args) {
+    J trace = J::object(); trace["event"] = name; trace["args"] = args;
+    trace["call_sequence"] = (int)calls.a.size(); effects["events"].add(trace);
     std::vector<Subscription> &list = subscribers[name];
     size_t count = list.size();
     for (size_t i = 0; i < count && i < list.size(); ++i) {

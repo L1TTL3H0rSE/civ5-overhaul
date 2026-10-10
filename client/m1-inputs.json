@@ -52,6 +52,8 @@
     "MEASURE-C2B-GAME-CAPS: the two display modes and medium-leader capability are supplied synthetic inputs, not owner measurements or OptionsManager selections",
     "MEASURE-C2B-GAME-STATE: explicit absent scratch object; map previews not supplied, non-Lua requests diagnose UNKNOWN",
     "MEASURE-C2B-MOD-BROWSER: idle downloads/installation/workshop profile; local mods and scenarios are queried from a copy of the actual database",
-    "MEASURE-C2B-MOD-BROWSER: map file enumeration uses explicit map_roots and active mod Map entries; native ordering is UNKNOWN"
-  ]
+    "MEASURE-C2B-MOD-BROWSER: map file enumeration uses explicit map_roots and active mod Map entries; native ordering is UNKNOWN",
+    "MEASURE-C2B-LOAD: explicit base root_paks; expansion FPK entries belong only to their selected DLC mounts, not the Assets fallback"
+  ],
+  "root_paks": ["game/Resource/DX9/UITextures.fpk", "game/Resource/DX9/Upgrade1Textures.fpk"]
 }

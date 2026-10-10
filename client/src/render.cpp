@@ -1,5 +1,6 @@
 #include "render.h"
 #include <d3dcommon.h>
+#include <ctime>
 #define D3DCOMPILE_ENABLE_STRICTNESS (1 << 11)
 namespace c3 {
 template <class T> static void release(T *&p) {
@@ -13,6 +14,23 @@ static void hr(HRESULT code, const char *what) {
         char b[80];
         sprintf(b, "%s HRESULT %08lx", what, (unsigned long)code);
         throw std::runtime_error(b);
+    }
+}
+static void shaderMemoryGate(const char *command) {
+    for (;;) {
+        FILE *pipe = _popen("powershell -NoProfile -Command \"(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })\"", "r");
+        require(pipe != NULL, "shader memory gate could not start");
+        char buffer[256] = {0}; bool read = fgets(buffer, sizeof(buffer), pipe) != NULL;
+        int exit = _pclose(pipe); require(read && exit == 0, "shader memory gate query failed");
+        for (size_t i = 0; buffer[i]; ++i) if (buffer[i] == ',') buffer[i] = '.';
+        double free = atof(buffer); require(free > 0, "invalid free commit result");
+        J gate = J::object(); gate["command"] = command; gate["time"] = (double)time(NULL);
+        gate["free_commit_mb"] = free; gate["wait_seconds"] = free >= 6144 ? 0 : 60;
+        FILE *log = fopen("client/out/memory-gates.jsonl", "ab"); require(log != NULL, "memory gate log");
+        std::string row = gate.dump() + "\n"; fwrite(row.data(), 1, row.size(), log); fclose(log);
+        printf("MEMORY %s: %.0f MB free commit; %s\n", command, free, free >= 6144 ? "PASS" : "WAIT 60 s");
+        if (free >= 6144) return;
+        Sleep(60000);
     }
 }
 static LRESULT CALLBACK windowProc(HWND window, UINT msg, WPARAM wp, LPARAM lp) {
@@ -109,12 +127,14 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     Compile compile = (Compile)GetProcAddress(module, "D3DCompile");
     require(compile != NULL, "D3DCompile export");
     ID3D10Blob *vb = NULL, *pb = NULL, *error = NULL;
+    shaderMemoryGate("D3DCompile vertex");
     result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "vertex", "vs_5_0",
                      D3DCOMPILE_ENABLE_STRICTNESS, 0, &vb, &error);
     if (FAILED(result) && error)
         fprintf(stderr, "%s\n", (char *)error->GetBufferPointer());
     release(error);
     hr(result, "vertex compile");
+    shaderMemoryGate("D3DCompile pixel");
     result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "pixel", "ps_5_0",
                      D3DCOMPILE_ENABLE_STRICTNESS, 0, &pb, &error);
     if (FAILED(result) && error)

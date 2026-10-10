@@ -186,7 +186,8 @@ static J providerVector(Vfs &v, const std::string &family, const J &in) {
             std::string value = values[0]["value"].str(); out["version_label"] = value.substr(0, value.find(' '));
         }
     }
-    out["call_results"] = p.results; out["cursor"] = p.lua.providerState["cursor"];
+    out["call_results"] = p.results; out["provider_calls"] = p.lua.calls;
+    out["cursor"] = p.lua.providerState["cursor"];
     out["events"] = p.lua.effects["events"]; out["state_changes"] = p.lua.effects["state_changes"];
     out["backend_calls"] = p.lua.effects["backend_calls"]; out["validated_position"] = p.lua.effects["validated_position"];
     out["resolution_changes"] = p.lua.effects["resolution_changes"]; out["downloads_started"] = p.lua.effects["downloads_started"];
