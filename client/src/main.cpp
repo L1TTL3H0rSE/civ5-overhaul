@@ -1,0 +1,169 @@
+#include "tests.h"
+using namespace c3;
+int main(int argc, char **argv) {
+    try {
+        std::map<std::string, std::string> args;
+        for (int i = 1; i < argc; ++i) {
+            std::string k = argv[i];
+            require(k.substr(0, 2) == "--", "expected option");
+            args[k] = (i + 1 < argc && std::string(argv[i + 1]).substr(0, 2) != "--") ? argv[++i] : "1";
+        }
+        assetSelfTest();
+        uiSelfTest();
+        if (args.count("--self-test")) {
+            puts("PASS parser/hash/loader rejection self-checks");
+            return 0;
+        }
+        if (args.count("--vectors") || args.count("--loader-tests")) {
+            Vfs v(args["--install"], args["--mods"], "client/spec");
+            J output = args.count("--vectors") ? runVectors(v, jsonFile(args["--vectors"]))
+                                               : loaderTests(v, "client/spec");
+            puts(output.dump().c_str());
+            if (args.count("--loader-tests"))
+                for (size_t i = 0; i < output["tests"].a.size(); ++i)
+                    if (output["tests"][i]["status"].str() != "PASS")
+                        return 1;
+            return 0;
+        }
+        if (args.count("--m1")) {
+            require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
+            Vfs v(args["--install"], args["--mods"], "client/spec");
+            UI ui(v);
+            ui.loadContext("FrontEnd", NULL);
+            LuaHost lua(ui);
+            ui.initialize(ui.root);
+            lua.pump();
+            ui.layout(ui.root);
+            Renderer render(3840, 2160, 2, true);
+            bool capture = args.count("--screenshot") != 0;
+            bool running = true;
+            LARGE_INTEGER frequency, previous;
+            QueryPerformanceFrequency(&frequency);
+            QueryPerformanceCounter(&previous);
+            render.probe["clock"] = "QPC elapsed seconds; native delta units remain MEASURE-TIME";
+            render.probe["capture_input"] = "no hover/click stimulus in screenshot mode";
+            while (running) {
+                MSG msg;
+                while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) {
+                    if (msg.message == WM_QUIT) {
+                        running = false;
+                        break;
+                    }
+                    if (msg.hwnd == render.window && !capture) {
+                        if (msg.message == WM_MOUSEMOVE || msg.message == WM_LBUTTONDOWN ||
+                            msg.message == WM_LBUTTONUP) {
+                            Vec point =
+                                mousePoint(Vec((short)LOWORD(msg.lParam), (short)HIWORD(msg.lParam)), 2);
+                            Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
+                            ui.mouse(receiver, msg.message, point, Rect(0, 0, 1920, 1080));
+                        } else if (msg.message == WM_KEYDOWN || msg.message == WM_KEYUP)
+                            ui.input(ui.popups.empty() ? ui.root : ui.popups[0].first, msg.message,
+                                     (int)msg.wParam, (int)msg.lParam);
+                    }
+                    TranslateMessage(&msg);
+                    DispatchMessageW(&msg);
+                }
+                if (!running)
+                    break;
+                LARGE_INTEGER now;
+                QueryPerformanceCounter(&now);
+                ui.tick(ui.root, double(now.QuadPart - previous.QuadPart) / frequency.QuadPart);
+                previous = now;
+                render.begin();
+                ui.draw(render, ui.root, Rect(0, 0, 1920, 1080));
+                if (!ui.missing.a.empty()) {
+                    Rect clip(0, 0, 1920, 1080);
+                    render.box(Rect(0, 0, 1920, 96), Color(.16, 0, 0, .94), clip);
+                    Node warning("Label");
+                    warning.font = "TwCenMT22";
+                    warning.fontStyle = "Shadow";
+                    warning.assigned = true;
+                    warning.palette[0] = Color(1, 1, 1, 1);
+                    warning.palette[1] = Color(0, 0, 0, 1);
+                    warning.text =
+                        "C3 M1 PARTIAL - unchanged Lua stopped at unsupported "
+                        "contracts[NEWLINE]UI.GetVersionInfo / UI.CheckForCommandLineInvitation: no contract "
+                        "default[NEWLINE]See m1-missing.json. This is not a 1:1 acceptance screenshot.";
+                    try {
+                        ui.calculate(&warning);
+                        ui.drawText(render, &warning, Vec(20, 12), clip, 1);
+                    } catch (const std::exception &e) {
+                        ui.issue("debug-overlay", e.what());
+                    }
+                }
+                if (capture)
+                    render.screenshot(args["--screenshot"]);
+                render.present();
+                if (capture || lua.closeRequested)
+                    break;
+                lua.pump();
+                Sleep(16);
+            }
+            std::string tree = args.count("--dump-tree") ? args["--dump-tree"] : "client/out/m1-tree.json";
+            writeText(tree, ui.dump(ui.root).dump() + "\n");
+            ui.destroy(ui.root);
+            writeText("client/out/m1-missing.json", ui.missing.dump() + "\n");
+            writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
+            writeText("client/out/m1-lua.json", lua.executed.dump() + "\n");
+            writeText("client/out/m1-assets.json", v.reads.dump() + "\n");
+            writeText("client/out/m1-profile.json", render.probe.dump() + "\n");
+            J includes = J::array();
+            for (size_t i = 0; i < v.includeList.size(); ++i)
+                includes.add(v.includeList[i]);
+            writeText("client/out/m1-include-list.json", includes.dump() + "\n");
+            writeText("client/out/m1-unresolved-includes.json", v.unresolvedIncludes.dump() + "\n");
+            printf("M1 %s: %u diagnostics, %u Lua chunks\n",
+                   ui.missing.a.empty() ? "RENDERED / NOT VERIFIED" : "PARTIAL",
+                   (unsigned)ui.missing.a.size(), (unsigned)lua.executed.a.size());
+            return ui.missing.a.empty() ? 0 : 2;
+        }
+        if (args.count("--inspect-data")) {
+            Vfs v(args["--install"], args["--mods"], "client/spec");
+            Xml x = v.xml(args["--inspect-data"]);
+            J result = J::object();
+            result["tag"] = x.tag;
+            result["children"] = J::array();
+            for (size_t i = 0; i < x.children.size(); ++i) {
+                J c = J::object();
+                c["tag"] = x.children[i].tag;
+                for (std::map<std::string, std::string>::const_iterator a = x.children[i].attr.begin();
+                     a != x.children[i].attr.end(); ++a)
+                    c[a->first] = a->second;
+                c["children"] = (int)x.children[i].children.size();
+                result["children"].add(c);
+            }
+            puts(result.dump().c_str());
+            return 0;
+        }
+        if (args.count("--xml-tree") || args.count("--lua-init")) {
+            Vfs v(args["--install"], args["--mods"], "client/spec");
+            UI ui(v);
+            ui.loadContext("FrontEnd", NULL);
+            ui.layout(ui.root);
+            if (args.count("--lua-init")) {
+                LuaHost lua(ui);
+                ui.initialize(ui.root);
+                lua.pump();
+                writeText("client/out/lua-calls.json", lua.calls.dump() + "\n");
+                writeText("client/out/lua-execution.json", lua.executed.dump() + "\n");
+            }
+            writeText("client/out/xml-tree.json", ui.dump(ui.root).dump() + "\n");
+            writeText("client/out/xml-missing.json", ui.missing.dump() + "\n");
+            writeText("client/out/xml-assets.json", v.reads.dump() + "\n");
+            printf("XML tree built; %u issues\n", (unsigned)ui.missing.a.size());
+            return 0;
+        }
+        Renderer render(3840, 2160, 2, args.count("--visible") != 0);
+        render.begin();
+        render.box(Rect(20, 20, 120, 80), Color(0.2, 0.4, 0.6), Rect(0, 0, 1920, 1080));
+        if (args.count("--screenshot"))
+            render.screenshot(args["--screenshot"]);
+        render.present();
+        writeText("client/out/probe.json", render.probe.dump() + "\n");
+        puts(render.probe.dump().c_str());
+        return 0;
+    } catch (const std::exception &e) {
+        fprintf(stderr, "FAIL: %s\n", e.what());
+        return 1;
+    }
+}

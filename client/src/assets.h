@@ -1,0 +1,66 @@
+#pragma once
+#include "common.h"
+namespace c3 {
+struct Entry {
+    std::string name;
+    unsigned offset, size, low, high, table;
+};
+struct Fpk {
+    Bytes data;
+    std::vector<Entry> entries;
+    size_t tableEnd;
+    explicit Fpk(const std::string &path);
+    explicit Fpk(const Bytes &bytes);
+    void parse();
+    Bytes extract(const std::string &name) const;
+};
+struct Texture {
+    unsigned w, h, tile, bpp;
+    std::string format;
+    Bytes raw, rgba;
+    J header;
+    Texture() : w(0), h(0), tile(0), bpp(0) {}
+};
+Texture decodeDds(const Bytes &bytes, bool pixels = true);
+Texture reconstruct(const Texture &atlas, const Texture &index, bool zeroTransparent = false);
+struct Glyph {
+    int ch, u, v, w, h, a, b, c, ox, oy;
+    int advance() const { return a + b + c; }
+};
+struct Font {
+    Xml xml;
+    int w, h, ascent, descent, ascadj, spacing, declared;
+    std::map<unsigned, Glyph> glyphs;
+    std::map<std::string, std::string> textures;
+    std::map<std::string, std::vector<Xml>> layers;
+    explicit Font(const Bytes &bytes);
+    const Glyph &glyph(unsigned ch) const;
+    int baseline() const { return ascent - ascadj; }
+    int lineStep() const { return int((ascent + descent) * 1.2); }
+};
+class Vfs {
+    std::map<std::string, Fpk *> packages;
+    std::map<std::string, Texture *> images;
+    std::map<std::string, Font *> fonts;
+    std::map<std::string, std::vector<J>> candidates;
+    std::map<std::string, std::string> selected;
+    std::set<std::string> recorded;
+
+  public:
+    std::string install, mods, user;
+    J manifest, reads;
+    std::vector<std::string> includeList;
+    J unresolvedIncludes;
+    Vfs(const std::string &game, const std::string &mod, const std::string &spec);
+    ~Vfs();
+    std::string physical(const std::string &path) const;
+    Bytes read(const std::string &path);
+    std::string resolve(const std::string &request);
+    void refreshIncludes();
+    Texture &texture(const std::string &request);
+    Font &font(const std::string &name);
+    Xml xml(const std::string &path);
+    const J *context(const std::string &instance) const;
+};
+void assetSelfTest();
+} // namespace c3

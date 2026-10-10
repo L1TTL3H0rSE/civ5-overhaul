@@ -1,0 +1,3256 @@
+{
+  "schema": 1,
+  "task": "C3",
+  "status": "PARTIAL",
+  "recorded_utc": "2026-10-10T11:38:34.052022+00:00",
+  "branch": "codex/C3",
+  "base": "112c1b05abe684be8d2c79a8514675292ff6add9",
+  "implementation_commit": "b1683a952bfa928b33a27c0bca0b023516955331",
+  "time_budget": {
+    "hours": 6,
+    "started_local": "2026-10-10T13:54:37+03:00",
+    "stop_reason": "Contract boundaries block unchanged menu startup; no invented defaults. Remaining request sent to owner."
+  },
+  "stack": {
+    "choice": "C++ / Win32 / D3D11 / AMD64 / VC9 CRT",
+    "criterion": "Offline existing toolchain; future same process with x64 gamecore",
+    "compiler": "clang-cl 19.1.7",
+    "downloads": 0,
+    "rust_graphics_build": "NOT RUN; no need after C++ build/device probe passed",
+    "runtime_shader_compiler": "System32/d3dcompiler_47.dll",
+    "lua": "our-host Lua 5.1 DLL, copied from existing x64 output; no gamecore"
+  },
+  "build": {
+    "status": "PASS",
+    "machine": 34404,
+    "exe_sha256": "5d9ac16f88f5db00dc6fd3f8adba09fed49d1ffcc756948907f3c2509433bae7",
+    "lua_sha256": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+    "elapsed_seconds": 15.821000814437866,
+    "source_hashes": {
+      "src\\assets.cpp": "654660aec634e12580b161bae024b9fe300090b47950eb4303cbc78f8ae0c46a",
+      "src\\common.cpp": "15f6aa23d65522479aae8eaec890b48c90fd39d7a076f382239c8b2dd3965e8c",
+      "src\\loader_tests.cpp": "c7b25b36fe658ef4ad6d255996193586315714b04c750b76d3f3a73d33c6e108",
+      "src\\locale.cpp": "65c02759ce514fd5277b7f4a013ef7e7916a2cf8f71b2d4f2927a350c83fbc84",
+      "src\\lua_host.cpp": "3deec571ebe7f374c7f4df2e2259aa03ce18a53321590c7546c81b5963414ff0",
+      "src\\main.cpp": "0a4b61882a3182b7fdbbfdfd035fc19fed2665cb2272ce4d1d7d8fce18194325",
+      "src\\render.cpp": "09f400547a5dde6d8643dc28293a9a45f941a79fb24888057342f5db4aad23c6",
+      "src\\ui.cpp": "1610f808fdc33b5b1a01c7450ee54a9b8d25a083c0d61c9fb09935bd51069e7e",
+      "src\\vectors.cpp": "60d041f4da7ecace5918b691e79cfc4a042a839c386298cc2fab91f3e6bb2d06",
+      "r1_lua.dll": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+      "src\\assets.h": "845308d0dcd7ccf5beebc9f514777b78c5e07af91a74a09e1da666b4b243167a",
+      "src\\common.h": "8450f04fb92808d655b3beea26bc3aa4dab995d9c10ba836bb83193a1589f433",
+      "src\\lua_host.h": "53e7d2b92037cc393b6a10c07c25e253c66fd946906353f31e462846e8bc8bb4",
+      "src\\render.h": "60a21f5096fd768153a28227fd80956d81fa6d83930b340d083ffe0d71467ee1",
+      "src\\tests.h": "95e4e5a918349556e0a428912bb26bf1f97c0adba8b6c7efe5eef56a10a1b404",
+      "src\\ui.h": "23a5d07b4a0a4cd1c1b29c8f112da650530e491a9cf08d69210520dec490ec9f"
+    },
+    "commands": [
+      {
+        "name": "assets",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\assets.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\assets.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "common",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\common.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\common.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "loader_tests",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\loader_tests.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\loader_tests.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "locale",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\locale.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\locale.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "lua_host",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\lua_host.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\lua_host.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "main",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\main.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\main.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "render",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\render.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\render.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "ui",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\ui.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\ui.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "vectors",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O2",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNOMINMAX",
+          "/DWINVER=0x0601",
+          "/D_WIN32_WINNT=0x0601",
+          "-Wno-deprecated-declarations",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\src\\vectors.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\vectors.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "link",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "/MACHINE:x64",
+          "/SUBSYSTEM:CONSOLE",
+          "/OPT:REF",
+          "/OPT:ICF",
+          "/INCREMENTAL:NO",
+          "/NODEFAULTLIB:libcmt.lib",
+          "/NODEFAULTLIB:libcpmt.lib",
+          "/MANIFEST:EMBED",
+          "/MANIFESTINPUT:C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\client.manifest",
+          "/OUT:C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\client.exe",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+          "/LIBPATH:C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+          "msvcrt.lib",
+          "msvcprt.lib",
+          "kernel32.lib",
+          "user32.lib",
+          "gdi32.lib",
+          "advapi32.lib",
+          "ole32.lib",
+          "d3d11.lib",
+          "dxgi.lib",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\assets.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\common.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\loader_tests.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\locale.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\lua_host.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\main.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\render.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\ui.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c3\\client\\out\\vectors.obj",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-r10\\host\\out\\x64\\r1_lua.lib"
+        ],
+        "exit": 0
+      }
+    ],
+    "source_hashes_rechecked": true
+  },
+  "vectors": {
+    "PASS": 189,
+    "FAIL": 1,
+    "families": {
+      "C2-DEFAULTS": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-ENV": {
+        "PASS": 4,
+        "FAIL": 0
+      },
+      "C2-EVENT": {
+        "PASS": 7,
+        "FAIL": 0
+      },
+      "C2-INPUT": {
+        "PASS": 10,
+        "FAIL": 0
+      },
+      "C2-LAYOUT": {
+        "PASS": 18,
+        "FAIL": 0
+      },
+      "C2-LIFETIME": {
+        "PASS": 6,
+        "FAIL": 0
+      },
+      "C2-LOAD": {
+        "PASS": 12,
+        "FAIL": 0
+      },
+      "C2-LOCALE": {
+        "PASS": 18,
+        "FAIL": 0
+      },
+      "C2-POPUP": {
+        "PASS": 12,
+        "FAIL": 0
+      },
+      "C2-SCALE": {
+        "PASS": 16,
+        "FAIL": 0
+      },
+      "C2-STACK": {
+        "PASS": 14,
+        "FAIL": 0
+      },
+      "C2-STYLE": {
+        "PASS": 17,
+        "FAIL": 0
+      },
+      "C2-TEXT": {
+        "PASS": 25,
+        "FAIL": 0
+      },
+      "C2-TEXTURE": {
+        "PASS": 11,
+        "FAIL": 0
+      },
+      "C2-TIME": {
+        "PASS": 5,
+        "FAIL": 1
+      }
+    },
+    "per_vector": [
+      {
+        "id": "C2-DEFAULTS.box",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.image",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.grid",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.stack",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.button",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.grid-button",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.label",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.context",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.alpha",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.hidden-true",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.hidden-false",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.attribute-case",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.duplicate-first",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-DEFAULTS.mouseover-group",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-ENV.separate-controls",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-ENV.ordinary-global-isolation",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-ENV.library-proxy",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-ENV.handler-retains-upvalue",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.post-is-queued",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.explicit-dispatch",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.immediate",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.duplicate-add",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.remove-unique",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.append-during-dispatch",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-EVENT.system-update-constants",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.constants-mouse",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.constants-keyevents",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.constants-mouseevents",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.constants-keys",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.children-last-first",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.bubble-to-parent",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.hit-last-pixel",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.hit-right-edge",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.hit-bottom-edge",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-INPUT.callback-replacement",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.menu-grid",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.dot-size",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.top-outside",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.bottom-outside",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.left-top",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.right-bottom",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.outside-left-top",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.outside-right-bottom",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.positive-center-tie",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.negative-center-tie",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.nested-full",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.lowercase-values",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.api-offset-floor",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.api-fractional-size",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.percent-small-parent",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.percent-large-parent",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.auto-token",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LAYOUT.dot-is-delimiter",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LIFETIME.registration-no-call",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LIFETIME.initial-hidden",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LIFETIME.show-synchronous",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LIFETIME.repeat-hide",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LIFETIME.parent-hide",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LIFETIME.shutdown-parent-first",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.first",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.all-lua",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.case-sensitive",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.basename-without-extension",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.anchored-pattern",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.none",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.repeat-include",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.lookup-missing",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.vfs-slash",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.vfs-case",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.vfs-backslash",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOAD.vfs-texture",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_modding_single_player",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_multiplayer",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_mods",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_options",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_other",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_load_menu_dlc",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.txt_key_exit_button",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.repeat",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.empty",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.reorder",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.@-literal",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.number-1",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.number-2",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.number-1000",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.number--3",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.lookup-shares-conversion",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.table-argument-error",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-LOCALE.has-key-return-type",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.first",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.higher",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.lower",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.tie-new-first",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.duplicate-lower",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.duplicate-equal",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.remove-active",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.remove-inactive",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.missing-remove",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.default-priority",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.current-priority",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-POPUP.constants",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.owner",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.odd",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.one",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.one-quarter",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.one-half",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.fractional-odd",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.mouse-even",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.mouse-odd",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.mouse-negative",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.mouse-fractional",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.rect-project",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.font-tier",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.clip-equality",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.clip-outside",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.clip-max",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-SCALE.clip-past-max",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.menu-six",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.down-padding",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.right-padding",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.down-single",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.right-single",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.down-empty",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.right-empty",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.up-zero-padding",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.left-zero-padding",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.right-zero-padding",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.hidden",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.zero-width",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.zero-height",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STACK.outside",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.beige",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.black-alpha",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.dot-alpha",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.white",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.gray",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.numeric",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.missing-alpha",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.clamp-low-high",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.named-clamp-high",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.named-clamp-low",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.numeric-dot",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.branch-product",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.set-alpha-preserves-color",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.context-palette",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.button-state-constants",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.first-color-in-registry",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-STYLE.first-palette-in-registry",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.single-player",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.multiplayer",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.mods",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.options",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.other",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.dlc",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.exit",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.a",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.av-no-kerning",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.space",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.periods",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.empty",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.newline",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.three-lines",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.leading",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.missing-glyph-space",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.glyph-a-padding",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.wrap-unbroken-26",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.wrap-unbroken-25",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.truncate-av-26",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.truncate-av-25",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.truncate-aaa-28",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.truncate-aaa-27",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.truncate-aaa-39",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXT.truncate-aaa-10",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.default-crop",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.none-large",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.none-small",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.fill",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.uniform-wide",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.uniform-tall",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.cover-wide",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.cover-tall",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.separator-not-texturesize",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.atlas-source-offset",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TEXTURE.menu-nine-slice",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TIME.registration-no-tick",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TIME.driver-delta",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TIME.clear-before-tick",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TIME.parent-before-child",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TIME.hidden-child-skipped",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "C2-TIME.promotions-expired",
+        "status": "FAIL",
+        "errors": [
+          "unchanged MainMenu startup blocked by UNKNOWN external providers; promotion function NOT RUN"
+        ]
+      }
+    ],
+    "expectations_passed_to_executable": false,
+    "include_fixture_scope": "Native pattern/include execution with in-memory instrumented chunks; not the full game Lua bodies",
+    "scope": "Finite 190-vector conformance only, not whole UI/client equivalence"
+  },
+  "loaders": {
+    "summary": {
+      "dds-header": {
+        "PASS": 117
+      },
+      "fpk-entry": {
+        "PASS": 441
+      },
+      "fpk-package": {
+        "PASS": 147
+      },
+      "ggxml": {
+        "PASS": 12
+      },
+      "tile-pair-C1-zero-transparent": {
+        "PASS": 11
+      }
+    },
+    "total_checks": 728,
+    "dds_pixel_decode_counts": {
+      "PASS": 104,
+      "UNSUPPORTED": 13
+    },
+    "unsupported_pixels": [
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/AmericanWashingtonTextures.fpk::placeholder_washington_screenshot_diff.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/AmericanWashingtonTextures.fpk::washington_accessories_diff.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/AmericanWashingtonTextures.fpk::washington_accessories_norm.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::hdr_sunlight_a_envi.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::hdr_sunlight_d_envi.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::ldr_sunlight_diff.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::minimapice.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::test_catherine_reflection_cubemap.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::test_catherine_reflection_cubemap_1.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/MiscTextures.fpk::test_catherine_reflection_cubemap_2.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/UITextures.fpk::atlas_body_diff.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/UnitsTextures.fpk::u_english_longbowman_env.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      },
+      {
+        "kind": "dds-header",
+        "name": "game/Resource/DX9/WonderTextures.fpk::default_cubelight.dds",
+        "pixel_decode": "UNSUPPORTED",
+        "pixel_limit": "UNKNOWN DDS/FIC pixel interpretation; no success fallback",
+        "status": "PASS"
+      }
+    ],
+    "C1_tile_zero_convention": "zero-transparent digest mode; runtime uses C2 ordinary tile-zero sampling",
+    "synthetic_native_self_checks": "PASS",
+    "source_read_only": true
+  },
+  "m1": {
+    "status": "PARTIAL",
+    "process_exit": 2,
+    "profile": {
+      "blend": "straight alpha candidate; C2-STYLE pixel gate UNKNOWN",
+      "capture_input": "no hover/click stimulus in screenshot mode",
+      "clock": "QPC elapsed seconds; native delta units remain MEASURE-TIME",
+      "driver": "hardware",
+      "feature_level": 45056,
+      "logical_screen": [
+        1920,
+        1080
+      ],
+      "physical_client": [
+        3840,
+        2160
+      ],
+      "scale": 2,
+      "shader_compiler": "C:\\WINDOWS\\system32\\d3dcompiler_47.dll"
+    },
+    "screenshot_description": "Installed industrial/smokestack background fills viewport; red diagnostic band with owner bitmap font. MainMenu remains hidden; no menu buttons or Civ5 logo visible. Not a 1:1 main-menu acceptance result.",
+    "png_validation": "PASS signature, every chunk CRC, 3840x2160 RGBA8, zlib data and every row length/filter",
+    "visual_inspection": "Performed on actual saved PNG",
+    "reference_comparison": "NOT RUN; reserved for later authorized Astra/owner capture",
+    "conditional_sources": "C2 M1 named candidate profile, not observed native mount precedence",
+    "assets_read": [
+      {
+        "bytes": 2133,
+        "path": "game/Assets/UI/ColorAtlas.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "f5796603d1d904a711765c48750ea5e10380b36bd17f36cb5cb3658017ae8561"
+      },
+      {
+        "bytes": 182,
+        "path": "game/Assets/DLC/Expansion2/UI/ColorAtlas_Expansion2.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "b7da4c046a1c5f246e57863e7fd75d27cc27506e638143b8de9bcff573f8ea7b"
+      },
+      {
+        "bytes": 54465,
+        "path": "game/Assets/UI/Styles.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "99294277279db2462fbf15dee401905351b80dc4dd5ecb151c0b4db1770d4374"
+      },
+      {
+        "bytes": 10478,
+        "path": "game/Assets/DLC/Expansion/UI/Styles_Expansion1.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "0b415c193b759217b302b6544f186fee82b9868830b036ec30d4b6499e561038"
+      },
+      {
+        "bytes": 610,
+        "path": "game/Assets/DLC/Expansion2/UI/Styles_Expansion2.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "e3f22aed79e910d5d11d3fe1eedde4897e8fdb52c09d72b07e56a26f3115050e"
+      },
+      {
+        "bytes": 53531648,
+        "path": "user/cache/Localization-Merged.db",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+      },
+      {
+        "bytes": 806,
+        "path": "game/Assets/UI/FrontEnd/FrontEnd.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "2d00c329b4a0a8f4fd8aeb11beb760a21d24b2d172cc74d8d269e5002d5f49d6"
+      },
+      {
+        "bytes": 3015,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/LegalScreen.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "f1f6731695736ec6f2eae45d61d41c6d8c47f59089e7abbeed3358aec2e5b79c"
+      },
+      {
+        "bytes": 23234,
+        "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b"
+      },
+      {
+        "bytes": 23558,
+        "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16"
+      },
+      {
+        "bytes": 12928,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6bbedbae42552bb76ac1a5f583b3e70016f3262726be5ffd767d3fde1f606138"
+      },
+      {
+        "bytes": 23601,
+        "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "cc34055436e177b365a51aba2616e9cfe7b8127a2c3f5b24fa55f47daa711b36"
+      },
+      {
+        "bytes": 23438,
+        "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04"
+      },
+      {
+        "bytes": 32235,
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6b8ad454df80453f6400df40a9e71a8965389498519c0ef49e05ebbc9aa0b8e8"
+      },
+      {
+        "bytes": 23468,
+        "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT18.ggxml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "8bcd4627341b7a06c49097cf7711fcc56c83f980861f10be18034a3515425429"
+      },
+      {
+        "bytes": 23673,
+        "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT24.ggxml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "637041b2ed571fe70fc45681fc148385b5eaebe76166a69cfd4287197d5f0a59"
+      },
+      {
+        "bytes": 9016,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/SinglePlayer.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "d51aebc589bc6fb82e041633fe300e2bf4405ee60f55ae7af3014c2a5c98e026"
+      },
+      {
+        "bytes": 10950,
+        "path": "game/Assets/UI/FrontEnd/LoadMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "53da17679b16d34cdcbf161bbfce60e05d90019b8f6a7d2ad0a1a3794bd8c738"
+      },
+      {
+        "bytes": 5642,
+        "path": "game/Assets/UI/FrontEnd/LoadTutorial.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "4274d1ed6d7752e941030c7456822bf5ee28e7e7cd55ce6a7cd0dc27d8fe5352"
+      },
+      {
+        "bytes": 10288,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "220403de6edb281012ca6b4aa7740207f42bd8234703c781092727b0a82b28b0"
+      },
+      {
+        "bytes": 3025,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "aaa4b0cf1e44abcb5f0722530ef4711131737cd1ddd57848cca42c0a7116b893"
+      },
+      {
+        "bytes": 3267,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "b441d5d192bbdd95331884846012a88e284d086dfcd3ccdac948c16df7b80f5b"
+      },
+      {
+        "bytes": 3322,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "42261555d57df9413798057420cdf7a4f4dd925b7c32ab84090412ceb554c746"
+      },
+      {
+        "bytes": 2745,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "dab601aadfc31308e651e119d18ecd05aa9aa719762bd0157746908918988b7e"
+      },
+      {
+        "bytes": 3280,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "9cbfc130cb564eb929c244804f80c2012cf8ce52d46f32e1340a5ecabc2b4979"
+      },
+      {
+        "bytes": 7282,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "7931286febf58efde69e714ac866a3b59f7057bedf7499fb97483499f09fd820"
+      },
+      {
+        "bytes": 4245,
+        "path": "game/Assets/UI/FrontEnd/ScenariosMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "0bc0b14d7aadc7ae5559042f5e279c62722f48e07f6b90fb4d74389ab326a94b"
+      },
+      {
+        "bytes": 8665,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Multiplayer/MultiplayerSelect.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "18ae250b02de95e644f70bd9c16add2231619a6562a8ea8fdd9e90086952f0d2"
+      },
+      {
+        "bytes": 2996,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/EULA.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "7293521e2f948de434ab7c0bd72032158171b4130379236a5203d0862ec4eff6"
+      },
+      {
+        "bytes": 2362,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "b41cd6b797bd35572a8836cacded979be586ed8a7dcd7260c4d4d4d7b2eeadab"
+      },
+      {
+        "bytes": 12257,
+        "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "2f94789ec66b2ca99792c1f8a44c6db1cc5fb515189e0684ab7ffc995e2c669e"
+      },
+      {
+        "bytes": 5583,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6cd146e32493f24ce9d071a4ef122fdf94e2ac2bddc93ac108242e1b6c402f75"
+      },
+      {
+        "bytes": 6994,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsSinglePlayer.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "449a4c1bd3fa427523cef6a692daa4d7717732f73d59a36cd4f135a2b3aec858"
+      },
+      {
+        "bytes": 4512,
+        "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "782aea137ae65ae548eeb0cdc1f5f86e69340920c6ca92aeda37435cee98e7d4"
+      },
+      {
+        "bytes": 8025,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/Modding/ModsMultiplayer.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "816559ffa367299089a85bc9f39d901b3776e32d20ce0c2b1540bd4e77b58633"
+      },
+      {
+        "bytes": 8403,
+        "path": "game/Assets/DLC/Expansion/UI/FrontEnd/OtherMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "601b370801420a128b26b4f4d5a8745e0b9541c03a5cd205093f90e57ae924dd"
+      },
+      {
+        "bytes": 1087,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "0a93cb47bf674bcbe835e9b088ef1d9711f6a44f00356af639baa8fd16e88548"
+      },
+      {
+        "bytes": 4242,
+        "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "1ae3366fdf7075a9f5ac19e0480a914de35c485183abd2a2cd08c89d40ab809d"
+      },
+      {
+        "bytes": 261,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "bca3dd564fed2a534cba728fbc719589a776472a095a07e773f39f44b0d9bed5"
+      },
+      {
+        "bytes": 670,
+        "path": "game/Assets/UI/FrontEnd/FrontEndPopup.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "d54871c50144eeb648bdd50e481572c0ebf22349076f46ee5714924b517be6fb"
+      },
+      {
+        "bytes": 1510,
+        "path": "game/Assets/UI/FrontEnd/ExitConfirm.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6d9794963c43a2df9de43974c219fb35d9423071ec1b98c8c2a24b696d09fe32"
+      },
+      {
+        "bytes": 988,
+        "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.xml",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "70b2ae1b63b959e5bc8910d792ac77168cbd66085a438e0a5a2a914f15f7c448"
+      },
+      {
+        "bytes": 215,
+        "path": "game/Assets/UI/FrontEnd/LegalScreen.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "3e7a73b338efba1eb7ee3a81bf1421fc3c8211560516317035dc61a9d7c19b36"
+      },
+      {
+        "bytes": 72731,
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "62f6b84f0caba160fb28bfc9a07cc9fd4b7762469250deb35e97fd3a8e163f23"
+      },
+      {
+        "bytes": 25300,
+        "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413"
+      },
+      {
+        "bytes": 8183,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "bytes": 817,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "bytes": 2914,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "bytes": 8040,
+        "path": "game/Assets/UI/FrontEnd/LoadTutorial.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "f168557edaf2df2ca9f609670be196a336e8edd462e36b1db4ebb7de20bc062d"
+      },
+      {
+        "bytes": 5065,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a"
+      },
+      {
+        "bytes": 7707,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "bytes": 2873,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e"
+      },
+      {
+        "bytes": 2455,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15"
+      },
+      {
+        "bytes": 11069,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6"
+      },
+      {
+        "bytes": 5729,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc"
+      },
+      {
+        "bytes": 10100,
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0"
+      },
+      {
+        "bytes": 16011,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125"
+      },
+      {
+        "bytes": 8021,
+        "path": "game/Assets/UI/FrontEnd/ScenariosMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "0560e4ab738c2f6b47b5a5c26f1fd1168ce110a74b20479fed4be25dcac9500f"
+      },
+      {
+        "bytes": 6331,
+        "path": "game/Assets/UI/FrontEnd/SinglePlayer.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "dec1ef86cfb0b4e414a3f28538ed96a224ef09b2632575c3062f04ec7232eacc"
+      },
+      {
+        "bytes": 6668,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "f05d14c8a8b2cdc8ab8b44edaa351b31dec19a55f27833472626e713233afbb1"
+      },
+      {
+        "bytes": 1808,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+      },
+      {
+        "bytes": 28907,
+        "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6eed4610fe9a270f65007af814299f46d1c2f0f910b7f3c42cebc21c40f7b81e"
+      },
+      {
+        "bytes": 4960,
+        "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "5f3790a2c9552ac926efc0f1db8ef5f74764c25c5036f92ed01c3b85c8d4ffa6"
+      },
+      {
+        "bytes": 2802,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsSinglePlayer.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "34f526d2ea3922cbb6ce9484e8fc7edd173a12ab2131e0c75cf7e27663d4dc47"
+      },
+      {
+        "bytes": 4384,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "3b0de3ff79ff82f13b69acd291fbac9132baa24b8187f656c18fa8a01bbb0e91"
+      },
+      {
+        "bytes": 3125,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "ab0670053aff5aad8931f0fe390c5fb4a69b0074e43f1f8becf384d63f657195"
+      },
+      {
+        "bytes": 2598,
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "c7c8f6c3766785b36071d85256fd0d53455819f25c03b5f674b743c55c3eae97"
+      },
+      {
+        "bytes": 1637,
+        "path": "game/Assets/DLC/UI_bc1/FrontEnd/EULA.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "6f1fe08efd250dcd86581fe167114fbea1add348a016b8f5952fce1d52110d9a"
+      },
+      {
+        "bytes": 3265,
+        "path": "game/Assets/UI/FrontEnd/OtherMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "85fa949346966b5ef29e7b7c5972f2ae612e19802463f4fda6d5b7b95f1b53f6"
+      },
+      {
+        "bytes": 8321,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "c58fa3d011040aedb7d794895cd01ddc1faeac2cb1db39e5d8cf8c958d4108cd"
+      },
+      {
+        "bytes": 4238,
+        "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "0c576f9b7f9af57cdeac898afe9d996eef40890bc15c218c8feb7b9a291498bb"
+      },
+      {
+        "bytes": 565,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "20a83188b1f607256ae7e431e10ce5447d8b0db1b92420e5c03542914c96fdfc"
+      },
+      {
+        "bytes": 9170,
+        "path": "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "ba20efc79f50b7ceeecc4a1fc6c2531ecfd64eaa06bd1dce7c0eec96b0251bc5"
+      },
+      {
+        "bytes": 991,
+        "path": "game/Assets/UI/FrontEnd/FrontEndPopup.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "b1c918b053dede609dc698b2de63ae954f2b1905b29c43b5bd5f77c617dd5231"
+      },
+      {
+        "bytes": 1929,
+        "path": "game/Assets/UI/FrontEnd/ExitConfirm.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "7682db382ff5e1dc104165ba1d8a787d8e64e75fb1e550f223f2bb40ef08a5ae"
+      },
+      {
+        "bytes": 2153,
+        "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "554dc9efcdce6aa2cb1214d50e8bc4af5087e448ead4f660923056819127a769"
+      },
+      {
+        "bytes": 917,
+        "path": "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f"
+      },
+      {
+        "bytes": 1152128,
+        "path": "game/Resource/DX9/Expansion2UITextures.fpk::civilzationvatlas.dds",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "fb139d18f02169b40ac5b3270f703aec62e076da6cd51b22f444f71b09991dd7"
+      },
+      {
+        "bytes": 173184,
+        "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Shadow.dds",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "ee9cfa03ab9ff46b3cab538de39090e1e800519c8a1bc54000c20f7fddf0ee42"
+      },
+      {
+        "bytes": 32896,
+        "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Shadow-index.dds",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "9a5ebb99b7a1f6ffc14267f6e601f7298411e503dc7744620d2f07365abee305"
+      },
+      {
+        "bytes": 118464,
+        "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base.dds",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "71c9d715a38ae81cb6a5313c43fca39299063b4bdcf3b72dc21c408cb52229dc"
+      },
+      {
+        "bytes": 32896,
+        "path": "game/Assets/DLC/UI_4K/Fonts/TwCenMT22Base-index.dds",
+        "selection": "conditional C2 M1 profile; native mount winner NOT VERIFIED",
+        "sha256": "bc8037b495e99ee52111d74ca0111d8db7b7f4bc1fac4e12f25c77ce58be18ec"
+      }
+    ],
+    "include_list": [
+      "game/Assets/DLC/UI_bc1/Core/CityStateStatusHelper.lua",
+      "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+      "game/Assets/UI/FrontEnd/Modding/CustomMod.lua",
+      "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+      "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+      "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua",
+      "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+      "game/Assets/DLC/UI_bc1/FrontEnd/EULA.lua",
+      "game/Assets/UI/FrontEnd/ExitConfirm.lua",
+      "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+      "game/Assets/UI/FrontEnd/FrontEndPopup.lua",
+      "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+      "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+      "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua",
+      "game/Assets/UI/InstanceManager.lua",
+      "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.lua",
+      "game/Assets/UI/FrontEnd/LegalScreen.lua",
+      "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "game/Assets/UI/FrontEnd/LoadTutorial.lua",
+      "game/Assets/UI/FrontEnd/MainMenu.lua",
+      "game/Assets/Gameplay/Lua/MapUtilities.lua",
+      "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua",
+      "game/Assets/UI/FrontEnd/Modding/ModsMenu.lua",
+      "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua",
+      "game/Assets/UI/FrontEnd/Modding/ModsSinglePlayer.lua",
+      "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+      "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+      "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+      "game/Assets/UI/FrontEnd/OtherMenu.lua",
+      "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+      "game/Assets/UI/FrontEnd/PremiumContentMenu.lua",
+      "game/Assets/UI/FrontEnd/ScenariosMenu.lua",
+      "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+      "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+      "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+      "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+      "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+      "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+      "game/Assets/UI/FrontEnd/SinglePlayer.lua",
+      "game/Assets/UI/SupportFunctions.lua",
+      "game/Assets/DLC/UI_bc1/ToolTips/UniqueBonuses.lua"
+    ],
+    "unresolved_include_candidates": [],
+    "lua_chunks_attempted": 95,
+    "lua_chunks_completed": 30,
+    "paired_contexts_attempted": 45,
+    "include_chunks_attempted": 50,
+    "lua_execution": [
+      {
+        "completed": true,
+        "context": "FrontEnd/LegalScreen",
+        "path": "game/Assets/UI/FrontEnd/LegalScreen.lua",
+        "sha256": "3e7a73b338efba1eb7ee3a81bf1421fc3c8211560516317035dc61a9d7c19b36"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "sha256": "62f6b84f0caba160fb28bfc9a07cc9fd4b7762469250deb35e97fd3a8e163f23"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+        "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial",
+        "path": "game/Assets/UI/FrontEnd/LoadTutorial.lua",
+        "sha256": "f168557edaf2df2ca9f609670be196a336e8edd462e36b1db4ebb7de20bc062d"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SetCivNames",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen",
+        "path": "game/Assets/UI/FrontEnd/ScenariosMenu.lua",
+        "sha256": "0560e4ab738c2f6b47b5a5c26f1fd1168ce110a74b20479fed4be25dcac9500f"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/SinglePlayerScreen",
+        "path": "game/Assets/UI/FrontEnd/SinglePlayer.lua",
+        "sha256": "dec1ef86cfb0b4e414a3f28538ed96a224ef09b2632575c3062f04ec7232eacc"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/MultiplayerSelectScreen",
+        "include": true,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/MultiplayerSelectScreen",
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua",
+        "sha256": "f05d14c8a8b2cdc8ab8b44edaa351b31dec19a55f27833472626e713233afbb1"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+        "path": "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua",
+        "sha256": "6eed4610fe9a270f65007af814299f46d1c2f0f910b7f3c42cebc21c40f7b81e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SetCivNames",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+        "sha256": "2fd31481d1612302bace5043e65d7a07a17e1ca46b0bcd07de2e39b59f650603"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua",
+        "sha256": "5920b61c916ad213b3383d72995b85804cc82c3bcacf8e3c820c5711bf44793a"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua",
+        "sha256": "724a9bd17a55a70731d1c760159b42dc4789002aac2924bf5e0990bc3bd2bc6e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua",
+        "sha256": "c657f6b89e2d0aefe1b845944c590db195df1b4f5704ff6e57fcca14a2c76a15"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua",
+        "sha256": "c85f57bbd78c56e1a077996c1302a95c06a4e03a22f3f417885dd80f038e8eb6"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua",
+        "sha256": "6d87e77d35f7b8dbc8dcb904912538cd47290c3a7872fd93dc60357a63aaa3dc"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SetCivNames",
+        "path": "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "sha256": "ff60729fbde5421bd24c14cf50c9c23af46d29c2e1fabce8a73975f847c393b0"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+        "path": "game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua",
+        "sha256": "79a84831d5e5aecc5ae72915363aee8be885cb6bba97d07a7dc2a9b484d43125"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+        "path": "game/Assets/UI/FrontEnd/Modding/CustomMod.lua",
+        "sha256": "5f3790a2c9552ac926efc0f1db8ef5f74764c25c5036f92ed01c3b85c8d4ffa6"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+        "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "include": true,
+        "path": "game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+        "sha256": "13fbd917eb58c230cbadb978ff0e2d4e30c70bebd13a401ef08fac675237a827"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+        "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsSinglePlayer.lua",
+        "sha256": "34f526d2ea3922cbb6ce9484e8fc7edd173a12ab2131e0c75cf7e27663d4dc47"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua",
+        "sha256": "3b0de3ff79ff82f13b69acd291fbac9132baa24b8187f656c18fa8a01bbb0e91"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsMenu.lua",
+        "sha256": "ab0670053aff5aad8931f0fe390c5fb4a69b0074e43f1f8becf384d63f657195"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser",
+        "path": "game/Assets/UI/FrontEnd/Modding/ModsBrowser.lua",
+        "sha256": "c7c8f6c3766785b36071d85256fd0d53455819f25c03b5f674b743c55c3eae97"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/ModsEULAScreen",
+        "path": "game/Assets/DLC/UI_bc1/FrontEnd/EULA.lua",
+        "sha256": "6f1fe08efd250dcd86581fe167114fbea1add348a016b8f5952fce1d52110d9a"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/Other",
+        "path": "game/Assets/UI/FrontEnd/OtherMenu.lua",
+        "sha256": "85fa949346966b5ef29e7b7c5972f2ae612e19802463f4fda6d5b7b95f1b53f6"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/JoinScreen",
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/JoiningRoom.lua",
+        "sha256": "c58fa3d011040aedb7d794895cd01ddc1faeac2cb1db39e5d8cf8c958d4108cd"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/PremiumContentScreen",
+        "include": true,
+        "path": "game/Assets/UI/InstanceManager.lua",
+        "sha256": "b5439abfd50c170f411972e9c9b60e8ecd7be8a13851cfc28c7c02d7bb781a1e"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu/PremiumContentScreen",
+        "path": "game/Assets/UI/FrontEnd/PremiumContentMenu.lua",
+        "sha256": "0c576f9b7f9af57cdeac898afe9d996eef40890bc15c218c8feb7b9a291498bb"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu/DedicatedServerScreen",
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua",
+        "sha256": "20a83188b1f607256ae7e431e10ce5447d8b0db1b92420e5c03542914c96fdfc"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/MainMenu",
+        "include": true,
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua",
+        "sha256": "f94e8ff71b7872885262f376c222c9770062994b1a8132c32a49d7a4c14254db"
+      },
+      {
+        "completed": false,
+        "context": "FrontEnd/MainMenu",
+        "path": "game/Assets/UI/FrontEnd/MainMenu.lua",
+        "sha256": "ba20efc79f50b7ceeecc4a1fc6c2531ecfd64eaa06bd1dce7c0eec96b0251bc5"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/FrontEndPopup",
+        "path": "game/Assets/UI/FrontEnd/FrontEndPopup.lua",
+        "sha256": "b1c918b053dede609dc698b2de63ae954f2b1905b29c43b5bd5f77c617dd5231"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/ExitConfirm",
+        "path": "game/Assets/UI/FrontEnd/ExitConfirm.lua",
+        "sha256": "7682db382ff5e1dc104165ba1d8a787d8e64e75fb1e550f223f2bb40ef08a5ae"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd/ContentSwitch",
+        "path": "game/Assets/DLC/VPUI/FrontEnd/ContentSwitch.lua",
+        "sha256": "554dc9efcdce6aa2cb1214d50e8bc4af5087e448ead4f660923056819127a769"
+      },
+      {
+        "completed": true,
+        "context": "FrontEnd",
+        "path": "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua",
+        "sha256": "55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f"
+      }
+    ],
+    "api_calls_recorded": 181,
+    "missing_diagnostic_entries": 575,
+    "distinct_missing_api_labels": 27,
+    "missing_api_list": [
+      {
+        "api": "ButtonData",
+        "occurrences": 18,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "CheckBox",
+        "occurrences": 56,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "ContentManager.GetAllPackageIDs",
+        "occurrences": 1,
+        "contexts": [
+          "FrontEnd/MainMenu/PremiumContentScreen"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "Control.RegisterCheckHandler",
+        "occurrences": 1,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel"
+        ],
+        "reasons": [
+          "UNKNOWN/unsupported control method RegisterCheckHandler"
+        ]
+      },
+      {
+        "api": "Control.SetText",
+        "occurrences": 2,
+        "contexts": [
+          "FrontEnd/ContentSwitch",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial"
+        ],
+        "reasons": [
+          "UNKNOWN inline font color/icon markup",
+          "UNKNOWN word-boundary wrapping beyond C2's unbroken-word contract"
+        ]
+      },
+      {
+        "api": "DownButton",
+        "occurrences": 44,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/PremiumContentScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "EditBox",
+        "occurrences": 31,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SetCivNames"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "InstanceData",
+        "occurrences": 18,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "Locale/XML.String",
+        "occurrences": 52,
+        "contexts": [
+          "FrontEnd/ContentSwitch",
+          "FrontEnd/ExitConfirm",
+          "FrontEnd/LegalScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+          "FrontEnd/MainMenu/MultiplayerSelectScreen",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial"
+        ],
+        "reasons": [
+          "UNKNOWN word-boundary wrapping beyond C2's unbroken-word contract",
+          "localization argument missing"
+        ]
+      },
+      {
+        "api": "Lua.callback",
+        "occurrences": 6,
+        "contexts": [
+          "FrontEnd",
+          "FrontEnd/ContentSwitch",
+          "FrontEnd/MainMenu/DedicatedServerScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/MultiplayerSelectScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen"
+        ],
+        "reasons": [
+          "...Assets/UI/FrontEnd/Multiplayer/MultiplayerSelect.lua:154: UNKNOWN provider member Network.IsConnectedToSteam",
+          "...e/Assets/UI/FrontEnd/Multiplayer/DedicatedServer.lua:5: UNKNOWN provider member Matchmaking.IsLaunchingGame",
+          "UNKNOWN inline font color/icon markup",
+          "game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua:10: UNKNOWN provider member UI.CheckForCommandLineInvitation",
+          "game/Assets/UI/FrontEnd/Modding/ModsMultiplayer.lua:87: UNKNOWN provider member Network.IsConnectedToSteam",
+          "game/Assets/UI/FrontEnd/SinglePlayer.lua:94: UNKNOWN provider member Modding.GetInstalledFiraxisScenarios"
+        ]
+      },
+      {
+        "api": "Lua.execute",
+        "occurrences": 65,
+        "contexts": [
+          "FrontEnd/MainMenu",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/PremiumContentScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SetCivNames",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial"
+        ],
+        "reasons": [
+          "@game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua: game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua:44: UNKNOWN provider member Modding.OpenUserData",
+          "@game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua: game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua:7: UNKNOWN provider member MapModData.UI_bc1",
+          "@game/Assets/DLC/UI_bc1/Core/IconSupport.lua: include execution failed game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+          "@game/Assets/DLC/UI_bc1/GameSetup/GameSetupScreen.lua: include execution failed game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+          "@game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua: include execution failed game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+          "@game/Assets/DLC/UI_bc1/GameSetup/SelectCivilization.lua: include execution failed game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua",
+          "@game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.lua: include execution failed game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+          "@game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.lua: include execution failed game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+          "@game/Assets/UI/FrontEnd/GameSetup/SelectMapSize.lua: include execution failed game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+          "@game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua: include execution failed game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+          "@game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua: game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua:174: bad argument #1 to 'RegisterCallback' (number expected, got function)",
+          "@game/Assets/UI/FrontEnd/LoadMenu.lua: include execution failed game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+          "@game/Assets/UI/FrontEnd/LoadTutorial.lua: UNKNOWN word-boundary wrapping beyond C2's unbroken-word contract",
+          "@game/Assets/UI/FrontEnd/MainMenu.lua: game/Assets/UI/FrontEnd/MainMenu.lua:14: UNKNOWN provider member UI.GetVersionInfo",
+          "@game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua: UNKNOWN/unsupported control method RegisterCheckHandler",
+          "@game/Assets/UI/FrontEnd/PremiumContentMenu.lua: game/Assets/UI/FrontEnd/PremiumContentMenu.lua:58: UNKNOWN provider member ContentManager.GetAllPackageIDs"
+        ]
+      },
+      {
+        "api": "MapModData.UI_bc1",
+        "occurrences": 20,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "Matchmaking.IsLaunchingGame",
+        "occurrences": 1,
+        "contexts": [
+          "FrontEnd/MainMenu/DedicatedServerScreen"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "Modding.GetInstalledFiraxisScenarios",
+        "occurrences": 1,
+        "contexts": [
+          "FrontEnd/MainMenu/SinglePlayerScreen"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "Modding.OpenUserData",
+        "occurrences": 2,
+        "contexts": [
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "Network.IsConnectedToSteam",
+        "occurrences": 2,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/MultiplayerSelectScreen"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "PullDown",
+        "occurrences": 18,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "ScrollAnim",
+        "occurrences": 4,
+        "contexts": [
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "ScrollBar",
+        "occurrences": 48,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/PremiumContentScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "ScrollPanelData",
+        "occurrences": 18,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "Shuttle",
+        "occurrences": 57,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/PremiumContentScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "Slider",
+        "occurrences": 9,
+        "contexts": [
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "StackData",
+        "occurrences": 18,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "UI.CheckForCommandLineInvitation",
+        "occurrences": 1,
+        "contexts": [
+          "FrontEnd"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "UI.GetVersionInfo",
+        "occurrences": 1,
+        "contexts": [
+          "FrontEnd/MainMenu"
+        ],
+        "reasons": [
+          "UNKNOWN provider member: contract has no default"
+        ]
+      },
+      {
+        "api": "UpButton",
+        "occurrences": 44,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/OptionsMenu_FrontEnd",
+          "FrontEnd/MainMenu/PremiumContentScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "P1 control semantics absent; structural handle only"
+        ]
+      },
+      {
+        "api": "include",
+        "occurrences": 37,
+        "contexts": [
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize",
+          "FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType",
+          "FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen"
+        ],
+        "reasons": [
+          "include execution failed game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+          "include execution failed game/Assets/DLC/UI_bc1/Core/IconSupport.lua",
+          "include execution failed game/Assets/DLC/UI_bc1/GameSetup/PopulateUniques.lua"
+        ]
+      }
+    ],
+    "absent_gamecore_calls": [],
+    "absent_gamecore_coverage": "NOT RUN beyond earlier provider failures; an empty reached-call list is not a complete M3 inventory",
+    "failed_contexts_uninitialized": 28
+  },
+  "verification": {
+    "python_unittests": "36 PASS (existing C0/C1 plus runner comparison)",
+    "C2_schema_and_references": "15 families / 190 vectors PASS, separate from behavior",
+    "C2_schema_self_test": "15 synthetic families / 14 rejections PASS",
+    "review": "Ponytail self-review only; no independent acceptance",
+    "failed_Lua_lifecycle_self_test": "PASS: no success flag, no automatic retry or show/update/shutdown callbacks; cleanup runs",
+    "interactive_main_menu_hover_click": "NOT RUN: unchanged MainMenu startup fails and its buttons remain hidden; C2-INPUT vectors tested separately",
+    "reference_capture": "NOT RUN; Astra/owner later under M1 contract",
+    "git_scope_and_size": "PASS codex/C3 from 112c1b0, new files <=1 MiB, generated outputs ignored; protected tracked files unchanged"
+  },
+  "role_boundary": {
+    "status": "COMPLIED",
+    "role": "IMPLEMENTER 14a",
+    "analyst_artifacts_read": false,
+    "Firaxis_exe_or_dll_opened_inspected_or_disassembled": false,
+    "game_or_engine_launched": false,
+    "env_file_read": false,
+    "game_data_access": "Only our C++ VFS/FPK/DDS/ggxml/XML/Lua/readonly SQLite loaders; existing unit tests use synthetic inputs",
+    "protected_inputs_modified": false,
+    "downloads": false,
+    "push_or_merge": false,
+    "outside_worktree_write": "Only explicitly requested civ5/host/work/pipeline/C3/impl-status.md"
+  },
+  "limits": [
+    "M1 not achieved: unchanged Lua fails at UI.GetVersionInfo and UI.CheckForCommandLineInvitation without contract defaults.",
+    "Instance factory, P1 controls, EUI MapModData identity and external provider behavior remain unresolved; hidden startup errors retained.",
+    "13 DDS samples have recognized headers but unresolved pixel interpretation; no whole-format pixel conformance claim.",
+    "Native mount order, blending/gamma/layers, raster edges, full text markup/wrapping, animation phase, focus/capture and reentrant lifecycle remain C2 measurement gates.",
+    "No gamecore, engine scenarios, original-client screenshot or pixel comparison run."
+  ],
+  "commits_before_documentation": [
+    "355031187c7705cc9fdda04aefedd35af0eed363 feat(client): build offline x64 D3D11 renderer and owned asset loaders",
+    "b9e8c2fc4def7149be550d0e53322fa3061edc3a feat(client): implement contract UI geometry lifecycle styles and localization",
+    "b769cc853eca43896b096e35f70b675f41cd2de3 feat(client): host unchanged Lua with isolated contexts and explicit absent providers",
+    "b4449003d91459cb84bfa4cf0d7e001bc233b234 test(client): execute 190 contract vectors and native C1 loader checks",
+    "b1683a952bfa928b33a27c0bca0b023516955331 feat(client): capture conditional M1 with explicit Lua failures and source traces"
+  ],
+  "artifacts": {
+    "client/out/build.json": {
+      "bytes": 9865,
+      "sha256": "9c5e817e767066ba4489afd4f2a434db17c1d7ec8ab8f4097bcf2b3c376a4471",
+      "ignored": true
+    },
+    "client/out/client.exe": {
+      "bytes": 978944,
+      "sha256": "5d9ac16f88f5db00dc6fd3f8adba09fed49d1ffcc756948907f3c2509433bae7",
+      "ignored": true
+    },
+    "client/out/r1_lua.dll": {
+      "bytes": 126464,
+      "sha256": "7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444",
+      "ignored": true
+    },
+    "client/out/m1.png": {
+      "bytes": 33182358,
+      "sha256": "d354d7855ba81eafaddfd6c873a134c52700f41093374cba071d5224f5065a9b",
+      "ignored": true
+    },
+    "client/out/m1-tree.json": {
+      "bytes": 921266,
+      "sha256": "ea1a2e6d969b3dfb6af48f9f29203d19c1d0d594efce298ac1e3ed8c6412bd61",
+      "ignored": true
+    },
+    "client/out/m1-missing.json": {
+      "bytes": 117562,
+      "sha256": "29dd4eca68f364df499f200179c532d2de7870d0751a7e7a8f0cec26bfec6a4d",
+      "ignored": true
+    },
+    "client/out/m1-calls.json": {
+      "bytes": 28894,
+      "sha256": "5394aa7583a52ffd391fca1e7c186736c210ee54d43f2ec12c29d2d94c2d2704",
+      "ignored": true
+    },
+    "client/out/m1-lua.json": {
+      "bytes": 23765,
+      "sha256": "b5f5eec94841eeb215cb60c00a1808ca524bf6c0371b06f7f2c0ae4d81c0d296",
+      "ignored": true
+    },
+    "client/out/m1-assets.json": {
+      "bytes": 18287,
+      "sha256": "a55214ee9e50d1476a120b40fb11cf3ea1956596509c874cc35b6de3e7a31502",
+      "ignored": true
+    },
+    "client/out/m1-profile.json": {
+      "bytes": 370,
+      "sha256": "f759d98f13a3cee77964255d4d19346d211e0974e4470b9308ea4866c7fe4f53",
+      "ignored": true
+    },
+    "client/out/m1-include-list.json": {
+      "bytes": 2073,
+      "sha256": "0e61ece4981131c64c96b90836de1d5c73e6f95b23d84ef145db7fa49319949b",
+      "ignored": true
+    },
+    "client/out/m1-unresolved-includes.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "ignored": true
+    },
+    "client/out/loader-results.json": {
+      "bytes": 96703,
+      "sha256": "7a6a02c8b70931657e7599b8fabdf07e97b9214efb8e4d73feb9bc2c4f4581b5",
+      "ignored": true
+    },
+    "client/out/vectors/summary.json": {
+      "bytes": 19994,
+      "sha256": "578df70afd307e767e1518cff17a8c029cd0a6aaca2eb17ae706fc969175eb20",
+      "ignored": true
+    },
+    "client/out/vectors-final.log": {
+      "bytes": 6843,
+      "sha256": "9561a73f9727deecb0216b2df2ce168f53212719ad908762d00a26761ab48180",
+      "ignored": true
+    }
+  }
+}
