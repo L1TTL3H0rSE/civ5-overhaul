@@ -68,6 +68,7 @@ struct Node {
     double value, gutter, wheelSteps, scrollThreshold;
     Vec internal, translation, popupPadding;
     TextRun run;
+    J renderObservation;
     explicit Node(const std::string &tag);
     ~Node();
     bool isContext() const { return type == "Context" || type == "LuaContext"; }

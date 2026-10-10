@@ -1,3 +1,207 @@
+# C3d
+
+**STATUS: PARTIAL. P2: FAIL. Closed pixel discrepancies: 0/9.** The baseline
+and all nine measured steps retain 577881 pixels over 2/255, max 255 and RGB
+RMSE 24.274441. Six label offsets remain -24 physical pixels; Exit remains -8.
+All ten own triplets are stable and byte-identical to A4c. No pixel correction
+is claimed: the supplied geometry/texture rules already produce the observed
+own rectangles, while the required replacement clipping/source/raster rules
+are either UNKNOWN or contradict the current calculated landmark.
+
+The implementation adds actual draw/layout observations and a fixed-region
+comparison entry point. It does not alter placement, clips, source selection,
+shader, blending, providers or vector expectations. Nine separate local
+discrepancy commits document the concrete questions in
+[c3d-open-questions.md](../client/spec/c3d-open-questions.md).
+
+## Execution and conformance
+
+Each discrepancy received an offline gated rebuild, all 390 vectors, three
+own P2 frames, A4 comparison and all 45 unchanged A4c region measurements.
+Every full run is **387 PASS / 3 FAIL**, exactly matching baseline result/error
+rows. The existing failures are the three C2-GAMECORE-exposure color cases;
+they remain C2d scope. Own native loader checks: **728 PASS**.
+Pixel decoding separately reports **104 PASS / 13 UNSUPPORTED**;
+UNSUPPORTED is not PASS. Loader results and targeted check outputs are in the
+[evidence](../stand/evidence/c3d-m1-pixels.json). Independent Pillow/NumPy
+verification checks all 450 region calculations and ten raw diff images;
+this is an arithmetic cross-check, not independent/native acceptance.
+
+Baseline profile generation encountered the known live Debug/Core DATA drift.
+The existing loader read immutable hash-identified C3c copies into this
+worktree's `client/out/data`. No source copy, fixture, contract or vector was
+rewritten. The regenerated C3c runtime profile remains a named fixture;
+owner provider/source parity is NOT VERIFIED.
+
+Memory gate: **200 checks, 0 waits**, minimum
+admitted free commit **8678.484 MB**; threshold 6144 MB
+before every compiler/linker and existing runtime shader compile. No extra
+screenshot gate and no process kills. Full gate log hash is in evidence.
+An early ignored orchestration script used a relative executable path that
+Windows CreateProcess rejected before capture; it was corrected to an
+absolute own-client path and resumed after the already successful build and
+vectors. No failed capture was treated as a frame or test PASS.
+
+## Contract findings
+
+| Discrepancy | Contract checked | Result / analyst requirement |
+|---|---|---|
+| A4c-06 | C2-LAYOUT-04/07, STACK-01/04/05, TEXT-01/02 | Calculated P2 stack y=364 and baseline 15 match; reconcile native final geometry/caption anchoring. |
+| A4c-07 | C2-LAYOUT-04/07, TEXT-01/02 | Exit y=709 follows bottom offset 60; native caption/rect needed independently. |
+| A4c-05 | C2-DEFAULTS-05, LAYOUT-03/04, STYLE-07, SCALE-09 | Six loaded visible 300x1 Images have zero area inside incoming clips. Clip inheritance is unspecified. |
+| A4c-01 | C2-LAYOUT-04, STYLE-07, SCALE-08/09, LIFETIME-04 | Parent clip removes 198 physical top rows and 28 columns per side; native outside-child clipping needed. |
+| A4c-02 | C2-TEXTURE-02/03/08, LOAD-10/13-15/19 | 464x32 crop of 512x32 is contracted; native source/skin/clip/blend remain unverified. |
+| A4c-03 | C2-LAYOUT-04, STYLE-07, TEXTURE-03/08 | Parent clip removes 30 bottom rows and 28 columns per side; other composited differences remain unresolved. |
+| A4c-04 | C2-TEXTURE-03/04/05/08 | Actual 80-pixel grid borders match; side Images crop 82x396 from 98x394. Need native source/extent/address policy. |
+| A4c-08 | C2-SCALE-07/08, STYLE-09, TEXTURE-02/08 | Logo source/destination are complete and unclipped; final sampler/raster/blend pipeline UNKNOWN. |
+| A4c-09 | C2-TEXTURE-03/08, SCALE-08 | P2 crop is 1920x1061.658842, not default 1920x1080. Need DXT1/sampler/output rounding. |
+
+The separator cause is established in our implementation: nonzero visible
+Images and loaded pixels reach draw submission, but the incoming button clip
+rejects their entire quad. The top and bottom ornaments are similarly
+truncated by the grid clip. This establishes our behavior, not which native
+clip rule should replace it. Outside anchoring, Hidden and NoClip are distinct
+properties. No screenshot-driven override was introduced.
+
+## Before / after per discrepancy and label offsets
+
+| Discrepancy / region | Physical x,y,w,h | Before max / RMSE / px>2 | After max / RMSE / px>2 |
+|---|---|---|---|
+| A4c-01 topframe.dds | [1406, 422, 1024, 256] | 235 / 68.345082 / 114806 | 235 / 68.345082 / 114806 |
+| A4c-01 topframe.above_grid | [1406, 422, 1024, 198] | 229 / 53.393587 / 59146 | 229 / 53.393587 / 59146 |
+| A4c-02 topframe_MainMenu_Detail.dds | [1408, 640, 928, 64] | 235 / 96.264747 / 57136 | 235 / 96.264747 / 57136 |
+| A4c-03 bottomframe.dds | [1406, 1402, 1024, 256] | 255 / 67.070684 / 139273 | 255 / 67.070684 / 139273 |
+| A4c-04 WindowTrimLeft.dds | [1470, 710, 164, 792] | 255 / 66.214482 / 99543 | 255 / 66.214482 / 99543 |
+| A4c-04 WindowTrimRight.dds | [2204, 710, 164, 792] | 254 / 66.378083 / 97439 | 254 / 66.378083 / 97439 |
+| A4c-04 frame | [1434, 620, 968, 1008] | 255 / 65.455030 / 439313 | 255 / 65.455030 / 439313 |
+| A4c-05 separator-1.reference-position | [1618, 840, 600, 2] | 240 / 170.862037 / 1100 | 240 / 170.862037 / 1100 |
+| A4c-05 separator-2.reference-position | [1618, 930, 600, 2] | 239 / 168.788526 / 1100 | 239 / 168.788526 / 1100 |
+| A4c-05 separator-3.reference-position | [1618, 1020, 600, 2] | 238 / 168.254840 / 1100 | 238 / 168.254840 / 1100 |
+| A4c-05 separator-4.reference-position | [1618, 1110, 600, 2] | 240 / 164.695691 / 1097 | 240 / 164.695691 / 1097 |
+| A4c-05 separator-5.reference-position | [1618, 1200, 600, 2] | 241 / 166.289091 / 1100 | 241 / 166.289091 / 1100 |
+| A4c-05 separator-6.reference-position | [1618, 1424, 600, 2] | 238 / 160.803955 / 1128 | 238 / 160.803955 / 1128 |
+| A4c-06 SinglePlayerButton | [1598, 728, 640, 90] | 253 / 78.859715 / 15186 | 253 / 78.859715 / 15186 |
+| A4c-06 MultiplayerButton | [1598, 818, 640, 90] | 252 / 65.254510 / 9490 | 252 / 65.254510 / 9490 |
+| A4c-06 ModsButton | [1598, 908, 640, 90] | 251 / 49.716205 / 6135 | 251 / 49.716205 / 6135 |
+| A4c-06 OptionsButton | [1598, 998, 640, 90] | 251 / 55.094607 / 7696 | 251 / 55.094607 / 7696 |
+| A4c-06 OtherButton | [1598, 1088, 640, 90] | 245 / 48.315992 / 6605 | 245 / 48.315992 / 6605 |
+| A4c-06 ExpansionRulesSwitch | [1598, 1178, 640, 90] | 251 / 40.007582 / 4699 | 251 / 40.007582 / 4699 |
+| A4c-07 ExitButton | [1598, 1418, 640, 90] | 248 / 61.078290 / 11856 | 248 / 61.078290 / 11856 |
+| A4c-08 logo | [2574, 0, 1260, 400] | 103 / 7.495231 / 78863 | 103 / 7.495231 / 78863 |
+| A4c-09 background.left | [0, 0, 1400, 2120] | 3 / 0.610804 / 2 | 3 / 0.610804 / 2 |
+
+| Label | Own minus reference x,y,w,h |
+|---|---|
+| SinglePlayerButton.label | [0, -24, 0, 0] |
+| MultiplayerButton.label | [0, -24, 0, 0] |
+| ModsButton.label | [0, -24, 0, 0] |
+| OptionsButton.label | [0, -24, 0, 0] |
+| OtherButton.label | [0, -24, 0, 0] |
+| ExpansionRulesSwitch.label | [0, -24, 0, 0] |
+| ExitButton.label | [0, -8, 0, 0] |
+| VersionNumber.label | [0, 0, 0, 0] |
+
+## Full fixed-region table
+
+RGB byte units 0..255, RMSE across three channels. Regions overlap; the whole
+background region is the composed viewport. Diagnostic ink unions and label
+thresholds are not native logical/hit rectangles or glyph-layer coverage.
+Font-AA rim **NOT APPLIED**. No masks, registration shifts, blur or resampling
+entered any metric. Version alone has max 2 / zero violations; this does not
+establish M1 PASS.
+
+| Region | Physical x,y,w,h | Before max / RMSE / px>2 | Final max / RMSE / px>2 |
+|---|---|---|---|
+| background | [0, 0, 3834, 2120] | 255 / 24.274441 / 577881 | 255 / 24.274441 / 577881 |
+| logo | [2574, 0, 1260, 400] | 103 / 7.495231 / 78863 | 103 / 7.495231 / 78863 |
+| frame | [1434, 620, 968, 1008] | 255 / 65.455030 / 439313 | 255 / 65.455030 / 439313 |
+| SinglePlayerButton | [1598, 728, 640, 90] | 253 / 78.859715 / 15186 | 253 / 78.859715 / 15186 |
+| SinglePlayerButton.label | [1598, 728, 640, 90] | 253 / 78.859715 / 15186 | 253 / 78.859715 / 15186 |
+| MultiplayerButton | [1598, 818, 640, 90] | 252 / 65.254510 / 9490 | 252 / 65.254510 / 9490 |
+| MultiplayerButton.label | [1598, 818, 640, 90] | 252 / 65.254510 / 9490 | 252 / 65.254510 / 9490 |
+| ModsButton | [1598, 908, 640, 90] | 251 / 49.716205 / 6135 | 251 / 49.716205 / 6135 |
+| ModsButton.label | [1598, 908, 640, 90] | 251 / 49.716205 / 6135 | 251 / 49.716205 / 6135 |
+| OptionsButton | [1598, 998, 640, 90] | 251 / 55.094607 / 7696 | 251 / 55.094607 / 7696 |
+| OptionsButton.label | [1598, 998, 640, 90] | 251 / 55.094607 / 7696 | 251 / 55.094607 / 7696 |
+| OtherButton | [1598, 1088, 640, 90] | 245 / 48.315992 / 6605 | 245 / 48.315992 / 6605 |
+| OtherButton.label | [1598, 1088, 640, 90] | 245 / 48.315992 / 6605 | 245 / 48.315992 / 6605 |
+| ExpansionRulesSwitch | [1598, 1178, 640, 90] | 251 / 40.007582 / 4699 | 251 / 40.007582 / 4699 |
+| ExpansionRulesSwitch.label | [1598, 1178, 640, 90] | 251 / 40.007582 / 4699 | 251 / 40.007582 / 4699 |
+| ExitButton | [1598, 1418, 640, 90] | 248 / 61.078290 / 11856 | 248 / 61.078290 / 11856 |
+| ExitButton.label | [1598, 1418, 640, 90] | 248 / 61.078290 / 11856 | 248 / 61.078290 / 11856 |
+| VersionNumber.label | [1854, 2072, 128, 24] | 2 / 0.633621 / 0 | 2 / 0.633621 / 0 |
+| topframe.dds | [1406, 422, 1024, 256] | 235 / 68.345082 / 114806 | 235 / 68.345082 / 114806 |
+| bottomframe.dds | [1406, 1402, 1024, 256] | 255 / 67.070684 / 139273 | 255 / 67.070684 / 139273 |
+| topframe_MainMenu_Detail.dds | [1408, 640, 928, 64] | 235 / 96.264747 / 57136 | 235 / 96.264747 / 57136 |
+| WindowTrimLeft.dds | [1470, 710, 164, 792] | 255 / 66.214482 / 99543 | 255 / 66.214482 / 99543 |
+| WindowTrimRight.dds | [2204, 710, 164, 792] | 254 / 66.378083 / 97439 | 254 / 66.378083 / 97439 |
+| bar300x2.dds | [1618, 816, 600, 2] | 92 / 3.241527 / 8 | 92 / 3.241527 / 8 |
+| bar300x2.dds | [1618, 906, 600, 2] | 1 / 0.307318 / 0 | 1 / 0.307318 / 0 |
+| bar300x2.dds | [1618, 996, 600, 2] | 1 / 0.250555 / 0 | 1 / 0.250555 / 0 |
+| bar300x2.dds | [1618, 1086, 600, 2] | 1 / 0.328295 / 0 | 1 / 0.328295 / 0 |
+| bar300x2.dds | [1618, 1176, 600, 2] | 1 / 0.333750 / 0 | 1 / 0.333750 / 0 |
+| bar300x2.dds | [1618, 1416, 600, 2] | 195 / 19.004057 / 32 | 195 / 19.004057 / 32 |
+| background.left | [0, 0, 1400, 2120] | 3 / 0.610804 / 2 | 3 / 0.610804 / 2 |
+| topframe.above_grid | [1406, 422, 1024, 198] | 229 / 53.393587 / 59146 | 229 / 53.393587 / 59146 |
+| separator-1.reference-position | [1618, 840, 600, 2] | 240 / 170.862037 / 1100 | 240 / 170.862037 / 1100 |
+| separator-2.reference-position | [1618, 930, 600, 2] | 239 / 168.788526 / 1100 | 239 / 168.788526 / 1100 |
+| separator-3.reference-position | [1618, 1020, 600, 2] | 238 / 168.254840 / 1100 | 238 / 168.254840 / 1100 |
+| separator-4.reference-position | [1618, 1110, 600, 2] | 240 / 164.695691 / 1097 | 240 / 164.695691 / 1097 |
+| separator-5.reference-position | [1618, 1200, 600, 2] | 241 / 166.289091 / 1100 | 241 / 166.289091 / 1100 |
+| separator-6.reference-position | [1618, 1424, 600, 2] | 238 / 160.803955 / 1128 | 238 / 160.803955 / 1128 |
+| SinglePlayerButton.label.ink-union | [1786, 760, 266, 53] | 253 / 124.897929 / 6472 | 253 / 124.897929 / 6472 |
+| MultiplayerButton.label.ink-union | [1803, 851, 231, 52] | 252 / 126.944789 / 6235 | 252 / 126.944789 / 6235 |
+| ModsButton.label.ink-union | [1863, 940, 111, 53] | 251 / 126.626717 / 3260 | 251 / 126.626717 / 3260 |
+| OptionsButton.label.ink-union | [1836, 1030, 164, 53] | 251 / 121.061187 / 4757 | 251 / 121.061187 / 4757 |
+| OtherButton.label.ink-union | [1860, 1120, 116, 53] | 245 / 121.590320 / 3638 | 245 / 121.590320 / 3638 |
+| ExpansionRulesSwitch.label.ink-union | [1886, 1210, 64, 53] | 251 / 120.255053 / 1757 | 251 / 120.255053 / 1757 |
+| ExitButton.label.ink-union | [1887, 1451, 64, 35] | 245 / 123.629716 / 1419 | 245 / 123.629716 / 1419 |
+| VersionNumber.label.ink-union | [1859, 2074, 121, 22] | 2 / 0.638917 / 0 | 2 / 0.638917 / 0 |
+
+## Builds and artifacts
+
+| Step | Executable SHA256 | Vectors | Own frames |
+|---|---|---|---|
+| Baseline | `f8c65e4f1cefa6a7d439922f2ccd2efbb2b335547035464814550ca6bccfb9f5` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-06 | `a58eec583b3690d822b1e234159d9a0cd3982feb6526c79f678ed375bd31828a` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-07 | `4c03906d2ad903056409c3101a4bd49d450b02a0323abdf80d493b1b930c0473` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-05 | `862c1b0c467dd9ea9dd1194d95a361d257e2657dd3f50b752fb04be572de4eff` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-01 | `0fc4263bb1d451846925de946eda74d9719f1550b26b9fe897955b7f099b90d9` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-02 | `5b0ab5bb8bbe079c915d20f29e3eb005ecf679fa52cd0f9366c37d44b6a6f8ad` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-03 | `32d41aca7579121b3796c9b10bafe0bad6ade0c1fe1f03292afdcada273f53e6` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-04 | `9b7825ece99f843b9ba3534e53ad6792d13510c78e47093b444f47ece5005fad` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-08 | `2b8155e79120a29145ae74539f1c6c9762610fcafb94a9ee4c6fc42c524a6862` | 387 PASS / 3 FAIL | 3 STABLE |
+| A4c-09 | `5828e6993c83a9b893cd0b70264fe1f7a49dfcd0a37adddd2d38d21adc8d4de9` | 387 PASS / 3 FAIL | 3 STABLE |
+
+Full commands, build reports, input/source hashes, vector summaries, QPC
+capture times, draw dumps, shader gate readings and PNG hashes are retained
+under ignored `host/work/astra/20261010-c3d/`. The per-step report is
+`client/out/c3d-progress.md`. The labelled `diff-preview.png` amplifies RGB
+difference by four; `menu-preview.png` shows reference/own/diff menu crops.
+These resized previews are illustrative, never measurement inputs.
+
+## Boundary and remaining work
+
+**14a COMPLIED.** No host/work/analysis access; no opening, inspection or
+disassembly of CivilizationV_DX11.exe or any Firaxis DLL/EXE. No .env,
+Computer Use, original game/engine run, download, installation, fixture/pin/
+reference-bundle change, vp-src change, main/other-worktree modification,
+push or merge. Game DATA was read through our own loaders. C3c frozen DATA
+and A4b references were read-only. The sole authorized outside-worktree
+write is owner `host/work/pipeline/C3d/impl-status.md`.
+
+P2 is **measured FAIL**, with all nine discrepancies remaining. Native source,
+mount/reload/provider parity, logical/hit rectangles, captions, glyph/shadow
+coverage, clipping and final sampler/blend/raster conventions remain **NOT
+VERIFIED**. Original/native probes and interactive navigation are **NOT RUN**.
+Further pixel changes require analyst contract/vector updates or separately
+authorized native measurements. No tolerance or expected value was relaxed.
+
+Final combined implementation/Ponytail self-review only, not independent
+agent or owner acceptance. No extra rendering feature or guessed correction
+was added to force a pass.
+
+
 # A4c - P2 pixel comparison: measured FAIL
 
 **STATUS: PARTIAL; verdict: FAIL.** The requested P2 comparison is complete: three own frames and all three A4b references are stable at 3834x2120. Full composed viewport: max RGB channel difference **255**, RGB RMSE **24.274441**, **577881 / 8128080 pixels >2/255**. The all-390-PASS requirement remains unmet: launch main and A4c both return **291 PASS / 99 FAIL**, with identical per-vector results/errors; none skipped. C3c work was not read or changed.
