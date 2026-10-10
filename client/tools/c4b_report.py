@@ -37,6 +37,7 @@ def context_ledger(loads, tree, chunks, calls, missing):
         finished = attempt['status'] == 'CONSTRUCTED' and node.get('initialized', False) and not node.get('lua_failed', False)
         clean = finished and all(r.get('completed') for r in paired + includes + callbacks) and not issues and not failures
         result.append(dict(ordinal=attempt['ordinal'], instance=name, parent=attempt.get('parent'),
+            scope='support' if name == 'ToolTips' or name.startswith('ToolTips/') else 'in-game',
             source_status=attempt['status'], xml=attempt.get('xml'), lua=attempt.get('lua'),
             xml_sha256=attempt.get('xml_sha256'), lua_sha256=attempt.get('lua_sha256'),
             source_error=attempt.get('error'), visible=node.get('visible'), deferred=node.get('deferred', False),
@@ -52,6 +53,7 @@ def observe(directory):
     calls, missing, chunks = get('calls', []), get('missing', []), get('lua', [])
     trees = dict(children=[get('tree', {}), get('tooltip-tree', {})])
     ledger = context_ledger(get('context-loads', []), trees, chunks, calls, missing)
+    in_game = [r for r in ledger if r['scope'] == 'in-game']
     render = get('render', {})
     frames = render.get('frames', [])
     for frame in frames:
@@ -75,6 +77,8 @@ def observe(directory):
     unknown = [r for r in calls if r.get('diagnostic')]
     return dict(directory=str(directory.relative_to(REPO)), core=get('core', {}),
         contexts=dict(attempted=len(ledger), complete=sum(r['complete'] for r in ledger),
+                      in_game_attempted=len(in_game), in_game_complete=sum(r['complete'] for r in in_game),
+                      support_attempted=len(ledger)-len(in_game),
                       chunk_completed=sum(r['chunk_completed'] for r in ledger), ledger=ledger),
         chunks=dict(total=len(chunks), completed=sum(r.get('completed', False) for r in chunks)),
         calls=len(calls), unsupported_calls=len(unknown),
@@ -112,6 +116,9 @@ def main():
     gates = [json.loads(line) for line in (OUT / 'memory-gates.jsonl').read_text().splitlines()]
     admitted = [r for r in gates if not r['wait_seconds']]
     waits = [r for r in gates if r['wait_seconds']]
+    resume = read(OUT / 'm2-resume11.json', {})
+    launch_gates = [r for r in gates if not resume or
+                   r['time'] >= datetime.fromisoformat(resume['started_utc']).timestamp()]
     assert all(r['free_commit_mb'] >= 6144 for r in admitted)
     assert all(r['wait_seconds'] == 60 and r['free_commit_mb'] < 6144 for r in waits)
     preview = REPO / 'host/work/astra/20261011-c4b'
@@ -142,6 +149,9 @@ def main():
         executable=executable, build=build, deployment=read(directory / 'm2-deployment.json', []),
         previews=previews, memory_gate=dict(threshold_mb=6144, checks=len(gates), waits=waits,
             nominal_wait_seconds=sum(r['wait_seconds'] for r in waits), log=identity(OUT / 'memory-gates.jsonl')),
+        resume=resume, launch_memory_gate=dict(checks=len(launch_gates),
+            waits=sum(r['wait_seconds'] > 0 for r in launch_gates),
+            nominal_wait_seconds=sum(r['wait_seconds'] for r in launch_gates)),
         commits=subprocess.check_output(['git', 'log', '--format=%H %s', '430a84c..HEAD'], cwd=REPO, text=True).splitlines(),
         role_boundary='14a COMPLIED: no host/work/analysis, Firaxis EXE/DLL inspection, original game, x86, Computer Use, downloads, protected input changes, .env, push or merge. Installed DATA through own loaders; runtime uses only private x64 CL2 copies. External status write is the exact owner-authorized C4b path.',
         limits=['Core callback transport and selected-object/scratch-deal bridge remain absent from supplied ABI.',
@@ -159,4 +169,7 @@ if __name__ == '__main__':
     probe = context_ledger([dict(ordinal=0, instance='x', status='CONSTRUCTED')],
         dict(type='Context', instance='x', initialized=True, lua_failed=False), [], [], [dict(context='x', api='caught')])
     assert probe[0]['chunk_completed'] and not probe[0]['complete']
+    assert probe[0]['scope'] == 'in-game'
+    support = context_ledger([dict(ordinal=0, instance='ToolTips/child', status='DEFERRED')], {}, [], [], [])
+    assert support[0]['scope'] == 'support' and not support[0]['complete']
     main()
