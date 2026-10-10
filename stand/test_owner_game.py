@@ -4,9 +4,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .owner_game import load_result, journal_prefixes
-from .check_owner_game import compare
-from . import pins
+from stand.owner_game import load_result, journal_prefixes
+from stand.check_owner_game import compare
+from stand import pins
 
 
 class LoadVerdict(unittest.TestCase):
