@@ -17,3 +17,15 @@
 Normalized expected colors in vectors use values such as 200/255, never an
 assumed eight-bit framebuffer result. Logical alpha multiplication is not a
 license to choose arbitrary GPU blending or color-space behavior.
+
+## C2e addendum — primitive order and stylesheet qualification
+
+Rule 13 supersedes rule 05's unconditional **menu style choice**, while its
+ZoomButton facts remain valid. The earlier Expansion1 style and its vectors
+remain valid for an explicitly selected Expansion1 fixture.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-STYLE-12 | BINARY | UI-C2E-DRAW-ORDER | Grid and Image submit their own drawable content before ordinary children. GridButton submits its embedded grid first, its ordinary children in creation order second, and its built-in caption last. Hidden/mouse-over suppression remains rule 07. Clip dispatch follows C2-LAYOUT-10–14 at submission; it does not reorder surviving children or place all outside children in a later overlay pass. Stack's child order is its flow/declaration traversal, including outside children. |
+| C2-STYLE-13 | DATA | `game-ui:FrontEnd/MainMenu.xml`, Grid Style=Grid9Detail140; `game-ui:Styles.xml:798-808`, Grid9Detail140; `game-dlc:Expansion/UI/FrontEnd/MainMenu.xml`, Grid Style=Grid9Detail162 | The BaseGame menu selected under C2-LOAD-26 requests Grid9Detail140 from base Styles.xml, with 70×70 corners and center source (70,70,1,1). It does not request Grid9Detail162. Keep source selection and style lookup connected; loading a candidate Expansion1 stylesheet is not evidence that its grid style is used by the displayed menu. |
+| C2-STYLE-14 | UNKNOWN | MEASURE-C2E-PIPELINE | Smooth lookup returns unpremultiplied RGB after its alpha-weighted sum, but this alone does not prove the bound blend state. Static renderer state registries contain several blend/sampler alternatives; the complete menu draw-to-state binding and final render-target/presentation chain were not established here. A later GPU capture must record the logo/background draw's blend factors/operations/write mask, samplers, shader hashes, viewport/scissor, SRV/RTV formats, swapchain format and any final conversion pass. Distinguish RGB blending, destination alpha and sRGB conversion. Do not choose straight/premultiplied alpha or gamma by lowest PNG error. |
