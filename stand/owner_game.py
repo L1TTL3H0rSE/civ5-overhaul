@@ -114,6 +114,7 @@ def play(args):
         runtime=str((ROOT/'runtime/target/debug/civ5-runtime.exe').resolve()),
         db_source=str(ROOT/'host/work/modded.db'), text_source=str(ROOT/'host/work/localization.db'),
         fixture='tiny_map.lua', load=str(args.save.resolve()), timeout=86400)
+    setup.mods=str(args.mods.resolve())
     directory, command, native = prepare(setup, out)
     assert native, 'R11 requires x64'
     command += ['--profile', 'owner-game', '--state-hash-every', str(args.state_hash_every)]
@@ -215,6 +216,7 @@ def main():
     parser.add_argument('--label', default='r11-load')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--save', type=Path, help='run B1 continuation instead of the load sweep')
+    parser.add_argument('--mods',type=Path,default=ROOT/'stand/scenarios/r11_owner_mods.json')
     parser.add_argument('--turns', type=int, default=10)
     parser.add_argument('--state-hash-every', type=stand.positive_interval, default=10)
     args = parser.parse_args()

@@ -1,5 +1,13 @@
 # R11 owner-game callbacks and mandatory diplomacy
 
+The human client extracts activated mods/DLC from a copied CIV5 v8 header into a
+private registry file and passes it through the existing `--mods` loader input.
+An explicitly supplied registry must equal that header. The same registry stays
+attached to the client's subsequent v2 reloads; starting a v2 save in a new client
+requires its matching `--mods` file. No registry is inferred from installed files
+or gameplay rows. Both owner inputs have 3 mods and 13 DLC; the T146 queried Korea
+scenario GUID is absent and the existing registry correctly answers false.
+
 State4 trade offers retain a deep native scratch-deal copy until an explicit
 answer. Offered item tuples (type, duration, final turn, data1/2/3, flag, giving
 player) are recorded in `trade_offers.jsonl` and shown in the dialog. Button0

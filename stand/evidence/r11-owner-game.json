@@ -4025,6 +4025,21 @@
         "Refuse (button 0)"
       ],
       "limit": "No accept or counteroffer command; dialog declares the limitation. No game engine refusal is invented for unimplemented client commands."
+    },
+    {
+      "id": "R11-05",
+      "category": 1,
+      "dependency_category": 2,
+      "status": "FIXED",
+      "before": "stand/runs/r11-t139-d",
+      "after": "stand/runs/r11-t139-e",
+      "call": "engine.IsModActivated",
+      "query": "2968ab37-29a3-4de7-8b84-ece688231e40",
+      "cause": "Interactive save client omitted the explicit activated-mod loader input.",
+      "measurement": "Both copied owner headers agree: 3 mods, 13 DLC. The queried Korea scenario mod is absent; native registry returned false at T146 and T147 was reached.",
+      "registry": "stand/scenarios/r11_owner_mods.json",
+      "registry_sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577",
+      "tests": "19 parser/measurement/client tests PASS; native T146->T147 PASS"
     }
   ]
 }

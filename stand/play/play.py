@@ -38,6 +38,18 @@ def prepare(args, out):
         '--session-client', args.runtime, '--runs-dir', str(out / 'sessions'),
         '--observe-players', '0,1', '--observation-version', '2', '--timeout', str(args.timeout)])
     setup.experiment, setup.experiment_data = str(source), dict(exp, name='interactive', actions=[])
+    saved_registry=None
+    if args.load and Path(args.load).suffix.lower()=='.civ5save':
+        from stand.save_registry import registry
+        saved_registry=registry(args.load)
+        if not getattr(args,'mods',None):
+            args.mods=str((out/'activated-mods.json').resolve())
+            bench.write_json(Path(args.mods),saved_registry)
+    if getattr(args,'mods',None):
+        setup.mods=str(Path(args.mods).resolve())
+        if saved_registry is not None and saved_registry!=json.loads(Path(setup.mods).read_text()):
+            raise ValueError('activated registry differs from the copied save header')
+        setup.experiment_data['environment']=dict(exp['environment'],mods_sha256=stand.sha256(setup.mods))
     setup.map, setup.seed, setup.repeat = str(fixture), exp['seed'], 1
     if args.load:
         setup.scenario, setup.save, setup.map = 'load', str(Path(args.load).resolve()), None
@@ -209,6 +221,7 @@ def main(argv=None):
     parser.add_argument('--host', required=True)
     parser.add_argument('--fixture', default='tiny_map.lua')
     parser.add_argument('--load', help='load a copied .Civ5Save or matching-profile runtime save with audited player_v1 v2')
+    parser.add_argument('--mods',help='explicit activated registry; CIV5 loads require equality with the copied save header')
     parser.add_argument('--player', type=int, choices=[0], default=0)
     parser.add_argument('--dll', help='default: CvGameCore_Expansion2.dll beside host')
     parser.add_argument('--game', help='x86 dependency directory; x64 ignores it')
