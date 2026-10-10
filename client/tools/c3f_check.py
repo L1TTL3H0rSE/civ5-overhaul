@@ -39,8 +39,15 @@ def check(step, build=True, resume=False):
     directory = ROOT / step
     directory.mkdir(parents=True, exist_ok=resume)
     commands = load(directory / 'commands.json') if resume else []
+    profile_copy = directory / 'input-profile.json'
+    if not resume:
+        shutil.copy2(OUT / 'c3c-profile.json', profile_copy)
+    if profile_copy.exists():
+        assert sha(profile_copy) == sha(OUT / 'c3c-profile.json'), 'profile changed across checks'
 
     def run(name, argv, allowed=(0,)):
+        if profile_copy.exists():
+            assert sha(profile_copy) == sha(OUT / 'c3c-profile.json'), 'profile changed across checks'
         if resume and any(c['name'] == name and c['exit'] in allowed for c in commands):
             assert sha(OUT / 'client.exe') == load(directory / 'build.json')['executable_sha256']
             return
@@ -58,17 +65,17 @@ def check(step, build=True, resume=False):
         run('build', [sys.executable, 'client/build.py'])
     shutil.copy2(OUT / 'build.json', directory / 'build.json')
     run('vectors', [sys.executable, 'client/tools/run_vectors.py'], (0, 1))
-    shutil.copytree(OUT / 'vectors', directory / 'vectors')
+    shutil.copytree(OUT / 'vectors', directory / 'vectors', dirs_exist_ok=resume)
     summary = load(directory / 'vectors/summary.json')
     assert summary['PASS'] + summary['FAIL'] == 650 and len(summary['vectors']) == 650
     write(directory / 'vector-accounting.json', vector_accounting(REPO / 'client/spec/contract-vectors', directory / 'vectors', 650))
     run('self-test', [OUT / 'client.exe', '--self-test', '--profile', OUT / 'c3c-profile.json'])
-    started = time.time()
     run('capture', [OUT / 'client.exe', '--install', GAME, '--mods', MODS,
         '--profile', OUT / 'c3c-profile.json', '--physical', '3834x2120', '--m1',
         '--screenshot', directory / 'capture.png'], (0, 2))
+    started = next(c['started'] for c in reversed(commands) if c['name'] == 'capture')
     closure = directory / 'closure'
-    closure.mkdir()
+    closure.mkdir(exist_ok=resume)
     for path in OUT.glob('m1-*.json'):
         if path.stat().st_mtime >= started:
             shutil.copy2(path, closure / path.name)
