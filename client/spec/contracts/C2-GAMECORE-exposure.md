@@ -41,3 +41,12 @@ The 20 C3b Map.GetPlot diagnostics are repeated failures of one guarded
 library include under C3b's declared exposure. They are not evidence of 20
 native plot requests, and do not justify a Map.GetPlot stub. Regenerate the
 include trace after repairing the environment; later errors remain visible.
+
+
+## C2d review — three C3c color-vector failures
+
+Earlier rules and all expected values are preserved.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-GAMECORE-exposure-14 | CORPUS | `game-dlc:UI_bc1/Core/EUI_core_library.lua:2,333-345,540-556`; native-global exposure in C2-ENV-11 | Reviewed missing-civilization-color-fallback, rome-default-colors and minor-colors-swap against unchanged EUI and the native InStrategicView exposure. The component expectations are correct for the Civ5 cold menu. Keep white/black fallback, Rome's data colors and the minor primary/secondary swap. EUI selects its component-table Color branch because the global function exists; a packed numeric result exposes the missing environment provider. No expected-value correction is warranted. This is exe environment plus Lua/data behavior, not newly exposed M3 gamecore. |

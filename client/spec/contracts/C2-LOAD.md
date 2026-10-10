@@ -45,3 +45,23 @@ given eligible mounts, not an observed list of the owner's active mounts.
 C3's 37 include diagnostics are failed executions, not 37 proven precedence
 mismatches. The supplied conditional source hashes remain useful identities;
 these added rules do not convert them into a measured reference trace.
+
+
+## C2d addendum — include execution failure and next provider exposure
+
+Rules 01–19 remain unchanged; this also covers the requested runtime-side
+include addendum. There is no separate C2-RUNTIME family in the existing
+contract set. Execution/environment ownership remains C2-ENV.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-LOAD-20 | CORPUS | `game-dlc:UI_bc1/GameSetup/PopulateUniques.lua:15`; `game-dlc:UI_bc1/ToolTips/UniqueBonuses.lua:23`; `game-dlc:UI_bc1/Core/EUI_tooltips.lua:1-6`; `game-dlc:UI_bc1/Core/EUI_tooltip_library.lua:49-50`; C3c include records (context/source/hash/stage) | In the supplied C3c run both entry includes resolve and begin execution, then EUI_tooltips includes EUI_tooltip_library, which fails at the Locale.ToLower member capture. The 24 failed include records are three nested records in each of eight contexts: six setup/civilization contexts plus two LoadGameScreen contexts. This is a missing provider inside an included chunk, not evidence of a path-resolution failure or a separate include environment. |
+| C2-LOAD-21 | CORPUS | `game-dlc:UI_bc1/Core/EUI_tooltip_library.lua:17-18,49,3516-3518`; `game-dlc:UI_bc1/Core/EUI_tooltips.lua:4-6` | The failing library assigns EUI.InfoTooltipInclude before the missing-member failure; normal Lua assignments already performed are not rolled back. The exported tooltip functions are published only at the end. Do not regard the partially assigned table as proof of completed initialization, mark failed chunks successful, or add a once-only success cache. To evaluate a repaired provider set, rebuild the affected context generation and run its unchanged include chain. |
+| C2-LOAD-22 | BINARY | UI-C2D-LOAD-UI-CAPTURE | The native UI namespace registers GetHeadSelectedCity, GetNumCurrentDeals and LoadCurrentDeal as functions. Their function values can be captured without exposing Game/Players/Teams or calling gameplay. The eager EUI tooltip library captures them after ToLower/ToUpper; missing members cannot be replaced by throwing on the mere read of these established exports. Gameplay calls through those captured functions are outside this cold-menu rule. |
+| C2-LOAD-23 | CORPUS | `game-dlc:UI_bc1/Core/EUI_tooltip_library.lua:45-76`; `game-dlc:UI_bc1/Core/EUI_core_library.lua:23-39`; `game-ui:FrontEnd/GameSetup/SelectMapType.lua:197-225,310-328` | The next include frontier is the three UI captures at lines 58–60, then the unconditional UI.GetScratchDeal call at line 70 (C2-GAME-menu-12). Game-dependent calls are guarded when Game is nil. The next map-list frontier after Path is Modding.GetMapFiles and conditional UI.GetMapPreview, followed by IsNilOrWhitespace/Compare and row tooltip setters. Preserve real data and the existing map-preview/gamecore boundary; do not replace a valid map or missing provider with an empty success. |
+| C2-LOAD-24 | UNKNOWN | MEASURE-C2D-LOAD | No original-client runtime trace establishes all eight repaired chains, partial-state recovery, dynamic map-list/preview state or every later consumer branch. Later Astra should record the resolved source/hash, environment identity, provider read/call/result, include success/failure and selected database state in a fresh generation. C3e should first execute the own-client closure and report each following missing provider. Neither exercise is performed or reported as native conformance by C2d. |
+
+C3c's source/hash/stage accounting identifies **eight**, not nine, contexts
+with this include failure. The 23 incomplete eager contexts include other
+independent blockers. See the ordered C2d handoff and unresolved ledger for
+the complete accounting; diagnostic totals are not distinct missing APIs.

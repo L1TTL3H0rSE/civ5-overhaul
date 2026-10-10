@@ -1,0 +1,1133 @@
+{
+  "schema": 1,
+  "family": "C2-TOOLTIP",
+  "profile": "C2d isolated cold-menu contract fixtures; explicit data/provider state, not native runtime captures",
+  "vectors": [
+    {
+      "id": "C2-TOOLTIP.raw-string-not-visible-text",
+      "rules": [
+        "C2-TOOLTIP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-STRING"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "TXT_KEY_OPTIONS"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [
+            "TXT_KEY_OPTIONS"
+          ]
+        ],
+        "control_state": {
+          "ButtonA": {
+            "visible_text": "Visible",
+            "tooltip_eligible": true
+          }
+        },
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.strings-are-control-local",
+      "rules": [
+        "C2-TOOLTIP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-STRING"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "one"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "two"
+            ],
+            "target": "ButtonB"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonB"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            "one"
+          ],
+          [
+            "two"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.empty-clears",
+      "rules": [
+        "C2-TOOLTIP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-STRING"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "before"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              ""
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            null
+          ]
+        ],
+        "control_state": {
+          "ButtonA": {
+            "tooltip_eligible": false
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.nil-clears",
+      "rules": [
+        "C2-TOOLTIP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-STRING"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "before"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              null
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            null
+          ]
+        ],
+        "control_state": {
+          "ButtonA": {
+            "tooltip_eligible": false
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.omitted-clears",
+      "rules": [
+        "C2-TOOLTIP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-STRING"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "before"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            null
+          ]
+        ],
+        "control_state": {
+          "ButtonA": {
+            "tooltip_eligible": false
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.type-selection-does-not-create",
+      "rules": [
+        "C2-TOOLTIP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-TYPE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipType",
+            "args": [
+              "NotDeclared"
+            ],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "type_roots_created": 0,
+        "control_state": {
+          "ButtonA": {
+            "tooltip_type": "NotDeclared",
+            "tooltip_eligible": true
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.type-clear-preserves-string",
+      "rules": [
+        "C2-TOOLTIP-02",
+        "C2-TOOLTIP-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-STRING",
+        "UI-C2D-TOOLTIP-TYPE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipString",
+            "args": [
+              "retained"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipType",
+            "args": [
+              "FixtureTip"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipType",
+            "args": [
+              null
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [],
+          [
+            "retained"
+          ]
+        ],
+        "control_state": {
+          "ButtonA": {
+            "tooltip_type": null,
+            "tooltip_eligible": false
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.callback-retained-not-invoked",
+      "rules": [
+        "C2-TOOLTIP-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipCallback",
+            "args": [
+              "<tip-callback>"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "release_local_reference",
+            "args": [
+              "<tip-callback>"
+            ]
+          },
+          {
+            "call": "collectgarbage",
+            "args": [
+              "collect"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "setter_return_arity": 0,
+        "retained_callbacks": [
+          "<tip-callback>"
+        ],
+        "callbacks": [],
+        "control_state": {
+          "ButtonA": {
+            "tooltip_eligible": true
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.callback-replacement",
+      "rules": [
+        "C2-TOOLTIP-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.SetToolTipCallback",
+            "args": [
+              "<first>"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.SetToolTipCallback",
+            "args": [
+              "<second>"
+            ],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          []
+        ],
+        "control_callback": "<second>",
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.localized-storage",
+      "rules": [
+        "C2-TOOLTIP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-LOCALIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "provider_state": {
+          "active_language": "en_US",
+          "icu_data": {
+            "file": "game/Locale/icudt44l.dat",
+            "sha256": "2bdb5ffec94cfa7d36cb9bd063ca4aec867d6431ab44aae04616a5962e646fda"
+          }
+        },
+        "operations": [
+          {
+            "call": "Control.LocalizeAndSetToolTip",
+            "args": [
+              "{1_Name}",
+              "hello"
+            ],
+            "target": "ButtonA"
+          },
+          {
+            "call": "Control.GetToolTipString",
+            "args": [],
+            "target": "ButtonA"
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [
+            "hello"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.register-basic-existing-handles",
+      "rules": [
+        "C2-TOOLTIP-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-BOOTSTRAP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": false,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "TTManager.RegisterBasicControls",
+            "args": [
+              "ToolTipRoot",
+              "ToolTipStore",
+              "ToolTipText",
+              "ToolTipGrid"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "additional_controls_created": 0,
+        "basic_control_identities_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.type-allocated-at-declaration",
+      "rules": [
+        "C2-TOOLTIP-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-XML-TYPE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          },
+          "context_id": "TipOwner"
+        },
+        "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
+        "operations": [
+          {
+            "call": "initialize fixture",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "type_roots_created": 1,
+        "type_root": "TipGrid",
+        "root_parent": "ToolTipStore",
+        "root_hidden": true,
+        "owning_context": "TipOwner",
+        "get_type_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.get-type-fills-existing-table",
+      "rules": [
+        "C2-TOOLTIP-08",
+        "C2-TOOLTIP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-XML-TYPE",
+        "UI-C2D-TOOLTIP-TABLE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          },
+          "context_id": "TipOwner"
+        },
+        "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
+        "operations": [
+          {
+            "call": "TTManager.GetTypeControlTable",
+            "args": [
+              "FixtureTip",
+              "out"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "output_table_same": true,
+        "output_keys": [
+          "sentinel",
+          "TipGrid",
+          "TipLabel"
+        ],
+        "output_values": {
+          "sentinel": 7
+        },
+        "additional_controls_created": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.get-type-missing-unchanged",
+      "rules": [
+        "C2-TOOLTIP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-TABLE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          },
+          "context_id": "TipOwner"
+        },
+        "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
+        "operations": [
+          {
+            "call": "TTManager.GetTypeControlTable",
+            "args": [
+              "Missing",
+              "out"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "output_values": {
+          "sentinel": 7
+        },
+        "output_keys": [
+          "sentinel"
+        ],
+        "additional_controls_created": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.get-type-exact-case",
+      "rules": [
+        "C2-TOOLTIP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-TABLE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          },
+          "context_id": "TipOwner"
+        },
+        "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
+        "operations": [
+          {
+            "call": "TTManager.GetTypeControlTable",
+            "args": [
+              "fixturetip",
+              "out"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "output_keys": [
+          "sentinel"
+        ],
+        "additional_controls_created": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-TOOLTIP.get-type-existing-native-identities",
+      "rules": [
+        "C2-TOOLTIP-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-TOOLTIP-TABLE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectDifficulty.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "cold_target": null,
+          "basic_controls_registered": true,
+          "basic_controls": {
+            "root": "ToolTipRoot",
+            "container": "ToolTipStore",
+            "label": "ToolTipText",
+            "grid": "ToolTipGrid"
+          },
+          "controls": {
+            "ButtonA": {
+              "visible_text": "Visible"
+            },
+            "ButtonB": {}
+          },
+          "output_tables": {
+            "out1": {},
+            "out2": {}
+          },
+          "context_id": "TipOwner"
+        },
+        "xml": "<Context ID=\"TipOwner\"><ToolTipType Name=\"FixtureTip\"><Grid ID=\"TipGrid\"><Label ID=\"TipLabel\" /></Grid></ToolTipType></Context>",
+        "operations": [
+          {
+            "call": "TTManager.GetTypeControlTable",
+            "args": [
+              "FixtureTip",
+              "out1"
+            ]
+          },
+          {
+            "call": "TTManager.GetTypeControlTable",
+            "args": [
+              "FixtureTip",
+              "out2"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          []
+        ],
+        "same_native_controls_across_outputs": true,
+        "additional_controls_created": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

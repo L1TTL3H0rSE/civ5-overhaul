@@ -436,3 +436,137 @@ within the fixed tolerances. Missing reference, unavailable provider state,
 unresolved visible behavior or unexecuted vectors yields **NOT VERIFIED**;
 a measured mismatch yields **FAIL**. Do not loosen tolerances after seeing a
 failure without an explicit owner decision and a new acceptance version.
+
+
+## Ordered C3e implementation and execution handoff — C2d
+
+C2d is the fourth ANALYST contract pass under mandate 14a. C3e receives
+`client/spec` only. It adds contracts and test expectations; it does not
+provide implementation code or permission to use private analysis material.
+Reconcile concurrent C3d changes against this handoff before applying work.
+C2d used the fixed C3c checkpoint below and did not inspect or change C3d's
+implementation. Earlier ordered handoffs and unresolved acceptance gates
+remain in force where not narrowed by these appended rules.
+
+**Measured C3c input, not C2d execution:** shown MainMenu and RestoreUI both
+completed; 22/45 eager contexts completed, 21 were diagnostic-free, 96 includes
+were attempted (72 completed, 24 failed), 18,817 provider records and 123
+diagnostics were preserved. Vector outcomes were 387 PASS / 3 FAIL out of
+390. The three failures are the GAMECORE color cases reviewed below. Source:
+`stand/evidence/c3c-m1.json` and the read-only C3c diagnostics identified in
+[c2d-provenance.md](c2d-provenance.md). No original-client reference was run.
+
+Use these exact route abbreviations to account for the remaining contexts:
+
+- S = `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen`
+- M = `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen`
+- X = `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen`
+- L1 = `FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen`
+- L2 = `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen`
+
+| C3c incomplete contexts | Count | Immediate blocker | C2d rules / next dependency |
+|---|---:|---|---|
+| `FrontEnd/MainMenu/OptionsMenu_FrontEnd` | 1 | GetSupportedLanguages | LOCALE-14–16, then AUDIO-menu, LOCALE-12–13, existing OPTIONS-menu / GAME-menu capability providers |
+| S, M, X themselves and each `/SelectCivilization`; L1, L2 | 8 | Nested EUI tooltip-library include fails at ToLower | LOCALE-11, LOAD-20–24; next native UI captures and GetScratchDeal |
+| S, M, X each `/SelectGameSpeed` | 3 | BuildInstanceForControlAtIndex | INSTANCE-12–16, then TOOLTIP setters and existing stack/scroll geometry |
+| S, M, X each `/SelectDifficulty` and `/SelectMapSize` | 6 | SetToolTipString | TOOLTIP-01–11, then remaining row creation/layout |
+| S, M, X each `/SelectMapType` | 3 | Path.GetFileName | ENV-13–18, then map listing/preview, LOCALE-17/09, TOOLTIP |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel` | 1 | Locale.Compare | LOCALE-09–10; existing MOD-menu installed-mod/capability inputs |
+| `FrontEnd/MainMenu/PremiumContentScreen` | 1 | Locale.Compare | LOCALE-09–10; existing DLC rows, instance/layout rules |
+| **Total** | **23** | | All must be re-executed, including hidden contexts |
+
+The include cascade is eight context roots and 24 nested include records,
+not nine roots. The separate 28 InStrategicView diagnostics need fixing
+across their recorded environments even where they did not abort a context.
+ModsEULAScreen's Unicode diagnostic is in an already completed context; it
+must remain visible in acceptance accounting and is not a 24th failed context.
+
+Implement and verify in this order (implementation criteria, not a claimed
+native scheduling trace):
+
+1. **Preserve the declared source/profile boundary.** Start from the selected
+   C3d/C3e base and preserve original scripts, earlier contracts, source hashes,
+   fixture pins and reference gates. Explicitly choose the profile for each
+   run. C2d's current localization cache hash differs from C3c's preserved
+   snapshot; equivalent observed language rows do not authorize silently
+   replacing that snapshot. Expose capability/mode/audio readiness as declared
+   state, never fabricate a successful owner profile.
+2. **Complete environment bootstrap before loading consumers.** Provide the
+   native InStrategicView function, Path's full bounded namespace and the
+   already established UI function exports. Keep Game/Map/Players/Teams absent
+   in the cold menu. Re-run the three existing GAMECORE color vectors without
+   changing their expected components. C2-ENV-11/12 and
+   C2-GAMECORE-exposure-14 explain why the Civ5 branch is correct.
+3. **Complete locale and read-only Options audio.** Implement locale-aware
+   Compare/case, language arrays/current records, percent formatting and
+   IsNilOrWhitespace according to LOCALE's addendum. Supply the four knobs
+   through the initialized model/data contract; preserve normalized values
+   and integer IDs. Check Options' eager calls through BuildPulldowns and
+   UpdateOptionsDisplay, including the existing OPTIONS-menu and GAME-menu
+   getters. Do not invoke registered sliders, language selectors, setters or
+   SaveAudioOptions merely to finish construction.
+4. **Bootstrap tooltip support and indexed instances.** Resolve and record
+   the ToolTips support context before consumer type declarations, retain its
+   actual basic controls, populate registered type tables and store each
+   control's tooltip state. A passive string map alone omits registration,
+   hidden trees, callback lifetime and active-target refresh notification.
+   Implement indexed insertion using the receiving context's templates and
+   zero-based direct-child positions; re-run all three SelectGameSpeed routes.
+   Hover display timing can remain explicitly UNKNOWN/P1.
+5. **Rebuild affected context generations and run the real include chains.**
+   Do not resume from EUI.InfoTooltipInclude's partially assigned table or add
+   a require-style success cache. Re-run PopulateUniques / UniqueBonuses →
+   EUI_tooltips → EUI_tooltip_library with source/hash/stage records.
+   Distinguish member capture from invocation for UI.GetHeadSelectedCity,
+   UI.GetNumCurrentDeals and UI.LoadCurrentDeal. Then satisfy the actual
+   UI.GetScratchDeal call under C2-GAME-menu-12; absent-object nil is an
+   established result, an invented independent deal is not. Preserve guarded
+   gameplay branches and let unchanged Lua publish its completed functions.
+6. **Traverse the following frontier with real inputs.** SelectMapType next
+   calls Modding.GetMapFiles and conditionally UI.GetMapPreview, then text
+   checks/sorting and tooltip setters. Use C2-MOD-menu and C2-GAME-menu-10–14;
+   a .lua short circuit and a successfully read map are different results.
+   InstalledPanel/PremiumContent need their supplied mod/DLC rows, not empty
+   lists to avoid sorting. Setup/load/civilization callbacks may reach further
+   GameInfo, PreGame and unique-bonus tooltip formatting after include success.
+   Record those actual calls and preserve any new unsupported branch as such.
+7. **Run and report every known vector and the whole closure.** This handoff
+   contains 481 vectors in 27 families: all previous 390 plus 91 C2d cases.
+   Check schema/references with contract_vectors.py and then execute all of
+   them in the own client with actual outcomes. Schema PASS is not behavior
+   PASS. Re-execute all original 45 eager contexts, their includes, the shown
+   MainMenu and RestoreUI; count completed, diagnostic-free, top-level and
+   callback completion separately. Keep the native tooltip support context in
+   an additional explicit ledger rather than changing 45 into 46 invisibly.
+   Retain source identities, generations, exception stages and provider traces.
+8. **Evaluate completion and remaining native acceptance separately.** The
+   declared-profile checkpoint is 45/45 completed with all includes accounted
+   for, actual outcomes for every vector and no hidden unknown provider/error.
+   Any unsupported newly reached call makes it partial. Owner M1 still needs
+   the applicable Astra source/profile/text/reference gates below; matching
+   old screenshots or showing MainMenu does not bypass them.
+
+New native tooltip dependency candidates (not a mutation of the frozen
+399-candidate inventory; no asset bytes supplied):
+
+| Candidate | Bytes | SHA256 |
+|---|---:|---|
+| `game/Assets/UI/FrontEnd/ToolTips.lua` | 989 | `e379a0b937591a73247ee90991d0cc8b6ec780073f69fa2a3707dec077f78130` |
+| `game/Assets/UI/FrontEnd/ToolTips.xml` | 839 | `e24bf2148732436f42a0bb1b9227c4c842205fc7e556181a944643c7f03e0451` |
+
+Resolve these companions through the contracted active UI loader and record
+any replacement source/hash. Their referenced styles/fonts keep existing
+resolution rules. Do not hard-code the base files as an observed owner winner.
+AudioParams.xml, English.xml and icudt44l.dat are additional DATA dependencies
+identified in C2d provenance, not files to distribute with the handoff.
+
+**Following frontier and Astra-only boundary:** eager adjacent audio/language
+providers named by C2c are now bounded by C2d. Actual language switching
+(`LookupLanguage`, `SetCurrentLanguage`, `SetCurrentSpokenLanguage`), audio
+interaction/persistence and tooltip hover/display remain later navigation/P1.
+Original runtime observations of active language/database/mounts, audio model
+readiness, real display modes/capabilities, scratch-deal/map-preview state,
+queue timing, EULA Unicode/layout and reference pixels remain Astra-only under
+a separate authorization. The exact call sites and proposals are in
+[c2d-unresolved.md](c2d-unresolved.md). C2d did not launch either client or an
+engine and makes no new M1 acceptance claim.

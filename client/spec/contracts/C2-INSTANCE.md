@@ -22,3 +22,17 @@ output table is a separate object populated by BuildInstance/BuildEntry.
 No input callback is synthesized by construction, table population or pool
 reset. Selection behavior and CalculateInternals geometry are specified by
 C2-EDIT; scroll chrome and clipping are specified by C2-SCROLL and C2-LAYOUT.
+
+
+## C2d addendum — BuildInstanceForControlAtIndex
+
+Rules 01–11 remain unchanged. The valid indexed insertion path extends
+BuildInstanceForControl without changing template or output-table ownership.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-INSTANCE-12 | CORPUS | `game-ui:FrontEnd/GameSetup/SelectGameSpeed.lua:52-79` | SelectGameSpeed sorts GameSpeeds, iterates it with ipairs and inserts ItemInstance using i−1. It immediately uses Icon, Help, Name and Button from the caller-created table, then performs stack/scroll layout. The same eager code is reached by ordinary, modding and scenario setup. |
+| C2-INSTANCE-13 | BINARY | UI-C2D-INSTANCE-INDEX-CALL | ContextPtr:BuildInstanceForControlAtIndex(name,out,parent,index) has four explicit arguments after the receiver and returns one handle for the fresh root on success. The index is an integer child-list position; valid menu inputs are 0 through the parent's current direct-child count. This is not a one-based Lua array index or a sort key. |
+| C2-INSTANCE-14 | BINARY | UI-C2D-INSTANCE-INDEX-ORDER | Index 0 inserts before the first existing direct child. An interior index inserts before the child previously at that zero-based position, shifting subsequent children and preserving their order. Index equal to the count appends; index 0 in an empty parent creates its first child. Existing direct children count even if hidden or not created from this template. |
+| C2-INSTANCE-15 | BINARY | UI-C2D-INSTANCE-INDEX-OWNERSHIP | Indexed construction uses the receiving context's template/style/environment registry, attaches the new root under the supplied parent and fills the same supplied output table under rules 03–05. It creates fresh controls for every call, initializes them before returning and preserves unrelated output fields. It does not reorder children later by the ID/value stored on their buttons and does not call input handlers. |
+| C2-INSTANCE-16 | UNKNOWN | MEASURE-C2D-INSTANCE | Negative/out-of-range/fractional indices, malformed parent/output, construction failure and duplicate-ID edge cases are not established valid inputs. Do not infer clamping, wrapping or insertion failure behavior. Later Astra may observe the valid boundary cases with an authorized disposable context and log order/ownership/return arity; any invalid-index probe needs separate safety review rather than issuing it against the ordinary owner session. |

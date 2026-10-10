@@ -578,6 +578,712 @@
         "first_output_table_cleared": false
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-empty",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [],
+          "output_tables": {
+            "out": {}
+          },
+          "new_root_label": "new"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "Stack",
+        "direct_child_order": [
+          "new"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-prepend",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [
+            "A",
+            "B"
+          ],
+          "output_tables": {
+            "out": {}
+          },
+          "new_root_label": "new"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "Stack",
+        "direct_child_order": [
+          "new",
+          "A",
+          "B"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-middle",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [
+            "A",
+            "B",
+            "C"
+          ],
+          "output_tables": {
+            "out": {}
+          },
+          "new_root_label": "new"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "Stack",
+        "direct_child_order": [
+          "A",
+          "new",
+          "B",
+          "C"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-append",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [
+            "A",
+            "B"
+          ],
+          "output_tables": {
+            "out": {}
+          },
+          "new_root_label": "new"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              2
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "Stack",
+        "direct_child_order": [
+          "A",
+          "B",
+          "new"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-hidden-counts",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [
+            "hidden:A",
+            "B"
+          ],
+          "output_tables": {
+            "out": {}
+          },
+          "new_root_label": "new"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "Stack",
+        "direct_child_order": [
+          "hidden:A",
+          "new",
+          "B"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-anonymous-counts",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [
+            "anonymous:A",
+            "B"
+          ],
+          "output_tables": {
+            "out": {}
+          },
+          "new_root_label": "new"
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "root_parent": "Stack",
+        "direct_child_order": [
+          "anonymous:A",
+          "new",
+          "B"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-repeated-prepend",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14",
+        "C2-INSTANCE-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-ORDER",
+        "UI-C2D-INSTANCE-INDEX-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [
+            "A"
+          ],
+          "output_tables": {
+            "out1": {},
+            "out2": {}
+          },
+          "new_root_labels": [
+            "new1",
+            "new2"
+          ]
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out1",
+              "Stack",
+              0
+            ]
+          },
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out2",
+              "Stack",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "direct_child_order": [
+          "new2",
+          "new1",
+          "A"
+        ],
+        "distinct_native_roots": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-output-preserves-fields",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [],
+          "output_tables": {
+            "out": {
+              "sentinel": 7
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "return_arity": 1,
+        "output_table_same": true,
+        "output_values": {
+          "sentinel": 7
+        },
+        "output_has_controls": [
+          "Button",
+          "Icon",
+          "Help",
+          "Name"
+        ],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-receiver-template-owner",
+      "rules": [
+        "C2-INSTANCE-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "context_id": "Caller",
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "foreign_parent_context": "Other",
+          "foreign_parent": "ForeignStack",
+          "foreign_template_same_name": "<Grid ID=\"WrongRoot\" />",
+          "output_tables": {
+            "out": {}
+          }
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "ForeignStack",
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "root_parent": "ForeignStack",
+        "owning_context": "Caller",
+        "selected_template_owner": "Caller",
+        "output_has_controls": [
+          "Button",
+          "Icon",
+          "Help",
+          "Name"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-append-equivalent-parenting",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "context_id": "Caller",
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [],
+          "output_tables": {
+            "out1": {},
+            "out2": {}
+          },
+          "new_root_labels": [
+            "new1",
+            "new2"
+          ]
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControl",
+            "args": [
+              "ItemInstance",
+              "out1",
+              "Stack"
+            ]
+          },
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out2",
+              "Stack",
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "direct_child_order": [
+          "new1",
+          "new2"
+        ],
+        "same_template_structure": true,
+        "distinct_native_roots": true,
+        "owning_context": "Caller"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-immediate-child-use",
+      "rules": [
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-INSTANCE-INDEX-OWNERSHIP"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [],
+          "output_tables": {
+            "out": {}
+          }
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out",
+              "Stack",
+              0
+            ]
+          },
+          {
+            "call": "Control.SetText",
+            "args": [
+              "Name now"
+            ],
+            "target": "out.Name"
+          },
+          {
+            "call": "Control.SetVoid1",
+            "args": [
+              5
+            ],
+            "target": "out.Button"
+          }
+        ]
+      },
+      "expected": {
+        "control_state": {
+          "out.Name": {
+            "text": "Name now"
+          },
+          "out.Button": {
+            "void1": 5
+          }
+        },
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-INSTANCE.index-three-speed-rows",
+      "rules": [
+        "C2-INSTANCE-12",
+        "C2-INSTANCE-13",
+        "C2-INSTANCE-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "game-ui:FrontEnd/GameSetup/SelectGameSpeed.lua:52-79",
+        "UI-C2D-INSTANCE-INDEX-ORDER"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "fixture": {
+          "template_source": "game/Assets/UI/FrontEnd/GameSetup/SelectGameSpeed.xml",
+          "template_name": "ItemInstance",
+          "existing_direct_children": [],
+          "output_tables": {
+            "out1": {},
+            "out2": {},
+            "out3": {}
+          },
+          "new_root_labels": [
+            "quick",
+            "standard",
+            "epic"
+          ]
+        },
+        "operations": [
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out1",
+              "Stack",
+              0
+            ]
+          },
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out2",
+              "Stack",
+              1
+            ]
+          },
+          {
+            "call": "ContextPtr.BuildInstanceForControlAtIndex",
+            "args": [
+              "ItemInstance",
+              "out3",
+              "Stack",
+              2
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "direct_child_order": [
+          "quick",
+          "standard",
+          "epic"
+        ],
+        "roots_created": 3,
+        "callbacks": []
+      },
+      "confidence": "high"
     }
   ]
 }

@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "family": "C2-AUDIO-menu",
+  "profile": "C2d isolated cold-menu contract fixtures; explicit data/provider state, not native runtime captures",
+  "vectors": [
+    {
+      "id": "C2-AUDIO-menu.registered-user-knob-ids",
+      "rules": [
+        "C2-AUDIO-menu-02",
+        "C2-AUDIO-menu-03",
+        "C2-AUDIO-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-LOOKUP",
+        "UI-C2D-AUDIO-MODEL",
+        "game:Assets/Sounds/XML/AudioParams.xml SoundTypes"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": 44,
+            "Effects.Volume": 44,
+            "Speech.Volume": 44,
+            "Ambience.Volume": 45
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "USER_VOLUME_MUSIC"
+            ]
+          },
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "USER_VOLUME_SFX"
+            ]
+          },
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "USER_VOLUME_SPEECH"
+            ]
+          },
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "USER_VOLUME_AMBIENCE"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            7
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.knob-name-ascii-case",
+      "rules": [
+        "C2-AUDIO-menu-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": 44,
+            "Effects.Volume": 44,
+            "Speech.Volume": 44,
+            "Ambience.Volume": 45
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "user_volume_music"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.unknown-knob-name",
+      "rules": [
+        "C2-AUDIO-menu-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": 44,
+            "Effects.Volume": 44,
+            "Speech.Volume": 44,
+            "Ambience.Volume": 45
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "NO_SUCH_FIXTURE_KNOB"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.persisted-owner-gains",
+      "rules": [
+        "C2-AUDIO-menu-04",
+        "C2-AUDIO-menu-05",
+        "C2-AUDIO-menu-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-MODEL",
+        "UI-C2D-AUDIO-PERSISTENCE",
+        "user:UserSettings.ini User Settings volume fields"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": 44,
+            "Effects.Volume": 44,
+            "Speech.Volume": 44,
+            "Ambience.Volume": 45
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              4
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              7
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              10
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            0.44
+          ],
+          [
+            0.44
+          ],
+          [
+            0.44
+          ],
+          [
+            0.45
+          ]
+        ],
+        "settings_writes": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.persisted-clamp-boundaries",
+      "rules": [
+        "C2-AUDIO-menu-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-PERSISTENCE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": -20,
+            "Effects.Volume": 140,
+            "Speech.Volume": 0,
+            "Ambience.Volume": 100
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              4
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              7
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              10
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.persisted-default-full",
+      "rules": [
+        "C2-AUDIO-menu-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-PERSISTENCE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {}
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.invalid-knob-id",
+      "rules": [
+        "C2-AUDIO-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-MODEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": 44,
+            "Effects.Volume": 44,
+            "Speech.Volume": 44,
+            "Ambience.Volume": 45
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              -1
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              99
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.uninitialized-audio-model",
+      "rules": [
+        "C2-AUDIO-menu-02",
+        "C2-AUDIO-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-LOOKUP",
+        "UI-C2D-AUDIO-MODEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": false
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobIDFromName",
+            "args": [
+              "USER_VOLUME_MUSIC"
+            ]
+          },
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-AUDIO-menu.getter-uses-local-not-parent-gain",
+      "rules": [
+        "C2-AUDIO-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-AUDIO-MODEL"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "audio_initialized": true,
+          "sound_types_file": "game/Assets/Sounds/XML/AudioParams.xml",
+          "persisted_volumes": {
+            "Music.Volume": 44,
+            "Effects.Volume": 44,
+            "Speech.Volume": 44,
+            "Ambience.Volume": 45
+          },
+          "settled_knob_gains": {
+            "MASTER": 0.25,
+            "USER_VOLUME_MUSIC": 0.5
+          }
+        },
+        "operations": [
+          {
+            "call": "GetVolumeKnobValue",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            0.5
+          ]
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

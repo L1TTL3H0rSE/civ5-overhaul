@@ -318,6 +318,785 @@
         "UI_bc1_written": false,
         "EUI_type": "table"
       }
+    },
+    {
+      "id": "C2-ENV.cold-strategic-view-function",
+      "rules": [
+        "C2-ENV-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-NATIVE-GLOBALS"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "game_view": null
+        },
+        "operations": [
+          {
+            "call": "type",
+            "args": [
+              "InStrategicView"
+            ]
+          },
+          {
+            "call": "InStrategicView",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "function"
+          ],
+          [
+            false
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.eui-component-color-branch",
+      "rules": [
+        "C2-ENV-11",
+        "C2-ENV-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-NATIVE-GLOBALS",
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:2,333-345"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "execute_unchanged_include",
+            "args": [
+              "EUI_core_library"
+            ]
+          },
+          {
+            "call": "EUI.Color",
+            "args": [
+              0.941,
+              0.78,
+              0,
+              1
+            ]
+          }
+        ],
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "slots": "64 slots; civilization/color=-1"
+        }
+      },
+      "expected": {
+        "last_return_type": "table",
+        "last_return_fields": {
+          "x": 0.941,
+          "y": 0.78,
+          "z": 0,
+          "w": 1
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-file-forward",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetFileName",
+            "args": [
+              "dir/sub/Map.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "Map.Civ5Map"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-file-backslash",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetFileName",
+            "args": [
+              "dir\\sub\\Map.Civ5Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "Map.Civ5Map"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-file-trailing",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetFileName",
+            "args": [
+              "dir/"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-file-empty",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetFileName",
+            "args": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-file-without-extension",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetFileNameWithoutExtension",
+            "args": [
+              "dir.v1/map.test.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "map.test"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-hidden-filename",
+      "rules": [
+        "C2-ENV-14",
+        "C2-ENV-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetFileNameWithoutExtension",
+            "args": [
+              "folder/.hidden"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-directory",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetDirectoryName",
+            "args": [
+              "a/b/file.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "a/b"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-directory-trailing",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetDirectoryName",
+            "args": [
+              "a/b/"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "a/b/"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-directory-bare",
+      "rules": [
+        "C2-ENV-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NAME"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetDirectoryName",
+            "args": [
+              "file.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-extension-dot",
+      "rules": [
+        "C2-ENV-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-EXTENSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetExtension",
+            "args": [
+              "map.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ".lua"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-extension-directory-dot",
+      "rules": [
+        "C2-ENV-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-EXTENSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetExtension",
+            "args": [
+              "dir.v1/map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ".v1/map"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-extension-final-dot",
+      "rules": [
+        "C2-ENV-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-EXTENSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetExtension",
+            "args": [
+              "map."
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "."
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-extension-absent",
+      "rules": [
+        "C2-ENV-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-EXTENSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetExtension",
+            "args": [
+              "map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-uses-extension-case",
+      "rules": [
+        "C2-ENV-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-EXTENSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.UsesExtension",
+            "args": [
+              "Map.LUA",
+              ".lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-uses-extension-needs-dot",
+      "rules": [
+        "C2-ENV-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-EXTENSION"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.UsesExtension",
+            "args": [
+              "Map.lua",
+              "lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            false
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-normalize-only-separators",
+      "rules": [
+        "C2-ENV-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NORMALIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.NormalizePath",
+            "args": [
+              "A//b/../Map.LUA"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "A\\\\b\\..\\Map.LUA"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-normalize-empty-arity",
+      "rules": [
+        "C2-ENV-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-NORMALIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.NormalizePath",
+            "args": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-ENV.path-separator-constants",
+      "rules": [
+        "C2-ENV-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C2D-ENV-PATH-SEPARATORS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SelectMapType.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "operations": [
+          {
+            "call": "Path.GetAltDirectorySeparatorChar",
+            "args": []
+          },
+          {
+            "call": "Path.GetDirectorySeparatorChar",
+            "args": []
+          },
+          {
+            "call": "Path.GetExtensionSeparatorChar",
+            "args": []
+          },
+          {
+            "call": "Path.GetPathSeparatorChar",
+            "args": []
+          },
+          {
+            "call": "Path.GetVolumeSeparatorChar",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "/"
+          ],
+          [
+            "\\"
+          ],
+          [
+            "."
+          ],
+          [
+            ";"
+          ],
+          [
+            ":"
+          ]
+        ]
+      },
+      "confidence": "high"
     }
   ]
 }

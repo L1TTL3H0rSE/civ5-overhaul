@@ -46,3 +46,24 @@ failures may have other provider causes. Their count is not evidence that
 EUI_context must have run first or that all 65 Lua.execute failures share one
 root cause. Input hashes and the full 27-label accounting are in
 [c2b-provenance.md](../c2b-provenance.md).
+
+
+## C2d addendum — cold-menu native globals and Path
+
+Rules 01–10 are preserved. These additions identify executable UI providers;
+they do not expose Game/Map/Players/Teams in the cold menu or implement M3.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-ENV-11 | BINARY | UI-C2D-ENV-NATIVE-GLOBALS | InStrategicView is registered as a callable global by native UI bootstrap before the gamecore-exposure gate. It is present in a cold menu context. InStrategicView() returns one boolean; with no game view it is false. A global value false or nil is not an equivalent substitute for the function, even though an ordinary call returns false in this profile. |
+| C2-ENV-12 | CORPUS | `game-dlc:UI_bc1/Core/EUI_core_library.lua:2,333-345,540-556`; `game-dlc:UI_bc1/Core/EUI_tooltip_library.lua:9` | EUI tests InStrategicView ~= nil to select Civ5 behavior; it does not call it for that feature test. With the native global present, EUI's Color result is a table with x/y/z/w components, defaults 0/0/0/1. The alternative packed numeric representation belongs to its other branch. Missing the global explains the 28 C3c diagnostics and the three GAMECORE color-vector mismatches; changing color expectations would conceal the environment error. |
+| C2-ENV-13 | BINARY | UI-C2D-ENV-PATH-REGISTRATION | Path is a native UI namespace installed during context environment setup, independently of loaded gamecore. It supplies GetDirectoryName, GetExtension, GetFileName, GetFileNameWithoutExtension, GetAltDirectorySeparatorChar, GetDirectorySeparatorChar, GetExtensionSeparatorChar, GetPathSeparatorChar, GetVolumeSeparatorChar, NormalizePath and UsesExtension. These are string helpers, not the UI VFS/include resolver and not filesystem existence checks. |
+| C2-ENV-14 | BINARY | UI-C2D-ENV-PATH-NAME | For ordinary non-NUL strings, GetFileName(path) returns one string after the last slash or backslash; a trailing separator or empty input gives ''. Preserve case. GetFileNameWithoutExtension applies the extension removal to that filename. GetDirectoryName returns the prefix with the separating character removed when a basename exists, '' for a bare filename, and the original input when no basename exists (including a trailing separator). Do not replace these behaviors with platform Path.resolve or normalize drive/root semantics. |
+| C2-ENV-15 | BINARY | UI-C2D-ENV-PATH-EXTENSION | GetExtension(path) returns one string from the last dot to the end of the supplied string, including the dot; with no dot it returns ''. This examined helper does not stop its dot search at a directory separator. A final dot returns '.', and a directory dot can therefore produce an extension containing a slash. UsesExtension(path,extension) returns one boolean from equal-length, case-insensitive comparison with that extension, including its leading dot. The established case behavior is bounded to ASCII. |
+| C2-ENV-16 | BINARY | UI-C2D-ENV-PATH-NORMALIZE | NormalizePath(nonemptyPath) returns one string with both slash forms converted to the native backslash. It preserves letter case, repeated separators and dot segments; it does not canonicalize or choose a mounted file. Empty string takes the native zero-result path. GetFileNameWithoutExtension('folder/.hidden') returns '' under rule 14 rather than treating .hidden specially. |
+| C2-ENV-17 | BINARY | UI-C2D-ENV-PATH-SEPARATORS | The five zero-argument separator getters each return one single-character string: alternative directory '/', directory backslash, extension '.', path-list ';', volume ':'. These are the examined Windows client's constants, not the host of an eventual implementation. |
+| C2-ENV-18 | UNKNOWN | MEASURE-C2D-ENV | Non-ASCII case comparison in UsesExtension, embedded NUL/type errors, UNC/device/drive-relative edge cases and hot-loaded/active-game InStrategicView transitions remain outside the menu subset. Later Astra should record type(global), call arity/value at FrontEnd, then a non-mutating labelled path-string matrix. Active-game transitions require a separate M3/runtime scope. |
+
+CORPUS consumer: `game-ui:FrontEnd/GameSetup/SelectMapType.lua:194,203,222`
+uses the filename helpers during its eager map-list construction. Path must
+be available before that Lua executes, including in all three setup routes.
