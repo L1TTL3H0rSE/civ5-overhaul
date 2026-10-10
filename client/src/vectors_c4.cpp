@@ -83,12 +83,24 @@ static J c4Vector(Vfs &v, const std::string &family, const J &in) {
             Xml x; x.tag = "Context"; x.attr["ID"] = panels[i];
             Node *n = ui.create(x, p.context, p.context, panels[i]);
             std::string source = loaded.resolve(std::string(panels[i]) + ".lua"); Bytes bytes = loaded.read(source);
-            require(p.lua.execute(n, std::string(bytes.begin(), bytes.end()), "@" + source), "unchanged panel paired chunk failed");
+            bool completed = p.lua.execute(n, std::string(bytes.begin(), bytes.end()), "@" + source);
+            require(completed, "unchanged panel paired chunk failed: " + p.lua.lastFailure.dump());
             int count = 0;
             for (size_t c = 0; c < p.lua.calls.a.size(); ++c)
                 if (p.lua.calls[c]["api"].str() == "Lua.callback" && p.lua.calls[c]["context"].str() == panels[i]) ++count;
             out["init_body_executions"][panels[i]] = count;
         }
+        return out;
+    }
+    if (family == "C4-EVENT" && in.has("native_event_fields_in_delivery_order")) {
+        // These stimuli start after native producer population; no notification state is synthesized.
+        p.lua.evaluate(p.context, "Events.NotificationAdded.Add(function(...) "
+            "__received={...}; __types={}; __arity=select('#',...); "
+            "for i=1,__arity do __types[i]=type(select(i,...)) end end); return nil");
+        p.lua.dispatchEvent("Events.NotificationAdded", in["native_event_fields_in_delivery_order"]);
+        out["delivered_argument_count"] = p.lua.evaluate(p.context, "return __arity");
+        out["lua_types"] = p.lua.evaluate(p.context, "return __types");
+        out["values"] = p.lua.evaluate(p.context, "return __received");
         return out;
     }
     if (family == "C4-STATE" || (family == "C4-MINIMAP" && !in["operations"].a.empty())) {
