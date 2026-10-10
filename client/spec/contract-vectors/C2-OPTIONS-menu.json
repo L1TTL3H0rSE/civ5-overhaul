@@ -1,0 +1,1012 @@
+{
+  "schema": 1,
+  "family": "C2-OPTIONS-menu",
+  "profile": "C2c isolated computational/provider fixtures; declared state and immutable owner DATA, no native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-OPTIONS-menu.desktop-metrics-are-not-largest-mode",
+      "rules": [
+        "C2-OPTIONS-menu-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-OPTIONS-MAX-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "desktop_size": [
+            2560,
+            1440
+          ],
+          "display_modes": [
+            [
+              3840,
+              2160,
+              60,
+              0,
+              0,
+              0
+            ]
+          ],
+          "profile_role": "explicit test inputs, not owner mode capture"
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetMaxResolution",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            2560,
+            1440
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-OPTIONS-menu.owner-mode-fields-preserve-index-and-arity",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:GraphicsSettingsDX11.ini [UserSettings]"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached": {
+            "Fullscreen": false,
+            "Resolution": 146,
+            "WindowResolution": [
+              3840,
+              2160
+            ],
+            "AASamples": 8
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetFullscreen_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetResolution_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetWindowResolution_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetAASamples_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            false
+          ],
+          [
+            146
+          ],
+          [
+            3840,
+            2160
+          ],
+          [
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.game-booleans-declared-cache",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:UserSettings.ini and GraphicsSettingsDX11.ini; C2-OPTIONS-menu getter input table"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached_getter_values": {
+            "IsNoCitizenWarning_Cached": false,
+            "IsAutoWorkersDontReplace_Cached": false,
+            "IsAutoWorkersDontRemoveFeatures_Cached": false,
+            "IsNoRewardPopups_Cached": false,
+            "IsNoBasicHelp_Cached": false,
+            "IsNoTileRecommendations_Cached": false,
+            "IsCivilianYields_Cached": false,
+            "GetSinglePlayerAutoEndTurnEnabled_Cached": false,
+            "GetMultiplayerAutoEndTurnEnabled_Cached": false,
+            "GetQuickSelectionAdvanceEnabled_Cached": false
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.IsNoCitizenWarning_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.IsAutoWorkersDontReplace_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.IsAutoWorkersDontRemoveFeatures_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.IsNoRewardPopups_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.IsNoBasicHelp_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.IsNoTileRecommendations_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.IsCivilianYields_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetSinglePlayerAutoEndTurnEnabled_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetMultiplayerAutoEndTurnEnabled_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetQuickSelectionAdvanceEnabled_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.quick-and-interface-declared-cache",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:UserSettings.ini and GraphicsSettingsDX11.ini; C2-OPTIONS-menu getter input table"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached_getter_values": {
+            "GetSinglePlayerQuickCombatEnabled_Cached": true,
+            "GetSinglePlayerQuickMovementEnabled_Cached": true,
+            "GetMultiplayerQuickCombatEnabled_Cached": true,
+            "GetMultiplayerQuickMovementEnabled_Cached": true,
+            "GetAutoUIAssets_Cached": true,
+            "GetSmallUIAssets_Cached": false,
+            "GetAutoUnitCycle_Cached": false,
+            "GetMPScoreList_Cached": true,
+            "GetScoreList_Cached": false,
+            "GetPolicyInfo_Cached": false,
+            "GetStraightZoom_Cached": false,
+            "GetEnableMapInertia_Cached": true,
+            "GetSkipIntroVideo_Cached": true
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetSinglePlayerQuickCombatEnabled_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetSinglePlayerQuickMovementEnabled_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetMultiplayerQuickCombatEnabled_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetMultiplayerQuickMovementEnabled_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetAutoUIAssets_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetSmallUIAssets_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetAutoUnitCycle_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetMPScoreList_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetScoreList_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetPolicyInfo_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetStraightZoom_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetEnableMapInertia_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetSkipIntroVideo_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            true
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            true
+          ],
+          [
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.game-numeric-declared-cache",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:UserSettings.ini and GraphicsSettingsDX11.ini; C2-OPTIONS-menu getter input table"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached_getter_values": {
+            "GetTurnsBetweenAutosave_Cached": 2,
+            "GetNumAutosavesKept_Cached": 20,
+            "GetBindMouseMode_Cached": 0,
+            "GetTutorialLevel_Cached": 0,
+            "GetTooltip1Seconds_Cached": 150,
+            "GetTooltip2Seconds_Cached": 500,
+            "GetDragSpeed_Cached": 1.0,
+            "GetPinchSpeed_Cached": 1.0
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnsBetweenAutosave_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetNumAutosavesKept_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetBindMouseMode_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTutorialLevel_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTooltip1Seconds_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTooltip2Seconds_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetDragSpeed_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetPinchSpeed_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            2
+          ],
+          [
+            20
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            150
+          ],
+          [
+            500
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.graphics-declared-cache",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:UserSettings.ini and GraphicsSettingsDX11.ini; C2-OPTIONS-menu getter input table"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached_getter_values": {
+            "GetVSync_Cached": true,
+            "GetGPUTextureDecode_Cached": true,
+            "GetHDStrategicView_Cached": true,
+            "GetMinimizeGrayTiles_Cached": true,
+            "GetFadeShadows_Cached": false,
+            "GetLeaderQuality_Cached": 3,
+            "GetOverlayLevel_Cached": 2,
+            "GetShadowLevel_Cached": 3,
+            "GetFOWLevel_Cached": 3,
+            "GetTerrainDetailLevel_Cached": 3,
+            "GetTerrainTessLevel_Cached": 2,
+            "GetTerrainShadowQuality_Cached": 3,
+            "GetWaterQuality_Cached": 2,
+            "GetTextureQuality_Cached": 1
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetVSync_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetGPUTextureDecode_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetHDStrategicView_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetMinimizeGrayTiles_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetFadeShadows_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetLeaderQuality_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetOverlayLevel_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetShadowLevel_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetFOWLevel_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTerrainDetailLevel_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTerrainTessLevel_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTerrainShadowQuality_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetWaterQuality_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTextureQuality_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            false
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.notifications-declared-cache",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:UserSettings.ini and GraphicsSettingsDX11.ini; C2-OPTIONS-menu getter input table"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached_getter_values": {
+            "GetTurnNotifySteamInvite_Cached": false,
+            "GetTurnNotifyEmail_Cached": false,
+            "GetTurnNotifySmtpTLS_Cached": false,
+            "GetTurnNotifyEmailAddress_Cached": "",
+            "GetTurnNotifySmtpEmailAddress_Cached": "",
+            "GetTurnNotifySmtpHost_Cached": "",
+            "GetTurnNotifySmtpUsername_Cached": "",
+            "GetTurnNotifySmtpPort_Cached": 0,
+            "GetLANNickName_Cached": ""
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnNotifySteamInvite_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifyEmail_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpTLS_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifyEmailAddress_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpEmailAddress_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpHost_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpUsername_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPort_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetLANNickName_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            ""
+          ],
+          [
+            0
+          ],
+          [
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.raw-current-tooltip-and-speed-units",
+      "rules": [
+        "C2-OPTIONS-menu-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "user:UserSettings.ini [GameSettings] Tooltip1Seconds/Tooltip2Seconds/DragSpeed/PinchSpeed"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "current": {
+            "Tooltip1Seconds": 150,
+            "Tooltip2Seconds": 500,
+            "DragSpeed": 1.0,
+            "PinchSpeed": 1.0
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTooltip1Seconds",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetTooltip2Seconds",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetDragSpeed",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetPinchSpeed",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            150
+          ],
+          [
+            500
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "lua_slider_values": [
+          0.15,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "C2-OPTIONS-menu.smtp-empty",
+      "rules": [
+        "C2-OPTIONS-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-OPTIONS-SMTP-MASK"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "smtp_credential_present": false,
+          "profile_role": "explicit presence bit; no secret bytes"
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-OPTIONS-menu.smtp-placeholder",
+      "rules": [
+        "C2-OPTIONS-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-OPTIONS-SMTP-MASK"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "smtp_credential_present": true,
+          "profile_role": "explicit presence bit; no secret bytes"
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.GetTurnNotifySmtpPassword_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "*****"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-OPTIONS-menu.aa-capability-is-separate-from-choice",
+      "rules": [
+        "C2-OPTIONS-menu-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-OPTIONS-CAPABILITIES"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "cached": {
+            "AASamples": 8
+          },
+          "supported_aa_samples": [
+            1,
+            2,
+            4
+          ],
+          "gpu_texture_decode_supported": false
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.IsAALevelSupported",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "OptionsManager.IsAALevelSupported",
+            "args": [
+              2
+            ]
+          },
+          {
+            "call": "OptionsManager.IsAALevelSupported",
+            "args": [
+              8
+            ]
+          },
+          {
+            "call": "OptionsManager.IsGPUTextureDecodeSupported",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            true
+          ],
+          [
+            true
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-OPTIONS-menu.resolution-sync-copies-without-applying-mode",
+      "rules": [
+        "C2-OPTIONS-menu-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-OPTIONS-CACHE-RESOLUTION"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "committed": {
+            "Fullscreen": false,
+            "Resolution": 146,
+            "WindowResolution": [
+              3840,
+              2160
+            ],
+            "AASamples": 8
+          },
+          "cached": {
+            "Fullscreen": true,
+            "Resolution": 0,
+            "WindowResolution": [
+              1280,
+              720
+            ],
+            "AASamples": 1
+          }
+        },
+        "operations": [
+          {
+            "call": "OptionsManager.SyncResolutionOptionsCache",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetFullscreen_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetResolution_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetWindowResolution_Cached",
+            "args": []
+          },
+          {
+            "call": "OptionsManager.GetAASamples_Cached",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [
+            false
+          ],
+          [
+            146
+          ],
+          [
+            3840,
+            2160
+          ],
+          [
+            8
+          ]
+        ],
+        "display_mode_apply_calls": 0,
+        "configuration_writes": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

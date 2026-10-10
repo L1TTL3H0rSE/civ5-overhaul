@@ -427,6 +427,378 @@
         }
       },
       "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.lua-event-before-subscription-no-replay",
+      "rules": [
+        "C2-EVENT-07",
+        "C2-EVENT-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LUAEVENT-REGISTRY; UI-LUAEVENT-CALL"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "InstalledPanel",
+        "operations": [
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState",
+            "args": [
+              false,
+              false
+            ]
+          },
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Add",
+            "args": [
+              "OnSetDeleteButtonState"
+            ]
+          },
+          {
+            "call": "mark",
+            "args": [
+              "after-add"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [
+            "<OnSetDeleteButtonState>"
+          ],
+          []
+        ],
+        "callback_trace": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.lua-event-synchronous-two-argument-payload",
+      "rules": [
+        "C2-EVENT-08",
+        "C2-EVENT-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LUAEVENT-CALL; UI-LUAEVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "ModsBrowser",
+        "operations": [
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Add",
+            "args": [
+              "OnSetDeleteButtonState"
+            ]
+          },
+          {
+            "call": "mark",
+            "args": [
+              "before"
+            ]
+          },
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState",
+            "args": [
+              false,
+              false
+            ]
+          },
+          {
+            "call": "mark",
+            "args": [
+              "after"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          "before",
+          {
+            "callback": "OnSetDeleteButtonState",
+            "args": [
+              false,
+              false
+            ]
+          },
+          "after"
+        ],
+        "event_returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.lua-event-call-three-argument-payload",
+      "rules": [
+        "C2-EVENT-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LUAEVENT-CALL"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "ModsBrowser",
+        "operations": [
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Add",
+            "args": [
+              "OnSetDeleteButtonState"
+            ]
+          },
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Call",
+            "args": [
+              true,
+              true,
+              "Delete"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "trace": [
+          {
+            "callback": "OnSetDeleteButtonState",
+            "args": [
+              true,
+              true,
+              "Delete"
+            ]
+          }
+        ],
+        "event_returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.lua-event-duplicates-and-local-count",
+      "rules": [
+        "C2-EVENT-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LUAEVENT-SUBSCRIPTIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "ModsBrowser",
+        "operations": [
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Add",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Add",
+            "args": [
+              "A"
+            ]
+          },
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState.Count",
+            "args": []
+          },
+          {
+            "call": "LuaEvents.ModBrowserSetDeleteButtonState",
+            "args": [
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "count_returns": [
+          2
+        ],
+        "trace": [
+          {
+            "callback": "A",
+            "args": [
+              false,
+              false
+            ]
+          },
+          {
+            "callback": "A",
+            "args": [
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.lua-event-no-system-immediate-method",
+      "rules": [
+        "C2-EVENT-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-LUAEVENT-METHODS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/Modding/InstalledPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "ModsBrowser",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "LuaEvents.ModBrowserSetDeleteButtonState.CallImmediate"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.system-duplicate-posts-retain-two-records",
+      "rules": [
+        "C2-EVENT-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-SYSTEMEVENT-ENQUEUE"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "operations": [
+          {
+            "call": "Events.SystemUpdateUI",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          },
+          {
+            "call": "Events.SystemUpdateUI",
+            "args": [
+              6,
+              "MainMenu"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "pending_event_records": [
+          [
+            6,
+            "MainMenu"
+          ],
+          [
+            6,
+            "MainMenu"
+          ]
+        ],
+        "callbacks_before_explicit_dispatch": 0,
+        "native_drain_frame_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-EVENT.shown-handler-post-is-after-load-return",
+      "rules": [
+        "C2-EVENT-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-ui:FrontEnd/MainMenu.lua:19-41"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "context": "MainMenu",
+        "profile": {
+          "cold_show": true,
+          "has_invitation": false,
+          "dedicated": false
+        },
+        "providers": "recording implementations return normally; no indirect rebuild events in this isolated sequence fixture",
+        "operations": [
+          {
+            "call": "show_handler",
+            "args": [
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "ordered_subsequence": [
+          "ActivateDLC.return",
+          "LoadPreGameSettings.return",
+          "cursor.restore",
+          "SystemUpdateUI.post(6,MainMenu)",
+          "shown.return"
+        ],
+        "restore_handler_before_post_returns": false
+      }
     }
   ]
 }

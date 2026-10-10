@@ -1,0 +1,759 @@
+{
+  "schema": 1,
+  "family": "C2-GAMECORE-exposure",
+  "profile": "C2c isolated computational/provider fixtures; declared state and immutable owner DATA, no native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-GAMECORE-exposure.ordinary-frontend-game-absent",
+      "rules": [
+        "C2-GAMECORE-exposure-02",
+        "C2-GAMECORE-exposure-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EXPOSURE-CONTEXT-GATE; UI-EXPOSURE-FRONTEND-STATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "application_state": "ordinary-cold-FrontEnd",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "Game"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "Game"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ],
+          [
+            "nil"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAMECORE-exposure.ordinary-frontend-map-absent",
+      "rules": [
+        "C2-GAMECORE-exposure-02",
+        "C2-GAMECORE-exposure-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EXPOSURE-CONTEXT-GATE; UI-EXPOSURE-FRONTEND-STATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "application_state": "ordinary-cold-FrontEnd",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "Map"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "Map"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ],
+          [
+            "nil"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAMECORE-exposure.ordinary-frontend-players-absent",
+      "rules": [
+        "C2-GAMECORE-exposure-02",
+        "C2-GAMECORE-exposure-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EXPOSURE-CONTEXT-GATE; UI-EXPOSURE-FRONTEND-STATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "application_state": "ordinary-cold-FrontEnd",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "Players"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "Players"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ],
+          [
+            "nil"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAMECORE-exposure.ordinary-frontend-teams-absent",
+      "rules": [
+        "C2-GAMECORE-exposure-02",
+        "C2-GAMECORE-exposure-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EXPOSURE-CONTEXT-GATE; UI-EXPOSURE-FRONTEND-STATE"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "application_state": "ordinary-cold-FrontEnd",
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "Teams"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "Teams"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ],
+          [
+            "nil"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAMECORE-exposure.menu-data-and-pregame-available",
+      "rules": [
+        "C2-GAMECORE-exposure-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-EXPOSURE-DATABASE; UI-EXPOSURE-PREGAME"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "application_state": "ordinary-cold-FrontEnd",
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "operations": [
+          {
+            "call": "type",
+            "args": [
+              "DB"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "GameInfo"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "GameDefines"
+            ]
+          },
+          {
+            "call": "type",
+            "args": [
+              "PreGame"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "table"
+          ],
+          [
+            "table"
+          ],
+          [
+            "table"
+          ],
+          [
+            "table"
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-GAMECORE-exposure.guard-skips-map-member-lookups",
+      "rules": [
+        "C2-GAMECORE-exposure-01",
+        "C2-GAMECORE-exposure-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:25-39,527-535"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "application_state": "ordinary-cold-FrontEnd",
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "Map": null,
+          "pregame_slots": "64 slots; civilization/color=-1",
+          "content_profile": "declared BNW"
+        },
+        "operations": [
+          {
+            "call": "execute_unchanged_include",
+            "args": [
+              "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "member_lookup_counts": {
+          "Map.GetPlot": 0,
+          "Map.GetPlotXY": 0,
+          "UI.GetScratchDeal": 0
+        },
+        "reset_cache_row_sources": [
+          "DB.Query:Yields",
+          "DB.Query:Units"
+        ]
+      }
+    },
+    {
+      "id": "C2-GAMECORE-exposure.inclusive-eui-slot-bound",
+      "rules": [
+        "C2-GAMECORE-exposure-07",
+        "C2-GAMECORE-exposure-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:540-556; user:cache/Civ5DebugDatabase.db Defines.MAX_CIV_PLAYERS"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "slots": "64 slots; civilization/color=-1"
+        },
+        "operations": [
+          {
+            "call": "EUI.ResetCache",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "pregame_get_civilization_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "pregame_get_color_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ]
+      }
+    },
+    {
+      "id": "C2-GAMECORE-exposure.missing-civilization-color-fallback",
+      "rules": [
+        "C2-GAMECORE-exposure-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "slots": "64 slots; civilization/color=-1"
+        },
+        "operations": [
+          {
+            "call": "EUI.ResetCache",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "slot_0": {
+          "PlayerCivs": {},
+          "IsCustomColor": false,
+          "PrimaryColors_components": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "BackgroundColors_components": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "C2-GAMECORE-exposure.rome-default-colors",
+      "rules": [
+        "C2-GAMECORE-exposure-07",
+        "C2-GAMECORE-exposure-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556; user:cache/Civ5DebugDatabase.db Civilizations/PlayerColors/Colors"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "default_slots": "64 slots; civilization/color=-1",
+          "slot_overrides": {
+            "0": {
+              "civilization": 14,
+              "color": -1
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "EUI.ResetCache",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "slot_0": {
+          "civilization_type": "CIVILIZATION_ROME",
+          "PrimaryColors_components": [
+            0.941,
+            0.78,
+            0.0,
+            1.0
+          ],
+          "BackgroundColors_components": [
+            0.275,
+            0.0,
+            0.463,
+            1.0
+          ],
+          "IsCustomColor": false
+        }
+      }
+    },
+    {
+      "id": "C2-GAMECORE-exposure.minor-colors-swap",
+      "rules": [
+        "C2-GAMECORE-exposure-07",
+        "C2-GAMECORE-exposure-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:543-556; user:cache/Civ5DebugDatabase.db Civilizations/PlayerColors/Colors"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "default_slots": "64 slots; civilization/color=-1",
+          "slot_overrides": {
+            "0": {
+              "civilization": 18,
+              "color": -1
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "EUI.ResetCache",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "slot_0": {
+          "civilization_type": "CIVILIZATION_MINOR",
+          "PrimaryColors_components": [
+            0.9,
+            0.9,
+            0.9,
+            1.0
+          ],
+          "BackgroundColors_components": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "IsCustomColor": true
+        }
+      }
+    },
+    {
+      "id": "C2-GAMECORE-exposure.yield-fallback-preserves-id-zero-and-type",
+      "rules": [
+        "C2-GAMECORE-exposure-05",
+        "C2-GAMECORE-exposure-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-dlc:UI_bc1/Core/EUI_core_library.lua:527-535"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "Game": null,
+          "slots": "64 slots; civilization/color=-1"
+        },
+        "operations": [
+          {
+            "call": "EUI.ResetCache",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "YieldIcons_subset": {
+          "0": "[ICON_FOOD]",
+          "YIELD_FOOD": "[ICON_FOOD]",
+          "2": "[ICON_GOLD]",
+          "YIELD_GOLD": "[ICON_GOLD]"
+        },
+        "lookup_key_types": {
+          "0": "number",
+          "2": "number"
+        },
+        "rows_source": "DB.Query"
+      }
+    },
+    {
+      "id": "C2-GAMECORE-exposure.defines-no-universal-zero",
+      "rules": [
+        "C2-GAMECORE-exposure-09",
+        "C2-GAMECORE-exposure-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-DB-DEFINES"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5CoreDatabase.db",
+          "sha256": "8ccd10bbd095806692079e00c4ef60f67b4afe30ce3abdbba53f5ed9c3620117"
+        },
+        "operations": [
+          {
+            "call": "read_global",
+            "args": [
+              "GameDefines.MAX_CIV_PLAYERS"
+            ]
+          },
+          {
+            "call": "read_global",
+            "args": [
+              "GameDefines.MAXIMUM_ACQUIRE_PLOT_DISTANCE"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            null
+          ],
+          [
+            5
+          ]
+        ],
+        "profile_can_run_eui_slot_loop": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

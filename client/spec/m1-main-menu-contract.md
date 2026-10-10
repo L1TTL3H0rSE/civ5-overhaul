@@ -1,20 +1,23 @@
 # M1 — owner's unchanged main menu
 
-ANALYST handoff under mandate 14a, C2 + C2b, 10 October 2026. C3b receives `client/spec`
+ANALYST handoff under mandate 14a, C2 + C2b + C2c, 10 October 2026. C3c receives `client/spec`
 only. The objective is the owner's real menu, real XML/Lua and real assets,
 rendered at the owner's scale. No recreated logo, substitute font, host-widget
 menu or edited game script satisfies this acceptance contract.
 
-**Current state: C3 startup blocked; C2b contracts delivered; not M1 PASS.**
-C3 attempted 45 eager contexts and 95 paired/include chunks: 30 completed,
-65 failed, with 575 diagnostics under 27 labels. Unchanged MainMenu.lua
-stopped at UI.GetVersionInfo; the EUI FrontEnd callback stopped at the
-invitation check, leaving MainMenu hidden. C2b specifies these providers and
-the scoped P1 controls without executing the original client or gamecore.
-The source-selection and activation/reload gates below remain conditional.
-A first visible frame and a reference comparison have not been demonstrated
-by this analyst pass. All 27 labels, including cascades and remaining UNKNOWN
-items, are accounted for in [c2b-provenance.md](c2b-provenance.md).
+**Current state: C3b reached a visible menu; C2c contracts delivered; not M1 PASS.**
+C3b records 45 eager contexts (19 completed, 26 failed), 70 includes (13
+completed, 57 failed), and 115 total chunks (32 completed, 83 failed), with
+202 diagnostics. Its unchanged MainMenu shown handler stops at
+PreGame.LoadPreGameSettings before posting RestoreUI. The visible frame is
+an own-client result with declared inputs. C2c did not run any client or
+engine and makes no new execution or reference-PASS claim.
+
+The C3b report/evidence and regenerated-input identities are reconciled in
+[c2c-provenance.md](c2c-provenance.md). The ordered C3c extension below resolves
+the bounded provider frontier; [c2c-unresolved.md](c2c-unresolved.md) identifies
+required profile captures and remaining behavior. Earlier C2/C2b source,
+activation/reload and pixel-comparison gates remain in force.
 
 ## Profile and source-selection gate
 
@@ -75,9 +78,9 @@ collapses zero results and one nil. Full rules are linked below.
 | Graphics and cursor | DX11 desktop IsDX9=false and touch=false; cursor state initially 0 and supports 0→1→0. Mode count/tuples and medium-leader capability must come from a coherent backend/profile; the owner's precise values are UNKNOWN. | C2-GAME-menu-05–08/13 |
 | Persistent user data | Options opens scale and EUI stores; tutorial opens its versioned store. Existing SQLite values retain their types: Scale=number 2, absent Wanted/tutorial-completion keys=nil. Bound store methods use dot calls. Provide an isolated own-client persistence backend; no analyst permission to write My Games is implied. | [C2-MOD-menu](contracts/C2-MOD-menu.md), 01–05/13–14 |
 | Content and local mods | Package GUIDs come from descriptors. ContentType is COMMON=0, GAMEPLAY=1, UISKIN=2. Installed scenario query is an iterator; installed mods remain available without Steam. Supply package registry/active flags, local listings, idle-workshop state and map data coherently; eligible list/order, nonempty CanEnableMod statuses and activation reload order retain UNKNOWN portions. | C2-MOD-menu-06–21 |
-| EUI environment | MapModData is a Lua table; absent UI_bc1 reads nil. EUI's own include creates EUI. Do not fabricate native UI_bc1 state or eagerly load EUI_context in FrontEnd. Game/PreGame/Map exposure is an explicit unresolved input; if Game and PreGame exist, core include calls GetScratchDeal. | [C2-ENV](contracts/C2-ENV.md), 07–10; C2-GAME-menu-09/12/14 |
+| EUI environment | MapModData is a Lua table; absent UI_bc1 reads nil. In the cold ordinary FrontEnd, Game/Map/Players/Teams are absent, while PreGame/DB/GameInfo/GameDefines exist. EUI consequently skips gameplay member capture and uses its DB fallback. Its Lua builds EUI and GameInfoCache. Other application states and post-activation source injection require their own profile. | [C2-GAMECORE-exposure](contracts/C2-GAMECORE-exposure.md); [C2-ENV](contracts/C2-ENV.md), 07–10 |
 | P1 composites and instances | Construct the CheckBox/EditBox/PullDown/Slider/ScrollPanel composites, local templates and output-table handles before Lua setters. *Data sections are structure, not generic controls. Programmatic check/slider setters do not invoke their registered handlers. | [C2-INSTANCE](contracts/C2-INSTANCE.md), [C2-EDIT](contracts/C2-EDIT.md), [C2-SCROLL](contracts/C2-SCROLL.md) |
-| Text and data services | Plain-space word wrap is specified. Missing localization arguments and ContentSwitch color/icon markup remain UNKNOWN. OptionsManager, PreGame, DB/GameInfo and their enum/data dependencies form the next provider frontier; C2b does not supply arbitrary no-ops for them. | [C2-TEXT](contracts/C2-TEXT.md), 12–16; [c2b-unresolved.md](c2b-unresolved.md) |
+| Text and data services | C2c specifies named-key upper expressions, absent positional-argument output, bounded color/icon tokens, LegalScreen copyright wrapping and Obscure stars. It supplies the PreGame state/load policy, Options getter types and immutable SQLite semantics. Runtime mode enumeration/cache state and the active FrontEnd database remain qualified inputs. | [C2-TEXT](contracts/C2-TEXT.md), 17–26; [C2-PREGAME-menu](contracts/C2-PREGAME-menu.md); [C2-OPTIONS-menu](contracts/C2-OPTIONS-menu.md); [C2-DB](contracts/C2-DB.md) |
 
 An own-client backend may supply a declared test profile while its
 owner-specific capture is pending. Such a run must retain its supplied values
@@ -189,7 +192,7 @@ CustomMod and InstalledPanel register update handlers during this eager
 construction. Their hidden ancestors prevent update traversal in the steady
 menu; registration itself is not execution (C2-TIME-02/06).
 
-## Ordered C3b implementation and execution handoff
+## Previous C3b implementation handoff (historical)
 
 1. Prepare read-only install/data inputs and the own-client provider state.
    Implement C2-LOAD precedence with explicit eligible mounts, activation
@@ -227,6 +230,101 @@ menu; registration itself is not execution (C2-TIME-02/06).
 The implementer receives these specifications and vectors only. Private
 analysis material is neither an implementation input nor a required build
 dependency. C2b made no client runtime/renderer/loader implementation changes.
+
+## Ordered C3c provider implementation and execution handoff
+
+This extends the previous handoff at C3b's measured boundary. Implement the
+providers from `client/spec` only, without access to analyst work products or
+changes to the original XML/Lua. The target is shown-handler completion
+through RestoreUI **and** completion of every hidden eager context, with any
+new unsupported provider preserved as a blocker. C2c has not executed that
+target and cannot certify that no deeper provider will be reached.
+
+1. **Freeze a coherent cold-menu profile.** Retain the existing source/mount
+   trace and declare the SQLite file/hash, language snapshot, DLL/profile slot
+   bounds, initial pre-game state and INI/history inputs. Declare committed
+   and cached options separately. Supply desktop metrics, the full ordered
+   UIManager:GetResInfo list and a valid selected index, AA/leader/GPU-decode
+   capabilities, and SMTP credential-presence state. Owner FSResID=146 must
+   not be paired with an invented one-entry list. If measurements are absent,
+   use a separately named fixture profile and keep owner parity NOT VERIFIED.
+2. **Implement C2-DB.** Use a read-only data view; implement Query and reusable
+   CreateQuery binders, scalar row types, iterator arity/exhaustion, row
+   metatables, callable GameInfo userdata with shared ID/Type row caching,
+   table filters and GameDefines. Run the existing EUI GameInfoCache Lua on
+   these primitives. A missing required table/constant is a profile error,
+   never an empty iterator or zero default. Debug DATA is explicitly a
+   last-game snapshot; the active FrontEnd connection still needs capture.
+3. **Implement and seed C2-PREGAME-menu before eager Lua.** Keep global and
+   per-slot state, overrides and named option sets. Perform the bounded
+   native-bootstrap-equivalent load from declared config/history data before
+   FrontEnd construction. Preserve -1/random, empty overrides, slot limits,
+   data validation and the order of INI versus advanced overrides. The EXE
+   binding is available at the menu; the real state interface belongs to the
+   DLL at M3. Do not load an engine to initialize the M1 adapter.
+4. **Set the menu exposure and Options providers.** In this cold profile do
+   not install Game, Map, Players or Teams. Install PreGame and the database
+   namespaces, then execute the unchanged EUI guard/fallback. Its 20 former
+   Map.GetPlot failures should disappear because that capture block is not
+   entered, not because a fake plot method succeeds. Implement every eager
+   Options getter in its input table and GetMaxResolution's desktop tuple;
+   retain current-versus-cached distinction and SMTP masking. Keep callback
+   setters/apply paths separate from hidden construction.
+5. **Complete the bounded text/edit paths before constructing XML labels.**
+   Resolve `{TXT_KEY_...:upper}` without a dummy positional argument. Handle
+   a genuinely absent `{1_Name}` as an empty evaluated form with a diagnostic.
+   Implement the documented named/literal colors, ENDCOLOR versus /COLOR,
+   icon-data lookup, NEWLINE, and the LegalScreen © repertoire. Apply each
+   EditBox's actual font to Obscure `*` glyphs while retaining raw GetText.
+   Unknown rich-text alignment/Unicode/IME cases remain explicitly named.
+6. **Implement the distinct event paths.** LuaEvents dispatches synchronously;
+   the first InstalledPanel false,false call may have no subscribers and is
+   not replayed after ModsBrowser registers. The ordinary SystemUpdateUI
+   path queues distinct records. Do not add its CallImmediate method to
+   LuaEvents. Programmatic edit/check/slider assignments and pulldown
+   construction must not synthesize interaction callbacks or persist options.
+7. **Re-run all 390 vectors in 25 families and unchanged eager construction.**
+   Preserve all 291 earlier expectations. Schema/self-tests alone are not
+   behavior PASS. Record each of the 45 attempted contexts and every include
+   with source/hash, result and failure stage. SetCivNames must resolve its
+   civilization/default-name flow; EUI must finish ResetCache using data.
+   Audit the next Options audio/language calls and any other newly reached
+   provider against existing contracts. An uncontracted call remains UNKNOWN;
+   do not claim hidden completion by suppressing its exception.
+8. **Complete the shown handler and observe RestoreUI.** Execute the real
+   ActivateDLC request with the existing activation contract. After it returns,
+   execute the real PreGame.LoadPreGameSettings call against the shared state,
+   return zero values, restore the cursor, and let MainMenu itself post
+   SystemUpdateUI(6,"MainMenu"). Record shown-handler exit before an explicit
+   test queue dispatch, then handler entry/exit with that exact payload. Never
+   emit RestoreUI from the settings provider or swallow a settings exception.
+   If activation rebuilds contexts, retain all generations and repeat their
+   prerequisites. Native rebuild/queue timing remains Astra-only.
+9. **Report execution, coverage and conformance separately.** Regenerate
+   m1-providers/missing/tree/lua/mounts/comparison records and the visible
+   frame. Compare the 202 C3b records by cause, not merely by total: distinguish
+   direct calls, member lookups, include/Lua cascades and XML diagnostics.
+   Record all new providers, exact arguments/results/arity, callbacks and
+   state transitions. Require 45 eager completions and no hidden failures for
+   that declared run; a visible menu or delivered RestoreUI alone is partial.
+10. **Keep original-client acceptance gated.** A later separately authorized
+    Astra session supplies live FrontEnd database/exposure, mode/capability
+    and cache inputs, indirect activation/load events, native queue timing,
+    unresolved text/input behavior and the fresh reference capture below.
+    No rule here authorizes running the original client in the analyst task,
+    changing fixtures/pins, or accepting synthetic-profile pixels as reference.
+
+Evidence for steps 2–6/8 is the individual provenance-labelled rule groups
+in the seven C2c families/addenda. The ordered execution/reporting requirements
+in steps 1/7/9/10 are implementer acceptance criteria, not observations of a
+native run. New asset dependencies such as an icon-font descriptor must use
+real installed names and a source/hash record; do not substitute glyph bytes.
+
+**C3c checkpoint:** MainMenu shown handler and RestoreUI handler complete;
+every eager context/include is accounted for; all 390 vectors have actual
+outcomes; no success stubs, modified original script or hidden exception.
+Applicable UNKNOWNs and missing owner-profile/reference evidence still block
+M1 acceptance even if that checkpoint passes.
 
 ## Asset set and visible landmarks
 

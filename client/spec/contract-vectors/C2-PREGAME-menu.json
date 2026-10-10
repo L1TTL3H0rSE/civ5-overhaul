@@ -1,0 +1,1155 @@
+{
+  "schema": 1,
+  "family": "C2-PREGAME-menu",
+  "profile": "C2c isolated computational/provider fixtures; declared state and immutable owner DATA, no native runtime capture",
+  "vectors": [
+    {
+      "id": "C2-PREGAME-menu.getcivilization--1",
+      "rules": [
+        "C2-PREGAME-menu-03",
+        "C2-PREGAME-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-BINDINGS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "slots": {
+            "0": {
+              "civilization": -1
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.GetCivilization",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ],
+        "state_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.getcivilization-14",
+      "rules": [
+        "C2-PREGAME-menu-03",
+        "C2-PREGAME-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-BINDINGS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "slots": {
+            "0": {
+              "civilization": 14
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.GetCivilization",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            14
+          ]
+        ],
+        "state_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.getcivilizationcolor--1",
+      "rules": [
+        "C2-PREGAME-menu-03",
+        "C2-PREGAME-menu-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-BINDINGS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua",
+        "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "slots": {
+            "0": {
+              "color": -1
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.GetCivilizationColor",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            -1
+          ]
+        ],
+        "state_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.stored-name-override-is-not-default",
+      "rules": [
+        "C2-PREGAME-menu-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-STRING-BINDINGS"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "leader_name": "TXT_KEY_LEADER_AUGUSTUS",
+              "civilization_description": ""
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.GetLeaderName",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "PreGame.GetCivilizationDescription",
+            "args": [
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [
+            "TXT_KEY_LEADER_AUGUSTUS"
+          ],
+          [
+            ""
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.slot-state-roundtrip",
+      "rules": [
+        "C2-PREGAME-menu-03",
+        "C2-PREGAME-menu-12",
+        "C2-PREGAME-menu-13"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp-src:CvGameCoreDLL_Expansion2/CvPreGame.cpp:2305-2345"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "slots": {
+            "0": {
+              "civilization": -1,
+              "civilization_description": ""
+            },
+            "1": {
+              "civilization": 5
+            }
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.SetCivilization",
+            "args": [
+              0,
+              14
+            ]
+          },
+          {
+            "call": "PreGame.SetCivilizationDescription",
+            "args": [
+              0,
+              "Rome"
+            ]
+          },
+          {
+            "call": "PreGame.GetCivilization",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "PreGame.GetCivilizationDescription",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "PreGame.GetCivilization",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [],
+          [
+            14
+          ],
+          [
+            "Rome"
+          ],
+          [
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C2-PREGAME-menu.random-last-civ-preserves-prior",
+      "rules": [
+        "C2-PREGAME-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-INI"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": false,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 1,
+            "LastDifficulty": 6,
+            "LastCiv": -1
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": true
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "slots": {
+            "0": {
+              "civilization": 14
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.out-of-range-last-civ-preserves-prior",
+      "rules": [
+        "C2-PREGAME-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-INI"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": false,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 1,
+            "LastDifficulty": 6,
+            "LastCiv": 999
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": true
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "slots": {
+            "0": {
+              "civilization": 14
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.nonplayable-last-civ-preserves-prior",
+      "rules": [
+        "C2-PREGAME-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-INI"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": false,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 1,
+            "LastDifficulty": 6,
+            "LastCiv": 18
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": true
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "slots": {
+            "0": {
+              "civilization": 14
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.playable-last-civ-applied",
+      "rules": [
+        "C2-PREGAME-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-INI"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": -1,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": false,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 1,
+            "LastDifficulty": 6,
+            "LastCiv": 14
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": true
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "slots": {
+            "0": {
+              "civilization": 14
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.invalid-speed-falls-back-zero",
+      "rules": [
+        "C2-PREGAME-menu-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-INI"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": false,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 999,
+            "LastDifficulty": 6
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": true
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "game_speed": 0
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.later-random-setting-overwrites-file-check",
+      "rules": [
+        "C2-PREGAME-menu-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-INI"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": false,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 1,
+            "LastDifficulty": 6
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": false
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "random_map_script": false,
+          "load_wb_scenario": false
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.owner-advanced-settings-overlay",
+      "rules": [
+        "C2-PREGAME-menu-09",
+        "C2-PREGAME-menu-10",
+        "C2-PREGAME-menu-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-PREGAME-LOAD-ADVANCED; user:cache/Civ5UserHistoryDatabase.db AdvancedSettings/AdvancedSettings_Civilizations"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "status": 3,
+              "handicap": 6
+            }
+          },
+          "game_speed": 2,
+          "world_size": 5,
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {}
+        },
+        "settings": {
+          "UserSettings": {
+            "PersistAdvancedSettings": true,
+            "LastMapScript": "Assets\\Maps\\Continents.lua",
+            "LastMapScriptRandom": false,
+            "LastMapSizeRandom": false,
+            "LastMapSize": 5,
+            "LastSpeed": 1,
+            "LastDifficulty": 6
+          }
+        },
+        "file_availability": {
+          "Assets\\Maps\\Continents.lua": true
+        },
+        "committed_options": {
+          "SinglePlayerQuickCombatEnabled": true,
+          "SinglePlayerQuickMovementEnabled": true
+        },
+        "version": "1.0.3.279 (403694)",
+        "operations": [
+          {
+            "call": "PreGame.LoadPreGameSettings",
+            "args": []
+          }
+        ],
+        "history_snapshot": {
+          "file": "user:cache/Civ5UserHistoryDatabase.db",
+          "sha256": "d9391c435f128cd8f8906822ebfa71ae4653614c14cee0e809fd837639c03f8f"
+        }
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "num_minor_civs": 20,
+          "world_size": 5,
+          "game_speed": 1,
+          "era": 0,
+          "max_turns": 0,
+          "slots": {
+            "0": {
+              "civilization": 14,
+              "handicap": 6,
+              "team": 0,
+              "leader_name": ""
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C2-PREGAME-menu.same-map-preserves-options",
+      "rules": [
+        "C2-PREGAME-menu-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp-src:CvGameCoreDLL_Expansion2/CvPreGame.cpp:3126-3133"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {
+            "1": 1
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.SetMapScript",
+            "args": [
+              "Assets\\Maps\\Continents.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "map_options": {
+            "1": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "C2-PREGAME-menu.different-map-resets-options",
+      "rules": [
+        "C2-PREGAME-menu-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp-src:CvGameCoreDLL_Expansion2/CvPreGame.cpp:3126-3133"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "map_script": "Assets\\Maps\\Continents.lua",
+          "map_options": {
+            "1": 1
+          }
+        },
+        "operations": [
+          {
+            "call": "PreGame.SetMapScript",
+            "args": [
+              "Assets\\Maps\\Pangaea.lua"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "map_options": {},
+          "map_script": "Assets\\Maps\\Pangaea.lua"
+        }
+      }
+    },
+    {
+      "id": "C2-PREGAME-menu.single-player-clears-internet",
+      "rules": [
+        "C2-PREGAME-menu-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp-src:CvGameCoreDLL_Expansion2/CvPreGame.cpp:2928-2933; CvGameCoreDLLUtil/include/CvEnums.h:2203-2210"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "provider_state": {
+          "game_type": 1,
+          "internet": true
+        },
+        "operations": [
+          {
+            "call": "PreGame.SetGameType",
+            "args": [
+              0
+            ]
+          },
+          {
+            "call": "PreGame.IsInternetGame",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          [],
+          [
+            false
+          ]
+        ],
+        "state_subset": {
+          "game_type": 0,
+          "internet": false
+        }
+      }
+    },
+    {
+      "id": "C2-PREGAME-menu.reset-slots-preserves-human-and-assigned-computer",
+      "rules": [
+        "C2-PREGAME-menu-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp-src:CvGameCoreDLL_Expansion2/CvPreGame.cpp:2067-2112"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "game_type": 0,
+          "world_size": 5,
+          "slots": {
+            "0": {
+              "status": 3,
+              "civilization": 14
+            },
+            "1": {
+              "status": 1,
+              "civilization": 5
+            },
+            "2": {
+              "status": 2,
+              "civilization": 14
+            }
+          }
+        },
+        "profile_constants": {
+          "MAX_PLAYERS": 64,
+          "MAX_CIV_PLAYERS": 63,
+          "MAX_MAJOR_CIVS": 43,
+          "AI_HANDICAP": 8
+        },
+        "operations": [
+          {
+            "call": "PreGame.ResetSlots",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "call_results": [
+          []
+        ],
+        "state_subset": {
+          "slots": {
+            "0": {
+              "status": 3,
+              "civilization": 14
+            },
+            "1": {
+              "status": 1,
+              "civilization": 5,
+              "handicap": 8
+            },
+            "2": {
+              "status": 1,
+              "civilization": -1,
+              "claim": 2,
+              "handicap": 8
+            },
+            "12": {
+              "status": 4,
+              "civilization": -1
+            },
+            "43": {
+              "status": 2,
+              "civilization": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "C2-PREGAME-menu.invalid-world-row-does-not-replace-world",
+      "rules": [
+        "C2-PREGAME-menu-06",
+        "C2-PREGAME-menu-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp-src:CvGameCoreDLL_Expansion2/CvPreGame.cpp:3455-3474"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/MainMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "world_size": 5
+        },
+        "operations": [
+          {
+            "call": "PreGame.SetWorldSize",
+            "args": [
+              999
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "state_subset": {
+          "world_size": 5
+        },
+        "assertion_policy": "record invalid row; do not dereference invalid native data"
+      }
+    },
+    {
+      "id": "C2-PREGAME-menu.set-civ-names-invalid-selection-repair",
+      "rules": [
+        "C2-PREGAME-menu-14"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game-ui:FrontEnd/GameSetup/SetCivNames.lua:185-198"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/GameSetup/SetCivNames.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "sqlite_snapshot": {
+          "file": "user:cache/Civ5DebugDatabase.db",
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd",
+          "role": "explicit last-game DATA fixture, not captured FrontEnd"
+        },
+        "provider_state": {
+          "slots": {
+            "0": {
+              "civilization": 999,
+              "leader_name": "",
+              "civilization_description": "",
+              "civilization_short_description": "",
+              "civilization_adjective": ""
+            }
+          },
+          "game_type": 0
+        },
+        "operations": [
+          {
+            "call": "LoadDefaults",
+            "args": [],
+            "target": "SetCivNames"
+          }
+        ]
+      },
+      "expected": {
+        "state_subset": {
+          "slots": {
+            "0": {
+              "civilization": -1
+            }
+          }
+        },
+        "edit_callbacks": 0
+      }
+    }
+  ]
+}
