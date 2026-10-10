@@ -1,0 +1,645 @@
+{
+  "profile": "S1-3D-v1",
+  "s1a_commit": "c6afea28ee8a86a26c857d3f87449d87f7fbbf91",
+  "launch_commit": "ce74fdd3809e373035731e5686d719703670c3b2",
+  "specifications": {
+    "client\\spec\\3d\\assets.json": "207dc2787cbf1172afb4b1ccee914b907032a8d1f4af0fa6c9c86c0fb40bd07b",
+    "client\\spec\\3d\\contract-vectors\\S1-ANIMATION.json": "a1b5bb186c400b3a923286dc22463a52b4d2123dc545c5e2a4dfc43650b26f3d",
+    "client\\spec\\3d\\contract-vectors\\S1-GRANNY.json": "f2885056b63ced99fca221048922f1bb97230b3b0070d9302e4da34e16e1d72d",
+    "client\\spec\\3d\\contract-vectors\\S1-HEX.json": "5e2d75b2a80cf8dfbcfffc466d1d253b5e162417fed78dcd30b60938e120c133",
+    "client\\spec\\3d\\contract-vectors\\S1-MATERIAL.json": "ae8fbc2ede2e44b3a656111298201f0150c6d025602a89f72986fb672639b4df",
+    "client\\spec\\3d\\contract-vectors\\S1-MESH.json": "46bb988ea28de5a32cfd9ed7608eaba91e0ce5e9f767863d105308b53ffbd4c9",
+    "client\\spec\\3d\\contract-vectors\\S1-PLOT.json": "ecdfb661c5e80e22615865b72dd53f8ae93c3d1741d8f9239d230bb5209d2559",
+    "client\\spec\\3d\\contract-vectors\\S1-SKELETON.json": "48ed5828fff64814f8cd4b4b0d9780150e972cc58e6b4c10032dce05001465d8",
+    "client\\spec\\3d\\contract-vectors\\S1-TERRAIN.json": "d2d0086d9de86c393f9fffa4c3d8e756eb71d91e91b30c56533db939c508f540",
+    "client\\spec\\3d\\contracts\\S1-ANIMATION.md": "598ec6053fa01c7892dabba7aaa66373dfa6b96814cd8c147878784cba3e80ae",
+    "client\\spec\\3d\\contracts\\S1-GRANNY.md": "d8735cf918fd270bdd79a97956a0fc3e9ec11e1bd9f5168b0197518d15c9b3e8",
+    "client\\spec\\3d\\contracts\\S1-HEX.md": "024c44f6ac4b50c69c5ee5d01608f47726692cee228de29d6f35b79a6757856d",
+    "client\\spec\\3d\\contracts\\S1-MATERIAL.md": "2149f3fbde23744c34cabbc19a68491597e6c0dbc833363fb2f7b4d9bbabcb28",
+    "client\\spec\\3d\\contracts\\S1-MESH.md": "18888562e7811645d62c574bb8e71cb4ee56dfbeb7c79e88f5bb52dab8bd969b",
+    "client\\spec\\3d\\contracts\\S1-PLOT.md": "752f77dd1245989dd3f681c64538c9d83c492c2b06b88d737292458379dbcb23",
+    "client\\spec\\3d\\contracts\\S1-SKELETON.md": "0c2e1ff2d8c15e9190e7d87c328ca7b1ca049300c31d68ff2ab2660f12618130",
+    "client\\spec\\3d\\contracts\\S1-TERRAIN.md": "7a0cb81a819f4b5ab436ca38c7f37eeef24f72efeaa3962be0dba217d266efb9",
+    "client\\spec\\3d\\public-sources.md": "75662333a766c1c5a3617ec8bade6587690059f0952378e725182289bb86a987",
+    "client\\spec\\3d\\README.md": "eccb1a8e1ae7fcbecf22c100fd68f1e91e8fa46687fd10f0134cb9b21999baf6",
+    "client\\spec\\3d\\s1-assessment-template.md": "b5ccf3d762700f416066631155bbd9184394a09e85cd63b0b4afc13d62068ef7",
+    "client\\spec\\3d\\s1-measurement-protocol.md": "54b50ad12b0e9fbd6d0278416c43347284a636176457ed42fa0b5aa55d11ebad",
+    "client\\spec\\3d\\s1-scene.md": "f0fb96e4658b49f17c37faa41a1e0c0b70587810e08503b42912746d074027b5",
+    "client\\spec\\3d\\vectors.md": "9d95a53e743a63f1b88817a38a328d4c644fa4993c70f1456fc51646f7fd13aa",
+    "client\\spec\\3d\\verification.md": "dab6aa10c914bfafcb3dac3c23df1b741b9a9fca21637314ada07f139f2bd2f9"
+  },
+  "bv1_lock_sha256": "c733eec00da43b3165a6eef9addfe5e3dc7ca2ab3af17693ec77caf63af80337",
+  "assets": {
+    "schema": 1,
+    "profile": "S1-3D-v1",
+    "game_root": "owner-supplied read-only installed Civilization V directory",
+    "lookup": "Exact container plus case-insensitive entry basename; no priority search or fallback.",
+    "hash_policy": "Verify containers before timed runs; hash scene payloads during each cold process startup. Audit-only assets are used by offline vectors, not uploaded.",
+    "containers": [
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk",
+        "bytes": 12503036,
+        "sha256": "a44983d0e147e47068369573110942ad9f44604dd015bc8f0026c636b75fc934"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk",
+        "bytes": 62730908,
+        "sha256": "1256f65be0989f1a7192c1173ef4f4bc8b34b5b151167cff3c4d12c901f4c78b"
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk",
+        "bytes": 93140280,
+        "sha256": "8fb5183a2fe92d8add58d7758a231caafb27a2eb87b1958284eaa7d42a49577b"
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk",
+        "bytes": 39344924,
+        "sha256": "c878a79c34d2d50e0e46f6b6fa3aad3c9269d5220a24140f93aee153f55a1881"
+      }
+    ],
+    "files": [
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "container": "game/Resource/Common/UnitModels.fpk",
+        "entry": "warrior.gr2",
+        "bytes": 31048,
+        "sha256": "9d34effba92d5dcc4340951bce65a08d620af2ee688cabf60d0bab8464ac0429",
+        "scene": true,
+        "role": "unit model, idle, dependencies or hashed-string dictionary"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "container": "game/Resource/Common/UnitModels.fpk",
+        "entry": "warrior_idlea.gr2",
+        "bytes": 6120,
+        "sha256": "7a6bde9dbb15f0916a920119774c1e803c92677660119c69c5d0bd32bee0cd88",
+        "scene": true,
+        "role": "unit model, idle, dependencies or hashed-string dictionary"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "container": "game/Resource/Common/UnitModels.fpk",
+        "entry": "warrior.fxsxml",
+        "bytes": 3443,
+        "sha256": "849cfc87d68bbae5830faf3ced3913686acb60803c6ed2e86e485fde8873fc35",
+        "scene": true,
+        "role": "unit model, idle, dependencies or hashed-string dictionary"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "container": "game/Resource/Common/UnitModels.fpk",
+        "entry": "unitmodels_stringdatabase.gsd",
+        "bytes": 160004,
+        "sha256": "f063955e71728fc76fdc097b9759e291f203c895d32f5f6eeaf5e4f78f73a959",
+        "scene": true,
+        "role": "unit model, idle, dependencies or hashed-string dictionary"
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "container": "game/Resource/Common/TerrainModels.fpk",
+        "entry": "forest_europe.gr2",
+        "bytes": 11636,
+        "sha256": "1999bd34db5d5e9e93571051c740aac2f17414060dd402ce90bd0b4c930c66e7",
+        "scene": true,
+        "role": "forest mesh or hashed-string dictionary"
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "container": "game/Resource/Common/TerrainModels.fpk",
+        "entry": "terrainmodels_stringdatabase.gsd",
+        "bytes": 8760,
+        "sha256": "8934020a30192faffe6dce2928ef181b2466885cf8d6927058a26ba28477dfe4",
+        "scene": true,
+        "role": "forest mesh or hashed-string dictionary"
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::forests.xml",
+        "container": "game/Resource/Common/TerrainModels.fpk",
+        "entry": "forests.xml",
+        "bytes": 1119,
+        "sha256": "0dd8df2eac25182af0e0b855471b286bc1b2428869ea7e7e1f899a581b3d0b7b",
+        "scene": false,
+        "role": "native terrain provenance; not applied by the spike"
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+        "container": "game/Resource/Common/TerrainModels.fpk",
+        "entry": "terraindef.csv",
+        "bytes": 2905,
+        "sha256": "a293af18ecc5c96a4343a969f3cfd1692bdb4ef05ac68da772c6f4873c16fdc4",
+        "scene": false,
+        "role": "native terrain provenance; not applied by the spike"
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+        "container": "game/Resource/DX9/UnitsTextures.fpk",
+        "entry": "warrior_diff.dds",
+        "bytes": 22000,
+        "sha256": "b5ca3af3c5584da59e1ecfb9c3c83871792c5f02493641a8f777ac1033b5cd1c",
+        "scene": true,
+        "role": "base-color upload",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::warrior_sref.dds",
+        "container": "game/Resource/DX9/UnitsTextures.fpk",
+        "entry": "warrior_sref.dds",
+        "bytes": 22000,
+        "sha256": "5c9a3f48ddd68989bb5de7d6fb141fc8bd0976a95190b6c449a795636c913654",
+        "scene": false,
+        "role": "native material reference, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::unit_irradiance.dds",
+        "container": "game/Resource/DX9/UnitsTextures.fpk",
+        "entry": "unit_irradiance.dds",
+        "bytes": 4304,
+        "sha256": "1e454181755a473eabda627edfe634a33907ce93624adde886eaed27c4518196",
+        "scene": false,
+        "role": "native material reference, audit only",
+        "dds": {
+          "height": 32,
+          "width": 32,
+          "mip_count": 6,
+          "caps2": 65024,
+          "format": "DXT1"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_dull.dds",
+        "container": "game/Resource/DX9/UnitsTextures.fpk",
+        "entry": "unit_environment_dull.dds",
+        "bytes": 4304,
+        "sha256": "a2280baf9c227c93a26855f439655cf8d2193fdb0ffeaac7bdbeab4f0f9898a1",
+        "scene": false,
+        "role": "native material reference, audit only",
+        "dds": {
+          "height": 32,
+          "width": 32,
+          "mip_count": 6,
+          "caps2": 65024,
+          "format": "DXT1"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_sharp.dds",
+        "container": "game/Resource/DX9/UnitsTextures.fpk",
+        "entry": "unit_environment_sharp.dds",
+        "bytes": 4304,
+        "sha256": "518608500076198a4e3c0382fb42a01e187d44a1cab943762b244034036f2841",
+        "scene": false,
+        "role": "native material reference, audit only",
+        "dds": {
+          "height": 32,
+          "width": 32,
+          "mip_count": 6,
+          "caps2": 65024,
+          "format": "DXT1"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+        "container": "game/Resource/DX9/TerrainTextures.fpk",
+        "entry": "forest_europe.dds",
+        "bytes": 87536,
+        "sha256": "4bffd3a5f1c449a4d053de998472d57830ae6a41b8b2e0f73ba189a2f3013321",
+        "scene": true,
+        "role": "base-color upload",
+        "dds": {
+          "height": 256,
+          "width": 256,
+          "mip_count": 9,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+        "container": "game/Resource/DX9/TerrainTextures.fpk",
+        "entry": "euro_grassland_d.dds",
+        "bytes": 1398256,
+        "sha256": "f5bee0d0e6265127d6d1c123c6e10fe87d808492a3776a40c80409f870629049",
+        "scene": true,
+        "role": "base-color upload",
+        "dds": {
+          "height": 1024,
+          "width": 1024,
+          "mip_count": 11,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+        "container": "game/Resource/DX9/TerrainTextures.fpk",
+        "entry": "euro_plain_d.dds",
+        "bytes": 1398256,
+        "sha256": "bd4b60edde4e4134b2a7c7c19d0eead37c667f15454acb72af401f670b571d95",
+        "scene": true,
+        "role": "base-color upload",
+        "dds": {
+          "height": 1024,
+          "width": 1024,
+          "mip_count": 11,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+        "container": "game/Resource/DX9/TerrainTextures.fpk",
+        "entry": "euro_mountain_base_d.dds",
+        "bytes": 349680,
+        "sha256": "f5df469d43b86559f9a250a8b6e40750d71d2e5ee38d973ed817792fb39c6ce6",
+        "scene": true,
+        "role": "base-color upload",
+        "dds": {
+          "height": 512,
+          "width": 512,
+          "mip_count": 10,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+        "container": "game/Resource/DX9/TerrainTextures.fpk",
+        "entry": "euro_mountain_top_d.dds",
+        "bytes": 349680,
+        "sha256": "189ee0be0b1ed7d8ae071b72650b94fdc65284c45d929ea50d39ddd95823cdef",
+        "scene": true,
+        "role": "base-color upload",
+        "dds": {
+          "height": 512,
+          "width": 512,
+          "mip_count": 10,
+          "caps2": 0,
+          "format": "DXT5"
+        }
+      },
+      {
+        "path": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "bytes": 113884,
+        "sha256": "8a807834ab913e3cb500338c0b15cdceb6846c69ec63eb7fc0b97dd99bedbd1f",
+        "scene": true,
+        "role": "source base-plot data; crop only"
+      },
+      {
+        "path": "game/Assets/Maps/Earth_Duel.Civ5Map",
+        "bytes": 24084,
+        "sha256": "6626252e8a8646a6cea818108bd55ecf4f18d0f7e6b2a9a5f330ddaf5a7ead34",
+        "scene": false,
+        "role": "version 12/11 base-plot decode vectors"
+      },
+      {
+        "path": "game/Assets/Maps/M_AncientLake.Civ5Map",
+        "bytes": 56042,
+        "sha256": "c6c13322a4301b1534adf1902d99e4485475780fc6d9e31586e0a2c02ba272e4",
+        "scene": false,
+        "role": "version 12/11 base-plot decode vectors"
+      },
+      {
+        "path": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "bytes": 2934,
+        "sha256": "ce16f7e024672fa756fec012f6c21925461705b8ecf66bfed0940ba170ce5a4a",
+        "scene": false,
+        "role": "explicit Europe material rows; package priority not inferred"
+      },
+      {
+        "path": "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+        "bytes": 27595584,
+        "sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a",
+        "scene": false,
+        "role": "opaque terrain cache; later analysis input"
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "bytes": 282,
+        "sha256": "06d13f7c7502651e8ec595135190ac1ac74120e37c9ac8a2d2df116a7efd3444",
+        "scene": true,
+        "role": "selected piece descriptor"
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+        "bytes": 131200,
+        "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d",
+        "scene": true,
+        "role": "CPU height input",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "D3DFMT_36"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T1.dds",
+        "bytes": 65664,
+        "sha256": "8ebd81e1d213984c1d70fa1b2f85aff1ac2f1e9db01d861729e5b766f9626914",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "4791ef01f2416a0967cc7d962b51663d935811a115534d1e956a12915033da95",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "da475a577781640b8b71d73b4e250871b6ec32463ac31d337f1e69b1fe60a2ac",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "bytes": 287,
+        "sha256": "7a326fa82e3486148fdebfcb2b66a1f85c019fb0c3c75dd12dc882be4cc4cd9a",
+        "scene": true,
+        "role": "selected piece descriptor"
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+        "bytes": 131200,
+        "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c",
+        "scene": true,
+        "role": "CPU height input",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "D3DFMT_36"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T1.dds",
+        "bytes": 65664,
+        "sha256": "0b6bb8a3c633fcba228e605598bd8ec101473846ce02872bb79e1da62561e980",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "f94fabc93141506dcad887e3d5c74f6a6eb78ec46f12ebc5bca713bbd5f8ae00",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "cbba96e401e00051f18803ea2ca21348c95fa6d3fd16fca5a470cd1c9cae14a9",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "bytes": 270,
+        "sha256": "4a98fd771d1d55eff149cdd2dc58481e3764e7e9982fa5564655dd2d02fd4a9f",
+        "scene": true,
+        "role": "selected piece descriptor"
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds",
+        "bytes": 131200,
+        "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d",
+        "scene": true,
+        "role": "CPU height input",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "D3DFMT_36"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T1.dds",
+        "bytes": 65664,
+        "sha256": "7644683d6bcb901c0358fd1784c43987395f478f02e2fcb97975556cac55d0e5",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "2702a181f5b63db8695ea19b4ed37d457090e239184ce77191e22cb4fe744752",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "e74d68c25993d8c9206b30aa24e77a7846d28ec1248451c422078c19a2412c1a",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "bytes": 307,
+        "sha256": "b417982eaa470ecbf95ad67ae850d2b675647e4e60076a593a6b052432cca5b4",
+        "scene": true,
+        "role": "selected piece descriptor"
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds",
+        "bytes": 131200,
+        "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c",
+        "scene": true,
+        "role": "CPU height input",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "D3DFMT_36"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T1.dds",
+        "bytes": 65664,
+        "sha256": "1d178a1f1013c3b83311cc390fe872cd88993b1267a290b24a38a89c44ea3f48",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "5fde02f3a4e3320611b382cd167787d0726ca796712372314ab4aa595de0cf87",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "a43b893ce94ee4fd5422c12a75702bdd14e43d454094c860a1509a326f269050",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "bytes": 288,
+        "sha256": "5c3c7285f1e2cdb51a2b3fa07294dcaafc649176c7af93cb084723675766c2fb",
+        "scene": true,
+        "role": "selected piece descriptor"
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds",
+        "bytes": 174888,
+        "sha256": "a5f6015613bf4cbd07ac64bbb218137a6d2002447b6032a3d532588c708736da",
+        "scene": true,
+        "role": "CPU height input",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "D3DFMT_36"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T1.dds",
+        "bytes": 65664,
+        "sha256": "7a9d3bad364af6ad380de901060dc299dcd6f7842d84d0a92f3bab8596efac13",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "1240828fba05f6ab0036133ecebf07d1dbf4a04f4834f3d1aff90fedc832168c",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 8,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "94c7b5ccf322a28563dc9b9fabf1bdabbc9c0b3be92507b868eb5d78c795f869",
+        "scene": false,
+        "role": "native blend/palette input, audit only",
+        "dds": {
+          "height": 128,
+          "width": 128,
+          "mip_count": 1,
+          "caps2": 0,
+          "format": "BGRA8"
+        }
+      }
+    ]
+  }
+}
