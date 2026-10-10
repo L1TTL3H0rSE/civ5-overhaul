@@ -39,7 +39,7 @@ def ledger(sources, tree, tooltip_tree, calls, missing, expected_routes):
     return result
 
 
-def vector_accounting(spec, output):
+def vector_accounting(spec, output, total=481):
     families, outcomes, computed, actual_count, errors = {}, [], [], 0, []
     for path in sorted(spec.glob('C2-*.json')):
         vectors = load(path)['vectors']
@@ -59,13 +59,14 @@ def vector_accounting(spec, output):
         families[path.stem] = dict(PASS=sum(row['status'] == 'PASS' for row in family_results),
                                   FAIL=sum(row['status'] == 'FAIL' for row in family_results))
     summary = load(output / 'summary.json')
-    if len(outcomes) != 481 or len(set(outcomes)) != 481 or len(families) != 27:
-        raise ValueError('C2d requires 481 distinct outcomes in 27 families')
-    if [row['id'] for row in summary['vectors']] != outcomes or summary['PASS'] + summary['FAIL'] != 481:
+    # C2e ordered handoff step 6 adds 169 cases without changing C2d's audit.
+    if len(outcomes) != total or len(set(outcomes)) != total or len(families) != 27:
+        raise ValueError(f'requires {total} distinct outcomes in 27 families')
+    if [row['id'] for row in summary['vectors']] != outcomes or summary['PASS'] + summary['FAIL'] != total:
         raise ValueError('vector summary does not account for every outcome')
     if summary['vectors'] != computed or summary['families'] != families or summary['PASS'] != sum(row['status'] == 'PASS' for row in computed):
         raise ValueError('vector summary disagrees with actual outcomes and unchanged expectations')
-    return dict(total=481, families=summary['families'], PASS=summary['PASS'], FAIL=summary['FAIL'],
+    return dict(total=total, families=summary['families'], PASS=summary['PASS'], FAIL=summary['FAIL'],
                 actual_outcomes=actual_count, execution_errors=errors,
                 failed=[row for row in summary['vectors'] if row['status'] != 'PASS'],
                 expected_values='unchanged; native executable receives IDs and stimuli only')

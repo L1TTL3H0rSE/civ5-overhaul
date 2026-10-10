@@ -22,6 +22,7 @@ struct Texture {
     Texture() : w(0), h(0), tile(0), bpp(0) {}
 };
 Texture decodeDds(const Bytes &bytes, bool pixels = true);
+J bc1Reference(const Bytes &block);
 Texture reconstruct(const Texture &atlas, const Texture &index, bool zeroTransparent = false);
 struct Glyph {
     int ch, u, v, w, h, a, b, c, ox, oy;
@@ -65,6 +66,9 @@ class Vfs {
     const J *context(const std::string &instance) const;
 };
 J orderMounts(const J &registered);
+bool eligibleSkin(const J &attributes, const std::string &selectedSet, const std::string &platform,
+                  const J &criteria = J());
+J eligibleMounts(const J &registered, const J &profile);
 J resolveMounted(const J &mounts, const J &root, const std::string &request);
 J enumerateLua(const J &mounts, const J &root);
 void assetSelfTest();

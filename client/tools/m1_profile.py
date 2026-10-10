@@ -24,6 +24,14 @@ def destination(path):
     return path
 
 
+def eligible_skin(attributes, selected_set, platform, criteria=None):
+    # C2-LOAD-25: a selected UI set is not a union of installed expansions.
+    return (attributes.get('set') in {'BaseGame', selected_set} and
+            'set' in attributes and attributes.get('platform') in {'Common', platform} and
+            'platform' in attributes and
+            all(attributes.get(k) == v for k, v in (criteria or {}).items()))
+
+
 def prepare(game, mods, inputs):
     corpus = Corpus({'game': game, 'mods': mods, 'user': mods.parent})
     files = tree_files(game / 'Assets')
@@ -55,15 +63,29 @@ def prepare(game, mods, inputs):
                        upgrade=doc.findtext('Upgrade') == '1', active=inputs['package_active_types'],
                        gameplay_present=doc.find('Gameplay') is not None)
         profile['packages'].append(package)
+        # C2-LOAD-25/27: Common package art remains distinct from excluded UI roots.
+        if 'selected_ui_set' in inputs and package['active']['0']:
+            common_names = {(entry.text or '').strip().lower() for entry in doc.findall('./Common/Paks/File')}
+            entries = [entry for key, values in packed.items() if Path(key).name.lower() in common_names for entry in values]
+            if entries:
+                profile['mounts_in_registration_order'].append(dict(name=corpus.key(path) + ':Common',
+                    active=True, override=inputs['loose_and_packed_override'], ui_priority=priority, submount=0,
+                    entries=entries, qualification='declared Common-art mount rank; owner registration UNKNOWN'))
         for skin in doc.findall('UISkin'):
-            if skin.get('name') not in inputs['skin_names'] or skin.get('platform') not in inputs['platforms']:
+            if 'selected_ui_set' in inputs:
+                if not eligible_skin(skin.attrib, inputs['selected_ui_set'], inputs['current_platform'], inputs.get('skin_criteria')):
+                    continue
+            elif skin.get('name') not in inputs['skin_names'] or skin.get('platform') not in inputs['platforms']:
                 continue
             if package['gameplay_present'] and not package['active']['1']:
                 continue
-            key = (guid, skin.get('platform'))
+            key = (guid, skin.get('set') if 'selected_ui_set' in inputs else None, skin.get('platform'))
             if key not in chosen or priority > chosen[key][0]:
                 chosen[key] = (priority, path, skin)
     # Preserve descriptor registration order; priority insertion is performed by the client.
+    if 'selected_ui_set' in inputs:
+        profile['skin_names'] = list(dict.fromkeys(skin.get('name') for _, _, skin in chosen.values()))
+        profile['platforms'] = list(dict.fromkeys(['Common', inputs['current_platform']]))
     ordered = {name: i for i, name in enumerate(inputs['eligible_descriptors_in_order'])}
     for priority, path, skin in sorted(chosen.values(), key=lambda s: ordered[s[1].relative_to(game / 'Assets/DLC').as_posix()]):
         group = skin.find('Skin')

@@ -226,7 +226,9 @@ def compare(directory, physical=(3840, 2160), own_prefix='own', region_definitio
     tree_path = directory/f'{own_prefix}-tree.json'
     if tree_path.exists():
         report['hashes'][tree_path.name] = hashlib.sha256(tree_path.read_bytes()).hexdigest()
-        report['regions'] = regions(json.loads(tree_path.read_text(encoding='utf-8-sig')))
+        # C3f handoff: fixed A4c regions survive a different selected UI source.
+        if region_definitions is None:
+            report['regions'] = regions(json.loads(tree_path.read_text(encoding='utf-8-sig')))
     if region_definitions is not None:
         report['regions'] = json.loads(json.dumps(region_definitions))
     for row in report['regions']:
@@ -353,7 +355,7 @@ def self_test():
             failed = compare(directory, (2, 1), 'own-p2')
         assert failed['verdict'] == 'FAIL' and failed['regions'][0]['metrics']['pixels_over_2'] == 1
         fixed = [dict(name='frozen', rect=[1, 0, 1, 1], kind='image')]
-        with patch(__name__ + '.regions', return_value=[]):
+        with patch(__name__ + '.regions', side_effect=AssertionError('fixed regions must bypass source-tree discovery')):
             frozen = compare(directory, (2, 1), 'own-p2', fixed)
         assert frozen['regions'][0]['metrics']['pixels_over_2'] == 0
         assert 'metrics' not in fixed[0] and frozen['regions'][0]['rect'] == [1, 0, 1, 1]

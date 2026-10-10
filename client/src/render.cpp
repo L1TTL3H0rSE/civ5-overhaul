@@ -3,6 +3,24 @@
 #include <ctime>
 #define D3DCOMPILE_ENABLE_STRICTNESS (1 << 11)
 namespace c3 {
+// C2-SCALE-07/11–14: isolated lookup arithmetic, not blend/UNORM output or an owner-GPU prediction.
+J smoothLookupReference(Vec uv, Vec extent, const J &taps) {
+    require(extent.x > 0 && extent.y > 0 && taps.a.size() == 4, "smooth reference extent/taps");
+    Vec q(std::max(0., std::min(extent.x - 1, uv.x * extent.x - .5)),
+          std::max(0., std::min(extent.y - 1, uv.y * extent.y - .5)));
+    double fx = q.x - floor(q.x), fy = q.y - floor(q.y);
+    double weights[4] = {(1 - fx) * (1 - fy), fx * (1 - fy), fx * fy, (1 - fx) * fy};
+    double rgba[4] = {0, 0, 0, (double)(float)1e-9};
+    for (int i = 0; i < 4; ++i) {
+        require(taps[i].a.size() == 4, "smooth reference RGBA tap"); double alpha = taps[i][3].num();
+        for (int k = 0; k < 3; ++k) rgba[k] += taps[i][k].num() * alpha * weights[i];
+        rgba[3] += alpha * weights[i];
+    }
+    J out = J::object(); out["clamped_texel_coordinate"] = q.json(); out["base_texel"] = numbers(floor(q.x), floor(q.y));
+    out["weights"] = numbers(weights[0], weights[1], weights[2], weights[3]);
+    out["reference_lookup_rgba"] = numbers(rgba[0] / rgba[3], rgba[1] / rgba[3], rgba[2] / rgba[3], rgba[3]);
+    out["arithmetic_abs_tolerance"] = 1e-7; out["comparison_stage"] = "lookup-before-output-and-blend"; return out;
+}
 template <class T> static void release(T *&p) {
     if (p) {
         p->Release();

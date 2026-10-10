@@ -460,12 +460,17 @@ struct VectorFixture {
 };
 static J evaluateVector(Vfs &v, const std::string &family, const J &in) {
     J extended;
+    if (in.has("case")) return c2eVector(v, family, in);
     if (in["c2d_protocol"].boolean()) return c2dVector(v, family, in);
     if (in["c3c_protocol"].boolean()) return c2cVector(v, family, in);
     if (c2bVector(v, family, in, extended)) return extended;
     Vec viewport = vec(in["viewport"]);
     double scale = in["scale"].num();
     UI ui(v, viewport.x, viewport.y, scale);
+    for (size_t i = 0; i < in["fixture_styles"].a.size(); ++i) {
+        Xml source = v.xml(in["fixture_styles"][i].str());
+        for (size_t k = 0; k < source.children.size(); ++k) ui.styles[source.children[k].tag] = source.children[k];
+    }
     VectorFixture fixture(ui, in, family);
     fixture.init();
     const J &ops = in["operations"];

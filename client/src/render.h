@@ -33,4 +33,5 @@ class Renderer {
     void screenshot(const std::string &path);
 };
 void savePng(const std::string &path, unsigned w, unsigned h, const Bytes &rgba);
+J smoothLookupReference(Vec uv, Vec extent, const J &taps);
 } // namespace c3
