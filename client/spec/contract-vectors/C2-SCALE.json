@@ -544,6 +544,1505 @@
       "expected": {
         "survives_shader_clip": false
       }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-16",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          101,
+          81
+        ],
+        "scale": 1,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          0,
+          0
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          101,
+          81
+        ],
+        "physical_sample_center": [
+          0.5,
+          0.5
+        ],
+        "logical_sample_position": [
+          0.5,
+          0.5
+        ],
+        "projection_scale": 1
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-17",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          101,
+          81
+        ],
+        "scale": 1.25,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          100,
+          80
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          81,
+          65
+        ],
+        "physical_sample_center": [
+          100.5,
+          80.5
+        ],
+        "logical_sample_position": [
+          80.4,
+          64.4
+        ],
+        "projection_scale": 1.25
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-18",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          101,
+          81
+        ],
+        "scale": 1.5,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          50,
+          40
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          68,
+          54
+        ],
+        "physical_sample_center": [
+          50.5,
+          40.5
+        ],
+        "logical_sample_position": [
+          33.666666666666664,
+          27.0
+        ],
+        "projection_scale": 1.5
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-19",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          0,
+          0
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_sample_center": [
+          0.5,
+          0.5
+        ],
+        "logical_sample_position": [
+          0.25,
+          0.25
+        ],
+        "projection_scale": 2
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-20",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          3833,
+          2119
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          1917,
+          1060
+        ],
+        "physical_sample_center": [
+          3833.5,
+          2119.5
+        ],
+        "logical_sample_position": [
+          1916.75,
+          1059.75
+        ],
+        "projection_scale": 2
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-21",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3839,
+          2159
+        ],
+        "scale": 2,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          3838,
+          2158
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "physical_sample_center": [
+          3838.5,
+          2158.5
+        ],
+        "logical_sample_position": [
+          1919.25,
+          1079.25
+        ],
+        "projection_scale": 2
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-22",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          1599,
+          747
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          1920,
+          1080
+        ],
+        "physical_sample_center": [
+          1599.5,
+          747.5
+        ],
+        "logical_sample_position": [
+          799.75,
+          373.75
+        ],
+        "projection_scale": 2
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-23",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          101,
+          81
+        ],
+        "scale": 3,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          1,
+          1
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          34,
+          27
+        ],
+        "physical_sample_center": [
+          1.5,
+          1.5
+        ],
+        "logical_sample_position": [
+          0.5,
+          0.5
+        ],
+        "projection_scale": 3
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-24",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          101,
+          81
+        ],
+        "scale": 4,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          100,
+          80
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          26,
+          21
+        ],
+        "physical_sample_center": [
+          100.5,
+          80.5
+        ],
+        "logical_sample_position": [
+          25.125,
+          20.125
+        ],
+        "projection_scale": 4
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-screen-sample-25",
+      "rules": [
+        "C2-SCALE-02",
+        "C2-SCALE-11",
+        "C2-SCALE-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "repo:uiscale/civ5_uiscale.pyw:523-549",
+        "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-coordinates section Pixel Coordinate System"
+      ],
+      "assets": [
+        "game/Assets/UI/Styles.xml"
+      ],
+      "input": {
+        "viewport": [
+          101,
+          81
+        ],
+        "scale": 1.25,
+        "case": "screen_and_sample",
+        "pixel_index": [
+          0,
+          0
+        ],
+        "api": "D3D11-single-sample"
+      },
+      "expected": {
+        "logical_screen": [
+          81,
+          65
+        ],
+        "physical_sample_center": [
+          0.5,
+          0.5
+        ],
+        "logical_sample_position": [
+          0.4,
+          0.4
+        ],
+        "projection_scale": 1.25
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-00",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0,
+          0
+        ],
+        "logical_texture_extent": [
+          512,
+          32
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          0,
+          0
+        ],
+        "base_texel": [
+          0,
+          0
+        ],
+        "weights": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "reference_lookup_rgba": [
+          0.9999999989999999,
+          0.0,
+          0.0,
+          1.000000001
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-01",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          1,
+          1
+        ],
+        "logical_texture_extent": [
+          98,
+          394
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          97,
+          393
+        ],
+        "base_texel": [
+          97,
+          393
+        ],
+        "weights": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "reference_lookup_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          9.999999717180685e-10
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-02",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          1.1,
+          1.1
+        ],
+        "logical_texture_extent": [
+          98,
+          394
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          97,
+          393
+        ],
+        "base_texel": [
+          97,
+          393
+        ],
+        "weights": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "reference_lookup_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          9.999999717180685e-10
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-03",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          -0.1,
+          -0.1
+        ],
+        "logical_texture_extent": [
+          98,
+          394
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          0,
+          0
+        ],
+        "base_texel": [
+          0,
+          0
+        ],
+        "weights": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "reference_lookup_rgba": [
+          0.9999999989999999,
+          0.0,
+          0.0,
+          1.000000001
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-04",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.5,
+          0.5
+        ],
+        "logical_texture_extent": [
+          2,
+          2
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          0.5,
+          0.5
+        ],
+        "base_texel": [
+          0,
+          0
+        ],
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "reference_lookup_rgba": [
+          0.49999999900000003,
+          0.9999999980000001,
+          0.49999999900000003,
+          0.500000001
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-05",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.25,
+          0.25
+        ],
+        "logical_texture_extent": [
+          2,
+          2
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          0,
+          0
+        ],
+        "base_texel": [
+          0,
+          0
+        ],
+        "weights": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "reference_lookup_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          9.999999717180685e-10
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-06",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.375,
+          0.625
+        ],
+        "logical_texture_extent": [
+          2,
+          2
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          0.25,
+          0.75
+        ],
+        "base_texel": [
+          0,
+          0
+        ],
+        "weights": [
+          0.1875,
+          0.0625,
+          0.1875,
+          0.5625
+        ],
+        "reference_lookup_rgba": [
+          0.7499999992499999,
+          0.624999999375,
+          0.7499999992499999,
+          1.000000001
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-07",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.75,
+          0.75
+        ],
+        "logical_texture_extent": [
+          2,
+          2
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          1.0,
+          1.0
+        ],
+        "base_texel": [
+          1,
+          1
+        ],
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_lookup_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          9.999999717180685e-10
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-08",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.8367346938775511,
+          1.0050761421319796
+        ],
+        "logical_texture_extent": [
+          98,
+          394
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          81.5,
+          393
+        ],
+        "base_texel": [
+          81,
+          393
+        ],
+        "weights": [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "reference_lookup_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          9.999999717180685e-10
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-09",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.90625,
+          1
+        ],
+        "logical_texture_extent": [
+          512,
+          32
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          463.5,
+          31
+        ],
+        "base_texel": [
+          463,
+          31
+        ],
+        "weights": [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "reference_lookup_rgba": [
+          0.49999999949999996,
+          0.49999999949999996,
+          0.0,
+          1.000000001
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-10",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.5,
+          0.5
+        ],
+        "logical_texture_extent": [
+          4,
+          4
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          1.5,
+          1.5
+        ],
+        "base_texel": [
+          1,
+          1
+        ],
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "reference_lookup_rgba": [
+          0.49999999900000003,
+          0.9999999980000001,
+          0.49999999900000003,
+          0.500000001
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
+    },
+    {
+      "id": "C2-SCALE.c2e-smooth-lookup-11",
+      "rules": [
+        "C2-SCALE-07",
+        "C2-SCALE-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo:uiscale/civ5_uismooth.py:86-135"
+      ],
+      "assets": [
+        "game/Resource/DX9/Expansion2UITextures.fpk::windowtrimleft.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "case": "smooth_lookup_math",
+        "uv": [
+          0.625,
+          0.375
+        ],
+        "logical_texture_extent": [
+          4,
+          4
+        ],
+        "taps_rgba": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "tap_order": [
+          "00",
+          "10",
+          "11",
+          "01"
+        ],
+        "shader_group": 4,
+        "smooth": 1
+      },
+      "expected": {
+        "clamped_texel_coordinate": [
+          2.0,
+          1.0
+        ],
+        "base_texel": [
+          2,
+          1
+        ],
+        "weights": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reference_lookup_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          9.999999717180685e-10
+        ],
+        "arithmetic_abs_tolerance": 1e-07,
+        "comparison_stage": "lookup-before-output-and-blend"
+      }
     }
+  ],
+  "changelog": [
+    "2026-10-10 C2e: Added API-center/viewport and isolated smooth lookup arithmetic cases. CORPUS uiscale/civ5_uiscale.pyw:523-549 and civ5_uismooth.py:86-135; CORPUS-public Microsoft Coordinate Systems Pixel Coordinate System. Existing input/expected objects unchanged. Arithmetic tolerance concerns the float lookup only, not M1 pixel tolerance or GPU output."
   ]
 }

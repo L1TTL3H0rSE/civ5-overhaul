@@ -68,3 +68,15 @@ distinction in rule 04; markup parsing follows whichever resolved string is
 stored. Font/texture data must be source-selected; no icon or font asset bytes
 are included in the contract. Unsupported markup/profile inputs remain named
 diagnostics instead of being silently stripped.
+
+## C2e addendum — GridButton's built-in caption
+
+Rules 01–26 are retained. The measured label rectangle and its padded glyph
+draw bounds are distinct; centering uses the former. This closes caption
+placement, not the owner-session source or GPU output gates.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C2-TEXT-27 | BINARY | UI-C2E-CAPTION-INIT | GridButton's String creates its built-in Label. During button initialization, its embedded grid takes the button's size; the caption's parent is the GridButton, its context is the button's owning context, and its anchor is forced to C,C before label initialization. Label initialization measures the resolved text with the selected font and reprocesses anchoring. The caption is not centered in MainStack, the root context, a nine-slice center region, the glyph alpha bounds or a full ascent+descent line box. |
+| C2-TEXT-28 | BINARY | UI-C2E-CAPTION-OFFSET; UI-C2E-CAPTION-DRAW | TextOffset supplies the caption offset; each component is floored by the setter, then anchoring is recomputed. For a button W×H and measured caption w×h, the local origin is `(round((W−w)/2)+floor(TextOffsetX), round((H−h)/2)+floor(TextOffsetY))`, with rule LAYOUT-04's ties away from zero. Drawing adds the button's absolute origin. Baseline is origin.y plus the font baseline under rule 02; no extra caption baseline adjustment is applied. |
+| C2-TEXT-29 | DATA | `game-ui:Fonts/Tw Cent MT/TwCenMT22.ggxml`, ascent/descent/ascadj; `game-ui:FrontEnd/MainMenu.xml`, Context Font/FontStyle and GridButton Size/String/TextOffset fields; C2-TEXT-08 | With TwCenMT22 Shadow, h=baseline=19−4=15; descent 6 affects the multiline step, not single-line centering. A 320×45 menu button therefore places the caption 15 units below its top. Local x origins for SINGLE PLAYER, MULTIPLAYER, MODS, OPTIONS, OTHER, DLC and EXIT are respectively 93,102,132,118,130,143,143. MainStack/Exit absolute origins must come from the selected XML, including the BaseGame case in C2-LAYOUT-15; there is no per-label compensating offset. |

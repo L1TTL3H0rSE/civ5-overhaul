@@ -1,11 +1,18 @@
 # M1 — owner's unchanged main menu
 
-ANALYST handoff under mandate 14a, C2 + C2b + C2c, 10 October 2026. C3c receives `client/spec`
+ANALYST handoff under mandate 14a, through C2e, 10 October 2026. C3f receives `client/spec`
 only. The objective is the owner's real menu, real XML/Lua and real assets,
 rendered at the owner's scale. No recreated logo, substitute font, host-widget
 menu or edited game script satisfies this acceptance contract.
 
-**Current state: C3b reached a visible menu; C2c contracts delivered; not M1 PASS.**
+**Current state: C2e answers the nine C3d rendering questions below; not M1 PASS.**
+Ordinary parent bounds are not child clips. UI-set eligibility changes the
+conditional MainMenu source and therefore the stack, Exit, frame and trims.
+The native reference's actual post-activation sources and complete GPU pipeline
+remain measurement gates. C2e executed no client or engine. See
+[c2e-provenance.md](c2e-provenance.md) and [c2e-unresolved.md](c2e-unresolved.md).
+
+Historical C3b/C2c checkpoint, retained for the provider handoffs:
 C3b records 45 eager contexts (19 completed, 26 failed), 70 includes (13
 completed, 57 failed), and 115 total chunks (32 completed, 83 failed), with
 202 diagnostics. Its unchanged MainMenu shown handler stops at
@@ -44,13 +51,18 @@ reference capture, without modifying existing fixtures/pins/reference bundles.
 |---|---|---|
 | FrontEnd XML | `game/Assets/UI/FrontEnd/FrontEnd.xml` | Unique matching menu XML in the scoped data |
 | FrontEnd Lua | `game/Assets/DLC/UI_bc1/FrontEnd/FrontEnd.lua` or `game/Assets/DLC/VPUI/FrontEnd/FrontEnd.lua` | These two have identical SHA256 `55c1d8a4af968383b3bf6323e6c42805e0ccba91911764f4818b826eca99432f`; an eligible overriding DLC hit precedes Assets, but their equal-priority registration tie and actual eligibility require the source gate |
-| MainMenu XML | `game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml` | C1-ranked candidate; no Expansion2 MainMenu XML in this inventory |
+| MainMenu XML | `game/Assets/UI/FrontEnd/MainMenu.xml` under selected set Expansion2; `game/Assets/DLC/Expansion/UI/FrontEnd/MainMenu.xml` under Expansion1 | C2-LOAD-25/26: BaseGame plus one selected UI set, then existing priority/override lookup. Expansion2 has no MainMenu XML in the scoped inventory. These conditional winners require no stronger imported hit; the actual reference set remains unrecorded. |
 | MainMenu Lua | `game/Assets/UI/FrontEnd/MainMenu.lua` | Candidate paired independently from XML |
 | MainMenu include | `game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameDefaults.lua` | Synchronous include at MainMenu.lua line 4; actual IncludeFileList ordering must be logged |
-| Styles/colors | base Styles.xml and ColorAtlas.xml; Expansion1 Styles_Expansion1.xml; Expansion2 stylesheet/color candidates | Expansion1 contributes Grid9Detail162; effective style registration order must be recorded |
+| Styles/colors | base Styles.xml and ColorAtlas.xml plus eligible selected-set styles/colors | BaseGame MainMenu requests Grid9Detail140 from base Styles.xml. The Expansion1 menu requests its distinct Grid9Detail162. Eligibility precedes priority; effective registrations still require the source trace. |
 | Options child | `game/Assets/DLC/UI_4K/Fonts/OptionsMenu.xml` and `.lua` | Candidate contains the owner's launcher slider extension; its hidden initialization is relevant even though its interior is not a reference screen |
 
-Full source/asset hashes are in [m1-main-menu-assets.json](m1-main-menu-assets.json).
+The frozen 399-candidate source/asset hashes are in [m1-main-menu-assets.json](m1-main-menu-assets.json).
+That earlier conditional closure omitted BaseGame MainMenu.xml. C2e records
+its additional identity (12,589 bytes, SHA256
+`24182a32479ba935563da7fd6afaa0d8fea5f9d46f2407175893cfc4f9d4bbc3`)
+in C2-LOAD-26 and provenance, without altering that manifest or a reference
+bundle. C3f must regenerate its own closure for the declared selected set.
 The inherited C1 rank is explicitly named `candidate_rank_not_native_precedence`.
 Do not choose a package merely because that field is larger. Mounted UI lookup
 uses a lowercased basename, so a directory-qualified request is not itself a
@@ -345,13 +357,14 @@ dimensions from reconstructed logical texture dimensions. In particular:
 
 | Requested resource | Logical texture size | Use |
 |---|---|---|
-| CivilzationVAtlas.dds | 1920×1200 | Full-screen background, UniformToFill; source crop 1920×1080 in the target viewport |
+| CivilzationVAtlas.dds | 1920×1200 | Full-screen background, UniformToFill; source crop 1920×1080 at default, 1920×(1060×1920/1917) at P2 |
 | CivilzationV_Logo.dds | 630×200 | Civ5Logo |
-| Grid9Detail162.dds | 256×256 | 80-pixel-border main grid |
+| Grid9Detail140.dds / Grid9Detail162.dds | 256×256 / 256×256 | BaseGame menu's 70-unit borders / Expansion1 menu's 80-unit borders; distinct named styles |
 | Grid9FrameTurnsButton.dds | 32×128 | Menu button nine-slice/state rows |
 | topframe.dds / bottomframe.dds | 512×128 / 512×128 | Main grid frame |
-| topframe_MainMenu_Detail.dds | 512×32 | Detail image; the XML control width is 464 |
-| bar300x2.dds | 512×2 | Separator; XML control is 300×2 |
+| topframe_MainMenu_Detail.dds | 512×32 | Expansion1-only declared detail Image, 464×32 control; absent from BaseGame MainMenu |
+| WindowTrimLeft.dds / WindowTrimRight.dds | 98×394 / 98×394 | BaseGame controls 98×394; Expansion1 controls 82×396, omitted-stretch crop |
+| bar300x2.dds | 512×2 | Separator; XML control is 300×1, physical quad 600×2 at scale 2 |
 | TwCenMT22 Base/Shadow pages | 1024×1024 reconstructed | 512×512 metric coordinate basis; logical advances unchanged |
 
 These resource measurements use C1-ranked candidate backing files. The source
@@ -360,21 +373,46 @@ pages, their index DDS companions, styles, colors and source files are listed
 in the manifest. Promotion/touch/hover resources can be candidates without
 being visible in the steady reference.
 
-Calculated landmarks (DATA XML attributes plus BINARY C2-LAYOUT/C2-STACK;
-not measured screenshot bounds):
+Calculated landmarks for **C2-LOAD-26's conditional BaseGame MainMenu**
+(selected UI set Expansion2, no overriding MainMenu import). Rectangles are
+logical `[x,y,w,h]`; multiply each component by 2 for physical quads. They
+are DATA XML attributes plus BINARY layout/stack rules, not reference-pixel
+measurements or a record of native final rectangles.
 
-| Control | Logical rect | Physical rect at scale 2 |
+| Control | Default logical 1920×1080 | P2 logical 1917×1060 |
 |---|---|---|
-| Main Grid | 718,320,484,504 | 1436,640,968,1008 |
-| Civ5Logo | 1290,0,630,200 | 2580,0,1260,400 |
-| MainStack | 800,374,320,270 | 1600,748,640,540 |
-| SinglePlayerButton | 800,374,320,45 | 1600,748,640,90 |
-| MultiplayerButton | 800,419,320,45 | 1600,838,640,90 |
-| ModsButton | 800,464,320,45 | 1600,928,640,90 |
-| OptionsButton | 800,509,320,45 | 1600,1018,640,90 |
-| OtherButton | 800,554,320,45 | 1600,1108,640,90 |
-| ExpansionRulesSwitch | 800,599,320,45 | 1600,1198,640,90 |
-| ExitButton | 800,719,320,45 | 1600,1438,640,90 |
+| Main Grid | 720,332,480,480 | 719,322,480,480 |
+| Civ5Logo | 1290,0,630,200 | 1287,0,630,200 |
+| MainStack | 800,386,320,270 | 799,376,320,270 |
+| SinglePlayerButton | 800,386,320,45 | 799,376,320,45 |
+| MultiplayerButton | 800,431,320,45 | 799,421,320,45 |
+| ModsButton | 800,476,320,45 | 799,466,320,45 |
+| OptionsButton | 800,521,320,45 | 799,511,320,45 |
+| OtherButton | 800,566,320,45 | 799,556,320,45 |
+| ExpansionRulesSwitch | 800,611,320,45 | 799,601,320,45 |
+| ExitButton | 800,723,320,45 | 799,713,320,45 |
+| Top ornament | 704,237,512,128 | 703,227,512,128 |
+| Bottom ornament | 704,703,512,128 | 703,693,512,128 |
+| Left side trim | 727,376,98,394 | 726,366,98,394 |
+| Right side trim | 1095,376,98,394 | 1094,366,98,394 |
+| Six separators (x; y list; w,h) | 810; 430,475,520,565,610,722; 300,1 | 809; 420,465,510,555,600,712; 300,1 |
+
+Caption origin is each button origin plus its measured-label center and
+TextOffset (C2-TEXT-27–29); TwCenMT22's local y is 15 and baseline is another
+15 below that origin. Padded glyph ink is a separate measurement. The table
+does not add a font, stack or per-label correction to compensate for pixels.
+
+**Landmark changelog, 2026-10-10 C2e:** the former default table used
+Expansion1 XML without the UI-set eligibility qualification. Its arithmetic
+was correct for that explicit source: default Grid `[718,320,484,504]`,
+MainStack `[800,374,320,270]`, Exit `[800,719,320,45]`; at P2 the corresponding
+rectangles are `[717,310,484,504]`, `[799,364,320,270]`, `[799,709,320,45]`.
+C2-LOAD-25/26 and BaseGame XML's Size/Style/Offset fields establish the
+conditional replacement table above. Original Expansion1 vector inputs and
+expected objects remain valid and unchanged. Separate BaseGame vectors carry
+the new source/hash and changelog. The separator's former 300×2 control claim
+is corrected to 300×1 by both XMLs' Size field (C2-TEXTURE-11); its resource
+extent stays 512×2. No A4b region, tolerance or reference input changed.
 
 ## Later reference capture and PASS
 
@@ -570,3 +608,77 @@ queue timing, EULA Unicode/layout and reference pixels remain Astra-only under
 a separate authorization. The exact call sites and proposals are in
 [c2d-unresolved.md](c2d-unresolved.md). C2d did not launch either client or an
 engine and makes no new M1 acceptance claim.
+
+## C2e dispositions — the nine C3d rendering questions
+
+These dispositions answer [c3d-open-questions.md](c3d-open-questions.md),
+using its measurements as investigation pointers. They do not claim that a
+contract edit has fixed an implementation pixel. RULE means a stated behavior
+is established; LANDMARK CORRECTED names a source-qualified calculation;
+UNKNOWN requires the linked measurement. Multiple dispositions in a row
+separate the resolved rule from remaining reference-session evidence.
+
+| Question | Disposition and resolved-by class | Rules / correction | Remaining gate |
+|---|---|---|---|
+| A4c-01 top ornament | RULE — BINARY; LANDMARK CORRECTED — DATA | C2-LAYOUT-10–14 and C2-STYLE-12: an ordinary Grid does not clip its children to its rectangle; outside anchoring is geometry. BaseGame's top ornament follows its own Grid size and XML offset, as tabulated above. | MEASURE-C2E-SOURCES for actual XML/texture/index winners; MEASURE-C2E-PIPELINE for precise raster/output states. |
+| A4c-02 upper detail | RULE — BINARY + DATA + CORPUS | C2-LOAD-25–27, C2-TEXTURE-09–11: eligible UI set precedes priority. The scoped detail DDS/index pair exists in Expansion1UITextures, with hashes in LOAD-27, and has no Expansion2 same-name candidate. Omitted stretch remains a crop. Under LOAD-26's BaseGame XML there is no detail Image to draw. | UNKNOWN actual post-activation set/winners (LOAD-28); absence in a PNG alone does not establish source selection. Do not replace crop by Fill. |
+| A4c-03 bottom trim | RULE — BINARY; LANDMARK CORRECTED — DATA | C2-LAYOUT-10–14, C2-STYLE-12 and BaseGame XML: ordinary Grid clipping does not truncate the outside-bottom Image. Use selected XML geometry and creation order, including later overlapping controls. | SOURCES and PIPELINE; a large comparison rectangle also contains other draws. |
+| A4c-04 sides and frame | LANDMARK CORRECTED — DATA; RULE — BINARY + CORPUS | C2-STYLE-13, C2-TEXTURE-09–12, C2-LOAD-25/26: BaseGame requests Grid9Detail140 and full-size side Images. Expansion1's Grid9Detail162 borders and over-height side crops remain valid for that source. Supported smooth lookup clamps at logical texture edges. | UNKNOWN native reference source identities and unsupported sampler paths; no nine-slice reinterpretation of Images. |
+| A4c-05 separators | RULE — BINARY; LANDMARK CORRECTED — DATA | C2-LAYOUT-10–14, C2-STYLE-12, C2-TEXTURE-11 and C2-LAYOUT-15: GridButton/Stack do not establish parent-bounds clips. NoClip is caller-dependent; Stack/ScrollPanel have specialized dispatch. Control size corrected to 300×1; selected-source geometry supplies separator positions. | Source trace; exact scissor/sample edges if still material. No measured region was changed. |
+| A4c-06 six captions | LANDMARK CORRECTED — DATA; RULE — BINARY + CORPUS | C2-LOAD-25/26, C2-LAYOUT-15, C2-TEXT-27–29, C2-SCALE-10/11. P2 stack is conditionally `[799,376,320,270]`; default is `[800,386,320,270]`. Caption belongs to its GridButton, centered on measured label size; P2 logical viewport remains 1917×1060. | UNKNOWN actual native final source/rectangles. No baseline, font or scale adjustment inferred from ink displacement. |
+| A4c-07 Exit caption | LANDMARK CORRECTED — DATA; RULE — BINARY | C2-LAYOUT-15 and C2-TEXT-27–29: Exit is directly bottom-anchored to the selected Grid, outside the six-button stack. BaseGame's distinct Grid size/Exit offset gives the tabulated rects with the same caption rule. | SOURCES; the conditional calculation is not a native rectangle capture. |
+| A4c-08 logo | UNKNOWN — measurement proposal; partial RULE — CORPUS / CORPUS-public | C2-SCALE-11/12 establish supported smooth lookup and API sample centers; C2-STYLE-14 and C2-SCALE-14 retain blend, bound sampler/shader, target/sRGB and final output questions. Straight RGB from the lookup does not identify the bound blend state. | MEASURE-C2E-SOURCES and MEASURE-C2E-PIPELINE; capture the actual logo draw and its texture/index hashes. |
+| A4c-09 background | UNKNOWN — native precision; partial RULE — CORPUS-public + CORPUS | C2-TEXTURE-13/14 give independent BC1 reference decoding; C2-SCALE-11–13 distinguish sample centers, lookup arithmetic and API UNORM reference conversion. P2 UniformToFill crop remains correct. | MEASURE-C2E-BC1 / PIPELINE: compressed upload versus CPU expansion, GPU decode/filter precision, resource/view formats and final rounding. No decoder convention is selected from the two failing pixels. |
+
+Vector additions: LAYOUT **57 clip + 16 menu geometry**, TEXT **18 caption**,
+TEXTURE **15 extent + 1 source-qualified grid + 16 BC1**, LOAD **14**,
+STYLE **10 draw order**, SCALE **10 viewport/sample-center + 12 smooth lookup**.
+All **481** earlier input/expected objects remain unchanged; total **650**.
+Changelogs in the six touched vector documents record the source assumption
+and separator corrections. Native GPU UNKNOWNs have no invented expected
+pixel or passing vector. Schema/self-test results are in C2e provenance.
+
+## Ordered C3f pixel handoff — C2e
+
+The C3e provider/context work continues separately. C3f receives contracts,
+vectors and source identities only; no native analysis material is required.
+Apply fixes in this order so later pixel tests have meaningful inputs:
+
+1. **Resolve the selected UI set before selecting files.** Implement
+   C2-LOAD-25 with the existing priority, submount, import and activation/reload
+   rules. Log the declared set/platform and eligible roots. For the conditional
+   Expansion2 profile, regenerate the own-client XML/Lua/style/asset closure
+   with BaseGame MainMenu. Keep the actual-reference source gate open until
+   Astra supplies its trace. Expected effect: the frame, trims and upper-detail
+   presence follow one coherent source instead of mixed expansion candidates.
+2. **Implement clip ownership and draw dispatch.** Follow LAYOUT-10–14 and
+   STYLE-12; distinguish ordinary traversal, generic NoClip, Stack and
+   ScrollPanel. Preserve hidden/mouse-over suppression and creation order.
+   Expected effect: complete top/bottom ornaments and outside separators,
+   with overlapping regions still respecting their normal draw order.
+3. **Recalculate geometry from that source, then place captions.** Keep the
+   existing screen transform and anchor rounding. Use each GridButton's
+   measured label rectangle and TextOffset; Exit retains its direct Grid
+   anchor. Expected effect: the six captions move together with their stack,
+   while Exit follows its own bottom anchor. No per-label compensation.
+4. **Apply the selected styles and Image extent rules.** Retain distinct
+   named grid borders, omitted versus explicit stretch, ignored TextureSize,
+   and matching texture/index identities. Use logical texture edge clamping
+   only on established smooth paths. Expected effect: correct frame interior,
+   side width/height and edge sampling; a source-absent detail stays absent.
+5. **Check pipeline stages separately.** Run the named BC1 reference decoder
+   and smooth lookup vectors as isolated arithmetic tests. Do not label their
+   output an exact native GPU prediction. Obtain the PIPELINE/BC1 measurements
+   before claiming resolution of logo color/edges or residual background
+   precision. Expected effect: remaining differences have a measured stage
+   attribution, without tuning alpha, gamma or rounding to the reference.
+6. **Run implementation and acceptance checks.** Execute all contract vectors
+   in the own client, including the unchanged provider families after C3e;
+   report PASS/FAIL/NOT RUN separately. Regenerate own draw observations and
+   stable P2 frames, then reuse the fixed A4c regions and M1 tolerances.
+   Record each region's before/after result. A source or GPU UNKNOWN affecting
+   the scene prevents M1 PASS; neither schema success nor fewer bad pixels
+   closes that gate. Preserve the A4b reference bundle unchanged.
+
+The expected effects above are qualitative consequences of rules. Reference
+pixel coordinates or error minima are not implementation targets.

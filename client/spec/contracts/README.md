@@ -211,3 +211,66 @@ come from normal provider bootstrap, not an injected boolean; the existing
 C2c database/slot fixture is retained and only the actual Color call is added.
 The test does not load a game. All fixture operations are own-client tests
 for C3e; C2d validates their schema/references only.
+
+## C2e rendering addenda and vector convention
+
+C2e addresses exactly the nine C3d rendering questions. Its six contract
+addenda, source-qualified landmarks and C3f order are linked from
+`../m1-main-menu-contract.md`; provenance/remaining gates are in
+`../c2e-provenance.md` and `../c2e-unresolved.md`. The comparison profile is
+P2, physical 3834×2120 at scale 2, logical 1917×1060. The default/vector
+profile remains physical 3840×2160, logical 1920×1080.
+
+`CORPUS-public` identifies public primary documentation with URL and section;
+it establishes the stated API/reference behavior, not a captured game state.
+Schema 1 additionally permits an optional nonempty string-array `changelog`
+on a family document. Six such entries record C2e's additions/corrections;
+all 481 earlier input/expected objects remain unchanged. There are now 650
+vectors in 27 families. TEXTURE is explicitly a computational family with
+the same minimum of ten vectors. Validator/self-test success is schema and
+reference checking only.
+
+C2e isolated stimuli use these conventions:
+
+- `case=clip_support` starts at the supplied receiver and already positioned
+  child rectangle. `caller_dispatch=generic` means the receiver itself is
+  reached through an ordinary container's clipped child dispatcher, allowing
+  receiver NoClip to take effect. `ordinary` supplies no inherited clip.
+  Aggregate bounds enclose the supplied child and receiver. Scroll cases use
+  supplied absolute, already positioned child rectangles and scroll origin.
+  `child_path_clip=null` means no UI shader clip; the physical viewport still
+  bounds visibility. `visible_rect=null` means empty geometric support.
+  No vector claims that every point of an alpha texture is visible or fixes
+  an integer scissor conversion. Degenerate inputs are excluded.
+- `menu_geometry` supplies selected-source fields and six visible children;
+  the complete fixture queries all seven button rectangles and six separators.
+  Original MainMenu.lua determines real visibility in M1, separately.
+  BaseGame XML's path/hash is explicit DATA beyond the frozen 399-candidate
+  manifest; listed `assets` are supporting font/style/Lua/resource anchors.
+  The synthetic dimensions control these isolated tests; the original XML
+  remains unchanged on disk.
+- `gridbutton_caption` supplies the measured label size from TEXT rules.
+  Numeric TextOffset components exercise the caption setter, not decimal
+  XML-pair syntax. Caption origin/absolute baseline are pre-glyph-padding
+  logical observations. The wider-than-button case tests anchor rounding.
+- `image_extent` uses `StretchMode=null` for omission and the string `None`
+  for explicit None. TextureSize is intentionally ignored. Source extent
+  outside the texture tests geometry, not an invented native address mode.
+- `bc1_reference_decode` uses a stipulated eight-byte block, independent of
+  A4b. The named D3D11 public UNORM8/truncate profile is a reference decoder;
+  `native_gpu_exact=false` is part of every expectation. Do not substitute
+  D3D9's illustrative rounded interpolation for that named profile.
+- `screen_and_sample` stipulates a D3D11 single-sample render target with
+  viewport origin zero and the existing launcher transform. Physical sample
+  centers and logical sample positions are explicitly named. It does not
+  assert the native game's unrecorded viewport/scissor state.
+- `smooth_lookup_math` supplies four tap colors in order 00,10,11,01 at the
+  lookup input. It checks clamp, weights and alpha-weighted lookup before
+  output/blend; `arithmetic_abs_tolerance` overrides the general numeric
+  tolerance for that isolated arithmetic only. It does not relax M1's pixel
+  tolerance, assert GPU bitwise equality, or select a hardware sampler.
+- `skin_set_filter` tests eligibility with stipulated set/platform criteria;
+  surviving IDs stay in supplied registration order. Subsequent priority and
+  override lookup remain LOAD's separate rules. `draw_order` starts visible
+  ordinary receivers with the listed children and an optional built-in
+  caption; it records primitive submission, not depth/blend results.
