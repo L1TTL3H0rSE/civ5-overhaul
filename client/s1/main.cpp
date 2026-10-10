@@ -1,4 +1,5 @@
 #include "models.h"
+#include "render.h"
 #include <iostream>
 int main(int argc, char **argv) {
     using namespace s1;
@@ -9,6 +10,7 @@ int main(int argc, char **argv) {
             args[argv[i]] = argv[i + 1];
         }
         require(args.count("--install") != 0, "--install required");
+        if (args.count("--scene")) return runScene(args);
         Inputs inputs(args["--install"], false, true);
         Models models(inputs);
         if (args.count("--self-test")) {

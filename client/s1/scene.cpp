@@ -112,6 +112,10 @@ J Scene::audit(unsigned vw, unsigned vh, unsigned frame) const {
     out["viewport"] = numbers(vw, vh);
     out["inputs"] = models.inputs.verified;
     out["crop"] = map.crop(44, 55, 7, 7);
+    out["crop_plots"] = J::array();
+    for (unsigned y = 0; y < 7; ++y)
+        for (unsigned x = 0; x < 7; ++x)
+            out["crop_plots"].add(map.plot(44 + x, 55 + y));
     out["terrain_kind_counts"] = J::object();
     out["instances"] = J::array();
     for (unsigned y = 0; y < height; ++y)
@@ -132,6 +136,22 @@ J Scene::audit(unsigned vw, unsigned vh, unsigned frame) const {
                           (unsigned)tree.vertices.a.size(), (unsigned)tree.indices.size() / 3);
     out["unit_mesh"] = unit.report();
     out["forest_mesh"] = tree.report();
+    out["unit_model"] = unitFile.root()["Models"][0]["Name"];
+    out["forest_model"] = treeFile.root()["Models"][0]["Name"];
+    out["source_material_bindings"] = J::object();
+    const Mesh *meshes[] = {&unit, &tree};
+    const char *meshNames[] = {"unit", "forest"};
+    for (int m = 0; m < 2; ++m) {
+        const J &material = meshes[m]->source["MaterialBindings"][0]["Material"];
+        J row = J::object();
+        row["shader"] = material["ExtendedData"]["ShaderSet"];
+        row["maps"] = J::object();
+        for (size_t i = 0; i < material["Maps"].a.size(); ++i) {
+            const J &map = material["Maps"][i];
+            row["maps"][map["Usage"].str()] = models.inputs.named(basename(map["Map"]["Texture"]["FromFileName"].str()));
+        }
+        out["source_material_bindings"][meshNames[m]] = row;
+    }
     out["bones"] = (unsigned)skeleton.bones.a.size();
     out["bindings"] = (unsigned)skeleton.bindings.size();
     out["tree_anchor"] = treeAnchor.json();

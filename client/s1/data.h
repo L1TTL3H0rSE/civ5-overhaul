@@ -11,6 +11,7 @@ J array3(double x, double y, double z);
 struct Inputs {
     std::string install;
     J manifest, verified;
+    size_t ioBytes, hashedPayloadBytes;
     std::map<std::string, Bytes> payloads;
     Inputs(const std::string &game, bool sceneOnly, bool containers = false);
     const Bytes &get(const std::string &path) const;

@@ -1,0 +1,4607 @@
+{
+  "task": "S1b",
+  "status": "IN PROGRESS; steps 1-3 complete",
+  "profile": {
+    "profile": "S1-3D-v1",
+    "profile_commit": "c6afea28ee8a86a26c857d3f87449d87f7fbbf91",
+    "launch_commit": "ce74fdd3809e373035731e5686d719703670c3b2",
+    "canonical_utf8_lf_sha256": {
+      "assets.json": "207dc2787cbf1172afb4b1ccee914b907032a8d1f4af0fa6c9c86c0fb40bd07b",
+      "contract-vectors\\S1-ANIMATION.json": "a1b5bb186c400b3a923286dc22463a52b4d2123dc545c5e2a4dfc43650b26f3d",
+      "contract-vectors\\S1-GRANNY.json": "f2885056b63ced99fca221048922f1bb97230b3b0070d9302e4da34e16e1d72d",
+      "contract-vectors\\S1-HEX.json": "5e2d75b2a80cf8dfbcfffc466d1d253b5e162417fed78dcd30b60938e120c133",
+      "contract-vectors\\S1-MATERIAL.json": "ae8fbc2ede2e44b3a656111298201f0150c6d025602a89f72986fb672639b4df",
+      "contract-vectors\\S1-MESH.json": "46bb988ea28de5a32cfd9ed7608eaba91e0ce5e9f767863d105308b53ffbd4c9",
+      "contract-vectors\\S1-PLOT.json": "ecdfb661c5e80e22615865b72dd53f8ae93c3d1741d8f9239d230bb5209d2559",
+      "contract-vectors\\S1-SKELETON.json": "48ed5828fff64814f8cd4b4b0d9780150e972cc58e6b4c10032dce05001465d8",
+      "contract-vectors\\S1-TERRAIN.json": "d2d0086d9de86c393f9fffa4c3d8e756eb71d91e91b30c56533db939c508f540",
+      "contracts\\S1-ANIMATION.md": "598ec6053fa01c7892dabba7aaa66373dfa6b96814cd8c147878784cba3e80ae",
+      "contracts\\S1-GRANNY.md": "d8735cf918fd270bdd79a97956a0fc3e9ec11e1bd9f5168b0197518d15c9b3e8",
+      "contracts\\S1-HEX.md": "024c44f6ac4b50c69c5ee5d01608f47726692cee228de29d6f35b79a6757856d",
+      "contracts\\S1-MATERIAL.md": "2149f3fbde23744c34cabbc19a68491597e6c0dbc833363fb2f7b4d9bbabcb28",
+      "contracts\\S1-MESH.md": "18888562e7811645d62c574bb8e71cb4ee56dfbeb7c79e88f5bb52dab8bd969b",
+      "contracts\\S1-PLOT.md": "752f77dd1245989dd3f681c64538c9d83c492c2b06b88d737292458379dbcb23",
+      "contracts\\S1-SKELETON.md": "0c2e1ff2d8c15e9190e7d87c328ca7b1ca049300c31d68ff2ab2660f12618130",
+      "contracts\\S1-TERRAIN.md": "7a0cb81a819f4b5ab436ca38c7f37eeef24f72efeaa3962be0dba217d266efb9",
+      "public-sources.md": "75662333a766c1c5a3617ec8bade6587690059f0952378e725182289bb86a987",
+      "README.md": "eccb1a8e1ae7fcbecf22c100fd68f1e91e8fa46687fd10f0134cb9b21999baf6",
+      "s1-assessment-template.md": "b5ccf3d762700f416066631155bbd9184394a09e85cd63b0b4afc13d62068ef7",
+      "s1-measurement-protocol.md": "54b50ad12b0e9fbd6d0278416c43347284a636176457ed42fa0b5aa55d11ebad",
+      "s1-scene.md": "f0fb96e4658b49f17c37faa41a1e0c0b70587810e08503b42912746d074027b5",
+      "vectors.md": "9d95a53e743a63f1b88817a38a328d4c644fa4993c70f1456fc51646f7fd13aa",
+      "verification.md": "dab6aa10c914bfafcb3dac3c23df1b741b9a9fca21637314ada07f139f2bd2f9"
+    },
+    "assets": {
+      "schema": 1,
+      "profile": "S1-3D-v1",
+      "game_root": "owner-supplied read-only installed Civilization V directory",
+      "lookup": "Exact container plus case-insensitive entry basename; no priority search or fallback.",
+      "hash_policy": "Verify containers before timed runs; hash scene payloads during each cold process startup. Audit-only assets are used by offline vectors, not uploaded.",
+      "containers": [
+        {
+          "path": "game/Resource/Common/TerrainModels.fpk",
+          "bytes": 12503036,
+          "sha256": "a44983d0e147e47068369573110942ad9f44604dd015bc8f0026c636b75fc934"
+        },
+        {
+          "path": "game/Resource/Common/UnitModels.fpk",
+          "bytes": 62730908,
+          "sha256": "1256f65be0989f1a7192c1173ef4f4bc8b34b5b151167cff3c4d12c901f4c78b"
+        },
+        {
+          "path": "game/Resource/DX9/TerrainTextures.fpk",
+          "bytes": 93140280,
+          "sha256": "8fb5183a2fe92d8add58d7758a231caafb27a2eb87b1958284eaa7d42a49577b"
+        },
+        {
+          "path": "game/Resource/DX9/UnitsTextures.fpk",
+          "bytes": 39344924,
+          "sha256": "c878a79c34d2d50e0e46f6b6fa3aad3c9269d5220a24140f93aee153f55a1881"
+        }
+      ],
+      "files": [
+        {
+          "path": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+          "container": "game/Resource/Common/UnitModels.fpk",
+          "entry": "warrior.gr2",
+          "bytes": 31048,
+          "sha256": "9d34effba92d5dcc4340951bce65a08d620af2ee688cabf60d0bab8464ac0429",
+          "scene": true,
+          "role": "unit model, idle, dependencies or hashed-string dictionary"
+        },
+        {
+          "path": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+          "container": "game/Resource/Common/UnitModels.fpk",
+          "entry": "warrior_idlea.gr2",
+          "bytes": 6120,
+          "sha256": "7a6bde9dbb15f0916a920119774c1e803c92677660119c69c5d0bd32bee0cd88",
+          "scene": true,
+          "role": "unit model, idle, dependencies or hashed-string dictionary"
+        },
+        {
+          "path": "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+          "container": "game/Resource/Common/UnitModels.fpk",
+          "entry": "warrior.fxsxml",
+          "bytes": 3443,
+          "sha256": "849cfc87d68bbae5830faf3ced3913686acb60803c6ed2e86e485fde8873fc35",
+          "scene": true,
+          "role": "unit model, idle, dependencies or hashed-string dictionary"
+        },
+        {
+          "path": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+          "container": "game/Resource/Common/UnitModels.fpk",
+          "entry": "unitmodels_stringdatabase.gsd",
+          "bytes": 160004,
+          "sha256": "f063955e71728fc76fdc097b9759e291f203c895d32f5f6eeaf5e4f78f73a959",
+          "scene": true,
+          "role": "unit model, idle, dependencies or hashed-string dictionary"
+        },
+        {
+          "path": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+          "container": "game/Resource/Common/TerrainModels.fpk",
+          "entry": "forest_europe.gr2",
+          "bytes": 11636,
+          "sha256": "1999bd34db5d5e9e93571051c740aac2f17414060dd402ce90bd0b4c930c66e7",
+          "scene": true,
+          "role": "forest mesh or hashed-string dictionary"
+        },
+        {
+          "path": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+          "container": "game/Resource/Common/TerrainModels.fpk",
+          "entry": "terrainmodels_stringdatabase.gsd",
+          "bytes": 8760,
+          "sha256": "8934020a30192faffe6dce2928ef181b2466885cf8d6927058a26ba28477dfe4",
+          "scene": true,
+          "role": "forest mesh or hashed-string dictionary"
+        },
+        {
+          "path": "game/Resource/Common/TerrainModels.fpk::forests.xml",
+          "container": "game/Resource/Common/TerrainModels.fpk",
+          "entry": "forests.xml",
+          "bytes": 1119,
+          "sha256": "0dd8df2eac25182af0e0b855471b286bc1b2428869ea7e7e1f899a581b3d0b7b",
+          "scene": false,
+          "role": "native terrain provenance; not applied by the spike"
+        },
+        {
+          "path": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+          "container": "game/Resource/Common/TerrainModels.fpk",
+          "entry": "terraindef.csv",
+          "bytes": 2905,
+          "sha256": "a293af18ecc5c96a4343a969f3cfd1692bdb4ef05ac68da772c6f4873c16fdc4",
+          "scene": false,
+          "role": "native terrain provenance; not applied by the spike"
+        },
+        {
+          "path": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+          "container": "game/Resource/DX9/UnitsTextures.fpk",
+          "entry": "warrior_diff.dds",
+          "bytes": 22000,
+          "sha256": "b5ca3af3c5584da59e1ecfb9c3c83871792c5f02493641a8f777ac1033b5cd1c",
+          "scene": true,
+          "role": "base-color upload",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/UnitsTextures.fpk::warrior_sref.dds",
+          "container": "game/Resource/DX9/UnitsTextures.fpk",
+          "entry": "warrior_sref.dds",
+          "bytes": 22000,
+          "sha256": "5c9a3f48ddd68989bb5de7d6fb141fc8bd0976a95190b6c449a795636c913654",
+          "scene": false,
+          "role": "native material reference, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/UnitsTextures.fpk::unit_irradiance.dds",
+          "container": "game/Resource/DX9/UnitsTextures.fpk",
+          "entry": "unit_irradiance.dds",
+          "bytes": 4304,
+          "sha256": "1e454181755a473eabda627edfe634a33907ce93624adde886eaed27c4518196",
+          "scene": false,
+          "role": "native material reference, audit only",
+          "dds": {
+            "height": 32,
+            "width": 32,
+            "mip_count": 6,
+            "caps2": 65024,
+            "format": "DXT1"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_dull.dds",
+          "container": "game/Resource/DX9/UnitsTextures.fpk",
+          "entry": "unit_environment_dull.dds",
+          "bytes": 4304,
+          "sha256": "a2280baf9c227c93a26855f439655cf8d2193fdb0ffeaac7bdbeab4f0f9898a1",
+          "scene": false,
+          "role": "native material reference, audit only",
+          "dds": {
+            "height": 32,
+            "width": 32,
+            "mip_count": 6,
+            "caps2": 65024,
+            "format": "DXT1"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_sharp.dds",
+          "container": "game/Resource/DX9/UnitsTextures.fpk",
+          "entry": "unit_environment_sharp.dds",
+          "bytes": 4304,
+          "sha256": "518608500076198a4e3c0382fb42a01e187d44a1cab943762b244034036f2841",
+          "scene": false,
+          "role": "native material reference, audit only",
+          "dds": {
+            "height": 32,
+            "width": 32,
+            "mip_count": 6,
+            "caps2": 65024,
+            "format": "DXT1"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+          "container": "game/Resource/DX9/TerrainTextures.fpk",
+          "entry": "forest_europe.dds",
+          "bytes": 87536,
+          "sha256": "4bffd3a5f1c449a4d053de998472d57830ae6a41b8b2e0f73ba189a2f3013321",
+          "scene": true,
+          "role": "base-color upload",
+          "dds": {
+            "height": 256,
+            "width": 256,
+            "mip_count": 9,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+          "container": "game/Resource/DX9/TerrainTextures.fpk",
+          "entry": "euro_grassland_d.dds",
+          "bytes": 1398256,
+          "sha256": "f5bee0d0e6265127d6d1c123c6e10fe87d808492a3776a40c80409f870629049",
+          "scene": true,
+          "role": "base-color upload",
+          "dds": {
+            "height": 1024,
+            "width": 1024,
+            "mip_count": 11,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+          "container": "game/Resource/DX9/TerrainTextures.fpk",
+          "entry": "euro_plain_d.dds",
+          "bytes": 1398256,
+          "sha256": "bd4b60edde4e4134b2a7c7c19d0eead37c667f15454acb72af401f670b571d95",
+          "scene": true,
+          "role": "base-color upload",
+          "dds": {
+            "height": 1024,
+            "width": 1024,
+            "mip_count": 11,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+          "container": "game/Resource/DX9/TerrainTextures.fpk",
+          "entry": "euro_mountain_base_d.dds",
+          "bytes": 349680,
+          "sha256": "f5df469d43b86559f9a250a8b6e40750d71d2e5ee38d973ed817792fb39c6ce6",
+          "scene": true,
+          "role": "base-color upload",
+          "dds": {
+            "height": 512,
+            "width": 512,
+            "mip_count": 10,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+          "container": "game/Resource/DX9/TerrainTextures.fpk",
+          "entry": "euro_mountain_top_d.dds",
+          "bytes": 349680,
+          "sha256": "189ee0be0b1ed7d8ae071b72650b94fdc65284c45d929ea50d39ddd95823cdef",
+          "scene": true,
+          "role": "base-color upload",
+          "dds": {
+            "height": 512,
+            "width": 512,
+            "mip_count": 10,
+            "caps2": 0,
+            "format": "DXT5"
+          }
+        },
+        {
+          "path": "game/Assets/Maps/Mediterranean.Civ5Map",
+          "bytes": 113884,
+          "sha256": "8a807834ab913e3cb500338c0b15cdceb6846c69ec63eb7fc0b97dd99bedbd1f",
+          "scene": true,
+          "role": "source base-plot data; crop only"
+        },
+        {
+          "path": "game/Assets/Maps/Earth_Duel.Civ5Map",
+          "bytes": 24084,
+          "sha256": "6626252e8a8646a6cea818108bd55ecf4f18d0f7e6b2a9a5f330ddaf5a7ead34",
+          "scene": false,
+          "role": "version 12/11 base-plot decode vectors"
+        },
+        {
+          "path": "game/Assets/Maps/M_AncientLake.Civ5Map",
+          "bytes": 56042,
+          "sha256": "c6c13322a4301b1534adf1902d99e4485475780fc6d9e31586e0a2c02ba272e4",
+          "scene": false,
+          "role": "version 12/11 base-plot decode vectors"
+        },
+        {
+          "path": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+          "bytes": 2934,
+          "sha256": "ce16f7e024672fa756fec012f6c21925461705b8ecf66bfed0940ba170ce5a4a",
+          "scene": false,
+          "role": "explicit Europe material rows; package priority not inferred"
+        },
+        {
+          "path": "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+          "bytes": 27595584,
+          "sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a",
+          "scene": false,
+          "role": "opaque terrain cache; later analysis input"
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+          "bytes": 282,
+          "sha256": "06d13f7c7502651e8ec595135190ac1ac74120e37c9ac8a2d2df116a7efd3444",
+          "scene": true,
+          "role": "selected piece descriptor"
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+          "bytes": 131200,
+          "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d",
+          "scene": true,
+          "role": "CPU height input",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "D3DFMT_36"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T1.dds",
+          "bytes": 65664,
+          "sha256": "8ebd81e1d213984c1d70fa1b2f85aff1ac2f1e9db01d861729e5b766f9626914",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H_BLEND.dds",
+          "bytes": 65664,
+          "sha256": "4791ef01f2416a0967cc7d962b51663d935811a115534d1e956a12915033da95",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T_BLEND.dds",
+          "bytes": 87508,
+          "sha256": "da475a577781640b8b71d73b4e250871b6ec32463ac31d337f1e69b1fe60a2ac",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+          "bytes": 287,
+          "sha256": "7a326fa82e3486148fdebfcb2b66a1f85c019fb0c3c75dd12dc882be4cc4cd9a",
+          "scene": true,
+          "role": "selected piece descriptor"
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+          "bytes": 131200,
+          "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c",
+          "scene": true,
+          "role": "CPU height input",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "D3DFMT_36"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T1.dds",
+          "bytes": 65664,
+          "sha256": "0b6bb8a3c633fcba228e605598bd8ec101473846ce02872bb79e1da62561e980",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H_BLEND.dds",
+          "bytes": 87508,
+          "sha256": "f94fabc93141506dcad887e3d5c74f6a6eb78ec46f12ebc5bca713bbd5f8ae00",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T_BLEND.dds",
+          "bytes": 65664,
+          "sha256": "cbba96e401e00051f18803ea2ca21348c95fa6d3fd16fca5a470cd1c9cae14a9",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+          "bytes": 270,
+          "sha256": "4a98fd771d1d55eff149cdd2dc58481e3764e7e9982fa5564655dd2d02fd4a9f",
+          "scene": true,
+          "role": "selected piece descriptor"
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds",
+          "bytes": 131200,
+          "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d",
+          "scene": true,
+          "role": "CPU height input",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "D3DFMT_36"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T1.dds",
+          "bytes": 65664,
+          "sha256": "7644683d6bcb901c0358fd1784c43987395f478f02e2fcb97975556cac55d0e5",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H_BLEND.dds",
+          "bytes": 65664,
+          "sha256": "2702a181f5b63db8695ea19b4ed37d457090e239184ce77191e22cb4fe744752",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T_BLEND.dds",
+          "bytes": 87508,
+          "sha256": "e74d68c25993d8c9206b30aa24e77a7846d28ec1248451c422078c19a2412c1a",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+          "bytes": 307,
+          "sha256": "b417982eaa470ecbf95ad67ae850d2b675647e4e60076a593a6b052432cca5b4",
+          "scene": true,
+          "role": "selected piece descriptor"
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds",
+          "bytes": 131200,
+          "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c",
+          "scene": true,
+          "role": "CPU height input",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "D3DFMT_36"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T1.dds",
+          "bytes": 65664,
+          "sha256": "1d178a1f1013c3b83311cc390fe872cd88993b1267a290b24a38a89c44ea3f48",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H_BLEND.dds",
+          "bytes": 65664,
+          "sha256": "5fde02f3a4e3320611b382cd167787d0726ca796712372314ab4aa595de0cf87",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T_BLEND.dds",
+          "bytes": 65664,
+          "sha256": "a43b893ce94ee4fd5422c12a75702bdd14e43d454094c860a1509a326f269050",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+          "bytes": 288,
+          "sha256": "5c3c7285f1e2cdb51a2b3fa07294dcaafc649176c7af93cb084723675766c2fb",
+          "scene": true,
+          "role": "selected piece descriptor"
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds",
+          "bytes": 174888,
+          "sha256": "a5f6015613bf4cbd07ac64bbb218137a6d2002447b6032a3d532588c708736da",
+          "scene": true,
+          "role": "CPU height input",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "D3DFMT_36"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T1.dds",
+          "bytes": 65664,
+          "sha256": "7a9d3bad364af6ad380de901060dc299dcd6f7842d84d0a92f3bab8596efac13",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H_BLEND.dds",
+          "bytes": 87508,
+          "sha256": "1240828fba05f6ab0036133ecebf07d1dbf4a04f4834f3d1aff90fedc832168c",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 8,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        },
+        {
+          "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T_BLEND.dds",
+          "bytes": 65664,
+          "sha256": "94c7b5ccf322a28563dc9b9fabf1bdabbc9c0b3be92507b868eb5d78c795f869",
+          "scene": false,
+          "role": "native blend/palette input, audit only",
+          "dds": {
+            "height": 128,
+            "width": 128,
+            "mip_count": 1,
+            "caps2": 0,
+            "format": "BGRA8"
+          }
+        }
+      ]
+    }
+  },
+  "schema": {
+    "s1_families": 8,
+    "s1_vectors": 303,
+    "default_families": 34,
+    "default_vectors": 791,
+    "self_tests": "PASS; schema only"
+  },
+  "inputs": {
+    "time": 1791675809.7521367,
+    "status": "PASS",
+    "containers": 4,
+    "payloads": 48,
+    "scene_payloads": 23,
+    "records": [
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk",
+        "bytes": 12503036,
+        "sha256": "a44983d0e147e47068369573110942ad9f44604dd015bc8f0026c636b75fc934"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk",
+        "bytes": 62730908,
+        "sha256": "1256f65be0989f1a7192c1173ef4f4bc8b34b5b151167cff3c4d12c901f4c78b"
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk",
+        "bytes": 93140280,
+        "sha256": "8fb5183a2fe92d8add58d7758a231caafb27a2eb87b1958284eaa7d42a49577b"
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk",
+        "bytes": 39344924,
+        "sha256": "c878a79c34d2d50e0e46f6b6fa3aad3c9269d5220a24140f93aee153f55a1881"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::warrior.gr2",
+        "bytes": 31048,
+        "sha256": "9d34effba92d5dcc4340951bce65a08d620af2ee688cabf60d0bab8464ac0429",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::warrior_idlea.gr2",
+        "bytes": 6120,
+        "sha256": "7a6bde9dbb15f0916a920119774c1e803c92677660119c69c5d0bd32bee0cd88",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::warrior.fxsxml",
+        "bytes": 3443,
+        "sha256": "849cfc87d68bbae5830faf3ced3913686acb60803c6ed2e86e485fde8873fc35",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk::unitmodels_stringdatabase.gsd",
+        "bytes": 160004,
+        "sha256": "f063955e71728fc76fdc097b9759e291f203c895d32f5f6eeaf5e4f78f73a959",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::forest_europe.gr2",
+        "bytes": 11636,
+        "sha256": "1999bd34db5d5e9e93571051c740aac2f17414060dd402ce90bd0b4c930c66e7",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::terrainmodels_stringdatabase.gsd",
+        "bytes": 8760,
+        "sha256": "8934020a30192faffe6dce2928ef181b2466885cf8d6927058a26ba28477dfe4",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::forests.xml",
+        "bytes": 1119,
+        "sha256": "0dd8df2eac25182af0e0b855471b286bc1b2428869ea7e7e1f899a581b3d0b7b",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+        "bytes": 2905,
+        "sha256": "a293af18ecc5c96a4343a969f3cfd1692bdb4ef05ac68da772c6f4873c16fdc4",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+        "bytes": 22000,
+        "sha256": "b5ca3af3c5584da59e1ecfb9c3c83871792c5f02493641a8f777ac1033b5cd1c",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::warrior_sref.dds",
+        "bytes": 22000,
+        "sha256": "5c9a3f48ddd68989bb5de7d6fb141fc8bd0976a95190b6c449a795636c913654",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::unit_irradiance.dds",
+        "bytes": 4304,
+        "sha256": "1e454181755a473eabda627edfe634a33907ce93624adde886eaed27c4518196",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_dull.dds",
+        "bytes": 4304,
+        "sha256": "a2280baf9c227c93a26855f439655cf8d2193fdb0ffeaac7bdbeab4f0f9898a1",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk::unit_environment_sharp.dds",
+        "bytes": 4304,
+        "sha256": "518608500076198a4e3c0382fb42a01e187d44a1cab943762b244034036f2841",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+        "bytes": 87536,
+        "sha256": "4bffd3a5f1c449a4d053de998472d57830ae6a41b8b2e0f73ba189a2f3013321",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+        "bytes": 1398256,
+        "sha256": "f5bee0d0e6265127d6d1c123c6e10fe87d808492a3776a40c80409f870629049",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+        "bytes": 1398256,
+        "sha256": "bd4b60edde4e4134b2a7c7c19d0eead37c667f15454acb72af401f670b571d95",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+        "bytes": 349680,
+        "sha256": "f5df469d43b86559f9a250a8b6e40750d71d2e5ee38d973ed817792fb39c6ce6",
+        "scene": true
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+        "bytes": 349680,
+        "sha256": "189ee0be0b1ed7d8ae071b72650b94fdc65284c45d929ea50d39ddd95823cdef",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/Maps/Mediterranean.Civ5Map",
+        "bytes": 113884,
+        "sha256": "8a807834ab913e3cb500338c0b15cdceb6846c69ec63eb7fc0b97dd99bedbd1f",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/Maps/Earth_Duel.Civ5Map",
+        "bytes": 24084,
+        "sha256": "6626252e8a8646a6cea818108bd55ecf4f18d0f7e6b2a9a5f330ddaf5a7ead34",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/Maps/M_AncientLake.Civ5Map",
+        "bytes": 56042,
+        "sha256": "c6c13322a4301b1534adf1902d99e4485475780fc6d9e31586e0a2c02ba272e4",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "bytes": 2934,
+        "sha256": "ce16f7e024672fa756fec012f6c21925461705b8ecf66bfed0940ba170ce5a4a",
+        "scene": false
+      },
+      {
+        "path": "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+        "bytes": 27595584,
+        "sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "bytes": 282,
+        "sha256": "06d13f7c7502651e8ec595135190ac1ac74120e37c9ac8a2d2df116a7efd3444",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+        "bytes": 131200,
+        "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T1.dds",
+        "bytes": 65664,
+        "sha256": "8ebd81e1d213984c1d70fa1b2f85aff1ac2f1e9db01d861729e5b766f9626914",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "4791ef01f2416a0967cc7d962b51663d935811a115534d1e956a12915033da95",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_T_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "da475a577781640b8b71d73b4e250871b6ec32463ac31d337f1e69b1fe60a2ac",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "bytes": 287,
+        "sha256": "7a326fa82e3486148fdebfcb2b66a1f85c019fb0c3c75dd12dc882be4cc4cd9a",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+        "bytes": 131200,
+        "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T1.dds",
+        "bytes": 65664,
+        "sha256": "0b6bb8a3c633fcba228e605598bd8ec101473846ce02872bb79e1da62561e980",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "f94fabc93141506dcad887e3d5c74f6a6eb78ec46f12ebc5bca713bbd5f8ae00",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_T_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "cbba96e401e00051f18803ea2ca21348c95fa6d3fd16fca5a470cd1c9cae14a9",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "bytes": 270,
+        "sha256": "4a98fd771d1d55eff149cdd2dc58481e3764e7e9982fa5564655dd2d02fd4a9f",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds",
+        "bytes": 131200,
+        "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T1.dds",
+        "bytes": 65664,
+        "sha256": "7644683d6bcb901c0358fd1784c43987395f478f02e2fcb97975556cac55d0e5",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "2702a181f5b63db8695ea19b4ed37d457090e239184ce77191e22cb4fe744752",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_T_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "e74d68c25993d8c9206b30aa24e77a7846d28ec1248451c422078c19a2412c1a",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "bytes": 307,
+        "sha256": "b417982eaa470ecbf95ad67ae850d2b675647e4e60076a593a6b052432cca5b4",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds",
+        "bytes": 131200,
+        "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T1.dds",
+        "bytes": 65664,
+        "sha256": "1d178a1f1013c3b83311cc390fe872cd88993b1267a290b24a38a89c44ea3f48",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "5fde02f3a4e3320611b382cd167787d0726ca796712372314ab4aa595de0cf87",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_T_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "a43b893ce94ee4fd5422c12a75702bdd14e43d454094c860a1509a326f269050",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "bytes": 288,
+        "sha256": "5c3c7285f1e2cdb51a2b3fa07294dcaafc649176c7af93cb084723675766c2fb",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds",
+        "bytes": 174888,
+        "sha256": "a5f6015613bf4cbd07ac64bbb218137a6d2002447b6032a3d532588c708736da",
+        "scene": true
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T1.dds",
+        "bytes": 65664,
+        "sha256": "7a9d3bad364af6ad380de901060dc299dcd6f7842d84d0a92f3bab8596efac13",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H_BLEND.dds",
+        "bytes": 87508,
+        "sha256": "1240828fba05f6ab0036133ecebf07d1dbf4a04f4834f3d1aff90fedc832168c",
+        "scene": false
+      },
+      {
+        "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_T_BLEND.dds",
+        "bytes": 65664,
+        "sha256": "94c7b5ccf322a28563dc9b9fabf1bdabbc9c0b3be92507b868eb5d78c795f869",
+        "scene": false
+      }
+    ],
+    "loader": "client/tools/fpk_probe.py; read-only; payloads retained only in memory"
+  },
+  "vectors": {
+    "PASS": 303,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0,
+    "families": {
+      "S1-ANIMATION": {
+        "PASS": 39,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-GRANNY": {
+        "PASS": 66,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-HEX": {
+        "PASS": 28,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-MATERIAL": {
+        "PASS": 30,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-MESH": {
+        "PASS": 31,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-PLOT": {
+        "PASS": 30,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-SKELETON": {
+        "PASS": 33,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "S1-TERRAIN": {
+        "PASS": 46,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      }
+    },
+    "vectors": [
+      {
+        "id": "S1-ANIMATION.idle-metadata",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanLCalf-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanLFoot-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanNeck2-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanPelvis-PositionCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanPelvis-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRCalf-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRFoot-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRForearm-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanRThigh-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanSpine1-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-Base_HumanSpine2-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-bone_CLUB-PositionCurve",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.controls-bone_CLUB-OrientationCurve",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-00",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-01",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-02",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-03",
+        "status": "PASS",
+        "largest_numeric_error": 2.3092638912203256e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-04",
+        "status": "PASS",
+        "largest_numeric_error": 2.3092638912203256e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-05",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-06",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-07",
+        "status": "PASS",
+        "largest_numeric_error": 3.2862601528904634e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-08",
+        "status": "PASS",
+        "largest_numeric_error": 4.263256414560601e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-09",
+        "status": "PASS",
+        "largest_numeric_error": 2.7533531010703882e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-10",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-11",
+        "status": "PASS",
+        "largest_numeric_error": 5.684341886080802e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-12",
+        "status": "PASS",
+        "largest_numeric_error": 4.263256414560601e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-13",
+        "status": "PASS",
+        "largest_numeric_error": 2.4868995751603507e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.idle-sample-14",
+        "status": "PASS",
+        "largest_numeric_error": 2.842170943040401e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-0-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-90-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-180-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-360-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-0-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-0-49",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-90-17",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-1800-49",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-3600-25",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-ANIMATION.heavy-clock-1-38",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.header",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.fixups-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-4",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.section-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.fixups-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.header",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.section-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.fixups-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.section-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.fixups-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.header",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.fixups-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.section-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.fixups-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.header",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.section-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.fixups-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.header",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.section-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.fixups-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.unitmodels_stringdatabase.gsd.dictionary",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.terrainmodels_stringdatabase.gsd.dictionary",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.FromArtToolName",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ArtToolInfo.UnitsPerMeter",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMajorRevision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-ExporterInfo.ExporterMinorRevision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Models",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Skeletons",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Animations",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.MaterialBindings.0.Material.ExtendedData.ShaderSet",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.BoneBindings.0.BoneName",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Models.0.Skeleton.Name",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryVertexData.Vertices",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior.gr2.path-Meshes.0.PrimaryTopology.Indices16",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.FromArtToolName",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ArtToolInfo.UnitsPerMeter",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMajorRevision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-ExporterInfo.ExporterMinorRevision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Models",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Meshes",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Skeletons",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.warrior_idlea.gr2.path-Animations.0.TrackGroups.0.TransformTracks.0.OrientationCurve.CurveData",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.FromArtToolName",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ArtToolInfo.UnitsPerMeter",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMajorRevision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-ExporterInfo.ExporterMinorRevision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Models",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Meshes",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Skeletons",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.forest_europe.gr2.path-Animations",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.reject-magic-byte",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.reject-declared-file-size",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.reject-compressed-crc",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-GRANNY.reject-version",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-7-0-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-7-1-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-7-0-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-7-1-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-7-3-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-7-6-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.population-7",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-40-0-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-40-1-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-40-0-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-40-1-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-40-20-20",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.center-40-39-39",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.population-40",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.corner-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.corner-1",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.corner-2",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.corner-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.corner-4",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.corner-5",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.subdivision",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-0",
+        "status": "PASS",
+        "largest_numeric_error": 2.2737367544323206e-13,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-1",
+        "status": "PASS",
+        "largest_numeric_error": 2.2737367544323206e-13,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-2",
+        "status": "PASS",
+        "largest_numeric_error": 3.410605131648481e-13,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-3",
+        "status": "PASS",
+        "largest_numeric_error": 2.2737367544323206e-13,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-4",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-5",
+        "status": "PASS",
+        "largest_numeric_error": 3.410605131648481e-13,
+        "errors": []
+      },
+      {
+        "id": "S1-HEX.projection-6",
+        "status": "PASS",
+        "largest_numeric_error": 4.547473508864641e-13,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.binding-BaseTextureMap",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.binding-SREFMap",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.binding-IrradianceCubeMap",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.binding-DullEnvironmentCubeMap",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.binding-EnvironmentCubeMap",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.unit-state-metadata",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.dds-warrior_diff.dds",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.dds-forest_europe.dds",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_grassland_d.dds",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_plain_d.dds",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_mountain_base_d.dds",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.dds-euro_mountain_top_d.dds",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-00",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-01",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-02",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-03",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-04",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-05",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-06",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-07",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-08",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-09",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-10",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.lighting-11",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-127",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-128",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.forest-alpha-255",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.backface-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MATERIAL.backface-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-streams",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-17",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-86",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-172",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-258",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-431",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-603",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-690",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-861",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-vertex-862",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-73",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-171",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-333",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-500",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.warrior-triangle-673",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-4",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-5",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-6",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-7",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-8",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-9",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-10",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-MESH.forest-mesh-11",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-83-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-83-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-81-11",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-83-11",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-84-12",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-100-29",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-103-29",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-5-33",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-7-35",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-68-50",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-44-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-45-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-46-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-47-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-48-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-49-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-50-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-44-56",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-47-58",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-48-59",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.mediterranean-50-61",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.crop",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.base",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.0-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.28-28",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.M_AncientLake.Civ5Map.55-55",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.base",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.0-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.20-12",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-PLOT.Earth_Duel.Civ5Map.39-23",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.binding-map",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-3",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-4",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-5",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-6",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-7",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-8",
+        "status": "PASS",
+        "largest_numeric_error": 1.3322676295501878e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-9",
+        "status": "PASS",
+        "largest_numeric_error": 1.3322676295501878e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-10",
+        "status": "PASS",
+        "largest_numeric_error": 1.4210854715202004e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-11",
+        "status": "PASS",
+        "largest_numeric_error": 4.996003610813204e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-12",
+        "status": "PASS",
+        "largest_numeric_error": 8.881784197001252e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-13",
+        "status": "PASS",
+        "largest_numeric_error": 1.7763568394002505e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-14",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-15",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-16",
+        "status": "PASS",
+        "largest_numeric_error": 1.7763568394002505e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-17",
+        "status": "PASS",
+        "largest_numeric_error": 3.552713678800501e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-18",
+        "status": "PASS",
+        "largest_numeric_error": 7.105427357601002e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-19",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-20",
+        "status": "PASS",
+        "largest_numeric_error": 5.551115123125783e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-21",
+        "status": "PASS",
+        "largest_numeric_error": 8.881784197001252e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-bone-22",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-0",
+        "status": "PASS",
+        "largest_numeric_error": 3.552713678800501e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-86",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-172",
+        "status": "PASS",
+        "largest_numeric_error": 1.4210854715202004e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-258",
+        "status": "PASS",
+        "largest_numeric_error": 7.105427357601002e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-431",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-603",
+        "status": "PASS",
+        "largest_numeric_error": 3.552713678800501e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-690",
+        "status": "PASS",
+        "largest_numeric_error": 7.105427357601002e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-861",
+        "status": "PASS",
+        "largest_numeric_error": 1.4210854715202004e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-SKELETON.bind-skin-862",
+        "status": "PASS",
+        "largest_numeric_error": 4.440892098500626e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass.descriptor",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass.height-4",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.descriptor",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-0",
+        "status": "PASS",
+        "largest_numeric_error": 2.7755575615628914e-17,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-2",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.grass_hill.height-4",
+        "status": "PASS",
+        "largest_numeric_error": 8.673617379884035e-19,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains.descriptor",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains.height-4",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.descriptor",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-0",
+        "status": "PASS",
+        "largest_numeric_error": 2.7755575615628914e-17,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-2",
+        "status": "PASS",
+        "largest_numeric_error": 1.1102230246251565e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-3",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.plains_hill.height-4",
+        "status": "PASS",
+        "largest_numeric_error": 8.673617379884035e-19,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.mountain.descriptor",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-0",
+        "status": "PASS",
+        "largest_numeric_error": 4.1799896877137144e-14,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-1",
+        "status": "PASS",
+        "largest_numeric_error": 3.885780586188048e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-2",
+        "status": "PASS",
+        "largest_numeric_error": 2.220446049250313e-16,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-3",
+        "status": "PASS",
+        "largest_numeric_error": 1.7208456881689926e-15,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.mountain.height-4",
+        "status": "PASS",
+        "largest_numeric_error": 1.734723475976807e-18,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_GRASS0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_PLAINS0",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_GRASS1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_PLAINS1",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_GRASS2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.select-TERRAIN_PLAINS2",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-00",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-01",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-02",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-03",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-04",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-05",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-06",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-07",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-08",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      },
+      {
+        "id": "S1-TERRAIN.blend-09",
+        "status": "PASS",
+        "largest_numeric_error": 0.0,
+        "errors": []
+      }
+    ],
+    "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb"
+  },
+  "vector_repeatability": "PASS; all raw actual-result JSON equal across step2 and final GPU-linked executable",
+  "native_self_test": {
+    "bind_matrix_max_error": 4.577413848494416e-05,
+    "bind_skin_max_error": 1.957018375822739e-05,
+    "bind_vertices": 863,
+    "finite_height_normal_samples": 4590,
+    "malformed_gr2_rejected": 7,
+    "malformed_maps_rejected": 3,
+    "missing_transform_rejected": true,
+    "status": "PASS",
+    "upward_triangles_per_plot": 1536
+  },
+  "scenes": [
+    {
+      "cell": "small-p2",
+      "audit": {
+        "status": "PASS",
+        "workload": "small",
+        "viewport": [
+          3834,
+          2120
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "instances": 92,
+            "placement_max_error": 1.4210854715202004e-14,
+            "gpu_skin": {
+              "frame": 0,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 863,
+              "world_normal_max_error": 1.1223894169631876e-07,
+              "world_position_max_error": 1.8330955653400594e-07
+            },
+            "camera": {
+              "eye": [
+                9,
+                12,
+                14
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  0.997468881345029,
+                  0,
+                  -0.6412299951503756,
+                  -2.1064027686549937e-15
+                ],
+                [
+                  -0.6707183339465509,
+                  1.7494254096346007,
+                  -1.0433396305835236,
+                  -0.34988508192691675
+                ],
+                [
+                  -0.44131059643445814,
+                  -0.5786072264362897,
+                  -0.6864831500091572,
+                  20.425806169267396
+                ],
+                [
+                  -0.4411340721958844,
+                  -0.5783757835457152,
+                  -0.6862085567491536,
+                  20.517635846799692
+                ]
+              ]
+            },
+            "population": {
+              "plots": 49,
+              "trees": 42,
+              "units": 1,
+              "eligible_plots": 13,
+              "first_unit": [
+                3,
+                3
+              ],
+              "last_unit": [
+                3,
+                3
+              ],
+              "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+              "logical_vertices": 46223,
+              "logical_triangles": 76274
+            },
+            "terrain_kind_counts": {
+              "mountain": 11,
+              "plains_hill": 3,
+              "plains": 4,
+              "grass_hill": 13,
+              "grass": 18
+            },
+            "occupied_pixels": 1029115,
+            "content_bounds_xyxy": [
+              1053,
+              697,
+              2797,
+              1799
+            ],
+            "changed_pixels_from_frame0": 0,
+            "png_sha256": "fa4c43d1369619e3882d7ac95c25faaa5674c03f566716591219142a18bfb218",
+            "audit_sha256": "4dcaa6a9e7b460c5ce48e193bfa4339af839dd58bb43400bc9ef2921624e8a82"
+          },
+          {
+            "frame": 90,
+            "instances": 92,
+            "placement_max_error": 1.4210854715202004e-14,
+            "gpu_skin": {
+              "frame": 90,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 863,
+              "world_normal_max_error": 1.375133474867951e-07,
+              "world_position_max_error": 1.620841236782411e-07
+            },
+            "camera": {
+              "eye": [
+                9,
+                12,
+                14
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  0.997468881345029,
+                  0,
+                  -0.6412299951503756,
+                  -2.1064027686549937e-15
+                ],
+                [
+                  -0.6707183339465509,
+                  1.7494254096346007,
+                  -1.0433396305835236,
+                  -0.34988508192691675
+                ],
+                [
+                  -0.44131059643445814,
+                  -0.5786072264362897,
+                  -0.6864831500091572,
+                  20.425806169267396
+                ],
+                [
+                  -0.4411340721958844,
+                  -0.5783757835457152,
+                  -0.6862085567491536,
+                  20.517635846799692
+                ]
+              ]
+            },
+            "population": {
+              "plots": 49,
+              "trees": 42,
+              "units": 1,
+              "eligible_plots": 13,
+              "first_unit": [
+                3,
+                3
+              ],
+              "last_unit": [
+                3,
+                3
+              ],
+              "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+              "logical_vertices": 46223,
+              "logical_triangles": 76274
+            },
+            "terrain_kind_counts": {
+              "mountain": 11,
+              "plains_hill": 3,
+              "plains": 4,
+              "grass_hill": 13,
+              "grass": 18
+            },
+            "occupied_pixels": 1029115,
+            "content_bounds_xyxy": [
+              1053,
+              697,
+              2797,
+              1799
+            ],
+            "changed_pixels_from_frame0": 6294,
+            "png_sha256": "c222b85f8030744ce79c462f91682b3ee2dc7a6cb6d2717a77184c389eeac9cd",
+            "audit_sha256": "e374bb0e2f2112e7a58569d80a36440cb628c5b7dc09e78ccb1b34b2edb97738"
+          },
+          {
+            "frame": 180,
+            "instances": 92,
+            "placement_max_error": 1.4210854715202004e-14,
+            "gpu_skin": {
+              "frame": 180,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 863,
+              "world_normal_max_error": 1.367583819522622e-07,
+              "world_position_max_error": 1.6611334263672006e-07
+            },
+            "camera": {
+              "eye": [
+                9,
+                12,
+                14
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  0.997468881345029,
+                  0,
+                  -0.6412299951503756,
+                  -2.1064027686549937e-15
+                ],
+                [
+                  -0.6707183339465509,
+                  1.7494254096346007,
+                  -1.0433396305835236,
+                  -0.34988508192691675
+                ],
+                [
+                  -0.44131059643445814,
+                  -0.5786072264362897,
+                  -0.6864831500091572,
+                  20.425806169267396
+                ],
+                [
+                  -0.4411340721958844,
+                  -0.5783757835457152,
+                  -0.6862085567491536,
+                  20.517635846799692
+                ]
+              ]
+            },
+            "population": {
+              "plots": 49,
+              "trees": 42,
+              "units": 1,
+              "eligible_plots": 13,
+              "first_unit": [
+                3,
+                3
+              ],
+              "last_unit": [
+                3,
+                3
+              ],
+              "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+              "logical_vertices": 46223,
+              "logical_triangles": 76274
+            },
+            "terrain_kind_counts": {
+              "mountain": 11,
+              "plains_hill": 3,
+              "plains": 4,
+              "grass_hill": 13,
+              "grass": 18
+            },
+            "occupied_pixels": 1029115,
+            "content_bounds_xyxy": [
+              1053,
+              697,
+              2797,
+              1799
+            ],
+            "changed_pixels_from_frame0": 5918,
+            "png_sha256": "1092f3e845f2ce51b725687e9d670dab60afe7867b2878c0cf68c99023ab3559",
+            "audit_sha256": "5ee688cb719642f599c2350947a99fbc03dbd154c9374f81d8c20c981130acf7"
+          }
+        ],
+        "all_frame_palettes_advanced": true,
+        "submitted_draws": 92,
+        "logical_triangles": 76274,
+        "textures": [
+          {
+            "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 128,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 8,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 21872,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 8,
+            "width": 128
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 256,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 9,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 87408,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 9,
+            "width": 256
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          }
+        ],
+        "states": {
+          "art_cull": "NONE",
+          "blend": "disabled",
+          "clear": [
+            0.08,
+            0.1,
+            0.14,
+            1
+          ],
+          "depth": "D32_FLOAT, LESS, write ALL, clear 1",
+          "ground_cull": "BACK, front CCW",
+          "output": "RGBA8_UNORM",
+          "postprocess": "none",
+          "sampler": "bilinear repeat, explicit LOD 0",
+          "samples": 1,
+          "srgb": false
+        },
+        "resources": {
+          "acceptance_skin_readback_bytes": 41424,
+          "constant_bytes": 1392,
+          "gpu_residency": "NOT AVAILABLE; resource sizes are requested bytes only",
+          "index_bytes": 26616,
+          "render_target_requested_bytes": 97536960,
+          "texture_bytes": 3604640,
+          "vertex_bytes": 240328
+        },
+        "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
+      },
+      "captures": [
+        {
+          "frame": 0,
+          "png": "client\\s1\\out\\acceptance\\small-p2\\frame-0.png",
+          "png_sha256": "fa4c43d1369619e3882d7ac95c25faaa5674c03f566716591219142a18bfb218",
+          "rgba_sha256": "3b5552802bd98630b713f7f05e99cbbe6bcf0c13535279155dcc8b3dfda2c577",
+          "audit": "client\\s1\\out\\acceptance\\small-p2\\frame-0.audit.json",
+          "audit_sha256": "4dcaa6a9e7b460c5ce48e193bfa4339af839dd58bb43400bc9ef2921624e8a82",
+          "gpu_skin_check": {
+            "frame": 0,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 863,
+            "world_normal_max_error": 1.1223894169631876e-07,
+            "world_position_max_error": 1.8330955653400594e-07
+          }
+        },
+        {
+          "frame": 90,
+          "png": "client\\s1\\out\\acceptance\\small-p2\\frame-90.png",
+          "png_sha256": "c222b85f8030744ce79c462f91682b3ee2dc7a6cb6d2717a77184c389eeac9cd",
+          "rgba_sha256": "796d7fff1125e693b5ab273dc3d8632f84c9e1b118740f4e427ee258ab72a252",
+          "audit": "client\\s1\\out\\acceptance\\small-p2\\frame-90.audit.json",
+          "audit_sha256": "e374bb0e2f2112e7a58569d80a36440cb628c5b7dc09e78ccb1b34b2edb97738",
+          "gpu_skin_check": {
+            "frame": 90,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 863,
+            "world_normal_max_error": 1.375133474867951e-07,
+            "world_position_max_error": 1.620841236782411e-07
+          }
+        },
+        {
+          "frame": 180,
+          "png": "client\\s1\\out\\acceptance\\small-p2\\frame-180.png",
+          "png_sha256": "1092f3e845f2ce51b725687e9d670dab60afe7867b2878c0cf68c99023ab3559",
+          "rgba_sha256": "5c59a6a03ea6c47201d69b870f292141d8baa7d259952c0350358849ce910573",
+          "audit": "client\\s1\\out\\acceptance\\small-p2\\frame-180.audit.json",
+          "audit_sha256": "5ee688cb719642f599c2350947a99fbc03dbd154c9374f81d8c20c981130acf7",
+          "gpu_skin_check": {
+            "frame": 180,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 863,
+            "world_normal_max_error": 1.367583819522622e-07,
+            "world_position_max_error": 1.6611334263672006e-07
+          }
+        }
+      ],
+      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
+      "run_sha256": "308bab94efc2feb50c60401d473c585009a9b663096e504a6bb734fa2cd516ef"
+    },
+    {
+      "cell": "small-1080",
+      "audit": {
+        "status": "PASS",
+        "workload": "small",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "instances": 92,
+            "placement_max_error": 1.4210854715202004e-14,
+            "gpu_skin": {
+              "frame": 0,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 863,
+              "world_normal_max_error": 1.1223894169631876e-07,
+              "world_position_max_error": 1.8330955653400594e-07
+            },
+            "camera": {
+              "eye": [
+                9,
+                12,
+                14
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  1.014701097278643,
+                  0,
+                  -0.6523078482505561,
+                  -2.1427928636559322e-15
+                ],
+                [
+                  -0.6707183339465509,
+                  1.7494254096346007,
+                  -1.0433396305835236,
+                  -0.34988508192691675
+                ],
+                [
+                  -0.44131059643445814,
+                  -0.5786072264362897,
+                  -0.6864831500091572,
+                  20.425806169267396
+                ],
+                [
+                  -0.4411340721958844,
+                  -0.5783757835457152,
+                  -0.6862085567491536,
+                  20.517635846799692
+                ]
+              ]
+            },
+            "population": {
+              "plots": 49,
+              "trees": 42,
+              "units": 1,
+              "eligible_plots": 13,
+              "first_unit": [
+                3,
+                3
+              ],
+              "last_unit": [
+                3,
+                3
+              ],
+              "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+              "logical_vertices": 46223,
+              "logical_triangles": 76274
+            },
+            "terrain_kind_counts": {
+              "mountain": 11,
+              "plains_hill": 3,
+              "plains": 4,
+              "grass_hill": 13,
+              "grass": 18
+            },
+            "occupied_pixels": 267079,
+            "content_bounds_xyxy": [
+              520,
+              355,
+              1407,
+              916
+            ],
+            "changed_pixels_from_frame0": 0,
+            "png_sha256": "0df25683b0e3a89e4538d06e776b61cb5aeb02b38f400d5becd3cf7e05c3a846",
+            "audit_sha256": "95f1dce2b3d2cb37a4e63cd74f0516a9dca24f4119858c6ed78caf4c90de7877"
+          },
+          {
+            "frame": 90,
+            "instances": 92,
+            "placement_max_error": 1.4210854715202004e-14,
+            "gpu_skin": {
+              "frame": 90,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 863,
+              "world_normal_max_error": 1.375133474867951e-07,
+              "world_position_max_error": 1.620841236782411e-07
+            },
+            "camera": {
+              "eye": [
+                9,
+                12,
+                14
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  1.014701097278643,
+                  0,
+                  -0.6523078482505561,
+                  -2.1427928636559322e-15
+                ],
+                [
+                  -0.6707183339465509,
+                  1.7494254096346007,
+                  -1.0433396305835236,
+                  -0.34988508192691675
+                ],
+                [
+                  -0.44131059643445814,
+                  -0.5786072264362897,
+                  -0.6864831500091572,
+                  20.425806169267396
+                ],
+                [
+                  -0.4411340721958844,
+                  -0.5783757835457152,
+                  -0.6862085567491536,
+                  20.517635846799692
+                ]
+              ]
+            },
+            "population": {
+              "plots": 49,
+              "trees": 42,
+              "units": 1,
+              "eligible_plots": 13,
+              "first_unit": [
+                3,
+                3
+              ],
+              "last_unit": [
+                3,
+                3
+              ],
+              "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+              "logical_vertices": 46223,
+              "logical_triangles": 76274
+            },
+            "terrain_kind_counts": {
+              "mountain": 11,
+              "plains_hill": 3,
+              "plains": 4,
+              "grass_hill": 13,
+              "grass": 18
+            },
+            "occupied_pixels": 267079,
+            "content_bounds_xyxy": [
+              520,
+              355,
+              1407,
+              916
+            ],
+            "changed_pixels_from_frame0": 1633,
+            "png_sha256": "3116004c310b033e1593ab9177d20c672adb5e14eedcebb22390a9a46e8fa78f",
+            "audit_sha256": "029e61a82f7916257effe9c6216f535960ff7c2d8cc96a55be5dc61aa5eb2ef6"
+          },
+          {
+            "frame": 180,
+            "instances": 92,
+            "placement_max_error": 1.4210854715202004e-14,
+            "gpu_skin": {
+              "frame": 180,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 863,
+              "world_normal_max_error": 1.367583819522622e-07,
+              "world_position_max_error": 1.6611334263672006e-07
+            },
+            "camera": {
+              "eye": [
+                9,
+                12,
+                14
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  1.014701097278643,
+                  0,
+                  -0.6523078482505561,
+                  -2.1427928636559322e-15
+                ],
+                [
+                  -0.6707183339465509,
+                  1.7494254096346007,
+                  -1.0433396305835236,
+                  -0.34988508192691675
+                ],
+                [
+                  -0.44131059643445814,
+                  -0.5786072264362897,
+                  -0.6864831500091572,
+                  20.425806169267396
+                ],
+                [
+                  -0.4411340721958844,
+                  -0.5783757835457152,
+                  -0.6862085567491536,
+                  20.517635846799692
+                ]
+              ]
+            },
+            "population": {
+              "plots": 49,
+              "trees": 42,
+              "units": 1,
+              "eligible_plots": 13,
+              "first_unit": [
+                3,
+                3
+              ],
+              "last_unit": [
+                3,
+                3
+              ],
+              "unit_plot_sha256": "f9815db16d8d228cca743c75d4cb4ddffd3a6d7cd6518658c9d3bd0e4fe27c82",
+              "logical_vertices": 46223,
+              "logical_triangles": 76274
+            },
+            "terrain_kind_counts": {
+              "mountain": 11,
+              "plains_hill": 3,
+              "plains": 4,
+              "grass_hill": 13,
+              "grass": 18
+            },
+            "occupied_pixels": 267079,
+            "content_bounds_xyxy": [
+              520,
+              355,
+              1407,
+              916
+            ],
+            "changed_pixels_from_frame0": 1525,
+            "png_sha256": "d7cd817df34523985cddecba8e3989401bb569cf8e135e034de0913f345b69d8",
+            "audit_sha256": "da8fe3b73d9605797e2b679c3fdfbf15a89e9072da5f01b66cb0a27d746bf4ad"
+          }
+        ],
+        "all_frame_palettes_advanced": true,
+        "submitted_draws": 92,
+        "logical_triangles": 76274,
+        "textures": [
+          {
+            "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 128,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 8,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 21872,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 8,
+            "width": 128
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 256,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 9,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 87408,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 9,
+            "width": 256
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          }
+        ],
+        "states": {
+          "art_cull": "NONE",
+          "blend": "disabled",
+          "clear": [
+            0.08,
+            0.1,
+            0.14,
+            1
+          ],
+          "depth": "D32_FLOAT, LESS, write ALL, clear 1",
+          "ground_cull": "BACK, front CCW",
+          "output": "RGBA8_UNORM",
+          "postprocess": "none",
+          "sampler": "bilinear repeat, explicit LOD 0",
+          "samples": 1,
+          "srgb": false
+        },
+        "resources": {
+          "acceptance_skin_readback_bytes": 41424,
+          "constant_bytes": 1392,
+          "gpu_residency": "NOT AVAILABLE; resource sizes are requested bytes only",
+          "index_bytes": 26616,
+          "render_target_requested_bytes": 24883200,
+          "texture_bytes": 3604640,
+          "vertex_bytes": 240328
+        },
+        "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
+      },
+      "captures": [
+        {
+          "frame": 0,
+          "png": "client\\s1\\out\\acceptance\\small-1080\\frame-0.png",
+          "png_sha256": "0df25683b0e3a89e4538d06e776b61cb5aeb02b38f400d5becd3cf7e05c3a846",
+          "rgba_sha256": "3f2ab20574796af2eac64e5ab41b52128a56ff6f0c37eebf7420e1b7d54684b9",
+          "audit": "client\\s1\\out\\acceptance\\small-1080\\frame-0.audit.json",
+          "audit_sha256": "95f1dce2b3d2cb37a4e63cd74f0516a9dca24f4119858c6ed78caf4c90de7877",
+          "gpu_skin_check": {
+            "frame": 0,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 863,
+            "world_normal_max_error": 1.1223894169631876e-07,
+            "world_position_max_error": 1.8330955653400594e-07
+          }
+        },
+        {
+          "frame": 90,
+          "png": "client\\s1\\out\\acceptance\\small-1080\\frame-90.png",
+          "png_sha256": "3116004c310b033e1593ab9177d20c672adb5e14eedcebb22390a9a46e8fa78f",
+          "rgba_sha256": "22efddd6017e6db8fcf27f1048358bde4fb9d974d021b8568a6dbc229ca153ad",
+          "audit": "client\\s1\\out\\acceptance\\small-1080\\frame-90.audit.json",
+          "audit_sha256": "029e61a82f7916257effe9c6216f535960ff7c2d8cc96a55be5dc61aa5eb2ef6",
+          "gpu_skin_check": {
+            "frame": 90,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 863,
+            "world_normal_max_error": 1.375133474867951e-07,
+            "world_position_max_error": 1.620841236782411e-07
+          }
+        },
+        {
+          "frame": 180,
+          "png": "client\\s1\\out\\acceptance\\small-1080\\frame-180.png",
+          "png_sha256": "d7cd817df34523985cddecba8e3989401bb569cf8e135e034de0913f345b69d8",
+          "rgba_sha256": "9207800b1a3174e9a7f4634706934ad9f37feb370efd97a4cbc71f8dae236d4d",
+          "audit": "client\\s1\\out\\acceptance\\small-1080\\frame-180.audit.json",
+          "audit_sha256": "da8fe3b73d9605797e2b679c3fdfbf15a89e9072da5f01b66cb0a27d746bf4ad",
+          "gpu_skin_check": {
+            "frame": 180,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 863,
+            "world_normal_max_error": 1.367583819522622e-07,
+            "world_position_max_error": 1.6611334263672006e-07
+          }
+        }
+      ],
+      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
+      "run_sha256": "fd467c6a736d0a1b08ce9c4b49466454812f303def822be87e91e72922bf4352"
+    },
+    {
+      "cell": "heavy-p2",
+      "audit": {
+        "status": "PASS",
+        "workload": "heavy",
+        "viewport": [
+          3834,
+          2120
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "instances": 3018,
+            "placement_max_error": 2.1316282072803006e-14,
+            "gpu_skin": {
+              "frame": 0,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 43150,
+              "world_normal_max_error": 1.4432791572982495e-07,
+              "world_position_max_error": 3.7860847186266255e-06
+            },
+            "camera": {
+              "eye": [
+                52,
+                70,
+                82
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  1.001417715372939,
+                  0,
+                  -0.6350453804804005,
+                  0
+                ],
+                [
+                  -0.6703595569795855,
+                  1.7412800041887622,
+                  -1.0571054552370387,
+                  -0.3482560008377324
+                ],
+                [
+                  -0.4350192447268465,
+                  -0.5839296784987286,
+                  -0.6859918859154117,
+                  119.64737284976438
+                ],
+                [
+                  -0.4348452370289558,
+                  -0.5836961066273291,
+                  -0.6857174891610456,
+                  119.69951390062448
+                ]
+              ]
+            },
+            "population": {
+              "plots": 1600,
+              "trees": 1368,
+              "units": 50,
+              "eligible_plots": 416,
+              "first_unit": [
+                0,
+                2
+              ],
+              "last_unit": [
+                11,
+                39
+              ],
+              "unit_plot_sha256": "94154ff4bf7ac36fff69c5b2b87f3eb74f55a75117f290c54eb681a16e6fa35c",
+              "logical_vertices": 1524262,
+              "logical_triangles": 2502244
+            },
+            "terrain_kind_counts": {
+              "mountain": 366,
+              "plains_hill": 102,
+              "plains": 132,
+              "grass_hill": 428,
+              "grass": 572
+            },
+            "occupied_pixels": 966817,
+            "content_bounds_xyxy": [
+              1025,
+              683,
+              2737,
+              1757
+            ],
+            "changed_pixels_from_frame0": 0,
+            "png_sha256": "7ffa55407d99872843a92baa03f85cd77e5221e0e31728566e18139224a441b6",
+            "audit_sha256": "93c58c7002153213c0fee6d609a0f25c2e1d414cf7ce91e49af18f05ee618e9a"
+          }
+        ],
+        "all_frame_palettes_advanced": true,
+        "submitted_draws": 3018,
+        "logical_triangles": 2502244,
+        "textures": [
+          {
+            "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 128,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 8,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 21872,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 8,
+            "width": 128
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 256,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 9,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 87408,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 9,
+            "width": 256
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          }
+        ],
+        "states": {
+          "art_cull": "NONE",
+          "blend": "disabled",
+          "clear": [
+            0.08,
+            0.1,
+            0.14,
+            1
+          ],
+          "depth": "D32_FLOAT, LESS, write ALL, clear 1",
+          "ground_cull": "BACK, front CCW",
+          "output": "RGBA8_UNORM",
+          "postprocess": "none",
+          "sampler": "bilinear repeat, explicit LOD 0",
+          "samples": 1,
+          "srgb": false
+        },
+        "resources": {
+          "acceptance_skin_readback_bytes": 41424,
+          "constant_bytes": 1392,
+          "gpu_residency": "NOT AVAILABLE; resource sizes are requested bytes only",
+          "index_bytes": 26616,
+          "render_target_requested_bytes": 97536960,
+          "texture_bytes": 3604640,
+          "vertex_bytes": 240328
+        },
+        "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
+      },
+      "captures": [
+        {
+          "frame": 0,
+          "png": "client\\s1\\out\\acceptance\\heavy-p2\\frame-0.png",
+          "png_sha256": "7ffa55407d99872843a92baa03f85cd77e5221e0e31728566e18139224a441b6",
+          "rgba_sha256": "dba3ec57954974149f65ed6d813aa5faa76a7c6817429d057b504b211758e688",
+          "audit": "client\\s1\\out\\acceptance\\heavy-p2\\frame-0.audit.json",
+          "audit_sha256": "93c58c7002153213c0fee6d609a0f25c2e1d414cf7ce91e49af18f05ee618e9a",
+          "gpu_skin_check": {
+            "frame": 0,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 43150,
+            "world_normal_max_error": 1.4432791572982495e-07,
+            "world_position_max_error": 3.7860847186266255e-06
+          }
+        }
+      ],
+      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
+      "run_sha256": "e98ad4eafa5a7a9df08d9e3fef5d372d5be531f8b03a30fb1dd87d613e21d3ab"
+    },
+    {
+      "cell": "heavy-1080",
+      "audit": {
+        "status": "PASS",
+        "workload": "heavy",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "instances": 3018,
+            "placement_max_error": 2.1316282072803006e-14,
+            "gpu_skin": {
+              "frame": 0,
+              "normal_tolerance": 0.0001,
+              "position_tolerance": 5e-05,
+              "status": "PASS",
+              "vertices_checked": 43150,
+              "world_normal_max_error": 1.4432791572982495e-07,
+              "world_position_max_error": 3.7860847186266255e-06
+            },
+            "camera": {
+              "eye": [
+                52,
+                70,
+                82
+              ],
+              "far": 250,
+              "near": 0.1,
+              "target": [
+                0,
+                0.2,
+                0
+              ],
+              "up": [
+                0,
+                1,
+                0
+              ],
+              "vertical_fov_degrees": 50,
+              "view_projection": [
+                [
+                  1.0187181511397005,
+                  0,
+                  -0.646016388527615,
+                  0
+                ],
+                [
+                  -0.6703595569795855,
+                  1.7412800041887622,
+                  -1.0571054552370387,
+                  -0.3482560008377324
+                ],
+                [
+                  -0.4350192447268465,
+                  -0.5839296784987286,
+                  -0.6859918859154117,
+                  119.64737284976438
+                ],
+                [
+                  -0.4348452370289558,
+                  -0.5836961066273291,
+                  -0.6857174891610456,
+                  119.69951390062448
+                ]
+              ]
+            },
+            "population": {
+              "plots": 1600,
+              "trees": 1368,
+              "units": 50,
+              "eligible_plots": 416,
+              "first_unit": [
+                0,
+                2
+              ],
+              "last_unit": [
+                11,
+                39
+              ],
+              "unit_plot_sha256": "94154ff4bf7ac36fff69c5b2b87f3eb74f55a75117f290c54eb681a16e6fa35c",
+              "logical_vertices": 1524262,
+              "logical_triangles": 2502244
+            },
+            "terrain_kind_counts": {
+              "mountain": 366,
+              "plains_hill": 102,
+              "plains": 132,
+              "grass_hill": 428,
+              "grass": 572
+            },
+            "occupied_pixels": 250926,
+            "content_bounds_xyxy": [
+              506,
+              348,
+              1377,
+              894
+            ],
+            "changed_pixels_from_frame0": 0,
+            "png_sha256": "1d0447e84f1623feff43dd298dcaf88c4f41057eacf4333133ea944d204981e2",
+            "audit_sha256": "5a0a616e950285da32bf8a137682a2cf44ee6ce68e005e264d7e118da90cf4e4"
+          }
+        ],
+        "all_frame_palettes_advanced": true,
+        "submitted_draws": 3018,
+        "logical_triangles": 2502244,
+        "textures": [
+          {
+            "asset": "game/Resource/DX9/UnitsTextures.fpk::warrior_diff.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 128,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 8,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 21872,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 8,
+            "width": 128
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::forest_europe.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 256,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 9,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 87408,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 9,
+            "width": 256
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_grassland_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_plain_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 1024,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 11,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 1398128,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 11,
+            "width": 1024
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_base_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          },
+          {
+            "asset": "game/Resource/DX9/TerrainTextures.fpk::euro_mountain_top_d.dds",
+            "caps": 4198408,
+            "caps2": 0,
+            "depth": 0,
+            "flags": 135175,
+            "format": "DXT5",
+            "fourcc_hex": "44585435",
+            "header_size": 124,
+            "height": 512,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "mip_count": 10,
+            "pitch_or_linear_size": 0,
+            "pixel_flags": 4,
+            "pixel_format_size": 32,
+            "reserved_116_120_hex": "434f4c4f52",
+            "rgb_bit_count": 0,
+            "uploaded_bytes": 349552,
+            "uploaded_format": "BC3_UNORM",
+            "uploaded_mips": 10,
+            "width": 512
+          }
+        ],
+        "states": {
+          "art_cull": "NONE",
+          "blend": "disabled",
+          "clear": [
+            0.08,
+            0.1,
+            0.14,
+            1
+          ],
+          "depth": "D32_FLOAT, LESS, write ALL, clear 1",
+          "ground_cull": "BACK, front CCW",
+          "output": "RGBA8_UNORM",
+          "postprocess": "none",
+          "sampler": "bilinear repeat, explicit LOD 0",
+          "samples": 1,
+          "srgb": false
+        },
+        "resources": {
+          "acceptance_skin_readback_bytes": 41424,
+          "constant_bytes": 1392,
+          "gpu_residency": "NOT AVAILABLE; resource sizes are requested bytes only",
+          "index_bytes": 26616,
+          "render_target_requested_bytes": 24883200,
+          "texture_bytes": 3604640,
+          "vertex_bytes": 240328
+        },
+        "scope": "Independent crop bytes, census, every placement, palette upload bytes, actual VS GPU readback; visual review separate"
+      },
+      "captures": [
+        {
+          "frame": 0,
+          "png": "client\\s1\\out\\acceptance\\heavy-1080\\frame-0.png",
+          "png_sha256": "1d0447e84f1623feff43dd298dcaf88c4f41057eacf4333133ea944d204981e2",
+          "rgba_sha256": "d3913836db0196eaa990ca95a8fd559ad7b908d65cab8296a52bdd50afb2bf9d",
+          "audit": "client\\s1\\out\\acceptance\\heavy-1080\\frame-0.audit.json",
+          "audit_sha256": "5a0a616e950285da32bf8a137682a2cf44ee6ce68e005e264d7e118da90cf4e4",
+          "gpu_skin_check": {
+            "frame": 0,
+            "normal_tolerance": 0.0001,
+            "position_tolerance": 5e-05,
+            "status": "PASS",
+            "vertices_checked": 43150,
+            "world_normal_max_error": 1.4432791572982495e-07,
+            "world_position_max_error": 3.7860847186266255e-06
+          }
+        }
+      ],
+      "executable_sha256": "6e0d2ea2cbaa21b28d7b352e23f2bbc0c4d3f7f4a8fcc82d17fc86dc579eeecb",
+      "run_sha256": "1647f6dae1d9ceafc4f0d75384079ee5de6190f7af6556f18d1bb791b563f4f2"
+    }
+  ],
+  "visual_review": {
+    "status": "PASS",
+    "reviewer": "implementer, artifact view only; not independent owner acceptance",
+    "scope": "P2 small 0/90/180 and heavy 0 inspected; both 1080p workloads inspected; complete patch, relief, forest groups and changing Warrior; all eight final PNG hashes repeat"
+  },
+  "scene_audit": "PASS",
+  "m1": "NOT RUN",
+  "m2": "NOT VERIFIED - absent",
+  "campaign": "NOT RUN - separate paired S1d",
+  "timing_status": "NOT VALID - interference; acceptance instrumentation only",
+  "boundaries": "14a complied; no analyst artifacts, Firaxis EXE/DLL, third-party Granny code, game/engine/Computer Use, downloads, protected edits, push or merge"
+}

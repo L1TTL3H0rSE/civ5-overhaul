@@ -22,7 +22,7 @@ unsigned crc32(const Bytes &b, size_t start) {
     }
     return ~c;
 }
-Inputs::Inputs(const std::string &game, bool sceneOnly, bool containers) : install(game) {
+Inputs::Inputs(const std::string &game, bool sceneOnly, bool containers) : install(game), ioBytes(0), hashedPayloadBytes(0) {
     manifest = jsonFile("client/spec/3d/assets.json");
     verified = J::array();
     std::map<std::string, Fpk *> packages;
@@ -33,6 +33,7 @@ Inputs::Inputs(const std::string &game, bool sceneOnly, bool containers) : insta
             require(name.substr(0, 5) == "game/" && name.find("..") == std::string::npos,
                     "manifest container path");
             packages[name] = new Fpk(install + "/" + name.substr(5));
+            ioBytes += packages[name]->data.size();
             if (containers) {
                 require(packages[name]->data.size() == item["bytes"].num() &&
                             hash(packages[name]->data) == item["sha256"].str(),
@@ -50,10 +51,13 @@ Inputs::Inputs(const std::string &game, bool sceneOnly, bool containers) : insta
             if (item.has("container")) {
                 require(packages.count(item["container"].str()) != 0, "unlisted container");
                 b = packages[item["container"].str()]->extract(item["entry"].str());
-            } else
+            } else {
                 b = readFile(install + "/" + name.substr(5));
+                ioBytes += b.size();
+            }
             require(b.size() == item["bytes"].num() && hash(b) == item["sha256"].str(),
-                    "payload hash " + name);
+                        "payload hash " + name);
+            hashedPayloadBytes += b.size();
             payloads[name].swap(b);
             verified.add(item);
         }
