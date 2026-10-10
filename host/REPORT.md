@@ -1,3 +1,128 @@
+# C3g
+
+**STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.
+
+All 45 top-level chunks complete, all 96/96 includes complete in their paired environments, and all 47/47 invoked callbacks complete across 42 contexts. ToolTips is a separate completed, initialized, diagnostic-free support context with zero callbacks/includes. MainMenu shown and RestoreUI complete using the declared explicit fixture event pump; native frame scheduling is NOT RUN.
+
+Diagnostic-free contexts: **41/45**. The inherited EULA `Locale/XML.String` diagnostic and 12 newly reached `Text.inline_icon_alignment` diagnostics (four per hidden S/M/X map route, MEASURE-C2C-TEXT mixed-font baseline/wrap/truncation) remain explicit. Provider failures: **0**; unresolved includes: **0**. Screenshot exit 2 records those text diagnostics and is not reported as a diagnostic-free run. No draw, clip, caption, style-resolution, geometry, texture-sampling or pixel-expectation code was changed.
+
+## Handoff execution
+
+| Step | Implementation / rules / actual continuation |
+|---|---|
+| 1 | Preserved declared Expansion2/PC mounts, DB copies and C3c cold profile; fresh unchanged chunks/includes in the original 45-route postorder. Every map route retains all 29 rows. `c3g_check.py` retains each build/vector/self-test/closure/frame checkpoint. |
+| 2 | C2-DB-15–17, GAMECORE-exposure-15–16: shared SQLite REAL delivery stays double in Query/GameInfo; no float32 narrowing or decimal rounding. Rome-default-colors and minor-colors-swap PASS; all 12 GAMECORE vectors PASS at unchanged 1e-9 comparator. |
+| 3 | OPTIONS-menu-15–20: eager SMTP cache setter stores presence only, returns zero values; getter returns empty/public mask. Setter traces redact arguments; no credential store read, export, log or persistence. Actual unchanged ValidateSmtpPassword and initialized named Label palette application; :1394–1397, all 58 cached getters and :1677–1695 setup complete. No commit/save. |
+| 4 | GAME-menu-15–24: own bounded v7/11/12 Civ5Map DATA reader, nine fields, initialized world/speed/era/victory mapping, one nil for unreadable and zero values for Lua. 14 map DATA fixtures and 84 truncation assertions execute. S/M/X :217–395 continuations complete: 29 listed rows each, unchanged Map_Sizes filter excludes six Earth rows before preview, five file previews and 18 Lua zero-result calls each. No listing row was removed by a provider. |
+| 5 | MOD-menu-22–29: scalar/batch CanEnableMod computes 0..5 from enabled pairs and read-only relationship DATA; duplicate, version/dependency, blocked and exclusivity precedence. Actual v22 candidate gets status 2 against enabled v25; batch third field ignored. InstalledPanel completes through :910. Missing needed eligibility/cyclic relations remain explicit errors, never invented entitlement. |
+| 6 | ENV-19–24: cold GameTypes, GameStateTypes and key aliases; existing parent Context GetID. Both L1/L2 unchanged LoadMenu chunks complete through :729; hidden show handlers return before cloud/current-game/save work. No owner's save files enumerated/read. |
+| 7 | Full actual vector accounting recomputes comparisons from results, requires all IDs, rejects stale outputs and hashes current build/profile/frames. Fresh 45-route ledger, include/provider traces, memory log and separate ToolTips record are retained. Final repeat on unchanged executable passes. |
+| 8 | Declared-profile checkpoint COMPLETE: 45/45 + 707/707 actual PASS + no hidden unknown provider. Owner native/source/GPU/pixel acceptance remains NOT VERIFIED. |
+
+## Verification and retained failures
+
+| Checkpoint | PASS / FAIL / NOT RUN | Actual result objects / execution errors | Complete | Diagnostic-free | Self-test |
+|---|---|---|---|---|---|
+| step1 | 648 / 59 / 0 | 653 / 54 | 38/45 | 37/45 | PASS |
+| step2 | 653 / 54 / 0 | 654 / 53 | 38/45 | 37/45 | PASS |
+| step3 | 658 / 49 / 0 | 658 / 49 | 39/45 | 38/45 | PASS |
+| step4 | 682 / 25 / 0 | 682 / 25 | 42/45 | 38/45 | PASS |
+| step5audit | 700 / 7 / 0 | 700 / 7 | 43/45 | 39/45 | FAIL (retained) |
+| step6 | 707 / 0 / 0 | 707 / 0 | 45/45 | 41/45 | PASS |
+| step7 | 707 / 0 / 0 | 707 / 0 | 45/45 | 41/45 | PASS |
+
+Every successful build was followed by all 707 vectors, self-test, context ledger and a P2 triplet. Step 5 initially stopped after its self-test failed because an inherited test injected a ready `can_enable_mod_statuses` value. `step5audit` reran that same binary and retained the failing self-test plus full closure/frame results. Commit 677370c replaces the injected status with an actual missing-dependency input; step 6 and final step 7 self-tests pass. This failure is retained in logs/evidence, not overwritten.
+
+Final tool tests: **49 PASS**. Schema/references: 27 families / 707 vectors PASS; validator self-test: 27 synthetic family sets and 34 rejection cases PASS. Schema validation is separate from the 707 actual behavior outcomes. Final combined implementation/Ponytail review checked connected provider callers, DATA bounds, redaction, unchanged comparator/expected values and rendering scope; it is self-review.
+
+## DATA, artifacts and hashes
+
+- Executable SHA256: `4717dabc696a761b60f0e32e296b1407fa1c91de73ece6169a457132d5edacbc`.
+- P2 3834×2120, logical 1917×1060: all three final frames `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`, byte-identical to C3f; every earlier C3g checkpoint also matches. No visible menu-content change and no rendering compensation.
+- Declared profile SHA256: `9ae8b1ccb8e6c26987fdf551fe5755e5d842c2a6518afd3bb1affeda75ca6c43`; name `C3c-debug-snapshot-runtime-fixture-v1`; owner parity NOT VERIFIED.
+- Frozen vector Debug SHA256: `d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd`; runtime Debug SHA256: `0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c`. Drift is expected and reported; frozen copies/expectations were not edited.
+- Retained Mods DB SHA256 `ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb`; recorded live source `2c955b0c34cb65d3fe8c3f16091d935697d4c2df37eec05c6429cb323dd71d44`. Retained profile DATA remains explicit.
+- Regenerated `client/out/m1-providers.json`, `m1-missing.json`, `m1-contexts.json`, `m1-tree.json`, Lua/include/effect diagnostics and `client/out/vectors/*.json`. Per-step logs and snapshots: `client/out/c3g/`; binaries, DATA and PNGs stay ignored.
+- Bounded committed evidence: [c3g-m1.json](../stand/evidence/c3g-m1.json); all outcome IDs, family counts, source/output hashes, complete route/include ledger, memory log identity and checkpoint histories.
+
+## Memory gates and role boundary
+
+Free-commit threshold 6144 MB was checked before every compiler/linker invocation and before runtime shader compilation: **167 checks, 0 waits**, minimum admitted **6566.171875 MB**, nominal wait time 0 s, processes killed 0. Log SHA256 `df9950a817eadc3cb2f923bc0f6089dab4228843b87f1eb6c134f0cbaf572682`. All compiler/linker checks and shader checks are retained separately in the JSONL log.
+
+**14a COMPLIED.** No `host/work/analysis/**`, Firaxis EXE/DLL inspection, `.env`, game/engine run, Computer Use or download. Game DATA was read through own loaders. Installed game/mods/saves/launcher, fixtures, pins, reference bundle, vp-src, main and other worktrees were not modified. Only explicitly authorized external write: `C:\Dev\_Personal\_Mods\civ5\host\work\pipeline\C3g\impl-status.md`. Work and local commits are on `codex/C3g` from `3e6c423774141578331d4344db15ef2de844a48a`; no push/merge. Only spec write: [c3g-open-questions.md](../client/spec/c3g-open-questions.md).
+
+## Next frontier and limits
+
+No eager provider frontier remains. The next deferred paths are InstalledPanel :454 update/workshop/install callbacks; LoadMenu show :683 cloud, :685 current-game controls and :686 save listing/headers; Options apply/default/audio/language commits and map-selection PreGame mutations. These are **NOT RUN**. Native profile/cache/malformed-input parity and C2e source/GPU/pixel acceptance remain **NOT VERIFIED**. The new hidden text diagnostics are recorded as C3g-01 without guessed rendering behavior.
+
+## Per-route ledger
+
+Includes and callback counts below are completed counts; no failed include or invoked callback remains. Diagnostic labels are preserved in the evidence, not conflated with completion.
+
+| Route | Top-level | Complete | Diagnostic-free | Includes | Callbacks |
+|---|---|---|---|---|---|
+| `FrontEnd/LegalScreen` | yes | yes | yes | 0 | 0 |
+| `FrontEnd/MainMenu/OptionsMenu_FrontEnd` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/LoadGameScreen` | yes | yes | yes | 8 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/LoadTutorial` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectCivilization` | yes | yes | yes | 5 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectGameSpeed` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectDifficulty` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapType` | yes | yes | no | 4 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SelectMapSize` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen/SetCivNames` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/GameSetupScreen` | yes | yes | yes | 5 | 1 |
+| `FrontEnd/MainMenu/SinglePlayerScreen/ScenariosScreen` | yes | yes | yes | 1 | 2 |
+| `FrontEnd/MainMenu/SinglePlayerScreen` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu/MultiplayerSelectScreen` | yes | yes | yes | 1 | 2 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/InstalledPanel` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectCivilization` | yes | yes | yes | 5 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectGameSpeed` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectDifficulty` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapType` | yes | yes | no | 4 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SelectMapSize` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen/SetCivNames` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModdingGameSetupScreen` | yes | yes | yes | 5 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectCivilization` | yes | yes | yes | 5 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectGameSpeed` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectDifficulty` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapType` | yes | yes | no | 4 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SelectMapSize` | yes | yes | yes | 3 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen/SetCivNames` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom/ModdingScenarioSetupScreen` | yes | yes | yes | 5 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/ModsCustom` | yes | yes | yes | 1 | 0 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer/LoadGameScreen` | yes | yes | yes | 8 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingSinglePlayer` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu/ModdingMultiplayer` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser/ModsMenu` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen/ModsBrowser` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/ModsEULAScreen` | yes | yes | no | 0 | 1 |
+| `FrontEnd/MainMenu/Other` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu/JoinScreen` | yes | yes | yes | 0 | 2 |
+| `FrontEnd/MainMenu/PremiumContentScreen` | yes | yes | yes | 1 | 1 |
+| `FrontEnd/MainMenu/DedicatedServerScreen` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/MainMenu` | yes | yes | yes | 1 | 3 |
+| `FrontEnd/FrontEndPopup` | yes | yes | yes | 0 | 0 |
+| `FrontEnd/ExitConfirm` | yes | yes | yes | 0 | 1 |
+| `FrontEnd/ContentSwitch` | yes | yes | yes | 0 | 1 |
+| `FrontEnd` | yes | yes | yes | 0 | 1 |
+
+ToolTips: separate support context, top-level/complete/initialized/diagnostic-free yes; includes 0, callbacks 0; excluded from 45.
+
+## Local implementation commits
+
+- `161cf4d82b2f740df7b39251be06782aa71d62ea` C3g step 1: preserve profile and audit each fresh provider checkpoint
+- `d4f7c0a3b116d01e94600ffc06fc6b563a2ea692` C3g step 2: deliver SQLite REAL to Lua without float32 narrowing
+- `0186aa719ed5d79d5e74d08137c7ac798bc0b2c8` C3g step 3: complete eager SMTP cache and named label palette providers
+- `455b666653ebffcd3764ca1a8302d06e3f602f9f` C3g step 4: decode bounded Civ5Map DATA and compute menu previews
+- `f10e2ca5f324d7a33df3b04d7bafb6c38da91080` C3g step 5: compute read-only mod eligibility with status precedence
+- `677370cb9bcce75af068b7bd6cf69955283cdb63` C3g step 5: exercise computed dependency status in inherited self-test
+- `af4acc329c506e853a1c8db43116b6fc74a97208` C3g step 6: install cold menu enums and execute both hidden LoadMenu routes
+- `688e58264cc7f45e0c9e5f6673973f6d66084a2d` C3g step 7: audit fresh behavioral outcomes, closure traces and memory gates
+- `8fa799eaab0f425387a4e81cf65a302a3c3c243d` C3g step 7: select the most recent checkpoint regardless of directory name
+
+The final documentation/evidence commit is additionally listed in the owner status after it is created.
+
 # C3f
 
 **STATUS: PARTIAL. P2: FAIL.** 648 PASS / 2 FAIL / 0 NOT RUN of 650; max 103, RGB RMSE 3.312341, 261563 pixels >2/255. All seven menu-label diagnostic offsets are zero; VersionNumber remains zero.
