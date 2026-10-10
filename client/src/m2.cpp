@@ -54,6 +54,14 @@ class Core {
             require(hash(readFile(bundle + "/" + it->first)) == it->second["sha256"].str(), "M2 bundle identity changed: " + it->first);
         require(save == config["save"]["path"].str(), "M2 requires the frozen save copy path");
         require(hash(readFile(save)) == config["save"]["sha256"].str(), "M2 save identity changed");
+        const char *data[] = {"database", "localization", "registry_identity"};
+        report["data_before"] = J::object();
+        for (int i = 0; i < 3; ++i) {
+            const J &file = config[data[i]]; requireOutputPath(file["path"].str());
+            std::string digest = hash(readFile(file["path"].str()));
+            require(digest == file["sha256"].str(), "M2 DATA identity changed: " + std::string(data[i]));
+            report["data_before"][data[i]] = digest;
+        }
         char loadedLua[MAX_PATH] = {0};
         require(GetModuleFileNameA(GetModuleHandleA("r1_lua.dll"), loadedLua, MAX_PATH) != 0, "client Lua module absent");
         report["lua_module"] = loadedLua;
@@ -91,7 +99,18 @@ class Core {
         report["memory_after_load"] = processMemory();
         report["load_success"] = true;
         report["save_after"] = hash(readFile(save));
+        report["data_after"] = J::object();
+        for (int i = 0; i < 3; ++i) report["data_after"][data[i]] = hash(readFile(config[data[i]]["path"].str()));
         require(report["save_before"].str() == report["save_after"].str(), "core modified input save copy");
+        report["loaded_modules"] = J::array();
+        const char *modules[] = {"civ5core64.dll", "CvGameCore_Expansion2.dll", "r1_lua.dll", "r1_sqlite.dll", "zlib1.dll", "msvcr90.dll", "msvcp90.dll"};
+        for (int i = 0; i < sizeof(modules)/sizeof(*modules); ++i) {
+            char path[MAX_PATH] = {0}; HMODULE module = GetModuleHandleA(modules[i]);
+            require(module && GetModuleFileNameA(module, path, MAX_PATH), "M2 dependency module absent: " + std::string(modules[i]));
+            J row = J::object(); row["name"] = modules[i]; row["path"] = path; row["sha256"] = hash(readFile(path));
+            if (files.has(modules[i])) require(row["sha256"].str() == files[modules[i]]["sha256"].str(), "loaded module differs from frozen bundle");
+            report["loaded_modules"].add(row);
+        }
         writeText("client/out/m2-core.json", report.dump() + "\n");
     }
     void bind(LuaHost &lua) {

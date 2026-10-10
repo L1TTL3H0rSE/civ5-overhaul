@@ -112,6 +112,7 @@ def freeze():
     profile['core'] = dict(bundle=str(core), database=identity(core / 'modded.db'),
                            localization=identity(core / 'localization.db'),
                            save=identity(core / source['inputs'][0]['name']), registry=str(core / 'probe-mods.json'))
+    profile['core']['registry_identity'] = identity(core / 'probe-mods.json')
     profile['core']['bundle_files'] = {p.name: identity(p) for p in core.iterdir()
                                       if p.is_file() and p.suffix in ('.dll', '.lib', '.manifest')}
     state = profile['provider_state']
