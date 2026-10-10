@@ -6,10 +6,17 @@ LuaHost::LuaHost(UI &u)
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
     ui.hooks = this;
+    providerState = ui.vfs.profile["provider_state"];
+    if (providerState.type == J::Null) providerState = J::object();
+    effects = J::object();
+    const char *empty[] = {"events", "state_changes", "activation_requests", "store_writes", "backend_calls", "downloads_started", "resolution_changes"};
+    for (size_t i = 0; i < sizeof(empty) / sizeof(*empty); ++i) effects[empty[i]] = J::array();
+    effects["create_attempts"] = 0;
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
     lua_close(state);
+    for (size_t i = 0; i < stores.size(); ++i) delete stores[i];
 }
 void LuaHost::push(lua_State *L, const J &v) {
     switch (v.type) {
@@ -41,7 +48,8 @@ void LuaHost::push(lua_State *L, const J &v) {
         break;
     }
 }
-J LuaHost::get(lua_State *L, int i) {
+J LuaHost::get(lua_State *L, int i, int depth) {
+    if (i < 0) i = lua_gettop(L) + i + 1;
     int t = lua_type(L, i);
     if (t == LUA_TNIL || t == LUA_TNONE)
         return J();
@@ -55,14 +63,51 @@ J LuaHost::get(lua_State *L, int i) {
         return J(std::string(s, n));
     }
     if (t == LUA_TUSERDATA) {
+        lua_getmetatable(L, i);
+        lua_getfield(L, -1, "__store");
+        bool store = lua_toboolean(L, -1) != 0;
+        lua_pop(L, 2);
+        if (store) {
+            J out = J::object(); out["store"] = *(int *)lua_touserdata(L, i); return out;
+        }
         Node **n = (Node **)lua_touserdata(L, i);
         J out = J::object();
         out["control"] = (*n)->id;
         return out;
     }
+    if (t == LUA_TTABLE && depth < 8) {
+        size_t length = lua_objlen(L, i);
+        J out = length ? J::array() : J::object();
+        if (length) {
+            require(length <= 16384, "Lua trace table too large");
+            for (size_t k = 1; k <= length; ++k) {
+                lua_rawgeti(L, i, (int)k); out.add(get(L, -1, depth + 1)); lua_pop(L, 1);
+            }
+        } else {
+            lua_pushnil(L);
+            while (lua_next(L, i)) {
+                if (lua_type(L, -2) == LUA_TSTRING) out[lua_tostring(L, -2)] = get(L, -1, depth + 1);
+                lua_pop(L, 1);
+            }
+        }
+        return out;
+    }
     J out = J::object();
     out["unsupported_lua_type"] = lua_typename(L, t);
     return out;
+}
+J LuaHost::typed(lua_State *L, int i) {
+    J result = J::object();
+    int t = lua_type(L, i);
+    result["type"] = lua_typename(L, t);
+    if (t != LUA_TFUNCTION && t != LUA_TUSERDATA) result["value"] = get(L, i);
+    if (t == LUA_TUSERDATA) {
+        J value = get(L, i);
+        if (value.has("store")) {
+            result["methods"] = J::array(); result["methods"].add("GetValue"); result["methods"].add("SetValue");
+        } else result["value"] = value;
+    }
+    return result;
 }
 void LuaHost::closure(lua_State *L, Node *node, const std::string &name, lua_CFunction fn) {
     lua_pushlightuserdata(L, this);
@@ -125,6 +170,8 @@ int LuaHost::controlIndex(lua_State *L) {
 int LuaHost::providerIndex(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
+    for (std::map<Node *, LuaContext>::const_iterator i = h->contexts.begin(); i != h->contexts.end(); ++i)
+        if (i->second.thread == L) { n = i->first; break; }
     std::string table = lua_tostring(L, lua_upvalueindex(3));
     const char *key = lua_tostring(L, 2);
     if (!key)
@@ -132,8 +179,11 @@ int LuaHost::providerIndex(lua_State *L) {
     std::string name = table + "." + key;
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup";
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name);
     if (!known) {
+        J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
+        record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
+        h->calls.add(record);
         h->ui.issue(name,
                     table == "Game" || table == "Players" || table == "Map"
                         ? "ABSENT GAMECORE: M3 provider required"
@@ -244,6 +294,8 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "include");
     closure(L, n, "RefreshIncludeFileList");
     lua_setfield(L, -2, "RefreshIncludeFileList");
+    closure(L, n, "print");
+    lua_setfield(L, -2, "print");
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -414,15 +466,25 @@ void LuaHost::pump() {
 int LuaHost::call(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
-    for (std::map<Node *, LuaContext>::const_iterator i = h->contexts.begin(); i != h->contexts.end(); ++i)
-        if (i->second.thread == L) { n = i->first; break; }
     const char *name = lua_tostring(L, lua_upvalueindex(3));
     if (strncmp(name, "Control.", 8) != 0)
         for (std::map<Node *, LuaContext>::const_iterator i = h->contexts.begin(); i != h->contexts.end(); ++i)
             if (i->second.thread == L) { n = i->first; break; }
+    J record = J::object();
+    record["api"] = name; record["context"] = n ? n->instance : "";
+    record["args"] = J::array(); record["results"] = J::array(); record["diagnostic"] = J();
+    for (int i = 1; i <= lua_gettop(L); ++i) record["args"].add(h->typed(L, i));
+    size_t traceIndex = h->calls.a.size();
+    h->calls.add(record);
     try {
-        return h->dispatch(L, n, name);
+        int results = h->dispatch(L, n, name);
+        J values = J::array();
+        for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));
+        h->calls[traceIndex]["results"] = values;
+        h->calls[traceIndex]["return_arity"] = results;
+        return results;
     } catch (const std::exception &e) {
+        h->calls[traceIndex]["diagnostic"] = e.what();
         h->ui.issue(name, e.what(), n);
         lua_pushstring(L, e.what());
     }
@@ -435,13 +497,9 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
-    J record = J::object();
-    record["api"] = name;
-    record["context"] = n ? n->instance : "";
-    record["args"] = J::array();
-    for (int i = 1; i <= lua_gettop(L); ++i)
-        record["args"].add(get(L, i));
-    calls.add(record);
+    int provided = menu(L, n, name);
+    if (provided >= 0) return provided;
+    if (name == "print") return 0; // Lua console messages are retained in calls, never mixed into vector JSON.
     if (name == "include") {
         J result = include(n, luaL_checkstring(L, 1), lua_toboolean(L, 2) != 0);
         push(L, result);
@@ -659,12 +717,14 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         return 2;
     }
     if (name == "UIManager.QueuePopup") {
-        ui.queue(argumentControl(L, 1), (unsigned)luaL_checknumber(L, 2));
+        int at = lua_istable(L, 1) ? 2 : 1;
+        ui.queue(argumentControl(L, at), (unsigned)luaL_checknumber(L, at + 1));
         return 0;
     }
     if (name == "UIManager.DequeuePopup") {
-        if (!lua_isnil(L, 1))
-            ui.dequeue(argumentControl(L, 1));
+        int at = lua_istable(L, 1) ? 2 : 1;
+        if (!lua_isnil(L, at))
+            ui.dequeue(argumentControl(L, at));
         return 0;
     }
     if (name.substr(0, 7) == "Events." || name.substr(0, 10) == "LuaEvents." ||

@@ -1,5 +1,6 @@
 #pragma once
 #include "ui.h"
+#include "database.h"
 extern "C" {
 #include <lauxlib.h>
 #include <lua.h>
@@ -39,13 +40,21 @@ class LuaHost : public Hooks {
     std::vector<PendingEvent> pending;
     J calls;
     J executed;
+    J providerState, effects;
+    std::vector<Database *> stores;
+    std::vector<J> iterators;
+    std::vector<size_t> iteratorPositions;
     bool closeRequested;
     // In-memory instrumentation chunks supplied only by the headless vector driver.
     std::map<std::string, std::string> includeFixtures;
     explicit LuaHost(UI &ui);
     ~LuaHost();
     void push(lua_State *L, const J &value);
-    J get(lua_State *L, int index);
+    J get(lua_State *L, int index, int depth = 0);
+    J typed(lua_State *L, int index);
+    static bool menuProvider(const std::string &name);
+    int menu(lua_State *L, Node *node, const std::string &name);
+    J modRows(const std::string &sql, const J &args = J::array());
     void control(lua_State *L, Node *node);
     void environment(Node *node);
     bool execute(Node *node, const std::string &bytes, const std::string &name);

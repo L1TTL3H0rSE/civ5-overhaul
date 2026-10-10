@@ -837,6 +837,7 @@ J UI::dump(Node *n) const {
 }
 J constants() {
     J c = J::object();
+    c["ContentType"] = parseJson("{\"COMMON\":0,\"GAMEPLAY\":1,\"UISKIN\":2}");
     const char *mouse[] = {"eLClick", "eLDblClick",  "eRClick",   "eMClick",
                            "eWheel",  "eMouseEnter", "eMouseExit"};
     for (int i = 0; i < 7; ++i)

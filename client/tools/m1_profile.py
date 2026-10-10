@@ -6,6 +6,7 @@ All generated data and copies stay beneath client/out.
 import argparse
 import fnmatch
 import json
+import hashlib
 from pathlib import Path
 
 from asset_inventory import Corpus, GAME, MODS, parse_xml, tree_files
@@ -91,6 +92,8 @@ def prepare(game, mods, inputs):
     for record in inputs['mods']:
         docpath = mods / record['descriptor']
         doc = parse_xml(corpus.read(docpath))
+        if (doc.get('id', '').lower(), doc.get('version')) != (record['id'].lower(), str(record['version'])):
+            raise ValueError('activation record does not match descriptor mod/version')
         if record['activated']:
             for entry in doc.findall('./Files/File'):
                 if entry.get('import') == '1':
@@ -100,6 +103,42 @@ def prepare(game, mods, inputs):
                     imports.append(corpus.key(path))
     profile['mounts_in_registration_order'].append(dict(name='Modding', active=True, override=True, entries=imports))
     profile['excluded_descriptors'] = [name for name in descriptors if name not in inputs['eligible_descriptors_in_order']]
+    state = profile.setdefault('provider_state', {})
+    state['packages'] = profile['packages']
+    state['dlc_target_packages'] = profile['packages']
+    state['active_mods'] = [dict(id=m['id'], version=m['version']) for m in inputs['mods'] if m['activated']]
+    state['dlc_state_initialized'] = not state['active_mods']
+    copies = []
+    sources = [(mods.parent / 'cache/Civ5ModsDatabase.db', Path('client/out/data/Civ5ModsDatabase.db'))]
+    sources.extend((mods.parent / 'ModUserData' / (name + '-1.db'), Path('client/out/userdata') / (name + '-1.db'))
+                   for name in ['civ5_uiscale', 'Enhanced User Interface Options', 'df3333a4-44be-4fc3-9143-21706ff451d5'])
+    for source, target in sources:
+        for suffix in ['-wal', '-shm', '-journal']:
+            if Path(str(source) + suffix).exists():
+                raise ValueError('SQLite sidecar: require a stable read-only DATA snapshot')
+        data = corpus.read(source)
+        target = destination(target)
+        if not target.exists():
+            target.write_bytes(data)
+        copies.append(dict(source=corpus.key(source), source_sha256=hashlib.sha256(data).hexdigest(),
+                           copy=str(target), copy_sha256=fpk_probe.sha256(target)))
+    state['mods_database'] = str(destination(Path('client/out/data/Civ5ModsDatabase.db')))
+    state['userdata_root'] = str(destination(Path('client/out/userdata/.path-check')).parent)
+    state['map_files'] = []
+    for root in inputs['map_roots']:
+        maproot = corpus.roots[root.split('/', 1)[0]] / root.split('/', 1)[1]
+        for path in tree_files(maproot):
+            if path.suffix.lower() in {'.lua', '.civ5map'}:
+                state['map_files'].append(dict(File=corpus.key(path)))
+    for record in inputs['mods']:
+        if record['activated']:
+            docpath = mods / record['descriptor']
+            doc = parse_xml(corpus.read(docpath))
+            for entry in doc.findall('./EntryPoints/EntryPoint'):
+                if entry.get('type') == 'Map':
+                    state['map_files'].append(dict(Name=entry.findtext('Name') or '', Description=entry.findtext('Description') or '',
+                        File=corpus.key((docpath.parent / entry.get('file', '').replace('\\', '/')).resolve())))
+    profile['copy_inputs'] = copies
     profile['data_reads'] = corpus.reads
     corpus.check_unchanged()
     return profile

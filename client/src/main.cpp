@@ -16,6 +16,7 @@ int main(int argc, char **argv) {
             UI ui(v, 3840, 2160, 2, false);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));
             Node *b = ui.create(parseXml("<Context ID='B'/>"), a, a);
+            Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
                     "MapModData missing field is nil");
@@ -23,6 +24,18 @@ int main(int argc, char **argv) {
                     "context isolation and exposure boundary");
             require(lua.evaluate(a, "MapModData.UI_bc1={}; return MapModData.UI_bc1~=nil").boolean(),
                     "MapModData mutable Lua state");
+            require(lua.evaluate(a, "Controls.Probe:SetHide(true); return Controls.Probe:IsHidden() and not ContextPtr:IsHidden()").boolean()
+                    && label->hidden && !a->hidden, "bound control dispatch preserves receiving control");
+            require(lua.evaluate(a, "return UI.GetVersionInfo()=='1.0.3.279 (403694)' and select('#',Network.IsConnectedToSteam())==0").boolean(),
+                    "version and absent-interface arity");
+            require(lua.evaluate(a, "return UIManager:SetUICursor(1)==0 and UIManager:SetUICursor(0)==1 and UI:CheckForCommandLineInvitation()==false").boolean(),
+                    "cursor round trip and invitation guard");
+            require(lua.evaluate(a, "return not pcall(Steam.SetOverlayNotificationPosition,'invalid')").boolean(),
+                    "absent Steam still validates options");
+            requireOutputPath("client/out/userdata/test.db");
+            bool rejected = false;
+            try { requireOutputPath("../unsafe.db"); } catch (...) { rejected = true; }
+            require(rejected, "user-data write boundary");
             puts("PASS parser/hash/loader rejection self-checks");
             return 0;
         }
@@ -117,6 +130,9 @@ int main(int argc, char **argv) {
             ui.destroy(ui.root);
             writeText("client/out/m1-missing.json", ui.missing.dump() + "\n");
             writeText("client/out/m1-calls.json", lua.calls.dump() + "\n");
+            writeText(args.count("--dump-providers") ? args["--dump-providers"] : "client/out/m1-providers.json", lua.calls.dump() + "\n");
+            writeText("client/out/m1-provider-state.json", lua.providerState.dump() + "\n");
+            writeText("client/out/m1-provider-effects.json", lua.effects.dump() + "\n");
             writeText("client/out/m1-lua.json", lua.executed.dump() + "\n");
             writeText("client/out/m1-assets.json", v.reads.dump() + "\n");
             writeText("client/out/m1-mounts.json", v.mountReport().dump() + "\n");
