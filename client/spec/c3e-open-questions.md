@@ -35,7 +35,8 @@ the client. `SetText`, `SetValue` and `SetCheck` remain silent.
 C2-OPTIONS-menu-11 places setters at the later callback boundary, but this
 unchanged source reaches this setter eagerly. Please specify its in-memory
 cache behavior and whether subsequent `SetColorByName` is covered. No
-credential is read from the owner or persisted, and no setter stub was added.
+credential provider is queried, no credential value is exported or persisted,
+and no setter stub was added.
 
 ## C3e-03 — actual non-Lua map preview on all three routes
 

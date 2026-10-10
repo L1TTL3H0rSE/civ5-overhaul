@@ -1,3 +1,103 @@
+# C3e
+
+**STATUS: PARTIAL. Declared-profile checkpoint: PARTIAL. Owner M1 acceptance:
+NOT VERIFIED.** All **481 vectors have actual outcomes**, with **479 PASS /
+2 FAIL** in 27 families. All 91 C2d additions pass. Of 45 eager contexts, all
+were re-executed (42 hidden at capture): **38 top-level and overall complete**,
+**37 diagnostic-free**, seven incomplete. All **40/40 invoked callbacks** in
+35 contexts complete. Uninvoked navigation/input callbacks are NOT RUN.
+ToolTips is a separate completed, diagnostic-free support context, not a 46th
+eager context. All **96/96 includes** complete in their caller environment;
+there are 46 distinct recorded environments including ToolTips.
+
+This is the provider/environment/include/context-closure pass under 14a.
+No draw, layout, clipping, sampler, shader, text-placement or expected-pixel
+value was changed. The old EULA Unicode diagnostic remains outside this pass.
+[Evidence](../stand/evidence/c3e-m1.json) contains the complete per-route ledger,
+include paths/hashes/stages, vector outcomes, next frontier and artifact hashes.
+[Provider questions](../client/spec/c3e-open-questions.md) are the only spec edit.
+
+## Ordered implementation and execution
+
+| Step | Implementation / rules | Executed result |
+|---|---|---|
+| 1 | Preserve explicit C3c profile schema, source boundary and hash-identified DATA; no owner profile invention. | Own rebuild/self-test; baseline 387 PASS / 94 FAIL. |
+| 2 | Native cold InStrategicView, absent Game/Map/Players/Teams; bounded Path namespace, ENV-11–17. | 408/73; fallback color vector now PASS, Rome/minor return component tables. |
+| 3 | Locale-08–18 bounded en_US; language rows from hashed localization; AUDIO-menu read-only model, four persisted gains. | 449/32; Locale 50/50 and audio 9/9 PASS. Options BuildPulldowns returns; UpdateOptionsDisplay reaches the eager cached SMTP setter. |
+| 4 | ToolTips active-loader support before type declarations; TOOLTIP-01–10; indexed direct-child instances, INSTANCE-12–16. | 477/4; tooltip 16/16, instance 24/24; 32/45 contexts. All three SelectGameSpeed routes complete (four inserted roots each). |
+| 5 | Fresh generations and real nested includes, LOAD-20–24; capture vs invocation; GAME-menu-12 scratch-deal nil. | 479/2; actual outcomes 481/481; includes 96/96, 24 captures, zero gameplay invocations, eight nil scratch-deal results. |
+| 6 | Traverse real map/mod/DLC rows and setup/civilization/load construction; retain every next UNKNOWN and Lua callsite. CanEnableMod uses its mod/version pair, ignoring the caller's extra button. | 38/45 complete, 13 diagnostics. Initial callsite self-test failed through pcall's C frame; fixed by finding the nearest Lua frame. Rebuild self-test PASS, vectors 479/2. |
+| 7 | Re-execute all 481 vectors and all 45 contexts, count top-level/callback/diagnostic-free separately; keep ToolTips separate. | 479/2 with 481 actuals; native self-test PASS; 47 Python tests PASS; schema 481/27 and 30 rejection cases PASS (schema is not behavior). |
+| 8 | Fresh final own P2 capture and checked evidence; evaluate the declared checkpoint honestly. | PARTIAL; seven contexts and two vectors remain unresolved. Native/Astra/pixel gates NOT VERIFIED. |
+
+The Options failure is top-level execution at `OptionsMenu.lua:1394`, reached
+through UpdateOptionsDisplay/ValidateSmtpPassword. No slider, language selector,
+setter or SaveAudioOptions was invoked to bypass construction. Programmatic
+SetValue/SetCheck remain silent; registered input callbacks are not synthetic
+initialization events. Audio readiness is an explicitly named own-model fixture,
+not a claimed owner device state. Tooltip hover/timing/display remain UNKNOWN;
+invalid indexed-instance policy diagnoses instead of clamping.
+
+## Remaining frontier and color failures
+
+| Reached boundary | Routes / actual input | Why it is not replaced with success |
+|---|---|---|
+| OptionsManager.SetTurnNotifySmtpPassword_Cached | OptionsMenu_FrontEnd, line 1394; equal empty fixture fields | Eager cache-setter behavior is absent from the getter-only contract. C3e-02. |
+| UI.GetMapPreview | S/M/X SelectMapType, line 211; 29 supplied map rows each, first unfiltered Americas.Civ5Map | Non-Lua read requires the map/data provider; nil would conflate an unavailable provider with a failed map read. C3e-03. |
+| Modding.CanEnableMod | InstalledPanel line 319; 10 installed listings, 28 comparisons; pending mod 36e88483-48fe-4545-b85f-bafc50dde315 version 22 | Nonempty dependency/status decision remains UNKNOWN. No empty-list or status-zero substitute. C3e-04. |
+| GameTypes.GAME_SINGLE_PLAYER | L1/L2 LoadMenu.lua line 21, after includes completed | UI global exposure/member values are not contracted; load callbacks beyond this point NOT RUN. C3e-05. |
+
+PremiumContent completes with 23 package-ID entries (including duplicates)
+and 106 comparisons. S/M/X SelectGameSpeed, SelectDifficulty, SelectMapSize,
+SelectCivilization and setup roots complete. The extra diagnostic is the
+pre-existing EULA Unicode issue; it does not make that context top-level fail.
+All 13 diagnostics and all seven Lua failures remain in the regenerated outputs.
+
+`C2-GAMECORE-exposure.missing-civilization-color-fallback` now passes.
+`rome-default-colors` returns 0.9409999847412109 / 0.7799999713897705 /
+0.2750000059604645 versus 0.941 / 0.78 / 0.275; `minor-colors-swap` returns
+0.8999999761581421 versus 0.9. C2-DB requires floating-column single-precision
+conversion; differences exceed the unchanged 1e-9 comparator. C3e-01 asks the
+analyst to reconcile this. No rounding, expected-value edit or tolerance change.
+
+## DATA, frame and validation limits
+
+The explicit profile remains `C3c-cold-menu-profile-1` /
+`C3c-debug-snapshot-runtime-fixture-v1`, owner parity NOT VERIFIED.
+Frozen vector Debug DATA is
+`d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd`;
+the regenerated runtime Debug snapshot is
+`0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c`.
+The live drift was handled with the supplied hash-named immutable copies under
+own `client/out/data`, not by repinning a vector or editing a snapshot.
+Locale uses Windows ICU 72.1.0.4/en_US; the bounded vectors pass, but complete
+native ICU 4.4/owner language-registry parity is NOT VERIFIED. M1 records zero
+store writes, backend calls, downloads and resolution changes.
+
+Final own executable SHA256: `50401bff288007a7e553099fefd7ac571eb128a42a64e11e9d1bd162b6262eef`.
+Final P2 is 3834x2120, logical 1917x1060, scale 2. Three own PNGs have SHA256
+`fda8f35d9b92d8f4da935186539bda9528dd94c2b2f49d5366d6e40b629dc6e7` — **unchanged versus C3d**. This is a hash observation only;
+no pixel comparison, visual acceptance or correction is claimed. Screenshots,
+DATA and binaries remain ignored; only their identities enter evidence.
+
+Memory gate: **210 checks**, **164 admissions**,
+**46 waits of 60 seconds** (2760 nominal wait seconds),
+minimum admitted **6284.375 MB**, threshold 6144 MB.
+The waits occurred before the step-4 runtime shader compiler. No process was
+killed and the gate was not lowered. Gate-log SHA256:
+`f1f5d3e03758db4140ce27e531b7ea188f7499474ebec246be043eba620834d6`.
+Each of seven native builds was followed by all 481 vectors and native self-test;
+the one failed intermediate self-test is retained in evidence, not counted PASS.
+The first baseline archive copy used an incorrect summary path after the tests
+completed; it was recovered from the intact result archive without changing outcomes.
+
+14a COMPLIED: no `host/work/analysis/**`, Firaxis EXE/DLL inspection, `.env`,
+game/engine runs, Computer Use, downloads, installed-game/mod/save/launcher or
+protected fixture/pin/reference/VP-source changes. C2e and all other worktrees
+remain untouched except the explicitly requested owner C3e status file. DATA
+is read through own loaders. Only local `codex/C3e` step commits; no push/merge.
+Combined implementer/Ponytail self-review, not independent acceptance.
+
 # C3d
 
 **STATUS: PARTIAL. P2: FAIL. Closed pixel discrepancies: 0/9.** The baseline
