@@ -24,8 +24,10 @@ def main():
     vc = tc/'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
     env = dict(os.environ, INCLUDE=f'{sdk/"Include"};{vc/"include"}')
     build = json.loads((out/'build.json').read_text())
-    response = (out/'civ5host64.rsp').read_text().replace(str(out/'host.obj'), str(out/'cl4_reference.obj'))
-    response = response.replace(str(out/'civ5host64.exe'), str(out/'cl4_reference.exe'))
+    link = next(row for row in build['commands'] if row['name'] == 'civ5host64-link')
+    recorded_out = Path(next(iter(link['response_files']))).parent
+    response = (out/'civ5host64.rsp').read_text().replace(str(recorded_out/'host.obj'), str(out/'cl4_reference.obj'))
+    response = response.replace(str(recorded_out/'civ5host64.exe'), str(out/'cl4_reference.exe'))
     (out/'cl4_reference.rsp').write_text(response)
     commands = [
         ('compile', [*build['compile_flags'], '/I'+str(tc/'sqlite-3071700'), ROOT/'host/cl4_probe/reference.cpp', '/Fo'+str(out/'cl4_reference.obj')]),
