@@ -81,8 +81,12 @@ static bool parseDiplomacyChoice(const std::string& version, const std::string& 
 
 static bool sessionRequestLine(ICvGameContext1* ctx, Engine& engine, std::string& line, std::string& error) {
     while(sessionLine(line,error)) {
-        if(line!="legal_commands") return true;
+        if(line!="legal_commands" && line!="ui_state" && line!="turn_timer") return true;
         try {
+            if(line!="legal_commands") {
+                if(!sessionWrite((line=="ui_state"?cl5UiState(engine):cl5Timer())+"\n")) { error="readback response write failed"; return false; }
+                continue;
+            }
             if(sessionId==INT_MAX || !sessionWrite(coreLegalCommands(ctx,engine,sessionId+1)+"\n")) {
                 error="legal command query write failed or sequence exhausted"; return false;
             }

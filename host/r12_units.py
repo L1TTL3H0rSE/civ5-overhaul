@@ -54,6 +54,7 @@ def main():
     parser.add_argument('--lab',action='store_true')
     parser.add_argument('--query-legal',action='store_true',help='compare the R12 standalone read-only legal query')
     parser.add_argument('--worker',action='store_true')
+    parser.add_argument('--core-only',action='store_true',help='execute native core only; standalone parity must be qualified separately')
     args=parser.parse_args()
     out,bundle=args.out.resolve(),args.bundle.resolve()
     cl3.require(WORK.resolve() in out.parents,'private R12 output required')
@@ -116,7 +117,10 @@ def main():
                 cl3.require(reply['error'],'refusal omitted engine reason')
         result['final_suffix']=suffix
         core.close(); result['status']='PASS'
-        report['host']=cl3.replay(bundle/'civ5host64.exe',out,save,mods,result)
+        if not args.core_only:
+            report['host']=cl3.replay(bundle/'civ5host64.exe',out,save,mods,result)
+        else:
+            report['standalone_parity']='NOT RUN'
         report['status']='PASS'
     except Exception as error:
         report.update(status='FAIL',error=str(error)); print('FAIL',args.case,error,flush=True)

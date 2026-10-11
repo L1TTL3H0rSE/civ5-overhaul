@@ -1,3 +1,51 @@
+# CL5 interactive human-command boundary
+
+The CL5 additions use the existing request envelope:
+`1 SEQUENCE TURN human_active PLAYER UNIT TYPE X Y SYMBOL`.
+Sequence consumption, stale-turn checks, owned-entity validation and refusal
+invariants are unchanged. `legal_commands` returns currently applicable native
+examples, not the Cartesian product of every flag/tuple combination. Refresh it
+after every accepted or refused command. All additions dispatch identically in
+the in-process core and standalone host.
+
+| TYPE | UNIT / X / Y / SYMBOL | Native semantics |
+|---|---|---|
+| `notification_activate`, `notification_dismiss` | `-1 / lookup_id / -1 / -` | Existing, undismissed native notification; dismissal additionally requires `MayUserDismiss`. Activation emits the native payload and popup/selection effects. |
+| `research_choice` | `shift(0/1) / free_count / steal_player(-1 if none) / TECH_TYPE` | Exact `ResponseResearch(player,tech,discover,steal,shift)` tuple. Free count must equal the pending native count; theft requires a pending victim and native stealable-tech membership. Ordinary queueing uses `CanEverResearch`. |
+| `research_choice` queue clear | `0 or 1 / 0 / -1 / NO_TECH` | Native research queue clear; free/theft clear is refused. |
+| `production_push` | `city_id / order / flags / loaded_type` | Orders 0=train, 1=construct, 2=create project, 3=maintain process; bits 1=Alt, 2=Shift, 4=Ctrl. Exact three booleans go to `ResponseCityPushOrder`. Library plain-click tuple is order1, flags4: false,false,true. |
+| `production_pop`, `production_swap` | `city_id / index / -1 / -` | Native zero-based queue index; swap also requires index+1. |
+| `unit_cycle` | `-1 / forward(0/1) / workers(0/1) / -` | Native `cycleUnits(clear=true,forward,workers)` and native cycle order. |
+| `automate` | `unit_id / -1 / -1 / AUTOMATE_BUILD or AUTOMATE_EXPLORE` | Native `CanDoCommand` and `ResponseDoCommand(AUTOMATE)`. |
+| `automation_stop`, `mission_cancel`, `mission_cancel_all` | `unit_id / -1 / -1 / -` | Native STOP_AUTOMATION / CANCEL / CANCEL_ALL with applicability validation. |
+| `unit_link`, `unit_unlink` | `unit_id / -1 / -1 / -` | Native link availability/current linkage and native link/unlink operation. |
+| `end_ready_units` | `-1 / linked_only(0/1) / -1 / -` | Native `EndTurnsForReadyUnits(true,linked_only)` with an eligible-unit guard. |
+| `group_move_to` | `unit_id / target_x / target_y / -` | Native formation movement, enabled LINKED_MOVEMENT, ready combat unit and visible native path. Destination/fallback rings must exist and be visible. This does not qualify general fog/group input. |
+| `build_append`, `skip_append` | `unit_id / -1 / -1 / BUILD_TYPE or -` | Current-plot native applicability, `ResponsePushMission(flags=0,append=true)`. Arbitrary future movement queues remain outside this route. |
+| `ideology_choice` | `-1 / -1 / -1 / POLICY_BRANCH_TYPE` | Native pending ideology blocker, late-game branch and `CanAdoptIdeology`; `ResponseIdeologyChoice`. |
+| `ideology_switch` | `-1 / -1 / -1 / -` | Native preferred ideology, public-opinion unhappiness, current ideology and no-anarchy prerequisites; `ResponseChangeIdeology`. |
+| `pantheon`, `reformation` | `-1 / -1 / -1 / BELIEF_TYPE` | Correct native belief domain and pending/faith/religion/reformation conditions; native `ResponseFoundPantheon`. |
+| `religion_found` | `religion_id / owned_city_x / owned_city_y / founder:follower:pantheon:bonus` | Exact native four-belief slots, optional unused slots -1, native founding state and `CanFoundReligion`. Optional `@UPPERCASE_UTF8_HEX` supplies a 1..127-byte custom name; malformed UTF-8/control bytes are refused. |
+| `religion_enhance` | `owned_religion_id / owned_city_x / owned_city_y / follower:enhancer` | Native pending state, available slot domains and `CanEnhanceReligion`. |
+| `city_event_choice` | `city_id / event_id / choice_id / -` | Active event on the owned city and native `IsCityEventChoiceValid`; `DoEventChoice`. This is distinct from existing player `event_choice`. |
+| `league_vote_enact`, `league_vote_repeal` | `league_id / proposal_id or repeal_target_id / votes / integer_choice` | Native league membership/session, available proposal/choice and positive remaining vote budget; exact native vote response. |
+| `league_vote_abstain` | `league_id / -1 / votes / -` | Native vote eligibility and positive remaining budget; exact abstention response. |
+
+Existing `policy`, `policy_branch`, `promotion`, `event_choice`, `league_enact`
+and `league_repeal` retain their published tuples. Existing `research` remains
+ordinary single-tech selection; `research_choice` is the additive
+**R12-RESEARCH-TUPLE** route. Existing production commands keep their old
+fixed flags; they are not silently reinterpreted as `production_push`.
+Research awards through the new free/theft route invalidate the native trade
+path cache because technology can change sailing/range eligibility.
+
+`civ5core_end_turn_interactive` returns `pending_decision` with copied
+observation, legal requests and native dialogue provenance. Answer through
+`civ5core_submit`, then resume on the opening thread with the original timeout.
+There is no running deadline on time returned to the human. See the complete
+[CL5 state machine](core/README.md#cl5), readback ownership and limits.
+The old synchronous/scripted end-turn APIs remain unchanged.
+
 # R12 shared human-command boundary
 
 R12 extends the existing `player_v1` request and observation-v2 boundary in both
@@ -6,7 +54,7 @@ rules remain in force. The standalone stdio session accepts a read-only line
 `legal_commands`; it returns the same JSON as `civ5core_legal_commands` and does
 not consume a request ID. Always refresh the list after submitting a command.
 
-The merged CL4 core retains the DLL's published scratch Deal allocation across trade closure; R12 edits/acceptance still use the shared command boundary. Existing selection/input bridges remain separate from gameplay commands. CL4 notification activation/dismissal and unsupported selection flag combinations retain their explicit refusals.
+The merged CL4 core retains the DLL's published scratch Deal allocation across trade closure; R12 edits/acceptance still use the shared command boundary. Existing selection/input bridges remain separate from gameplay commands. CL5 adds the separately named notification commands above; unsupported selection flag combinations retain their explicit refusals.
 
 | Request type | Parameters after TYPE | Native validation / execution |
 |---|---|---|

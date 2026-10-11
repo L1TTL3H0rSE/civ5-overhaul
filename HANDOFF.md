@@ -1,4 +1,24 @@
-# Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c, C6d, C4d, C6e, C4e, C6f, C4f, C7a, R12 слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; HUD на настоящем ядре с мостами CL4 (C4f: 77/125 контекстов, числа ядра T129 получены, аддины и обновление TopPanel ещё упираются в API exe); контракты M3 (C5a), стратегического вида (C6a) и M4 (C7a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), стратегическая карта — местность, реки, границы, города, юниты, туман и клик → ход юнита (C6c–C6f, объявленная камера); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; идут C4b (HUD на ядре), CL5 (интерактивный ход в ядре), C4g (замыкание всего API интерфейса exe для M2), A5 (эталон M2 на настоящей игре), C5a (контракт M3), C6a (стратегический вид — первая 2D-карта); следом A6 (захват кадра RenderDoc для пиксельного PASS M1))
+# Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c, C6d, C4d, C6e, C4e, C6f, C4f, C7a, R12, C4g, CL5 слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2; CL5: интерактивный ход с ожидающими решениями, M3 и десять ходов M4 на ядре); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; HUD на настоящем ядре с мостами CL4 (C4f: 77/125 контекстов, числа ядра T129 получены, аддины и обновление TopPanel ещё упираются в API exe); контракты M3 (C5a), стратегического вида (C6a) и M4 (C7a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), стратегическая карта — местность, реки, границы, города, юниты, туман и клик → ход юнита (C6c–C6f, объявленная камера); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; опись всей родной поверхности UI exe для M2 готова (C4g); идёт C4h (HUD одним проходом по описи C4g); ждут A5 (эталон M2 на настоящей игре) и A6 (захват кадра RenderDoc для пиксельного PASS M1))
+
+**CL5 — PARTIAL, ENGINE, `codex/CL5`, 11 October.** Additive interactive end turn
+returns `pending_decision` on the opening thread, accepts ordinary player_v1
+answers and resumes the suspended native stack without a human deadline.
+The final x64 bundle passes the canonical engine M3 Library/three-fortify prefix,
+all 10 M4 rounds H130→H140 (seven pauses: two diplomatic and five mandatory;
+four dialogues including resume), exact standalone observation/gameplay-journal parity, same/fresh-process
+v2 UI readback and separate H141 continuation. Native notification, research
+free/steal/queue, production flags/queue, unit automation/grouping and choice
+handlers are additive; [CONTRACT](host/CONTRACT.md) gives exact tuples.
+All 26 command-pair groups and CL2/CL3/CL4 final-bundle regressions pass. The
+Final R12 qualification is 46/47 PASS. The six-turn trade-edit retry reaches
+T133 but fails on the unchanged processing
+deadline; its 57 completed boundaries match standalone, not a full PASS. Unknown/simultaneous diplomacy,
+bounded group input, historical text provenance and timer-enabled coverage remain
+CL5-01…06; client UI acceptance is NOT RUN. An inherited synthetic timeout test
+violated no-kill, and initial cleanup removed empty test directories; no engine
+or original game process was killed. See [CL5 report](host/REPORT.md#cl5) and
+[bounded evidence](stand/evidence/cl5-interactive-turn.json). No VP patch, client
+edit, push or merge; owner-source/copy hashes remain unchanged.
 
 **C7a — DONE for the first ANALYST contract pass under 14a, `codex/C7a`, 11 October.**
 [M4 contract](client/spec/m4-ten-turns-contract.md): accepted M3 H130 → H140,

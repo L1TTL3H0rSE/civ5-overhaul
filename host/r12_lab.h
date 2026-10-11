@@ -1,5 +1,15 @@
 // Explicit test setup on a loaded copy; the normal owner load has no setup script.
 static bool r12LoadedCopySetup(Engine& engine, std::string& error) {
+    char test[80]; DWORD testLength=GetEnvironmentVariableA("CIV5_CL5_LAB_CASE",test,sizeof test);
+    if(testLength) {
+        if(testLength>=sizeof test) { error="CL5 lab case too long"; return false; }
+        typedef const char* (*Lab)(const char*);
+        Lab lab=(Lab)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5Lab");
+        if(!lab) { error="CL5 lab export missing"; return false; }
+        r1_call("cl5.loaded_copy_setup",jstr(test).c_str());
+        const char* reason=lab(test);
+        if(reason) { error=reason; return false; }
+    }
     // The caller can unset this between loads; VC90 getenv keeps its own stale environment copy.
     char file[32768]; DWORD length=GetEnvironmentVariableA("CIV5_R12_LAB_SCRIPT",file,sizeof file);
     if(!length) return true;

@@ -2,6 +2,7 @@
 #include "CvGameCoreDLLPCH.h"
 #include "r1_journal.h"
 #include "r1_localization_trace.h"
+#include "cl5_text_provenance.h"
 
 static const char* lookupOrigin = "DLL caller buffer (borrowed)";
 struct LookupOrigin {
@@ -63,11 +64,13 @@ Localization::String::String(const String& other)
     : m_BaseString(other.m_BaseString), m_ComposedNullTerminated(other.m_ComposedNullTerminated),
       m_arguments(other.m_arguments), m_Forms(other.m_Forms), m_pkLanguage(other.m_pkLanguage) {
     r1_call("Localization::String::String.copy");
+    cl5CopyLookup(this,&other);
 }
 Localization::String& Localization::String::operator=(const String& other) {
     r1_call("Localization::String::operator=.copy");
     m_BaseString = other.m_BaseString; m_ComposedNullTerminated = other.m_ComposedNullTerminated;
     m_arguments = other.m_arguments; m_Forms = other.m_Forms; m_pkLanguage = other.m_pkLanguage;
+    cl5CopyLookup(this,&other);
     return *this;
 }
 Localization::String& Localization::String::operator=(const char* text) {
@@ -96,6 +99,7 @@ __declspec(dllexport) bool Localization::Shutdown() {
     r1_call("Localization::Shutdown");
     bool initialized = textDatabase != NULL;
     textDatabase = NULL; // The host owns the connection and closes it after dictionary shutdown.
+    cl5Lookups.clear(); cl5RenderedText.clear(); cl5RenderedBytes=0;
     return initialized;
 }
 bool Localization::String::SetGender(const char* text, size_t length) {
@@ -253,15 +257,15 @@ const char* Localization::String::toUTF8(size_t& bytes, int form) {
     if (form != 1)
         r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
     const char* separator = strchr(text, '|');
-    if (!separator && !strchr(text, '{') && !strchr(text, '}')) return text;
+    if (!separator && !strchr(text, '{') && !strchr(text, '}')) { cl5RememberText(this,text,m_arguments); return text; }
     const char* cached = m_ComposedNullTerminated.GetString(bytes);
-    if (bytes) return cached;
+    if (bytes) { cl5RememberText(this,cached,m_arguments); return cached; }
     std::string composed = composeReferences(text, 0, m_arguments);
     m_ComposedNullTerminated = SharedString(composed.c_str(), composed.size());
     r1_call("Localization::String::toUTF8.composed", ("[" + r1_quote(text) + "," + r1_quote(composed.c_str()) + "]").c_str());
-    return m_ComposedNullTerminated.GetString(bytes);
+    const char* result=m_ComposedNullTerminated.GetString(bytes); cl5RememberText(this,result,m_arguments); return result;
 }
-Localization::String::~String() { r1_call("Localization::String::~String"); }
+Localization::String::~String() { cl5Lookups.erase(this); r1_call("Localization::String::~String"); }
 Localization::String Localization::String::Empty;
 
 Localization::String Localization::Lookup(const char* key) {
@@ -277,7 +281,7 @@ Localization::String Localization::Lookup(const char* key) {
         if (textDatabase->ErrorCode() != 101) r1_unsupported("Localization::Lookup.step", args.c_str());
         // CvGameCoreUtils.h GetLocalizedText falls back to the input key when text is unavailable.
         r1_call("Localization::Lookup.missing_key_fallback", args.c_str());
-        return String(key);
+        String fallback(key); cl5Lookups[&fallback]=Cl5Lookup(key,false); return fallback;
     }
     const char* text = row.GetText(0);
     if (!text) {
@@ -287,6 +291,7 @@ Localization::String Localization::Lookup(const char* key) {
     }
     r1_call("Localization::Lookup.resolved", ("[" + r1_quote(key) + "," + r1_quote(text) + "]").c_str());
     String result(text);
+    cl5Lookups[&result]=Cl5Lookup(key,true);
     const char* plurality = row.GetText(1);
     if (plurality && *plurality) {
         if (strcmp(plurality, "1|2") && strspn(plurality, "0123456789") != strlen(plurality)) r1_unsupported("Localization::Lookup.plurality", args.c_str());

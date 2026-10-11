@@ -598,6 +598,14 @@ def replay(host, out, save, mods, core_result):
             child.stdin.write((request + '\n').encode('ascii'))
             child.stdin.flush()
 
+        def compare_ui_state(suffix):
+            expected = core_result.get('ui_states', {}).get(suffix)
+            if expected is not None:
+                send('ui_state')
+                actual = receive()
+                require(actual == expected, 'CL5 native UI state differs: ' + suffix)
+                result.setdefault('ui_state_comparisons', []).append(dict(boundary=suffix,status='PASS',tolerance=0))
+
         previous = started
 
         def turn_sample(reply):
@@ -619,6 +627,7 @@ def replay(host, out, save, mods, core_result):
             require(ready['status'] == 'ready' and ready['id'] == 0, 'standalone host did not become ready')
             turn_sample(ready)
             result['comparisons'].append(compare_boundaries(out / 'core', directory, 'initial'))
+            compare_ui_state('initial')
             if core_result.get('initial_legal'):
                 send('legal_commands')
                 require(receive()==read(Path(core_result['initial_legal']['path'])), 'standalone initial legal_commands differs')
@@ -643,6 +652,7 @@ def replay(host, out, save, mods, core_result):
                 sequence = reply['id']
                 turn_sample(reply)
                 result['comparisons'].append(compare_boundaries(out / 'core', directory, f'step_{sequence}'))
+                compare_ui_state(f'step_{sequence}')
             send(f'1 {sequence+1} close')
             closed = True
             require(receive()['status'] == 'closed', 'host did not close cleanly')

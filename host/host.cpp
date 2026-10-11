@@ -59,7 +59,7 @@ static struct Run {
     std::vector<int> observePlayers;
     int diplomacyFrom, diplomacyTo, diplomacyState, diplomacyTarget;
     bool diplomacyResponding;
-    std::string diplomacyMessage, diplomacyReply, tradeItems, tradeResult;
+    std::string diplomacyMessage, diplomacyReply, diplomacyRawMessage, diplomacyTextProvenance, tradeItems, tradeResult;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), commandSequence(0),
@@ -590,6 +590,46 @@ struct UserInterface : UserInterfaceStubs {
         selectedPlayer = selectedUnit = -1;
         selectionEvent("clear", NULL);
     }
+    void InsertIntoSelectionList(ICvUnit1* unit, bool clear, bool toggle, bool group, bool sound, bool minimal) override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.InsertIntoSelectionList"); cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit)); cl3_event.arg("clear", "bool", cl3events::boolean(clear)); cl3_event.arg("toggle", "bool", cl3events::boolean(toggle)); cl3_event.arg("group", "bool", cl3events::boolean(group)); cl3_event.arg("sound", "bool", cl3events::boolean(sound)); cl3_event.arg("minimal", "bool", cl3events::boolean(minimal)); cl3_event.emit(); }
+        R1_ICV("ui.InsertIntoSelectionList")
+        if(!clear || toggle || group || sound || minimal) { engineUnsupported("ui.InsertIntoSelectionList.group_flags"); return; }
+        selectUnit(unit,true,false,false);
+    }
+    void makeSelectionListDirty() override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.makeSelectionListDirty"); cl3_event.emit(); }
+        R1_ICV("ui.makeSelectionListDirty")
+        setDirty(SelectionButtons_DIRTY_BIT,true);
+        setDirty(UnitInfo_DIRTY_BIT,true);
+    }
+    void clearSelectedCities() override {
+        R1_ICV("ui.clearSelectedCities")
+        if(cl3events::active()) { cl3events::Event cl3_event("ui", "ui.clearSelectedCities"); cl3_event.emit(); }
+        // The standalone adapter never retains a selected city; CL4 clears its real input cache.
+    }
+    void lookAtSelectionPlot(bool release) override {
+        R1_ICV("ui.lookAtSelectionPlot")
+        if(cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.lookAtSelectionPlot");
+            cl3_event.arg("bRelease","bool",cl3events::boolean(release)); cl3_event.emit();
+        }
+    }
+    void ActivateNotification(int id, NotificationTypes type, const char* text, int x, int y, int data, int extra, PlayerTypes player) override {
+        R1_ICV("ui.ActivateNotification")
+        if(cl3events::active()) {
+            cl3events::Event cl3_event("ui", "ui.ActivateNotification");
+            cl3_event.arg("iID","int",cl3events::integer(id)); cl3_event.arg("type","NotificationTypes",cl3events::integer(type));
+            cl3_event.arg("cString","const char*",cl3events::string(text)); cl3_event.arg("iX","int",cl3events::integer(x));
+            cl3_event.arg("iY","int",cl3events::integer(y)); cl3_event.arg("iGameIndex","int",cl3events::integer(data));
+            cl3_event.arg("iExtraGameDataValue","int",cl3events::integer(extra)); cl3_event.arg("ePlayer","PlayerTypes",cl3events::integer(player)); cl3_event.emit();
+        }
+        FILE* file=fopen((std::string(g.arg("out"))+"\\notification_activations.jsonl").c_str(),"ab");
+        if(!file) { fail("cannot open notification activation journal"); return; }
+        std::string row="{\"id\":"+num(id)+",\"type\":"+num(type)+",\"text\":"+jstr(text?text:"")
+            +",\"x\":"+num(x)+",\"y\":"+num(y)+",\"data\":"+num(data)+",\"extra\":"+num(extra)+",\"player\":"+num(player)+"}\n";
+        bool wrote=fwrite(row.data(),1,row.size(),file)==row.size(); int closed=fclose(file);
+        if(!wrote || closed) fail("cannot write notification activation journal");
+    }
     void VisuallyDeselectUnit(ICvUnit1* unit) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("ui", "ui.VisuallyDeselectUnit");
@@ -1094,6 +1134,22 @@ struct Engine : EngineStubs {
     // with a TurnComplete message to itself; the exe clears its per-turn flags when the DLL starts a new turn.
     PlayerTypes active() { return CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer(); }
     void sendTurnComplete() override { R1_ICV("engine.sendTurnComplete") turnComplete[active()] = true; }
+    void sendAutoMoves() override {
+        if (cl3events::active()) { cl3events::Event cl3_event("engine", "engine.sendAutoMoves"); cl3_event.emit(); }
+        R1_ICV("engine.sendAutoMoves")
+        typedef void (*AutoMoves)(int);
+        AutoMoves run=(AutoMoves)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5AutoMoves");
+        if(!run) { engineUnsupported("engine.sendAutoMoves.native_export"); return; }
+        run(active());
+    }
+    void TradeVisuals_ActivatePopupRoute(int route) override {
+        R1_ICV("engine.TradeVisuals_ActivatePopupRoute")
+        if(cl3events::active()) { cl3events::Event cl3_event("engine", "engine.TradeVisuals_ActivatePopupRoute"); cl3_event.arg("iRoute","int",cl3events::integer(route)); cl3_event.emit(); }
+    }
+    void TradeVisuals_DeactivatePopupRoute() override {
+        R1_ICV("engine.TradeVisuals_DeactivatePopupRoute")
+        if(cl3events::active()) { cl3events::Event cl3_event("engine", "engine.TradeVisuals_DeactivatePopupRoute"); cl3_event.emit(); }
+    }
     bool sendTurnUnready() override { R1_ICV("engine.sendTurnUnready") turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
     bool scratchCall(const std::string& code, std::string* result=NULL) {
         lua_State* L=script.state(); int top=lua_gettop(L);
@@ -1134,6 +1190,11 @@ struct Engine : EngineStubs {
         R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : ""); fflush(stdout);
 #ifdef CIV5_HOST_X64
+        if(message && (g.diplomacyFrom==-1 || (g.diplomacyResponding && player==g.diplomacyFrom))) {
+            typedef const char* (*TextProvenance)(const char*);
+            TextProvenance provenance=(TextProvenance)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5TextProvenance");
+            g.diplomacyRawMessage=message; g.diplomacyTextProvenance=provenance?provenance(message):"null";
+        }
         if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state == DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER || (state==DIPLO_UI_STATE_DEFAULT_ROOT && animation==LEADERHEAD_ANIM_INTRO) || state==DIPLO_UI_STATE_DISCUSS_COOP_WAR) && (state==DIPLO_UI_STATE_DISCUSS_COOP_WAR ? data>=0 && data<MAX_MAJOR_CIVS && data!=player && data!=active() : data==-1) && g.diplomacyFrom == -1 && message) {
             g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyTarget=data; g.diplomacyMessage = message;
             if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER) {
@@ -1614,6 +1675,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
         if (g.diplomacyFrom >= 0) {
             if (!sessionDiplomacy(ctx, engine, err)) return false;
             if (!coreTurnControl) t0 = GetTickCount(); // Preserve the stdio host's separate response wait.
+            else { t0 += coreTurnControl->suspendedMilliseconds; coreTurnControl->suspendedMilliseconds = 0; }
         }
         if (coreTurnControl && GetTickCount() - t0 >= timeout) {
             err = "turn deadline exceeded after a native frame or progress callback";
@@ -1655,6 +1717,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
 }
 
 #include "actions.h"
+#include "cl5_readback.h"
 #include "session.h"
 #include "r12_lab.h"
 #include "core/commands.h"
