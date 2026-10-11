@@ -542,6 +542,27 @@ commits only; full commit IDs and limits are in the owner-requested
 No push/merge or download. Combined scope/Ponytail self-review completed;
 this is not an independent review or native acceptance.
 
+---
+
+# S1c
+
+**STATUS: DONE for authorized S1c implementation and deterministic accounting.** All 303 actual vectors PASS, zero FAIL/ERROR/SKIP. Scene audit and eight prescribed/diagnostic cells PASS. Final formal EXE repeats 303/303 and an identical heavy P2 PNG from its new directory. P2 small 0/90/180 and heavy 0 were visually inspected. S1d campaign NOT RUN; stack NO DECISION. No native full-map or full M1 acceptance claim.
+
+| Result | Observed evidence |
+|---|---|
+| Scene | Small/heavy at physical P2 and 1080p; 50 distinct heavy poses and all observed stock skin staging palettes matched CPU; exact Vulkan GPU primitive totals 76,274 / 2,502,244. Strict UNORM pipeline/readback verified. |
+| BV1 kept | Source/build.py unchanged; original 189 PASS / 1 known promotion FAIL, 728 loader PASS, 104 DDS PASS / 13 UNSUPPORTED. Same partial provider/menu boundary. |
+| Cold / no-op / incremental | 3 / 5 / 5 successful builds, -j 2; medians 1080.719 / 0.941 / 39.278 s. No-op compiles none; increments compile own crate only; scene source timestamp restored. |
+| Code | 4,012 new nonblank lines: 3,339 native/shader + 673 Python. Reused unchanged 1,139; whole own footprint 5,151. Materialized generated text 420 bytes / 18 lines, separate. |
+| Size / dependencies | EXE 121,854,464 bytes including 54,094,186 embedded COFF symbol/name bytes; external debug files zero. No application DLL; installed Vulkan/NVIDIA runtime separately inventoried. 301 selected Windows packages, 419 locked including own; only PBR/mikktspace added. |
+| Gates | 413 resumed checks, zero waits, minimum 18,173.516 MiB. Pre-reboot 19 declared 60-second waits, last completion unverified. |
+
+All smoke/build performance observations are **NOT VALID — interference**. D3D12 small PNG equals Vulkan; D3D12 GPU queries unavailable. First-correct-Present/GPU-fence startup, actual queue depth/present blocking and attributable GPU residency remain for S1d. All eight native UNKNOWNs remain; fully visible fixed camera gives limited culling coverage. Blending/retargeting/LOD are not exercised.
+
+The first third-cold build failed on a full C: drive after 1210.474 s. Its log/result remain; a new empty uncompressed target completed the third successful cold build. Automatic review rejected deletion of obsolete own objects (`blocked by policy`). Separate reversible recovery compressed inactive own Rust archives: all 1,209 hashes unchanged, no deletion, no EXE/DLL or directory-flag changes. Larger machine-wide free-space recovery is not attributed to that operation.
+
+Role 14a COMPLIED: no private analysis, S1b branch/worktree, Firaxis binaries, third-party Granny reader, .env, Civilization/GameCore engine or Computer Use. Only own targets and own child metadata; installed inputs read by own loaders. No fixture/pin/reference/other-worktree edits beyond the exact requested owner status. No push/merge. Combined implementation/Ponytail self-review, not independent acceptance. Per-vector actual hashes, build commands/raw attempts, URLs/checksums, code lists, screenshots/hashes and limits: [README](../client-bevy/S1-README.md), [evidence](../stand/evidence/s1c-bevy-scene.json), [questions](../client-bevy/S1-OPEN-QUESTIONS.md).
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.
