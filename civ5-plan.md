@@ -403,6 +403,13 @@
    запомненную местность по командам — vp-src открыт), промежутки сетки и выбор клетки мышью; handoff C6f.
    Бриф `host/work/pipeline/C6e/brief.txt`.
 
+71. (11 октября, утро) **C4d слита (§8av); C4e запущена** — третий аналитический проход M2 по рубежу C4d: блокер аддинов
+   InGame.lua:197 (`table index is nil`), методы контролов exe (ChangeParent, RegisterAnimCallback, SetWrapWidth, GetGrid,
+   SetColor, SetTextureSizeVal, BranchResetAnimation и соседние по корпусу), провайдеры (Modding.GetModProperty,
+   OptionsManager, UI.WaitingForRemotePlayers, PreGame.GetSlotClaim, Steam.GetMaxCloudSaves, Network.SendResearch), столбец
+   `PreReqTech`, победители импортов и VPUI_loader, падения колбэков NotificationPanel/MiniMapPanel/CityBannerManager; handoff C4f.
+   Бриф `host/work/pipeline/C4e/brief.txt`.
+
 ### 1. Что сохраняем и что перестаём требовать
 
 Обязательно (наш контракт, не legacy): целостность состояния и сохранений, владение памятью; команды только
@@ -1338,6 +1345,19 @@ A6 (BASE, CAMERA, LAYERS, FOG). Три новых семейства C6-TERRAIN/
 границы, туман, юниты, города — следующие слои. C6-векторы **345 PASS / 0 FAIL / 90 NOT RUN из 435**; два процесса — шесть
 одинаковых кадров. Код только в `client/src/sv_*` (+1 строка в `render.h`). **Моя приёмка:** конфликтов нет; клиент main
 пересобран, самотест PASS, раннер M1 707/707; `--suite sv` 435/10 PASS.
+
+### 8av. C4d слита (11 октября, утро, PARTIAL): второй проход M2 — HUD на мостах CL4
+
+95 минут из пяти часов. Пакет CL4 с мостами: настоящая сделка, выбор/ввод, `InitLuaFramework` на корне клиента, упорядоченные
+колбэки и уведомления, миникарта как `pending_renderer`; правила C4c (Grid/моды/XML/импорты/Common/шрифт/значки/Radio/Flip/
+Replay/Meter/MapModData). **65 из 125 игровых контекстов чисто** (было 24); C4-векторы **181 PASS / 3 FAIL / 32 NOT RUN из 216**
+(новые семейства C4c), C6 135/0/90 сохранён, M1 707/707. Два процесса — одинаковые состояние, реестр контекстов и кадры. TopPanel
+показывает свои начальные значения — тело обновления останавливается на `SetTextureSizeVal` (TopPanel.lua:3081); аддины не
+запускаются после InGame.lua:197. **Рубеж** (по file:line): методы контролов exe, провайдеры OptionsManager/PreGame/Steam/
+Modding/UI, `Network.SendResearch`, столбец `PreReqTech`, победитель `tradelogic.lua`, три импорта, VPUI_loader вне объявленного
+профиля, падения NotificationPanel:354 / MiniMapPanel:261 / CityBannerManager:998. **Моя приёмка:** конфликт `sv_storage.py` (C4d
+и C6d одинаково добавили шлюз диска; взят обобщённый вариант C4d, все функции на месте) и `host/REPORT.md` совмещены; клиент main
+пересобран, самотест PASS, раннер M1 707/707; валидатор 1079/48 и `--suite sv` 435/10 PASS.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
 
