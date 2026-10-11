@@ -22,6 +22,10 @@ void UI::normalizeTexture(Node *n) {
 int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
     UI &ui = host.ui;
     if (host.nativeEnabled()) { int result = nativeControlCall(host, L, n, method); if (result >= 0) return result; }
+    if (host.nativeEnabled() && (method == "SetFGColor" || method == "SetBGColor")) {
+        require(n->type == "Bar" && n->chrome.size() == 2, "CL-C4G-APPLICATION: Bar color child unavailable");
+        n->chrome[method == "SetFGColor" ? 0 : 1]->color = vectorColor(L, 2); return 0;
+    }
     int animation = animationControl(host, L, n, method);
     if (animation >= 0) return animation;
     if (method == "ChangeParent") {

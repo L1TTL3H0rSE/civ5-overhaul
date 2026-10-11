@@ -23,6 +23,10 @@ void UI::composite(Node *n) {
     const Xml &x = n->xml;
     bool checkbox = n->type == "CheckBox" || n->type == "RadioButton";
     bool native = vfs.profile["m2"].boolean() || vfs.profile["provider_state"]["native_surface"].boolean();
+    if (native && n->type == "Bar") {
+        // Color recipients are retained even while the Bar raster/crop contract is unresolved.
+        Xml image; embedded(n, image, "Image"); embedded(n, image, "Image");
+    }
     if (checkbox) {
         n->size = pair(x.get("ButtonSize", "32,32"), screen);
         n->checked = flag(x.get("IsChecked"));

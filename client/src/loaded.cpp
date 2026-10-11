@@ -78,7 +78,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     }
     if (name == "UI.GetHeadSelectedUnit" || name == "UI.GetSelectedUnitID" || name == "UI.GetHeadSelectedCity") {
         std::string key = name == "UI.GetHeadSelectedCity" ? "selected_city" : "selected_unit";
-        require(state.has(key), "UNKNOWN selection provider state");
+        require(state.has(key), "CL-C4G-UI-SELECTION: selection provider state unavailable");
         const J &selected = state[key];
         if (name == "UI.GetSelectedUnitID") { push(L, selected.type == J::Null ? J(-1) : selected["id"]); return 1; }
         require(selected.type == J::Null || (key == "selected_unit" && selected["delayed_death"].boolean()),
@@ -87,7 +87,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     }
     if (name == "UI.GetScratchDeal") {
         if (state.has("scratch_deal") && state["scratch_deal"].type == J::Null) { lua_pushnil(L); return 1; }
-        throw std::runtime_error("UNKNOWN CL2 scratch-deal object push bridge; cold-menu nil is not loaded state");
+        throw std::runtime_error("CL-C4G-UI-SELECTION: scratch-deal object push bridge unavailable; cold-menu nil is not loaded state");
     }
     if (name == "InStrategicView" || name == "GetGameViewRenderType" || name == "IsGameCoreBusy") {
         if (lua_gettop(L) != 0) { ui.issue(name, "invalid arity; zero results", n); return 0; }

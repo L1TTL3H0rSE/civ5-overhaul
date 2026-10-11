@@ -14,6 +14,13 @@ static void tableInput(MenuProbe &p, const J &input) {
     p.lua.evaluate(p.context, "t={}; for k,v in pairs(__input) do t[tonumber(k) or k]=v end; return nil");
 }
 J c4gVector(Vfs &v, const std::string &family, const std::string &id, const J &in) {
+    if (in.has("prepared_texture")) {
+        J profile = v.profile; const J &asset = in["prepared_texture"];
+        profile["root_entries"].add(asset["path"]); profile["source_hashes"][asset["path"].str()] = asset["sha256"];
+        Vfs fixture(v.install, v.mods, "client/spec", profile); fixture.user = asset["root"].str(); requireOutputPath(fixture.user);
+        J stimulus = in; stimulus.o.erase("prepared_texture"); return c4gVector(fixture, family, id, stimulus);
+    }
+    if (in.has("prepared_database")) v.profile["database"] = in["prepared_database"];
     v.profile["provider_state"]["native_surface"] = true;
     UI ui(v, 3834, 2120, 2, false); MenuProbe p(ui);
     p.context = ui.create(parseXml("<Context ID='C4gProbe'/>"), NULL, NULL, "C4g-vector-fixture");

@@ -51,8 +51,19 @@ J c4gHandlesVector(MenuProbe &p, const std::string &id, const J &in) {
         }
         out["stored"] = subject->renderObservation["world_position"]; return out;
     }
+    if (rule == 14) {
+        std::string type = in["receiver"].str() == "SliderControl" ? "Slider" : "PullDown";
+        Node *subject = new Node(type); p.ui.retired.push_back(subject);
+        lua_State *L = p.lua.contexts[p.context].thread; p.lua.control(L, subject); lua_setglobal(L, "subject");
+        std::string method = type == "Slider" ? "RegisterSliderCallback" : "RegisterSelectionCallback";
+        p.lua.evaluate(p.context, "old=function() error('old callback') end; f=function() __handler_calls=__handler_calls+1 end; return nil");
+        if (in["previous_callback"].type != J::Null) p.run("subject:" + method + "(old)");
+        p.run("subject:" + method + "(f)"); lua_getglobal(L, "f"); lua_rawgeti(L, LUA_REGISTRYINDEX, subject->handlers[method]);
+        bool retained = lua_rawequal(L, -1, -2) != 0; lua_pop(L, 2);
+        out["retained_callback"] = retained ? "f" : "missing"; out["callback_calls"] = p.handlers(); return out;
+    }
     std::string type = rule == 12 || rule == 13 ? "Button" : rule == 17 ? (in["action"].str() == "ClearString" ? "EditBox" : "Label") :
-        rule == 18 ? "EditBox" : rule == 19 ? "Label" : rule == 21 || rule == 23 ? "Image" : rule == 24 ? "Line" : rule == 26 ? "ScrollPanel" : "Container";
+        rule == 18 ? "EditBox" : rule == 19 ? "Label" : rule == 20 || rule == 21 || rule == 23 ? "Image" : rule == 22 ? "ScrollAnim" : rule == 24 ? "Line" : rule == 25 ? "Bar" : rule == 26 ? "ScrollPanel" : "Container";
     Node *subject = node(p, type, "subject");
     if (rule == 6) {
         p.call("subject:SetSize", one(in["set_vector"])); out["GetSize"] = p.run("subject:GetSize()")[0]["value"]; out["GetSizeVal"] = values(p.run("subject:GetSizeVal()")); return out;
@@ -114,16 +125,28 @@ J c4gHandlesVector(MenuProbe &p, const std::string &id, const J &in) {
         else out["focus"] = p.ui.focus ? p.ui.focus->id : ""; return out;
     }
     if (rule == 19) { p.call("subject:SetTruncateWidth", one(in["value"])); out["truncate_width"] = subject->truncate; return out; }
+    if (rule == 20) {
+        subject->texture = in["texture_name"].str(); p.call("subject:SetTextureOffsetVal", in["offset"]);
+        out["pixel_offset"] = subject->textureOffset.json(); out["uv_offset"] = subject->normalizedOrigin.json(); return out;
+    }
     if (rule == 21) {
         size_t reads = p.ui.vfs.reads.a.size(); p.call("subject:SetTextureHandle", one(in["opaque_handle"]));
         out["retained_opaque_handle"] = subject->externalTextureHandle; out["resolve_as_filename"] = p.ui.vfs.reads.a.size() != reads; return out;
     }
     if (rule == 23) { p.call("subject:Resize", in["resize_to"]); out["size"] = subject->size.json(); out["result_count"] = p.arities.a.back(); return out; }
+    if (rule == 22) { out["results"] = values(p.call("subject:SetMask", one(in["mask"]))); return out; }
     if (rule == 24) {
         p.call("subject:" + in["setter"].str(), in["value"].type == J::Array ? in["value"] : one(in["value"]));
         out["changed_field"] = in["setter"].str().substr(3); out["value"] = in["setter"].str() == "SetWidth" ? J(subject->lineWidth) : (in["setter"].str() == "SetStartVal" ? subject->lineStart : subject->lineEnd).json(); return out;
     }
     if (rule == 26) { subject->scrollRatio = (float)in["stored_ratio"].num(); subject->scrollRatioKnown = true; out["GetRatio"] = p.run("subject:GetRatio()")[0]["value"]; return out; }
+    if (rule == 25) {
+        bool fg = in["setter"].str() == "SetFGColor"; Color before = subject->chrome[fg ? 1 : 0]->color;
+        J vector = J::object(); const char *fields[] = {"x","y","z","w"}; for (int i = 0; i < 4; ++i) vector[fields[i]] = in["rgba"][i];
+        p.call("subject:" + in["setter"].str(), one(vector)); Color value = subject->chrome[fg ? 0 : 1]->color, other = subject->chrome[fg ? 1 : 0]->color;
+        out["target_channel"] = fg ? "FG" : "BG"; out["rgba"] = numbers(value.r, value.g, value.b, value.a);
+        out["other_channel_unchanged"] = before.r == other.r && before.g == other.g && before.b == other.b && before.a == other.a; return out;
+    }
     if (rule == 28 || rule == 29) {
         Node *replay = node(p, "ReplayMap", "replay");
         J result;

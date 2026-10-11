@@ -5,6 +5,58 @@ static J values(const J &typed) { J out = J::array(); for (size_t i = 0; i < typ
 J c4gNativeUIVector(MenuProbe &p, const std::string &id, const J &in) {
     int rule = atoi(id.substr(id.find(".r") + 2).c_str()); J out = J::object();
     J &local = p.lua.providerState["native_ui"], &loaded = p.lua.providerState["loaded_state"];
+    if (rule == 1 || rule == 2) {
+        p.context->id = in[rule == 1 ? "root_context" : "context"].str(); p.ui.root = p.context;
+        Node *panel = NULL;
+        if (in["resolved_control"].type != J::Null) {
+            Xml x; x.tag = "Container"; x.attr["ID"] = "Panel"; panel = p.ui.create(x, p.context, p.context);
+        }
+        p.call(rule == 1 ? "LookUpControl" : "ContextPtr:LookUpControl", arg(in["path"]));
+        out["results"] = J::array();
+        if (p.arities.a.back().num()) out["results"].add(p.returned.back() == panel && panel ? in["resolved_control"] : J());
+        return out;
+    }
+    if (rule == 3) {
+        p.ui.root = p.context;
+        for (size_t i = 0; i < in["matching_dfs_contexts"].a.size(); ++i) {
+            Xml x; x.tag = "Context"; x.attr["ID"] = in["matching_dfs_contexts"][i].str();
+            Node *child = p.ui.create(x, p.context, p.context); child->source = "fixture/Shared.xml";
+        }
+        J args = arg("sHaReD"); args.add(in["index"]); p.call("UIManager:GetNamedContextByIndex", args);
+        out["results"] = J::array(); if (p.arities.a.back().num()) out["results"].add(p.returned.back() ? J(p.returned.back()->id) : J()); return out;
+    }
+    if (rule == 8 || rule == 9) {
+        if (in["receiver_route"].str() == "Unit userdata") throw std::runtime_error("NOT RUN: real shared-core Unit wrapper required, no table substitute");
+        loaded = J::object(); J args = arg(in["unit_type"]); args.add(in["owner"]);
+        if (in["owner"].num(-1) >= 0) p.lua.providerState["unit_icon_overrides"][in["owner"].dump()][in["unit_type"].dump()][rule == 8 ? "portrait" : "flag"] = in[rule == 8 ? "override" : "flag_override"];
+        out["results"] = values(p.call(rule == 8 ? "UI.GetUnitPortraitIcon" : "UI.GetUnitFlagIcon", args)); return out;
+    }
+    if (rule == 10 || rule == 16) {
+        loaded = J::object(); std::string call;
+        if (rule == 10) call = "UI." + in["provider_member"].str() + "()";
+        else if (in["operation"].str() == "GridToWorld") call = "GridToWorld(0,0)";
+        else if (in["operation"].str() == "GetOverlayLegend mode 6") { loaded["native_overlay_mode"] = 6; call = "GetOverlayLegend()"; }
+        else {
+            Xml x; x.tag = "WorldAnchor"; Node *n = p.ui.create(x, p.context, p.context);
+            lua_State *L = p.lua.contexts[p.context].thread; p.lua.control(L, n); lua_setglobal(L, "anchor"); call = "anchor:SetWorldPositionVal(0,0,0)";
+        }
+        J actual = p.run("pcall(function() return " + call + " end)"); bool ok = actual[0]["value"].boolean();
+        out["ready"] = ok; out[rule == 10 ? "fabricated_result" : "fabricated_coordinates"] = ok;
+        if (rule == 10) {
+            std::string error = actual[1]["value"].str(); out["dependency"] = error.find("CL-C4G-UI-SELECTION") != std::string::npos ? "CL-C4G-UI-SELECTION" : error;
+        } return out;
+    }
+    if (rule == 11) {
+        if (in["selection"].type != J::Null && !in["delayed_death"].boolean()) throw std::runtime_error("NOT RUN: real selected core Unit required");
+        loaded["selected_unit"] = in["selection"].type == J::Null ? J() : parseJson("{\"delayed_death\":true}");
+        out["GetHeadSelectedUnit"] = p.run("UI.GetHeadSelectedUnit()")[0]["value"]; return out;
+    }
+    if (rule == 17) {
+        std::string member = in["operation"].str() == "cloud save" ? "Steam.SaveGameToCloud" : in["operation"].str() == "session join" ? "Matchmaking.JoinMultiplayerGame" : "Modding.GetSavedGameRequirements";
+        J before = p.lua.effects; p.lua.evaluate(p.context, "local captured=" + member + "; assert(type(captured)=='function'); return nil");
+        out["external_action_count"] = p.lua.effects.dump() == before.dump() ? 0 : 1; return out;
+    }
+    if (rule == 19) { loaded["native_map_provider_present"] = !in["no_map"].boolean(); out["results"] = values(p.call(in["operation"].str(), arg(in["input"]))); return out; }
     if (rule == 4) {
         local["popup_counter"] = in["popup_counter"];
         out["IsPopupUp"] = p.run("UI.IsPopupUp()")[0]["value"]; out["IsPopupQueued"] = p.run("UI.IsPopupQueued()")[0]["value"]; return out;
