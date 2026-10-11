@@ -274,6 +274,100 @@ compares both T128/T139 host load cases byte-for-byte. No original game process
 is needed by either probe.
 
 
+## CL5
+
+CL5 adds three C exports without changing the existing synchronous functions:
+`civ5core_end_turn_interactive(handle, timeout_ms)`, `civ5core_ui_state(handle)`
+and `civ5core_turn_timer(handle)`. JSON results are borrowed until the next ABI
+call; copy them immediately. The command wire remains `player_v1`, documented
+in [CONTRACT.md](../CONTRACT.md). The standalone session additionally accepts
+read-only `ui_state` and `turn_timer` lines without consuming a sequence number.
+
+The interactive state machine is:
+
+| State | Caller operation | Result |
+|---|---|---|
+| Healthy human checkpoint | `end_turn_interactive(1..90000)` | Starts the existing shared turn loop on an owner-thread Windows fiber. |
+| Native update returned with diplomacy | Return `pending_decision`, `decision_kind=diplomacy` | Native stack stays suspended; no background update or human deadline. |
+| Waiting for diplomacy | Observe, legal commands, copied UI state, timer, event drains | Read-only data remains available. Ordinary Lua/CL4 bridge operations keep their existing idle-only guards. |
+| Waiting for diplomacy | `submit` with a listed diplomacy/deal request | Exact existing validation and native response. A refused answer preserves state and consumes its request sequence. A trade edit can leave the same dialogue pending. |
+| Waiting, answer incomplete | `end_turn_interactive` with the original timeout | Returns the pending description again. No automatic answer. |
+| Waiting, answer complete | `end_turn_interactive` with the original timeout | Resumes the same turn stack at the native update boundary. Another dialogue may suspend it again. |
+| Human turn returned with mandatory choice | `pending_decision`, `decision_kind=mandatory_choice` | Supplies blocking type, observation and legal requests. Answer via ordinary `submit`, then resume. Unit-order/stacking/ranged-attack blockers remain ordinary human UI work. |
+| Human turn ready | `ok` | Releases the continuation. |
+| Waiting and caller closes | Destroy attached Lua, then `close` | Cancels and unwinds the continuation before destroying the core. |
+
+The same OS thread owns the core, attached Lua and both fibers. This is not a
+worker-thread API and is not reentrant native `Update`. The adapter converts
+the caller thread to a fiber only when necessary, restores it after completion,
+and refuses resuming from another caller fiber or changing the suspended turn's
+timeout. Engine execution retains the existing bounded timeout. Time spent
+returned to the human is excluded; the DLL's own timer values are held and
+resynchronized separately. The old scripted progress-callback mode remains
+available with its previous synchronous behavior.
+Closing from an old synchronous progress callback remains refused even when
+no caller Lua state is attached. Only a returned interactive continuation may
+be cancelled by closing; this does not relax the existing busy-call guard.
+
+For diplomacy, `legal.diplomacy` supplies speaker, state, target when applicable,
+message, legal answers and the R12 trade table. `native_message` is the original
+callback text without the adapter's appended trade explanation.
+`message_provenance` records the actual localization lookup key, resolution
+status and typed arguments captured by the open localization implementation.
+It does not reverse-match a database key. Ambiguous or unavailable provenance is
+explicitly labelled, with null key/arguments. A string argument's `base_text`
+may itself be an unresolved `TXT_KEY_*` passed by the DLL; null `lookup_input`
+means no lookup provenance was observed for that argument. Pending mandatory
+choices currently have null message provenance. Localization history is bounded
+to 256 rendered records / 512 KiB and is cleared on shutdown.
+
+`ui_state.native` reads actual DLL state: unit activity, automation, moves,
+readiness, busy state, mission timer, linked/group flags, promotions and mission
+queues; native unit-cycle order; city production amounts and queues; active city
+events; research queue/free-tech count; policies/branches/ideology; religion,
+belief domains and custom name; mandatory blocker; notification ring including
+lookup ID, payload, dismissal permission and wait-extra-turn; Congress budgets.
+Mission queue rows are `[mission,data1,data2,flags,push_turn]`; production rows
+are `[order,data1,data2,save,rush]`. `selection` and `diplomacy` describe the
+adapter's current runtime state. These are copied descriptions, not mutation
+handles. Notification rebroadcast is a load-time operation: native serialization
+sets `m_bNeedsBroadcast=true` on load, so that transient delivery flag is not a
+persistence equality field.
+
+Save v2 remains producer-bound and refuses overwrite. A mandatory-choice pause
+at a healthy human checkpoint may be saved; pending diplomacy and an executing
+AI turn may not. On reload, clients reconstruct their UI from native state and
+CL4 notifications. Selection, camera, open panels, popup stack, keyboard focus,
+modifier state, file picker, autosave scheduling/retention and renderer timing
+remain client-owned. The core does not persist an arbitrary client UI session.
+The suspended fiber is not serialized: reload opens a new player_v1 session,
+with fresh sequence numbers and the saved native blocker. Read that blocker and
+submit its choice before requesting another turn.
+
+The timer export reports `enabled`, maximum turn length, current-turn and
+since-turn-start seconds, native semaphore/pause delta and `held_for_human`.
+These counters belong to the **open DLL**, not solely to the executable. They
+are runtime clocks and are excluded from save equality. The owner save has the
+turn-timer option disabled; timer-enabled gameplay and the original countdown
+presentation remain NOT RUN.
+
+Reproduction lives in [cl5_probe](../cl5_probe): `interactive.py` exercises a
+real dialogue with a >90-second wait, corrected refusal, resume and host replay;
+`run.py` performs the canonical Library/fortify prefix and ten M4-P1 rounds;
+`reload.py` checks a separate process and H141, using each producer's own v2;
+`cases.py` runs legal/refused command pairs on fresh copies; `regressions.py`
+replays the unchanged R12 integration task matrix. `guard.py` exercises the
+synchronous close refusal after destroying caller Lua, then answers and finishes
+the real turn. `core_regressions.py` executes final-core R12 cases and can compare
+them with retained actual standalone runs only when the host and every dependency
+DLL are byte-identical. It verifies request/answer ledgers, all recorded states,
+player observations and gameplay journals; an unfinished run is NOT RUN.
+All native loads/builds use
+the mandatory commit and C: disk gates. Results, final bundle hashes and the
+remaining CL5-xx limits are authoritative in
+[cl5-interactive-turn.json](../../stand/evidence/cl5-interactive-turn.json) and
+the CL5 section of [REPORT.md](../REPORT.md). No client UI acceptance is implied.
+
 ## R12
 
 R12's commands and native validation above share the same adapters with CL4.
