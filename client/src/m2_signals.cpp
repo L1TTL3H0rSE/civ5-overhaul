@@ -133,7 +133,7 @@ void LuaHost::consumeNativeEvent(const PendingEvent &event) {
         std::string style = event.request["style"].str(), key = event.args[0].dump();
         if (event.args[1].boolean()) providerState["hex_highlights"][style][key] = event.args[2];
         else providerState["hex_highlights"][style].o.erase(key);
-        record["consumer"] = "C6 client highlight style store; projection recorded by renderer";
+        record["consumer"] = "C6 client highlight style store; CL-C4G-WORLD-C6 projection still unavailable";
     } else if (event.name == "Events.UserRequestClose") closeRequested = true;
     else if (event.name == "Events.AudioPlay2DSound") {
         record["consumer"] = "CL-C4G-AUDIO: live output unavailable";

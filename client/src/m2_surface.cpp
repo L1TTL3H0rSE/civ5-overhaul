@@ -90,10 +90,13 @@ void LuaHost::nativeRuntime() {
     lua_getglobal(state, "table"); lua_pushcfunction(state, nativeCount); lua_setfield(state, -2, "count");
     lua_pushcfunction(state, nativeFill); lua_setfield(state, -2, "fill"); lua_pop(state, 1);
     lua_getglobal(state, "math"); lua_pushcfunction(state, nativeClamp); lua_setfield(state, -2, "clamp"); lua_pop(state, 1);
+    initializeArtInfo();
 }
 void LuaHost::nativeEnvironment(lua_State *L, Node *node) {
     if (!nativeEnabled()) return;
     int env = lua_gettop(L); const J &entries = nativeSurface()["entries"];
+    initializeArtInfo(); lua_rawgeti(L, LUA_REGISTRYINDEX, services["ArtInfo"]); lua_setfield(L, env, "ArtInfo");
+    lua_rawgeti(L, LUA_REGISTRYINDEX, services["_ArtInfoListener"]); lua_setfield(L, env, "_ArtInfoListener");
     const char *names[] = {"Automation", "MemTracker", "Profiler"};
     for (size_t i = 0; i < sizeof(names)/sizeof(*names); ++i) {
         std::string name = names[i];
@@ -115,6 +118,9 @@ void LuaHost::nativeEnvironment(lua_State *L, Node *node) {
 }
 int LuaHost::nativeRuntimeCall(lua_State *L, Node *node, const std::string &name) {
     if (!nativeEnabled()) return -1;
+    if (name == "ArtInfo.unavailable") throw std::runtime_error("CL-C4G-ART-DATA: ordered native art registry unavailable");
+    if (name == "ArtInfo.collect") { effects["art_info"]["listener_collected"] = true; return 0; }
+    if (name.substr(0, 16) == "ArtInfo.refresh.") { refreshArtInfo(); return 0; }
     if (name == "print") {
         int count = lua_gettop(L); std::string message = providerState["log_prefix"].str();
         for (int i = 1; i <= count; ++i) {

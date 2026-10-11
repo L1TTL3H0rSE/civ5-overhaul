@@ -765,6 +765,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (settings >= 0) return settings;
     int session = nativeSessionCall(L, name);
     if (session >= 0) return session;
+    int render = nativeRenderCall(L, n, name);
+    if (render >= 0) return render;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);

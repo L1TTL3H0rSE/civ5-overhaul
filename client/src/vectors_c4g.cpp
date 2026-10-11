@@ -1,6 +1,7 @@
 #include "vector_probe.h"
 #include "m2_surface.h"
 namespace c3 {
+J c4gRenderVector(MenuProbe &, const std::string &, const J &);
 J c4gSettingsVector(MenuProbe &, const std::string &, const J &);
 J c4gUnicodeVector(MenuProbe &, const std::string &, const J &);
 J c4gNativeUIVector(MenuProbe &, const std::string &, const J &);
@@ -22,6 +23,7 @@ J c4gVector(Vfs &v, const std::string &family, const std::string &id, const J &i
     if (family == "C4-NATIVEUI") return c4gNativeUIVector(p, id, in);
     if (family == "C4-UNICODE") return c4gUnicodeVector(p, id, in);
     if (family == "C4-SETTINGS") return c4gSettingsVector(p, id, in);
+    if (family == "C4-RENDERAPI") return c4gRenderVector(p, id, in);
     if (family != "C4-SURFACE") throw std::runtime_error("NOT RUN: C4g family adapter not exercised");
     if (in["lookup"].str() == "exposure parent") {
         out["parent"] = nativeSurface()["lua_exposure_parents"][in["receiver"].str()]; return out;
