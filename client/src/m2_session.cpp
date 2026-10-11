@@ -8,6 +8,7 @@ int LuaHost::nativeSessionCall(lua_State *L, const std::string &name) {
     }
     if (name == "Network.GetPlayerTurnSliceInfo" || name == "Network.GetLocalTurnSliceInfo") {
         int player = (int)lua_tointeger(L, 1); const J &row = providerState["session_provider"]["turn_slices"][J(player).dump()];
+        effects["turn_slice_player"] = player;
         require(row["Shortest"].type == J::Number && row["Longest"].type == J::Number && row["Average"].type == J::Number, "CL-C4G-SESSION: turn-slice provider unavailable");
         J value = J::object(); const char *keys[] = {"Shortest", "Longest", "Average"};
         for (int i = 0; i < 3; ++i) value[keys[i]] = (int)row[keys[i]].num(); push(L, value); return 1;

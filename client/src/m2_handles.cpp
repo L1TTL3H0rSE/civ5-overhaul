@@ -65,6 +65,28 @@ static void disabled(UI &ui, Node *n, bool value) {
 }
 int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
     UI &ui = host.ui;
+    if (method == "SetWorldPosition" || method == "SetWorldPositionVal" || method == "SetHexPosition") {
+        J position = J::array();
+        if (method == "SetHexPosition") {
+            J key = numbers((int)lua_tointeger(L, 2), (int)lua_tointeger(L, 3));
+            position = host.providerState["world_anchor_conversions"][key.dump()];
+            require(position.a.size() == 3, "CL-C4G-WORLD-C6: anchor grid-to-world conversion unavailable");
+        } else {
+            const char *keys[] = {"x", "y", "z"}; if (method == "SetWorldPosition") luaL_checktype(L, 2, LUA_TTABLE);
+            for (int i = 0; i < 3; ++i) {
+                if (method == "SetWorldPosition") { lua_getfield(L, 2, keys[i]); position.add((float)lua_tonumber(L, -1)); lua_pop(L, 1); }
+                else position.add((float)lua_tonumber(L, i + 2));
+            }
+        }
+        n->renderObservation["world_position"] = position;
+        n->renderObservation["projection_requested"] = method != "SetHexPosition";
+        if (method != "SetHexPosition") {
+            const J &projection = host.providerState["world_anchor_projections"][position.dump()];
+            require(projection.a.size() == 2, "CL-C4G-WORLD-C6: world anchor stored; projection/visibility provider unavailable");
+            n->renderObservation["projected_position"] = projection; ui.setControlOffset(n, Vec(projection[0].num(), projection[1].num()));
+        }
+        return 0;
+    }
     if (method == "GetTextButton") { require(n->caption && n->caption->type == "TextButton", "existing CheckBox text button required"); host.control(L, n->caption); return 1; }
     if (method == "GetTextControl") { host.control(L, ui.textControl(n)); return 1; }
     if (method == "GetText" && n->button() && n->caption) { lua_pushlstring(L, n->caption->text.data(), n->caption->text.size()); return 1; }

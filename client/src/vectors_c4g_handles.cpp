@@ -38,6 +38,19 @@ J c4gHandlesVector(MenuProbe &p, const std::string &id, const J &in) {
         if (in.has("children")) out["children"] = ids(parent);
         else { out["context"] = a->owner->id; out[in["new_parent_kind"].str() == "Context" ? "new_parent" : "ordinary_parent"] = a->parent->id; } return out;
     }
+    if (rule == 27) {
+        Node *subject = node(p, "WorldAnchor", "anchor");
+        if (in["call"].str() == "SetHexPosition") {
+            p.lua.providerState["world_anchor_conversions"][in["hex"].dump()] = in["qualified_world"];
+            p.call("anchor:SetHexPosition", in["hex"]); out["immediate_projection"] = subject->renderObservation["projection_requested"];
+        } else {
+            p.lua.providerState["world_anchor_projections"][in["position"].dump()] = in["qualified_projection"];
+            if (in["call"].str() == "SetWorldPositionVal") p.call("anchor:SetWorldPositionVal", in["position"]);
+            else { J vector = J::object(); vector["x"] = in["position"][0]; vector["y"] = in["position"][1]; vector["z"] = in["position"][2]; p.call("anchor:SetWorldPosition", one(vector)); }
+            out["screen_position"] = subject->renderObservation["projected_position"];
+        }
+        out["stored"] = subject->renderObservation["world_position"]; return out;
+    }
     std::string type = rule == 12 || rule == 13 ? "Button" : rule == 17 ? (in["action"].str() == "ClearString" ? "EditBox" : "Label") :
         rule == 18 ? "EditBox" : rule == 19 ? "Label" : rule == 21 || rule == 23 ? "Image" : rule == 24 ? "Line" : rule == 26 ? "ScrollPanel" : "Container";
     Node *subject = node(p, type, "subject");

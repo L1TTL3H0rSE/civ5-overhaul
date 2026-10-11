@@ -72,6 +72,13 @@ J c4gNativeUIVector(MenuProbe &p, const std::string &id, const J &in) {
         local["dont_show_popups"] = in["local_dont_show"]; local["game_paused"] = in["core_paused"];
         out["GetDontShowPopups"] = p.run("UI.GetDontShowPopups()")[0]["value"]; return out;
     }
+    if (rule == 25) {
+        p.lua.providerState["save_file_groups"] = in["provider_ordered_groups"]; p.global("before", in["output_before"]);
+        p.lua.evaluate(p.context, "files={}; for k,v in pairs(before) do files[tonumber(k) or k]=v end; return nil");
+        p.global("kind", in["kind"]); p.global("automatic", in["automatic"]); p.global("additional", in["includeAdditional"]);
+        out["result_count"] = p.run("UI.SaveFileList(files,kind,automatic,additional)")[0]["value"];
+        out["output_after"] = p.lua.evaluate(p.context, "local r={}; for k,v in pairs(files) do r[tostring(k)]=v end; return r"); return out;
+    }
     throw std::runtime_error("NOT RUN: native UI vector needs a qualified real provider/identity fixture");
 }
 }

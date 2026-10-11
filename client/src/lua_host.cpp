@@ -777,6 +777,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (render >= 0) return render;
     int yield = nativeYieldCall(L, n, name);
     if (yield >= 0) return yield;
+    int application = nativeApplicationCall(L, n, name);
+    if (application >= 0) return application;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);
