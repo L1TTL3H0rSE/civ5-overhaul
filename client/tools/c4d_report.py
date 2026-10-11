@@ -234,6 +234,7 @@ def main():
         gates=gates([directory,repeated,sv_directory]), commits=commits, role_boundary=ROLE,
         artifacts=[identity(p) for d in (directory,repeated,sv_directory) for p in d.iterdir() if p.is_file()],
         limits=['Owner HUD remains incomplete; source-owned TopPanel/NotificationPanel and addin startup frontiers retained.',
+            '569/569 counts selected include chunks; four include source-selection diagnostics remain. It is not a claim that every include lookup succeeded.',
             'TopPanel displayed values are actual current controls, not substituted core-number labels; update body did not complete.',
             'Native notification producer can legitimately yield an empty T128 cache; synthetic history was not added.',
             'C4 three retained failures are isolated runner paths: unchanged-panel bootstrap, minimap renderer metadata, symbolic selected Unit. Live CL4 checks are reported separately.',
