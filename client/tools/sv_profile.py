@@ -45,9 +45,11 @@ def main():
     m2.deploy = deploy
     m2.freeze()
     profile = json.loads((m2.OUT / 'm2-profile.json').read_text())
+    profile['core']['abi'] = 'CL3; header/README unchanged from b798d5e7'
+    profile['database']['role'] = 'CL3 owner-load DATA copy'
+    m2.write(m2.OUT / 'm2-profile.json', profile)
     profile['schema'] = 'C6b-CL3-profile-1'
     profile['sv'] = True
-    profile['core']['abi'] = 'CL3; header/README unchanged from b798d5e7'
     evidence = json.loads((m2.REPO / 'stand/evidence/cl3-turn-in-process.json').read_text())
     dialogs = evidence['native']['probe-4-resume']['result']['core']['pending_dialogs']
     profile['sv_resume_choices'] = [dict(diplomacy=d['legal']['diplomacy'],

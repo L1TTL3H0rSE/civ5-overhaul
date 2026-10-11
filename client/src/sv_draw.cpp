@@ -22,49 +22,42 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     for (int i=0;i<sizeof(gaps)/sizeof(*gaps);++i) report["gaps"].add(gaps[i]);
     Database db(ui.vfs.profile["core"]["database"]["path"].str());
     J resourceRows=db.query("SELECT ID,Type,ArtDefineTag FROM Resources ORDER BY ID");
-    J pinned=jsonFile("client/spec/sv-assets.json");
     report["core_art_counts"]=db.query("SELECT TileType,COUNT(*) AS count FROM ArtDefine_StrategicView GROUP BY TileType");
-    report["resource_cache"]="own dense cache by Type among qualified core rows; native cache order UNKNOWN";
+    report["database"]=ui.vfs.profile["core"]["database"];
+    report["resource_cache"]="own dense cache by Type among core rows with one art join; native cache order UNKNOWN";
     std::map<int,J> resources;
     std::map<std::string,int> indices;
     for (size_t i=0;i<resourceRows.a.size();++i) {
-        const J &row=resourceRows[i];bool joined=false;
+        const J &row=resourceRows[i];
         if (snapshot["type_ids"][row["Type"].str()].type!=J::Number || snapshot["type_ids"][row["Type"].str()].num()!=row["ID"].num()) continue;
-        const J &bindings=pinned["database"]["bindings"]["Resources"]["rows"];
-        for (size_t j=0;j<bindings.a.size();++j)
-            if (bindings[j]["Type"].str()==row["Type"].str() && bindings[j]["ArtDefineTag"].str()==row["ArtDefineTag"].str()) joined=true;
-        if (!joined) continue;
         J candidates=svArtLookup(db,"Resource",row["ID"]);
         if (candidates.a.size()!=1 || candidates[0]["Asset"].type!=J::String) continue;
-        bool artMatch=false;
-        for (size_t j=0;j<pinned["database"]["rows"].a.size();++j) {
-            const J &p=pinned["database"]["rows"][j];
-            if (p["TileType"].str()=="Resource" && p["StrategicViewType"].str()==row["ArtDefineTag"].str() &&
-                lower(p["Asset"].str())==lower(candidates[0]["Asset"].str())) artMatch=true;
-        }
-        if (!artMatch) continue;
         resources[(int)row["ID"].num()]=candidates[0];
         int cacheIndex=(int)indices.size();indices[row["Type"].str()]=cacheIndex;
     }
-    report["qualified_resource_types"]=(int)resources.size();
+    report["core_resource_art_joins"]=(int)resources.size();
     report["resource_failures"]=J::array();
+    int eligible=0,outside=0,noPrimitive=0;
     const J &sv=((LuaHost *)ui.hooks)->providerState["sv"];
     report["view_options"]=sv;
     for (size_t i=0;i<snapshot["plots"].a.size();++i) {
         const J &p=snapshot["plots"][i];
         if (!p["visible"].boolean() || !p["revealed"].boolean() || !p.has("resource") || p["resource"].num()<0 || !sv["icons"]["resources"].boolean()) continue;
+        ++eligible;
         int resource=(int)p["resource"].num();
         if (!resources.count(resource)) {
             J fail=J::object();fail["plot"]=p["index"];fail["resource"]=resource;
             for (size_t r=0;r<resourceRows.a.size();++r) if (resourceRows[r]["ID"].num()==resource) fail["core_database_row"]=resourceRows[r];
-            fail["reason"]="core resource ID/type join outside pinned art envelope";report["resource_failures"].add(fail);continue;
+            fail["reason"]="core resource ID/type/art join missing or ambiguous";report["resource_failures"].add(fail);continue;
         }
         const J &entry=resources[resource];
         try {
+            art->qualifyResource(entry);
             art->texture(entry["Asset"].str(),hd);
             Vec center=svCenter((int)p["x"].num(),(int)p["y"].num(),(int)snapshot["height"].num());
             J rect=svResourceRect(Vec(center.x-128,center.y-128),indices[entry["Type"].str()],(int)resources.size(),sv["icons"]["split"].boolean());
-            if (rect.type==J::Null) continue;
+            if (rect.type==J::Null) { ++noPrimitive;continue; }
+            size_t before=draws.a.size();
             double period=222*snapshot["width"].num();
             Vec left=svArt(Vec(0,0),viewport,pan,zoom),right=svArt(viewport,viewport,pan,zoom);
             int first=snapshot["wrap_x"].boolean() ? (int)floor((left.x-rect[0].num()-rect[2].num())/period) : 0;
@@ -78,9 +71,19 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
                 row["core_resource_id"]=resource;row["type"]=entry["Type"];row["asset"]=entry["Asset"];row["art_rect"]=rect;
                 row["strip"]=strip;row["physical_rect"]=screen.json();row["knowledge"]="active-team revealed, visible, tech-qualified native resource";draws.add(row);
             }
+            if (draws.a.size()==before) ++outside;
         } catch (const std::exception &e) { J fail=J::object();fail["plot"]=p["index"];fail["reason"]=e.what();report["resource_failures"].add(fail); }
     }
     report["layers"]["resource"]=(int)draws.a.size();report["draws"]=draws;report["art_reads"]=art->reads;
+    report["data_requalification"]=art->qualifications;
+    std::set<int> drawnPlots;
+    for (size_t i=0;i<draws.a.size();++i) drawnPlots.insert((int)draws[i]["plot_index"].num());
+    report["resource_coverage"]["eligible_visible_plots"]=eligible;
+    report["resource_coverage"]["drawn_plots"]=(int)drawnPlots.size();
+    report["resource_coverage"]["outside_viewport"]=outside;
+    report["resource_coverage"]["no_primitive"]=noPrimitive;
+    report["resource_coverage"]["refused"]=(int)report["resource_failures"].a.size();
+    require(eligible==drawnPlots.size()+outside+noPrimitive+report["resource_failures"].a.size(),"resource coverage accounting");
     report["composition"]="C6 resources first; unchanged C4b screen-hud ownership after; native pipeline UNKNOWN";
     writeText("client/out/sv-draw-ownership.json",report.dump()+"\n");
 }

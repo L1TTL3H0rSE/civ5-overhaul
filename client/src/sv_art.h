@@ -11,8 +11,9 @@ class SvArt {
     std::set<std::string> containers;
     std::map<std::string,std::vector<Texture>> textures;
   public:
-    J reads;
+    J reads, qualifications;
     explicit SvArt(Vfs &v);
+    void qualifyResource(const J &coreRow);
     Texture &texture(const std::string &name, bool hd);
 };
 }

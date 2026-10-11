@@ -73,7 +73,7 @@ def main():
         after = identity(Path(before['path']))
         write(directory / 'save-identity.json', dict(before=before, after=after, unchanged=before == after))
         write(directory / 'core-artifacts.json', [identity(p) for p in core_out.iterdir() if p.is_file()])
-        for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'memory-gates.jsonl'):
+        for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'memory-gates.jsonl', 'disk-gates.jsonl'):
             for path in runtime_out.glob(pattern):
                 if path.stat().st_mtime >= core_started:
                     shutil.copy2(path, directory / path.name)

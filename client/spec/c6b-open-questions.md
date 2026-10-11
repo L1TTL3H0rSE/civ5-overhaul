@@ -28,11 +28,23 @@ source. No native binary or private analyst artifacts were inspected.
    numeric IDs to its own Type/ArtDefineTag first and qualify those names
    against the C6a candidate envelope. Never index C6a tables with CL3 IDs.
    The T129 snapshot reaches RESOURCE_COFFEE, AMBER, JADE, OLIVE, LAPIS,
-   MAIZE and RICE, absent from the C6a Resources bindings. Ten visible cells
-   were refused by the art join in the first capture. Please requalify the
-   loaded DATA profile before extending the asset envelope or claiming a
-   complete active resource layer. Runtime GameInfoTypes also validates the
-   numeric-ID-to-Type join; this is distinct from native mount selection.
+   MAIZE and RICE, absent from the C6a Resources bindings. C6b now explicitly
+   uses CL3's frozen DATA (`modded.db` SHA256 `91a08161...`) for these joins
+   and validates numeric IDs against runtime GameInfoTypes. Additional DDS
+   candidates come only from the declared eligible mounts through the own
+   VFS/DDS loaders; differing candidate hashes are refused. Their identities
+   are recorded in `sv-draw-ownership.json`, without changing C6a's envelope
+   or vector expectations. Raw mip count zero retains the base level under
+   the inherited C1 DDS contract. **Open:** which DATA/mount profile will
+   A6's native T129 capture actually use? This local CL3 qualification does
+   not establish native profile equivalence.
+6. **Actual selection/click bridge.** The three bounded intents accept an
+   explicit active-player/unit/turn identity and the exact current legal
+   request. CL4 still needs to expose the authoritative C4 head selection;
+   C6-INPUT-09 still needs the full strategic click/pick behavior. The
+   isolated move experiment is not evidence that a native mouse gesture
+   chooses that unit/command. City-label rectangle arithmetic cannot fill
+   the missing hex hit geometry or selection provider.
 
 The 26 command ABI gaps and four engine provider requests remain exactly the
 ones in `sv-command-map.json`. Native conformance is NOT VERIFIED until A6;

@@ -26,7 +26,43 @@ J svMipPlan(unsigned width,unsigned height,unsigned mips,bool hd) {
     out["upload_size"] = numbers(skip ? std::max(1u,width/2) : width,skip ? std::max(1u,height/2) : height);
     return out;
 }
-SvArt::SvArt(Vfs &v) : vfs(v), envelope(jsonFile("client/spec/sv-assets.json")), reads(J::array()) {}
+SvArt::SvArt(Vfs &v) : vfs(v), envelope(jsonFile("client/spec/sv-assets.json")), reads(J::array()), qualifications(J::array()) {}
+void SvArt::qualifyResource(const J &coreRow) {
+    std::string name=coreRow["Asset"].str();
+    for (size_t i=0;i<envelope["requests"].a.size();++i)
+        if (lower(envelope["requests"][i]["name"].str())==lower(name)) return;
+    require(vfs.profile["sv"].boolean() && !name.empty(),"CL3 resource DATA profile required");
+    J paths=J::array();std::set<std::string> unique;
+    for (size_t i=0;i<=vfs.mounts.a.size();++i) {
+        const J &entries=i==vfs.mounts.a.size() ? vfs.rootEntries : vfs.mounts[i]["entries"];
+        for (size_t j=0;j<entries.a.size();++j) {
+            std::string path=entries[j].type==J::String ? entries[j].str() : entries[j]["path"].str();
+            if (basename(path)==lower(name) && unique.insert(path).second) paths.add(path);
+        }
+    }
+    require(!paths.a.empty(),"CL3 resource asset absent from eligible mounts: "+name);
+    J files=J::array(),containersToAdd=J::array();std::string digest;
+    for (size_t i=0;i<paths.a.size();++i) {
+        std::string path=paths[i].str();Bytes bytes=vfs.read(path);Texture t=decodeDds(bytes,false);
+        std::string current=hash(bytes);
+        require(i==0 || current==digest,"UNKNOWN CL3 resource mount winner: "+name);digest=current;
+        J file=J::object();file["path"]=path;file["bytes"]=(double)bytes.size();file["sha256"]=digest;file["kind"]="texture";
+        file["dds"]["width"]=t.w;file["dds"]["height"]=t.h;file["dds"]["format"]=t.format;file["dds"]["mip_count"]=t.header["mip_count"];
+        size_t separator=path.find("::");
+        if (separator!=std::string::npos) {
+            std::string container=path.substr(0,separator);Bytes packed=vfs.read(container);
+            file["container"]=container;J identity=J::object();identity["path"]=container;
+            identity["sha256"]=hash(packed);identity["bytes"]=(double)packed.size();containersToAdd.add(identity);
+        }
+        file["qualification"]="CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED";
+        files.add(file);
+    }
+    J request=J::object();request["name"]=name;request["candidates"]=paths;envelope["requests"].add(request);
+    for (size_t i=0;i<files.a.size();++i) envelope["files"].add(files[i]);
+    for (size_t i=0;i<containersToAdd.a.size();++i) envelope["containers"].add(containersToAdd[i]);
+    J record=J::object();record["core_resource"]=coreRow;record["database"]=vfs.profile["core"]["database"];
+    record["files"]=files;record["containers"]=containersToAdd;qualifications.add(record);
+}
 static void put32(Bytes &bytes,size_t offset,unsigned value) {
     for (int i=0;i<4;++i) bytes[offset+i] = (Byte)(value>>(8*i));
 }
@@ -59,7 +95,7 @@ Texture &SvArt::texture(const std::string &name,bool hd) {
     Texture header=decodeDds(bytes,false);
     require(header.w==(*file)["dds"]["width"].num() && header.h==(*file)["dds"]["height"].num() &&
         header.format==(*file)["dds"]["format"].str() && header.header["mip_count"].num()==(*file)["dds"]["mip_count"].num(),"DDS envelope changed");
-    unsigned mips=(unsigned)header.header["mip_count"].num(1), w=header.w,h=header.h;
+    unsigned mips=std::max(1u,(unsigned)header.header["mip_count"].num()), w=header.w,h=header.h;
     J plan=svMipPlan(w,h,mips,hd); size_t offset=128;
     std::vector<Texture> levels;
     for (unsigned i=0;i<mips;++i) {
