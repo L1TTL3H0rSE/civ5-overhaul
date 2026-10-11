@@ -1,0 +1,18 @@
+#pragma once
+#include "lua_host.h"
+namespace c3 {
+J svArtLookup(Database &db, const std::string &category, const J &key);
+std::string svReliefArt(const std::string &relief, const std::string &terrain);
+J svMipPlan(unsigned width, unsigned height, unsigned mips, bool hd);
+J svArtVector(Vfs &vfs, LuaHost &lua, const J &input);
+class SvArt {
+    Vfs &vfs;
+    J envelope;
+    std::set<std::string> containers;
+    std::map<std::string,std::vector<Texture>> textures;
+  public:
+    J reads;
+    explicit SvArt(Vfs &v);
+    Texture &texture(const std::string &name, bool hd);
+};
+}
