@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "utc": "2026-10-11T06:31:14.832346+00:00",
+  "launch_head": "61ed4d010b535798432af032199eaeed9388b8dc",
+  "scope": "Schema/references, immutable input identities, read-only SQLite case queries and package boundaries only. UI/native/core behavior NOT RUN.",
+  "checks": [
+    {
+      "command": "python client/tools/contract_vectors.py",
+      "exit_code": 0,
+      "result": "PASS: 56 families, 1332 vectors. Schema/references only; UI behavior NOT RUN.",
+      "output_sha256": "8b5ccaadd785dee42f2e1f893dd198cfd89354bf292b661e1b0dbbb77d27ef27"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --self-test",
+      "exit_code": 0,
+      "result": "PASS: 56 synthetic family sets; 49 rejection cases; rule-name parsing. Schema only.",
+      "output_sha256": "7974f05d617de4684cb06d8044854a4961d00ff65bdf4c242718b31043e1386a"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --suite 3d",
+      "exit_code": 0,
+      "result": "PASS: 8 families, 303 vectors. Schema/references only; UI behavior NOT RUN.",
+      "output_sha256": "6b1aed51c0026753277608e71b7430735c7a79fd4f800e78bdc7708ffeeb13d4"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --suite 3d --self-test",
+      "exit_code": 0,
+      "result": "PASS: 8 synthetic family sets; 27 rejection cases; rule-name parsing. Schema only.",
+      "output_sha256": "e7c7b882336c292737f185f52ea67493d1e0e1d4ba8e48196846c28185cd0db2"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --suite sv",
+      "exit_code": 0,
+      "result": "PASS: 10 families, 435 vectors. Schema/references only; UI behavior NOT RUN.",
+      "output_sha256": "fceefb3dd4a72f034ac0a8f5a8746b8a0908edcbfc1e22b90c061f5431d2a101"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --suite sv --self-test",
+      "exit_code": 0,
+      "result": "PASS: 10 synthetic family sets; 26 rejection cases; rule-name parsing. Schema only.",
+      "output_sha256": "172868d50256633bc9538c6f2a102caa0ed665ec9e47b9a86d811f16ecfef793"
+    }
+  ],
+  "baseline_vectors": {
+    "counts": {
+      "default": 1079,
+      "sv": 435,
+      "3d": 303
+    },
+    "files_checked": 66,
+    "byte_hashes_unchanged": true
+  },
+  "new_vectors": {
+    "C4-EXPORTS": 26,
+    "C4-CONTROL": 51,
+    "C4-ANIMATION": 35,
+    "C4-OPTIONS": 57,
+    "C4-SESSION": 30,
+    "C4-DATA": 15,
+    "C4-PROFILE": 15,
+    "C4-CALLBACKS": 24
+  },
+  "new_vector_total": 253,
+  "new_rule_total": 75,
+  "new_unknown_rules": 9,
+  "sources": {
+    "files_checked": 1269,
+    "callsites_checked": 44187,
+    "hashes_current": true,
+    "source_line_bounds_valid": true
+  },
+  "frontier": {
+    "original_rows": 149,
+    "all_original_fields_preserved": true,
+    "all_rule_references_valid": true
+  },
+  "sqlite_read_only_checks": [
+    {
+      "database": "Civ5DebugDatabase.db",
+      "table": "Units",
+      "technology": "TECH_SAILING",
+      "matching_rows": 5,
+      "case_results_equal": true
+    },
+    {
+      "database": "Civ5DebugDatabase.db",
+      "table": "Buildings",
+      "technology": "TECH_THE_WHEEL",
+      "matching_rows": 2,
+      "case_results_equal": true
+    },
+    {
+      "database": "Civ5CoreDatabase.db",
+      "table": "Units",
+      "technology": "TECH_SAILING",
+      "matching_rows": 2,
+      "case_results_equal": true
+    },
+    {
+      "database": "Civ5CoreDatabase.db",
+      "table": "Buildings",
+      "technology": "TECH_THE_WHEEL",
+      "matching_rows": 2,
+      "case_results_equal": true
+    }
+  ],
+  "package": {
+    "family_addenda": 19,
+    "old_family_bytes_preserved": true,
+    "validator_additive_lines": 2,
+    "all_new_files_at_most_one_mib": true,
+    "no_native_internals_in_public_additions": true,
+    "HANDOFF_H1_unchanged": true,
+    "no_C6_files_changed": true
+  },
+  "file_receipts_excluding_self": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 96138,
+      "sha256": "255911df656c80b2ca89bff4d3ec506e11e3c670be07d863a930b58f6b20e0dc"
+    },
+    {
+      "path": "client/spec/c4e-analysis-receipts.json",
+      "bytes": 22221,
+      "sha256": "5280b8f0c4a3843b285d3e93dd67f0323710bf169e250bc119dbbeb9248cdc9a"
+    },
+    {
+      "path": "client/spec/c4e-contract.md",
+      "bytes": 13179,
+      "sha256": "3e3af619b0e656694bc6ddb0170802028ab393f03f29138149687a19d6c8fec5"
+    },
+    {
+      "path": "client/spec/c4e-control-envelope.json",
+      "bytes": 275187,
+      "sha256": "c9ae2a5c6b2826b330906d675bf4389d494a14b15578e6bd0d11f02cf061343a"
+    },
+    {
+      "path": "client/spec/c4e-control-inventory.json",
+      "bytes": 914894,
+      "sha256": "f667c58cfc6185445991cbd2d5fee8e2e300ed23a8ab5496d55d1dfe9c625483"
+    },
+    {
+      "path": "client/spec/c4e-data-profile.json",
+      "bytes": 2384,
+      "sha256": "70d429bc0ec366f3681d25a92dd05ddc2b9212bd7b10ff9761ddcbaf5de04255"
+    },
+    {
+      "path": "client/spec/c4e-frontier-map.json",
+      "bytes": 85395,
+      "sha256": "3839ddf25907d908483c946792cf47ac1d65dcfea39c5a46010d4b3de00f4359"
+    },
+    {
+      "path": "client/spec/c4e-options-envelope.json",
+      "bytes": 47562,
+      "sha256": "b298db342f03deb3eaee65d9ec3bb7bb66af44e9e404b7c8507cb41abbf87d1c"
+    },
+    {
+      "path": "client/spec/c4e-options-inventory.json",
+      "bytes": 58897,
+      "sha256": "e10afda14d670cefb130235df2a0ad9b6a3490c3902462cafbb93508cb947d08"
+    },
+    {
+      "path": "client/spec/c4e-other-receiver-inventory.json",
+      "bytes": 455379,
+      "sha256": "32c9d1037c8da06186af7b57e6e1d83af64aa9192ab1ad097950ce99cd72e059"
+    },
+    {
+      "path": "client/spec/c4e-overlay-legend.json",
+      "bytes": 3406,
+      "sha256": "152767f5aac9156d36ff4a548b647d0d06cf76f287d23c5a4bac7deb3afeade8"
+    },
+    {
+      "path": "client/spec/c4e-profile-frontier.json",
+      "bytes": 55718,
+      "sha256": "b0f9a164d488fc4ebf10df5008b1c2f68f3725de4fca61e66c1e851f78133e42"
+    },
+    {
+      "path": "client/spec/c4e-provenance.md",
+      "bytes": 8995,
+      "sha256": "ee29bc5e818525c271ff8b698b9b47d87e9b728a829337b65a167c1590494802"
+    },
+    {
+      "path": "client/spec/c4e-source-index.json",
+      "bytes": 303565,
+      "sha256": "871cf805314f9070bad921d41a7f8ff312230c17ee1150ae989e38ad47bbc594"
+    },
+    {
+      "path": "client/spec/c4e-unresolved.md",
+      "bytes": 7384,
+      "sha256": "96ce8173baf34a680abdf4b4b5eafb4977237f6b61d316338a679665e75013c6"
+    },
+    {
+      "path": "client/spec/c4f-handoff.md",
+      "bytes": 11095,
+      "sha256": "84a9abf7be71a3e14ba4d5e6c806e9c9bdf93bfda297796c0f2015bd28c68129"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-ANIMATION.json",
+      "bytes": 29076,
+      "sha256": "51f18641f2b75c4f80dac7f751b537af78b6aaaf406d00d54fa258a6f732d912"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-CALLBACKS.json",
+      "bytes": 23368,
+      "sha256": "13671eadcd5fd5e31f6f0f1a4056ce871f120db77c9cdca4c244d219686ac675"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-CONTROL.json",
+      "bytes": 48544,
+      "sha256": "7135643a506d5492aab0a75728bc34e7c39de716e8621cd6f4c8c29a2147fb03"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-DATA.json",
+      "bytes": 19400,
+      "sha256": "aa251116da2c4969e809e6684b70bf88b7d3902389f405a3108db8e83d6b8ec3"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-EXPORTS.json",
+      "bytes": 18982,
+      "sha256": "5face4c980e7d78636c5c6c5f0833ef2ef53f00848f9d14f667146e4511b76f0"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-OPTIONS.json",
+      "bytes": 39502,
+      "sha256": "78c620058fe46ea67ada4ef11f29e25cd6e6911f12f36ab4506b4616fd44b5ac"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-PROFILE.json",
+      "bytes": 15710,
+      "sha256": "365397eb3b60482fa3c20a2f8464490eba21a6aacc7b07481ace1db82094e330"
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-SESSION.json",
+      "bytes": 26143,
+      "sha256": "332289f009db7be6fcb6b254bc912e85a06881998e5ce41cc75c555762743c5f"
+    },
+    {
+      "path": "client/spec/contracts/C2-DB.md",
+      "bytes": 9388,
+      "sha256": "00b62a7af172a94b5470724e3ab7d729e53e683035aa51a4c0a691e054b52523"
+    },
+    {
+      "path": "client/spec/contracts/C2-ENV.md",
+      "bytes": 17179,
+      "sha256": "9f9d0ef34d5b85c75c68c739372233c30682daeea60a39b0cd79890da4531adf"
+    },
+    {
+      "path": "client/spec/contracts/C2-EVENT.md",
+      "bytes": 7676,
+      "sha256": "17afa15f43923320d78116ce350173565cacbf89a939fa76e2775828c8d1fe1d"
+    },
+    {
+      "path": "client/spec/contracts/C2-INPUT.md",
+      "bytes": 4020,
+      "sha256": "9e8e795a2a35ffd6baf3a5c082f241f41f1b14c3b13e86451735415252ff72a6"
+    },
+    {
+      "path": "client/spec/contracts/C2-INSTANCE.md",
+      "bytes": 9587,
+      "sha256": "e41ba147f24551f1b22e647bf051362d07bdd931b46ef6bb7d26b28dc2c18826"
+    },
+    {
+      "path": "client/spec/contracts/C2-LOAD.md",
+      "bytes": 18937,
+      "sha256": "46325850f309746b386e38960f763d7074f2b2cf0a88f9be742c021d2dd3a596"
+    },
+    {
+      "path": "client/spec/contracts/C2-OPTIONS-menu.md",
+      "bytes": 18349,
+      "sha256": "9b2b9cb742f048afbd31479e7ea76e6e7ac62fd9f55c03a49a0ff07a6f2759f7"
+    },
+    {
+      "path": "client/spec/contracts/C2-SCROLL.md",
+      "bytes": 6669,
+      "sha256": "c78195d6cd6c9c1f0f4a37681a427082810f4f70b56e88252492204dc40544be"
+    },
+    {
+      "path": "client/spec/contracts/C2-STACK.md",
+      "bytes": 3441,
+      "sha256": "68d747c9533466312135bcd63e9a0561efab773fcce1e9a5c5730226f457c361"
+    },
+    {
+      "path": "client/spec/contracts/C2-STYLE.md",
+      "bytes": 7621,
+      "sha256": "cb251c529e7c86b8a0a056eb1e8280e279af220cabbf54048c15e6febec22172"
+    },
+    {
+      "path": "client/spec/contracts/C2-TEXT.md",
+      "bytes": 17981,
+      "sha256": "bc6c29c6d901b61a41b59efd6c36b9fb6aee7f465a3554b97fe1cb0f23731316"
+    },
+    {
+      "path": "client/spec/contracts/C2-TEXTURE.md",
+      "bytes": 9640,
+      "sha256": "dbcfe4eaedda8ce2fc03966d638c2e1d082eca23805b89443f679da1ba07ca7b"
+    },
+    {
+      "path": "client/spec/contracts/C2-TIME.md",
+      "bytes": 3862,
+      "sha256": "6cfb1d249b8e6b05d0f67a125bc07415ac4061d2aede71ccf34cadc098073fef"
+    },
+    {
+      "path": "client/spec/contracts/C4-ANIMATION.md",
+      "bytes": 5229,
+      "sha256": "56e982c1c6d87da211237eab8b7fb1ff499e32dba4fb91014e0519608efdfe51"
+    },
+    {
+      "path": "client/spec/contracts/C4-CALLBACKS.md",
+      "bytes": 5781,
+      "sha256": "3420632a723a0f728d3e4cab0d854ee93f677a27f12ddc6dcf461dfe56a6606f"
+    },
+    {
+      "path": "client/spec/contracts/C4-CONTROL.md",
+      "bytes": 9158,
+      "sha256": "6105020880d20af0453220da0864bbe93c9b2de05dc6b52f41aabd1c21d97100"
+    },
+    {
+      "path": "client/spec/contracts/C4-CORE.md",
+      "bytes": 4743,
+      "sha256": "41ca03a15d43a3e642d1852f0c53d1a31482f02373e9604722260f8850a20639"
+    },
+    {
+      "path": "client/spec/contracts/C4-DATA.md",
+      "bytes": 3214,
+      "sha256": "be44337145ab46e0e2e5a28c99f7824caa7fbb07e0e6ba35be5c6555a567b982"
+    },
+    {
+      "path": "client/spec/contracts/C4-EVENT.md",
+      "bytes": 6029,
+      "sha256": "78ca04fb6867865cabbff41525fc79584e6c18069e30ffec50fc1f30eff31b25"
+    },
+    {
+      "path": "client/spec/contracts/C4-EXPORTS.md",
+      "bytes": 3684,
+      "sha256": "a3afbfcde6a0d74204bbdd0d9de6d5166f5fcd7445091eebe0bec4cbbfdd64fe"
+    },
+    {
+      "path": "client/spec/contracts/C4-LOAD.md",
+      "bytes": 5356,
+      "sha256": "e7f2768277b21eea9d530cbb1f5062fff102166679ba5c8cdc56004c9e5fe28d"
+    },
+    {
+      "path": "client/spec/contracts/C4-OPTIONS.md",
+      "bytes": 3158,
+      "sha256": "e955fa9e1e6e4d19ed03533c5cc99a205d706762af60bbda4d038616b1a6fa71"
+    },
+    {
+      "path": "client/spec/contracts/C4-PROFILE.md",
+      "bytes": 6482,
+      "sha256": "09ec9f76a301b6bcd435442e82173cc0c9b68402628eb05785f52bd4d5e1c583"
+    },
+    {
+      "path": "client/spec/contracts/C4-PROVIDERS.md",
+      "bytes": 6542,
+      "sha256": "1ca580bae80fb5035b67ff596a3bb60b3910c9754994dfaef28eee61481183e4"
+    },
+    {
+      "path": "client/spec/contracts/C4-SESSION.md",
+      "bytes": 5858,
+      "sha256": "d30ebff1a607f3745f803857ce4fdb51113cff503b71cbeb0e31482ffc18e97f"
+    },
+    {
+      "path": "client/spec/contracts/C4-SOURCES.md",
+      "bytes": 7475,
+      "sha256": "2d1fc9cc31672fdc6b2439f44b9d1f11015d211539e0726575f682fbe184a391"
+    },
+    {
+      "path": "client/spec/contracts/C4-STATE.md",
+      "bytes": 6268,
+      "sha256": "f3454b790be6c00e7b9c83c29c4afb8fe76810125299c771129fc7c0720a5d79"
+    },
+    {
+      "path": "client/tools/contract_vectors.py",
+      "bytes": 13958,
+      "sha256": "6c0dd85a34a88ef497df27588cf4015ac8c30efb76a214159897fb1b4d3f2b0f"
+    },
+    {
+      "path": "host/REPORT.md",
+      "bytes": 479128,
+      "sha256": "6c2169f0895f4b663b0f324f82229647abd45f7d61adec493b1f13da09e222ef"
+    }
+  ],
+  "limits": [
+    "No original client, own client, host, Lua engine or core execution.",
+    "No actual new context completion, command execution or pixels were tested.",
+    "No UNKNOWN rule is promoted to a passing vector."
+  ]
+}

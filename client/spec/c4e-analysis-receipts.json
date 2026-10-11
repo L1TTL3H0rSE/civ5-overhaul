@@ -1,0 +1,531 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "tool": "Ghidra 11.0.3 headless on private copied projects; static PE checks corroborate registrations and virtual calls",
+  "scope": "Symbolic area receipts only. No native addresses, layout details, code or private artifacts are implementer inputs.",
+  "areas": [
+    {
+      "area": "UI-C4E-ALPHA-READ",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 5,
+      "private_artifact_set_sha256": "9ed0ffd57e208da2638c44afd870e2ad085e540914bb5071447068da1d896498",
+      "confidence": "high for the bounded rule",
+      "scope": "Receiver BranchAlpha number read; vtable chain checked for base/Anim/AlphaAnim."
+    },
+    {
+      "area": "UI-C4E-ANIM-CALLBACK",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 5,
+      "private_artifact_set_sha256": "925118389153a0f2bcce9764cf6fb74c4d7eb18bb2bdf13b2e1d8d3c23cdcc94",
+      "confidence": "high for the bounded rule",
+      "scope": "Retained registration and AlphaAnim endpoint callback invocation arguments."
+    },
+    {
+      "area": "UI-C4E-ANIM-STATE",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 8,
+      "private_artifact_set_sha256": "9e83ce50fce4d5b44fbd7908b0c4858d1ae71d027d1ffa5b012938a39aa32710",
+      "confidence": "high for the bounded rule",
+      "scope": "Stored state operations and typed return wrappers, separate from driver step."
+    },
+    {
+      "area": "UI-C4E-ANIM-STEP",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 6,
+      "private_artifact_set_sha256": "ae6796790e7f730178574982849291c81885a9eac62982106691fd077bb3f651",
+      "confidence": "high for the bounded rule",
+      "scope": "Actual Anim driver step and Alpha override; linear non-reentrant cases bounded. Mislabelled anchor routine excluded."
+    },
+    {
+      "area": "UI-C4E-BRANCH-RESET",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 4,
+      "private_artifact_set_sha256": "947a5f342f75f0708e48b36ae215f86ad1121191d0fad489e9c52f4930f80583",
+      "confidence": "high for the bounded rule",
+      "scope": "Virtual receiver reset, eligible child traversal and explicit state/application."
+    },
+    {
+      "area": "UI-C4E-BUTTON-CALLBACK",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 3,
+      "private_artifact_set_sha256": "39baf68ba63c9af952eb2e5d7ec2a8edf38425f0457fc11cd71e2e8de1a621a3",
+      "confidence": "high for the bounded rule",
+      "scope": "Exact explicit argument count; unchecked Lua numeric slot conversion; callback function requirement."
+    },
+    {
+      "area": "UI-C4E-CLOUD-LIMIT",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "2a30527db9f4ae5e59af251ff68228850294a7be665c0bacd9890aa0ed13704f",
+      "confidence": "high for the bounded rule",
+      "scope": "Constant integer wrapper, independent of Steam save enumeration."
+    },
+    {
+      "area": "UI-C4E-COLOR",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 7,
+      "private_artifact_set_sha256": "33bae079d52a8d7e7d7e5e33f82315f06b51c0da039e2eac994191d6823fc77d",
+      "confidence": "high for the bounded rule",
+      "scope": "Typed base virtual and drawable stores; no universal image behavior."
+    },
+    {
+      "area": "UI-C4E-COLOR-BOX",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 5,
+      "private_artifact_set_sha256": "f4a5354d77b5abee00e486d4135bdc3aa4558d896a3eaac4ef2ab3070509fea0",
+      "confidence": "high for the bounded rule",
+      "scope": "ColorBox scalar/channel methods; Line adapter is not generalized."
+    },
+    {
+      "area": "UI-C4E-COLOR-TEXT",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 4,
+      "private_artifact_set_sha256": "648fe0700152dbc3407af6799f1b18955314d1f485a30951917ecfb4757f2fab",
+      "confidence": "high for the bounded rule",
+      "scope": "Explicit text palette index and vector decode; valid four-entry palette only."
+    },
+    {
+      "area": "UI-C4E-CONSTANTS",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "a87fce25fd42326c11c715fc951c0b587480b99da2ec87f577c9ea14edfeb961",
+      "confidence": "high for the bounded rule",
+      "scope": "Complete enum-table registration rechecked; strings/numeric pushes identify exact spellings and values."
+    },
+    {
+      "area": "UI-C4E-EVENT-ADD",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 4,
+      "private_artifact_set_sha256": "1e418bb9067bc455ce6c4d9ec035f9553803609cc1fa5ca896e8db505b102815",
+      "confidence": "high for the bounded rule",
+      "scope": "GameplaySetActivePlayer named factory resolved; nil raw append and returned stack bounded to dense subscriber lists."
+    },
+    {
+      "area": "UI-C4E-GAMEINFO-FILTER",
+      "binary_source_id": 649,
+      "binary_sha256": "f95637398ce10012c785b0dc952686db82613f702a8511bbc7ac822896949563",
+      "artifact_count": 2,
+      "private_artifact_set_sha256": "790c7073a39b52357d4ea71d664d502112e5b5c2e5cd0332dc25029eade60cee",
+      "confidence": "high for the bounded rule",
+      "scope": "CvGameDatabase callable GameInfo filter construction/prepare; valid ASCII identifiers and scalar bindings."
+    },
+    {
+      "area": "UI-C4E-GRID-WORLD",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "479eb8ef182aa43c0b882512925ca9fd5f04fab6230430251d2c2fd952249c3b",
+      "confidence": "high for the bounded rule",
+      "scope": "Two integer inputs, four numeric results, explicit native no-map zeros; loaded basis not inferred."
+    },
+    {
+      "area": "UI-C4E-IMAGE-RESIZE",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 3,
+      "private_artifact_set_sha256": "bed7e6d3db787772b1dcbc251767492190688ddf0c8d352f52423385d2634a43",
+      "confidence": "high for the bounded rule",
+      "scope": "Successful lookup updates size/extent and normalizes; failure preserves success-path state."
+    },
+    {
+      "area": "UI-C4E-IMAGE-UV",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 5,
+      "private_artifact_set_sha256": "1ede7fd2bcc76e21e33ee943923ca6c242757637c74dfe7a12e5be5ecd8ee870",
+      "confidence": "high for the bounded rule",
+      "scope": "Numeric source extent and separate normalization; historical helper label does not imply integer conversion."
+    },
+    {
+      "area": "UI-C4E-MOD-PROPERTY",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "74a3a97eb802c0c057ca4750a060d3d515d614e8c3e78fa782564fa227fc25a0",
+      "confidence": "high for the bounded rule",
+      "scope": "Exact checked arguments, SQL query/binding and zero-versus-one result paths."
+    },
+    {
+      "area": "UI-C4E-MOUSE-HEX",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "0ab12ef22ee07098d8dd3336ebd80634980461e37c91e05568ef17980fd4bb9b",
+      "confidence": "high for the bounded rule",
+      "scope": "Two stored signed coordinate components returned as integers."
+    },
+    {
+      "area": "UI-C4E-OFFSET",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 3,
+      "private_artifact_set_sha256": "c656d97e5fdf9418b3daca5cbe1f1ea8cd1c5279e9c135cf4f0ec573750559b1",
+      "confidence": "high for the bounded rule",
+      "scope": "Stored logical Y offset getter and number result helper."
+    },
+    {
+      "area": "UI-C4E-OPTIONS",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 19,
+      "private_artifact_set_sha256": "46b988fa9b7e63ef0b56e4194fd413d56b8e78b3ed4bba9a780414619ffbffdb",
+      "confidence": "high for the bounded rule",
+      "scope": "Nineteen current getter bodies, distinct stored values and Lua result types."
+    },
+    {
+      "area": "UI-C4E-OVERLAY-LEGEND",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 2,
+      "private_artifact_set_sha256": "04c093fe76a6cbbd73ab2f617dbfe391dbaae956f2ccfd7b1629f1a93e3ccc69",
+      "confidence": "high for the bounded rule",
+      "scope": "Mode switch and fresh row shape; UnitCombatClass provider identified using full public inherited interface order."
+    },
+    {
+      "area": "UI-C4E-PLAYER-LIST",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "457898d7ad3cccd4461605b1850c129a32224b3a53a44502bb403870c722d6ab",
+      "confidence": "high for the bounded rule",
+      "scope": "Slot range/claim membership/name fallback and empty-result count; public PreGame methods cross-checked."
+    },
+    {
+      "area": "UI-C4E-PULLDOWN",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "6e8cd150fd79c39d8522acca3a0f5e3df3dbe630466f7d1d20a70cbe33a846ea",
+      "confidence": "high for the bounded rule",
+      "scope": "Checked PullDown receiver and existing embedded grid result."
+    },
+    {
+      "area": "UI-C4E-REMOTE-WAIT",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 2,
+      "private_artifact_set_sha256": "2166c9f82fb8c219804c0a85889cc73bb67c57430938d491e9a32fe0a51eb8b8",
+      "confidence": "high for the bounded rule",
+      "scope": "Wrapper and virtual session predicate delegation only; producer/runtime state remains UNKNOWN."
+    },
+    {
+      "area": "UI-C4E-REPARENT",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 5,
+      "private_artifact_set_sha256": "8ca5f94d73d67934cb2cec10e5aef67df3df9b096e193a38ab7d2e92d43c8ab3",
+      "confidence": "high for the bounded rule",
+      "scope": "Ordinary parent detach/append and context-reference writes; context-parent overrides excluded."
+    },
+    {
+      "area": "UI-C4E-RESEARCH",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "3f7876c042be48eabd1a591fc0c8ac7c75931079564af55f6e179c818ae66377",
+      "confidence": "high for the bounded rule",
+      "scope": "Four-argument outbound tuple, checked against public sendResearch and ResponseResearch interfaces."
+    },
+    {
+      "area": "UI-C4E-SCROLL-IDS",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 3,
+      "private_artifact_set_sha256": "7a6b999a8b287670bcd0869c693cfd4be7728706dac6a2713cd6b5ecda753fd9",
+      "confidence": "high for the bounded rule",
+      "scope": "ScrollPanel chrome parsing and virtual named-control export order."
+    },
+    {
+      "area": "UI-C4E-SLOT-CLAIM",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 1,
+      "private_artifact_set_sha256": "75f7e1680d6150d699770919020fca99985606525721dfebe5526413e297fef4",
+      "confidence": "high for the bounded rule",
+      "scope": "PreGame interface getter/release, corroborated with public slotClaim declaration."
+    },
+    {
+      "area": "UI-C4E-VPUI-CONTEXT",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 4,
+      "private_artifact_set_sha256": "b949135aa43f77ef47565f4b7c46c0b0f5e50991ebaeafb04877fc2c1118562a",
+      "confidence": "high for the bounded rule",
+      "scope": "Context allocation/environment/paired Lua/attach path; missing paired Lua does not discard on examined path."
+    },
+    {
+      "area": "UI-C4E-WRAP-STACK",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 3,
+      "private_artifact_set_sha256": "c3d358eb3c5a57711c954cc33e3b1f46ad9046c68b2623cbc34b615e0f7b4560",
+      "confidence": "high for the bounded rule",
+      "scope": "Stack integer width setter without size/reanchor work."
+    },
+    {
+      "area": "UI-C4E-WRAP-TEXT",
+      "binary_source_id": 648,
+      "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "artifact_count": 2,
+      "private_artifact_set_sha256": "64b6db89e96fa1ab7243063e4989be62630f62153939ef2508007f0d8ffcf562",
+      "confidence": "high for the bounded rule",
+      "scope": "Text wrap width, disabled truncate sentinel and rebuild."
+    }
+  ],
+  "gates": {
+    "memory_threshold_mib": 6144,
+    "disk_threshold_gib": 10,
+    "MAXMEM": "3G",
+    "process_admissions": 21,
+    "structured_receipts": 22,
+    "waits": 0,
+    "minimum_free_commit_mib": 13961.78125,
+    "minimum_free_disk_gib": 41.0,
+    "receipts": [
+      {
+        "utc": "2026-10-11T05:18:33.4423287Z",
+        "free_commit_mib": 14296.203125,
+        "free_disk_gib": 41.5,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass1.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:21:38.1870171Z",
+        "task": "copy DB project",
+        "free_disk_gib": 41.4
+      },
+      {
+        "utc": "2026-10-11T05:21:38.7290844Z",
+        "free_commit_mib": 14105.484375,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "database.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:22:08.1376749Z",
+        "free_commit_mib": 14742.94921875,
+        "free_disk_gib": 41.5,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass2.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:22:18.3269189Z",
+        "free_commit_mib": 14203.3125,
+        "free_disk_gib": 41.5,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "database2.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:23:01.6622359Z",
+        "free_commit_mib": 14680.40234375,
+        "free_disk_gib": 41.5,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "options.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:23:56.6373351Z",
+        "free_commit_mib": 14849.3828125,
+        "free_disk_gib": 41.5,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "controls.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:26:10.9990388Z",
+        "free_commit_mib": 13961.78125,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass3.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:32:17.4989566Z",
+        "free_commit_mib": 14768.734375,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass4.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:33:54.1591754Z",
+        "free_commit_mib": 15111.83984375,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass5.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:34:34.8059811Z",
+        "free_commit_mib": 15061.69921875,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass6.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:35:57.6604681Z",
+        "free_commit_mib": 15080.9765625,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass7.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:40:19.3149878Z",
+        "free_commit_mib": 14988.19140625,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass8.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:43:42.9235465Z",
+        "free_commit_mib": 14903.62890625,
+        "free_disk_gib": 41.4,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass9.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:56:17.9136504Z",
+        "free_commit_mib": 22467.2578125,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass10.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:56:54.5372372Z",
+        "free_commit_mib": 21978.69140625,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass11.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:57:34.1064958Z",
+        "free_commit_mib": 22727.49609375,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass12.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T05:58:24.5708690Z",
+        "free_commit_mib": 22429.5078125,
+        "free_disk_gib": 41.1,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "options_extra.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T06:04:38.0005409Z",
+        "free_commit_mib": 18696.46875,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass13.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T06:10:03.3236506Z",
+        "free_commit_mib": 23021.40625,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass14.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T06:20:14.8190955Z",
+        "free_commit_mib": 21785.1875,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass15.tsv",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T06:21:34.8514414Z",
+        "free_commit_mib": 22371.03515625,
+        "free_disk_gib": 41.0,
+        "memory_threshold": 6144,
+        "disk_threshold": 10,
+        "MAXMEM": "3G",
+        "targets": "pass16.tsv",
+        "admitted": true
+      }
+    ]
+  },
+  "rejected_attempts": [
+    {
+      "attempt": "initial six provider candidates",
+      "reason": "Registration-relative string entries were not executable function targets; decompilation reported completed=false. Preserved privately, excluded from rules. Actual callable registrations were re-resolved and completed successfully."
+    },
+    {
+      "attempt": "first database project selection",
+      "reason": "Program name omitted the installed DLL name space and could not load. Correct program identity loaded successfully; failed invocation establishes no behavior."
+    },
+    {
+      "attempt": "animation helper name",
+      "reason": "A candidate named AnimationTick proved to be an anchoring routine. Excluded; actual Anim virtual step and Alpha callback chain were inspected."
+    }
+  ],
+  "inherited_areas": [
+    "UI-C4C-IMPORT-ORDER and referenced C2/C4 areas retain their existing provenance; C4e does not rebrand them as new measurements."
+  ]
+}

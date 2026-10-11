@@ -1,3 +1,43 @@
+# C4e
+
+**STATUS: DONE for the requested ANALYST contract deliverables under 14a.**
+C4f receives `client/spec` only. No game/client/core/host engine was run;
+owner HUD implementation and native pixel conformance are **NOT VERIFIED**.
+
+The third M2 contract pass maps all 94 cold and 55 T129 C4d frontier rows.
+It adds eight C4 families, 75 rules (9 explicit UNKNOWN rows), 253 vectors,
+19 append-only family addenda, source/control/options inventories and an
+ordered implementation handoff. Default schema validation is **1332**,
+3d **303**, sv **435**, with all self-tests passing and original vector
+files preserved. These are schema/reference results, not UI execution.
+
+The addin nil is native MouseEvents.PointerUp=583. Rules cover reached typed
+control methods and animation state, 19 current option getters, mod property,
+slot claim/cloud/research boundaries, native GameInfo PreReqTech filtering,
+the source-absent VPUI_loader context, NotificationPanel's interrupted local
+initialization, GetOverlayLegend and GridToWorld's four-result boundary.
+Civilopedia chrome IDs, Button:RegisterCallback(nil,fn), and the named event's
+Add(nil) are also contracted. No installed Lua or DB schema was patched.
+
+The scan retains all 435 M2 source identities within a 1249-file conservative
+envelope: 140 recognized native method spellings / 16,429 callsites, plus
+remaining receiver names and outer-envelope occurrences. Concrete import/include
+winners, remote-wait state, shared PreGame/R12/C6 integration and accepted
+animation/rendering state remain explicit gaps. C4d's 65/125 clean in-game
+contexts and 181/3/32 C4 vector result are inherited, not upgraded by contracts.
+
+Static work used 31 symbolic Ghidra areas on copied projects. Twenty-one
+headless memory gates admitted MAXMEM=3G; minimum free commit 13961.78125 MiB,
+minimum C: free 41.0 GiB, zero waits. No downloads, game launches, installed-file
+changes, pushes or merges. A6/Astra remains blocked on the owner's Steam restart.
+
+Deliverables: [contract](../client/spec/c4e-contract.md),
+[C4f handoff](../client/spec/c4f-handoff.md),
+[unresolved](../client/spec/c4e-unresolved.md),
+[provenance](../client/spec/c4e-provenance.md),
+[validation](../client/spec/c4e-validation.json).
+The requested main pipeline C4e status contains the three local commit IDs.
+
 # C6d
 
 **STATUS: DONE for the requested bounded IMPLEMENTER work under 14a.**
