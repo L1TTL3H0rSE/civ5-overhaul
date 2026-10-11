@@ -1,6 +1,8 @@
 #include "m2.h"
 #include "sv_session.h"
 #include "sv_draw.h"
+#include "sv_path.h"
+#include "sv_commands.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
@@ -199,6 +201,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (args.count("--sv")) {
         require(profile["sv"].boolean(), "--sv requires sv-profile.json");
         strategic.start(core.handle, lua, profile);
+        if (args.count("--sv-read-check")) { svCheckReads(strategic,lua);strategic.verifyReadOnly(); }
+        if (args.count("--sv-command-check")) {
+            require(args.count("--core-only"),"command experiment must be separate from the static capture");
+            svCheckCommands(strategic);
+        }
     }
     startCoreTrace(lua);
     core.report["ui_state_basis"] = "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED";
@@ -266,6 +273,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (strategic.active()) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
         diagnostics(ui, lua);
     }
+    if (strategic.active()) strategic.verifyReadOnly();
     ui.destroy(ui.root);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
     return ui.missing.a.empty() ? 0 : 2;

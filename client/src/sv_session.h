@@ -13,6 +13,7 @@ class SvSession {
     decltype(&civ5core_drain_events) drainEvents;
     decltype(&civ5core_last_error) lastError;
     J choices;
+    J observation;
     size_t choice;
     unsigned eventSequence;
     std::string callbackError;
@@ -25,6 +26,8 @@ class SvSession {
     ~SvSession();
     void start(civ5core_handle core, LuaHost &host, const J &profile);
     void refresh();
+    void verifyReadOnly();
+    // Explicit intent identity; native C4 head-selection coherence still needs the CL4 bridge.
     J command(int selectedPlayer, int selectedUnit, int turn, const std::string &type, int x, int y);
     bool active() const { return lua != NULL; }
 };

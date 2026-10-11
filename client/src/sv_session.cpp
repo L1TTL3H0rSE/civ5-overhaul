@@ -84,7 +84,7 @@ void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile) {
 }
 void SvSession::refresh() {
     legal = copied(legalCommands(handle));
-    J observation = copied(observe(handle));
+    observation = copied(observe(handle));
     writeText("client/out/sv-observation.json", observation.dump()+"\n");
     plots = svPlotSnapshot(*lua);
     require(plots["turn"].num() == legal["turn"].num() && plots["active_player"].num() == legal["player"].num(), "incoherent SV snapshot");
@@ -94,6 +94,13 @@ void SvSession::refresh() {
     writeText("client/out/sv-legal.json", legal.dump()+"\n");
     writeText("client/out/sv-plots.json", plots.dump()+"\n");
     writeText("client/out/sv-session.json", report.dump()+"\n");
+}
+void SvSession::verifyReadOnly() {
+    J currentObservation=copied(observe(handle)),currentLegal=copied(legalCommands(handle));
+    bool unchanged=currentObservation.dump()==observation.dump() && currentLegal.dump()==legal.dump() && svPlotSnapshot(*lua).dump()==plots.dump();
+    report["read_only_state_unchanged"]=unchanged;
+    writeText("client/out/sv-session.json",report.dump()+"\n");
+    require(unchanged,"view/HUD/path read changed player observation, legal sequence or plot snapshot");
 }
 J SvSession::command(int player, int unit, int turn, const std::string &type, int x, int y) {
     require(type == "move" || type == "attack" || type == "ranged_attack", "C6 command ABI gap");
@@ -108,6 +115,26 @@ J SvSession::command(int player, int unit, int turn, const std::string &type, in
         }
     }
     require(candidate != NULL, "intent absent from current exact CL3 legal commands");
+    std::string query="local u=assert(Players[Game.GetActivePlayer()]:GetUnitByID("+J(unit).dump()+")); "
+        "local p=assert(Map.GetPlot("+J(x).dump()+","+J(y).dump()+")); local team=u:GetTeam(); "
+        "assert(not u:IsDelayedDeath() and p:IsRevealed(team,false) and p:IsVisible(team,false)); "
+        "assert(u:GetDomainType()~=DomainTypes.DOMAIN_AIR); ";
+    if (type=="move") {
+        // An empty visible destination excludes the native swap branch without an unexposed swap predicate.
+        query += "assert(Map.PlotDistance(u:GetX(),u:GetY(),p:GetX(),p:GetY())==1); "
+            "assert(p:GetNumUnits()==0 and not u:IsEmbarked() and p:IsWater()==u:GetPlot():IsWater()); return true";
+    } else {
+        int owner=-1,target=-1;char extra;
+        require(sscanf((*candidate)["symbol"].str().c_str(),"%d:%d%c",&owner,&target,&extra)==2 && owner>=0 && target>=0,"identified combat target required");
+        query += "local target=assert(Players["+J(owner).dump()+"]:GetUnitByID("+J(target).dump()+")); "
+            "assert(not p:IsCity() and target:GetX()==p:GetX() and target:GetY()==p:GetY()); "
+            "assert(not target:IsInvisible(team,false,1) and Teams[team]:IsAtWar(target:GetTeam())); "
+            "local defenders=0;for i=0,p:GetNumUnits()-1 do local t=p:GetUnit(i);if t:IsCombatUnit() and not t:IsInvisible(team,false,1) then defenders=defenders+1 end end; "
+            "assert(defenders==1); ";
+        query += type=="ranged_attack" ? "assert(u:IsRanged() and u:CanRangeStrikeAt(p:GetX(),p:GetY(),true,false)); return true" :
+            "assert(not u:IsRanged() and Map.PlotDistance(u:GetX(),u:GetY(),p:GetX(),p:GetY())==1); return true";
+    }
+    require(svRoot(*lua,query).boolean(),"bounded strategic route preflight failed");
     J row = J::object(); row["request"] = (*candidate)["request"];
     row["reply"] = copied(submit(handle, (*candidate)["request"].str().c_str()));
     report["commands"].add(row);
