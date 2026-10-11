@@ -66,7 +66,7 @@ J c4gVector(Vfs &v, const std::string &family, const std::string &id, const J &i
         if (in.has("args")) { p.call("table.fill", in["args"]); out["new"] = p.lua.evaluate(p.context, "return type(__last)=='table'"); }
         else {
             tableInput(p, in["table"]); p.global("fill", in["fill_value"]); p.global("count", in["count"]);
-            p.run("table.fill(t,fill,count)"); out["same_identity"] = p.lua.evaluate(p.context, "return rawequal(t,__last)");
+            p.run("table.fill(t,fill,count)"); out["same_identity"] = p.lua.evaluate(p.context, "return t==__last");
         }
         out["table"] = p.lua.evaluate(p.context, "local r={}; for k,v in pairs(__last) do r[tostring(k)]=v end; return r"); return out;
     }

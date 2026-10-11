@@ -25,7 +25,7 @@ J c4gNativeUIVector(MenuProbe &p, const std::string &id, const J &in) {
             out["options_written"] = p.lua.effects.has("game_option_commit"); out["result_count"] = p.arities.a.back();
         } else {
             out["cached"] = p.lua.providerState["cached_options"]["Get" + option]; out["commit_flag"] = p.lua.effects["game_option_commit"]["skip_preference_write"];
-            out["queued_mode"] = option == "GridOn" ? J(request["event"].str().substr(7)) : request["mode"];
+            out["queued_mode"] = option == "GridOn" ? J(request["event"].str().substr(std::string("Events.SerialEvent").size())) : request["mode"];
         } return out;
     }
     if (rule == 12) {

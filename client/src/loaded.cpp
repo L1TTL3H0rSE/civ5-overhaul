@@ -94,7 +94,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         if (name == "IsGameCoreBusy") {
             require(state.has("core_busy"), "UNKNOWN core busy provider/thread"); push(L, state["core_busy"]); return 1;
         }
-        require(state.has("game_view_present"), "UNKNOWN game view provider");
+        require(state["game_view_present"].type == J::Bool, "CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable");
         int mode = 0;
         if (state["game_view_present"].boolean()) {
             require(state["render_mode"].type == J::Number, "UNKNOWN view render mode"); mode = (int)state["render_mode"].num();

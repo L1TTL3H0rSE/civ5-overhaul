@@ -201,7 +201,7 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
         std::string mask = luaL_checkstring(L, 2); try { ui.vfs.texture(mask); } catch (const std::exception &) { lua_pushboolean(L, 0); return 1; }
         n->mask = mask; lua_pushboolean(L, 1); return 1;
     }
-    if (method == "SetStartVal" || method == "SetEndVal" || method == "SetWidth") {
+    if (n->type == "Line" && (method == "SetStartVal" || method == "SetEndVal" || method == "SetWidth")) {
         if (method == "SetWidth") n->lineWidth = number(L, 2);
         else { Vec point(number(L, 2), number(L, 3)); if (method == "SetStartVal") n->lineStart = point; else n->lineEnd = point; }
         n->size = Vec(n->lineEnd.x - n->lineStart.x, n->lineEnd.y - n->lineStart.y); n->renderObservation["line_geometry_dirty"] = true; return 0;

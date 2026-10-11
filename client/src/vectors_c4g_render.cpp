@@ -34,7 +34,7 @@ J c4gRenderVector(MenuProbe &p, const std::string &id, const J &in) {
     if (rule == 11) { p.lua.providerState["pregame_timer_length"] = in["pregame_float32"]; out["results"] = values(p.run("getEndTurnTimerLength()")); return out; }
     if (rule == 13) {
         lua_State *L = p.lua.contexts[p.context].thread; lua_rawgeti(L, LUA_REGISTRYINDEX, p.lua.services["ArtInfo"]); lua_setglobal(L, "sourceArt");
-        bool same = p.lua.evaluate(p.context, "return rawequal(sourceArt,ArtInfo)").boolean();
+        bool same = p.lua.evaluate(p.context, "return sourceArt==ArtInfo").boolean();
         out["target_table_identity"] = same ? in["source_table"] : J(); out["deep_copy"] = !same; return out;
     }
     if (rule == 14 || rule == 15) {

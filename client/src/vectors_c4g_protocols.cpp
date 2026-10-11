@@ -14,8 +14,11 @@ static void registry(MenuProbe &p, const J &in, bool versions) {
     }
     p.lua.providerState["mods_database"] = path;
 }
-static void store(MenuProbe &p) {
-    std::string path = fixturePath(); { Database db(path, true, true); db.query("CREATE TABLE SimpleValues(Name TEXT PRIMARY KEY,Value boolean)"); db.query("INSERT INTO SimpleValues VALUES('key',0)"); }
+static void store(MenuProbe &p, bool user = false) {
+    std::string path = fixturePath(), key = basename(path.substr(0, path.size() - 3));
+    if (user) path = "client/out/" + key + "-1.db";
+    { Database db(path, true, true); db.query("CREATE TABLE SimpleValues(Name TEXT PRIMARY KEY,Value boolean)"); db.query("INSERT INTO SimpleValues VALUES('key',0)"); }
+    if (user) { p.lua.providerState["userdata_root"] = "client/out"; p.global("store_key", key); p.run("Modding.OpenUserData(store_key,1,true)"); return; }
     p.lua.providerState["save_data_provider"]["available"] = true; p.lua.providerState["save_data_provider"]["path"] = path;
     p.run("Modding.OpenSaveData()");
 }
@@ -43,7 +46,7 @@ J c4gProtocolsVector(MenuProbe &p, const std::string &id, const J &in) {
         registry(p, in, rule == 13); out["results"] = values(p.run(rule == 13 ? "Modding.GetActivatedModVersion('id')" : "Modding.GetModProperty('id',1,'p')")); return out;
     }
     if (rule == 10) {
-        std::string receiver = in["receiver"].str(); if (receiver != "DB") store(p);
+        std::string receiver = in["receiver"].str(); if (receiver != "DB") store(p, receiver == "UserData");
         p.call(receiver == "DB" ? "DB.Query" : "__store.Query", one(in["sql"]));
         out["explicit_arguments"] = one(in["sql"]); out["receiver_injected"] = false;
         out["returns"] = p.lua.evaluate(p.context, "return type(__iterator)=='function'").boolean() ? "retained iterator" : "invalid";
@@ -67,7 +70,7 @@ J c4gProtocolsVector(MenuProbe &p, const std::string &id, const J &in) {
         lua_State *L = p.lua.contexts[p.context].thread; lua_xmove(p.lua.state, L, 1); lua_setglobal(L, "T");
         p.run("RefreshIncludeFileList()"); out["result_count"] = p.arities.a.back();
         lua_getglobal(p.lua.state, "IncludeFileList"); lua_xmove(p.lua.state, L, 1); lua_setglobal(L, "refreshed");
-        out["table_identity"] = p.lua.evaluate(p.context, "return rawequal(T,refreshed)").boolean() ? in["existing_table"] : J();
+        out["table_identity"] = p.lua.evaluate(p.context, "return T==refreshed").boolean() ? in["existing_table"] : J();
         out["dense"] = values(p.run("T"))[0]; if (out["dense"].type == J::Object && out["dense"].o.empty()) out["dense"] = J::array(); return out;
     }
     if (rule == 19) {

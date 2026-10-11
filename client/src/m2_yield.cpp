@@ -26,7 +26,7 @@ int LuaHost::nativeYieldCall(lua_State *L, Node *, const std::string &name) {
         J args = J::array(); args.add(value); invokeService(*this, L, "OptionsManager", "Set" + option + "_Cached", args, 0);
         args[0] = false; invokeService(*this, L, "OptionsManager", "CommitGameOptions", args, 0);
     }
-    std::string event = grid ? (value ? "HexGridOn" : "HexGridOff") : "RequestYieldDisplay";
+    std::string event = grid ? (value ? "SerialEventHexGridOn" : "SerialEventHexGridOff") : "RequestYieldDisplay";
     int top = lua_gettop(L); lua_getglobal(L, "Events"); lua_getfield(L, -1, event.c_str()); lua_getfield(L, -1, "Call");
     if (!grid) lua_pushinteger(L, resource ? (value ? 2 : 3) : (value ? 0 : 1));
     int result = lua_pcall(L, grid ? 0 : 1, 0, 0); std::string error = result ? lua_tostring(L, -1) : ""; lua_settop(L, top);

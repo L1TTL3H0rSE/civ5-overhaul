@@ -128,8 +128,8 @@ void LuaHost::consumeNativeEvent(const PendingEvent &event) {
         if (!providerState.has("yield_requests")) providerState["yield_requests"] = J::array();
         providerState["yield_requests"].add(request);
     }
-    if (event.name == "Events.HexGridOn" || event.name == "Events.HexGridOff") {
-        providerState["grid_requested"] = event.name == "Events.HexGridOn";
+    if (event.name == "Events.SerialEventHexGridOn" || event.name == "Events.SerialEventHexGridOff") {
+        providerState["grid_requested"] = event.name == "Events.SerialEventHexGridOn";
         record["consumer"] = "C6 grid request retained; render application phase separately qualified";
     }
     if (event.request["coordinate_delivery_pending"].boolean()) {
