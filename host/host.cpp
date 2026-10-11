@@ -1114,8 +1114,6 @@ struct Engine : EngineStubs {
 #ifdef CIV5_HOST_X64
         if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) && data == -1 && g.diplomacyFrom == -1 && message) {
             g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyMessage = message;
-            if (state==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN)
-                g.diplomacyMessage += "\nThis boundary supports Sorry. The hostile response is not implemented (R11-09).";
             if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
                 std::string items;
                 if (!scratchCall("local rows={}; deal:ResetIterator(); assert(deal:GetNumItems()>0); for i=1,deal:GetNumItems() do local t,d,f,a,b,c,flag,p=deal:GetNextItem(); rows[#rows+1]=string.format('{\"type\":%d,\"duration\":%d,\"final_turn\":%d,\"data1\":%d,\"data2\":%d,\"data3\":%d,\"flag\":%s,\"from\":%d}',t,d,f,a,b,c,tostring(flag),p); end; return '['..table.concat(rows,',')..']'",&items)) return;

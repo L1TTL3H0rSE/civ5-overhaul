@@ -98,6 +98,8 @@ static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, Databa
         if (g.diplomacyState == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN) {
             const char* key="TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY";
             out += "{\"id\":1,\"text_key\":"+jstr(key)+",\"text\":"+eventLocalized(L,viewer,key,coverage)+"}";
+            key="TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL";
+            out += ",{\"id\":2,\"text_key\":"+jstr(key)+",\"text\":"+eventLocalized(L,viewer,key,coverage)+"}";
         }
         else if (g.diplomacyState == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
             const char* tradeKeys[]={"TXT_KEY_DIPLO_REFUSE","TXT_KEY_DIPLO_ACCEPT","TXT_KEY_DIPLO_MAKE_DEAL_WORK"};

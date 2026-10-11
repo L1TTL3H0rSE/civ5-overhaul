@@ -49,7 +49,7 @@ static bool requestId(const std::string& token, int& id) {
 struct DiplomacyChoice { int player, from, choice, giver; std::string type; };
 static bool diplomacyChoiceAllowed(int state, int choice) {
     if (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) return choice == 1 || choice == 2;
-    if (state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN) return choice == 1;
+    if (state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN) return choice == 1 || choice == 2;
     if (state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) return choice >= 0 && choice <= 2;
     return (state == DIPLO_UI_STATE_BLANK_DISCUSSION) && choice == 0;
 }
@@ -92,29 +92,45 @@ static bool applyDiplomacyChoice(ICvGameContext1* ctx, Engine& engine, const Dip
     if(g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) return applyTradeChoice(ctx,engine,answer,turn,err);
     const int player = answer.player, from = answer.from, choice = answer.choice;
     int beforeHuman=-1, beforeAI=-1, afterHuman=-1, afterAI=-1;
-    int beforeAssist=0, afterAssist=0;
+    int beforeAssist=0, afterAssist=0, beforeWar=0, afterWar=0, opinionScale=100, assistMinimum=0;
+    bool mean = g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN && choice==2;
+    std::string war="Teams[Players["+num(from)+"]:GetTeam()]:IsAtWar(Players["+num(player)+"]:GetTeam())";
     std::string assist="Players["+num(from)+"]:GetRecentAssistValue("+num(player)+")";
     if (g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN && !readOnlyScalar(engine.script.state(),assist,beforeAssist)) { err="native warning attitude unavailable"; return false; }
+    if (mean && !readOnlyScalar(engine.script.state(),war,beforeWar)) { err="native warning war state unavailable"; return false; }
+    if(mean) {
+        int speed=-1; Database::Results rule;
+        if(!readOnlyScalar(engine.script.state(),"Game.GetGameSpeedType()",speed)
+            || !engine.db->Execute(rule,("SELECT OpinionDurationPercent FROM GameSpeeds WHERE ID="+num(speed)).c_str()) || !rule.Step()) { err="native warning opinion duration rule unavailable"; return false; }
+        opinionScale=rule.GetInt(0);
+        Database::Results limits;
+        if(!engine.db->Execute(limits,"SELECT a.Value,b.Value FROM Defines a,Defines b WHERE a.Name='ASSIST_VALUE_PER_OPINION_WEIGHT' AND b.Name='OPINION_WEIGHT_FAILED_ASSIST_MAX'") || !limits.Step()) { err="native warning assistance limits unavailable"; return false; }
+        assistMinimum=std::max(-32768,std::min(0,limits.GetInt(0)*-limits.GetInt(1)*opinionScale/100));
+    }
     std::string humanFriend="Players["+num(player)+"]:IsDoF("+num(from)+")", aiFriend="Players["+num(from)+"]:IsDoF("+num(player)+")";
     if (!readOnlyScalar(engine.script.state(),humanFriend,beforeHuman) || !readOnlyScalar(engine.script.state(),aiFriend,beforeAI)) { err="native friendship state unavailable"; return false; }
     if (!journal(ctx,"diplomacy",player,-1,"diplomacy_choice","{\"player\":" + num(from) + ",\"choice\":" + num(choice) + "}")) return false;
     g.diplomacyReply=g.diplomacyMessage;
-    if (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) {
+    if (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || mean) {
         g.diplomacyResponding=true; g.diplomacyReply.clear();
-        ctx->GetNetMessageHandler()->ResponseDiplomacyFromUI((PlayerTypes)player,(PlayerTypes)from,FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE,choice,0);
+        ctx->GetNetMessageHandler()->ResponseDiplomacyFromUI((PlayerTypes)player,(PlayerTypes)from,
+            mean ? FROM_UI_DIPLO_EVENT_MEAN_RESPONSE : FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE,choice,0);
         g.diplomacyResponding=false;
     }
     if (!g.errMsg.empty()) { err=g.errMsg; return false; }
     if (g.diplomacyReply.empty()) { err="native diplomacy response did not produce its acknowledgment"; return false; }
     if (!readOnlyScalar(engine.script.state(),humanFriend,afterHuman) || !readOnlyScalar(engine.script.state(),aiFriend,afterAI)
-        || (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US && choice==1 ? afterHuman!=1 || afterAI!=1 : afterHuman!=beforeHuman || afterAI!=beforeAI)) { err="native diplomacy friendship effect mismatch"; return false; }
+        || (!mean && (g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US && choice==1 ? afterHuman!=1 || afterAI!=1 : afterHuman!=beforeHuman || afterAI!=beforeAI))) { err="native diplomacy friendship effect mismatch"; return false; }
+    if (mean && !readOnlyScalar(engine.script.state(),war,afterWar)) { err="native warning war result unavailable"; return false; }
+    int expectedAssist=mean && !beforeWar?std::max(assistMinimum,beforeAssist-300*opinionScale/100):beforeAssist;
     if (g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN
-        && (!readOnlyScalar(engine.script.state(),assist,afterAssist) || afterAssist!=beforeAssist)) { err="native Sorry acknowledgment changed attitude"; return false; }
+        && (!readOnlyScalar(engine.script.state(),assist,afterAssist) || (afterAssist!=expectedAssist && !(mean && !beforeWar && afterWar && afterAssist==0)))) { err="native warning assistance effect mismatch: before="+num(beforeAssist)+" after="+num(afterAssist)+" expected="+num(expectedAssist); return false; }
     // BLANK_DISCUSSION offers only Back: close this acknowledgment, selecting no further game decision.
     FILE* log=fopen((std::string(g.arg("out"))+"\\diplomacy.jsonl").c_str(),"a");
     if (!log) { err="cannot write diplomacy acknowledgment"; return false; }
     std::string row="{\"turn\":"+num(turn)+",\"from\":"+num(from)+",\"state\":"+num(g.diplomacyState)+",\"choice\":"+num(choice)+",\"friendship_before\":["+num(beforeHuman)+","+num(beforeAI)+"],\"friendship_after\":["+num(afterHuman)+","+num(afterAI)+"],\"message\":"+jstr(g.diplomacyReply);
     if (g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN) row+=",\"recent_assist_before\":"+num(beforeAssist)+",\"recent_assist_after\":"+num(afterAssist);
+    if (mean) row+=",\"native_event\":\"FROM_UI_DIPLO_EVENT_MEAN_RESPONSE\",\"opinion_duration_percent\":"+num(opinionScale)+",\"assist_minimum\":"+num(assistMinimum)+",\"at_war_before\":"+num(beforeWar)+",\"at_war_after\":"+num(afterWar);
     row+="}\n";
     bool wrote=fwrite(row.data(),1,row.size(),log)==row.size(); int closed=fclose(log);
     if (!wrote || closed) { err="diplomacy acknowledgment write failed"; return false; }
