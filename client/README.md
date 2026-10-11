@@ -1,22 +1,45 @@
 # C3c independent C++ / Win32 / D3D11 client
 
-## C4b preflight — BLOCKED
+## C4b M2 checkpoint — PARTIAL
 
-The required Lua identity gate stopped this pass before any build or core load.
-`client/build.py` defaults to `civ5-r10/host/out/x64`: its `r1_lua.dll` hashes to
-`7130bf90f4432f391209cb15bcd37c6510c803736f065f1573372c6f88b21444`.
-CL2's required copy hashes to
-`f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00`.
-The import libraries have identical hashes; that does not satisfy the DLL
-identity requirement. No client executable was built in this worktree.
+The client now loads the real CL2 x64 core and the owner's verified T128 save
+copy in the same process, attaches the core to the Lua root before context
+creation, and renders three stable P2 frames at 3834x2120. The world is empty.
+**24/125 in-game contexts complete cleanly**, plus ToolTips separately.
+The visible frame remains partially initialized; it is not M2 acceptance.
 
-Continuation requires explicitly selecting the copied CL2 Lua import library
-and DLL for the client, verifying the deployed DLL hashes, then running the
-gated build and all M1 checks before a core load. This correction was not made
-after the task's explicit "stop and report if they differ" condition fired.
-M2 implementation, all 84 C4 outcomes, M1 runtime regression and frames are
-**NOT RUN**. Existing source/vector bytes remain unchanged. See
-[evidence](../stand/evidence/c4b-m2.json) and [report](../host/REPORT.md).
+**M1: 707 PASS / 0 FAIL**, self-test PASS, three unchanged P2 frames
+`8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`.
+**C4: 68 PASS / 3 FAIL / 13 NOT RUN**. Numeric progress and transport fixtures
+are distinct from core producers and pixel conformance, which is NOT VERIFIED.
+
+After the existing private M1 profile is present, run these sequentially from
+the repository root. Use new checkpoint names on each invocation:
+
+```powershell
+python client/tools/c4b_profile.py
+python client/tools/c4b_check.py hud1
+python client/tools/run_c4_vectors.py
+python client/tools/c4b_check.py hud2 --no-build
+python client/tools/c4b_report.py client/out/m2-hud1 --repeat client/out/m2-hud2
+```
+
+The check driver explicitly builds with `--lua-dir client/out/core`, verifies
+that the deployed Lua DLL matches the CL2 bundle, sets the three required core
+environment variables, and checks M1 before loading a core. The ordinary
+`client/build.py` default is unchanged. Each core run gets fresh writable
+DB/text copies under `client/out/core/runs/`; the frozen EXE inputs and save
+remain unchanged. Compiler, linker, runtime shader and core loads use the
+6144 MB free-commit gate. Do not overlap a build and a running client.
+
+Diagnostics and source/parent/hash ledgers stay under ignored `client/out/`.
+The run exits 2 when retained UI diagnostics remain; C4 runner exits 1 for
+its three actual failures. Current own frames all hash to
+`f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6`.
+The first frontier is the absent scratch-deal push bridge (67 calls), followed
+by source-order, minimap, bootstrap/event and control-raster contracts. See
+[questions](spec/c4b-open-questions.md), [evidence](../stand/evidence/c4b-m2.json),
+[report](../host/REPORT.md) and ignored `host/work/astra/20261011-c4b/` previews.
 
 ## C3g provider checkpoint
 

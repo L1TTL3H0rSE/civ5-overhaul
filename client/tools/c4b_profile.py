@@ -172,7 +172,7 @@ def freeze():
         profile['m2_userdata_inputs'].append(dict(source=corpus.key(original),
             source_sha256=hashlib.sha256(data).hexdigest(), copy=identity(target)))
     state['userdata_root'] = str(userdata)
-    # EXE metadata uses the same gameplay/text input copies as the core.
+    # EXE metadata keeps frozen inputs; the core receives fresh writable copies per run.
     for field, name in [('database', 'modded.db'), ('localization', 'localization.db')]:
         info = identity(core / name)
         profile[field] = dict(file=info['path'], sha256=info['sha256'], role='CL2 owner-load DATA copy')
