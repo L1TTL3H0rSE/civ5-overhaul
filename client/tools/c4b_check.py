@@ -54,7 +54,7 @@ def main():
     else:
         run('m1', [sys.executable, 'client/tools/c3g_check.py', 'c4b-' + args.step, '--no-build'])
     m1 = json.loads(checkpoint.read_text())
-    assert m1['executable'] == executable, 'M1 checkpoint belongs to another executable'
+    assert all(m1['executable'][k] == executable[k] for k in ('sha256', 'bytes')), 'M1 checkpoint belongs to another executable'
     assert m1['vectors']['PASS'] == 707 and m1['vectors']['FAIL'] == 0 and m1['self_test_exit'] == 0
     assert len(m1['frames']) == 3 and all(f['sha256'] == BASELINE for f in m1['frames'])
     assert identity(OUT / 'client.exe') == executable
