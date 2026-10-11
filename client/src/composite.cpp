@@ -66,9 +66,13 @@ void UI::composite(Node *n) {
         n->autoScrollBar = !x.has("AutoScrollBar") || flag(x.get("AutoScrollBar"));
         n->hideScrollBar = flag(x.get("HideScrollBar"));
         const Xml *up = x.child("UpButton"), *down = x.child("DownButton"), *bar = x.child("ScrollBar");
+        if (bar) n->bar = embedded(n, *bar, "Slider");
         if (up) n->up = embedded(n, *up, "Button");
         if (down) n->down = embedded(n, *down, "Button");
-        if (bar) n->bar = embedded(n, *bar, "Slider");
+        if (!instanceConstruction && n->owner) {
+            Node *chrome[] = {n->bar, n->up, n->down};
+            for (int i = 0; i < 3; ++i) if (chrome[i] && !chrome[i]->id.empty()) n->owner->controls[chrome[i]->id] = chrome[i];
+        }
         if (n->bar) n->bar->selectionOwner = n;
         if (n->up) n->up->selectionOwner = n;
         if (n->down) n->down->selectionOwner = n;

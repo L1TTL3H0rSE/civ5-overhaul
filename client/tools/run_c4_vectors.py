@@ -7,6 +7,7 @@ import hashlib
 import sqlite3
 import time
 import argparse
+import struct
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
@@ -22,6 +23,28 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    size = value.get('texture_logical_size') or value.get('resource_logical_size')
+    if size:
+        width, height = size
+        payload = bytes(((width + 3)//4) * ((height + 3)//4) * 8)
+        header = [124, 0x81007, height, width, len(payload), 0, 0] + [0]*11
+        header += [32, 4, 0x31545844, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0]
+        assert len(header) == 31
+        target = out / (serial + '.dds')
+        target.write_bytes(b'DDS ' + struct.pack('<31I', *header) + payload)
+        value['texture_name'] = target.name
+        value['prepared_texture'] = dict(root=str(out), path='user/' + target.name,
+                                         sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+    if 'filter' in value and 'columns' in value:
+        with closing(sqlite3.connect(':memory:')) as db:
+            assert value['table'] in ('Units', 'Buildings')
+            assert value['columns'] == ['ID', 'Type', 'PrereqTech']
+            db.execute(f'CREATE TABLE {value["table"]}(ID INTEGER, Type TEXT, PrereqTech TEXT)')
+            db.executemany(f'INSERT INTO {value["table"]} VALUES(?,?,?)',
+                           [tuple(row[k] for k in value['columns']) for row in value['rows']])
+            data = db.serialize()
+        target = out / (serial + '.db'); target.write_bytes(data)
+        value['prepared_database'] = dict(file=str(target), sha256=hashlib.sha256(data).hexdigest())
     if 'registry_rows' in value:
         target = out / f'fixture-mods-{serial}.db'
         with closing(sqlite3.connect(':memory:')) as db:

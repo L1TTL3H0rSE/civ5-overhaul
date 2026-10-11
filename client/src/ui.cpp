@@ -235,6 +235,8 @@ Node::Node(const std::string &tag)
     flipColumns = 1; flipLast = flipFrame = 0; flipSpeed = 30; flipRate = 0;
     hasShadow = explicitFlipFrame = false; shadowAlpha = .5;
     replay = J::object();
+    textureNormalized = false; normalizedExtent = Vec(1, 1);
+    animationProgress = 0;
     if (tag == "GridButton")
         size = Vec(256, 38);
     needsMouse = button();
@@ -555,7 +557,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
                                   "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
                                   "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter",
-                                  "FlipAnim", "RadioButton", "ReplayMap"};
+                                  "FlipAnim", "RadioButton", "ReplayMap", "ColorBox"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])
@@ -1050,7 +1052,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                 continue;
             }
             if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
-            if (n->type == "Box" && !flag(n->xml.get("HideBox")))
+            if ((n->type == "Box" || n->type == "ColorBox") && !flag(n->xml.get("HideBox")))
                 r.box(n->rect, c, clip);
             std::string texture =
                 n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
@@ -1076,6 +1078,8 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                     }
                 } else {
                     ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch);
+                    if (n->textureNormalized) p.source = Rect(n->normalizedOrigin.x*t.w, n->normalizedOrigin.y*t.h,
+                                                             n->normalizedExtent.x*t.w, n->normalizedExtent.y*t.h);
                     p.dest.x += n->rect.x;
                     p.dest.y += n->rect.y;
                     n->renderObservation["image_source"] = p.source.json();
@@ -1106,6 +1110,10 @@ J UI::dump(Node *n) const {
     r["stack_padding"] = n->padding;
     r["text_offset"] = n->textOffset.json();
     r["texture_offset"] = n->textureOffset.json();
+    if (n->textureNormalized) {
+        r["texture_source_extent"] = n->textureExtent.json();
+        r["normalized_extent"] = n->normalizedExtent.json(); r["normalized_origin"] = n->normalizedOrigin.json();
+    }
     r["stretch"] = n->stretch;
     if (n->visible()) r["render_observation"] = n->renderObservation;
     r["hidden"] = n->hidden;

@@ -201,6 +201,10 @@ void LuaHost::control(lua_State *L, Node *n) {
 }
 void LuaHost::fillInstance(lua_State *L, int table, Node *n) {
     if (table < 0) table += lua_gettop(L) + 1;
+    if (n->type == "ScrollPanel") {
+        Node *chrome[] = {n->bar, n->up, n->down};
+        for (int i = 0; i < 3; ++i) if (chrome[i]) fillInstance(L, table, chrome[i]);
+    }
     if (!n->id.empty()) { control(L, n); lua_setfield(L, table, n->id.c_str()); }
     for (size_t i = 0; i < n->children.size(); ++i) fillInstance(L, table, n->children[i]);
 }
@@ -917,7 +921,9 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 1;
         }
         if (method == "RegisterCallback") {
-            int slot = (int)luaL_checkinteger(L, at);
+            require(lua_gettop(L) == at + 1, "RegisterCallback requires slot and function");
+            int slot = n->button() && lua_isnil(L, at) ? 0 : (int)luaL_checkinteger(L, at);
+            require(slot >= 0 && slot <= 6, "UNKNOWN callback slot range");
             require(lua_isfunction(L, at + 1) != 0, "callback must be function");
             if (n->callbacks.count(slot))
                 luaL_unref(L, LUA_REGISTRYINDEX, n->callbacks[slot]);
@@ -1000,6 +1006,9 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         bool luaEvent = name.substr(0, 10) == "LuaEvents.";
         std::vector<Subscription> &list = subscribers[event];
         if (method == "Add") {
+            if (event == "Events.GameplaySetActivePlayer" && lua_gettop(L) == 1 && lua_isnil(L, 1)) {
+                lua_pushnil(L); return 1;
+            }
             require(lua_isfunction(L, 1) != 0, "event Add function");
             Subscription sub;
             sub.node = n;

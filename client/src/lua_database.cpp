@@ -127,7 +127,9 @@ int LuaHost::database(lua_State *L, Node *n, const std::string &name) {
                 while (lua_next(L, 2)) {
                     require(lua_type(L, -2) == LUA_TSTRING, "GameInfo filter column must be string");
                     std::string column = lua_tostring(L, -2);
-                    require(info.columns.has(column), "profile/schema error: unknown filter column " + column);
+                    bool known = false;
+                    for (auto i = info.columns.o.begin(); i != info.columns.o.end(); ++i) known |= lower(i->first) == lower(column);
+                    require(known, "profile/schema error: unknown filter column " + column);
                     require(!lua_isboolean(L, -1), "UNKNOWN boolean GameInfo table-filter coercion (C2-DB-13)");
                     where += (where.empty() ? " WHERE " : " AND ") + identifier(column) + "=?";
                     args.add(get(L, -1)); lua_pop(L, 1);
