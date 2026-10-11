@@ -1,4 +1,5 @@
 // Reuse the executable's engine adapters without changing its compiled path.
+#define CIV5_CORE_LIBRARY
 #include "../host.cpp"
 #define CIV5_CORE_EXPORTS
 #include "civ5core64.h"
@@ -432,3 +433,5 @@ extern "C" int civ5core_close(civ5core_handle id) {
     try { checkHandle(id); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core"); destroyCore(); return coreError.empty() ? 1 : 0; }
     catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
+
+#include "lua_bridge.cpp"

@@ -1,0 +1,90 @@
+// Included in civ5core64.cpp to share its handle/thread/error boundary, not the command parser.
+namespace {
+void checkClientLua(civ5core_handle id, lua_State* L) {
+    checkLoaded(id);
+    requireCore(L && core->attached && core->attachmentReady, "CL4 requires attached client Lua");
+    lua_pushlightuserdata(L, &attachedKey); lua_rawget(L, LUA_REGISTRYINDEX);
+    civ5core_handle* marker = (civ5core_handle*)lua_touserdata(L, -1);
+    bool sameRoot = marker && *marker == id;
+    lua_pop(L, 1);
+    requireCore(sameRoot, "CL4 state must share the attached client's registry");
+}
+struct Cl4Push {
+    ICvScriptSystemUtility1* scripts;
+    ICvDeal1* deal;
+};
+int pushDeal(lua_State* L) {
+    Cl4Push* call = (Cl4Push*)lua_touserdata(L, 1);
+    call->scripts->PushCvDealInstance(L, call->deal);
+    return 1;
+}
+civ5core_handle bridgeHandle(lua_State* L) {
+    return *(civ5core_handle*)lua_touserdata(L, lua_upvalueindex(1));
+}
+int uiScratchDeal(lua_State* L) {
+    if (!civ5core_lua_push_scratch_deal(bridgeHandle(L), L))
+        return luaL_error(L, "%s", civ5core_last_error());
+    return 1;
+}
+void uiMethod(lua_State* L, const char* name, lua_CFunction function) {
+    civ5core_handle* id = (civ5core_handle*)lua_newuserdata(L, sizeof(civ5core_handle));
+    *id = core->id;
+    lua_pushcclosure(L, function, 1);
+    lua_setfield(L, -2, name);
+}
+int installUi(lua_State* L) {
+    lua_getglobal(L, "UI");
+    if (!lua_istable(L, -1)) return luaL_error(L, "CL4 requires the client's UI table");
+    uiMethod(L, "GetScratchDeal", uiScratchDeal);
+    return 0;
+}
+}
+
+extern "C" int civ5core_lua_push_scratch_deal(civ5core_handle id, lua_State* L) {
+    coreError.clear();
+    try {
+        checkClientLua(id, L);
+        core->engine.ui.publishScratchDeal();
+        CvInterfacePtr<ICvDeal1> deal(core->engine.ui.GetScratchDeal());
+        requireCore(deal.get() != NULL, "DLL scratch deal missing after allocation");
+        Cl4Push call = {core->context->GetScriptSystemUtility(), deal.get()};
+        lua_pushcfunction(L, pushDeal); lua_pushlightuserdata(L, &call);
+        int failed = lua_pcall(L, 1, 1, 0);
+        if (failed) {
+            coreError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "native Deal push failed";
+            lua_pop(L, 1); return 0;
+        }
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+
+extern "C" int civ5core_lua_install_ui(civ5core_handle id, lua_State* L) {
+    coreError.clear();
+    try {
+        checkClientLua(id, L);
+        requireCore(core->attached == L, "install UI on the attached root before creating contexts");
+        if (lua_cpcall(L, installUi, NULL)) {
+            coreError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "CL4 UI registration failed";
+            lua_pop(L, 1); return 0;
+        }
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+
+extern "C" const char* civ5core_ui_read(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkLoaded(id);
+        coreJson = "{\"scratch_deal\":";
+        if (core->engine.ui.scratchDeal == UINT_MAX) coreJson += "null";
+        else {
+            CvInterfacePtr<ICvDeal1> deal(core->engine.ui.GetScratchDeal());
+            requireCore(deal.get() != NULL, "native scratch deal missing");
+            coreJson += "{\"from_player\":" + num(deal->GetFromPlayer())
+                + ",\"to_player\":" + num(deal->GetToPlayer()) + ",\"start_turn\":" + num(deal->GetStartTurn())
+                + ",\"duration\":" + num(deal->GetDuration()) + ",\"end_turn\":" + num(deal->GetEndTurn()) + "}";
+        }
+        coreJson += "}";
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
+}

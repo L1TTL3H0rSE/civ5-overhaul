@@ -42,6 +42,7 @@ def main(argv=None):
     parser.add_argument('--opt', choices=('O1', 'O2'), default='O1', help='explicit optimization variant; default flags stay O1')
     parser.add_argument('--host-source', type=Path, help='explicit isolated host source for a preserved measurement profile')
     parser.add_argument('--core', action='store_true', help='also build the in-process CL2 library')
+    parser.add_argument('--offline', action='store_true', help='require the existing verified Lua source archive')
     args = parser.parse_args(argv)
     vp, reference, tc = args.vp.resolve(), Path(build.VP).resolve(), Path(build.TC).resolve()
     if vp == reference or reference in vp.parents:
@@ -70,7 +71,8 @@ def main(argv=None):
     def call(name, command, required=True):
         command = [str(x) for x in command]
         response_files = {arg[1:]: Path(arg[1:]).read_text() for arg in command if arg.startswith('@')}
-        memory_gate.wait(name, out / 'memory-gates.jsonl')
+        memory_gate.wait(name, out / 'memory-gates.jsonl',
+                         8192 if name.startswith('CvGameCore_Expansion2-link') and args.major_civs != 22 else 6144)
         p = subprocess.run(command, env=env, capture_output=True, text=True)
         log = p.stdout + p.stderr
         (out / (name + '.log')).write_text(log, encoding='utf-8')
@@ -104,6 +106,8 @@ def main(argv=None):
         lua = here / 'work/r1/lua-5.1.5'
         archive = lua.parent / 'lua-5.1.5.tar.gz'
         if not archive.exists():
+            if args.offline:
+                raise RuntimeError('offline build requires the local Lua source archive: ' + str(archive))
             archive.parent.mkdir(parents=True, exist_ok=True)
             archive.write_bytes(urllib.request.urlopen(LUA_URL, timeout=60).read())
         if hashlib.sha256(archive.read_bytes()).hexdigest() != LUA_SHA256:

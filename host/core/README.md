@@ -257,3 +257,36 @@ must name a fresh child directory. The regression helper uses a private
 evidence. It runs the unchanged CL2 caller beside copies of the new DLLs, then
 compares both T128/T139 host load cases byte-for-byte. No original game process
 is needed by either probe.
+
+## CL4
+
+CL4 is an opt-in addition: after the existing load/attach, call
+`civ5core_lua_install_ui(handle, root)` before constructing UI contexts. It adds
+the documented methods to the caller's existing `UI` table, preserving other
+services. Existing CL2/CL3 callers need no changes. One loaded `r1_lua.dll` is
+still required; the caller and the inherited internal script state use it.
+
+`UI.GetScratchDeal()` (or `civ5core_lua_push_scratch_deal`) calls the DLL's
+`ICvScriptSystemUtility1::PushCvDealInstance` on the adapter's actual scratch
+deal. First access creates that workspace through native `CreateDeal` if no
+trade has populated it. It is not a saved diplomatic agreement. In this VP
+source, the native object is a Lua table with a lightuserdata `__instance` and
+the native `LuaTypes.Deal` metatable, not full userdata. CL4 constructs neither
+a replacement object nor its methods. Repeated pushes use the DLL's identity
+cache. `civ5core_ui_read` exposes independent native interface getter values.
+On the measured owner T128 copy (`613bc25e...`), both routes report from/to −1,
+start/duration/end 0; native `GetNumItems()` is 0. This workspace is created on
+first access, not recovered as a persisted deal from the save.
+
+The DLL owns scratch storage. After it is published, the core-only adapter
+retains that allocation through trade-screen releases until core teardown:
+unchanged EUI caches the Deal across turns. Native `SetScratchDeal` still copies
+into the same object; native trade commands still operate on it. The ordinary
+host and core callers that never request this bridge retain their old release
+behavior. No command parser or diplomacy choice was changed. Treat contents as
+live, use commands through `submit`/`end_turn`, and close caller Lua before core.
+
+All bridges run on the opening thread. Lua coroutines sharing the attached
+registry may query; an independent state is refused. A push returns 1 and adds
+exactly one result, or 0 with `last_error` and no result. The in-process fault
+domain and inherited allocation/assertion limits documented above still apply.

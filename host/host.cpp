@@ -745,9 +745,17 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
     saveUI->selectedPlayer = history.selectedPlayer; saveUI->selectedUnit = history.selectedUnit;
 }
 #endif
+#ifdef CIV5_CORE_LIBRARY
+#include "core/lua_bridge_adapters.h"
+#endif
+
 struct Engine : EngineStubs {
     ScriptSystem script;
+#ifdef CIV5_CORE_LIBRARY
+    Cl4UserInterface ui;
+#else
     UserInterface ui;
+#endif
     Database::Connection* db;
     ICvGameContext1* ctx;
     std::string cache;                                  // the DLL keeps its saved-game database here; ends with a backslash

@@ -61,6 +61,19 @@ CIV5CORE_API int civ5core_save(civ5core_handle handle, const char* new_save_path
  * Copy immediately; close discards undrained events. No caller Lua code runs during capture.
  */
 CIV5CORE_API const char* civ5core_drain_events(civ5core_handle handle);
+
+/* CL4: opt-in core -> client Lua object bridges. Existing attach is unchanged.
+ * All calls use the opening thread and the attached root (or its coroutines).
+ * push returns 1 and adds one native value; 0 leaves the stack unchanged and
+ * sets last_error. The DLL owns the object; Lua must close before the core.
+ * Scratch storage is allocated by the DLL on first access and retained until
+ * close. Its contents are live, including subsequent native SetScratchDeal.
+ * install adds only documented methods to the existing UI table at the root.
+ */
+CIV5CORE_API int civ5core_lua_push_scratch_deal(civ5core_handle handle, lua_State* state);
+CIV5CORE_API int civ5core_lua_install_ui(civ5core_handle handle, lua_State* root);
+/* Borrowed JSON, as for CL3. Reads the actual adapter/DLL getters. */
+CIV5CORE_API const char* civ5core_ui_read(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

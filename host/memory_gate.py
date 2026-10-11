@@ -5,7 +5,7 @@ import subprocess
 import time
 
 
-def wait(name, log):
+def wait(name, log, minimum_mb=6144):
     log = Path(log)
     log.parent.mkdir(parents=True, exist_ok=True)
     while True:
@@ -13,12 +13,12 @@ def wait(name, log):
             '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
             capture_output=True, text=True, check=True)
         free = float(result.stdout.strip().replace(',', '.'))
-        row = dict(command=name, time=time.time(), free_commit_mb=free,
-                   wait_seconds=0 if free >= 6144 else 60)
+        row = dict(command=name, time=time.time(), free_commit_mb=free, minimum_mb=minimum_mb,
+                   wait_seconds=0 if free >= minimum_mb else 60)
         with log.open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row) + '\n')
-        print(f'MEMORY {name}: {free:.1f} MB; ' + ('PASS' if free >= 6144 else 'WAIT 60 s'), flush=True)
-        if free >= 6144:
+        print(f'MEMORY {name}: {free:.1f} MB; ' + ('PASS' if free >= minimum_mb else 'WAIT 60 s'), flush=True)
+        if free >= minimum_mb:
             return row
         time.sleep(60)
 
