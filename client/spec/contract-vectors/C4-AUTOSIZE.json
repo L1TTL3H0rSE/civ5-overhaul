@@ -1,0 +1,913 @@
+{
+  "schema": 1,
+  "family": "C4-AUTOSIZE",
+  "profile": "C4c M2-P2 isolated supplied inputs; ANALYST; no native execution or pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-AUTOSIZE.empty",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          0,
+          0
+        ],
+        "children": [],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.padding-only",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          20,
+          26
+        ],
+        "children": [],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          40,
+          52
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.one",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          2,
+          3
+        ],
+        "children": [
+          {
+            "size": [
+              40,
+              10
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          44,
+          16
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.positive-offset",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          2,
+          3
+        ],
+        "children": [
+          {
+            "size": [
+              40,
+              10
+            ],
+            "offset": [
+              5,
+              7
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          49,
+          23
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.negative-offset",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          2,
+          3
+        ],
+        "children": [
+          {
+            "size": [
+              40,
+              10
+            ],
+            "offset": [
+              -5,
+              -7
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          49,
+          23
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.independent-max",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          0,
+          0
+        ],
+        "children": [
+          {
+            "size": [
+              100,
+              5
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              4,
+              70
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          100,
+          70
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.hidden",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          1,
+          2
+        ],
+        "children": [
+          {
+            "size": [
+              100,
+              70
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": true
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          102,
+          74
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.outside-x",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          2,
+          3
+        ],
+        "children": [
+          {
+            "size": [
+              900,
+              900
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "O",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              40,
+              10
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          44,
+          16
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.outside-y",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          2,
+          3
+        ],
+        "children": [
+          {
+            "size": [
+              900,
+              900
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "O"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              40,
+              10
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          44,
+          16
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.fractions",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "call": "self:DoAutoSize()",
+        "padding": [
+          1.5,
+          2.5
+        ],
+        "children": [
+          {
+            "size": [
+              10.25,
+              8.5
+            ],
+            "offset": [
+              -0.5,
+              0.25
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ],
+        "previous_size": [
+          400,
+          270
+        ],
+        "xml_auto_size": false
+      },
+      "expected": {
+        "size": [
+          13.75,
+          13.75
+        ],
+        "returns": [],
+        "anchoring_refreshed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.task-empty",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "TaskListGrid",
+        "padding": [
+          20,
+          26
+        ],
+        "children": [
+          {
+            "size": [
+              240,
+              14
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              300,
+              1
+            ],
+            "offset": [
+              0,
+              74
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              0,
+              0
+            ],
+            "offset": [
+              50,
+              80
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          340,
+          132
+        ],
+        "returns": []
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.task-tall",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "TaskListGrid",
+        "padding": [
+          20,
+          26
+        ],
+        "children": [
+          {
+            "size": [
+              240,
+              14
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              300,
+              1
+            ],
+            "offset": [
+              0,
+              74
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              200,
+              150
+            ],
+            "offset": [
+              50,
+              80
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          340,
+          282
+        ],
+        "returns": []
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.task-wide",
+      "rules": [
+        "C4-AUTOSIZE-01",
+        "C4-AUTOSIZE-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "TaskListGrid",
+        "padding": [
+          20,
+          26
+        ],
+        "children": [
+          {
+            "size": [
+              360,
+              14
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              300,
+              1
+            ],
+            "offset": [
+              0,
+              74
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          },
+          {
+            "size": [
+              400,
+              30
+            ],
+            "offset": [
+              50,
+              80
+            ],
+            "anchor_sides": [
+              "I",
+              "I"
+            ],
+            "hidden": false
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          490,
+          162
+        ],
+        "returns": []
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.wrong-count-0",
+      "rules": [
+        "C4-AUTOSIZE-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "stack_count": 0,
+        "previous_size": [
+          400,
+          270
+        ]
+      },
+      "expected": {
+        "size": [
+          400,
+          270
+        ],
+        "returns": [],
+        "diagnosed": true
+      }
+    },
+    {
+      "id": "C4-AUTOSIZE.wrong-count-2",
+      "rules": [
+        "C4-AUTOSIZE-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GRID-AUTOSIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Grid",
+        "stack_count": 2,
+        "previous_size": [
+          400,
+          270
+        ]
+      },
+      "expected": {
+        "size": [
+          400,
+          270
+        ],
+        "returns": [],
+        "diagnosed": true
+      }
+    }
+  ]
+}

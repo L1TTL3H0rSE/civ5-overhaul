@@ -112,3 +112,10 @@ L1's parent is SinglePlayerScreen and L2's is ModdingSinglePlayer, selecting
 numeric GameTypes.GAME_SINGLE_PLAYER in both, with g_IsModVersion false/true
 respectively. This small adjacent getter completes the identified eager
 environment surface; it does not require a new provider family.
+
+
+## C4c addendum
+
+C4-ENV-01/02 narrows rules 06/10 for in-game contexts shallow-copied from one cached GameCore environment: MapModData and nested guard tables share identity until explicit rebinding. A local global-name rebind is separate from shared table mutation. FrontEnd, cross-load reset, LuaTypes, _G, userdata and GC remain under the original measurement boundary; CL4 still owns framework/root attachment.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

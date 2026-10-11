@@ -1,0 +1,888 @@
+{
+  "schema": 1,
+  "family": "C4-PROVIDERS",
+  "profile": "C4c M2-P2 isolated supplied inputs; ANALYST; no native execution or pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-PROVIDERS.activated-empty",
+      "rules": [
+        "C4-PROVIDERS-01",
+        "C4-PROVIDERS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ACTIVATED-MODS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetActivatedMods()",
+        "query_prepared": true,
+        "query_rows": []
+      },
+      "expected": {
+        "returns": [
+          []
+        ],
+        "fresh_array": true,
+        "fresh_row_tables": true,
+        "activation_mutations": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.activated-one",
+      "rules": [
+        "C4-PROVIDERS-01",
+        "C4-PROVIDERS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ACTIVATED-MODS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetActivatedMods()",
+        "query_prepared": true,
+        "query_rows": [
+          [
+            "mod-a",
+            3
+          ]
+        ]
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "ID": "mod-a",
+              "Version": 3
+            }
+          ]
+        ],
+        "fresh_array": true,
+        "fresh_row_tables": true,
+        "activation_mutations": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.activated-query-order",
+      "rules": [
+        "C4-PROVIDERS-01",
+        "C4-PROVIDERS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ACTIVATED-MODS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetActivatedMods()",
+        "query_prepared": true,
+        "query_rows": [
+          [
+            "mod-z",
+            2
+          ],
+          [
+            "mod-a",
+            7
+          ]
+        ]
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "ID": "mod-z",
+              "Version": 2
+            },
+            {
+              "ID": "mod-a",
+              "Version": 7
+            }
+          ]
+        ],
+        "fresh_array": true,
+        "fresh_row_tables": true,
+        "activation_mutations": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.activated-versions",
+      "rules": [
+        "C4-PROVIDERS-01",
+        "C4-PROVIDERS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ACTIVATED-MODS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetActivatedMods()",
+        "query_prepared": true,
+        "query_rows": [
+          [
+            "mod-a",
+            4
+          ],
+          [
+            "mod-a",
+            3
+          ]
+        ]
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "ID": "mod-a",
+              "Version": 4
+            },
+            {
+              "ID": "mod-a",
+              "Version": 3
+            }
+          ]
+        ],
+        "fresh_array": true,
+        "fresh_row_tables": true,
+        "activation_mutations": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.activated-prepare-fails",
+      "rules": [
+        "C4-PROVIDERS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ACTIVATED-MODS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetActivatedMods()",
+        "query_prepared": false
+      },
+      "expected": {
+        "returns": [],
+        "activation_mutations": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.getsynchrandseed-0",
+      "rules": [
+        "C4-PROVIDERS-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PREGAME-SEEDS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.GetSynchRandSeed()",
+        "phase": "pre-load",
+        "valid_pregame_provider": true,
+        "pregame": {
+          "syncRandomSeed": 0
+        },
+        "repeat_calls": 2
+      },
+      "expected": {
+        "returns_per_call": [
+          0
+        ],
+        "provider_reads": 2,
+        "rng_draws": 0,
+        "emitted_events": [],
+        "temporary_interfaces_released": true
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.getsynchrandseed-17",
+      "rules": [
+        "C4-PROVIDERS-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PREGAME-SEEDS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.GetSynchRandSeed()",
+        "phase": "loaded",
+        "valid_pregame_provider": true,
+        "pregame": {
+          "syncRandomSeed": 17
+        },
+        "repeat_calls": 2
+      },
+      "expected": {
+        "returns_per_call": [
+          17
+        ],
+        "provider_reads": 2,
+        "rng_draws": 0,
+        "emitted_events": [],
+        "temporary_interfaces_released": true
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.getsynchrandseed-2147483647",
+      "rules": [
+        "C4-PROVIDERS-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PREGAME-SEEDS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.GetSynchRandSeed()",
+        "phase": "loaded",
+        "valid_pregame_provider": true,
+        "pregame": {
+          "syncRandomSeed": 2147483647
+        },
+        "repeat_calls": 2
+      },
+      "expected": {
+        "returns_per_call": [
+          2147483647
+        ],
+        "provider_reads": 2,
+        "rng_draws": 0,
+        "emitted_events": [],
+        "temporary_interfaces_released": true
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.getmaprandseed-0",
+      "rules": [
+        "C4-PROVIDERS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PREGAME-SEEDS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.GetMapRandSeed()",
+        "phase": "pre-load",
+        "valid_pregame_provider": true,
+        "pregame": {
+          "mapRandomSeed": 0
+        },
+        "repeat_calls": 2
+      },
+      "expected": {
+        "returns_per_call": [
+          0
+        ],
+        "provider_reads": 2,
+        "rng_draws": 0,
+        "emitted_events": [],
+        "temporary_interfaces_released": true
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.getmaprandseed-17",
+      "rules": [
+        "C4-PROVIDERS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PREGAME-SEEDS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.GetMapRandSeed()",
+        "phase": "loaded",
+        "valid_pregame_provider": true,
+        "pregame": {
+          "mapRandomSeed": 17
+        },
+        "repeat_calls": 2
+      },
+      "expected": {
+        "returns_per_call": [
+          17
+        ],
+        "provider_reads": 2,
+        "rng_draws": 0,
+        "emitted_events": [],
+        "temporary_interfaces_released": true
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.getmaprandseed-2147483647",
+      "rules": [
+        "C4-PROVIDERS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PREGAME-SEEDS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.GetMapRandSeed()",
+        "phase": "loaded",
+        "valid_pregame_provider": true,
+        "pregame": {
+          "mapRandomSeed": 2147483647
+        },
+        "repeat_calls": 2
+      },
+      "expected": {
+        "returns_per_call": [
+          2147483647
+        ],
+        "provider_reads": 2,
+        "rng_draws": 0,
+        "emitted_events": [],
+        "temporary_interfaces_released": true
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.scratch-null",
+      "rules": [
+        "C4-PROVIDERS-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetScratchDeal()",
+        "loaded_flag": true,
+        "valid_owner": true,
+        "scratch_interface": null
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "push_bridge_calls": 1,
+        "new_deals": 0,
+        "deal_clears": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.scratch-current",
+      "rules": [
+        "C4-PROVIDERS-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetScratchDeal()",
+        "loaded_flag": true,
+        "valid_owner": true,
+        "scratch_interface": "deal-A"
+      },
+      "expected": {
+        "returns": [
+          {
+            "lua_type": "core Deal",
+            "underlying_object": "deal-A"
+          }
+        ],
+        "push_bridge_calls": 1,
+        "new_deals": 0,
+        "deal_clears": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.scratch-before-load-valid",
+      "rules": [
+        "C4-PROVIDERS-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetScratchDeal()",
+        "loaded_flag": false,
+        "valid_owner": true,
+        "scratch_interface": "deal-B"
+      },
+      "expected": {
+        "returns": [
+          {
+            "lua_type": "core Deal",
+            "underlying_object": "deal-B"
+          }
+        ],
+        "push_bridge_calls": 1,
+        "new_deals": 0,
+        "deal_clears": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.unit-none",
+      "rules": [
+        "C4-PROVIDERS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedUnit()",
+        "valid_selection_provider": true,
+        "selected": null,
+        "delayed_death": false
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "push_unit_calls": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.unit-live",
+      "rules": [
+        "C4-PROVIDERS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedUnit()",
+        "valid_selection_provider": true,
+        "selected": "unit-A",
+        "delayed_death": false
+      },
+      "expected": {
+        "returns": [
+          {
+            "lua_type": "core Unit",
+            "underlying_object": "unit-A"
+          }
+        ],
+        "push_unit_calls": 1
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.unit-delayed",
+      "rules": [
+        "C4-PROVIDERS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedUnit()",
+        "valid_selection_provider": true,
+        "selected": "unit-A",
+        "delayed_death": true
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "push_unit_calls": 0
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.unit-changed",
+      "rules": [
+        "C4-PROVIDERS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedUnit()",
+        "valid_selection_provider": true,
+        "selected": "unit-B",
+        "delayed_death": false
+      },
+      "expected": {
+        "returns": [
+          {
+            "lua_type": "core Unit",
+            "underlying_object": "unit-B"
+          }
+        ],
+        "push_unit_calls": 1
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.city-none",
+      "rules": [
+        "C4-PROVIDERS-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedCity()",
+        "valid_selection_provider": true,
+        "selected": null
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "push_city_calls": 1
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.city-first",
+      "rules": [
+        "C4-PROVIDERS-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedCity()",
+        "valid_selection_provider": true,
+        "selected": "city-A"
+      },
+      "expected": {
+        "returns": [
+          {
+            "lua_type": "core City",
+            "underlying_object": "city-A"
+          }
+        ],
+        "push_city_calls": 1
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.city-changed",
+      "rules": [
+        "C4-PROVIDERS-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetHeadSelectedCity()",
+        "valid_selection_provider": true,
+        "selected": "city-B"
+      },
+      "expected": {
+        "returns": [
+          {
+            "lua_type": "core City",
+            "underlying_object": "city-B"
+          }
+        ],
+        "push_city_calls": 1
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.minimap-dot",
+      "rules": [
+        "C4-PROVIDERS-08"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-MINIMAP-REQUEST"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.RequestMinimapBroadcast()",
+        "valid_metadata_cache": true,
+        "cached_metadata": [
+          1001,
+          166,
+          118,
+          0
+        ]
+      },
+      "expected": {
+        "returns": [],
+        "requested_metadata": [
+          1001,
+          166,
+          118,
+          0
+        ],
+        "direct_core_queries": 0,
+        "allocated_textures": 0,
+        "event_delivery_time_asserted": false
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.minimap-colon",
+      "rules": [
+        "C4-PROVIDERS-08"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-MINIMAP-REQUEST"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI:RequestMinimapBroadcast()",
+        "valid_metadata_cache": true,
+        "cached_metadata": [
+          1001,
+          166,
+          118,
+          4
+        ]
+      },
+      "expected": {
+        "returns": [],
+        "requested_metadata": [
+          1001,
+          166,
+          118,
+          4
+        ],
+        "direct_core_queries": 0,
+        "allocated_textures": 0,
+        "event_delivery_time_asserted": false
+      }
+    },
+    {
+      "id": "C4-PROVIDERS.minimap-new-cache",
+      "rules": [
+        "C4-PROVIDERS-08"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-MINIMAP-REQUEST"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.RequestMinimapBroadcast()",
+        "valid_metadata_cache": true,
+        "cached_metadata": [
+          1002,
+          100,
+          80,
+          -2
+        ]
+      },
+      "expected": {
+        "returns": [],
+        "requested_metadata": [
+          1002,
+          100,
+          80,
+          -2
+        ],
+        "direct_core_queries": 0,
+        "allocated_textures": 0,
+        "event_delivery_time_asserted": false
+      }
+    }
+  ]
+}
