@@ -19,3 +19,24 @@ vector expectations are DATA identities even when a neighboring rule is BINARY.
 | C6-ART-08 | DATA | sv-assets.json files/requests/containers; C1 texture-and-font-formats.md; C2-TEXTURE | Use the exact candidate identities, DDS dimensions/formats/mips and owning FPK hashes. This envelope has DXT1, DXT5 and BGRA8 only. Existing decoder/FPK contracts apply; no art payload, dynamic texture handle, shader or guessed decoded-pixel hash is distributed. |
 | C6-ART-09 | CORPUS | CvDllUnitInfo.cpp:99-111; DATA Units.UnitArtInfo/CulturalVariation/EraVariation; C4-STATE-09 | The core unit info exposes UnitArtInfo and culture/era variation flags. Unit strategic art and UnitFlagAtlas/UnitFlagIconOffset are separate inputs. Reuse C4 flag/portrait providers where EUI asks for them; exact native unit tag override and stacked icon choice are not supplied by this data-only join. |
 | C6-ART-10 | UNKNOWN | MEASURE-C6-ASSETS | Confirm mount winners, unit art-tag overrides, feature/wonder variants, missing-type fallbacks, texture residency, generated minimap/route/border/fog resources and dynamic art. Fallback names observed in separate export helpers do not prove renderer fallback behavior. |
+
+
+## C6c addendum — assets joined to bounded primitives
+
+C6-TERRAIN-01..08 and C6-PIPELINE-01..04 connect the existing Terrain DDS
+join to its four-triangle hex, continuous map-space UV and opaque sampled
+RGB. Feature/wonder/relief use ordinary quads and sampled RGBA; relief's
+valid-wonder suppression is now conditional rule C6-TERRAIN-07. River atlas
+UV is known for a supplied cell; edge selection is still UNKNOWN. These
+are BINARY UI-C6C-MESH/TERRAIN-LOADER/MAPSHADER/SPRITES/RIVER observations,
+not conclusions drawn from DDS dimensions alone.
+
+DATA: the copied StrategicViewTextures container and all 201 entries were
+rechecked against the inherited candidates; identities are in
+../c6c-source-profile.json. No new texture bytes are distributed. Preserve
+C6b's own-profile Type/ArtDefineTag qualification: its 380-row CL3 DATA and
+the 274-row cached C6a DATA are distinct. Native mount winners and loaded
+wonder-list/variant/fallback state remain C6-ART-10 / A6-C6C-BASE/LAYERS.
+Route and procedural border/occlusion observations do not create new DDS
+ArtDefine rows. SV_RiverWidget belongs to the inspected MapEditor UI path,
+not a demonstrated fog texture.

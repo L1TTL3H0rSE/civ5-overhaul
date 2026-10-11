@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "groups": [
+    {
+      "family": "C6-TERRAIN",
+      "group": "mesh",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ]
+    },
+    {
+      "family": "C6-TERRAIN",
+      "group": "grid",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ]
+    },
+    {
+      "family": "C6-TERRAIN",
+      "group": "uv",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-04"
+      ]
+    },
+    {
+      "family": "C6-TERRAIN",
+      "group": "eligibility",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-05"
+      ]
+    },
+    {
+      "family": "C6-TERRAIN",
+      "group": "sprite",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-06"
+      ]
+    },
+    {
+      "family": "C6-TERRAIN",
+      "group": "relief",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-07"
+      ]
+    },
+    {
+      "family": "C6-TERRAIN",
+      "group": "river-uv",
+      "count": 10,
+      "rules": [
+        "C6-TERRAIN-08"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "constants",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-01"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "terrain-color",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-02"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "sprite-color",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-03"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "repeat-filter",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-04"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "blend",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "procedural-darken",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-08"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "procedural-color",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-08"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "procedural-edge",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-08"
+      ]
+    },
+    {
+      "family": "C6-PIPELINE",
+      "group": "procedural-border",
+      "count": 10,
+      "rules": [
+        "C6-PIPELINE-08"
+      ]
+    },
+    {
+      "family": "C6-CAMERA",
+      "group": "declared",
+      "count": 10,
+      "rules": [
+        "C6-CAMERA-01"
+      ]
+    },
+    {
+      "family": "C6-CAMERA",
+      "group": "projection",
+      "count": 10,
+      "rules": [
+        "C6-CAMERA-02"
+      ]
+    },
+    {
+      "family": "C6-CAMERA",
+      "group": "wrap",
+      "count": 10,
+      "rules": [
+        "C6-CAMERA-03"
+      ]
+    },
+    {
+      "family": "C6-CAMERA",
+      "group": "calibration",
+      "count": 10,
+      "rules": [
+        "C6-CAMERA-04"
+      ]
+    },
+    {
+      "family": "C6-CAMERA",
+      "group": "cp-grid",
+      "count": 10,
+      "rules": [
+        "C6-CAMERA-08"
+      ]
+    }
+  ],
+  "total_new_vectors": 210,
+  "inherited_sv_vectors": 225,
+  "total_sv_vectors": 435,
+  "schema_status": "see c6c-provenance.md",
+  "analytical_status": "checked separately against formulas and invariants",
+  "implementation_status": "NOT RUN",
+  "native_status": "NOT RUN"
+}

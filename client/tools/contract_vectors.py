@@ -208,6 +208,9 @@ def main():
     elif args.suite == "sv":
         FAMILIES = {"C6-" + x for x in ("VIEW", "PLOT", "HEX", "ART", "LAYERS", "INPUT", "PATH")}
         COMPUTATION = {"C6-PLOT", "C6-HEX", "C6-ART", "C6-LAYERS"}
+        # C6c adds terrain/camera/pipeline families; the original SV vectors remain intact.
+        FAMILIES |= {"C6-TERRAIN", "C6-PIPELINE", "C6-CAMERA"}
+        COMPUTATION |= {"C6-TERRAIN", "C6-PIPELINE", "C6-CAMERA"}
         RULE_ROW = RULE_ROW.replace("C[245]-", "C[2456]-")
     if args.self_test:
         self_test()
@@ -226,6 +229,8 @@ def main():
         assets |= {row["path"] for row in manifest["inputs"]}
         source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         assets |= {row["path"] for row in source_profile["source_files"]}
+        c6c_profile = json.loads((spec / "c6c-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        assets |= {row["path"] for row in c6c_profile["source_files"]}
     m2_assets = set()
     if args.suite == "c2":
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
