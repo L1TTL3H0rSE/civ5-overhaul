@@ -4,6 +4,7 @@
 #include <dxgi.h>
 namespace c3 {
 class Renderer {
+    friend class SvPipeline;
     ID3D11Device *device;
     ID3D11DeviceContext *context;
     IDXGISwapChain *swap;

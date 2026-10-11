@@ -13,7 +13,8 @@ class SvArt {
   public:
     J reads, qualifications;
     explicit SvArt(Vfs &v);
-    void qualifyResource(const J &coreRow);
+    void qualify(const J &coreRow, const std::string &category);
     Texture &texture(const std::string &name, bool hd);
+    const std::vector<Texture> &mips(const std::string &name, bool hd);
 };
 }

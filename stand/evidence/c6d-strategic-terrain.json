@@ -122,5 +122,139 @@
   },
   "conformance": "NOT VERIFIED until A6",
   "role_boundary": "IMPLEMENTER: public contracts, vectors and allowed sources only; no analyst artifacts, native binaries or game shaders inspected",
-  "execution": "Baseline only; terrain implementation pending"
+  "execution": "Terrain milestone executed on real T129; remaining layers pending",
+  "terrain_checkpoint": {
+    "layers": {
+      "borders": 0,
+      "city-base": 0,
+      "city-labels": 0,
+      "fog": 0,
+      "grid": 0,
+      "improvement": 0,
+      "minimap": 0,
+      "natural-wonder": 0,
+      "ordinary-feature": 0,
+      "overlays": 0,
+      "path": 0,
+      "relief": 0,
+      "resource": 12,
+      "river": 0,
+      "routes": 0,
+      "selection": 0,
+      "terrain": 73,
+      "units": 0,
+      "world-anchors": 0,
+      "yields": 0
+    },
+    "coverage": {
+      "drawn_plots": 73,
+      "eligible_visible_plots": 144,
+      "knowledge_unavailable": 19444,
+      "missing_art": 0,
+      "outside_viewport": 71,
+      "revealed_hidden_omitted": 2860,
+      "unexplored_omitted": 16584
+    },
+    "camera": {
+      "HD": true,
+      "center_basis": "core capital grid, own diagnostic choice; MEASURE-C6-CAMERA remains open",
+      "grid": false,
+      "label": "declared test camera",
+      "name": "C6c-declared-C6b-camera-v1",
+      "overlay": "normal",
+      "pan": [
+        14669,
+        16448
+      ],
+      "phaseU": 0,
+      "provenance": "explicit diagnostic stimulus; restored native camera UNKNOWN",
+      "renderer_viewport": [
+        3834,
+        2120
+      ],
+      "show_city_banners": false,
+      "target": {
+        "format": "RGBA8 UNORM",
+        "samples": 1
+      },
+      "zoom": 1
+    },
+    "frames": [
+      {
+        "path": "client/out/sv-frame-1.png",
+        "qpc_seconds": 21224.962868,
+        "sha256": "7dca7ce691304e9b08930efaeb4cd6f4b14a1c08129d3091b25a5e81af46e45f"
+      },
+      {
+        "path": "client/out/sv-frame-2.png",
+        "qpc_seconds": 21235.0563397,
+        "sha256": "7dca7ce691304e9b08930efaeb4cd6f4b14a1c08129d3091b25a5e81af46e45f"
+      },
+      {
+        "path": "client/out/sv-frame-3.png",
+        "qpc_seconds": 21243.1485322,
+        "sha256": "7dca7ce691304e9b08930efaeb4cd6f4b14a1c08129d3091b25a5e81af46e45f"
+      }
+    ],
+    "ownership_sha256": "df1de597434ad0654440ec5794d17e083acf9fd703c6a7ef417f64a3fb26ca24",
+    "c6": {
+      "PASS": 315,
+      "FAIL": 0,
+      "NOT RUN": 120
+    },
+    "m1": {
+      "step": "c4b-c6d-terrain",
+      "executable": {
+        "bytes": 4775424,
+        "sha256": "2c4b034de80ec0df4de23b26f726e2b36694addeaa6dc6e8140bc5183ec983b0"
+      },
+      "profile": {
+        "bytes": 570845,
+        "sha256": "f460bd0a8901b22915abee40da358b5022080595ebd6ac893978d84e94184cd0"
+      },
+      "self_test_exit": 0,
+      "vectors": {
+        "total": 707,
+        "actual_outcomes": 707,
+        "PASS": 707,
+        "FAIL": 0
+      },
+      "contexts": {
+        "attempted": 45,
+        "completed": 45,
+        "failed": 0,
+        "include_attempts": 96,
+        "diagnostic_free": 41,
+        "include_completed": 96,
+        "include_failed": 0,
+        "top_level_completed": 45,
+        "callback_attempts": 47,
+        "callback_completed": 47,
+        "contexts_with_callbacks": 42,
+        "contexts_with_failed_callbacks": 0
+      },
+      "frames": [
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-terrain\\menu.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 210770007086,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-terrain\\menu-2.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 210799586161,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-terrain\\menu-3.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 210818001017,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        }
+      ],
+      "matches_c3f": true
+    },
+    "visual_check": "Complete hex caps and global row stagger, continuous terrain tiling inspected in 1917x1060 preview; native pixels NOT VERIFIED"
+  }
 }

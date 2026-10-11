@@ -1,6 +1,7 @@
 #pragma once
 #include "sv_art.h"
 #include "sv_geometry.h"
+#include "sv_pipeline.h"
 namespace c3 {
 class SvScene {
     SvArt *art;
@@ -8,6 +9,7 @@ class SvScene {
     Vec viewport, pan;
     double zoom;
     bool hd;
+    SvPipeline pipeline;
   public:
     J report;
     SvScene() : art(NULL), zoom(0), hd(true), report(J::object()) {}

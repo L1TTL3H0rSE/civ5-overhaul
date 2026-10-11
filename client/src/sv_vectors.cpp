@@ -3,11 +3,15 @@
 #include "sv_art.h"
 #include "sv_geometry.h"
 #include "sv_input.h"
+#include "sv_pipeline.h"
 namespace c3 {
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
 static J vector(Vfs &v, const std::string &family, const J &in) {
+    if (family=="C6-TERRAIN") return svTerrainVector(in);
+    if (family=="C6-CAMERA") return svCameraVector(in);
+    if (family=="C6-PIPELINE") return svPipelineVector(in);
     UI ui(v, 3834, 2120, 2, false); MenuProbe p(ui);
     p.context = ui.create(parseXml("<Context ID='SVProbe'/>"), NULL, NULL, "C6-vector-fixture");
     svInitialize(p.lua);

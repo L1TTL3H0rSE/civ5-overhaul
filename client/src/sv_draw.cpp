@@ -1,26 +1,79 @@
 #include "sv_draw.h"
 namespace c3 {
+static int appendTerrain(J &draws,const J &plot,const J &entry,const J &snapshot,const J &camera,Vec viewport,Vec pan,double zoom) {
+    Vec center=svCenter((int)plot["x"].num(),(int)plot["y"].num(),(int)snapshot["height"].num());
+    int width=(int)snapshot["width"].num();double period=222.*width;
+    Vec left=svArt(Vec(0,0),viewport,pan,zoom),right=svArt(viewport,viewport,pan,zoom);
+    int first=snapshot["wrap_x"].boolean() ? (int)floor((left.x-center.x-128)/period) : 0;
+    int last=snapshot["wrap_x"].boolean() ? (int)ceil((right.x-center.x+128)/period) : 0;
+    require(last-first<1000,"diagnostic wrap strip limit");int count=0;
+    for(int strip=first;strip<=last;++strip) {
+        SvPrimitive p=svTerrain(center,width,strip,camera["grid"].boolean(),camera["phaseU"].num());
+        Vec pos=svScreen(p.origin,viewport,pan,zoom);Rect screen(pos.x,pos.y,p.size.x*zoom,p.size.y*zoom);
+        if(screen.x+screen.w<=0 || screen.y+screen.h<=0 || screen.x>=viewport.x || screen.y>=viewport.y) continue;
+        J row=J::object();row["layer"]="terrain";row["plot_index"]=plot["index"];row["grid"]=numbers(plot["x"].num(),plot["y"].num());
+        row["core_terrain_id"]=plot["terrain"];row["type"]=entry["Type"];row["art_tag"]=entry["tag"];row["asset"]=entry["Asset"];
+        row["strip"]=strip;row["primitive"]=p.json();row["physical_rect"]=screen.json();
+        row["knowledge"]="active-team currently visible and revealed; runtime Type/ArtDefineTag checked against CL3 database";
+        draws.add(row);++count;
+    }
+    return count;
+}
 void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     require(!art,"one SV scene preparation");
     require(camera["provenance"].str()=="explicit diagnostic stimulus; restored native camera UNKNOWN",
         "C6 camera must carry its unqualified diagnostic provenance");
     require(camera["renderer_viewport"].dump()==numbers(ui.screen.x*ui.scale,ui.screen.y*ui.scale).dump(),"camera physical viewport mismatch");
     require(camera["pan"].a.size()==2 && camera["zoom"].type==J::Number && camera["zoom"].num()>0,"explicit positive camera zoom/pan required");
+    require(camera["name"].str()=="C6c-declared-C6b-camera-v1" && camera["label"].str()=="declared test camera", "named declared test camera required");
+    require(camera["phaseU"].type==J::Number && camera["grid"].type==J::Bool && camera["overlay"].str()=="normal","declared phase/grid/normal overlay required");
     viewport=Vec(camera["renderer_viewport"][0].num(),camera["renderer_viewport"][1].num());
     pan=Vec(camera["pan"][0].num(),camera["pan"][1].num());zoom=camera["zoom"].num();hd=camera["HD"].boolean(true);
-    art=new SvArt(ui.vfs);draws=J::array();report["camera"]=camera;report["status"]="PARTIAL: contracted resource primitives and C4b HUD only";
+    art=new SvArt(ui.vfs);draws=J::array();report["camera"]=camera;report["status"]="C6d terrain at declared test camera; native conformance NOT VERIFIED";
     report["snapshot_counts"]=snapshot["counts"];report["layers"]=J::object();report["gaps"]=J::array();
     const char *layers[]={"terrain","river","ordinary-feature","natural-wonder","relief","resource","improvement","city-base",
         "selection","units","city-labels","borders","fog","routes","grid","yields","overlays","path","minimap","world-anchors"};
     for (int i=0;i<sizeof(layers)/sizeof(*layers);++i) report["layers"][layers[i]]=0;
-    const char *gaps[]={"terrain: intrinsic lattice known, primitive topology/UV/coverage UNKNOWN C6-HEX-10",
-        "river: core edges captured, atlas/flow geometry UNKNOWN","feature/natural-wonder/relief: eligibility and placement UNKNOWN",
+    const char *gaps[]={"native restored camera/phase/target remain UNKNOWN; terrain uses C6c declared test camera",
+        "river: supplied-cell UV resolved; edge-to-cell/anchor/join mapping UNKNOWN","feature/natural-wonder/relief: layer implementation pending",
         "improvement: revealed facts and art available, primitive placement UNKNOWN","city-base/units/labels: placement/stack/override UNKNOWN",
         "borders/fog/routes: materials and geometry UNKNOWN; no reveal-all, guessed tint or native fog conversion",
         "selection/path/range/grid/yields/overlays: core/consumer/pipeline gates remain",
         "minimap/world anchors: CL4 and A6 bridges absent","restored native camera, GPU order/MSAA/color space: NOT VERIFIED"};
     for (int i=0;i<sizeof(gaps)/sizeof(*gaps);++i) report["gaps"].add(gaps[i]);
     Database db(ui.vfs.profile["core"]["database"]["path"].str());
+    J terrainRows=db.query("SELECT ID,Type,ArtDefineTag FROM Terrains ORDER BY ID");
+    std::map<int,J> terrains;
+    for(size_t i=0;i<terrainRows.a.size();++i) {
+        const J &row=terrainRows[i];
+        if(snapshot["type_ids"][row["Type"].str()].type!=J::Number || snapshot["type_ids"][row["Type"].str()].num()!=row["ID"].num()) continue;
+        J candidates=svArtLookup(db,"Terrain",row["ID"]);
+        if(candidates.a.size()==1 && candidates[0]["Asset"].type==J::String) terrains[(int)row["ID"].num()]=candidates[0];
+    }
+    report["core_terrain_art_joins"]=(int)terrains.size();report["terrain_failures"]=J::array();
+    J &coverage=report["terrain_coverage"];
+    coverage["eligible_visible_plots"]=coverage["drawn_plots"]=coverage["outside_viewport"]=coverage["missing_art"]=coverage["knowledge_unavailable"]=0;
+    coverage["revealed_hidden_omitted"]=coverage["unexplored_omitted"]=0;
+    int terrainDraws=0,terrainPlots=0,outsideTerrain=0,visibleTerrain=0;
+    for(size_t i=0;i<snapshot["plots"].a.size();++i) {
+        const J &p=snapshot["plots"][i];
+        if(!p["visible"].boolean() || !p["revealed"].boolean()) {
+            const char *key=p["revealed"].boolean() ? "revealed_hidden_omitted" : "unexplored_omitted";
+            coverage[key]=coverage[key].num()+1;coverage["knowledge_unavailable"]=coverage["knowledge_unavailable"].num()+1;continue;
+        }
+        ++visibleTerrain;
+        try {
+            require(p["terrain"].type==J::Number,"visible terrain fact unavailable");
+            int id=(int)p["terrain"].num();require(terrains.count(id)!=0,"core terrain ID/type/art join missing or ambiguous");
+            const J &entry=terrains[id];art->qualify(entry,"Terrain");art->mips(entry["Asset"].str(),hd);
+            int count=appendTerrain(draws,p,entry,snapshot,camera,viewport,pan,zoom);terrainDraws+=count;
+            if(count) ++terrainPlots;else ++outsideTerrain;
+        } catch(const std::exception &e) { J failure=J::object();failure["plot"]=p["index"];failure["terrain"]=p["terrain"];failure["reason"]=e.what();report["terrain_failures"].add(failure); }
+    }
+    coverage["eligible_visible_plots"]=visibleTerrain;coverage["drawn_plots"]=terrainPlots;coverage["outside_viewport"]=outsideTerrain;
+    coverage["missing_art"]=(int)report["terrain_failures"].a.size();report["layers"]["terrain"]=terrainDraws;
+    report["layers"]["grid"]=camera["grid"].boolean() ? terrainDraws : 0;
+    require(visibleTerrain==terrainPlots+outsideTerrain+report["terrain_failures"].a.size(),"terrain coverage accounting");
     J resourceRows=db.query("SELECT ID,Type,ArtDefineTag FROM Resources ORDER BY ID");
     report["core_art_counts"]=db.query("SELECT TileType,COUNT(*) AS count FROM ArtDefine_StrategicView GROUP BY TileType");
     report["database"]=ui.vfs.profile["core"]["database"];
@@ -52,7 +105,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
         }
         const J &entry=resources[resource];
         try {
-            art->qualifyResource(entry);
+            art->qualify(entry,"Resource");
             art->texture(entry["Asset"].str(),hd);
             Vec center=svCenter((int)p["x"].num(),(int)p["y"].num(),(int)snapshot["height"].num());
             J rect=svResourceRect(Vec(center.x-128,center.y-128),indices[entry["Type"].str()],(int)resources.size(),sv["icons"]["split"].boolean());
@@ -74,24 +127,25 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
             if (draws.a.size()==before) ++outside;
         } catch (const std::exception &e) { J fail=J::object();fail["plot"]=p["index"];fail["reason"]=e.what();report["resource_failures"].add(fail); }
     }
-    report["layers"]["resource"]=(int)draws.a.size();report["draws"]=draws;report["art_reads"]=art->reads;
+    report["layers"]["resource"]=(int)draws.a.size()-terrainDraws;report["draws"]=draws;report["art_reads"]=art->reads;
     report["data_requalification"]=art->qualifications;
     std::set<int> drawnPlots;
-    for (size_t i=0;i<draws.a.size();++i) drawnPlots.insert((int)draws[i]["plot_index"].num());
+    for (size_t i=0;i<draws.a.size();++i) if(draws[i]["layer"].str()=="resource") drawnPlots.insert((int)draws[i]["plot_index"].num());
     report["resource_coverage"]["eligible_visible_plots"]=eligible;
     report["resource_coverage"]["drawn_plots"]=(int)drawnPlots.size();
     report["resource_coverage"]["outside_viewport"]=outside;
     report["resource_coverage"]["no_primitive"]=noPrimitive;
     report["resource_coverage"]["refused"]=(int)report["resource_failures"].a.size();
     require(eligible==drawnPlots.size()+outside+noPrimitive+report["resource_failures"].a.size(),"resource coverage accounting");
-    report["composition"]="C6 resources first; unchanged C4b screen-hud ownership after; native pipeline UNKNOWN";
+    report["composition"]="C6 terrain then resources then unchanged C4b screen HUD; C6-LAYERS-04 subsequence; complete native GPU order UNKNOWN";
     writeText("client/out/sv-draw-ownership.json",report.dump()+"\n");
 }
 void SvScene::draw(Renderer &renderer) {
     if (!art) return;
+    pipeline.draw(renderer,*art,draws,pan,zoom,hd);
     Rect clip(0,0,renderer.width/renderer.scale,renderer.height/renderer.scale);
     for (size_t i=0;i<draws.a.size();++i) {
-        const J &row=draws[i];const J &r=row["physical_rect"];
+        const J &row=draws[i];if(row["layer"].str()!="resource") continue;const J &r=row["physical_rect"];
         Texture &texture=art->texture(row["asset"].str(),hd);
         renderer.sprite(texture,Rect(r[0].num()/renderer.scale,r[1].num()/renderer.scale,r[2].num()/renderer.scale,r[3].num()/renderer.scale),
             Rect(0,0,texture.w,texture.h),Color(),clip);

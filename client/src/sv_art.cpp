@@ -27,11 +27,11 @@ J svMipPlan(unsigned width,unsigned height,unsigned mips,bool hd) {
     return out;
 }
 SvArt::SvArt(Vfs &v) : vfs(v), envelope(jsonFile("client/spec/sv-assets.json")), reads(J::array()), qualifications(J::array()) {}
-void SvArt::qualifyResource(const J &coreRow) {
+void SvArt::qualify(const J &coreRow,const std::string &category) {
     std::string name=coreRow["Asset"].str();
     for (size_t i=0;i<envelope["requests"].a.size();++i)
         if (lower(envelope["requests"][i]["name"].str())==lower(name)) return;
-    require(vfs.profile["sv"].boolean() && !name.empty(),"CL3 resource DATA profile required");
+    require(vfs.profile["sv"].boolean() && !name.empty(),"CL3 DATA profile required");
     J paths=J::array();std::set<std::string> unique;
     for (size_t i=0;i<=vfs.mounts.a.size();++i) {
         const J &entries=i==vfs.mounts.a.size() ? vfs.rootEntries : vfs.mounts[i]["entries"];
@@ -60,7 +60,7 @@ void SvArt::qualifyResource(const J &coreRow) {
     J request=J::object();request["name"]=name;request["candidates"]=paths;envelope["requests"].add(request);
     for (size_t i=0;i<files.a.size();++i) envelope["files"].add(files[i]);
     for (size_t i=0;i<containersToAdd.a.size();++i) envelope["containers"].add(containersToAdd[i]);
-    J record=J::object();record["core_resource"]=coreRow;record["database"]=vfs.profile["core"]["database"];
+    J record=J::object();record["core_row"]=coreRow;record["category"]=category;record["database"]=vfs.profile["core"]["database"];
     record["files"]=files;record["containers"]=containersToAdd;qualifications.add(record);
 }
 static void put32(Bytes &bytes,size_t offset,unsigned value) {
@@ -109,8 +109,11 @@ Texture &SvArt::texture(const std::string &name,bool hd) {
     }
     J row=*file; row["requested_name"]=name; row["mip_plan"]=plan;
     row["decoded_levels"]=(int)levels.size();
-    row["renderer_limit"]="inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED";
+    row["renderer_limit"]="C6d normal pass uploads every selected mip; inherited resource sprite uses first selected mip; native target NOT VERIFIED";
     reads.add(row);textures[key]=levels; return textures[key][0];
+}
+const std::vector<Texture> &SvArt::mips(const std::string &name,bool hd) {
+    texture(name,hd);return textures[lower(name)+(hd ? ":HD" : ":SD")];
 }
 J svArtVector(Vfs &v,LuaHost &lua,const J &in) {
     J out=J::object(); Database &db=lua.dataView();
