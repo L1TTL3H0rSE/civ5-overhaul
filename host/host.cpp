@@ -1119,7 +1119,7 @@ struct Engine : EngineStubs {
         CvInterfacePtr<ICvDealAI1> ai(player->GetDealAI());
         ai->DoAcceptedDeal(from,deal,value,ours,theirs);
         g.tradeResult="{\"status\":\"accepted\",\"value\":"+num(value)+",\"ai_offers_value\":"+num(ours)+",\"human_offers_value\":"+num(theirs)+"}";
-        const_cast<UserInterface&>(ui).SetDealInTransit(false);
+        const_cast<Engine*>(this)->ui.SetDealInTransit(false);
     }
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override {
         if (cl3events::active()) {
