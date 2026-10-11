@@ -7,11 +7,13 @@ import hashlib
 import sqlite3
 import time
 import argparse
+import sys
 import struct
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
 from run_vectors import differences
+from sv_storage import copy_file
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / 'client/out'
@@ -23,7 +25,12 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
-    size = value.get('texture_logical_size') or value.get('resource_logical_size')
+    if 'unit_type' in value and 'database' in value:
+        pair = value['database']
+        value['Units'] = [] if pair is None else [dict(ID=value['unit_type'], IconAtlas=pair[1], PortraitIndex=pair[0], UnitFlagAtlas=pair[1], UnitFlagIconOffset=pair[0])]
+    size = value.get('texture_logical_size') or value.get('resource_logical_size') or value.get('texture_size')
+    if value.get('lookup_succeeded') and 'mask' in value:
+        size = [4, 4]
     if size:
         width, height = size
         payload = bytes(((width + 3)//4) * ((height + 3)//4) * 8)
@@ -31,9 +38,12 @@ def prepare(value, out, serial):
         header += [32, 4, 0x31545844, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0]
         assert len(header) == 31
         target = out / (serial + '.dds')
+        if 'mask' in value:
+            target = out / (serial + '.texture') / value['mask']
+            target.parent.mkdir(exist_ok=True)
         target.write_bytes(b'DDS ' + struct.pack('<31I', *header) + payload)
         value['texture_name'] = target.name
-        value['prepared_texture'] = dict(root=str(out), path='user/' + target.name,
+        value['prepared_texture'] = dict(root=str(target.parent), path='user/' + target.name,
                                          sha256=hashlib.sha256(target.read_bytes()).hexdigest())
     if 'filter' in value and 'columns' in value:
         with closing(sqlite3.connect(':memory:')) as db:
@@ -86,7 +96,9 @@ def prepare(value, out, serial):
         value['runtime_profile_file'] = str(OUT / 'm2-profile.json')
     if value.get('profile'):
         profile = json.loads((OUT / 'm2-profile.json').read_text())
-        value['prepared_mods'] = profile['provider_state']['mods_database']
+        target = out / f'fixture-owner-mods-{serial}.db'
+        copy_file(profile['provider_state']['mods_database'], target)
+        value['prepared_mods'] = str(target)
     elif any(key in value for key in ('mods', 'modfiles', 'enabled_rows')):
         with closing(sqlite3.connect(':memory:')) as db:
             db.executescript('CREATE TABLE Mods(ModID TEXT, Version INTEGER, Enabled INTEGER, Activated INTEGER);'
@@ -121,13 +133,15 @@ def outcome(response, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', action='store_true', help='original 84 C4b vectors only')
+    parser.add_argument('--all', action='store_true', help='entire default contract suite, including C2 and C5; 1765 vectors')
     args = parser.parse_args()
     out = OUT / 'c4-vectors'
     out.mkdir(exist_ok=True)
     executable = hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest()
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
                    started=time.time(), executable_sha256=executable, inputs={})
-    for path in sorted((REPO / 'client/spec/contract-vectors').glob('C4-*.json')):
+    assert not (args.all and args.baseline), 'all and baseline are mutually exclusive'
+    for path in sorted((REPO / 'client/spec/contract-vectors').glob('C[45]-*.json' if args.all else 'C4-*.json')):
         if args.baseline and path.stem not in ('C4-CORE', 'C4-EVENT', 'C4-LOAD', 'C4-MINIMAP', 'C4-PROGRESS', 'C4-STATE', 'C4-TEXTBUTTON'):
             continue
         doc = json.loads(path.read_text(encoding='utf-8'))
@@ -163,9 +177,23 @@ def main():
             summary[status] += counts[status]
         (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
         print(path.stem, counts, flush=True)
+    if args.all:
+        with (out / 'C2-runtime.log').open('w', encoding='utf-8') as log:
+            result = subprocess.run([sys.executable, str(REPO / 'client/tools/run_vectors.py')], cwd=REPO, stdout=log, stderr=subprocess.STDOUT)
+        c2 = json.loads((OUT / 'vectors/summary.json').read_text(encoding='utf-8'))
+        assert result.returncode in (0, 1) and len(c2['vectors']) == 707
+        summary['vectors'].extend(c2['vectors'])
+        summary['families'].update(c2['families'])
+        for status in ('PASS', 'FAIL'):
+            summary[status] += c2[status]
+        for path in sorted((REPO / 'client/spec/contract-vectors').glob('C2-*.json')):
+            summary['inputs'][path.name] = dict(contract_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                stimulus_sha256=hashlib.sha256((OUT / 'vectors' / path.name).read_bytes()).hexdigest())
     total = sum(len(json.loads((REPO / 'client/spec/contract-vectors' / name).read_text())['vectors'])
                 for name in summary['inputs'])
     assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
+    if args.all:
+        assert total == 1765 and len(summary['families']) == 65
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()
     (OUT / 'm2-c4-vectors.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')

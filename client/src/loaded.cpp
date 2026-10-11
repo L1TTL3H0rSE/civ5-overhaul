@@ -42,7 +42,9 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         throw std::runtime_error("UNKNOWN CL4-PREGAME: qualified ABI has no shared slot-claim/name interface");
     if (name == "Network.SendResearch") {
         J tuple = J::array(); for (int i = 1; i <= 3; ++i) tuple.add((int)lua_tointeger(L, i));
-        tuple.add(lua_toboolean(L, 4) != 0); effects["research_requested_tuples"].add(tuple);
+        tuple.add(lua_toboolean(L, 4) != 0);
+        if (!effects.has("research_requested_tuples")) effects["research_requested_tuples"] = J::array();
+        effects["research_requested_tuples"].add(tuple);
         sendResearch(tuple); return 0;
     }
     if (name == "Modding.GetActivatedMods") {
@@ -64,6 +66,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     if (name == "Modding.GetActivatedModEntryPoints") {
         J args = J::array(); args.add(luaL_checkstring(L, 1));
         J rows = modRows("SELECT e.* FROM ModEntryPoints e JOIN Mods m ON e.ModID=m.ModID AND e.Version=m.Version WHERE m.Activated=1 AND e.Type=?", args);
+        if (nativeEnabled()) effects["addin_declarations"][args[0].str()] = rows;
         int id = (int)iterators.size(); iterators.push_back(rows); iteratorPositions.push_back(0);
         closure(L, n, "ScenarioIterator." + J(id).dump()); return 1;
     }
@@ -75,7 +78,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     }
     if (name == "UI.GetHeadSelectedUnit" || name == "UI.GetSelectedUnitID" || name == "UI.GetHeadSelectedCity") {
         std::string key = name == "UI.GetHeadSelectedCity" ? "selected_city" : "selected_unit";
-        require(state.has(key), "UNKNOWN selection provider state");
+        require(state.has(key), "CL-C4G-UI-SELECTION: selection provider state unavailable");
         const J &selected = state[key];
         if (name == "UI.GetSelectedUnitID") { push(L, selected.type == J::Null ? J(-1) : selected["id"]); return 1; }
         require(selected.type == J::Null || (key == "selected_unit" && selected["delayed_death"].boolean()),
@@ -84,14 +87,14 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     }
     if (name == "UI.GetScratchDeal") {
         if (state.has("scratch_deal") && state["scratch_deal"].type == J::Null) { lua_pushnil(L); return 1; }
-        throw std::runtime_error("UNKNOWN CL2 scratch-deal object push bridge; cold-menu nil is not loaded state");
+        throw std::runtime_error("CL-C4G-UI-SELECTION: scratch-deal object push bridge unavailable; cold-menu nil is not loaded state");
     }
     if (name == "InStrategicView" || name == "GetGameViewRenderType" || name == "IsGameCoreBusy") {
         if (lua_gettop(L) != 0) { ui.issue(name, "invalid arity; zero results", n); return 0; }
         if (name == "IsGameCoreBusy") {
             require(state.has("core_busy"), "UNKNOWN core busy provider/thread"); push(L, state["core_busy"]); return 1;
         }
-        require(state.has("game_view_present"), "UNKNOWN game view provider");
+        require(state["game_view_present"].type == J::Bool, "CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable");
         int mode = 0;
         if (state["game_view_present"].boolean()) {
             require(state["render_mode"].type == J::Number, "UNKNOWN view render mode"); mode = (int)state["render_mode"].num();
@@ -105,10 +108,27 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         push(L, i == 1 && state[keys[i]].type == J::Null ? J(-1) : state[keys[i]]); return 1;
     }
     if (name == "UI.GetUnitPortraitIcon" || name == "UI.GetUnitFlagIcon") {
-        require(lua_type(L, at) == LUA_TNUMBER, "UNKNOWN unit icon userdata route");
-        require(lua_gettop(L) == at || (lua_type(L, at+1) == LUA_TNUMBER && lua_tonumber(L, at+1) < 0),
-                "UNKNOWN owner-specific unit icon override");
-        J row = dataRow("Units", get(L, at));
+        int type = -1, owner = -1;
+        if (lua_type(L, 1) == LUA_TNUMBER) { type = (int)lua_tointeger(L, 1); if (lua_type(L, 2) == LUA_TNUMBER) owner = (int)lua_tointeger(L, 2); }
+        else {
+            require(coreHandle && lua_istable(L, 1), "CL-C4G-UI-SELECTION: real core Unit wrapper required");
+            lua_getfield(L, 1, "__instance"); bool instance = lua_islightuserdata(L, -1); lua_pop(L, 1);
+            require(instance, "CL-C4G-UI-SELECTION: Unit has no live core instance");
+            const char *methods[] = {"GetUnitType", "GetOwner"}; int values[2];
+            for (int i = 0; i < 2; ++i) {
+                lua_getfield(L, 1, methods[i]); lua_pushvalue(L, 1);
+                if (lua_pcall(L, 1, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
+                require(lua_type(L, -1) == LUA_TNUMBER, "Unit icon native getter returned nonnumber"); values[i] = (int)lua_tointeger(L, -1); lua_pop(L, 1);
+            }
+            type = values[0]; owner = values[1];
+        }
+        if (owner >= 0) {
+            const J &overrides = providerState["unit_icon_overrides"];
+            require(overrides.type == J::Object, "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=" + J(type).dump() + " owner=" + J(owner).dump());
+            const J &override = overrides[J(owner).dump()][J(type).dump()][name == "UI.GetUnitPortraitIcon" ? "portrait" : "flag"];
+            if (override.a.size() == 2 && override[0].num(-1) >= 0) { push(L, override[0]); push(L, override[1]); return 2; }
+        }
+        J row = dataRow("Units", type);
         bool portrait = name == "UI.GetUnitPortraitIcon";
         push(L, row.type == J::Null ? J(-1) : row[portrait ? "PortraitIndex" : "UnitFlagIconOffset"]);
         push(L, row.type == J::Null ? J("") : row[portrait ? "IconAtlas" : "UnitFlagAtlas"]); return 2;

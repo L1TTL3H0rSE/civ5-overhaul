@@ -24,12 +24,13 @@ struct Subscription {
 struct PendingEvent {
     std::string name;
     J args;
+    J request;
 };
 struct QueryCursor {
     Statement *statement;
-    int table;
+    int table, store;
     bool exhausted, reusable;
-    QueryCursor(Statement *s, int t = -1) : statement(s), table(t), exhausted(false), reusable(t < 0) {}
+    QueryCursor(Statement *s, int t = -1) : statement(s), table(t), store(-1), exhausted(false), reusable(t < 0) {}
 };
 struct InfoTable {
     std::string name;
@@ -47,6 +48,9 @@ class LuaHost : public Hooks {
     int dispatch(lua_State *L, Node *node, const std::string &name);
     void closure(lua_State *L, Node *node, const std::string &name, lua_CFunction fn = call);
     void proxy(lua_State *L, const char *library);
+    void nativeEnvironment(lua_State *L, Node *node);
+    void storeClosure(lua_State *L, Node *node, const std::string &name, int owner);
+    void pushStore(lua_State *L, Node *node, Database *database);
 
   public:
     UI &ui;
@@ -95,17 +99,35 @@ class LuaHost : public Hooks {
     int environmentCall(lua_State *L, const std::string &name);
     static bool localeProvider(const std::string &name);
     int localeCall(lua_State *L, const std::string &name);
+    int unicodeCall(lua_State *L, const std::string &name);
     int audioCall(lua_State *L, const std::string &name);
     int tooltipCall(lua_State *L, Node *node, const std::string &name);
     int options(lua_State *L, const std::string &name);
     int preGame(lua_State *L, Node *node, const std::string &name);
     void bootstrap();
+    bool nativeEnabled() const;
+    void nativeRuntime();
+    int nativeRuntimeCall(lua_State *L, Node *node, const std::string &name);
+    int nativeEventCall(lua_State *L, Node *node, const std::string &name);
+    int nativeHandleCall(lua_State *L, Node *node, const std::string &name);
+    int nativeUICall(lua_State *L, Node *node, const std::string &name);
+    int nativeSettingsCall(lua_State *L, const std::string &name);
+    int nativeSessionCall(lua_State *L, const std::string &name);
+    int nativeRenderCall(lua_State *L, Node *node, const std::string &name);
+    int nativeYieldCall(lua_State *L, Node *node, const std::string &name);
+    int nativeApplicationCall(lua_State *L, Node *node, const std::string &name);
+    void initializeArtInfo();
+    void refreshArtInfo();
+    void refreshCoreUI();
+    J coreCommand(const std::string &type, int unit, int x, int y, const std::string &symbol);
+    void consumeNativeEvent(const PendingEvent &event);
     void prepareCoreUI();
     void initializeCoreFramework();
     void registerCoreContext(Node *node);
     void syncCoreInput();
     void pumpCoreCallbacks(bool update);
     void checkCoreBridges();
+    void checkCL5Commands();
     void sendResearch(const J &tuple);
     void loadPreGameSettings(const std::string &phase);
     void resetSlots();
@@ -133,7 +155,7 @@ class LuaHost : public Hooks {
     void initialize(Node *node);
     void cleanup(Node *node);
     void dispatchEvent(const std::string &name, const J &args);
-    void dispatchLuaEvent(lua_State *L, const std::string &name, int first);
+    void dispatchLuaEvent(lua_State *L, const std::string &name, int first, Node *local = NULL);
     void pump();
     J include(Node *node, const std::string &pattern, bool all);
 };

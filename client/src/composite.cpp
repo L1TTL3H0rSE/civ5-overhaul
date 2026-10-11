@@ -22,12 +22,17 @@ Node *UI::embedded(Node *parent, Xml x, const std::string &type) {
 void UI::composite(Node *n) {
     const Xml &x = n->xml;
     bool checkbox = n->type == "CheckBox" || n->type == "RadioButton";
+    bool native = vfs.profile["m2"].boolean() || vfs.profile["provider_state"]["native_surface"].boolean();
+    if (native && n->type == "Bar") {
+        // Color recipients are retained even while the Bar raster/crop contract is unresolved.
+        Xml image; embedded(n, image, "Image"); embedded(n, image, "Image");
+    }
     if (checkbox) {
         n->size = pair(x.get("ButtonSize", "32,32"), screen);
         n->checked = flag(x.get("IsChecked"));
         Xml button; button.attr["Size"] = sizeText(n->size);
         button.attr["Texture"] = x.get("ButtonTexture", "CheckBox.dds");
-        n->displayButton = embedded(n, button, "Image");
+        n->displayButton = embedded(n, button, native ? "Button" : "Image");
         Xml check; check.attr["Size"] = x.get("CheckSize", "32,32");
         check.attr["Offset"] = x.get("CheckOffset", "0,0");
         check.attr["TextureOffset"] = x.get("CheckTextureOffset", "0,0");
@@ -39,7 +44,7 @@ void UI::composite(Node *n) {
         label.attr["Anchor"] = checkbox ? x.get("TextAnchor", "L,C") : "L,C";
         label.attr["AnchorSide"] = checkbox ? x.get("TextAnchorSide", "O,I") : "I,I";
         label.attr["Offset"] = x.get("TextOffset", "0,0");
-        n->caption = embedded(n, label, "Label");
+        n->caption = embedded(n, label, native && checkbox ? "TextButton" : "Label");
         for (int i = 0; i < 4; ++i) n->caption->palette[i] = n->palette[i];
         if (n->type == "EditBox") {
             Xml caret; caret.attr["Size"] = sizeText(Vec(1, n->size.y)); caret.attr["Hidden"] = "1";
@@ -123,6 +128,8 @@ void UI::calculateScroll(Node *n) {
     }
     extent(n->internal, n->vertical, content);
     bool overflow = content > viewport;
+    n->scrollRatio = content > 0 ? (float)(viewport / content) : 0;
+    n->scrollRatioKnown = content > 0;
     Node *chrome[] = {n->up, n->down, n->bar};
     for (int i = 0; i < 3; ++i) if (chrome[i]) {
         if (n->autoScrollBar) chrome[i]->hidden = !overflow;

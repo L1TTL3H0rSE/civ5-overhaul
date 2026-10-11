@@ -504,6 +504,23 @@ Bytes Vfs::read(const std::string &path) {
     return data;
 }
 std::string Vfs::resolve(const std::string &request) {
+    if (profile["m2"].boolean() && request.size() >= 3 && request[1] == ':') {
+        std::string normalized = lower(request); std::replace(normalized.begin(), normalized.end(), '\\', '/');
+        std::string cache = "absolute:" + normalized;
+        if (resolved.count(cache)) return resolved[cache];
+        std::string found;
+        const J &sources = profile["source_hashes"];
+        for (auto i = sources.o.begin(); i != sources.o.end(); ++i) {
+            if (i->first.find("::") != std::string::npos) continue;
+            std::string candidate = lower(physical(i->first)); std::replace(candidate.begin(), candidate.end(), '\\', '/');
+            if (candidate != normalized) continue;
+            require(found.empty(), "CL-C4G-MOD-REGISTRY: ambiguous physical source identity"); found = i->first;
+        }
+        require(!found.empty(), "CL-C4G-MOD-REGISTRY: evaluated path outside the declared source envelope: " + request);
+        J selected = J::object(); selected["request"] = request; selected["path"] = found;
+        selected["sha256"] = hash(read(found)); selected["selection"] = "C4-LOAD-05 exact evaluated source; no basename winner selected";
+        selections.add(selected); resolved[cache] = found; return found;
+    }
     if (profile.type != J::Null) {
         std::string key = basename(request);
         for (size_t i = 0; i < profile["source_conflicts"].a.size(); ++i)

@@ -83,6 +83,11 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     report["layers"]["grid"]=camera["grid"].boolean() ? terrainDraws : 0;
     require(visibleTerrain==terrainPlots+outsideTerrain+report["terrain_failures"].a.size(),"terrain coverage accounting");
     const J &sv=((LuaHost *)ui.hooks)->providerState["sv"];
+    const J &providers = ((LuaHost *)ui.hooks)->providerState;
+    report["native_render_requests"] = providers["render_requests"];
+    report["native_highlight_styles"] = providers["hex_highlights"];
+    if (providers["render_requests"].a.size() || providers["hex_highlights"].o.size())
+        report["gaps"].add("CL-C4G-WORLD-C6: native requests retained; projection/fog application policy not qualified, no successful empty draw");
     report["view_options"]=sv;report["layer_coverage"]=J::object();report["layer_failures"]=J::array();
     J featureRows=db.query("SELECT ID,Type,NaturalWonder,PseudoNaturalWonder FROM Features ORDER BY ID");
     std::map<int,J> features;std::set<int> validWonders;

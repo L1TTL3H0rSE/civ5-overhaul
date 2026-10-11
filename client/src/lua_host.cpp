@@ -1,4 +1,5 @@
 #include "lua_host.h"
+#include "m2_surface.h"
 namespace c3 {
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
@@ -39,6 +40,7 @@ LuaHost::LuaHost(UI &u)
     effects["create_attempts"] = 0;
     effects["pregame_loads"] = J::array();
     effects["unknown_global_reads"] = J::array();
+    nativeRuntime();
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
@@ -162,7 +164,16 @@ void LuaHost::proxy(lua_State *L, const char *lib) {
     lua_getglobal(state, lib);
     if (L != state)
         lua_xmove(state, L, 1);
-    if (std::string(lib) == "os") {
+    if (nativeEnabled() && std::string(lib) != "debug") {
+        lua_newtable(L);
+        const J &entries = nativeSurface()["entries"];
+        for (auto i = entries.o.begin(); i != entries.o.end(); ++i) if (i->second["receiver_or_namespace"].str() == lib) {
+            std::string key = i->second["name"].str(); lua_getfield(L, -2, key.c_str()); lua_setfield(L, -2, key.c_str());
+        }
+        const char *constants[] = {"pi", "huge"};
+        if (std::string(lib) == "math") for (int i = 0; i < 2; ++i) { lua_getfield(L, -2, constants[i]); lua_setfield(L, -2, constants[i]); }
+        lua_remove(L, -2);
+    } else if (std::string(lib) == "os") {
         lua_newtable(L);
         const char *keys[] = {"clock", "date", "difftime", "time", "tmpname"};
         for (int i = 0; i < 5; ++i) {
@@ -191,6 +202,10 @@ void LuaHost::control(lua_State *L, Node *n) {
     lua_newtable(L);
     lua_pushlightuserdata(L, n);
     lua_setfield(L, -2, "__node");
+    if (nativeEnabled()) {
+        if (!services.count("ControlHandle.__eq")) { closure(L, NULL, "ControlHandle.__eq"); services["ControlHandle.__eq"] = luaL_ref(L, LUA_REGISTRYINDEX); }
+        lua_rawgeti(L, LUA_REGISTRYINDEX, services["ControlHandle.__eq"]); lua_setfield(L, -2, "__eq");
+    }
     closure(L, n, "control", controlIndex);
     lua_setfield(L, -2, "__index");
     lua_pushboolean(L, 0);
@@ -212,6 +227,10 @@ int LuaHost::controlIndex(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     const char *key = luaL_checkstring(L, 2);
+    if (h->nativeEnabled() && strcmp(key, "CData") == 0) {
+        if (n && n->alive) lua_pushlightuserdata(L, n); else lua_pushnil(L); return 1;
+    }
+    if (h->nativeEnabled() && nativeControlEntry(n, key).type == J::Null) { lua_pushnil(L); return 1; }
     h->closure(L, n, std::string("Control.") + key);
     return 1;
 }
@@ -231,6 +250,7 @@ int LuaHost::providerIndex(lua_State *L) {
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
                  ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
                  (h->providerState.has("sv") && svProvider(name));
+    if (h->nativeEnabled()) known = nativeEntry(table == "TTManager" ? "ToolTipManager." + std::string(key) : name).type != J::Null || known;
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -259,6 +279,24 @@ int LuaHost::eventIndex(lua_State *L) {
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     std::string prefix = lua_tostring(L, lua_upvalueindex(3));
     std::string name = prefix + "." + luaL_checkstring(L, 2);
+    if (h->nativeEnabled() && prefix == "GameEvents") {
+        lua_newtable(L); const J &methods = nativeEntry("GameEvents.*")["operations"];
+        for (size_t i = 0; i < methods.a.size(); ++i) if (methods[i].str().substr(0, 2) != "__") {
+            h->closure(L, n, name + "." + methods[i].str()); lua_setfield(L, -2, methods[i].str().c_str());
+        }
+        lua_newtable(L); h->closure(L, n, name + ".__call"); lua_setfield(L, -2, "__call"); lua_setmetatable(L, -2);
+        lua_pushvalue(L, -1); lua_setfield(L, 1, lua_tostring(L, 2)); return 1;
+    }
+    if (h->nativeEnabled() && prefix == "Events") {
+        if (nativeEntry(name).type == J::Null) { lua_pushnil(L); return 1; }
+        lua_newtable(L);
+        const J &methods = nativeEntry(name)["operations"];
+        for (size_t i = 0; i < methods.a.size(); ++i) if (methods[i].str() != "__call") {
+            h->closure(L, n, name + "." + methods[i].str()); lua_setfield(L, -2, methods[i].str().c_str());
+        }
+        lua_newtable(L); h->closure(L, n, name + ".__call"); lua_setfield(L, -2, "__call"); lua_setmetatable(L, -2);
+        lua_pushvalue(L, -1); lua_setfield(L, 1, lua_tostring(L, 2)); return 1;
+    }
     lua_newtable(L);
     const char *methods[] = {"Add", "Remove", "Call", "Count", "RemoveAll", "CallImmediate"};
     for (int i = 0; i < 6; ++i) {
@@ -371,6 +409,12 @@ void LuaHost::environment(Node *n) {
         closure(L, n, events[i], eventIndex);
         lua_setfield(L, -2, "__index");
         lua_setmetatable(L, -2);
+        if (i == 0 && nativeEnabled()) {
+            const J &entries = nativeSurface()["entries"];
+            for (auto e = entries.o.begin(); e != entries.o.end(); ++e) if (e->second["receiver_or_namespace"].str() == "Events") {
+                lua_getfield(L, -1, e->second["name"].str().c_str()); lua_pop(L, 1);
+            }
+        }
         lua_setfield(L, -2, events[i]);
     }
     closure(L, n, "include");
@@ -391,6 +435,7 @@ void LuaHost::environment(Node *n) {
     }
     const char *audio[] = {"GetVolumeKnobIDFromName", "GetVolumeKnobValue"};
     for (int i = 0; i < 2; ++i) { closure(L, n, audio[i]); lua_setfield(L, -2, audio[i]); }
+    nativeEnvironment(L, n);
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -441,6 +486,9 @@ J LuaHost::evaluate(Node *n, const std::string &source) {
 }
 void LuaHost::initialize(Node *n) {
     environment(n);
+    J init = J::object(); init["context"] = n->instance; init["source"] = n->luaSource;
+    init["environment_ref"] = contexts[n].environment; init["sequence"] = nativeEnabled() ? sequence++ : sequence;
+    m2Trace(*this, "initialization enter", init);
     if (!n->luaSource.empty()) {
         Bytes bytes = ui.vfs.read(n->luaSource);
         J r = J::object();
@@ -457,6 +505,8 @@ void LuaHost::initialize(Node *n) {
         r["failure_stage"] = completed ? J() : lastFailure["stage"];
         executed.add(r);
     }
+    init["completed"] = !n->luaFailed; init["sequence"] = nativeEnabled() ? sequence++ : sequence;
+    m2Trace(*this, "initialization exit", init);
 }
 J LuaHost::invoke(Node *n, int ref, const J &args) {
     J trace = J::object(); trace["api"] = "Lua.callback"; trace["context"] = n->instance;
@@ -500,6 +550,11 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     return result;
 }
 void LuaHost::cleanup(Node *n) {
+    if (nativeEnabled() && n->isContext()) {
+        J row = J::object(); row["context"] = n->instance; row["sequence"] = sequence++;
+        row["shutdown_handler_registered"] = n->handlers.count("shutdown") != 0;
+        row["failed_source"] = n->luaFailed; m2Trace(*this, "context teardown", row);
+    }
     for (std::map<std::string, int>::iterator i = n->handlers.begin(); i != n->handlers.end(); ++i)
         luaL_unref(state, LUA_REGISTRYINDEX, i->second);
     n->handlers.clear();
@@ -600,10 +655,12 @@ void LuaHost::dispatchEvent(const std::string &name, const J &args) {
         size_t index = calls.a.size();
         invoke(current.node, current.ref, args);
         calls[index]["event"] = name;
-        require(calls[index]["completed"].boolean(), "event callback failed: " + calls[index]["diagnostic"].str());
+        m2Trace(*this, "native-event callback", calls[index]);
+        if (!(nativeEnabled() && name.substr(0, 7) == "Events."))
+            require(calls[index]["completed"].boolean(), "event callback failed: " + calls[index]["diagnostic"].str());
     }
 }
-void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first) {
+void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first, Node *local) {
     int arguments = lua_gettop(L) - first + 1;
     J trace = J::object(); trace["event"] = name; trace["stage"] = "synchronous LuaEvents";
     trace["sequence"] = sequence++; trace["args"] = J::array();
@@ -611,7 +668,7 @@ void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first)
     effects["events"].add(trace);
     std::map<Node *, std::vector<Subscription>> lists;
     const std::vector<Subscription> &all = subscribers[name];
-    for (size_t i = 0; i < all.size(); ++i) lists[all[i].node].push_back(all[i]);
+    for (size_t i = 0; i < all.size(); ++i) if (!local || all[i].node == local) lists[all[i].node].push_back(all[i]);
     for (std::map<Node *, std::vector<Subscription>>::const_iterator list = lists.begin(); list != lists.end(); ++list) {
         const std::vector<Subscription> &entries = list->second;
         for (size_t i = 0; i < entries.size(); ++i) {
@@ -638,8 +695,21 @@ void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first)
 void LuaHost::pump() {
     std::vector<PendingEvent> batch;
     batch.swap(pending);
-    for (size_t i = 0; i < batch.size(); ++i)
+    for (size_t i = 0; i < batch.size(); ++i) {
+        if (batch[i].request.type != J::Null) {
+            try { consumeNativeEvent(batch[i]); }
+            catch (const std::exception &e) {
+                if (!nativeEnabled()) throw;
+                Node *source = NULL;
+                for (auto c = contexts.begin(); c != contexts.end(); ++c) if (c->first->instance == batch[i].request["context"].str()) { source = c->first; break; }
+                ui.issue(batch[i].name, e.what(), source); continue;
+            }
+        }
+        if (batch[i].name == "Events.AudioPlay2DSound" && batch[i].request.type != J::Null) {
+            ui.issue(batch[i].name, "native-to-Lua AudioPlay2DSound delivery is rejected"); continue;
+        }
         dispatchEvent(batch[i].name, batch[i].args);
+    }
 }
 int LuaHost::call(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
@@ -689,6 +759,35 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    if (nativeEnabled() && name.substr(0, 8) == "Control.") {
+        const J &entry = nativeControlEntry(n, name.substr(8));
+        require(entry.type != J::Null, "control receiver does not expose " + name);
+        const J &count = entry["arity"]["actual_stack_exact"];
+        int lastArgument = 0;
+        for (size_t i = 0; i < entry["arguments"].a.size(); ++i) lastArgument = std::max(lastArgument, (int)entry["arguments"][i]["stack_position"].num());
+        // Contradictory text/tooltip counts retain their qualified area rules, recorded in c4h-open-questions.
+        if (count.num() > 0 && lastArgument <= count.num() && (lua_gettop(L) != count.num() || luaControl(L, 1) != n)) {
+            ui.issue(name, "native exact-stack/null receiver diagnostic; operation not invoked", n); return 0;
+        }
+    }
+    int runtime = nativeRuntimeCall(L, n, name);
+    if (runtime >= 0) return runtime;
+    int signal = nativeEventCall(L, n, name);
+    if (signal >= 0) return signal;
+    int handle = nativeHandleCall(L, n, name);
+    if (handle >= 0) return handle;
+    int nativeUI = nativeUICall(L, n, name);
+    if (nativeUI >= 0) return nativeUI;
+    int settings = nativeSettingsCall(L, name);
+    if (settings >= 0) return settings;
+    int session = nativeSessionCall(L, name);
+    if (session >= 0) return session;
+    int render = nativeRenderCall(L, n, name);
+    if (render >= 0) return render;
+    int yield = nativeYieldCall(L, n, name);
+    if (yield >= 0) return yield;
+    int application = nativeApplicationCall(L, n, name);
+    if (application >= 0) return application;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);
@@ -697,6 +796,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (loaded >= 0) return loaded;
     int environmental = environmentCall(L, name);
     if (environmental >= 0) return environmental;
+    int unicode = unicodeCall(L, name);
+    if (unicode >= 0) return unicode;
     int localized = localeCall(L, name);
     if (localized >= 0) return localized;
     int audio = audioCall(L, name);
@@ -937,12 +1038,12 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             n->callbacks[slot] = luaL_ref(L, LUA_REGISTRYINDEX);
             return 0;
         }
-        if (method == "SetShowHideHandler" || method == "SetInputHandler" || method == "SetUpdate" ||
+        if (method == "SetShowHideHandler" || method == "SetInputHandler" || method == "SetUpdate" || method == "SetPostInit" ||
             method == "SetShutdown" || method == "SetShutdownHandler" || method == "ClearUpdate") {
             std::string slot = method == "SetShowHideHandler"                     ? "show"
                                : method == "SetInputHandler"                      ? "input"
                                : method == "SetUpdate" || method == "ClearUpdate" ? "update"
-                                                                                  : "shutdown";
+                               : method == "SetPostInit"                         ? "postinit" : "shutdown";
             if (n->handlers.count(slot)) {
                 luaL_unref(L, LUA_REGISTRYINDEX, n->handlers[slot]);
                 n->handlers.erase(slot);
@@ -975,6 +1076,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             control(L, child);
             return 1;
         }
+        if (nativeEnabled()) throw std::runtime_error("MEASURE-C4G-HANDLES / " + nativeControlEntry(n, method)["rule_id"].str() + ": concrete receiver operation unavailable: " + nativeControlType(n) + "." + method);
         throw std::runtime_error("UNKNOWN/unsupported control method " + method);
     }
     if (name == "Locale.ConvertTextKey" || name == "Locale.Lookup") {
@@ -1007,6 +1109,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     }
     if (name.substr(0, 7) == "Events." || name.substr(0, 10) == "LuaEvents." ||
         name.substr(0, 11) == "GameEvents.") {
+        require(!nativeEnabled() || name.substr(0, 11) != "GameEvents.",
+            "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement");
         size_t split = name.find_last_of('.');
         std::string event = name.substr(0, split), method = name.substr(split + 1);
         bool luaEvent = name.substr(0, 10) == "LuaEvents.";
@@ -1073,6 +1177,11 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     }
     if (name.substr(0, 5) == "Game." || name.substr(0, 8) == "Players." || name.substr(0, 4) == "Map.")
         throw std::runtime_error("ABSENT GAMECORE: M3 must supply " + name);
+    if (nativeEnabled()) {
+        const J &entry = nativeEntry(name);
+        if (entry.type != J::Null) throw std::runtime_error(entry["provider_dependency"].str("MEASURE-C4G-BINDING") +
+            ": provider unavailable for " + name + " (" + entry["rule_id"].str() + ")");
+    }
     throw std::runtime_error("UNKNOWN external provider; no contract default for " + name);
 }
 } // namespace c3

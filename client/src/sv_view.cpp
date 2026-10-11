@@ -2,12 +2,13 @@
 namespace c3 {
 static const char *globals[] = {"ToggleStrategicView", "SetStrategicViewIconSetting",
     "StrategicViewShowFeatures", "StrategicViewShowFogOfWar", "SetStrategicViewOverlay",
-    "MouseOverStrategicViewResource", "ProcessStrategicViewMouseClick"};
+    "MouseOverStrategicViewResource", "ProcessStrategicViewMouseClick", "SetGameViewRenderType"};
 void svInitialize(LuaHost &lua) {
     lua.providerState["sv"] = parseJson("{\"icons\":{\"units\":true,\"resources\":true,\"improvements\":true,\"split\":true},"
         "\"features\":true,\"fog_drawing\":true,\"overlay\":1}");
     lua.providerState["loaded_state"]["game_view_present"] = true;
     lua.providerState["loaded_state"]["render_mode"] = 1;
+    lua.providerState["loaded_state"]["native_overlay_mode"] = 0;
 }
 bool LuaHost::svProvider(const std::string &name) {
     for (int i = 0; i < sizeof(globals)/sizeof(*globals); ++i) if (name == globals[i]) return true;
@@ -49,13 +50,15 @@ int LuaHost::svCall(lua_State *L, Node *n, const std::string &name) {
         const J &hit=sv[resourceHit ? "resource_hit" : "click_consumed"];
         require(hit.type==J::Bool,"MEASURE-C6-PICK: native hit/click result unavailable");push(L,hit);return 1;
     }
-    if (name == "ToggleStrategicView") {
+    if (name == "ToggleStrategicView" || name == "SetGameViewRenderType") {
         if (!view["game_view_present"].boolean()) return 0;
-        int mode = view["render_mode"].num() == 2 ? 1 : 2;
+        int oldMode = (int)view["render_mode"].num();
+        int mode = name == "ToggleStrategicView" ? (oldMode == 2 ? 1 : 2) : (int)lua_tointeger(L, 1);
         sv["requested_mode"] = mode;
         view["render_mode"] = mode;
         PendingEvent changed; changed.name = "Events.GameViewTypeChanged";
         changed.args = J::array(); changed.args.add(mode); pending.push_back(changed);
+        if (nativeEnabled()) pending.back().args.add(oldMode);
         // The second flag's native producer is UNKNOWN: emit only explicitly supplied state.
         if (sv.has("show_city_banners")) svViewEvent(*this, mode == 2, sv["show_city_banners"].boolean());
         else ui.issue(name, "MEASURE-C6-EVENTS: second strategic flag producer unavailable", n);
@@ -69,7 +72,10 @@ int LuaHost::svCall(lua_State *L, Node *n, const std::string &name) {
         }
     } else if (name == "SetStrategicViewOverlay") {
         int index = (int)lua_tointeger(L, 1);
-        if (index >= 1 && index <= 9) sv["overlay"] = index;
+        if (index >= 1 && index <= 9) {
+            const int modes[] = {0,2,9,3,4,5,6,8,7};
+            sv["overlay"] = index; view["native_overlay_mode"] = modes[index-1];
+        }
     } else sv[name == "StrategicViewShowFeatures" ? "features" : "fog_drawing"] = lua_toboolean(L, 1) != 0;
     return 0;
 }

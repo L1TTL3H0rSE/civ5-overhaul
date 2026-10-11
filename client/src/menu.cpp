@@ -199,6 +199,7 @@ int LuaHost::menu(lua_State *L, Node *n, const std::string &name) {
         calls.a.back()["diagnostic"] = J();
         try { db->query("SELECT Name, Value FROM SimpleValues LIMIT 0"); }
         catch (const std::exception &error) { calls.a.back()["diagnostic"] = error.what(); delete db; return 0; }
+        if (nativeEnabled()) { pushStore(L, n, db); return 1; }
         int id = (int)stores.size(); stores.push_back(db);
         *(int *)lua_newuserdata(L, sizeof(int)) = id;
         lua_newtable(L); lua_pushboolean(L, 1); lua_setfield(L, -2, "__store");

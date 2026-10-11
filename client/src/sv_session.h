@@ -20,11 +20,12 @@ class SvSession {
     J copied(const char *json);
     static void progress(void *user, const char *json);
     void drain();
+    void answerPending();
   public:
     J report, plots, legal;
     SvSession();
     ~SvSession();
-    void start(civ5core_handle core, LuaHost &host, const J &profile);
+    void start(civ5core_handle core, LuaHost &host, const J &profile, bool commandExperiment = false);
     void refresh();
     void verifyReadOnly();
     // Explicit intent identity; native C4 head-selection coherence still needs the CL4 bridge.

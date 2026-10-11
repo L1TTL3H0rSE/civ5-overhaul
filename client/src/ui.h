@@ -51,6 +51,12 @@ struct Node {
     Xml xml, grid;
     Node *parent;
     Node *owner;
+    bool ownedByParent, modal, focused, trackingRight, trackingMiddle;
+    double externalTextureHandle;
+    std::string mask, editSnapshot;
+    Vec lineStart, lineEnd;
+    float lineWidth, scrollRatio;
+    bool scrollRatioKnown;
     std::vector<Node *> children;
     std::vector<Node *> chrome;
     std::vector<Node *> hideOnHover;
@@ -67,6 +73,8 @@ struct Node {
     Vec textureExtent, normalizedExtent, normalizedOrigin;
     bool textureNormalized;
     float animationProgress;
+    Vec animationBegin, animationEnd, animationScroll;
+    float animationApplied;
     float animationPause, animationStartPause, animationSpeed, alphaStart, alphaEnd;
     bool animationReady, animationStopped, animationReverse;
     std::string animationCycle;
@@ -132,6 +140,7 @@ class UI {
     Vec screen;
     double scale;
     Node *root;
+    Node *focus;
     Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget;
     std::map<std::string, Node *> tooltipTypes;
     J tooltipRefresh;
@@ -144,6 +153,7 @@ class UI {
     std::map<std::string, Xml> styles;
     std::vector<std::pair<Node *, unsigned>> popups;
     std::vector<Node *> retired, instanceRoots;
+    std::vector<Node *> modals, pendingModalRemoval;
     UI(Vfs &v, double physicalW = 3840, double physicalH = 2160, double s = 2, bool resources = true);
     ~UI();
     void issue(const std::string &api, const std::string &reason, Node *node = NULL);
@@ -170,11 +180,15 @@ class UI {
     void normalizeTexture(Node *node);
     void resetAnimation(Node *node, bool branch);
     void stepAnimation(Node *node, float delta);
+    void applyAnimation(Node *node, float interpolation);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);
     void layout(Node *node);
     void setText(Node *node, const std::string &text, bool localized = false);
+    Node *textControl(Node *node);
+    void setControlSize(Node *node, Vec size);
+    void setControlOffset(Node *node, Vec offset);
     std::string localize(const std::string &text, const J &args, Node *node = NULL);
     J inlineIcon(const std::string &name);
     Color inlineColor(const std::string &name);
@@ -195,5 +209,6 @@ class UI {
 J constants();
 J meterSubmission(const Node &node);
 Rect inlineGlyphQuad(const Glyph &glyph, int spacing, int mainBaseline, int iconBaseline, Vec pen);
+float animationInterpolation(const Node &node, float progress);
 void uiSelfTest();
 } // namespace c3

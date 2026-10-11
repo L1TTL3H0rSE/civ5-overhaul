@@ -232,11 +232,14 @@ Node::Node(const std::string &tag)
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
     percent = nextPercent = 0; percentAssigned = nextPercentAssigned = false;
+    ownedByParent = true; modal = focused = trackingRight = trackingMiddle = false;
+    externalTextureHandle = 0; lineWidth = 1; scrollRatio = 0; scrollRatioKnown = false;
     flipColumns = 1; flipLast = flipFrame = 0; flipSpeed = 30; flipRate = 0;
     hasShadow = explicitFlipFrame = false; shadowAlpha = .5;
     replay = J::object();
     textureNormalized = false; normalizedExtent = Vec(1, 1);
     animationProgress = 0;
+    animationApplied = 0;
     animationPause = animationStartPause = 0; animationSpeed = 1; alphaStart = 0; alphaEnd = 1;
     animationReady = false; animationStopped = true; animationReverse = false; animationCycle = "Once";
     if (tag == "GridButton")
@@ -264,6 +267,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
       tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
       tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
     animationEvents = J::array();
+    focus = NULL;
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -459,6 +463,10 @@ void UI::apply(Node *n, const Xml &source) {
         n->flipRate = n->flipLast > 0 ? n->flipSpeed/n->flipLast : 0;
         setFrame(n, 0);
     }
+    if (n->type == "SlideAnim") {
+        n->animationBegin = pair(x.get("Start", x.get("Begin", "0,0")), screen);
+        n->animationEnd = pair(x.get("End", "0,0"), screen);
+    }
     if (n->type == "RadioButton") n->radioGroup = x.get("RadioGroup");
     if (n->type == "ReplayMap") {
         n->replay["dirty"] = true;
@@ -637,6 +645,8 @@ void UI::calculate(Node *n) {
         n->size = n->run.size;
     } else if (n->button() && n->assigned)
         n->run = measure(vfs.font(n->font), n->text, n->wrap, n->truncate, n->leading, this, n->palette[0]);
+    if (n->type == "TextButton" && n->parent && n->parent->caption == n &&
+        (n->parent->type == "CheckBox" || n->parent->type == "RadioButton")) n->size = n->run.size;
     if ((n->type == "Label" || n->button()) && n->assigned && n->run.mixedFonts && (n->wrap > 0 || n->truncate > 0))
         issue("Text.inline_icon_alignment", "UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation", n);
     if (n->type == "Stack") {
@@ -661,6 +671,7 @@ void UI::calculate(Node *n) {
         if (n->text.empty()) { n->xml.attr["CursorPosition"] = "0"; n->xml.attr["SelectionPosition"] = "0"; }
     }
     if ((n->type == "CheckBox" || n->type == "RadioButton") && n->caption && n->assigned) setText(n->caption, n->text);
+    if (n->button() && n->caption && n->assigned) setText(n->caption, n->text);
 }
 // C2-LAYOUT-13/14: outside children keep the panel's unscrolled origin.
 bool scrollsWithParent(const Node *n) {
@@ -760,6 +771,7 @@ void UI::initialize(Node *n) {
 void UI::destroy(Node *n) {
     if (!n->alive)
         return;
+    if (focus == n) focus = NULL;
     if (!n->luaFailed && hooks && n->handlers.count("shutdown"))
         hooks->invoke(n, n->handlers["shutdown"], J::array());
     for (size_t i = 0; i < n->children.size(); ++i)
@@ -992,8 +1004,9 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
     Rect viewport(0, 0, screen.x, screen.y), primitiveClip = clip ? *clip : viewport;
     // C2-STYLE-12: grid/image first; GridButton caption follows ordinary children.
     items.push_back(DrawItem(n, primitiveClip, false, opacity));
-    bool text = n->assigned && (n->type == "Label" || n->button());
+    bool text = n->assigned && (n->type == "Label" || n->button()) && !(n->button() && n->caption);
     if (text && n->type != "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
+    if (n->button() && n->caption && n->type != "GridButton") collectDraw(n->caption, items, clip, opacity, popupPass, recordObservation);
     Rect panelClip;
     if (n->type == "ScrollPanel") {
         panelClip = clip ? intersect(*clip, n->rect) : n->rect;
@@ -1016,7 +1029,8 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
         } else if (n->type != "Stack" && child->noClip) next = NULL;
         collectDraw(child, items, next, opacity, popupPass, recordObservation);
     }
-    for (size_t i = 0; i < n->chrome.size(); ++i) collectDraw(n->chrome[i], items, clip, opacity, popupPass, recordObservation);
+    for (size_t i = 0; i < n->chrome.size(); ++i)
+        if (!(n->button() && n->type != "GridButton" && n->chrome[i] == n->caption)) collectDraw(n->chrome[i], items, clip, opacity, popupPass, recordObservation);
     if (text && n->type == "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
     if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
         collectDraw(popups[0].first, items, NULL, 1, true, recordObservation);
@@ -1039,6 +1053,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
         Color c = n->color;
         c.a *= opacity;
         try {
+            if (n->externalTextureHandle != 0) throw std::runtime_error("CL-C4G-WORLD-C6: external texture resource not installed in renderer");
             if (n->type == "Meter") n->renderObservation["meter_submission"] = meterSubmission(*n);
             if (n->type == "FlipAnim" && !n->explicitFlipFrame)
                 throw std::runtime_error("UNKNOWN MEASURE-C4C-FLIP: original animation phase; explicit frame geometry implemented");

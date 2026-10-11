@@ -25,6 +25,9 @@ Node *UI::loadM2Context(const std::string &instance, Node *parent, const Xml *de
             return n;
         }
         require(record != NULL, "M2 context outside declared source envelope: " + request);
+        contextLoads[index]["manifest_id"] = (*record)["id"];
+        contextLoads[index]["manifest_route"] = (*record)["route"];
+        contextLoads[index]["manifest_phase"] = (*record)["phase"];
         contextLoads[index]["xml_candidates"] = (*record)["xml"];
         contextLoads[index]["lua_candidates"] = (*record)["lua"];
         contextLoads[index]["source_hashes"] = (*record)["source_hashes"];

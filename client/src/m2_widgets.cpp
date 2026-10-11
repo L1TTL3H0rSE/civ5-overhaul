@@ -52,8 +52,8 @@ void UI::replayInput(Node *n, const std::string &method, const J &args) {
     J input = J::object(); input["integers"] = J::array(); input["color"] = J::array();
     for (int i = 0; i < 3; ++i) input["integers"].add(args[i]);
     for (int i = 3; i < 7; ++i) {
-        require(i >= args.a.size() || args[i].type == J::Number, "ReplayMap color component");
-        input["color"].add(i < args.a.size() ? args[i] : J(0));
+        require(i >= args.a.size() || args[i].type == J::Number || args[i].type == J::Null, "ReplayMap color component");
+        input["color"].add(i < args.a.size() && args[i].type != J::Null ? args[i] : J(0));
     }
     n->replay["last_input"] = input; n->replay["dirty"] = true;
     if (method == "SetMapSize") n->replay["default"] = input;
