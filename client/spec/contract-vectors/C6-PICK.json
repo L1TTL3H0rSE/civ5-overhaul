@@ -1,0 +1,2969 @@
+{
+  "schema": 1,
+  "family": "C6-PICK",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-PICK.centers-001",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          164.0,
+          690.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 0.5,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-002",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          161.0,
+          788.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-003",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          44.0,
+          792.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 2,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-004",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          552.5,
+          402.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 0.5,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-005",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          716.0,
+          212.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          4,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-006",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          1598.0,
+          -360.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 2,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          5,
+          5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-007",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          830.0,
+          690.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 0.5,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          6,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-008",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          1493.0,
+          788.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          7,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-009",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          -844.0,
+          792.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 2,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-010",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          330.5,
+          402.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 0.5,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-011",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          272.0,
+          212.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.centers-012",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "centers",
+        "screen": [
+          710.0,
+          -360.0
+        ],
+        "pan": [
+          800,
+          700
+        ],
+        "zoom": 2,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-001",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          793.999,
+          1088
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-002",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794.0,
+          1088
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-003",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794.001,
+          1088
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-004",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          682.999,
+          896
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-005",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683.0,
+          896
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-006",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683.001,
+          896
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-007",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          793.999,
+          704
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-008",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794.0,
+          704
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-009",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794.001,
+          704
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-010",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          682.999,
+          512
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-011",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683.0,
+          512
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-012",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683.001,
+          512
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-013",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794,
+          1024.0849375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-014",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794,
+          1024.0859375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-015",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794,
+          1024.0869375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-016",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683,
+          832.0849375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-017",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683,
+          832.0859375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-018",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683,
+          832.0869375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-019",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794,
+          640.0849375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-020",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794,
+          640.0859375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-021",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          794,
+          640.0869375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-022",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683,
+          448.0849375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-023",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683,
+          448.0859375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.ties-024",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "ties",
+        "screen": [
+          683,
+          448.0869375
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-001",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          628.0,
+          696.0
+        ],
+        "pan": [
+          0,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-002",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          -2924.0,
+          696.0
+        ],
+        "pan": [
+          1776,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-003",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          -1148.0,
+          696.0
+        ],
+        "pan": [
+          3552,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-004",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          628.0,
+          696.0
+        ],
+        "pan": [
+          -1776,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-005",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          2182.0,
+          696.0
+        ],
+        "pan": [
+          0,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          7,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-006",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          -1370.0,
+          696.0
+        ],
+        "pan": [
+          1776,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          7,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-007",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          2182.0,
+          696.0
+        ],
+        "pan": [
+          -1776,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          7,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-008",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          406.0,
+          696.0
+        ],
+        "pan": [
+          3552,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          7,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-009",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          1072.0,
+          696.0
+        ],
+        "pan": [
+          0,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-010",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          -2480.0,
+          696.0
+        ],
+        "pan": [
+          1776,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-011",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          1516.0,
+          696.0
+        ],
+        "pan": [
+          -3552,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          4,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.seams-012",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "seams",
+        "screen": [
+          -38.0,
+          696.0
+        ],
+        "pan": [
+          5328,
+          600
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          5,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-001",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          -316.0,
+          1280.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-002",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          -94.0,
+          896.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-003",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          1904.0,
+          1280.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-004",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          2237.0,
+          704.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-005",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          239.0,
+          1472.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-006",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          794.0,
+          1664.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-007",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          128.0,
+          128.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-008",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          1127.0,
+          -64.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-009",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          -316.0,
+          -256.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-010",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          2459.0,
+          1472.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": false,
+        "plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-011",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          128.0,
+          1280.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": false
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.outside-012",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PICK",
+        "UI-C6E-PICK-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1000,
+          800
+        ],
+        "scale": 1,
+        "group": "outside",
+        "screen": [
+          1793.0,
+          320.0
+        ],
+        "pan": [
+          500,
+          400
+        ],
+        "zoom": 1,
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "grid": true
+      },
+      "expected": {
+        "accepted": true,
+        "plot": [
+          7,
+          5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK.input-boundary-001",
+      "rules": [
+        "C6-PICK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-CAMERA explicit state; C5 input ownership"
+      ],
+      "assets": [
+        "repository/client/spec/contracts/C6-CAMERA.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "input-boundary",
+        "camera_qualified": true,
+        "input_owner": "map",
+        "plot_visible": true
+      },
+      "expected": {
+        "map_action_candidate": true,
+        "hidden_contents_available": "separate qualified provider"
+      }
+    },
+    {
+      "id": "C6-PICK.input-boundary-002",
+      "rules": [
+        "C6-PICK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-CAMERA explicit state; C5 input ownership"
+      ],
+      "assets": [
+        "repository/client/spec/contracts/C6-CAMERA.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "input-boundary",
+        "camera_qualified": true,
+        "input_owner": "HUD",
+        "plot_visible": true
+      },
+      "expected": {
+        "map_action_candidate": false,
+        "hidden_contents_available": "separate qualified provider"
+      }
+    },
+    {
+      "id": "C6-PICK.input-boundary-003",
+      "rules": [
+        "C6-PICK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-CAMERA explicit state; C5 input ownership"
+      ],
+      "assets": [
+        "repository/client/spec/contracts/C6-CAMERA.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "input-boundary",
+        "camera_qualified": false,
+        "input_owner": "map",
+        "plot_visible": true
+      },
+      "expected": {
+        "map_action_candidate": false,
+        "hidden_contents_available": "separate qualified provider"
+      }
+    },
+    {
+      "id": "C6-PICK.input-boundary-004",
+      "rules": [
+        "C6-PICK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-CAMERA explicit state; C5 input ownership"
+      ],
+      "assets": [
+        "repository/client/spec/contracts/C6-CAMERA.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "input-boundary",
+        "camera_qualified": true,
+        "input_owner": "map",
+        "plot_visible": false
+      },
+      "expected": {
+        "map_action_candidate": true,
+        "hidden_contents_available": false
+      }
+    }
+  ]
+}

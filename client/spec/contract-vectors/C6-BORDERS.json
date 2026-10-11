@@ -1,0 +1,7996 @@
+{
+  "schema": 1,
+  "family": "C6-BORDERS",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-BORDERS.mask-001",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 0,
+        "draw": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-001",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 0,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [],
+        "corners": [],
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-002",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 1,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-002",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 1,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0
+        ],
+        "corners": [
+          2,
+          5
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-003",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 2,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-003",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 2,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1
+        ],
+        "corners": [
+          1
+        ],
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-004",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 3,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-004",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 3,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1
+        ],
+        "corners": [
+          5
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-005",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 4,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-005",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 4,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2
+        ],
+        "corners": [
+          3
+        ],
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-006",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 5,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-006",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 5,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2
+        ],
+        "corners": [
+          2,
+          3,
+          5
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-007",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 6,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-007",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 6,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2
+        ],
+        "corners": [
+          1
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-008",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          3,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 7,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-008",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 7,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2
+        ],
+        "corners": [
+          5
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-009",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 8,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-009",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 8,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          3
+        ],
+        "corners": [],
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-010",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 9,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-010",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 9,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          3
+        ],
+        "corners": [
+          2,
+          5
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-011",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 10,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-011",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 10,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          3
+        ],
+        "corners": [
+          1
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-012",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 11,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-012",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 11,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          3
+        ],
+        "corners": [
+          5
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-013",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 12,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-013",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 12,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          3
+        ],
+        "corners": [
+          3
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-014",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 13,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-014",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 13,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          3
+        ],
+        "corners": [
+          2,
+          3,
+          5
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-015",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 14,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-015",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 14,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          3
+        ],
+        "corners": [
+          1
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-016",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          null,
+          3,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 15,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-016",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 15,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "corners": [
+          5
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-017",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 16,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-017",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 16,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          4
+        ],
+        "corners": [
+          4
+        ],
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-018",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 17,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-018",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 17,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          4
+        ],
+        "corners": [
+          2,
+          4,
+          5
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-019",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 18,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-019",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 18,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          4
+        ],
+        "corners": [
+          1,
+          4
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-020",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 19,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-020",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 19,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          4
+        ],
+        "corners": [
+          4,
+          5
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-021",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 20,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-021",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 20,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          4
+        ],
+        "corners": [
+          3,
+          4
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-022",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 21,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-022",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 21,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          4
+        ],
+        "corners": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "triangles": 14
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-023",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 22,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-023",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 22,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          4
+        ],
+        "corners": [
+          1,
+          4
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-024",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          3,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 23,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-024",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 23,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "corners": [
+          4,
+          5
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-025",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 24,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-025",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 24,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          3,
+          4
+        ],
+        "corners": [
+          4
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-026",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 25,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-026",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 25,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          3,
+          4
+        ],
+        "corners": [
+          2,
+          4,
+          5
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-027",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 26,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-027",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 26,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          3,
+          4
+        ],
+        "corners": [
+          1,
+          4
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-028",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 27,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-028",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 27,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "corners": [
+          4,
+          5
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-029",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 28,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-029",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 28,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          3,
+          4
+        ],
+        "corners": [
+          3,
+          4
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-030",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 29,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-030",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 29,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "corners": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "triangles": 16
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-031",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 30,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-031",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 30,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "corners": [
+          1,
+          4
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-032",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          null,
+          7,
+          3
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 31,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-032",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 31,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "corners": [
+          4,
+          5
+        ],
+        "triangles": 14
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-033",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 32,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-033",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 32,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          5
+        ],
+        "corners": [
+          0
+        ],
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-034",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 33,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-034",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 33,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          5
+        ],
+        "corners": [
+          2
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-035",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 34,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-035",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 34,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-036",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 35,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-036",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 35,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          5
+        ],
+        "corners": [],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-037",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 36,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-037",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 36,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          5
+        ],
+        "corners": [
+          0,
+          3
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-038",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 37,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-038",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 37,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          5
+        ],
+        "corners": [
+          2,
+          3
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-039",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 38,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-039",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 38,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-040",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          3,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 39,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-040",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 39,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "corners": [],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-041",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 40,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-041",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 40,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          3,
+          5
+        ],
+        "corners": [
+          0
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-042",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 41,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-042",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 41,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          3,
+          5
+        ],
+        "corners": [
+          2
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-043",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 42,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-043",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 42,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          3,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-044",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 43,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-044",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 43,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "corners": [],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-045",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 44,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-045",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 44,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          3,
+          5
+        ],
+        "corners": [
+          0,
+          3
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-046",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 45,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-046",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 45,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "corners": [
+          2,
+          3
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-047",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 46,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-047",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 46,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-048",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          null,
+          3,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 47,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-048",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 47,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "corners": [],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-049",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 48,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-049",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 48,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          4,
+          5
+        ],
+        "corners": [
+          0
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-050",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 49,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-050",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 49,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          4,
+          5
+        ],
+        "corners": [
+          2
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-051",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 50,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-051",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 50,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          4,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-052",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 51,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-052",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 51,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "corners": [],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-053",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 52,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-053",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 52,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          4,
+          5
+        ],
+        "corners": [
+          0,
+          3
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-054",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 53,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-054",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 53,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "corners": [
+          2,
+          3
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-055",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 54,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-055",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 54,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-056",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          3,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 55,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-056",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 55,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "corners": [],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-057",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          3,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 56,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-057",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 56,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          3,
+          4,
+          5
+        ],
+        "corners": [
+          0
+        ],
+        "triangles": 8
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-058",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          3,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 57,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-058",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 57,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "corners": [
+          2
+        ],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-059",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          3,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 58,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-059",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 58,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-060",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          3,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 59,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-060",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 59,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "corners": [],
+        "triangles": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-061",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          3,
+          7,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 60,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-061",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 60,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "corners": [
+          0,
+          3
+        ],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-062",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          3,
+          7,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 61,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-062",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 61,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "corners": [
+          2,
+          3
+        ],
+        "triangles": 14
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-063",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          3,
+          null,
+          7,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 62,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-063",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 62,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "corners": [
+          0,
+          1
+        ],
+        "triangles": 14
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-064",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "owner": 3,
+        "neighbor_owners_bits_1_to_32": [
+          7,
+          null,
+          7,
+          null,
+          7,
+          null
+        ],
+        "all_neighbors_qualified": true
+      },
+      "expected": {
+        "mask": 63,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-064",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 63,
+        "x": 2,
+        "map_width": 8,
+        "unexplored": false
+      },
+      "expected": {
+        "strips": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "corners": [],
+        "triangles": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-065",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 1,
+        "x": 0,
+        "map_width": 8,
+        "unexplored": true
+      },
+      "expected": {
+        "strips": [
+          0
+        ],
+        "corners": [
+          2
+        ],
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-066",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 2,
+        "x": 7,
+        "map_width": 8,
+        "unexplored": true
+      },
+      "expected": {
+        "strips": [
+          1
+        ],
+        "corners": [],
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-067",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 4,
+        "x": 7,
+        "map_width": 8,
+        "unexplored": true
+      },
+      "expected": {
+        "strips": [
+          2
+        ],
+        "corners": [],
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-068",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 16,
+        "x": 0,
+        "map_width": 8,
+        "unexplored": true
+      },
+      "expected": {
+        "strips": [
+          4
+        ],
+        "corners": [],
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-069",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 32,
+        "x": 7,
+        "map_width": 8,
+        "unexplored": true
+      },
+      "expected": {
+        "strips": [
+          5
+        ],
+        "corners": [],
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.pieces-070",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "pieces",
+        "mask": 33,
+        "x": 0,
+        "map_width": 8,
+        "unexplored": true
+      },
+      "expected": {
+        "strips": [
+          0,
+          5
+        ],
+        "corners": [
+          2
+        ],
+        "triangles": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-065",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          0,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          null,
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          null,
+          null,
+          null
+        ],
+        "mask": 57,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-066",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          0,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          null,
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          null
+        ],
+        "mask": 33,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-067",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          0,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          null,
+          [
+            0,
+            0
+          ]
+        ],
+        "mask": 16,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-068",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          0,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "mask": 0,
+        "draw": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-069",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          0,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          null,
+          null,
+          null,
+          [
+            0,
+            4
+          ]
+        ],
+        "mask": 28,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-070",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          0,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          null,
+          null,
+          [
+            7,
+            5
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "mask": 12,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-071",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          7,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          null,
+          null,
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          null
+        ],
+        "mask": 35,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-072",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          7,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          null,
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          null
+        ],
+        "mask": 33,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-073",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          7,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          null,
+          null,
+          null,
+          [
+            7,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "mask": 7,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-074",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          7,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "mask": 0,
+        "draw": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-075",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          7,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          null,
+          null,
+          null,
+          null,
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "mask": 15,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.mask-076",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-HEX-NEIGHBORS",
+        "UI-C6E-OWNER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mask",
+        "plot": [
+          7,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ],
+        "owner": 3,
+        "all_in_map_neighbors_owner": 3
+      },
+      "expected": {
+        "neighbors_bits_1_to_32": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          null,
+          null,
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "mask": 12,
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-001",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          0,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "edge-0",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            128.0,
+            1408
+          ],
+          [
+            128.0,
+            1382.4
+          ],
+          [
+            239,
+            1344.0
+          ],
+          [
+            216.8,
+            1331.2
+          ]
+        ],
+        "screen_vertices": [
+          [
+            1831.0,
+            1464.0
+          ],
+          [
+            1831.0,
+            1451.2
+          ],
+          [
+            1886.5,
+            1432.0
+          ],
+          [
+            1875.4,
+            1425.6
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "edge_coordinate": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-002",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          1,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "edge-1",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            572,
+            1152.0
+          ],
+          [
+            549.8,
+            1139.2
+          ],
+          [
+            572,
+            1024.0
+          ],
+          [
+            549.8,
+            1036.8
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2053.0,
+            1336.0
+          ],
+          [
+            2041.9,
+            1329.6
+          ],
+          [
+            2053.0,
+            1272.0
+          ],
+          [
+            2041.9,
+            1278.4
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "edge_coordinate": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-003",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          2,
+          2
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "edge-2",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            683,
+            832.0
+          ],
+          [
+            660.8,
+            844.8
+          ],
+          [
+            572.0,
+            768
+          ],
+          [
+            572.0,
+            793.6
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2108.5,
+            1176.0
+          ],
+          [
+            2097.4,
+            1182.4
+          ],
+          [
+            2053.0,
+            1144.0
+          ],
+          [
+            2053.0,
+            1156.8
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "edge_coordinate": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-004",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          3,
+          3
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "edge-3",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            905.0,
+            576
+          ],
+          [
+            905.0,
+            601.6
+          ],
+          [
+            794,
+            640.0
+          ],
+          [
+            816.2,
+            652.8
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2219.5,
+            1048.0
+          ],
+          [
+            2219.5,
+            1060.8
+          ],
+          [
+            2164.0,
+            1080.0
+          ],
+          [
+            2175.1,
+            1086.4
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "edge_coordinate": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-005",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          0,
+          4
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "edge-4",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            17,
+            448.0
+          ],
+          [
+            39.2,
+            460.8
+          ],
+          [
+            17,
+            576.0
+          ],
+          [
+            39.2,
+            563.2
+          ]
+        ],
+        "screen_vertices": [
+          [
+            1775.5,
+            984.0
+          ],
+          [
+            1786.6,
+            990.4
+          ],
+          [
+            1775.5,
+            1048.0
+          ],
+          [
+            1786.6,
+            1041.6
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "edge_coordinate": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-006",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          1,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "edge-5",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            350,
+            384.0
+          ],
+          [
+            372.2,
+            371.2
+          ],
+          [
+            461.0,
+            448
+          ],
+          [
+            461.0,
+            422.4
+          ]
+        ],
+        "screen_vertices": [
+          [
+            1942.0,
+            952.0
+          ],
+          [
+            1953.1,
+            945.6
+          ],
+          [
+            1997.5,
+            984.0
+          ],
+          [
+            1997.5,
+            971.2
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "edge_coordinate": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-007",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          2,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "corner-0",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            594.2,
+            1395.2
+          ],
+          [
+            572.0,
+            1408
+          ],
+          [
+            572.0,
+            1382.4
+          ],
+          [
+            594.2,
+            1420.8
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2064.1,
+            1457.6
+          ],
+          [
+            2053.0,
+            1464.0
+          ],
+          [
+            2053.0,
+            1451.2
+          ],
+          [
+            2064.1,
+            1470.4
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "edge_coordinate": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-008",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          3,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "corner-1",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            993.8,
+            1164.8
+          ],
+          [
+            1016,
+            1152.0
+          ],
+          [
+            993.8,
+            1139.2
+          ],
+          [
+            1016,
+            1177.6
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2263.9,
+            1342.4
+          ],
+          [
+            2275.0,
+            1336.0
+          ],
+          [
+            2263.9,
+            1329.6
+          ],
+          [
+            2275.0,
+            1348.8
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "edge_coordinate": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-009",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          0,
+          2
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "corner-2",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            239,
+            934.4
+          ],
+          [
+            239,
+            960.0
+          ],
+          [
+            216.8,
+            947.2
+          ],
+          [
+            261.20000000000005,
+            947.2
+          ]
+        ],
+        "screen_vertices": [
+          [
+            1886.5,
+            1227.2
+          ],
+          [
+            1886.5,
+            1240.0
+          ],
+          [
+            1875.4,
+            1233.6
+          ],
+          [
+            1897.6,
+            1233.6
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "edge_coordinate": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-010",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          1,
+          3
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "corner-3",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            572,
+            665.6
+          ],
+          [
+            572,
+            640.0
+          ],
+          [
+            549.8,
+            652.8
+          ],
+          [
+            594.2,
+            652.8
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2053.0,
+            1092.8
+          ],
+          [
+            2053.0,
+            1080.0
+          ],
+          [
+            2041.9,
+            1086.4
+          ],
+          [
+            2064.1,
+            1086.4
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "edge_coordinate": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-011",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          2,
+          4
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "corner-4",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            483.2,
+            588.8
+          ],
+          [
+            461,
+            576.0
+          ],
+          [
+            483.2,
+            563.2
+          ],
+          [
+            461,
+            601.6
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2008.6,
+            1054.4
+          ],
+          [
+            1997.5,
+            1048.0
+          ],
+          [
+            2008.6,
+            1041.6
+          ],
+          [
+            1997.5,
+            1060.8
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "edge_coordinate": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.geometry-012",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-MESH",
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry",
+        "plot": [
+          3,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "piece": "corner-5",
+        "pan": [
+          300,
+          600
+        ],
+        "zoom": 0.5
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            882.8,
+            435.2
+          ],
+          [
+            905.0,
+            448
+          ],
+          [
+            905.0,
+            422.4
+          ],
+          [
+            882.8,
+            460.8
+          ]
+        ],
+        "screen_vertices": [
+          [
+            2208.4,
+            977.6
+          ],
+          [
+            2219.5,
+            984.0
+          ],
+          [
+            2219.5,
+            971.2
+          ],
+          [
+            2208.4,
+            990.4
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "edge_coordinate": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-001",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 0,
+        "primary": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "secondary": [
+          1,
+          0,
+          0.0
+        ],
+        "is_minor": false
+      },
+      "expected": {
+        "indices": [
+          0,
+          128
+        ],
+        "A_RGBA8": [
+          0,
+          127,
+          255,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          0,
+          0,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-002",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 10,
+        "primary": [
+          0.09090909090909091,
+          0.5,
+          0.9090909090909091
+        ],
+        "secondary": [
+          1,
+          0,
+          0.09090909090909091
+        ],
+        "is_minor": true
+      },
+      "expected": {
+        "indices": [
+          10,
+          138
+        ],
+        "A_RGBA8": [
+          255,
+          0,
+          23,
+          255
+        ],
+        "B_RGBA8": [
+          23,
+          127,
+          231,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-003",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 20,
+        "primary": [
+          0.18181818181818182,
+          0.5,
+          0.8181818181818181
+        ],
+        "secondary": [
+          1,
+          0,
+          0.18181818181818182
+        ],
+        "is_minor": false
+      },
+      "expected": {
+        "indices": [
+          20,
+          148
+        ],
+        "A_RGBA8": [
+          46,
+          127,
+          208,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          0,
+          46,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-004",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 30,
+        "primary": [
+          0.2727272727272727,
+          0.5,
+          0.7272727272727273
+        ],
+        "secondary": [
+          1,
+          0,
+          0.2727272727272727
+        ],
+        "is_minor": true
+      },
+      "expected": {
+        "indices": [
+          30,
+          158
+        ],
+        "A_RGBA8": [
+          255,
+          0,
+          69,
+          255
+        ],
+        "B_RGBA8": [
+          69,
+          127,
+          185,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-005",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 40,
+        "primary": [
+          0.36363636363636365,
+          0.5,
+          0.6363636363636364
+        ],
+        "secondary": [
+          1,
+          0,
+          0.36363636363636365
+        ],
+        "is_minor": false
+      },
+      "expected": {
+        "indices": [
+          40,
+          168
+        ],
+        "A_RGBA8": [
+          92,
+          127,
+          162,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          0,
+          92,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-006",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 50,
+        "primary": [
+          0.45454545454545453,
+          0.5,
+          0.5454545454545454
+        ],
+        "secondary": [
+          1,
+          0,
+          0.45454545454545453
+        ],
+        "is_minor": true
+      },
+      "expected": {
+        "indices": [
+          50,
+          178
+        ],
+        "A_RGBA8": [
+          255,
+          0,
+          115,
+          255
+        ],
+        "B_RGBA8": [
+          115,
+          127,
+          139,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-007",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 60,
+        "primary": [
+          0.5454545454545454,
+          0.5,
+          0.4545454545454546
+        ],
+        "secondary": [
+          1,
+          0,
+          0.5454545454545454
+        ],
+        "is_minor": false
+      },
+      "expected": {
+        "indices": [
+          60,
+          188
+        ],
+        "A_RGBA8": [
+          139,
+          127,
+          115,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          0,
+          139,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-008",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 70,
+        "primary": [
+          0.6363636363636364,
+          0.5,
+          0.36363636363636365
+        ],
+        "secondary": [
+          1,
+          0,
+          0.6363636363636364
+        ],
+        "is_minor": true
+      },
+      "expected": {
+        "indices": [
+          70,
+          198
+        ],
+        "A_RGBA8": [
+          255,
+          0,
+          162,
+          255
+        ],
+        "B_RGBA8": [
+          162,
+          127,
+          92,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-009",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 80,
+        "primary": [
+          0.7272727272727273,
+          0.5,
+          0.2727272727272727
+        ],
+        "secondary": [
+          1,
+          0,
+          0.7272727272727273
+        ],
+        "is_minor": false
+      },
+      "expected": {
+        "indices": [
+          80,
+          208
+        ],
+        "A_RGBA8": [
+          185,
+          127,
+          69,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          0,
+          185,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-010",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 90,
+        "primary": [
+          0.8181818181818182,
+          0.5,
+          0.18181818181818177
+        ],
+        "secondary": [
+          1,
+          0,
+          0.8181818181818182
+        ],
+        "is_minor": true
+      },
+      "expected": {
+        "indices": [
+          90,
+          218
+        ],
+        "A_RGBA8": [
+          255,
+          0,
+          208,
+          255
+        ],
+        "B_RGBA8": [
+          208,
+          127,
+          46,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-011",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 100,
+        "primary": [
+          0.9090909090909091,
+          0.5,
+          0.09090909090909094
+        ],
+        "secondary": [
+          1,
+          0,
+          0.9090909090909091
+        ],
+        "is_minor": false
+      },
+      "expected": {
+        "indices": [
+          100,
+          228
+        ],
+        "A_RGBA8": [
+          231,
+          127,
+          23,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          0,
+          231,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.palette-012",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-PLAYER-COLORS",
+        "UI-C6E-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "palette",
+        "player": 110,
+        "primary": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "secondary": [
+          1,
+          0,
+          1.0
+        ],
+        "is_minor": true
+      },
+      "expected": {
+        "indices": [
+          110,
+          238
+        ],
+        "A_RGBA8": [
+          255,
+          0,
+          255,
+          255
+        ],
+        "B_RGBA8": [
+          255,
+          127,
+          0,
+          255
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-001",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.4,
+          0.8,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-002",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.1,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.4,
+          0.8,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-003",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.2,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.4,
+          0.8,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-004",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.299,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.4,
+          0.8,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-005",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.3,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.4,
+          0.8,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-006",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.301,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.9,
+          0.3,
+          0.1,
+          0.9985999999999999
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-007",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.4,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.9,
+          0.3,
+          0.1,
+          0.86
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-008",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.5,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.9,
+          0.3,
+          0.1,
+          0.72
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-009",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.75,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.9,
+          0.3,
+          0.1,
+          0.3700000000000001
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-010",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 0.9,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.9,
+          0.3,
+          0.1,
+          0.15999999999999992
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.shade-011",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-BORDER-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "edge_coordinate": 1,
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.9,
+          0.3,
+          0.1
+        ]
+      },
+      "expected": {
+        "source_rgba": [
+          0.9,
+          0.3,
+          0.1,
+          0.020000000000000018
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-BORDERS.knowledge-001",
+      "rules": [
+        "C6-BORDERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-BORDERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "owner_sources": [
+          "remembered",
+          "remembered"
+        ]
+      },
+      "expected": {
+        "mask_qualified": true
+      }
+    },
+    {
+      "id": "C6-BORDERS.knowledge-002",
+      "rules": [
+        "C6-BORDERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-BORDERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "owner_sources": [
+          "remembered",
+          "raw-current-hidden"
+        ]
+      },
+      "expected": {
+        "mask_qualified": false
+      }
+    },
+    {
+      "id": "C6-BORDERS.knowledge-003",
+      "rules": [
+        "C6-BORDERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-BORDERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "owner_sources": [
+          "visible",
+          "out-of-map"
+        ]
+      },
+      "expected": {
+        "mask_qualified": true
+      }
+    },
+    {
+      "id": "C6-BORDERS.knowledge-004",
+      "rules": [
+        "C6-BORDERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-BORDERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "owner_sources": [
+          "visible",
+          "unavailable"
+        ]
+      },
+      "expected": {
+        "mask_qualified": false
+      }
+    }
+  ]
+}

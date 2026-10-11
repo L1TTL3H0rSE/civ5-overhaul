@@ -27,3 +27,14 @@ the blend cases. No native shader is executed by these vectors.
 Floating expectations allow 0.00001 for screen/artwork/constant coordinates
 and 0.000001 for normalized coordinates and colors; integer/state fields
 are exact. This does not prescribe floating instruction order or raster coverage.
+
+## C6e addendum
+
+[C6-UNITS](C6-UNITS.md), [C6-CITIES](C6-CITIES.md),
+[C6-BORDERS](C6-BORDERS.md), [C6-ROUTES](C6-ROUTES.md) and
+[C6-FOG](C6-FOG.md) specify additional supplied-input shader formulas.
+They retain this family's blend, sampling and actual-target boundaries.
+[C6-GRID](C6-GRID.md) qualifies only the clear-labelled stage and conditional
+gap composition, not a measured black native clear. Fifteen relevant shader
+roles were compared across their registered 4.0/4.1/5.0 alternatives;
+identities and limits are in C6e provenance.

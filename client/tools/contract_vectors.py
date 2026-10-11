@@ -211,6 +211,10 @@ def main():
         # C6c adds terrain/camera/pipeline families; the original SV vectors remain intact.
         FAMILIES |= {"C6-TERRAIN", "C6-PIPELINE", "C6-CAMERA"}
         COMPUTATION |= {"C6-TERRAIN", "C6-PIPELINE", "C6-CAMERA"}
+        # C6e adds only new families; all previous SV documents retain their vectors.
+        c6e_families = {"C6-" + x for x in ("UNITS", "CITIES", "RIVERS", "ROUTES", "BORDERS", "FOG", "GRID", "PICK")}
+        FAMILIES |= c6e_families
+        COMPUTATION |= c6e_families
         RULE_ROW = RULE_ROW.replace("C[245]-", "C[2456]-")
     if args.self_test:
         self_test()
@@ -231,6 +235,8 @@ def main():
         assets |= {row["path"] for row in source_profile["source_files"]}
         c6c_profile = json.loads((spec / "c6c-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         assets |= {row["path"] for row in c6c_profile["source_files"]}
+        c6e_profile = json.loads((spec / "c6e-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        assets |= {row["path"] for row in c6e_profile["source_files"]}
     m2_assets = set()
     if args.suite == "c2":
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)

@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "scope": "analytical expectations; no native execution",
+  "groups": [
+    {
+      "family": "C6-RIVERS",
+      "group": "neighbors",
+      "kind": "computational",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-RIVERS",
+      "group": "atlas",
+      "kind": "computational",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "count": 128
+    },
+    {
+      "family": "C6-RIVERS",
+      "group": "placement",
+      "kind": "computational",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-RIVERS",
+      "group": "enumeration",
+      "kind": "computational",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-RIVERS",
+      "group": "knowledge",
+      "kind": "provider",
+      "rules": [
+        "C6-RIVERS-05"
+      ],
+      "count": 4
+    },
+    {
+      "family": "C6-BORDERS",
+      "group": "mask",
+      "kind": "computational",
+      "rules": [
+        "C6-BORDERS-01"
+      ],
+      "count": 76
+    },
+    {
+      "family": "C6-BORDERS",
+      "group": "pieces",
+      "kind": "computational",
+      "rules": [
+        "C6-BORDERS-02"
+      ],
+      "count": 70
+    },
+    {
+      "family": "C6-BORDERS",
+      "group": "geometry",
+      "kind": "computational",
+      "rules": [
+        "C6-BORDERS-02",
+        "C6-BORDERS-03"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-BORDERS",
+      "group": "palette",
+      "kind": "computational",
+      "rules": [
+        "C6-BORDERS-04"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-BORDERS",
+      "group": "shade",
+      "kind": "computational",
+      "rules": [
+        "C6-BORDERS-03"
+      ],
+      "count": 11
+    },
+    {
+      "family": "C6-BORDERS",
+      "group": "knowledge",
+      "kind": "provider",
+      "rules": [
+        "C6-BORDERS-05"
+      ],
+      "count": 4
+    },
+    {
+      "family": "C6-ROUTES",
+      "group": "color",
+      "kind": "computational",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-ROUTES",
+      "group": "geometry-provider",
+      "kind": "provider",
+      "rules": [
+        "C6-ROUTES-01"
+      ],
+      "count": 4
+    },
+    {
+      "family": "C6-ROUTES",
+      "group": "remembered-route",
+      "kind": "provider",
+      "rules": [
+        "C6-ROUTES-03"
+      ],
+      "count": 3
+    },
+    {
+      "family": "C6-FOG",
+      "group": "memory",
+      "kind": "provider",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "count": 8
+    },
+    {
+      "family": "C6-FOG",
+      "group": "revelation",
+      "kind": "provider",
+      "rules": [
+        "C6-FOG-02"
+      ],
+      "count": 5
+    },
+    {
+      "family": "C6-FOG",
+      "group": "enum-domains",
+      "kind": "provider",
+      "rules": [
+        "C6-FOG-03"
+      ],
+      "count": 3
+    },
+    {
+      "family": "C6-FOG",
+      "group": "draw-state",
+      "kind": "computational",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-FOG",
+      "group": "coverage",
+      "kind": "computational",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-FOG",
+      "group": "blend",
+      "kind": "computational",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-FOG",
+      "group": "cold-load",
+      "kind": "provider",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "count": 7
+    },
+    {
+      "family": "C6-GRID",
+      "group": "composition",
+      "kind": "computational",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-GRID",
+      "group": "clear-request",
+      "kind": "provider",
+      "rules": [
+        "C6-GRID-02"
+      ],
+      "count": 3
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "placement",
+      "kind": "computational",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "count": 16
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "composition",
+      "kind": "computational",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "shade",
+      "kind": "computational",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "health",
+      "kind": "computational",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "count": 14
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "art",
+      "kind": "provider",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "backdrop",
+      "kind": "provider",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "count": 5
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "loaded-art",
+      "kind": "provider",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "count": 6
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "backdrop-select",
+      "kind": "computational",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "count": 16
+    },
+    {
+      "family": "C6-UNITS",
+      "group": "world-anchor",
+      "kind": "provider",
+      "rules": [
+        "C6-UNITS-08"
+      ],
+      "count": 4
+    },
+    {
+      "family": "C6-CITIES",
+      "group": "base",
+      "kind": "computational",
+      "rules": [
+        "C6-CITIES-01"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-CITIES",
+      "group": "label",
+      "kind": "computational",
+      "rules": [
+        "C6-CITIES-02"
+      ],
+      "count": 10
+    },
+    {
+      "family": "C6-CITIES",
+      "group": "health",
+      "kind": "computational",
+      "rules": [
+        "C6-CITIES-04"
+      ],
+      "count": 11
+    },
+    {
+      "family": "C6-CITIES",
+      "group": "native-text",
+      "kind": "provider",
+      "rules": [
+        "C6-CITIES-03"
+      ],
+      "count": 3
+    },
+    {
+      "family": "C6-CITIES",
+      "group": "banner",
+      "kind": "provider",
+      "rules": [
+        "C6-CITIES-05"
+      ],
+      "count": 4
+    },
+    {
+      "family": "C6-PICK",
+      "group": "centers",
+      "kind": "computational",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-PICK",
+      "group": "ties",
+      "kind": "computational",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "count": 24
+    },
+    {
+      "family": "C6-PICK",
+      "group": "seams",
+      "kind": "computational",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-PICK",
+      "group": "outside",
+      "kind": "computational",
+      "rules": [
+        "C6-PICK-01",
+        "C6-PICK-02",
+        "C6-PICK-03",
+        "C6-PICK-04"
+      ],
+      "count": 12
+    },
+    {
+      "family": "C6-PICK",
+      "group": "input-boundary",
+      "kind": "provider",
+      "rules": [
+        "C6-PICK-05"
+      ],
+      "count": 4
+    }
+  ],
+  "new_vectors": 633,
+  "old_sv_vectors": 435
+}

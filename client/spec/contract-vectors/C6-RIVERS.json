@@ -1,0 +1,7513 @@
+{
+  "schema": 1,
+  "family": "C6-RIVERS",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-RIVERS.neighbors-001",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          0,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            0,
+            0
+          ],
+          null,
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-002",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          0,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "resolved_ABC": [
+          null,
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-003",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          1,
+          2
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-004",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          1,
+          3
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-005",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          7,
+          4
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            7,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            7,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-006",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          8,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-007",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          0,
+          6
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            -1,
+            3
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-008",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          8,
+          7
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            8,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "resolved_ABC": [
+          null,
+          [
+            7,
+            3
+          ],
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-009",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          3,
+          12
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "resolved_ABC": [
+          null,
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-010",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          8,
+          13
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": true,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            7,
+            5
+          ],
+          null,
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-011",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          4,
+          9
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.neighbors-012",
+      "rules": [
+        "C6-RIVERS-01",
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-NEIGHBORS",
+        "UI-C6E-RIVER-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "neighbors",
+        "junction": [
+          5,
+          10
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "wrap_x": false,
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "raw_ABC": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "resolved_ABC": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-001",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-002",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-003",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-004",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-005",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-006",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-007",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-008",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-009",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-010",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-011",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-012",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-013",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-014",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-015",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-016",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-017",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-018",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-019",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-020",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-021",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-022",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-023",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-024",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-025",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-026",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-027",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-028",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-029",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-030",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-031",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-032",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-033",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-034",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-035",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-036",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-037",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-038",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-039",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-040",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-041",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-042",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-043",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-044",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-045",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-046",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-047",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-048",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-049",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-050",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-051",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-052",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-053",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-054",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-055",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-056",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-057",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-058",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-059",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-060",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-061",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-062",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-063",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-064",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 0,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-065",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-066",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-067",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-068",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-069",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-070",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-071",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-072",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-073",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-074",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-075",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-076",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-077",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-078",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-079",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-080",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-081",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-082",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-083",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-084",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-085",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-086",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-087",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-088",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-089",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-090",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-091",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-092",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-093",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-094",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-095",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-096",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          false,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-097",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-098",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-099",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-100",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-101",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-102",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-103",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-104",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-105",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-106",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-107",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-108",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-109",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-110",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-111",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-112",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          false,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-113",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-114",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-115",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-116",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-117",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-118",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-119",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-120",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          false
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-121",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-122",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-123",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-124",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-125",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-126",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-127",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.atlas-128",
+      "rules": [
+        "C6-RIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-MASK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "atlas",
+        "j_parity": 1,
+        "abc": [
+          true,
+          true,
+          true
+        ],
+        "water_ABC": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "cell": [
+          3,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-001",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          0,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": -1,
+        "cell": [
+          0,
+          0
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          -1702.5,
+          1278
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          565.125,
+          1793.5
+        ],
+        "uv": [
+          [
+            0.216796875,
+            0.18750000279396772
+          ],
+          [
+            0.0,
+            0.18750000279396772
+          ],
+          [
+            0.216796875,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-002",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          1,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 0,
+        "cell": [
+          1,
+          1
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          184.5,
+          1278
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          1980.375,
+          1793.5
+        ],
+        "uv": [
+          [
+            0.43359375,
+            0.37500000558793545
+          ],
+          [
+            0.216796875,
+            0.37500000558793545
+          ],
+          [
+            0.43359375,
+            0.18750000279396772
+          ],
+          [
+            0.216796875,
+            0.18750000279396772
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-003",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          2,
+          2
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 1,
+        "cell": [
+          2,
+          2
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          2182.5,
+          1086
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          3478.875,
+          1649.5
+        ],
+        "uv": [
+          [
+            0.650390625,
+            0.5625000083819032
+          ],
+          [
+            0.43359375,
+            0.5625000083819032
+          ],
+          [
+            0.650390625,
+            0.37500000558793545
+          ],
+          [
+            0.43359375,
+            0.37500000558793545
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-004",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          3,
+          3
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": -1,
+        "cell": [
+          3,
+          3
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          -1036.5,
+          1086
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          1064.625,
+          1649.5
+        ],
+        "uv": [
+          [
+            0.8671875,
+            0.7500000111758709
+          ],
+          [
+            0.650390625,
+            0.7500000111758709
+          ],
+          [
+            0.8671875,
+            0.5625000083819032
+          ],
+          [
+            0.650390625,
+            0.5625000083819032
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-005",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          0,
+          4
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 0,
+        "cell": [
+          0,
+          4
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          73.5,
+          894
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          1897.125,
+          1505.5
+        ],
+        "uv": [
+          [
+            0.216796875,
+            0.9375000139698386
+          ],
+          [
+            0.0,
+            0.9375000139698386
+          ],
+          [
+            0.216796875,
+            0.7500000111758709
+          ],
+          [
+            0.0,
+            0.7500000111758709
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-006",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          1,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 1,
+        "cell": [
+          1,
+          0
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          1960.5,
+          894
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          3312.375,
+          1505.5
+        ],
+        "uv": [
+          [
+            0.43359375,
+            0.18750000279396772
+          ],
+          [
+            0.216796875,
+            0.18750000279396772
+          ],
+          [
+            0.43359375,
+            0.0
+          ],
+          [
+            0.216796875,
+            0.0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-007",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          2,
+          6
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": -1,
+        "cell": [
+          2,
+          1
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          -1369.5,
+          702
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          814.875,
+          1361.5
+        ],
+        "uv": [
+          [
+            0.650390625,
+            0.37500000558793545
+          ],
+          [
+            0.43359375,
+            0.37500000558793545
+          ],
+          [
+            0.650390625,
+            0.18750000279396772
+          ],
+          [
+            0.43359375,
+            0.18750000279396772
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-008",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          3,
+          7
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 0,
+        "cell": [
+          3,
+          2
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          739.5,
+          702
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          2396.625,
+          1361.5
+        ],
+        "uv": [
+          [
+            0.8671875,
+            0.5625000083819032
+          ],
+          [
+            0.650390625,
+            0.5625000083819032
+          ],
+          [
+            0.8671875,
+            0.37500000558793545
+          ],
+          [
+            0.650390625,
+            0.37500000558793545
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-009",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          0,
+          8
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 1,
+        "cell": [
+          0,
+          3
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          1849.5,
+          510
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          3229.125,
+          1217.5
+        ],
+        "uv": [
+          [
+            0.216796875,
+            0.7500000111758709
+          ],
+          [
+            0.0,
+            0.7500000111758709
+          ],
+          [
+            0.216796875,
+            0.5625000083819032
+          ],
+          [
+            0.0,
+            0.5625000083819032
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-010",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          1,
+          9
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": -1,
+        "cell": [
+          1,
+          4
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          -1591.5,
+          510
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          648.375,
+          1217.5
+        ],
+        "uv": [
+          [
+            0.43359375,
+            0.9375000139698386
+          ],
+          [
+            0.216796875,
+            0.9375000139698386
+          ],
+          [
+            0.43359375,
+            0.7500000111758709
+          ],
+          [
+            0.216796875,
+            0.7500000111758709
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-011",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          2,
+          10
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 0,
+        "cell": [
+          2,
+          0
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          406.5,
+          318
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          2146.875,
+          1073.5
+        ],
+        "uv": [
+          [
+            0.650390625,
+            0.18750000279396772
+          ],
+          [
+            0.43359375,
+            0.18750000279396772
+          ],
+          [
+            0.650390625,
+            0.0
+          ],
+          [
+            0.43359375,
+            0.0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.placement-012",
+      "rules": [
+        "C6-RIVERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "junction": [
+          3,
+          11
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "copy": 1,
+        "cell": [
+          3,
+          1
+        ],
+        "pan": [
+          100,
+          300
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "origin": [
+          2515.5,
+          318
+        ],
+        "size": [
+          111,
+          192
+        ],
+        "screen_origin": [
+          3728.625,
+          1073.5
+        ],
+        "uv": [
+          [
+            0.8671875,
+            0.37500000558793545
+          ],
+          [
+            0.650390625,
+            0.37500000558793545
+          ],
+          [
+            0.8671875,
+            0.18750000279396772
+          ],
+          [
+            0.650390625,
+            0.18750000279396772
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-001",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 0,
+            "x_inclusive": [
+              0,
+              0
+            ]
+          },
+          {
+            "j": 1,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 2,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 3,
+            "x_inclusive": [
+              1,
+              1
+            ]
+          }
+        ],
+        "candidates": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-002",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          0,
+          2,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 0,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 1,
+            "x_inclusive": [
+              0,
+              2
+            ]
+          },
+          {
+            "j": 2,
+            "x_inclusive": [
+              0,
+              2
+            ]
+          },
+          {
+            "j": 3,
+            "x_inclusive": [
+              1,
+              2
+            ]
+          }
+        ],
+        "candidates": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-003",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 2,
+            "x_inclusive": [
+              1,
+              1
+            ]
+          },
+          {
+            "j": 3,
+            "x_inclusive": [
+              1,
+              2
+            ]
+          },
+          {
+            "j": 4,
+            "x_inclusive": [
+              1,
+              2
+            ]
+          },
+          {
+            "j": 5,
+            "x_inclusive": [
+              2,
+              2
+            ]
+          }
+        ],
+        "candidates": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-004",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          0,
+          8,
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 0,
+            "x_inclusive": [
+              0,
+              7
+            ]
+          },
+          {
+            "j": 1,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 2,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 3,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 4,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 5,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 6,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 7,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 8,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 9,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 10,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 11,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 12,
+            "x_inclusive": [
+              0,
+              8
+            ]
+          },
+          {
+            "j": 13,
+            "x_inclusive": [
+              1,
+              8
+            ]
+          }
+        ],
+        "candidates": 124
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-005",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          2,
+          5,
+          2,
+          4
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 4,
+            "x_inclusive": [
+              2,
+              4
+            ]
+          },
+          {
+            "j": 5,
+            "x_inclusive": [
+              2,
+              5
+            ]
+          },
+          {
+            "j": 6,
+            "x_inclusive": [
+              2,
+              5
+            ]
+          },
+          {
+            "j": 7,
+            "x_inclusive": [
+              2,
+              5
+            ]
+          },
+          {
+            "j": 8,
+            "x_inclusive": [
+              2,
+              5
+            ]
+          },
+          {
+            "j": 9,
+            "x_inclusive": [
+              3,
+              5
+            ]
+          }
+        ],
+        "candidates": 22
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-006",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          1,
+          3,
+          0,
+          3
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 0,
+            "x_inclusive": [
+              1,
+              2
+            ]
+          },
+          {
+            "j": 1,
+            "x_inclusive": [
+              1,
+              3
+            ]
+          },
+          {
+            "j": 2,
+            "x_inclusive": [
+              1,
+              3
+            ]
+          },
+          {
+            "j": 3,
+            "x_inclusive": [
+              1,
+              3
+            ]
+          },
+          {
+            "j": 4,
+            "x_inclusive": [
+              1,
+              3
+            ]
+          },
+          {
+            "j": 5,
+            "x_inclusive": [
+              1,
+              3
+            ]
+          },
+          {
+            "j": 6,
+            "x_inclusive": [
+              1,
+              3
+            ]
+          },
+          {
+            "j": 7,
+            "x_inclusive": [
+              2,
+              3
+            ]
+          }
+        ],
+        "candidates": 22
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-007",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          3,
+          8,
+          3,
+          6
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 6,
+            "x_inclusive": [
+              3,
+              7
+            ]
+          },
+          {
+            "j": 7,
+            "x_inclusive": [
+              3,
+              8
+            ]
+          },
+          {
+            "j": 8,
+            "x_inclusive": [
+              3,
+              8
+            ]
+          },
+          {
+            "j": 9,
+            "x_inclusive": [
+              3,
+              8
+            ]
+          },
+          {
+            "j": 10,
+            "x_inclusive": [
+              3,
+              8
+            ]
+          },
+          {
+            "j": 11,
+            "x_inclusive": [
+              3,
+              8
+            ]
+          },
+          {
+            "j": 12,
+            "x_inclusive": [
+              3,
+              8
+            ]
+          },
+          {
+            "j": 13,
+            "x_inclusive": [
+              4,
+              8
+            ]
+          }
+        ],
+        "candidates": 46
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-008",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 4,
+            "x_inclusive": [
+              0,
+              0
+            ]
+          },
+          {
+            "j": 5,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 6,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 7,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 8,
+            "x_inclusive": [
+              0,
+              1
+            ]
+          },
+          {
+            "j": 9,
+            "x_inclusive": [
+              1,
+              1
+            ]
+          }
+        ],
+        "candidates": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-009",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          7,
+          8,
+          5,
+          6
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 10,
+            "x_inclusive": [
+              7,
+              7
+            ]
+          },
+          {
+            "j": 11,
+            "x_inclusive": [
+              7,
+              8
+            ]
+          },
+          {
+            "j": 12,
+            "x_inclusive": [
+              7,
+              8
+            ]
+          },
+          {
+            "j": 13,
+            "x_inclusive": [
+              8,
+              8
+            ]
+          }
+        ],
+        "candidates": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.enumeration-010",
+      "rules": [
+        "C6-RIVERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-RIVER-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enumeration",
+        "cache_rectangle": [
+          0,
+          4,
+          0,
+          2
+        ]
+      },
+      "expected": {
+        "rows": [
+          {
+            "j": 0,
+            "x_inclusive": [
+              0,
+              3
+            ]
+          },
+          {
+            "j": 1,
+            "x_inclusive": [
+              0,
+              4
+            ]
+          },
+          {
+            "j": 2,
+            "x_inclusive": [
+              0,
+              4
+            ]
+          },
+          {
+            "j": 3,
+            "x_inclusive": [
+              0,
+              4
+            ]
+          },
+          {
+            "j": 4,
+            "x_inclusive": [
+              0,
+              4
+            ]
+          },
+          {
+            "j": 5,
+            "x_inclusive": [
+              1,
+              4
+            ]
+          }
+        ],
+        "candidates": 28
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-RIVERS.knowledge-001",
+      "rules": [
+        "C6-RIVERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-RIVERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "dependencies": "all dependencies visible and qualified"
+      },
+      "expected": {
+        "junction_qualified": true
+      }
+    },
+    {
+      "id": "C6-RIVERS.knowledge-002",
+      "rules": [
+        "C6-RIVERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-RIVERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "dependencies": "one water endpoint hidden with no memory"
+      },
+      "expected": {
+        "junction_qualified": false
+      }
+    },
+    {
+      "id": "C6-RIVERS.knowledge-003",
+      "rules": [
+        "C6-RIVERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-RIVERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "dependencies": "only remembered route is supplied"
+      },
+      "expected": {
+        "junction_qualified": false
+      }
+    },
+    {
+      "id": "C6-RIVERS.knowledge-004",
+      "rules": [
+        "C6-RIVERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-RIVERS"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "knowledge",
+        "dependencies": "out-of-map neighbor explicitly absent"
+      },
+      "expected": {
+        "junction_qualified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,3882 @@
+{
+  "schema": 1,
+  "family": "C6-UNITS",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-UNITS.placement-001",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          false,
+          false
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-002",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          false,
+          false
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-003",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          true,
+          false
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              12.800003051757812,
+              12.800003051757812
+            ],
+            "size": [
+              230.39999389648438,
+              230.39999389648438
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-004",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          true,
+          false
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              12.800003051757812,
+              22.800003051757812
+            ],
+            "size": [
+              230.39999389648438,
+              230.39999389648438
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-005",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          false,
+          true
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              12.800003051757812,
+              22.800003051757812
+            ],
+            "size": [
+              230.39999389648438,
+              230.39999389648438
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-006",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          false,
+          true
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              12.800003051757812,
+              22.800003051757812
+            ],
+            "size": [
+              230.39999389648438,
+              230.39999389648438
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-007",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          true,
+          true
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              64,
+              0
+            ],
+            "size": [
+              128,
+              128
+            ]
+          },
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              64,
+              128
+            ],
+            "size": [
+              128,
+              128
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-008",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": false,
+        "valid_slots": [
+          true,
+          true
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              64,
+              0
+            ],
+            "size": [
+              128,
+              128
+            ]
+          },
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              64,
+              128
+            ],
+            "size": [
+              128,
+              128
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-009",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          false,
+          false
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-010",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          false,
+          false
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-011",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          true,
+          false
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              0
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-012",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          true,
+          false
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              0
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-013",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          false,
+          true
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              153.60000610351562
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-014",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          false,
+          true
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              153.60000610351562
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-015",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          true,
+          true
+        ],
+        "backdrops": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              0
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          },
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              153.60000610351562
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.placement-016",
+      "rules": [
+        "C6-UNITS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "placement",
+        "split": true,
+        "valid_slots": [
+          true,
+          true
+        ],
+        "backdrops": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "rectangles": [
+          {
+            "slot": 0,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              0
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          },
+          {
+            "slot": 1,
+            "origin_relative_to_plot_icon_origin": [
+              76.80000305175781,
+              153.60000610351562
+            ],
+            "size": [
+              102.4000015258789,
+              102.4000015258789
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-001",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 0,
+        "combat": false,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          203.84
+        ],
+        "extra_origin": [
+          106.4,
+          210.24
+        ],
+        "icon_origin": [
+          132.0,
+          225.6
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-002",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 0,
+        "combat": true,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          203.84
+        ],
+        "extra_origin": [
+          106.4,
+          210.24
+        ],
+        "icon_origin": [
+          132.0,
+          232.0
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-003",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 1,
+        "combat": false,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          200
+        ],
+        "extra_origin": [
+          106.4,
+          206.4
+        ],
+        "icon_origin": [
+          132.0,
+          225.6
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-004",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 1,
+        "combat": true,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          200
+        ],
+        "extra_origin": [
+          106.4,
+          206.4
+        ],
+        "icon_origin": [
+          132.0,
+          232.0
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-005",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 2,
+        "combat": false,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          200
+        ],
+        "extra_origin": [
+          106.4,
+          206.4
+        ],
+        "icon_origin": [
+          132.0,
+          225.6
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-006",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 2,
+        "combat": true,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          200
+        ],
+        "extra_origin": [
+          106.4,
+          206.4
+        ],
+        "icon_origin": [
+          132.0,
+          232.0
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-007",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 3,
+        "combat": false,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          202.56
+        ],
+        "extra_origin": [
+          106.4,
+          208.96
+        ],
+        "icon_origin": [
+          132.0,
+          225.6
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-008",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 3,
+        "combat": true,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          202.56
+        ],
+        "extra_origin": [
+          106.4,
+          208.96
+        ],
+        "icon_origin": [
+          132.0,
+          232.0
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-009",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 4,
+        "combat": false,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          200
+        ],
+        "extra_origin": [
+          106.4,
+          206.4
+        ],
+        "icon_origin": [
+          132.0,
+          225.6
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.composition-010",
+      "rules": [
+        "C6-UNITS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "backdrop": 4,
+        "combat": true,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "extra_stack": true,
+        "highlight": true
+      },
+      "expected": {
+        "draw_order": [
+          "extra-backdrop",
+          "backdrop",
+          "icon",
+          "highlight"
+        ],
+        "backdrop_origin": [
+          100,
+          200
+        ],
+        "extra_origin": [
+          106.4,
+          206.4
+        ],
+        "icon_origin": [
+          132.0,
+          232.0
+        ],
+        "icon_size": [
+          64,
+          64
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-001",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.0,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": false,
+        "dim_suppressed": false,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.24,
+          0.09,
+          0.03,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-002",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.09090909090909091,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": true,
+        "dim_suppressed": false,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.5249999910593033,
+        "icon_rgba": [
+          0.018181818181818184,
+          0.03636363636363637,
+          0.07272727272727274,
+          0.20999999642372133
+        ],
+        "backdrop_rgba": [
+          0.2581818181818182,
+          0.12636363636363637,
+          0.10272727272727274,
+          0.41999999284744266
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-003",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.18181818181818182,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": false,
+        "dim_suppressed": true,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.03636363636363637,
+          0.07272727272727274,
+          0.14545454545454548,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.27636363636363637,
+          0.16272727272727272,
+          0.17545454545454547,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-004",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.2727272727272727,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": true,
+        "dim_suppressed": true,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.05454545454545454,
+          0.10909090909090909,
+          0.21818181818181817,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.29454545454545455,
+          0.1990909090909091,
+          0.24818181818181817,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-005",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.36363636363636365,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": false,
+        "dim_suppressed": false,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.07272727272727274,
+          0.14545454545454548,
+          0.29090909090909095,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.31272727272727274,
+          0.23545454545454547,
+          0.3209090909090909,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-006",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.45454545454545453,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": true,
+        "dim_suppressed": false,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.5249999910593033,
+        "icon_rgba": [
+          0.09090909090909091,
+          0.18181818181818182,
+          0.36363636363636365,
+          0.20999999642372133
+        ],
+        "backdrop_rgba": [
+          0.33090909090909093,
+          0.27181818181818185,
+          0.3936363636363637,
+          0.41999999284744266
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-007",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.5454545454545454,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": false,
+        "dim_suppressed": true,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.10909090909090909,
+          0.21818181818181817,
+          0.43636363636363634,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.34909090909090906,
+          0.30818181818181817,
+          0.4663636363636363,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-008",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.6363636363636364,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": true,
+        "dim_suppressed": true,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.1272727272727273,
+          0.2545454545454546,
+          0.5090909090909091,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.3672727272727273,
+          0.3445454545454546,
+          0.5390909090909092,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-009",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.7272727272727273,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": false,
+        "dim_suppressed": false,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.14545454545454548,
+          0.29090909090909095,
+          0.5818181818181819,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.3854545454545455,
+          0.380909090909091,
+          0.6118181818181819,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-010",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.8181818181818182,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": true,
+        "dim_suppressed": false,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.5249999910593033,
+        "icon_rgba": [
+          0.16363636363636366,
+          0.3272727272727273,
+          0.6545454545454547,
+          0.20999999642372133
+        ],
+        "backdrop_rgba": [
+          0.4036363636363637,
+          0.41727272727272735,
+          0.6845454545454547,
+          0.41999999284744266
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-011",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          0.9090909090909091,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": false,
+        "dim_suppressed": true,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.18181818181818182,
+          0.36363636363636365,
+          0.7272727272727273,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.4218181818181818,
+          0.4536363636363636,
+          0.7572727272727273,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.shade-012",
+      "rules": [
+        "C6-UNITS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-SHADER",
+        "UI-C6E-UNIT-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "shade",
+        "A": [
+          0.2,
+          0.4,
+          0.8
+        ],
+        "B": [
+          0.8,
+          0.3,
+          0.1
+        ],
+        "sample": [
+          1.0,
+          0.3,
+          0.7,
+          0.8
+        ],
+        "opacity": 0.75,
+        "dim": true,
+        "dim_suppressed": true,
+        "pulse": 0.5,
+        "highlight_opacity": 0.6
+      },
+      "expected": {
+        "effective_opacity": 0.75,
+        "icon_rgba": [
+          0.2,
+          0.4,
+          0.8,
+          0.30000000000000004
+        ],
+        "backdrop_rgba": [
+          0.44,
+          0.49,
+          0.8300000000000001,
+          0.6000000000000001
+        ],
+        "highlight_rgba": [
+          1,
+          1,
+          1,
+          0.48
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-001",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.0,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.5
+      },
+      "expected": {
+        "draw": false,
+        "bar_rect": null,
+        "sample_rgba": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-002",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.10000000149011612,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.95
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-003",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.33000001311302185,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.7
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-004",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.33000001311302185,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.67
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-005",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.3400000035762787,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.66
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-006",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.6600000262260437,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.4
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-007",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.6600000262260437,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.4
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-008",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.6700000166893005,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.5
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-009",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.9980000257492065,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-010",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.9990000128746033,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.2
+      },
+      "expected": {
+        "draw": false,
+        "bar_rect": null,
+        "sample_rgba": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-011",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 1.0,
+        "raw_opacity": 1,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.5
+      },
+      "expected": {
+        "draw": false,
+        "bar_rect": null,
+        "sample_rgba": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-012",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.5,
+        "raw_opacity": 0,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.5
+      },
+      "expected": {
+        "draw": false,
+        "bar_rect": null,
+        "sample_rgba": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-013",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.5,
+        "raw_opacity": 0.0010000000474974513,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.5
+      },
+      "expected": {
+        "draw": false,
+        "bar_rect": null,
+        "sample_rgba": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.health-014",
+      "rules": [
+        "C6-UNITS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-HEALTH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "health",
+        "health": 0.5,
+        "raw_opacity": 0.002,
+        "B": [
+          100,
+          200
+        ],
+        "S": [
+          128,
+          128
+        ],
+        "v": 0.5
+      },
+      "expected": {
+        "draw": true,
+        "bar_rect": [
+          215.2,
+          216,
+          10,
+          96
+        ],
+        "sample_rgba": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.art-001",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "user/cache/Civ5DebugDatabase.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__WORKER"
+      },
+      "expected": {
+        "asset": "SV_Worker.dds",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "C6-UNITS.art-002",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "user/cache/Civ5DebugDatabase.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__SETTLER"
+      },
+      "expected": {
+        "asset": "SV_Settler.dds",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "C6-UNITS.art-003",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "user/cache/Civ5DebugDatabase.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__WARRIOR"
+      },
+      "expected": {
+        "asset": "SV_Warrior.dds",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "C6-UNITS.art-004",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "user/cache/Civ5DebugDatabase.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__WORKER_MODERN"
+      },
+      "expected": {
+        "asset": null,
+        "exact_match": false
+      }
+    },
+    {
+      "id": "C6-UNITS.art-005",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "user/cache/Civ5DebugDatabase.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__SETTLER_EURO"
+      },
+      "expected": {
+        "asset": null,
+        "exact_match": false
+      }
+    },
+    {
+      "id": "C6-UNITS.art-006",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "repository/host/fixtures/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "repository/host/fixtures/modded.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__WORKER"
+      },
+      "expected": {
+        "asset": "SV_Worker.dds",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "C6-UNITS.art-007",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "repository/host/fixtures/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "repository/host/fixtures/modded.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__SETTLER"
+      },
+      "expected": {
+        "asset": "SV_Settler.dds",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "C6-UNITS.art-008",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "repository/host/fixtures/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "repository/host/fixtures/modded.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__WARRIOR"
+      },
+      "expected": {
+        "asset": "SV_Warrior.dds",
+        "exact_match": true
+      }
+    },
+    {
+      "id": "C6-UNITS.art-009",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "repository/host/fixtures/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "repository/host/fixtures/modded.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__WORKER_MODERN"
+      },
+      "expected": {
+        "asset": null,
+        "exact_match": false
+      }
+    },
+    {
+      "id": "C6-UNITS.art-010",
+      "rules": [
+        "C6-UNITS-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA selected DB ArtDefine_StrategicView/Units"
+      ],
+      "assets": [
+        "repository/host/fixtures/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "art",
+        "db_profile": "repository/host/fixtures/modded.db",
+        "explicit_strategic_tag": "ART_DEF_UNIT__SETTLER_EURO"
+      },
+      "expected": {
+        "asset": null,
+        "exact_match": false
+      }
+    },
+    {
+      "id": "C6-UNITS.backdrop-001",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop",
+        "selector": 0
+      },
+      "expected": {
+        "asset": "SV_UnitCitizen.dds",
+        "highlight": "SV_Citizen_HL.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-002",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop",
+        "selector": 1
+      },
+      "expected": {
+        "asset": "SV_UnitMilitary.dds",
+        "highlight": "SV_Base_HL.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-003",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop",
+        "selector": 2
+      },
+      "expected": {
+        "asset": "SV_UnitFortify.dds",
+        "highlight": "SV_Fortify_HL.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-004",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop",
+        "selector": 3
+      },
+      "expected": {
+        "asset": "SV_UnitEmbark.dds",
+        "highlight": "SV_Embark_HL.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-005",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop",
+        "selector": 4
+      },
+      "expected": {
+        "asset": "SV_UnitTrade.dds",
+        "highlight": "SV_Trade_HL.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.loaded-art-001",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART",
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "loaded-art",
+        "loaded_count": 232,
+        "cache_index": 0
+      },
+      "expected": {
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.loaded-art-002",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART",
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "loaded-art",
+        "loaded_count": 232,
+        "cache_index": 231
+      },
+      "expected": {
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.loaded-art-003",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART",
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "loaded-art",
+        "loaded_count": 232,
+        "cache_index": 232
+      },
+      "expected": {
+        "draw": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.loaded-art-004",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART",
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "loaded-art",
+        "loaded_count": 232,
+        "cache_index": 255
+      },
+      "expected": {
+        "draw": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.loaded-art-005",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART",
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "loaded-art",
+        "loaded_count": 164,
+        "cache_index": 163
+      },
+      "expected": {
+        "draw": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.loaded-art-006",
+      "rules": [
+        "C6-UNITS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-ART",
+        "UI-C6E-UNIT-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "loaded-art",
+        "loaded_count": 164,
+        "cache_index": 164
+      },
+      "expected": {
+        "draw": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-001",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": false,
+        "qualified_combat_category": false,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-002",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": false,
+        "qualified_combat_category": false,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-003",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": false,
+        "qualified_combat_category": true,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-004",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": false,
+        "qualified_combat_category": true,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-005",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": true,
+        "qualified_combat_category": false,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-006",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": true,
+        "qualified_combat_category": false,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-007",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": true,
+        "qualified_combat_category": true,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-008",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": false,
+        "qualified_embark_state": true,
+        "qualified_combat_category": true,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-009",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": false,
+        "qualified_combat_category": false,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-010",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": false,
+        "qualified_combat_category": false,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-011",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": false,
+        "qualified_combat_category": true,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-012",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": false,
+        "qualified_combat_category": true,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-013",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": true,
+        "qualified_combat_category": false,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-014",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": true,
+        "qualified_combat_category": false,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-015",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": true,
+        "qualified_combat_category": true,
+        "qualified_trade_category": false
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.backdrop-select-016",
+      "rules": [
+        "C6-UNITS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-UNIT-DESCRIPTOR",
+        "UI-C6E-UNIT-ANIMATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "backdrop-select",
+        "qualified_FORTIFY_state": true,
+        "qualified_embark_state": true,
+        "qualified_combat_category": true,
+        "qualified_trade_category": true
+      },
+      "expected": {
+        "selector": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-UNITS.world-anchor-001",
+      "rules": [
+        "C6-UNITS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-UNITS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "world-anchor",
+        "strategic": false,
+        "show_city_banners": false
+      },
+      "expected": {
+        "civilian_military_airbase_selected_hidden": false,
+        "garrison_hidden": false
+      }
+    },
+    {
+      "id": "C6-UNITS.world-anchor-002",
+      "rules": [
+        "C6-UNITS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-UNITS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "world-anchor",
+        "strategic": false,
+        "show_city_banners": true
+      },
+      "expected": {
+        "civilian_military_airbase_selected_hidden": false,
+        "garrison_hidden": false
+      }
+    },
+    {
+      "id": "C6-UNITS.world-anchor-003",
+      "rules": [
+        "C6-UNITS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-UNITS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "world-anchor",
+        "strategic": true,
+        "show_city_banners": false
+      },
+      "expected": {
+        "civilian_military_airbase_selected_hidden": true,
+        "garrison_hidden": true
+      }
+    },
+    {
+      "id": "C6-UNITS.world-anchor-004",
+      "rules": [
+        "C6-UNITS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-UNITS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "world-anchor",
+        "strategic": true,
+        "show_city_banners": true
+      },
+      "expected": {
+        "civilian_military_airbase_selected_hidden": true,
+        "garrison_hidden": false
+      }
+    }
+  ]
+}

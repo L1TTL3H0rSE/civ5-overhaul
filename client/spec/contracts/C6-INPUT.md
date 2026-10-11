@@ -19,3 +19,12 @@ vector expectations are DATA identities even when a neighboring rule is BINARY.
 | C6-INPUT-08 | CORPUS | CP InGame.lua:1215-1248 | Screen-edge enter/exit emits matching camera start/stop events forward/back/left/right unless a city screen is open. Both enter and exit short-circuit for city screen. This contracts event requests, not pan speed, acceleration, keyboard/wheel mapping or world limits. |
 | C6-INPUT-09 | UNKNOWN | MEASURE-C6-PICK; MEASURE-C6-INPUT | Resolve full ProcessStrategicViewMouseClick behavior for city/foreign city/unit/stack/resource/overlay overlap, capture dragging/wheel/keyboard hotkeys and selection precedence, HUD/modal consumption, double-click/touch and right-button scrolling cases. Do not derive the whole dispatcher from a rectangle helper. |
 | C6-INPUT-10 | UNKNOWN | MEASURE-C6-SOURCES | Confirm the live WorldView/Lua companions and any native interface-mode handler priority. CP and VP alternatives agree on some routes but differ materially on queued, air, trade and squad behavior. |
+
+## C6e addendum
+
+[C6-PICK](C6-PICK.md) supplies the strategic geometric screen-to-plot
+helper, including float32 ties, repeated X images, grid gaps and off-map
+rejection. It does not replace C5 ownership, legality or action dispatch.
+The actual renderer viewport/window origin and explicit camera are required;
+native window-message quantization remains A6-C6E-PICK. Earlier UNKNOWN
+rows/vectors remain intact and are narrowed by this new family only.

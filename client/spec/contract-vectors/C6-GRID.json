@@ -1,0 +1,667 @@
+{
+  "schema": 1,
+  "family": "C6-GRID",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-GRID.composition-001",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": false,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "none",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-002",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": true,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "hidden",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.2799999833106994,
+          0.23999998569488523,
+          0.07999999523162843,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-003",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": false,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "unexplored",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-004",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": true,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "none",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-005",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": false,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "hidden",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.05999999642372131,
+          0.11999999284744262,
+          0.23999998569488523,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-006",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": true,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "unexplored",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-007",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": false,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "none",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-008",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": true,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "hidden",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.2799999833106994,
+          0.23999998569488523,
+          0.07999999523162843,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-009",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": false,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "unexplored",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-010",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": true,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "none",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-011",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": false,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "hidden",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.05999999642372131,
+          0.11999999284744262,
+          0.23999998569488523,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.composition-012",
+      "rules": [
+        "C6-GRID-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-DISPATCH",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "composition",
+        "initial_destination": [
+          0.15,
+          0.3,
+          0.6,
+          1
+        ],
+        "terrain_covers_sample": true,
+        "terrain_sample": [
+          0.7,
+          0.6,
+          0.2,
+          1
+        ],
+        "fog_cover": "unexplored",
+        "target": "explicit UNORM",
+        "grid": true
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ],
+        "picking_lattice_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.clear-request-001",
+      "rules": [
+        "C6-GRID-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "clear-request",
+        "observed_stage": "Clear",
+        "proposed_promotion": "black gap certified"
+      },
+      "expected": {
+        "clear_stage_label_present": true,
+        "promotion_supported": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.clear-request-002",
+      "rules": [
+        "C6-GRID-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "clear-request",
+        "observed_stage": "Clear",
+        "proposed_promotion": "actual target format certified"
+      },
+      "expected": {
+        "clear_stage_label_present": true,
+        "promotion_supported": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-GRID.clear-request-003",
+      "rules": [
+        "C6-GRID-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-GRID-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "clear-request",
+        "observed_stage": "Clear",
+        "proposed_promotion": "sample coverage certified"
+      },
+      "expected": {
+        "clear_stage_label_present": true,
+        "promotion_supported": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

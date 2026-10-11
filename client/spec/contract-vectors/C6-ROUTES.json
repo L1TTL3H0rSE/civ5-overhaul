@@ -1,0 +1,543 @@
+{
+  "schema": 1,
+  "family": "C6-ROUTES",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-ROUTES.color-001",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": -1,
+        "pillaged": false,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.2,
+          0.2,
+          0.4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-002",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": -1,
+        "pillaged": true,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.4,
+          0.1,
+          0.1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-003",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 0,
+        "pillaged": false,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.2,
+          0.2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-004",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 0,
+        "pillaged": true,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.4,
+          0.1,
+          0.1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-005",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 1,
+        "pillaged": false,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.3,
+          0.2,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-006",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 1,
+        "pillaged": true,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.4,
+          0.1,
+          0.1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-007",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 7,
+        "pillaged": false,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.2,
+          0.2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-008",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 7,
+        "pillaged": true,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.4,
+          0.1,
+          0.1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-009",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 12,
+        "pillaged": false,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.2,
+          0.2,
+          0.2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.color-010",
+      "rules": [
+        "C6-ROUTES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER",
+        "UI-C6E-ROUTE-CACHE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "color",
+        "route_type": 12,
+        "pillaged": true,
+        "qualified_geometry": true
+      },
+      "expected": {
+        "source_rgba": [
+          0.4,
+          0.1,
+          0.1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.geometry-provider-001",
+      "rules": [
+        "C6-ROUTES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry-provider",
+        "route_enabled": true,
+        "qualified_key_found": true,
+        "geometry_entries": 2
+      },
+      "expected": {
+        "draw_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.geometry-provider-002",
+      "rules": [
+        "C6-ROUTES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry-provider",
+        "route_enabled": true,
+        "qualified_key_found": false,
+        "geometry_entries": 0
+      },
+      "expected": {
+        "draw_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.geometry-provider-003",
+      "rules": [
+        "C6-ROUTES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry-provider",
+        "route_enabled": false,
+        "qualified_key_found": true,
+        "geometry_entries": 1
+      },
+      "expected": {
+        "draw_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.geometry-provider-004",
+      "rules": [
+        "C6-ROUTES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-ROUTE-CONSUMER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "geometry-provider",
+        "route_enabled": true,
+        "qualified_key_found": true,
+        "geometry_entries": 0
+      },
+      "expected": {
+        "draw_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ROUTES.remembered-route-001",
+      "rules": [
+        "C6-ROUTES-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-ROUTES"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "remembered-route",
+        "route_source": "remembered",
+        "pillage_qualified": false
+      },
+      "expected": {
+        "identity_available": true,
+        "native_hidden_mesh_qualified": false
+      }
+    },
+    {
+      "id": "C6-ROUTES.remembered-route-002",
+      "rules": [
+        "C6-ROUTES-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-ROUTES"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "remembered-route",
+        "route_source": "raw-current-hidden",
+        "pillage_qualified": true
+      },
+      "expected": {
+        "identity_available": false,
+        "native_hidden_mesh_qualified": false
+      }
+    },
+    {
+      "id": "C6-ROUTES.remembered-route-003",
+      "rules": [
+        "C6-ROUTES-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-ROUTES"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "remembered-route",
+        "route_source": "visible",
+        "pillage_qualified": true
+      },
+      "expected": {
+        "identity_available": true,
+        "native_hidden_mesh_qualified": false
+      }
+    }
+  ]
+}

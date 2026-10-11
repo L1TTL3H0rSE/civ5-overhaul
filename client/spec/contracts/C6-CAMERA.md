@@ -22,3 +22,12 @@ Computational groups: `declared` (01), `projection` (02), `wrap` (03),
 plot centers relative to the same camera; they are not ten native loads.
 The calibration group intentionally supplies different nonzero coefficients:
 none is presented as the P2 world basis.
+
+## C6e addendum
+
+[C6-PICK](C6-PICK.md) uses this family's declared pan/zoom/viewport
+and closed-interval wrapped pan. C6e resolves the geometric inverse and
+candidate/tie order, not the restored native camera or texture phase.
+A diagnostic camera must remain labelled diagnostic, including for clicks.
+The existing A6-C6C-BASE/CAMERA request is shared by C6e; no second camera
+capture session is requested.
