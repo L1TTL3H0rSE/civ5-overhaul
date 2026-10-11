@@ -23,6 +23,65 @@ J c4eVector(Vfs &v, const std::string &family, const J &in) {
     p.context = ui.create(parseXml("<Context ID='C4eProbe'/>"), NULL, NULL, "C4e-vector-fixture");
     p.lua.providerState["loaded_state"] = J::object();
     J out = J::object();
+    if (family == "C4-PROFILE" && in.has("native_evaluated_rows")) {
+        require(in["query_sequence_is_stipulated"].boolean() && in["all_rows_activated_and_imported"].boolean(), "qualified import sequence required");
+        J rows = in["native_evaluated_rows"];
+        for (size_t i = 0; i < rows.a.size(); ++i) rows[i]["evaluated_path"] = rows[i]["path"];
+        J index = importIndex(rows);
+        out["import_mount_winner"] = index["index_by_normalized_basename"][basename(rows[0]["path"].str())];
+        out["owner_winner_asserted"] = false; return out;
+    }
+    if (family == "C4-PROFILE" && in.has("captured_include_list")) {
+        require(in["successful_chunks"].boolean(), "qualified successful include fixtures required");
+        p.start(); p.lua.evaluate(p.context, "executions={}; return nil");
+        std::vector<std::string> previous = v.includeList; v.includeList.clear();
+        for (size_t i = 0; i < in["captured_include_list"].a.size(); ++i) {
+            std::string path = in["captured_include_list"][i].str(); v.includeList.push_back(path);
+            p.lua.includeFixtures[path] = "executions[#executions+1]=" + J(path).dump();
+        }
+        try { out["returned_matches"] = p.lua.include(p.context, in["pattern"].str(), in["all"].boolean()); }
+        catch (...) { v.includeList = previous; throw; }
+        v.includeList = previous; out["executed_paths"] = p.run("executions")[0]["value"];
+        out["owner_winner_asserted"] = false; return out;
+    }
+    if (family == "C4-CALLBACKS" && in.has("call")) {
+        J &loaded = p.lua.providerState["loaded_state"];
+        if (in.has("native_overlay_mode")) loaded["native_overlay_mode"] = in["native_overlay_mode"];
+        if (in.has("unit_combat_class_infos")) {
+            require(in["valid_core_info_provider"].boolean() && in["all_unlisted_indices_null"].boolean(), "stipulated info provider required");
+            loaded["unit_combat_class_infos"] = J::array();
+            for (int i = 0; i < in["num_unit_combat_class_infos"].num(); ++i) loaded["unit_combat_class_infos"].add(J());
+            for (size_t i = 0; i < in["unit_combat_class_infos"].a.size(); ++i) {
+                const J &info = in["unit_combat_class_infos"][i];
+                if (info["present"].boolean()) loaded["unit_combat_class_infos"][info["index"].num()] = info["description"];
+            }
+        }
+        if (in.has("native_map_provider_present")) {
+            loaded["native_map_provider_present"] = in["native_map_provider_present"];
+            loaded["world_conversions"][in["args"][0].dump() + "," + in["args"][1].dump()] = in["supplied_world_conversion"];
+        }
+        p.start();
+        if (in.has("local_dense_subscribers")) {
+            p.lua.evaluate(p.context, "callbacks={}; names={}; invocations={}; return nil");
+            for (size_t i = 0; i < in["local_dense_subscribers"].a.size(); ++i) {
+                p.global("name", in["local_dense_subscribers"][i]);
+                p.lua.evaluate(p.context, "local id=name; local cb=callbacks[id] or function() invocations[#invocations+1]=id end; "
+                    "callbacks[id]=cb; names[cb]=id; Events.GameplaySetActivePlayer.Add(cb); return nil");
+            }
+            out["returns"] = values(p.run(in["call"].str()));
+            const std::vector<Subscription> &subscribers = p.lua.subscribers["Events.GameplaySetActivePlayer"];
+            out["local_subscribers"] = J::array(); lua_State *L = p.lua.contexts[p.context].thread;
+            for (size_t i = 0; i < subscribers.size(); ++i) {
+                lua_rawgeti(L, LUA_REGISTRYINDEX, subscribers[i].ref); lua_setglobal(L, "stored");
+                out["local_subscribers"].add(p.lua.evaluate(p.context, "return names[stored]"));
+            }
+            out["count"] = (int)subscribers.size(); out["invocations"] = p.run("invocations")[0]["value"];
+            out["function_argument_error"] = false; return out;
+        }
+        out["returns"] = values(p.call(in["call"].str().substr(0, in["call"].str().find('(')), in["args"]));
+        int localized = 0; for (size_t i = 0; i < p.lua.calls.a.size(); ++i) if (p.lua.calls[i]["api"].str().find("Locale.") == 0) ++localized;
+        out["localization_calls"] = localized; out["world_basis_inferred"] = false; return out;
+    }
     if (family == "C4-CONTROL") {
         std::string call = in["call"].str();
         if (in.has("old_children")) {

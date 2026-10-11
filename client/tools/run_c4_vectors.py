@@ -128,7 +128,7 @@ def main():
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
                    started=time.time(), executable_sha256=executable, inputs={})
     for path in sorted((REPO / 'client/spec/contract-vectors').glob('C4-*.json')):
-        if args.baseline and path.stem in ('C4-PROVIDERS', 'C4-SOURCES', 'C4-AUTOSIZE', 'C4-GLYPHS', 'C4-WIDGETS', 'C4-ENV'):
+        if args.baseline and path.stem not in ('C4-CORE', 'C4-EVENT', 'C4-LOAD', 'C4-MINIMAP', 'C4-PROGRESS', 'C4-STATE', 'C4-TEXTBUTTON'):
             continue
         doc = json.loads(path.read_text(encoding='utf-8'))
         target = out / path.name

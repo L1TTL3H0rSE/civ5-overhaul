@@ -382,8 +382,8 @@ void LuaHost::environment(Node *n) {
     closure(L, n, "InStrategicView");
     lua_setfield(L, -2, "InStrategicView");
     if (ui.vfs.profile["m2"].boolean() || providerState.has("loaded_state")) {
-        const char *globals[] = {"GetGameViewRenderType", "IsGameCoreBusy", "GetStrategicViewOverlays", "GetStrategicViewIconSettings"};
-        for (int i = 0; i < 4; ++i) { closure(L, n, globals[i]); lua_setfield(L, -2, globals[i]); }
+        const char *globals[] = {"GetGameViewRenderType", "IsGameCoreBusy", "GetStrategicViewOverlays", "GetStrategicViewIconSettings", "GetOverlayLegend", "GridToWorld"};
+        for (size_t i = 0; i < sizeof(globals)/sizeof(*globals); ++i) { closure(L, n, globals[i]); lua_setfield(L, -2, globals[i]); }
     }
     svEnvironment(L, n);
     for (std::set<std::string>::const_iterator i = coreGlobals.begin(); i != coreGlobals.end(); ++i) {
@@ -687,6 +687,8 @@ static Node *argumentControl(lua_State *L, int at) {
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
+    int hud = hudProviderCall(L, name);
+    if (hud >= 0) return hud;
     int loaded = loadedCall(L, n, name);
     if (loaded >= 0) return loaded;
     int environmental = environmentCall(L, name);
