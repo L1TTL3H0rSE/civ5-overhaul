@@ -142,7 +142,7 @@ void svAddEntities(J &draws,J &report,const J &snapshot,const J &camera,const J 
                 row["asset"]=kind=="icon" ? unit["art"]["Asset"] : unit["textures"][kind=="highlight" ? "highlight" : "asset"];
                 row["color"]=unit["palette"]["A"];row["secondary"]=unit["palette"]["B"];row["opacity"]=1;row["pulse"]=1;
                 row["knowledge"]="qualified visible bounded stationary representative; explicit nonanimated draw state";
-                SvPrimitive p;p.size=kind=="icon" ? svPair(composition["icon_size"]) : size;p.origin=kind=="icon" ? svPair(composition["icon_origin"]) : kind=="highlight" ? b : svPair(composition["backdrop_origin"]);p.uvScale=Vec(1,1);
+                SvPrimitive p;p.size=kind=="icon" ? svPair(composition["icon_size"]) : size;p.origin=kind=="icon" ? svPair(composition["icon_origin"]) : kind=="highlight" ? b : svPair(composition[kind=="extra-backdrop" ? "extra_origin" : "backdrop_origin"]);p.uvScale=Vec(1,1);
                 int n=svAppendLayer(draws,row,p,snapshot,camera);total+=n;if(kind=="highlight") increment(report["layers"],"selection",n);
             }
             J healthInput=J::object();healthInput["health"]=unit["hp"].num()/unit["max_hp"].num();healthInput["raw_opacity"]=1;healthInput["B"]=b.json();healthInput["S"]=size.json();healthInput["v"]=0;

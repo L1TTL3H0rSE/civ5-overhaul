@@ -64,7 +64,7 @@ class Input {
         if(ownCount>1) { row["refusal"]="stack selection priority UNKNOWN";return row; }
         if(ownCount==1) {
             int ok=bridge<decltype(&civ5core_ui_select_unit)>("civ5core_ui_select_unit")(lua.coreHandle,(int)current["player"].num(),own);
-            require(ok!=0,bridge<decltype(&civ5core_last_error)>("civ5core_last_error")());
+            if(!ok) { const char *error=bridge<decltype(&civ5core_last_error)>("civ5core_last_error")();throw std::runtime_error(error ? error : "CL4 selection failed"); }
             J selected=svRoot(lua,"local u=assert(UI.GetHeadSelectedUnit()); local p=assert(UI.GetSelectionPlot()); return {id=u:GetID(),owner=u:GetOwner(),x=p:GetX(),y=p:GetY()} ");
             require(selected["id"].num()==own && selected["owner"].num()==current["player"].num() && selected["x"].num()==x && selected["y"].num()==y,"CL4 selection readback differs");
             row["action"]="select";row["selection"]=selected;session.refresh();lua.providerState["loaded_state"]["selected_unit"]=selected;
@@ -124,6 +124,16 @@ class Input {
         if(test) {
             session.verifyReadOnly();int player=(int)session.plots["active_player"].num();const J *from=unitPlot(session.plots,player,1002);require(from!=NULL,"Warrior1002 is not visible");
             int x=(int)(*from)["x"].num(),y=(int)(*from)["y"].num();J oldCamera=camera;unsigned oldW=renderer.width,oldH=renderer.height;
+            J coldPlots=session.plots,baseFog=scene.report["layer_coverage"]["fog"];
+            camera["grid"]=true;redraw();capture("grid-fog-on");
+            require(scene.report["layer_coverage"]["fog"].dump()==baseFog.dump(),"grid changed full-hex fog coverage");
+            report["cold_load"]["grid_fog_on"]=scene.report["layer_coverage"]["fog"];
+            J oldFog=lua.providerState["sv"]["fog_drawing"];
+            lua.evaluate(ui.root,"StrategicViewShowFogOfWar(false); return nil");redraw();capture("grid-fog-off");
+            const J &off=scene.report["layer_coverage"]["fog"];
+            require(off["hidden_draws"].num()==0 && off["unexplored_draws"].num()==baseFog["unexplored_draws"].num() && off["unknown_background_draws"].num()==baseFog["unknown_background_draws"].num() && off["hidden_terrain_restored"].num()==0,"cold fog toggle disclosed unknown terrain or uncovered unexplored");
+            report["cold_load"]["grid_fog_off"]=off;session.refresh();require(session.plots.dump()==coldPlots.dump(),"fog/grid toggle changed team knowledge");session.verifyReadOnly();
+            lua.evaluate(ui.root,oldFog.boolean() ? "StrategicViewShowFogOfWar(true); return nil" : "StrategicViewShowFogOfWar(false); return nil");camera=oldCamera;redraw();report["cold_load"]["knowledge_unchanged"]=true;
             RECT resized={0,0,1280,720};AdjustWindowRect(&resized,WS_OVERLAPPEDWINDOW,FALSE);
             require(SetWindowPos(renderer.window,NULL,80,100,resized.right-resized.left,resized.bottom-resized.top,SWP_NOZORDER|SWP_NOACTIVATE)!=0,"resize own test window");viewport();
             Vec at=screen(x,y);POINT desktop={(LONG)at.x,(LONG)at.y};ClientToScreen(renderer.window,&desktop);POINT local=desktop;ScreenToClient(renderer.window,&local);
