@@ -22,6 +22,17 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if 'registry_rows' in value:
+        target = out / f'fixture-mods-{serial}.db'
+        with closing(sqlite3.connect(':memory:')) as db:
+            if value['query_prepared']:
+                db.execute('CREATE TABLE ModProperties(ModID TEXT, Version INTEGER, Name TEXT, Value TEXT)')
+                db.executemany('INSERT INTO ModProperties VALUES(?,?,?,?)',
+                               [tuple(row[k] for k in ('ModID', 'Version', 'Name', 'Value')) for row in value['registry_rows']])
+            else:
+                db.execute('CREATE TABLE Unrelated(ID INTEGER)')
+            target.write_bytes(db.serialize())
+        value['prepared_mods'] = str(target)
     if 'paired_lua' in value or 'independently_selected_lua' in value:
         directory = out / ('source-fixture-' + serial)
         stem = value.get('context_stem', 'CompanionProbe')

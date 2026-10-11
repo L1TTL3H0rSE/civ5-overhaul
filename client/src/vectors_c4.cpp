@@ -3,11 +3,14 @@
 namespace c3 {
 std::string m2Ownership(Node *node);
 J c4cVector(Vfs &vfs, const std::string &family, const J &input);
+J c4eVector(Vfs &vfs, const std::string &family, const J &input);
 J notificationArgs(const J &row);
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
 static J c4Vector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C4-EXPORTS" || family == "C4-OPTIONS" || family == "C4-SESSION" || family == "C4-CONTROL" ||
+        family == "C4-ANIMATION" || family == "C4-DATA" || family == "C4-PROFILE" || family == "C4-CALLBACKS") return c4eVector(v, family, in);
     if (family == "C4-AUTOSIZE" || family == "C4-PROVIDERS" || family == "C4-SOURCES" ||
         family == "C4-WIDGETS" || family == "C4-GLYPHS" || family == "C4-ENV") return c4cVector(v, family, in);
     if (in.has("prepared_database")) v.profile["database"] = in["prepared_database"];

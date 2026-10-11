@@ -7,7 +7,7 @@ static J::Type optionType(const std::string &key) {
         "GetSinglePlayerQuickCombatEnabled|GetSinglePlayerQuickMovementEnabled|GetMultiplayerQuickCombatEnabled|GetMultiplayerQuickMovementEnabled|"
         "GetStraightZoom|GetPolicyInfo|GetScoreList|GetMPScoreList|GetEnableMapInertia|GetSkipIntroVideo|GetAutoUIAssets|GetSmallUIAssets|"
         "GetAutoUnitCycle|GetTurnNotifySteamInvite|GetTurnNotifyEmail|GetTurnNotifySmtpTLS|GetFullscreen|GetVSync|GetGPUTextureDecode|"
-        "GetHDStrategicView|GetMinimizeGrayTiles|GetFadeShadows|", key)) return J::Bool;
+        "GetHDStrategicView|GetMinimizeGrayTiles|GetFadeShadows|GetResourceOn|GetShowTradeOn|GetGridOn|GetYieldOn|GetHideTouchHelp|", key)) return J::Bool;
     if (contains("|GetTurnNotifyEmailAddress|GetTurnNotifySmtpEmailAddress|GetTurnNotifySmtpHost|GetTurnNotifySmtpUsername|GetLANNickName|"
                  "GetTurnNotifySmtpPassword|", key)) return J::String;
     if (key == "GetWindowResolution") return J::Array;
@@ -19,6 +19,8 @@ static J::Type optionType(const std::string &key) {
 bool LuaHost::optionsProvider(const std::string &name) {
     if (name.substr(0, 15) != "OptionsManager.") return false;
     std::string method = name.substr(15);
+    if (contains("|GetResourceOn|GetShowTradeOn|GetGridOn|GetYieldOn|GetHideTouchHelp|GetPolicyInfo|GetScoreList|GetMPScoreList|"
+                 "GetSmallUIAssets|GetAutoUnitCycle|IsNoBasicHelp|IsNoCitizenWarning|IsNoTileRecommendations|IsCivilianYields|GetFullscreen|", method)) return true;
     if (contains("|GetMaxResolution|IsAALevelSupported|IsGPUTextureDecodeSupported|SyncResolutionOptionsCache|"
                  "GetTooltip1Seconds|GetTooltip2Seconds|GetDragSpeed|GetPinchSpeed|SetTurnNotifySmtpPassword_Cached|", method)) return true;
     return method.size() > 7 && method.substr(method.size() - 7) == "_Cached" && optionType(method.substr(0, method.size() - 7)) != J::Null;
@@ -63,12 +65,14 @@ int LuaHost::options(lua_State *L, const std::string &name) {
     }
     bool cached = method.size() > 7 && method.substr(method.size() - 7) == "_Cached";
     std::string key = cached ? method.substr(0, method.size() - 7) : method;
-    const J &value = providerState[cached ? "cached_options" : "committed_options"][key];
+    const J &value = providerState[cached ? "cached_options" : providerState.has("current_options") ? "current_options" : "committed_options"][key];
     require(value.type == optionType(key), "profile error: missing/invalid option " + method);
     if (value.type == J::Array) {
         require(value.a.size() == 2 && value[0].type == J::Number && value[1].type == J::Number, "window resolution tuple required");
         push(L, value[0]); push(L, value[1]); return 2;
     }
-    push(L, value); return 1;
+    if (!cached && (key == "GetDragSpeed" || key == "GetPinchSpeed")) lua_pushnumber(L, (float)value.num());
+    else push(L, value);
+    return 1;
 }
 }
