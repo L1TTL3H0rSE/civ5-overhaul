@@ -21,3 +21,10 @@ owner's first frame already had that state. CORPUS aliases/hashes are in
 | C4-STATE-12 | CORPUS | EUI TopPanel.lua:161,1129-1146; NotificationPanel.lua:865-871; EUI_core_library.lua | Deal, active-player, team and database consumers require coherent providers sharing the loaded game. Capturing a provider function value is not the same as calling it; do not initialize fake gameplay globals just to satisfy an alias read. |
 | C4-STATE-13 | UNKNOWN | MEASURE-C4A-API; MEASURE-C4A-STATE | Capture loaded return values/arity for remaining UI.*, input modifiers, options, world hooks, notification/deal helpers, icon owner overrides and selection changes reached before first frame. The complete lexical frontier is m2-exe-api-calls.json; it is not completely resolved by these bounded rules. |
 | C4-STATE-14 | UNKNOWN | MEASURE-C4A-FRAME | Establish actual no-selection, interface mode, view mode, city-screen/modal state, active player, camera and turn/date at the accepted phase. Do not hardcode the desired acceptance state as proof the native load produces it. |
+
+
+## C4c addendum
+
+C4-PROVIDERS-05–07 restates the selection/deal wrappers with an explicit pre/post-load boundary: query the real current provider, use core push bridges, preserve one-result nil routes, and do not turn missing bridges or Loaded=false into a fake null deal. C4-PROVIDERS-01–04 adds GetActivatedMods and the two separate PreGame seed reads. Phase values and bridge lifetime remain CL4/measurement dependencies.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

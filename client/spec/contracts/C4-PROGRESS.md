@@ -25,3 +25,10 @@ generalized beyond the inspected path.
 | C4-PROGRESS-10 | UNKNOWN | MEASURE-C4A-PROGRESS | Capture constructor defaults, SetSize/reanchor-after-percent behavior, non-finite/borderline float inputs and default/unrecognized Direction on real controls before generalizing beyond these bounded setter rules. |
 | C4-PROGRESS-11 | UNKNOWN | MEASURE-C4A-PROGRESS; MEASURE-C4A-COMPOSITE | Full Bar/TextureBar draw colors, crop/UV details, shadows and Meter radial shader/raster behavior require the remaining static area or authorized native rendering measurement. Numeric state vectors do not establish pixel conformance. |
 | C4-PROGRESS-12 | UNKNOWN | MEASURE-C4A-CONTROLS | Remaining TextButton states beyond C4-TEXTBUTTON, RadioButton, FlipAnim/SlideAnim and hidden-screen Line/ReplayMap behaviors not covered by C2 require named-control measurements or a further static-area contract. Recognizing the XML tag is insufficient. |
+
+
+## C4c addendum
+
+C4-WIDGETS-12–14 narrows rule 11 with Meter defaults, ShadowAlpha (not ShadowColor), half-window geometry, odd-width shadow source offset and submission order. C4-WIDGETS-15 retains the radial shader/raster gate. Other reached FlipAnim, RadioButton, HideOnMouseOver and ReplayMap slices are separately bounded in C4-WIDGETS; none implies complete control or pixel coverage.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

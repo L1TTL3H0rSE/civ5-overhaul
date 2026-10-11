@@ -1,0 +1,1101 @@
+{
+  "schema": 1,
+  "family": "C4-SOURCES",
+  "profile": "C4c M2-P2 isolated supplied inputs; ANALYST; no native execution or pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-SOURCES.pair-15semi1",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "15;1"
+      },
+      "expected": {
+        "parsed_pair": [
+          15,
+          15
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-385",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "385"
+      },
+      "expected": {
+        "parsed_pair": [
+          385,
+          385
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-0",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "0"
+      },
+      "expected": {
+        "parsed_pair": [
+          0,
+          0
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-12",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "12"
+      },
+      "expected": {
+        "parsed_pair": [
+          12,
+          12
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-minus9",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "-9"
+      },
+      "expected": {
+        "parsed_pair": [
+          -9,
+          -9
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-plus5",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "+5"
+      },
+      "expected": {
+        "parsed_pair": [
+          5,
+          5
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-15semi999",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "15;999"
+      },
+      "expected": {
+        "parsed_pair": [
+          15,
+          15
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-385semi0",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "385;0"
+      },
+      "expected": {
+        "parsed_pair": [
+          385,
+          385
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-0007",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "0007"
+      },
+      "expected": {
+        "parsed_pair": [
+          7,
+          7
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.pair-64semi",
+      "rules": [
+        "C4-SOURCES-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-PAIR-RECOVERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "parse_size_only",
+        "attribute": "64;"
+      },
+      "expected": {
+        "parsed_pair": [
+          64,
+          64
+        ],
+        "parser_exception": false,
+        "final_control_size_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.rootless-plothelptext",
+      "rules": [
+        "C4-SOURCES-04",
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "context_stem": "PlotHelpText",
+        "selected_xml": true,
+        "paired_lua": "selected-independent.lua"
+      },
+      "expected": {
+        "xml_definition_success": true,
+        "xml_child_controls": 0,
+        "xml_templates": 0,
+        "paired_lua_step": "execute selected-independent.lua",
+        "lower_xml_retry": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.rootless-techpopup",
+      "rules": [
+        "C4-SOURCES-04",
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "context_stem": "TechPopup",
+        "selected_xml": true,
+        "paired_lua": "selected-independent.lua"
+      },
+      "expected": {
+        "xml_definition_success": true,
+        "xml_child_controls": 0,
+        "xml_templates": 0,
+        "paired_lua_step": "execute selected-independent.lua",
+        "lower_xml_retry": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.rootless-diplolist",
+      "rules": [
+        "C4-SOURCES-04",
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "context_stem": "DiploList",
+        "selected_xml": true,
+        "paired_lua": "selected-independent.lua"
+      },
+      "expected": {
+        "xml_definition_success": true,
+        "xml_child_controls": 0,
+        "xml_templates": 0,
+        "paired_lua_step": "execute selected-independent.lua",
+        "lower_xml_retry": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.rootless-productionpopup",
+      "rules": [
+        "C4-SOURCES-04",
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "context_stem": "ProductionPopup",
+        "selected_xml": true,
+        "paired_lua": "selected-independent.lua"
+      },
+      "expected": {
+        "xml_definition_success": true,
+        "xml_child_controls": 0,
+        "xml_templates": 0,
+        "paired_lua_step": "execute selected-independent.lua",
+        "lower_xml_retry": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.independent-companion-normal",
+      "rules": [
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected_xml_definition": "selected.xml",
+        "independently_selected_lua": "other-mount.lua"
+      },
+      "expected": {
+        "paired_lua_step": "execute other-mount.lua",
+        "xml_source_reselected": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.independent-companion-rootless",
+      "rules": [
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected_xml_definition": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "independently_selected_lua": "same-stem.lua"
+      },
+      "expected": {
+        "paired_lua_step": "execute same-stem.lua",
+        "xml_source_reselected": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.independent-companion-empty-context",
+      "rules": [
+        "C4-SOURCES-05"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-ROOTLESS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected_xml_definition": "<Context/>",
+        "independently_selected_lua": "selected.lua"
+      },
+      "expected": {
+        "paired_lua_step": "execute selected.lua",
+        "xml_source_reselected": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.instance-empty",
+      "rules": [
+        "C4-SOURCES-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INSTANCE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<Context><Instance Name=\"\"><Container ID=\"Root\"/></Instance></Context>"
+      },
+      "expected": {
+        "template_key": "",
+        "live_children": 0
+      }
+    },
+    {
+      "id": "C4-SOURCES.instance-named",
+      "rules": [
+        "C4-SOURCES-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INSTANCE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<Context><Instance Name=\"Notice\"><Container ID=\"Root\"/></Instance></Context>"
+      },
+      "expected": {
+        "template_key": "Notice",
+        "live_children": 0
+      }
+    },
+    {
+      "id": "C4-SOURCES.instance-absent",
+      "rules": [
+        "C4-SOURCES-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INSTANCE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "xml": "<Context><Instance ><Container ID=\"Root\"/></Instance></Context>"
+      },
+      "expected": {
+        "named_template_registered": false,
+        "live_children": 0
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-later-different",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          },
+          {
+            "evaluated_path": "B/X.lua",
+            "exists": true,
+            "content_identity": "b"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "B/X.lua"
+        },
+        "missing_rows_skipped": 0,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-reverse-different",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "B/X.lua",
+            "exists": true,
+            "content_identity": "b"
+          },
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "A/X.lua"
+        },
+        "missing_rows_skipped": 0,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-same-bytes",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          },
+          {
+            "evaluated_path": "B/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "B/X.lua"
+        },
+        "missing_rows_skipped": 0,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-case-key",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          },
+          {
+            "evaluated_path": "B/x.LUA",
+            "exists": true,
+            "content_identity": "b"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "B/x.LUA"
+        },
+        "missing_rows_skipped": 0,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-missing-first",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": false,
+            "content_identity": null
+          },
+          {
+            "evaluated_path": "B/X.lua",
+            "exists": true,
+            "content_identity": "b"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "B/X.lua"
+        },
+        "missing_rows_skipped": 1,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-missing-last",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          },
+          {
+            "evaluated_path": "B/X.lua",
+            "exists": false,
+            "content_identity": null
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "A/X.lua"
+        },
+        "missing_rows_skipped": 1,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-missing-only",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": false,
+            "content_identity": null
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {},
+        "missing_rows_skipped": 1,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-continues",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": false,
+            "content_identity": null
+          },
+          {
+            "evaluated_path": "B/Y.lua",
+            "exists": true,
+            "content_identity": "b"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "y.lua": "B/Y.lua"
+        },
+        "missing_rows_skipped": 1,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.imports-independent-keys",
+      "rules": [
+        "C4-SOURCES-01",
+        "C4-SOURCES-02",
+        "C4-SOURCES-03"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "one_modding_mount",
+        "supplied_query_rows": [
+          {
+            "evaluated_path": "A/X.lua",
+            "exists": true,
+            "content_identity": "a"
+          },
+          {
+            "evaluated_path": "B/Y.lua",
+            "exists": true,
+            "content_identity": "b"
+          },
+          {
+            "evaluated_path": "C/X.lua",
+            "exists": true,
+            "content_identity": "c"
+          }
+        ]
+      },
+      "expected": {
+        "index_by_normalized_basename": {
+          "x.lua": "C/X.lua",
+          "y.lua": "B/Y.lua"
+        },
+        "missing_rows_skipped": 0,
+        "later_rows_attempted": true
+      }
+    },
+    {
+      "id": "C4-SOURCES.common-index-shared-ui",
+      "rules": [
+        "C4-SOURCES-10"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SHARED-MOUNT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "eligible_common_package_index",
+        "explicit_directories": [],
+        "package_relative_files": [
+          "UI/InGame/Popups/ConfirmKick.xml",
+          "UI/FrontEnd/Multiplayer/ChangeSmtpPassword.xml"
+        ],
+        "other_mode_directories": [],
+        "ui_skin_declared": false
+      },
+      "expected": {
+        "index_candidates": [
+          "UI/InGame/Popups/ConfirmKick.xml",
+          "UI/FrontEnd/Multiplayer/ChangeSmtpPassword.xml"
+        ],
+        "concrete_winner_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.common-index-paired-lua",
+      "rules": [
+        "C4-SOURCES-10"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SHARED-MOUNT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "eligible_common_package_index",
+        "explicit_directories": [],
+        "package_relative_files": [
+          "UI/InGame/Popups/ConfirmKick.lua"
+        ],
+        "other_mode_directories": [],
+        "ui_skin_declared": false
+      },
+      "expected": {
+        "index_candidates": [
+          "UI/InGame/Popups/ConfirmKick.lua"
+        ],
+        "concrete_winner_asserted": false
+      }
+    },
+    {
+      "id": "C4-SOURCES.common-index-other-mode",
+      "rules": [
+        "C4-SOURCES-10"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-SHARED-MOUNT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TaskList.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "eligible_common_package_index",
+        "explicit_directories": [],
+        "package_relative_files": [
+          "UI/Popup.xml",
+          "OtherMode/Popup.xml"
+        ],
+        "other_mode_directories": [
+          "OtherMode"
+        ],
+        "ui_skin_declared": false
+      },
+      "expected": {
+        "index_candidates": [
+          "UI/Popup.xml"
+        ],
+        "concrete_winner_asserted": false
+      }
+    }
+  ]
+}

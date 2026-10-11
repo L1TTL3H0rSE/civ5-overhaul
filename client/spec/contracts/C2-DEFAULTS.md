@@ -67,3 +67,10 @@ FontStyle, WrapWidth, TruncateWidth, IME flags, LeadingOffset and String.
 Consequently TruncateWidth disables WrapWidth even if WrapWidth appears later
 in the XML text. **BINARY UI-DEFAULTS-TYPES**, part of rule 02. Color3's label
 override behavior is not established here; Context Color3 is supported.
+
+
+## C4c addendum
+
+C4-SOURCES-04/05 resolves only the four exact declaration-only EUI inputs from C4b: successful empty context definitions with independent paired Lua. C4-SOURCES-07 resolves its two incomplete Size tokens before type-specific initialization. C4-WIDGETS-07 supplies HideOnMouseOver construction, while its input transitions remain UNKNOWN. The earlier rules and vectors are retained; arbitrary malformed XML is still outside the resolved subset.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

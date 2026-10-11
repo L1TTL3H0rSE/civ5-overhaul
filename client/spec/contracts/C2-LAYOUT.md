@@ -39,3 +39,10 @@ alpha coverage or an undocumented integer scissor conversion.
 | C2-LAYOUT-14 | BINARY | UI-C2E-CLIP-SCROLL | For a ScrollPanel already receiving a clip, FullClip intersects both panel axes with the incoming rectangle. A vertical panel intersects only y and resets x to the full logical screen interval; horizontal intersects only x and resets y to the full logical screen interval. Consequently this is not an unconditional two-axis intersection. An outside child instead receives the original incoming clip and unscrolled origin. Nested panels can replace the unconstrained axis in this way. |
 | C2-LAYOUT-15 | DATA | `game-ui:FrontEnd/MainMenu.xml:6,20,22,35,50,64,79,93,110,178-179`, Size/Anchor/Offset; C2-LOAD-25–26; rules 04 and C2-STACK-01/04/05 | For the BaseGame MainMenu selected under C2-LOAD-26, P2 gives Grid `[719,322,480,480]`, MainStack `[799,376,320,270]`, Exit `[799,713,320,45]`; default gives Grid `[720,332,480,480]`, MainStack `[800,386,320,270]`, Exit `[800,723,320,45]`. Six stack children remain 320×45 with zero padding. The source change explains the stack's different displacement from Exit without changing center/bottom anchors, font metrics or launcher scale. These are conditional calculations, not native rectangle measurements. |
 | C2-LAYOUT-16 | UNKNOWN | MEASURE-C2E-CLIP | Controls outside the traced ordinary/Stack/ScrollPanel paths, degenerate/negative clips and exact raster/scissor edges are not generalized here. Later Astra should exercise inside/outside children, NoClip on receiver/grandchild, and nested vertical/horizontal/FullClip panels; record supplied clips, visible samples and draw order. Include a child crossing a panel boundary and an ordinary parent's boundary independently. |
+
+
+## C4c addendum
+
+C4-SOURCES-07 specifies parsed Size=(15,15) for UnitPanel Size="15;1" and (385,385) for LeagueProjectPopup Size="385". These are native numeric-token recovery results, not final label rectangles. C4-AUTOSIZE supplies the reached Grid direct-child extent operation; it does not redefine general anchoring, clipping or GridButton sizing.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

@@ -16,11 +16,13 @@ FAMILIES = {"C2-" + x for x in (
     "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB", "AUDIO-menu", "TOOLTIP")}
 FAMILIES |= {"C4-" + x for x in ("LOAD", "EVENT", "STATE", "MINIMAP", "PROGRESS", "CORE", "TEXTBUTTON")}
+FAMILIES |= {"C4-" + x for x in ("PROVIDERS", "SOURCES", "AUTOSIZE", "GLYPHS", "WIDGETS", "ENV")}
 FAMILIES |= {"C5-" + x for x in ("COMMAND", "INPUT", "SELECT", "TURN", "EVENT", "DIRTY", "POPUP", "NOTIFY")}
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
 COMPUTATION |= {"C4-PROGRESS", "C4-TEXTBUTTON"}
+COMPUTATION |= {"C4-SOURCES", "C4-AUTOSIZE", "C4-GLYPHS", "C4-WIDGETS"}
 COMPUTATION |= {"C5-COMMAND", "C5-TURN", "C5-DIRTY", "C5-NOTIFY"}
 RULE_ROW = r"^\| (C[245]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
