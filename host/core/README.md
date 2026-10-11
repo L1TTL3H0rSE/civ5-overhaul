@@ -274,6 +274,114 @@ compares both T128/T139 host load cases byte-for-byte. No original game process
 is needed by either probe.
 
 
+## CL6
+
+CL6 adds the HUD providers in [civ5core64.h](civ5core64.h), with measured
+[T128/T129 evidence](../../stand/evidence/cl6-hud-providers.json). The private
+bundle is `host/out/cl6`, under `D:\civ5-cl6-20261011\out\cl6`. Keep all its
+dependencies together, including its unchanged `r1_lua.dll`; do not mix it into
+the concurrent C4h/CL5 deployment. Existing CL2/CL3/CL4/CL5 exports and request
+tuples retain their meanings. New provider calls use the existing opening-thread,
+healthy loaded/idle-core and attached-root checks. Copy borrowed JSON before the
+next ABI call. NULL/0 plus `last_error` is unavailable/error, never an empty result.
+
+| Additive ABI | Result and ownership |
+|---|---|
+| `civ5core_lua_install_pregame(handle, root)` | Adds loaded-session reads to the existing `PreGame` table, or creates it when nil. Table identity and unrelated fields survive. Install before context capture. Returns 1/0. |
+| `civ5core_pregame(handle)` | Copied ICvPreGame1 readback: all 64 slots, provider-ordered game/map options, map/sync seeds, session and timer state. Optional ICvPreGame2 availability is explicit; missing pitboss value is null. `game_turn` is the PreGame member, not a replacement for live `Game.GetGameTurn()`. |
+| `civ5core_unit_combat_infos(handle)` | `provider_count` and rows in native context index order, with `ID`, `ProviderIndex`, `Type`, localized `Description`. NULL entries are skipped without renumbering. |
+| `civ5core_lua_push_unit_combat_infos(handle, state)` | Pushes one dense 1-based array of those copied rows. Return 1 is success; 0/error leaves the original stack intact. Array position is not the combat ID or minimap mode. |
+| `civ5core_art_data(handle)` | Typed rows from five loaded ArtDefine tables, with SQL rowid provenance. `native_registry_available=false`, `native_registry=null`, `gap=CL6-02`. Never install these diagnostics as ArtInfo. |
+| `civ5core_mod_registry(handle)` | Exact supplied engine mod metadata in JSON input order; absent registry is `available=false, mods=null`. The nine-mod UI registry, entry-point activation order and include winners remain unavailable/null, CL6-03. |
+| `civ5core_lua_install_hud_ui(handle, root)` | Opt-in addition to the already installed CL4 UI table: `SetCityScreenUp`, `IsPopupUp`, `incTurnTimerSemaphore`, `decTurnTimerSemaphore`. Install before setting city/popup input flags. Reinstallation preserves state. |
+| `civ5core_ui_set_city_screen(handle, up)` | `up` must be 0/1. Returns 2 when native `IsCityScreenBlocked` refuses, 1 when accepted (including unchanged), 0 on error. Only transitions increment/decrement the native timer semaphore. Every unblocked call queues a refresh. |
+| `civ5core_hud_ui(handle)` | Current native block flag, adapter city flag, separate popup counter/boolean and all dirty bits. Uninstalled HUD state is unavailable, not all-false. |
+
+PreGame reads forward to public members in
+[lua_bridge_pregame.cpp](lua_bridge_pregame.cpp). Slot readers cover claim,
+status, displayed nickname, civilization/leader identity and custom text/key,
+team, handicap, color and readiness. Session readers cover map/scenario flags,
+speed/size/era, load filename, minor count, private/internet/multiplayer/hotseat,
+quick movement/combat, game-started state, seeds and timer. `GetGameOption` accepts
+a native enum or name; `GetMapOption` accepts a name. A found zero returns **one
+Lua result**, a missing option returns **zero results**. `GetPitbossTurnTime`
+also returns zero results when its optional interface is absent. All 64 slots,
+both option paths and invalid slots -1/64 were checked on the owner copy.
+This closes the specified loaded-read slice of CL4-PREGAME, not all 104 menu,
+setter, package or credential bindings. ICvPreGame2 was present on both loads;
+its absent-interface branch is NOT RUN.
+
+The core localization fix accepts the integer transform `number #`, keeping
+it ungrouped. Real `Game.GetTurnString()` and the unchanged owner's TopPanel
+date block return `800 BC` at T128 and `775 BC` at T129 (turn zero: `4000 BC`).
+The block is executed with a recording control sink; full HUD rendering is not
+claimed. The [localization audit](../../stand/evidence/cl6-localization.json)
+hash-checks 435 owner sources and names all 97 text-database transform forms,
+including static source reach, pluralities and gender traits. Existing int32
+number/text-key and bounded plural/article forms remain implemented. Other
+patterns, non-article genders, forms beyond 1 and decimal/int64 arguments remain
+explicit CL6-01; the core still fails unsupported transforms with exit 78.
+Only its actual en_US initialization is qualified. Dynamic key execution is not
+inferred from the static audit.
+
+CL6 HUD transitions emit `CL6.CityScreenChanged` with boolean `up` and
+`ui.updateCityScreen` with a null old-city wrapper. These are ordered engine
+requests in the existing CL4 callback stream; the client maps enter/exit events
+and performs rendering. A blocked call emits neither event and changes no
+semaphore or flag. Popup increment/decrement forwards to the same native timer
+and maintains a separate counter, floored at zero; `IsPopupUp` uses that counter.
+Do not mix these transitions with CL4 `ui_set_input` city/popup fields, which
+retain their original raw-snapshot semantics.
+
+CL4 already filters delayed death from the head-unit wrapper, preserves raw
+selected ID, caches notification removal and copies ordered dirty callbacks.
+CL5 already performs native activation/dismissal through player_v1. CL6 measures
+these existing paths: delayed Unit1002 yields nil head/raw ID1002 and refuses
+reselection, notification321 removal emits its exact native payload and refuses
+a repeat, and 2,867 delivered dirty records reconstruct the final bits exactly.
+The native city block and delayed death are explicit copied-session fixtures.
+The game DLL adds the probe-only `int Civ5CL6SelectionLab(int blocked)` export.
+On an initialized loaded game, it returns 1 only with
+`CIV5_CL6_SELECTION_LAB=1`, active human0 at T128/T129
+and a 0/1 argument; otherwise it returns 0. It changes the native PreGame city
+block flag for the probe. It is separate from the nine public core exports.
+
+CL5-01 is qualified for two distinct `DEFAULT_ROOT/INTRO` messages emitted in
+one native Update. Their copied FIFO keeps each speaker/text/provenance and
+offers only the current decision. For a queued cohort, modal activation is
+published after the update's sequential-player handoff; the native request
+(which stores the last speaker) is completed after the final answer. No Update
+runs between decisions. Duplicate/excess introductions and other simultaneous
+state combinations still fail explicitly. The interactive fiber, synchronous
+callback and stdio paths share the same answer logic. Players1/5 in update1,
+an invalid answer99, full T128→T129, eight state boundaries and gameplay journals
+match the standalone host exactly. The initial fixture exposed a missed-AI-turn
+failure; its receipt is retained and the guard was not relaxed.
+
+`host/cl6_probe` contains reproducible provider probes, build/copy receipts and
+the final one-slot regression runner. Every build/load is admitted through
+6144 MB free commit (8192 MB for the 43-civ DLL link), C:≥10 GiB, D:≥60 GiB and
+private D: usage <60 GiB. Low gates wait 60 seconds without cleanup or process
+termination. Builds use `--jobs 2`; regressions require `--workers 1`. The final
+regression ledger and remaining limits are in the CL6 evidence/REPORT section.
+Neither original executable, installed inputs, VP source, other worktrees nor
+the concurrent CL5 bundle are modified. No new VP patch is needed.
+
+The provider probes are `localization.py`, `pregame.py`, `data.py`, `mods.py`,
+`selection.py` and `diplomacy.py` under `host/cl6_probe`. Each accepts
+`--out host/work/cl6/NEW-NAME`, refuses an existing output directory and uses
+the private `host/out/cl6` bundle plus copied owner inputs. Run them one at a
+time. `localization_audit.py` performs the read-only source/database inventory.
+After preparation, the final regression command is:
+
+```powershell
+python host/cl6_probe/regressions.py --workers 1 --out host/work/cl6/NEW-REGRESSIONS --deadline-utc 2026-10-11T19:17:53+00:00
+```
+
+The deadline is an admission cutoff, never a process-termination timer. The
+checked-in ledger uses `final-regressions`; `evidence.py` assembles that completed
+ledger and the named provider receipts into the bounded evidence artifact.
+
 ## CL5
 
 CL5 adds three C exports without changing the existing synchronous functions:

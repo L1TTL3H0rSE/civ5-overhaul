@@ -1,3 +1,148 @@
+# CL6
+
+**STATUS: PARTIAL — ENGINE HUD providers; 49/82 native regressions PASS, 33 NOT RUN.**
+Local branch `codex/CL6`, launch/base `a3e08e7`, 11 October 2026.
+The private x64 bundle is `host/out/cl6`, a junction under
+`D:\civ5-cl6-20261011`. The concurrent C4h bundle and all other worktrees
+were not modified by this task. No original game executable was opened, inspected or run.
+This is engine qualification; client HUD rendering and original-client
+conformance are NOT RUN.
+
+The [bounded evidence](../stand/evidence/cl6-hud-providers.json) records the
+individual provider receipts, exact binary identities, source/copy hashes,
+admission samples, local commits and final regression ledger. A diagnostic
+readback of an unavailable provider does not qualify that provider as PASS.
+
+| Deliverable | Measured result |
+|---|---|
+| 1. CL-C4G-LOCALIZATION | `Game.GetTurnString()` and the owner's unchanged TopPanel date block return `800 BC` at T128 and `775 BC` at T129; turn zero returns `4000 BC`. Integer `number #` is ungrouped. The TopPanel block uses a recording control sink, not a rendered HUD. The audit hashes 435 owner sources and names all 97 text-database transform forms, including static key reach, plurality and gender traits. Other unsupported forms remain CL6-01. |
+| 2. CL-C4G-PREGAME / CL4-PREGAME | Loaded ICvPreGame1 readback and 46 root Lua methods; all 64 slots, option enumeration, seeds and session/timer reads agree at T128/T129. Human0 has claim2/status3, displayed nickname `Player1` (raw empty), civ14/leader2/team0. Both initial seeds are 386486090. Multiplayer/hotseat/internet are false, timer kind1/length0, optional ICvPreGame2 present with pitboss0. Found zero returns one Lua result; a missing option returns none. Slots -1/64 are refused. This closes the specified loaded-read slice, not the broader menu/setter surface. |
+| 3. CL-C4G-UNIT-COMBAT-INFOS / CL-C4G-ART-DATA | All 27 combat classes and localized descriptions preserve actual native provider index/order. Lua and JSON agree. ArtInfo remains unavailable: the five real ArtDefine tables contain 274/406/367/178/667 rows, independently checked against the loaded database. Their SQL rowids are diagnostic provenance, never a substitute for the six native renderer registries or their key/order contract (CL6-02). |
+| 4. CL-C4G-MOD-REGISTRY | Exact supplied engine registry order and versions are retained: VP17, InfoAddict22, CommunityPatch151. Nine owner descriptors, 47 entry points in descriptor order and 264 imported-Lua candidate buckets are recorded. The persisted cache has nine enabled mods and zero activated rows. All-nine loaded UI activation order and include winners are unavailable/null (CL6-03), not inferred from descriptor order. |
+| 5. CL-C4G-UI-SELECTION remainder | Opt-in city-screen transitions call native blocking/timer APIs, preserve UI identity and deliver ordered refresh/transition requests. Repeated state is idempotent; an explicit copied-session native block refuses without changes. Popup count2 increments the native timer by2 and returns to0. Existing CL4 delayed-death filtering yields nil head/raw Unit1002 and refuses reselection; notification321 emits native removal and refuses repeat; 2,867 dirty callbacks reconstruct the final bits exactly. |
+| 6. CL5-01 | Two actual native introductions from previously unmet players1/5 arrive in update1, are copied and answered separately, and complete T128→T129. Answer99 is refused before legal answers. Eight state boundaries and gameplay journals match an actual standalone replay exactly. The queued modal is published after native sequential-player handoff; no Update occurs between its decisions. Other simultaneous state combinations remain CL6-04. |
+| 7. Final bundle and handoff | Nine additive exports, private build/probe tooling, README/CONTRACT/HANDOFF and bounded evidence. Final one-slot regressions: CL2/CL3/CL4 PASS; R12 40/47 and CL5 4/30 executed cases PASS, with 33 cases NOT RUN. |
+
+The new ABI consists of `civ5core_lua_install_pregame`, `civ5core_pregame`,
+`civ5core_unit_combat_infos`, `civ5core_lua_push_unit_combat_infos`,
+`civ5core_art_data`, `civ5core_mod_registry`, `civ5core_lua_install_hud_ui`,
+`civ5core_ui_set_city_screen` and `civ5core_hud_ui`.
+The [CL6 README](core/README.md#cl6) defines ownership, Lua names and availability;
+[CONTRACT](CONTRACT.md#cl6-hud-providers) describes the shared command behavior.
+Existing exports and command meanings remain unchanged. New UI behavior is
+explicitly installed; do not mix its city/popup transitions with the older
+CL4 raw input fields. City/selection/block laboratory mutations affect only
+copied sessions and are labelled in the receipts. The game DLL also exports
+the probe-only `int Civ5CL6SelectionLab(int blocked)`, guarded by its explicit
+environment flag, active human0, T128/T129 and a 0/1 argument.
+
+CL4 already supplies selected identity, delayed-death head filtering, separate
+ordered callback queues, notification caching/removal and dirty-bit storage.
+CL5 already supplies native notification activation/dismissal commands. CL6
+qualifies those existing paths and adds city-screen blocking/transitions and
+the popup/timer semaphore adapter. Native registry absence stays distinct from
+valid empty/false/zero data. No native art registry, include winner or framework
+ready signal is fabricated.
+
+Provider load times are 14.09s (date), 12.04s (PreGame), 11.46s (combat/art),
+11.32s (mods), 11.15s (selection) and 10.98s (queued diplomacy). Loaded private
+bytes range from 211,394,560 to 214,765,568. Their interactive T128→T129 wall
+times are respectively 61.48/49.12/44.35/43.23/44.47/83.90 seconds; wall time
+includes returned caller work and is not the native processing deadline.
+Each provider commit retains the binary hashes used for that measurement.
+The final regression bundle has these SHA-256 identities:
+
+| Binary | SHA-256 |
+|---|---|
+| civ5host64.exe | `2a8a3038bed29d1cbcd15630be68f2a1a02a7123e10861f3329b53a553c72595` |
+| civ5core64.dll | `399c2bb6bdf26107debff9e5003a6b0b567a69de68754d3562685a539684b3c3` |
+| CvGameCore_Expansion2.dll | `8879d8937ab33439317ab88de1bec0084356166b3d359b3289fbdf2339832e9b` |
+| r1_lua.dll | `a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b` |
+
+**Final regression ledger: 49 PASS, 0 FAIL, 33 NOT RUN.** Aggregate qualification is incomplete.
+
+| Family | PASS | FAIL | NOT RUN | Qualification |
+|---|---:|---:|---:|---|
+| CL2 | 1 | 0 | 0 | PASS |
+| CL3 | 2 | 0 | 0 | PASS |
+| CL4 | 2 | 0 | 0 | PASS |
+| R12 | 40 | 0 | 7 | FAIL |
+| CL5 | 4 | 0 | 26 | FAIL |
+
+The coordinator requires
+`--workers 1`, admits one native task at a time and never terminates a process.
+The unchanged 90-second per-turn processing limit remains in force, including
+the six-turn `trade-edit-full` case. That case now passes the full T128→T134
+core/standalone/reload run in 1857.9 seconds: all 67 boundaries compare exactly,
+standalone exits0 in 814.853 seconds, and owner-input hashes remain unchanged.
+Canonical CL5 also passes in 1098.8 seconds: engine M3, all ten M4 rounds,
+four diplomatic decisions, all 31 standalone state boundaries and exact
+same-process reload UI state. Its standalone execution takes 527.049 seconds.
+Core-process private bytes at the ten returned M4 boundaries range from
+422,477,824 to 501,665,792; this is not a within-turn process peak.
+Trade-counter and trade-gold pass in 304.2 and 299.9 seconds. Seven remaining
+R12 trade cases and all 26 separate CL5 command cases are NOT RUN: their
+admission reserves exceeded the remaining five-hour budget. No native process
+was launched for those cases. The four main CL5 runs all pass, including fresh
+reload, a measured 95.135-second human pause, and cancellation/reopen.
+Missing execution is NOT RUN, not an inherited PASS from the CL5 bundle.
+
+Thirty safe Python checks, two source/contract checks and both x64 C++ registry
+parser executables pass. The old registry parser test remains unchanged; the
+new test checks ordered versions, UTF-8, valid empty versus unsupplied data and
+atomic refusal of malformed replacement. Read-only PE metadata confirms AMD64
+PE32+, all 34 inherited named core exports and exactly nine additive exports;
+the game DLL preserves all 15 old exports and adds only the guarded probe
+export. No DLL is loaded for that inspection. Default and R12 patch-order checks
+pass (11/17 and 12/20 source applications). The x86 checks only apply source
+patches; no x86 engine executes. No VP patch was added or reordered.
+Inherited tests that delete temporary directories or terminate synthetic
+processes are NOT RUN; no cleanup-disabling substitute runner was executed.
+
+All compiles and core/host loads use free commit ≥6144 MiB (≥8192 MiB for the
+43-civ DLL link), C:≥10 GiB and D:≥60 GiB, with private D: usage <60 GiB.
+Build admission uses `--jobs 2`; incremental compiles are sequential. Actual
+301 memory and 963 disk samples pass; minimum free commit
+is 9148.645 MiB, C: 95.0 GiB and D: 267.6 GiB.
+All three game-DLL link samples exceed 8192 MiB. Gate waits: 0.
+Final/peak measured private D: usage is 26.753051 GiB (<60 GiB).
+Inputs use `CIV5_R1_JOURNAL_SUMMARY=2`, `CIV5_R1_JOURNAL_PERSISTENT=1`,
+`CIV5_R7_PERF=0`. Owner sources and copies are hashed before/after: all 480 immutable bundle
+files, four owner inputs, seven baseline files and 12 owner-save copies
+retain their recorded hashes; the immutable bundle file inventory also matches.
+
+Failed development attempts are retained: a rejected stale response-file link
+path, the PreGame optional-interface double release, a descriptor-file attribute
+parse correction, an incorrect assumption that selection alone emits a dirty
+callback, an extra test DLL reference that failed teardown, and the first
+queued-introduction fixture's missed-AI-turn guard. Each has a later measured
+correction. Selection-2's PASS-shaped JSON with process exit1 is explicitly
+not accepted; selection-3 exits0. No guard or historical test was loosened.
+The final bundle stayed fixed during regressions; one later indentation-only
+source correction changes no compiled tokens.
+
+Remaining gaps:
+
+* **CL6-01:** only en_US integer/date and existing bounded article/plural forms
+  are qualified. Other number patterns, non-article genders, forms beyond1 and
+  decimal/int64 transforms remain unsupported; dynamic-key execution is NOT RUN.
+* **CL6-02:** native ArtInfo Units/UniqueUnits/UnitMembers/Wonders/Resources/
+  Improvements registry order and sparse/dense keys are unavailable in the open
+  core. Typed SQL diagnostics do not close this dependency.
+* **CL6-03:** the engine has its three save mods, not the loaded nine-mod UI/VFS
+  activation registry. Actual UI entry-point order and include winners remain
+  unavailable; `VPUI_loader` is absent from the audited imported-Lua candidates.
+* **CL6-04:** qualification covers two distinct same-update DEFAULT_ROOT/INTRO
+  callbacks only. Other simultaneous states remain unsupported; the shared
+  synchronous-callback queue mode is not separately exercised.
+* **CL6-05:** owner ICvPreGame2 is present and multiplayer/hotseat/timer-enabled
+  modes are absent. Those variants and broader menu/session providers are NOT RUN.
+
+* **CL6-06:** final regression coverage is incomplete: seven R12 trade cases and
+  26 CL5 command cases are NOT RUN due to the remaining admission budget.
+  The exact names, commands and reasons are in the bounded evidence. No executed
+  native regression failed, but R12/CL5 aggregate qualification is FAIL.
+
 # CL5
 
 **STATUS: PARTIAL — ENGINE implementation and bounded interactive qualification.**

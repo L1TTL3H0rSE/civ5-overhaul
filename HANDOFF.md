@@ -1,5 +1,21 @@
 # Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c, C6d, C4d, C6e, C4e, C6f, C4f, C7a, R12, C4g, CL5 слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2; CL5: интерактивный ход с ожидающими решениями, M3 и десять ходов M4 на ядре); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; HUD на настоящем ядре с мостами CL4 (C4f: 77/125 контекстов, числа ядра T129 получены, аддины и обновление TopPanel ещё упираются в API exe); контракты M3 (C5a), стратегического вида (C6a) и M4 (C7a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), стратегическая карта — местность, реки, границы, города, юниты, туман и клик → ход юнита (C6c–C6f, объявленная камера); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; опись всей родной поверхности UI exe для M2 готова (C4g); идут C4h (HUD одним проходом по описи C4g) и CL6 (движковые поставщики для HUD: дата, PreGame, моды, art); ждут A5 (эталон M2 на настоящей игре) и A6 (захват кадра RenderDoc для пиксельного PASS M1))
 
+**CL6 — PARTIAL, ENGINE, `codex/CL6`, 11 October.** The private
+`D:\civ5-cl6-20261011\out\cl6` bundle returns real T128/T129 dates (`800 BC` /
+`775 BC`), adds loaded PreGame reads and native-order combat infos, qualifies
+city-screen/semaphore and existing selection/notification/dirty delivery, and
+handles two real introductions in one native update one decision at a time
+with exact standalone parity. Nine additive exports are in the
+[CL6 contract](host/core/README.md#cl6). Six native ArtInfo registries and the
+all-nine loaded UI mod/entry-point/include-winner registry remain unavailable
+(CL6-02/03); typed SQL rows and descriptor candidates are diagnostics only.
+Final one-slot regressions: 49 PASS, zero FAIL, 33 NOT RUN. CL2/CL3/CL4 pass;
+R12 and CL5 aggregate qualification remains incomplete (CL6-06). See the
+[CL6 report](host/REPORT.md#cl6) and
+[bounded evidence](stand/evidence/cl6-hud-providers.json). No original game,
+VP patch, client edit, deletion, forced process termination, push or merge. The C4h/CL5
+bundle and owner inputs remain unchanged; client HUD acceptance is NOT RUN.
+
 **CL5 — PARTIAL, ENGINE, `codex/CL5`, 11 October.** Additive interactive end turn
 returns `pending_decision` on the opening thread, accepts ordinary player_v1
 answers and resumes the suspended native stack without a human deadline.

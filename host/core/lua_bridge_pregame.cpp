@@ -151,7 +151,7 @@ extern "C" const char* civ5core_pregame(civ5core_handle id) {
         CvInterfacePtr<ICvPreGame1> pre(core->context->GetPreGame());
         requireCore(pre.get() != NULL, "loaded PreGame interface unavailable");
         // CvDllPreGame::QueryInterface aliases this non-refcounted object; release only pre.
-            ICvPreGame2* extended = (ICvPreGame2*)pre->QueryInterface(ICvPreGame2::GetInterfaceId());
+        ICvPreGame2* extended = (ICvPreGame2*)pre->QueryInterface(ICvPreGame2::GetInterfaceId());
         coreJson = "{\"available\":true,\"extension_available\":" + cl3events::boolean(extended != NULL)
             + ",\"pitboss_turn_time\":" + (extended ? num(extended->pitBossTurnTime()) : "null")
             + ",\"active_player\":" + num(pre->activePlayer()) + ",\"game_turn\":" + num(pre->gameTurn())
