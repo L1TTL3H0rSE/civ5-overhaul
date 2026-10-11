@@ -1,3 +1,64 @@
+# C6a
+
+**STATUS: PARTIAL for native strategic-view compatibility; the first ANALYST
+contract pass is delivered.** Decision 14a, branch `codex/C6a`, launch base
+`f698c3c972a40a847ce56b9a568712c413920ee6`. C6b receives `client/spec` only.
+No original game, engine, launcher, live-memory inspection or RenderDoc was
+run. This is the authoritative M3 map line under decision 62; C5a owns the
+map-free turn/session and C4b owns its implementation.
+
+Deliverables: [strategic contract/P2 regions](../client/spec/sv-contract.md),
+[hashed asset closure](../client/spec/sv-assets.json),
+[family index](../client/spec/sv-contract-families.md),
+[CL3 command map](../client/spec/sv-command-map.json),
+[ordered C6b handoff](../client/spec/c6b-handoff.md),
+[open gates and exact A6 frame/draw/state plan](../client/spec/c6a-unresolved.md),
+[provenance](../client/spec/c6a-provenance.md).
+
+- Seven new C6 families, 67 rules: 31 CORPUS, 3 DATA, 20 BINARY, 13 UNKNOWN;
+  no new CORPUS-public/MEASURED rules. All 54 resolved rules have vectors.
+- Strategic suite **225 vectors**, self-test 7 sets/23 rejection cases PASS;
+  default **791** and 3D **303** schema/reference vectors pass with their
+  self-tests. All 84 existing contract/vector files remain byte-identical.
+  [Validation receipt](../client/spec/c6a-vector-validation.json).
+- Actual vector behavior, native repeatability and pixel acceptance are
+  **NOT RUN**. P2 now declares the whole strategic client composite,
+  including map/minimap, anchors/help and translucent HUD, with unchanged
+  M1/M2 tolerances and presealed regions. No reference-as-background shortcut.
+- DATA: ArtDefine_StrategicView has 274 modded rows, 170 in base core.
+  Terrain/Feature/Resource/Improvement/Unit are the five categories; no
+  Route/City/Border/Fog rows. Candidate closure is **415 files / 20,016,423
+  bytes**, including **337 DDS / 17,513,584 bytes**, 12 containers, 296
+  requests, zero missing names; DXT5 328 / DXT1 7 / BGRA8 2. Runtime mount
+  winners/residency and generated GPU surfaces remain open.
+- Command map: **52 routes**, **3 mapped / 26 command ABI gaps**, 12 local,
+  4 unresolved local, 5 core-read and 2 C5-delegated routes; four additional
+  engine-provider requests. CL3 commit `b798d5e7ddbf5ac3626627cd7296bf846db732ee`
+  is pinned and provisional until merged. No direct mutable-Lua fallback.
+- Native static work: **20 published evidence areas**, eight target batches,
+  125 visits / 124 unique locations plus project-identity audit. Counts
+  include exploratory/documentation helpers, not complete behavior coverage.
+  Arithmetic/options/art/partial layer order are bounded; GPU, picking,
+  retained fog, stacking and event scheduling remain explicit capture gates.
+- Memory: **9 gates, 0 waits**, minimum free commit **21,612.609375 MiB**,
+  threshold 6,144 MiB, MAXMEM 3G; no kills/monitor left running. Final
+  **302/302** original file identities match, including both saves.
+  [Input receipt](../client/spec/c6a-input-verification.json).
+- A6 analysis directory was absent at the final static-pass check; zero
+  runtime captures used. P0 request is a complete strategic frame/draw packet,
+  three P2 PNGs and independent reload; further states cover toggles, fog,
+  camera/wrap, overlays, anchors, picking and preview-only modes. Fable backs
+  up/restores saves and records the game's own autosaves per A5.
+
+No changes to client/src/out, host implementation, other worktrees' code,
+game/mod/save/launcher inputs, fixtures, pins, reference bundles or vp-src;
+no `.env` read. Only new spec files, additive validator registry and the
+requested HANDOFF/REPORT documentation were changed. Local four-deliverable
+commits only; full commit IDs and limits are in the owner-requested
+`C:\Dev\_Personal\_Mods\civ5\host\work\pipeline\C6a\impl-status.md`.
+No push/merge or download. Combined scope/Ponytail self-review completed;
+this is not an independent review or native acceptance.
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.

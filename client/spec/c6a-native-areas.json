@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "program": "CivilizationV_DX11.exe",
+  "program_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+  "method": "Corpus/DATA first, then bounded static Ghidra 11.0.3 headless plus PE strings/xrefs/instruction cross-checks; no execution",
+  "target_visits": 125,
+  "unique_target_locations": 124,
+  "headless_target_batches": 8,
+  "project_identity_audits": 1,
+  "published_evidence_areas": 20,
+  "areas": [
+    {
+      "id": "UI-C6-VIEW",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Zero-arity toggle, absent-view path and requested render mode; no timing claim",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "private_artifact_set_sha256": "f0d8601d250e55744978e356daa88f1c5fa53d82aab1021270cf562e1fa4a685"
+    },
+    {
+      "id": "UI-C6-EVENT",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Two-boolean event payload and Lua truth conversion, not emitted total sequence",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "private_artifact_set_sha256": "133fc0b20248a8ab1ac9d7baa446921b9ea124575f30ff73eeb6a31050ee8d3e"
+    },
+    {
+      "id": "UI-C6-HEX-CENTER",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Intrinsic plot-center lattice and map-height basis",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "private_artifact_set_sha256": "87131c5cafe804cf3a135c2161077aa5126f9746b5442ad9a5c4bc8f0483dc28"
+    },
+    {
+      "id": "UI-C6-PROJECTION",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Off-center right-handed orthographic projection setup",
+      "rules": [
+        "C6-HEX-03"
+      ],
+      "private_artifact_set_sha256": "ed41a6b16533027a6c8a9c0c01e56012f4eb570455570105aa6b30b5126b430a"
+    },
+    {
+      "id": "UI-C6-SCREEN-MAP",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Screen/art pan and positive zoom arithmetic",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "private_artifact_set_sha256": "2534efea6aa334aab369220c644c0f11d6cfbd3800e1747b9382f2376c83e8e6"
+    },
+    {
+      "id": "UI-C6-VIEWPORT",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Resize pan adjustment and stored extent",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "private_artifact_set_sha256": "a5694d8c8ec0d8833c0a63d36220101cbe58f726698dfa7536e25696fd2113d4"
+    },
+    {
+      "id": "UI-C6-WRAP",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "X visual strip repetition period, not picking or Y-wrap equivalence",
+      "rules": [
+        "C6-HEX-06"
+      ],
+      "private_artifact_set_sha256": "ed41a6b16533027a6c8a9c0c01e56012f4eb570455570105aa6b30b5126b430a"
+    },
+    {
+      "id": "UI-C6-ZOOM-SETUP",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Float32 configured zoom bounds and HD branch, not interactive wheel behavior",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "private_artifact_set_sha256": "1ef8ebdf3bdfc30fe04fa3d10875f06062e1256d73cdcfc71ed183c03316fdd2"
+    },
+    {
+      "id": "UI-C6-ART-TABLE",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Category-filtered strategic art table loading; separate export helpers not renderer fallback proof",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "private_artifact_set_sha256": "9871366e05f103e28655faa104cb6ff132fc70515e460ec841e320bc0348ad83"
+    },
+    {
+      "id": "UI-C6-RELIEF",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Eligible hill/mountain texture branch plus plot-type producer",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "private_artifact_set_sha256": "2b1a249ef0173aac3488d6350a36ee98320a0d37eccbe6e47dfb8554f519889d"
+    },
+    {
+      "id": "UI-C6-ART-STARTUP",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Bounded fixed strategic texture requests and city-base use",
+      "rules": [
+        "C6-ART-05"
+      ],
+      "private_artifact_set_sha256": "556ff744c3bfdb219b24526ee23c0bc7fbaa47b7039db519a768a0e542eafba7"
+    },
+    {
+      "id": "UI-C6-MOVEMENT-TEXTURES",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Ordered movement-node texture resource list",
+      "rules": [
+        "C6-ART-06"
+      ],
+      "private_artifact_set_sha256": "cc3ae3e3ccc0285757fb9bd2555d67e8b3ef3bb2f7276f4458730ab150c42002"
+    },
+    {
+      "id": "UI-C6-TEXTURE-MIPS",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Same-file decoded mip-chain selection under HD option",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "private_artifact_set_sha256": "7bd80fc70ab02eb9c2275356b8d8bac5cb544fd5254cd323c99617801e328bd6"
+    },
+    {
+      "id": "UI-C6-ICON-MODE",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Arity/range and five independent icon-enable/split states",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "private_artifact_set_sha256": "ec0bf1d58cedae622ec30ad8bd0945734d614bac7f7944bc2a815dc8ecc10a78"
+    },
+    {
+      "id": "UI-C6-FEATURE-FOG",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Lua truth conversion and feature/relief/fog enable boundaries",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "private_artifact_set_sha256": "3df3d87690a93d03374f0d8d237fc03885612a1578ce47641dc4299666c8e1b0"
+    },
+    {
+      "id": "UI-C6-OVERLAY",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Arity/range and nine native overlay dispatch choices; colors not resolved",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "private_artifact_set_sha256": "10e41022f25caafb68b8366eac8f1f707c0f138725a88e5e369fffc9fa23aa34"
+    },
+    {
+      "id": "UI-C6-LAYER-DISPATCH",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Relative CPU enqueue subsequence only, with unresolved interleaved stages",
+      "rules": [
+        "C6-LAYERS-04"
+      ],
+      "private_artifact_set_sha256": "49fb31f8fa5b27619333ebc289043c176ed548188ec76da20bac750fa7a17793"
+    },
+    {
+      "id": "UI-C6-RESOURCE-PLACEMENT",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Resource primitive size/offset and bounded cache-index guard",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "private_artifact_set_sha256": "7a3f875806c440e97f0cab809f670051895ae8320967c4d921f2c25cf78ba8a2"
+    },
+    {
+      "id": "UI-C6-INPUT-QUERY",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Grid-coordinate and boolean result surfaces; complete action routing remains open",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "private_artifact_set_sha256": "928807ba14cfdb9f74feab77263e6a48a3afc5ce18732ea8d3be26813caa9f30"
+    },
+    {
+      "id": "UI-C6-CITY-HIT",
+      "class_": "BINARY",
+      "confidence": "high for bounded stated observation",
+      "scope": "Ordered inclusive rectangle search and label-bound registration; not hex picking",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "private_artifact_set_sha256": "d0b3185ce20acaea10ea7f0ba4045db7bd56405de54bf7842010125ff5102311"
+    }
+  ],
+  "limits": [
+    "Target count includes documentation helpers and exploratory callees; it is not a count of resolved behavior or complete functions.",
+    "Mechanical private target labels and decompiler stack reconstruction are not evidence by themselves.",
+    "Uncertain cache/basis/overlay/unit and GPU behavior remains UNKNOWN; no live data or native pixel capture used."
+  ]
+}
