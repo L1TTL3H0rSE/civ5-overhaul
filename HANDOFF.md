@@ -1,5 +1,20 @@
 # Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c, C6d, C4d, C6e, C4e слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; HUD на настоящем ядре с мостами CL4 (C4d: 65/125 контекстов, рубеж — методы контролов и провайдеры exe); контракты M3 (C5a) и стратегического вида (C6a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), местность, рельеф, особенности и ресурсы видимых клеток рисуются на объявленной камере (C6c/C6d); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; идут C4b (HUD на ядре), R12 (словарь хода человека; слияние с CL4 и переквалификация), C4f (третий проход HUD), C6f (юниты, города, реки, границы, туман и клики на стратегической карте), A5 (эталон M2 на настоящей игре), C5a (контракт M3), C6a (стратегический вид — первая 2D-карта); следом A6 (захват кадра RenderDoc для пиксельного PASS M1))
 
+**C6f — DONE for bounded IMPLEMENTER deliverables under 14a, `codex/C6f`, 11 October.**
+`--sv` now shares C4d's qualified CL4 bundle and single Lua. Qualified river
+junctions (14), border pieces (76), full-hex fog masks (168), city bases (2)
+and unit primitives (6 for 2 representatives) draw over C6d terrain. Picking
+is 64/64; own-window clicks select Warrior 1002 via CL4 and move it
+(68,32) → (69,32) via CL3, verified from the core. C6: **937/0/131 of 1068**;
+M1 **707/707**, self-test and `8f206612…` retained; C4 **181/3/32 of 216**.
+For Fable/C4f: all new implementation is `client/src/sv_*`; the sole shared
+source hook is the `sv_click.h` include and `svInteract(...)` call in
+`m2.cpp` after strategic captures. No host implementation changes. Native
+labels, unqualified representatives, route geometry and A6 pixels remain
+open: [questions](client/spec/c6f-open-questions.md),
+[evidence](stand/evidence/c6f-strategic-layers.json). Native conformance:
+**NOT VERIFIED until A6**; inherited HUD failures are unchanged.
+
 **C6e — DONE for bounded ANALYST deliverables under 14a, `codex/C6e`, 11 October.**
 C6f receives `client/spec` only. Forty resolved rules and nine explicit
 UNKNOWNs cover unit/city draw consumers, river atlas topology and anchors,

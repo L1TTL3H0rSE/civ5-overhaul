@@ -21,11 +21,15 @@ def main():
     parser.add_argument('--core-only', action='store_true')
     parser.add_argument('--read-check', action='store_true')
     parser.add_argument('--commands', action='store_true')
+    parser.add_argument('--click-test', action='store_true')
+    parser.add_argument('--physical', default='3834x2120')
     parser.add_argument('--camera', type=Path)
     args = parser.parse_args()
     assert args.step.replace('-', '').isalnum()
     if args.commands and not args.core_only:
         parser.error('--commands requires --core-only; never issue orders in a base capture')
+    if args.click_test and args.core_only:
+        parser.error('--click-test needs a renderer and actual window input')
     disk_gate('C6 checkpoint ' + args.step)
     directory = OUT / 'sv-runs' / args.step
     large_directory(directory)
@@ -65,13 +69,15 @@ def main():
     core_out = runtime_out / 'run'
     core_out.mkdir(parents=True, exist_ok=False)
     argv = [OUT / 'client.exe', '--sv', '--profile', runtime_out / 'sv-profile.json', '--install', GAME,
-            '--mods', MODS, '--physical', '3834x2120', '--save', before['path'], '--core-output', core_out]
+            '--mods', MODS, '--physical', args.physical, '--save', before['path'], '--core-output', core_out]
     if args.core_only:
         argv.append('--core-only')
     if args.read_check:
         argv.append('--sv-read-check')
     if args.commands:
         argv.append('--sv-command-check')
+    if args.click_test:
+        argv.append('--sv-click-test')
     if args.camera:
         argv += ['--sv-camera', args.camera.resolve()]
     start = time.time()

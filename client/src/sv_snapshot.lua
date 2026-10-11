@@ -9,6 +9,10 @@ local result = {active_player=active, team=team, turn=Game.GetGameTurn(),
     width=width, height=height, wrap_x=Map.IsWrapX(), wrap_y=Map.IsWrapY(), plot_batches={},
     counts={unexplored=0, revealed=0, visible=0, resources=0, improvements=0, routes=0, cities=0, units=0, river_edges=0}}
 local capital = player:GetCapitalCity()
+local owners = {}
+local selected = UI.GetHeadSelectedUnit()
+result.selection = selected and {owner=selected:GetOwner(), id=selected:GetID()} or nil
+result.owner_colors = {}
 result.type_ids={}
 for name,id in pairs(GameInfoTypes) do
     if name:match('^RESOURCE_') or name:match('^TERRAIN_') or name:match('^FEATURE_') or name:match('^IMPROVEMENT_') or name:match('^UNIT_') then
@@ -25,6 +29,7 @@ for index=0,width*height-1 do
     if p.revealed then
         result.counts.revealed=result.counts.revealed+1
         p.owner=plot:GetRevealedOwner(team,false)
+        if p.owner>=0 then owners[p.owner]=true end
         p.improvement=plot:GetRevealedImprovementType(team,false)
         p.route=plot:GetRevealedRouteType(team,false)
         if p.improvement>=0 then result.counts.improvements=result.counts.improvements+1 end
@@ -45,13 +50,20 @@ for index=0,width*height-1 do
             for n=0,plot:GetNumUnits()-1 do
                 local u=plot:GetUnit(n)
                 if u and not u:IsDelayedDeath() and not u:IsInvisible(team,false,1) then
-                    p.units[#p.units+1]={owner=u:GetOwner(),id=u:GetID(),type=u:GetUnitType(),x=u:GetX(),y=u:GetY()}
+                    p.units[#p.units+1]={owner=u:GetOwner(),id=u:GetID(),type=u:GetUnitType(),x=u:GetX(),y=u:GetY(),
+                        combat=u:IsCombatUnit(),trade=u:IsTrade(),embarked=u:IsEmbarked(),garrisoned=u:IsGarrisoned(),
+                        air=u:GetDomainType()==DomainTypes.DOMAIN_AIR,busy=u:IsBusy(),
+                        awake=u:GetActivityType()==ActivityTypes.ACTIVITY_AWAKE,
+                        hp=u:GetCurrHitPoints(),max_hp=u:GetMaxHitPoints(),
+                        selected=selected and selected:GetOwner()==u:GetOwner() and selected:GetID()==u:GetID() or false}
+                    owners[u:GetOwner()]=true
                     result.counts.units=result.counts.units+1
                 end
             end
             local city=plot:GetPlotCity()
             if city then
                 p.city={owner=city:GetOwner(),id=city:GetID(),name=city:GetName(),population=city:GetPopulation()}
+                owners[city:GetOwner()]=true
                 result.counts.cities=result.counts.cities+1
             end
         end
@@ -60,5 +72,11 @@ for index=0,width*height-1 do
     if not result.plot_batches[batch] then result.plot_batches[batch]={} end
     local plots=result.plot_batches[batch]
     plots[#plots+1]=p
+end
+for id=0,127 do
+    if owners[id] then
+        local owner=assert(Players[id])
+        result.owner_colors[#result.owner_colors+1]={player=id,player_color=owner:GetPlayerColor(),minor=owner:IsMinorCiv()}
+    end
 end
 return result

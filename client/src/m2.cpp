@@ -4,6 +4,7 @@
 #include "sv_path.h"
 #include "sv_commands.h"
 #include "sv_gate.h"
+#include "sv_click.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
@@ -288,7 +289,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (strategic.active()) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
         diagnostics(ui, lua);
     }
-    if (strategic.active()) strategic.verifyReadOnly();
+    if (strategic.active()) {
+        svInteract(args,ui,lua,strategic,scene,renderer);
+        strategic.verifyReadOnly();
+    }
     ui.destroy(ui.root);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
     return ui.missing.a.empty() ? 0 : 2;
