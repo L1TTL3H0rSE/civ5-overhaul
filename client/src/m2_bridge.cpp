@@ -143,6 +143,18 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                     // Copy each occurrence: a later Add/Remove can already have changed the native cache.
                     row["lua_event"] = add ? "Events.NotificationAdded" : "Events.NotificationRemoved";
                     row["lua_args"] = args; row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
+                    if (add) {
+                        int top = lua_gettop(state);
+                        int count = bridge<decltype(&civ5core_lua_push_notification)>("civ5core_lua_push_notification")(
+                            coreHandle, state, (int)fields["iID"].num());
+                        require(count == 0 || (count == 7 && lua_gettop(state) == top + 7), "CL4 seven-scalar push contract");
+                        J pushed = J::array();
+                        for (int j = 0; j < count; ++j) pushed.add(get(state, top + j + 1));
+                        lua_settop(state, top);
+                        row["current_cache_push_count"] = count;
+                        row["current_cache_matches_occurrence"] = count == 7 && pushed.dump() == args.dump();
+                        if (count == 7 && pushed.dump() == args.dump()) args = pushed;
+                    }
                     try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
                     catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
                 }
