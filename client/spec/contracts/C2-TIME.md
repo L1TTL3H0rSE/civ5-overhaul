@@ -13,3 +13,10 @@ The update vectors supply an explicit driver delta and test forwarding/order.
 They do not assert that 0.016 means seconds in the original application, that
 updates occur while minimized, or that every displayed frame produces one
 callback. No timing was measured by launching anything in C2.
+
+
+## C4c addendum
+
+C4-WIDGETS-01/02 specifies FlipAnim initialization rate and explicit SetFrame crop for C4b's two reached definitions. It does not supply the UI driver's wall-time units, first phase, pause/loop ordering or focus cadence; rule 05 remains open and MEASURE-C4C-FLIP names the original controls.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

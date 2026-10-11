@@ -1,0 +1,1297 @@
+{
+  "schema": "CL4-core-bridges-1",
+  "status": "DONE",
+  "generated_utc": "2026-10-11T03:18:10.280729+00:00",
+  "branch": "codex/CL4",
+  "resumed_head": "5303506",
+  "resumed_utc": "2026-10-11T01:50:38Z",
+  "launch_head": "3a458cb1b87d6702f0371c048ef868283adf56a0",
+  "tolerance": 0,
+  "results": {
+    "execution": "PASS: bounded engine bridges",
+    "repeatability": "PASS: two fresh processes",
+    "conformance": "NOT VERIFIED: original client was neither run nor inspected",
+    "coverage": "T128/T129 native bridge slice; complete M2/M3 client acceptance NOT RUN"
+  },
+  "binaries": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\civ5host64.exe",
+      "bytes": 1064960,
+      "sha256": "4462fcb524d39e57c2fba94bb1d5c369df5f1a20204d9b3a6c1fe6997fd34d5e"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\cl4_reference.exe",
+      "bytes": 1080832,
+      "sha256": "38a79d59899a70e4d9cea7561b74724599dbf99f1a9bcb5bd5d5057d0f3b9507"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\civ5core64.dll",
+      "bytes": 1257984,
+      "sha256": "810db4d1da907fb7a00336f7e056855d9a0634d9cecf453553675b606053188a"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\CvGameCore_Expansion2.dll",
+      "bytes": 17271808,
+      "sha256": "28fec345b27a962d512d3c46d9133e2dbac57dbfcc758ccf4375d5921805c04e"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "71bec27634187bc4ae754d79f3f2091a537496bee293b40c7a0b70a13162fbc2"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\r1_sqlite.dll",
+      "bytes": 477184,
+      "sha256": "d03126451db163155ba6d465689d98d0ef3cb05733f73881f7669ed49c6e6fc2"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\zlib1.dll",
+      "bytes": 120814,
+      "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+    }
+  ],
+  "environment": {
+    "CIV5_R1_JOURNAL_SUMMARY": "2",
+    "CIV5_R1_JOURNAL_PERSISTENT": "1",
+    "CIV5_R7_PERF": "0"
+  },
+  "inputs": [
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\astra-cl0-20261010.Civ5Save",
+        "bytes": 1983032,
+        "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      }
+    }
+  ],
+  "loaded_state": {
+    "scratch_deal": {
+      "from_player": -1,
+      "to_player": -1,
+      "start_turn": 0,
+      "duration": 0,
+      "end_turn": 0
+    },
+    "client_ui_enabled": true,
+    "unit": null,
+    "head_unit": null,
+    "city": null,
+    "plot": null,
+    "interface_mode": 1,
+    "interface_mode_value": 0,
+    "focused": false,
+    "focused_widget": false,
+    "popup_up": false,
+    "city_screen_up": false,
+    "alt": false,
+    "shift": false,
+    "ctrl": false
+  },
+  "scratch": {
+    "status": "PASS",
+    "lua": {
+      "demanding_player": -1.0,
+      "requesting_player": -1.0,
+      "duration": 0.0,
+      "from_player": -1.0,
+      "start_turn": 0.0,
+      "surrendering_player": -1.0,
+      "items": 0.0,
+      "to_player": -1.0,
+      "end_turn": 0.0
+    },
+    "native": {
+      "from_player": -1,
+      "to_player": -1,
+      "start_turn": 0,
+      "duration": 0,
+      "end_turn": 0
+    },
+    "identity_after_real_trade_close": true,
+    "after_turn": {
+      "demanding_player": -1.0,
+      "requesting_player": -1.0,
+      "duration": 4294967295.0,
+      "from_player": 16.0,
+      "start_turn": 4294967295.0,
+      "surrendering_player": -1.0,
+      "items": 0.0,
+      "to_player": 0.0,
+      "end_turn": 4294967295.0
+    },
+    "native_after_turn": {
+      "from_player": 16,
+      "to_player": 0,
+      "start_turn": 4294967295,
+      "duration": 4294967295,
+      "end_turn": 4294967295
+    }
+  },
+  "selection": {
+    "status": "PASS",
+    "unit": {
+      "id": 1002.0,
+      "player": 0.0,
+      "y": 32.0,
+      "x": 68.0
+    },
+    "city": {
+      "y": 33.0,
+      "player": 0.0,
+      "id": 1174.0,
+      "population": 6.0,
+      "x": 65.0
+    },
+    "input": {
+      "scratch_deal": {
+        "from_player": -1,
+        "to_player": -1,
+        "start_turn": 0,
+        "duration": 0,
+        "end_turn": 0
+      },
+      "client_ui_enabled": true,
+      "unit": null,
+      "head_unit": null,
+      "city": {
+        "player": 0,
+        "id": 1174
+      },
+      "plot": {
+        "x": 68,
+        "y": 32
+      },
+      "interface_mode": 1,
+      "interface_mode_value": 9,
+      "focused": true,
+      "focused_widget": true,
+      "popup_up": true,
+      "city_screen_up": true,
+      "alt": true,
+      "shift": true,
+      "ctrl": true
+    },
+    "action_predicates": {
+      "visible": 543.0,
+      "offered": 6.0
+    },
+    "observation_byte_equal": true
+  },
+  "framework": {
+    "status": "PASS",
+    "native_request": {
+      "loaded": false,
+      "loader": "VPUI_loader",
+      "root_identity_preserved": true,
+      "requests": 1.0
+    },
+    "full_vpui": "NOT RUN: loader absent from supplied inventory"
+  },
+  "notifications_t128": {
+    "cache": {
+      "source": "native_callback_cache",
+      "player": 0,
+      "native_updates": 1,
+      "items": []
+    },
+    "comparison": {
+      "status": "PASS",
+      "count": 0,
+      "fields": [
+        "id",
+        "text",
+        "summary"
+      ]
+    }
+  },
+  "notifications_t129": {
+    "status": "PASS",
+    "before": {
+      "source": "native_callback_cache",
+      "player": 0,
+      "native_updates": 2,
+      "items": [
+        {
+          "id": 321,
+          "type": 2091697919,
+          "text": "Great Library has been built in a far away land!",
+          "summary": "Great Library has been built in a far away land!",
+          "data": 62,
+          "extra": -1,
+          "player": 0,
+          "x": -1,
+          "y": -1
+        },
+        {
+          "id": 322,
+          "type": 1319111517,
+          "text": "France and The Netherlands have made a public Declaration of Friendship, forging a strong bond between the two empires.",
+          "summary": "France and The Netherlands Now Friends!",
+          "data": 9,
+          "extra": 8,
+          "player": 0,
+          "x": -1,
+          "y": -1
+        },
+        {
+          "id": 323,
+          "type": 1607439517,
+          "text": "Rome can no longer work on Great Library. The lost [ICON_PRODUCTION] is converted into 97[ICON_CULTURE]!",
+          "summary": "Rome can no longer work on Great Library!",
+          "data": 62,
+          "extra": 1174,
+          "player": 0,
+          "x": 65,
+          "y": 33
+        },
+        {
+          "id": 324,
+          "type": 1996573794,
+          "text": "Rome is ready for a new construction project.",
+          "summary": "Rome is ready for a new construction project.",
+          "data": 1,
+          "extra": 62,
+          "player": 0,
+          "x": 65,
+          "y": 33
+        }
+      ]
+    },
+    "after": {
+      "source": "native_callback_cache",
+      "player": 0,
+      "native_updates": 4,
+      "items": [
+        {
+          "id": 321,
+          "type": 2091697919,
+          "text": "Great Library has been built in a far away land!",
+          "summary": "Great Library has been built in a far away land!",
+          "data": 62,
+          "extra": -1,
+          "player": 0,
+          "x": -1,
+          "y": -1
+        },
+        {
+          "id": 322,
+          "type": 1319111517,
+          "text": "France and The Netherlands have made a public Declaration of Friendship, forging a strong bond between the two empires.",
+          "summary": "France and The Netherlands Now Friends!",
+          "data": 9,
+          "extra": 8,
+          "player": 0,
+          "x": -1,
+          "y": -1
+        },
+        {
+          "id": 323,
+          "type": 1607439517,
+          "text": "Rome can no longer work on Great Library. The lost [ICON_PRODUCTION] is converted into 97[ICON_CULTURE]!",
+          "summary": "Rome can no longer work on Great Library!",
+          "data": 62,
+          "extra": 1174,
+          "player": 0,
+          "x": 65,
+          "y": 33
+        }
+      ]
+    },
+    "getter_comparison": {
+      "status": "PASS",
+      "count": 4,
+      "fields": [
+        "id",
+        "text",
+        "summary"
+      ]
+    },
+    "after_getter_comparison": {
+      "status": "PASS",
+      "count": 3,
+      "fields": [
+        "id",
+        "text",
+        "summary"
+      ]
+    },
+    "lua_payloads": [
+      [
+        321.0,
+        2091697919.0,
+        "Great Library has been built in a far away land!",
+        "Great Library has been built in a far away land!",
+        62.0,
+        -1.0,
+        0.0
+      ],
+      [
+        322.0,
+        1319111517.0,
+        "France and The Netherlands have made a public Declaration of Friendship, forging a strong bond between the two empires.",
+        "France and The Netherlands Now Friends!",
+        9.0,
+        8.0,
+        0.0
+      ],
+      [
+        323.0,
+        1607439517.0,
+        "Rome can no longer work on Great Library. The lost [ICON_PRODUCTION] is converted into 97[ICON_CULTURE]!",
+        "Rome can no longer work on Great Library!",
+        62.0,
+        1174.0,
+        0.0
+      ],
+      [
+        324.0,
+        1996573794.0,
+        "Rome is ready for a new construction project.",
+        "Rome is ready for a new construction project.",
+        1.0,
+        62.0,
+        0.0
+      ]
+    ],
+    "native_can_dismiss": {
+      "321": true,
+      "322": true,
+      "323": true,
+      "324": false
+    },
+    "removed": [
+      324
+    ]
+  },
+  "minimap": {
+    "status": "pending_renderer",
+    "map_width_cells": 166,
+    "map_height_cells": 118,
+    "texture_handle": null,
+    "texture_width": null,
+    "texture_height": null,
+    "padding_x": null
+  },
+  "refusals": [
+    {
+      "label": "independent Lua state",
+      "error": "CL4 state must share the attached client's registry"
+    },
+    {
+      "label": "null Lua state",
+      "error": "CL4 requires attached client Lua"
+    },
+    {
+      "label": "close with caller Lua alive",
+      "error": "close the caller Lua state with lua_close before closing the core"
+    },
+    {
+      "label": "wrong thread UI query",
+      "error": "core must be used on its opening thread"
+    },
+    {
+      "label": "missing unit",
+      "error": "selected unit is absent or delayed-death"
+    },
+    {
+      "label": "foreign city",
+      "error": "selection requires the active player"
+    },
+    {
+      "label": "missing city",
+      "error": "selected city is absent"
+    },
+    {
+      "label": "out of bounds plot",
+      "error": "selection plot out of bounds"
+    },
+    {
+      "label": "invalid input boolean",
+      "error": "UI input booleans must be 0 or 1"
+    },
+    {
+      "label": "missing framework prerequisites",
+      "error": "client root must provide Threads before bootstrap"
+    },
+    {
+      "label": "absent notification payload",
+      "error": "no current native notification callback for that lookup ID"
+    },
+    {
+      "label": "closed handle",
+      "error": "invalid or closed core handle"
+    }
+  ],
+  "streams": {
+    "drain_events": {
+      "total": 40515,
+      "first_sequence": 1,
+      "last_sequence": 40515,
+      "by_kind": {
+        "engine": 2712,
+        "ui": 3485,
+        "GameEvents": 34318
+      },
+      "by_name": {
+        "engine.TradeVisuals_NewRoute": 5,
+        "engine.TradeVisuals_UpdateRouteDirection": 10,
+        "ui.setDirty": 2907,
+        "engine.GameplayYieldMightHaveChanged": 368,
+        "ui.setCanEndTurn": 3,
+        "PlayerCanEverResearch": 86,
+        "PlayerCanResearch": 84,
+        "PlayerCanMaintain": 145,
+        "CityCanMaintain": 145,
+        "PlayerCanTrain": 2232,
+        "CityCanTrain": 1783,
+        "PlayerCanConstruct": 7879,
+        "CityCanConstruct": 1798,
+        "CanHavePromotion": 2722,
+        "ui.selectUnit": 1,
+        "ui.setInterfaceMode": 5,
+        "CanStartMission": 1286,
+        "ui.ToggleStrategicView": 1,
+        "ui.ClearSelectionList": 2,
+        "ui.selectCity": 1,
+        "GameCoreUpdateBegin": 43,
+        "PlayerPreAIUnitUpdate": 42,
+        "engine.AutoSave": 1,
+        "ui.PublishEndTurnDirty": 82,
+        "engine.GameplayUnitShouldDimFlag": 1805,
+        "ui.PublishActivePlayerTurnEnd": 1,
+        "ui.PublishPlayerTurnStatus": 82,
+        "CanDeclareWar": 6099,
+        "EconomicStrategyCanActivate": 143,
+        "CanHaveUpgrade": 788,
+        "PlayerCanDisbandUnit": 408,
+        "GetReligionToSpread": 64,
+        "CityEventCanTake": 2998,
+        "CityEventCanActivate": 2998,
+        "CityStrategyCanActivate": 475,
+        "ui.SetSpecificCityInfoDirty": 322,
+        "CityCanAcquirePlot": 188,
+        "ui.UpdateCountryBorder": 12,
+        "CityBoughtPlot": 5,
+        "CityConstructed": 13,
+        "GatherPerTurnReplayStats": 41,
+        "UnitSetXY": 734,
+        "EventCanTake": 346,
+        "EventCanActivate": 346,
+        "PlayerDoTurn": 41,
+        "GameCoreUpdateEnd": 43,
+        "engine.GameplayCityPopulationChanged": 7,
+        "SetPopulation": 8,
+        "TeamSetHasTech": 2,
+        "TeamTechResearched": 2,
+        "engine.GameplayTechAcquired": 2,
+        "PlayerCityFounded": 1,
+        "engine.GameplayUnitVisibility": 90,
+        "CanSaveUnit": 14,
+        "UnitPrekill": 14,
+        "engine.GameplayCityCombat": 9,
+        "engine.GameplayUnitSetDamage": 67,
+        "UnitGetSpecialExploreTarget": 220,
+        "engine.GameplayUnitWork": 116,
+        "ui.RemoveFromSelectionList": 7,
+        "CityInvestedBuilding": 6,
+        "MilitaryStrategyCanActivate": 37,
+        "engine.GameplayUnitCombat": 23,
+        "ui.changeCycleSelectionCounter": 26,
+        "engine.GameplayUnitFortify": 153,
+        "engine.GameplayUnitEmbark": 29,
+        "BuildFinished": 7,
+        "CityTrained": 3,
+        "engine.GameplayMetTeam": 4,
+        "TeamMeet": 2,
+        "UnitKilledInCombat": 4,
+        "engine.GameplayCitySetDamage": 7,
+        "CanHaveAnyUpgrade": 3,
+        "UnitUpgraded": 2,
+        "ui.AddDeferredWonderCommand": 5,
+        "ui.AddNotification": 12,
+        "engine.GameplayDoFX": 3,
+        "engine.GameplayMinimapNotification": 4,
+        "engine.GameplayFeatureChanged": 1,
+        "UnitPromoted": 7,
+        "CityEventChoiceEnded": 1,
+        "engine.GameplayWallCreated": 2,
+        "engine.GameplayDiplomacyAILeaderMessage": 2,
+        "IsAbleToMakePeace": 4,
+        "ui.SetScratchDeal": 1,
+        "ui.SetAIRequestingConcessions": 1,
+        "ui.SetHumanMakingDemand": 1,
+        "ui.AddPopupText": 1,
+        "CityBeginsWLTKD": 1,
+        "CityEventChoiceCanTake": 4,
+        "engine.GameplayUnitDestroyedInCombat": 2,
+        "ui.setNoSelectionListCycle": 1,
+        "ui.doTurn": 1,
+        "ui.setHasMovedUnit": 1,
+        "engine.GameplayTurnChanged": 1,
+        "engine.PublishNewGameTurn": 1,
+        "ui.setCycleSelectionCounter": 1,
+        "ui.PublishActivePlayerTurnStart": 1,
+        "GameCoreTestVictory": 1,
+        "ui.SetEndTurnBlockingChanged": 2,
+        "ui.UpdateEndTurn": 2,
+        "ui.RemoveNotification": 1,
+        "CL4.RequestMinimapBroadcast": 2
+      },
+      "order": "PASS",
+      "artifact": {
+        "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-a\\drain_events.jsonl",
+        "bytes": 8692601,
+        "sha256": "03a0db32c45524dbb21e6d68dab29b28f141cf86b4afcf68b39a48f3083d608c"
+      }
+    },
+    "ui_drain_callbacks": {
+      "total": 6197,
+      "first_sequence": 1,
+      "last_sequence": 6197,
+      "by_kind": {
+        "engine": 2712,
+        "ui": 3485
+      },
+      "by_name": {
+        "engine.TradeVisuals_NewRoute": 5,
+        "engine.TradeVisuals_UpdateRouteDirection": 10,
+        "ui.setDirty": 2907,
+        "engine.GameplayYieldMightHaveChanged": 368,
+        "ui.setCanEndTurn": 3,
+        "ui.selectUnit": 1,
+        "ui.setInterfaceMode": 5,
+        "ui.ToggleStrategicView": 1,
+        "ui.ClearSelectionList": 2,
+        "ui.selectCity": 1,
+        "engine.AutoSave": 1,
+        "ui.PublishEndTurnDirty": 82,
+        "engine.GameplayUnitShouldDimFlag": 1805,
+        "ui.PublishActivePlayerTurnEnd": 1,
+        "ui.PublishPlayerTurnStatus": 82,
+        "ui.SetSpecificCityInfoDirty": 322,
+        "ui.UpdateCountryBorder": 12,
+        "engine.GameplayCityPopulationChanged": 7,
+        "engine.GameplayTechAcquired": 2,
+        "engine.GameplayUnitVisibility": 90,
+        "engine.GameplayCityCombat": 9,
+        "engine.GameplayUnitSetDamage": 67,
+        "engine.GameplayUnitWork": 116,
+        "ui.RemoveFromSelectionList": 7,
+        "engine.GameplayUnitCombat": 23,
+        "ui.changeCycleSelectionCounter": 26,
+        "engine.GameplayUnitFortify": 153,
+        "engine.GameplayUnitEmbark": 29,
+        "engine.GameplayMetTeam": 4,
+        "engine.GameplayCitySetDamage": 7,
+        "ui.AddDeferredWonderCommand": 5,
+        "ui.AddNotification": 12,
+        "engine.GameplayDoFX": 3,
+        "engine.GameplayMinimapNotification": 4,
+        "engine.GameplayFeatureChanged": 1,
+        "engine.GameplayWallCreated": 2,
+        "engine.GameplayDiplomacyAILeaderMessage": 2,
+        "ui.SetScratchDeal": 1,
+        "ui.SetAIRequestingConcessions": 1,
+        "ui.SetHumanMakingDemand": 1,
+        "ui.AddPopupText": 1,
+        "engine.GameplayUnitDestroyedInCombat": 2,
+        "ui.setNoSelectionListCycle": 1,
+        "ui.doTurn": 1,
+        "ui.setHasMovedUnit": 1,
+        "engine.GameplayTurnChanged": 1,
+        "engine.PublishNewGameTurn": 1,
+        "ui.setCycleSelectionCounter": 1,
+        "ui.PublishActivePlayerTurnStart": 1,
+        "ui.SetEndTurnBlockingChanged": 2,
+        "ui.UpdateEndTurn": 2,
+        "ui.RemoveNotification": 1,
+        "CL4.RequestMinimapBroadcast": 2
+      },
+      "order": "PASS",
+      "artifact": {
+        "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-a\\ui_drain_callbacks.jsonl",
+        "bytes": 1222405,
+        "sha256": "edde26fdb57a88d0099471bd861a6500e4f95d24f5976482a97fc0b8808a64e1"
+      }
+    }
+  },
+  "native_reference": {
+    "status": "PASS",
+    "exit": 0,
+    "seconds": 63.45888340000056,
+    "native": {
+      "scratch_deal": {
+        "from_player": -1,
+        "to_player": -1,
+        "start_turn": 0,
+        "duration": 0,
+        "end_turn": 0
+      },
+      "unit": {
+        "id": 1002,
+        "player": 0,
+        "x": 68,
+        "y": 32
+      },
+      "city": {
+        "id": 1174,
+        "player": 0,
+        "x": 65,
+        "y": 33,
+        "population": 6
+      },
+      "map_width_cells": 166,
+      "map_height_cells": 118
+    },
+    "comparison": {
+      "left": "initial",
+      "right": "initial",
+      "status": "PASS",
+      "tolerance": 0,
+      "paths": {
+        "turn": "2747b7c718564ba5f066f0523b03e17f6a496b06851333d2d59ab6d863225848",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "0e682f76c1207cfd8811f0cb646a517c5859c5c476de44c7a93b5a319cc13d90",
+        "map": "fe08092d2e52b08131aa57241f83a39e5a1adb57b4186183cfa387bda5d4e546",
+        "diagnostics.rng.sync": "08accd8aff16abfc6b6c26afed3dd12ae467830ff5eb91c7ac068acfb55b026b",
+        "diagnostics.economy": "3b5efa15f20d9d261e518c0876bffed9d3a1acb49a4cd4970619b28cbee8ddc1",
+        "diagnostics.work": "8388c4b8f268e8cfabe9c0306a71b58674fd54985093f004793ad6bc891ccd27",
+        "diagnostics.combat.events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "diagnostics.city_health": "487dd25a236ee6b74e4dd0eea1687b8ea92d1251026d727d2e8c92fa00b9ed28"
+      },
+      "observation_bytes_equal": true,
+      "observation_left": {
+        "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-a\\core\\obs_initial_p0.json",
+        "bytes": 414742,
+        "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
+      },
+      "observation_right": {
+        "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-a\\reference\\obs_initial_p0.json",
+        "bytes": 414742,
+        "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
+      }
+    },
+    "command": [
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\cl4_reference.exe",
+      "--mode",
+      "load",
+      "--out",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\resume\\final\\probe-a\\reference",
+      "--game",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4",
+      "--dll",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\CvGameCore_Expansion2.dll",
+      "--db",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\resume\\final\\probe-a\\reference\\gameplay.db",
+      "--text",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\resume\\final\\probe-a\\reference\\localization.db",
+      "--save",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "--turns",
+      "0",
+      "--command",
+      "none",
+      "--diagnostics",
+      "full",
+      "--observe-players",
+      "0",
+      "--observation-version",
+      "2",
+      "--mods",
+      "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\resume\\final\\probe-a\\mods.json"
+    ],
+    "artifact": {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-a\\reference\\cl4-native.json",
+      "bytes": 240,
+      "sha256": "5565455d6f07a01f84382dc2a66dbddd0c2f54005e8f269febf3cf12ffcf306e"
+    }
+  },
+  "host_replay": {
+    "status": "PASS",
+    "comparisons": 5
+  },
+  "cl2": {
+    "status": "PASS",
+    "hud_compared": 42,
+    "snapshots_byte_equal": 8,
+    "caller": {
+      "status": "PASS",
+      "error": "",
+      "pid": 8336,
+      "initial_private_bytes": 1052672,
+      "final_private_bytes": 31518720,
+      "initial_handles": 62,
+      "final_handles": 131,
+      "retained_growth_bound_bytes": 16777216,
+      "cycles": [
+        {
+          "turn": 128,
+          "values": {
+            "science": 16.0,
+            "city_population": 6.0,
+            "city_id": 1174.0,
+            "turn": 128.0,
+            "happiness": 26.0,
+            "gold": 62.0,
+            "gold_times100": 6290.0,
+            "civilization_short": "Rome",
+            "player_name": "Augustus Caesar",
+            "tech_count": 13.0,
+            "unit_y": 32.0,
+            "unit_x": 68.0,
+            "city_name": "Rome",
+            "excess_happiness": 96.0,
+            "unit_id": 1002.0,
+            "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+            "unit_type": "UNIT_WARRIOR",
+            "team": 0.0,
+            "civilization_type": "CIVILIZATION_ROME",
+            "active_player": 0.0,
+            "num_cities": 3.0
+          },
+          "open_seconds": 0.348106,
+          "load_seconds": 22.419518,
+          "close_seconds": 0.088681,
+          "private_loaded_bytes": 195506176,
+          "private_closed_bytes": 22601728,
+          "handles_closed": 130,
+          "lifetime": "PASS"
+        },
+        {
+          "turn": 139,
+          "values": {
+            "science": 21.0,
+            "city_population": 7.0,
+            "city_id": 1174.0,
+            "turn": 139.0,
+            "happiness": 26.0,
+            "gold": 232.0,
+            "gold_times100": 23230.0,
+            "civilization_short": "Rome",
+            "player_name": "Augustus Caesar",
+            "tech_count": 14.0,
+            "unit_y": 32.0,
+            "unit_x": 68.0,
+            "city_name": "Rome",
+            "excess_happiness": 84.0,
+            "unit_id": 1002.0,
+            "city_name_key": "TXT_KEY_CITY_NAME_ROME",
+            "unit_type": "UNIT_WARRIOR",
+            "team": 0.0,
+            "civilization_type": "CIVILIZATION_ROME",
+            "active_player": 0.0,
+            "num_cities": 3.0
+          },
+          "open_seconds": 0.026689,
+          "load_seconds": 20.130369,
+          "close_seconds": 0.096824,
+          "private_loaded_bytes": 208158720,
+          "private_closed_bytes": 31395840,
+          "handles_closed": 130,
+          "lifetime": "PASS"
+        }
+      ]
+    }
+  },
+  "cl3": {
+    "status": "PASS",
+    "snapshots_byte_equal": 52,
+    "full_round_snapshots_byte_equal": 56,
+    "final_turn": 130,
+    "deadline_controls": "NOT RUN again by CL4; CL3 native controls remain recorded in its evidence"
+  },
+  "repeatability": {
+    "status": "PASS",
+    "snapshots_byte_equal": 44,
+    "callback_files_byte_equal": 2,
+    "bridge_fields_equal": [
+      "loaded_state",
+      "scratch",
+      "selection",
+      "framework",
+      "notifications_t128",
+      "notifications_t129",
+      "minimap"
+    ]
+  },
+  "gates": {
+    "memory": {
+      "samples": 296,
+      "minimum_free_mb": 17429.60546875,
+      "waits": []
+    },
+    "disk": {
+      "samples": 310,
+      "minimum_free_gb": 42.8,
+      "waits": []
+    }
+  },
+  "patch_order": {
+    "x86": {
+      "status": "PASS",
+      "patches": [
+        {
+          "name": "vp_plot_init.patch",
+          "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221"
+        },
+        {
+          "name": "vp_state_init.patch",
+          "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e"
+        },
+        {
+          "name": "vp_team_flags.patch",
+          "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14"
+        },
+        {
+          "name": "vp_trait_yield_flags.patch",
+          "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e"
+        },
+        {
+          "name": "vp_unit_name_lifetime.patch",
+          "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc"
+        },
+        {
+          "name": "vp_espionage_reader.patch",
+          "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb"
+        },
+        {
+          "name": "vp_trait_combat_improvement_init.patch",
+          "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3"
+        },
+        {
+          "name": "vp_team_counter_init.patch",
+          "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14"
+        },
+        {
+          "name": "vp_city_unhappiness_getters.patch",
+          "sha256": "bc1a8a80c9e3a37590be5c8007d5133f6157fd13029885359e25ba4292a31ffe"
+        },
+        {
+          "name": "vp_great_diplomat_notification.patch",
+          "sha256": "ef8577c02fdf55629471d0a94e8af518acbb23211f7f77333e3fa933bab3ebcc"
+        },
+        {
+          "name": "vp_world_estimate_restore.patch",
+          "sha256": "476e4cf51e568a25ef78ee6e8bd3d137f8ea3d3b6fd7fe3c89060c6f63da1f3b"
+        }
+      ]
+    },
+    "x64": {
+      "status": "PASS",
+      "patches": [
+        {
+          "name": "vp_x64.patch",
+          "sha256": "e211804630b96767c2ec08b5f9fe01ad6c911b6d89020b367f0f6a3f4c4ef3a2"
+        },
+        {
+          "name": "vp_x64_save_counts.patch",
+          "sha256": "c7623169db2fbfcf6a96e4f6ba5fb1e204f86089090f1fdbdb2b2b4b9311e727"
+        },
+        {
+          "name": "vp_x64_localization.patch",
+          "sha256": "daf4eea6cb8e719736ed1758841785aac7e0c2d6f6dcd417f671ba616d135220"
+        },
+        {
+          "name": "vp_trace.patch",
+          "sha256": "dcde14899b5323959af1c1aa15f01448cc588ec819e0b2217db20f1b79b856b7"
+        },
+        {
+          "name": "vp_plot_init.patch",
+          "sha256": "1e2e995081044d1300e2c373a3ba895604004d60f0e1fd15354aff0e4f7bd221"
+        },
+        {
+          "name": "vp_state_init.patch",
+          "sha256": "804b0b7fd534b33500938c1dbe12b116a65eed27805d7b777c8acb82acaaef6e"
+        },
+        {
+          "name": "vp_team_flags.patch",
+          "sha256": "e442207bf11b7fb1b4956bdf55dca6e54e0add7e485a3ccec8e75c97b6ca5a14"
+        },
+        {
+          "name": "vp_trait_yield_flags.patch",
+          "sha256": "850164226b7d1e8dd769b1bf59615637c0e3957b9f42c300508bb762370cf79e"
+        },
+        {
+          "name": "vp_unit_name_lifetime.patch",
+          "sha256": "594c15c2dfaed34fb4436a537be7d0dcaa0f9b397e607a9ddfb079ef1f0001dc"
+        },
+        {
+          "name": "vp_espionage_reader.patch",
+          "sha256": "483f1ee8c8d52bfbe3a0c64b337b47044885a2ac727b156061c22617c12167eb"
+        },
+        {
+          "name": "vp_trait_combat_improvement_init.patch",
+          "sha256": "51a461a0d7b8c8aae8c65ed8847068a1fd1952d6969cdfd0a5d4fb000468bdf3"
+        },
+        {
+          "name": "vp_team_counter_init.patch",
+          "sha256": "40a39affbec37b3409fe3a385402c0e4bd2c0d49f2b088217b4d987af3d38a14"
+        },
+        {
+          "name": "vp_city_unhappiness_getters.patch",
+          "sha256": "bc1a8a80c9e3a37590be5c8007d5133f6157fd13029885359e25ba4292a31ffe"
+        },
+        {
+          "name": "vp_x64_game_name_hashes.patch",
+          "sha256": "6cbc0723b3129f917f6a42e184cb6154f8a003fa4331d2f1221f71bf45eeaa4b"
+        },
+        {
+          "name": "vp_runtime_save_v2.patch",
+          "sha256": "679d588222359d18e54e23e7f5ed3c664eda1c0c31ebef2bd5f04073733d3bfc"
+        },
+        {
+          "name": "vp_great_diplomat_notification.patch",
+          "sha256": "ef8577c02fdf55629471d0a94e8af518acbb23211f7f77333e3fa933bab3ebcc"
+        },
+        {
+          "name": "vp_world_estimate_restore.patch",
+          "sha256": "476e4cf51e568a25ef78ee6e8bd3d137f8ea3d3b6fd7fe3c89060c6f63da1f3b"
+        }
+      ]
+    }
+  },
+  "interrupted_artifacts": {
+    "started": 1791683650.3252232,
+    "parsed_files": 797,
+    "parsed_lines": 2839523,
+    "invalid": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\probe-5\\core\\snap_initial.json",
+        "line": null,
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-final\\host-replay.json",
+        "line": null,
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-final\\host\\result.json",
+        "line": null,
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-final\\host\\snap_step_8.json",
+        "line": null,
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-qualified\\core\\snap_initial.json",
+        "line": null,
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      }
+    ],
+    "runs": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\probe-1\\run.json",
+        "status": "RUNNING",
+        "error": null
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\probe-2\\run.json",
+        "status": "FAIL",
+        "error": "OSError: [WinError -1073741795] Windows Error 0xc000001d"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\probe-3\\run.json",
+        "status": "FAIL",
+        "error": "ValueError: scratch getters differ after trade close"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\probe-4\\run.json",
+        "status": "FAIL",
+        "error": "OSError: [WinError 112] Недостаточно места на диске"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\probe-5\\run.json",
+        "status": "FAIL",
+        "error": "ValueError: initial command observation/audit failed"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-1\\build.json",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-2\\build.json",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl2-final\\regression.json",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl2-final\\cl2-cycles\\probe.json",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl2-qualified\\regression.json",
+        "status": "FAIL",
+        "error": "ValueError: both CL2 probes must pass"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl2-qualified\\cl2-cycles\\probe.json",
+        "status": "FAIL",
+        "error": "cannot copy databases"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl2-regression\\regression.json",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl2-regression\\cl2-cycles\\probe.json",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-baseline\\run.json",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-final\\run.json",
+        "status": "FAIL",
+        "error": "OSError: [Errno 28] No space left on device"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-qualified\\run.json",
+        "status": "FAIL",
+        "error": "ValueError: initial command observation/audit failed"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl3\\cl4-cl3-regression\\run.json",
+        "status": "PASS",
+        "error": null
+      }
+    ],
+    "python_syntax": "PASS",
+    "seconds": 42.50617504119873
+  },
+  "final_artifact_integrity": {
+    "status": "PASS",
+    "files": 863,
+    "jsonl_records": 2376317,
+    "artifact": {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\artifact-integrity.json",
+      "bytes": 187811,
+      "sha256": "0010dfdfdb94101e80f9844d2045d52125153794991d42f6ee545c36a8305e54"
+    }
+  },
+  "retained_regression_failure": {
+    "artifact": {
+      "path": "D:\\civ5-cl4-resume-20261011\\cl2\\regression.json",
+      "bytes": 13673,
+      "sha256": "fcd8093609d8bdc7a7c03145be6be987fd07d4bc817a77b220e5bdff186d85ef"
+    },
+    "error": "ValueError: both CL2 probes must pass",
+    "correction": "Allocate the independent callback queue only when CL4 is enabled; retain the original CL2 bound."
+  },
+  "final_core_build": {
+    "artifact": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\build.json",
+      "bytes": 7307,
+      "sha256": "e93fa9a2e962012cea469ab8c139da9ee64ca6143fc3466a7a562299ab09a4d7"
+    },
+    "status": "PASS",
+    "commands": [
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\clang-cl.exe",
+          "-m64",
+          "/c",
+          "/MD",
+          "/EHsc",
+          "/O1",
+          "/Ob2",
+          "/Zi",
+          "/Zc:wchar_t",
+          "/Zc:sizedDealloc-",
+          "/Zc:threadSafeInit-",
+          "/fp:precise",
+          "/DCIV5_HOST_X64",
+          "/DCIV5_DB_X64",
+          "/DCvGameDatabaseAPI=",
+          "/DCvLocalizationAPI=",
+          "/DMOD_GLOBAL_MAX_MAJOR_CIVS=43",
+          "/D_SECURE_SCL=0",
+          "/D_HAS_ITERATOR_DEBUGGING=0",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/DNDEBUG",
+          "/DSTRONG_ASSUMPTIONS",
+          "/DVPRELEASE_ERRORMSG",
+          "/DFXS_IS_DLL",
+          "/DWIN32",
+          "/D_WINDOWS",
+          "/D_USRDLL",
+          "/DEXTERNAL_PAUSING",
+          "/DCVGAMECOREDLL_EXPORTS",
+          "/DFINAL_RELEASE",
+          "/D_CRT_SECURE_NO_WARNINGS",
+          "/D_WINDLL",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\CvGameCoreDLL_Expansion2",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\CvWorldBuilderMap\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\CvGameCoreDLLUtil\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\CvLocalization\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\CvGameDatabase\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\FirePlace\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\FirePlace\\include\\FireWorks",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\vp\\ThirdPartyLibs\\Lua51\\include",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host",
+          "-Wno-invalid-offsetof",
+          "-Wno-tautological-constant-out-of-range-compare",
+          "-Wno-comment",
+          "-Wno-enum-constexpr-conversion",
+          "-Wno-c++11-narrowing",
+          "-Wno-overloaded-virtual",
+          "/IC:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\sqlite-3071700",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\core\\civ5core64.cpp",
+          "/FoC:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\civ5core64.obj"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5\\toolchain\\llvm19\\bin\\lld-link.exe",
+          "@C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\work\\cl4\\qualified-bin-4\\civ5core64.rsp",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\out\\x64-43\\civ5core64-abort.obj"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-a\\run.json",
+      "bytes": 67360,
+      "sha256": "7232b2a13ef18e1c1b0ed68459a268f238ad8d162a01db3a01a46459eabb774c"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\probe-b\\run.json",
+      "bytes": 67355,
+      "sha256": "2eac02a5e685493677808500e501c7ab1b458bfd9dde19be2f442afa2bdffb05"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\cl2\\regression.json",
+      "bytes": 41855,
+      "sha256": "ca55d47d0513958715339b9f29afa7a473fdcf809de99880d1ed129aa6c1274f"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\cl3-baseline\\run.json",
+      "bytes": 57173,
+      "sha256": "f791057b823fc4da2ece5753fb0bc6ee911f591bc5692ff184ab0d8725117f6a"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\cl3-current\\run.json",
+      "bytes": 57353,
+      "sha256": "adb8acc504fcf79722a35a8efe56b1ab0837e03427111a9cc9cbc6a32e63e141"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\comparison.json",
+      "bytes": 51175,
+      "sha256": "8ed8a360fde7996d5693290c7c237554ab540d353e88bf6df5b451b71be77ce1"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\full-baseline\\run.json",
+      "bytes": 62096,
+      "sha256": "8b047c50652aeca51a4970ad643e5d381987f61868689dd65a55a7a0b6f6b637"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\full-current\\run.json",
+      "bytes": 61641,
+      "sha256": "af842d75e80a0589c9b34b95a3ef4a8f8395ce2e987d3de9886e4bb7337427a4"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\comparison-full.json",
+      "bytes": 53341,
+      "sha256": "3d84a608ab352986bcb612c94543695ea3b853700753fd554dd5082410ad6efd"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\out\\x64-43\\build.json",
+      "bytes": 551684,
+      "sha256": "5707cc812e856e9d79c21ae20ad893780fc7a2565bae8d8f97999828d2364bc1"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl4\\host\\out\\x64-43\\cl4-reference-build.json",
+      "bytes": 2872,
+      "sha256": "0e720a6bf9574618ab0153b3ff3ae9a404d538b6343b5df7ca023a02765f41ed"
+    },
+    {
+      "path": "D:\\civ5-cl4-resume-20261011\\final\\pure-tests.log",
+      "bytes": 404,
+      "sha256": "2c06cba125228085b39f6f3a96b600817050c7f035de6678f4da8398722d8c8f"
+    }
+  ],
+  "commits": [
+    "2c28bd8 CL4: qualify native bridges and preserve unchanged caller regressions",
+    "5303506 CL4: run the native VP Lua framework on the attached client root",
+    "6be6ad9 CL4: expose native notification callbacks and renderer minimap requests",
+    "b45d0d1 CL4: bridge native selection objects and core-facing UI input",
+    "f29d021 CL4: expose the native scratch Deal to attached client Lua"
+  ],
+  "limits": [
+    "DLL-owned Lua Deal is the native table/lightuserdata representation, not a client replacement.",
+    "Unit/city/plot borrow native storage; reacquire after mutation. Deletion/capture and delayed-death cases beyond missing IDs are NOT RUN.",
+    "R12 must qualify grouping/cycling, SelectUnit with omitted/false clear, command-implied UI inputs, notification activate/dismiss.",
+    "Minimap texture, pixel dimensions, padding and broadcast scheduling belong to the client renderer.",
+    "VPUI_loader is absent in the nine-mod inventory; full unchanged VPUI/HUD acceptance is NOT RUN.",
+    "Synchronous gameplay listener ownership, original callback ordering/coalescing and popup/animation lifecycle remain open.",
+    "Notification permission and getters are checked; user activation/dismissal deliberately refuse without player_v1.",
+    "Pre-relaunch download attempt failed DNS and downloaded zero bytes; resumed build is strictly offline."
+  ],
+  "constraints": {
+    "original_game_run": false,
+    "original_executable_inspected": false,
+    "x86_engine_run": false,
+    "vp_changes": false,
+    "new_patches": false,
+    "client_edits": false,
+    "downloads_completed": false,
+    "processes_killed": false,
+    "push_or_merge": false
+  }
+}

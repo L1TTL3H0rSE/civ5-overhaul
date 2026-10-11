@@ -1,4 +1,4 @@
-"""Validate C2/C4 vector documents, not UI behavior. Stdlib only; no game access.
+"""Validate contract vector documents, not UI behavior. Stdlib only; no game access.
 
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
@@ -16,11 +16,15 @@ FAMILIES = {"C2-" + x for x in (
     "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB", "AUDIO-menu", "TOOLTIP")}
 FAMILIES |= {"C4-" + x for x in ("LOAD", "EVENT", "STATE", "MINIMAP", "PROGRESS", "CORE", "TEXTBUTTON")}
+FAMILIES |= {"C4-" + x for x in ("PROVIDERS", "SOURCES", "AUTOSIZE", "GLYPHS", "WIDGETS", "ENV")}
+FAMILIES |= {"C5-" + x for x in ("COMMAND", "INPUT", "SELECT", "TURN", "EVENT", "DIRTY", "POPUP", "NOTIFY")}
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
 COMPUTATION |= {"C4-PROGRESS", "C4-TEXTBUTTON"}
-RULE_ROW = r"^\| (C[24]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
+COMPUTATION |= {"C4-SOURCES", "C4-AUTOSIZE", "C4-GLYPHS", "C4-WIDGETS"}
+COMPUTATION |= {"C5-COMMAND", "C5-TURN", "C5-DIRTY", "C5-NOTIFY"}
+RULE_ROW = r"^\| (C[245]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
 
@@ -195,25 +199,44 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
         COMPUTATION = FAMILIES.copy()
-        RULE_ROW = RULE_ROW.replace("C[24]-", "(?:C[24]|S1)-")
+        RULE_ROW = RULE_ROW.replace("C[245]-", "(?:C[245]|S1)-")
+    elif args.suite == "sv":
+        FAMILIES = {"C6-" + x for x in ("VIEW", "PLOT", "HEX", "ART", "LAYERS", "INPUT", "PATH")}
+        COMPUTATION = {"C6-PLOT", "C6-HEX", "C6-ART", "C6-LAYERS"}
+        # C6c adds terrain/camera/pipeline families; the original SV vectors remain intact.
+        FAMILIES |= {"C6-TERRAIN", "C6-PIPELINE", "C6-CAMERA"}
+        COMPUTATION |= {"C6-TERRAIN", "C6-PIPELINE", "C6-CAMERA"}
+        # C6e adds only new families; all previous SV documents retain their vectors.
+        c6e_families = {"C6-" + x for x in ("UNITS", "CITIES", "RIVERS", "ROUTES", "BORDERS", "FOG", "GRID", "PICK")}
+        FAMILIES |= c6e_families
+        COMPUTATION |= c6e_families
+        RULE_ROW = RULE_ROW.replace("C[245]-", "C[2456]-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = "S1" if args.suite == "3d" else "C[24]"
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = "assets.json" if args.suite == "3d" else "m1-main-menu-assets.json"
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
+    if args.suite == "sv":
+        assets |= {row["path"] for row in manifest["inputs"]}
+        source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        assets |= {row["path"] for row in source_profile["source_files"]}
+        c6c_profile = json.loads((spec / "c6c-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        assets |= {row["path"] for row in c6c_profile["source_files"]}
+        c6e_profile = json.loads((spec / "c6e-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        assets |= {row["path"] for row in c6e_profile["source_files"]}
     m2_assets = set()
     if args.suite == "c2":
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
@@ -224,7 +247,7 @@ def main():
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-        count = validate_document(doc, rules, m2_assets if path.stem.startswith("C4-") else assets)
+        count = validate_document(doc, rules, m2_assets if path.stem.startswith(("C4-", "C5-")) else assets)
         require(doc["family"] == path.stem, "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")

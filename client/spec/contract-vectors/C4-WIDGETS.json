@@ -1,0 +1,2058 @@
+{
+  "schema": 1,
+  "family": "C4-WIDGETS",
+  "profile": "C4c M2-P2 isolated supplied inputs; ANALYST; no native execution or pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-WIDGETS.flip-promotion-first",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 8,
+        "columns": 4,
+        "step_size": [
+          64,
+          64
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 0
+      },
+      "expected": {
+        "frame": 0,
+        "source_origin": [
+          0,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-promotion-row-end",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 8,
+        "columns": 4,
+        "step_size": [
+          64,
+          64
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 3
+      },
+      "expected": {
+        "frame": 3,
+        "source_origin": [
+          192,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-promotion-next-row",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 8,
+        "columns": 4,
+        "step_size": [
+          64,
+          64
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 4
+      },
+      "expected": {
+        "frame": 4,
+        "source_origin": [
+          0,
+          64
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-promotion-last",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 8,
+        "columns": 4,
+        "step_size": [
+          64,
+          64
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 7
+      },
+      "expected": {
+        "frame": 7,
+        "source_origin": [
+          192,
+          64
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-promotion-negative",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 8,
+        "columns": 4,
+        "step_size": [
+          64,
+          64
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": -1
+      },
+      "expected": {
+        "frame": 0,
+        "source_origin": [
+          0,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-promotion-over",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 8,
+        "columns": 4,
+        "step_size": [
+          64,
+          64
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 99
+      },
+      "expected": {
+        "frame": 7,
+        "source_origin": [
+          192,
+          64
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-purchase-first",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 15,
+        "columns": 15,
+        "step_size": [
+          64,
+          0
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 0
+      },
+      "expected": {
+        "frame": 0,
+        "source_origin": [
+          0,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-purchase-mid",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 15,
+        "columns": 15,
+        "step_size": [
+          64,
+          0
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 7
+      },
+      "expected": {
+        "frame": 7,
+        "source_origin": [
+          448,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-purchase-last",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 15,
+        "columns": 15,
+        "step_size": [
+          64,
+          0
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 14
+      },
+      "expected": {
+        "frame": 14,
+        "source_origin": [
+          896,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-purchase-over",
+      "rules": [
+        "C4-WIDGETS-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_flip_frame",
+        "frame_count": 15,
+        "columns": 15,
+        "step_size": [
+          64,
+          0
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "set_frame": 15
+      },
+      "expected": {
+        "frame": 14,
+        "source_origin": [
+          896,
+          0
+        ],
+        "image_extent": [
+          64,
+          64
+        ],
+        "submission_order": [
+          "sprite",
+          "ordinary children"
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-init-rate-two-rows",
+      "rules": [
+        "C4-WIDGETS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "flip_initialization",
+        "step_size": [
+          64,
+          64
+        ],
+        "frame_count": 8,
+        "columns": 4,
+        "speed": 14
+      },
+      "expected": {
+        "last_frame": 7,
+        "columns": 4,
+        "normalized_rate": 2
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-init-rate-two-sheet",
+      "rules": [
+        "C4-WIDGETS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "flip_initialization",
+        "step_size": [
+          64,
+          64
+        ],
+        "frame_count": 15,
+        "columns": 15,
+        "speed": 28
+      },
+      "expected": {
+        "last_frame": 14,
+        "columns": 15,
+        "normalized_rate": 2
+      }
+    },
+    {
+      "id": "C4-WIDGETS.flip-init-zero-columns",
+      "rules": [
+        "C4-WIDGETS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FLIP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "flip_initialization",
+        "step_size": [
+          64,
+          64
+        ],
+        "frame_count": 8,
+        "columns": 0,
+        "speed": 14
+      },
+      "expected": {
+        "last_frame": 7,
+        "columns": 1,
+        "normalized_rate": 2
+      }
+    },
+    {
+      "id": "C4-WIDGETS.radio-peer-clear",
+      "rules": [
+        "C4-WIDGETS-05",
+        "C4-WIDGETS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-RADIO"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "registered_radio_setter",
+        "receiver_group": "same",
+        "peer_group": "same",
+        "receiver_checked": false,
+        "peer_checked": true,
+        "peer_void": [
+          11,
+          22
+        ],
+        "set_check": true,
+        "callbacks_reentrant": false
+      },
+      "expected": {
+        "receiver_checked": true,
+        "peer_checked": false,
+        "sender_callbacks": [],
+        "peer_callbacks": [
+          [
+            false,
+            11,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.radio-peer-already-clear",
+      "rules": [
+        "C4-WIDGETS-05",
+        "C4-WIDGETS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-RADIO"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "registered_radio_setter",
+        "receiver_group": "same",
+        "peer_group": "same",
+        "receiver_checked": false,
+        "peer_checked": false,
+        "peer_void": [
+          11,
+          22
+        ],
+        "set_check": true,
+        "callbacks_reentrant": false
+      },
+      "expected": {
+        "receiver_checked": true,
+        "peer_checked": false,
+        "sender_callbacks": [],
+        "peer_callbacks": []
+      }
+    },
+    {
+      "id": "C4-WIDGETS.radio-different-group",
+      "rules": [
+        "C4-WIDGETS-05",
+        "C4-WIDGETS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-RADIO"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "registered_radio_setter",
+        "receiver_group": "one",
+        "peer_group": "two",
+        "receiver_checked": false,
+        "peer_checked": true,
+        "peer_void": [
+          11,
+          22
+        ],
+        "set_check": true,
+        "callbacks_reentrant": false
+      },
+      "expected": {
+        "receiver_checked": true,
+        "peer_checked": true,
+        "sender_callbacks": [],
+        "peer_callbacks": []
+      }
+    },
+    {
+      "id": "C4-WIDGETS.radio-different-context",
+      "rules": [
+        "C4-WIDGETS-05",
+        "C4-WIDGETS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-RADIO"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "registered_radio_setter",
+        "receiver_group": "A:one",
+        "peer_group": "B:one",
+        "receiver_checked": false,
+        "peer_checked": true,
+        "peer_void": [
+          11,
+          22
+        ],
+        "set_check": true,
+        "callbacks_reentrant": false
+      },
+      "expected": {
+        "receiver_checked": true,
+        "peer_checked": true,
+        "sender_callbacks": [],
+        "peer_callbacks": []
+      }
+    },
+    {
+      "id": "C4-WIDGETS.radio-false-local",
+      "rules": [
+        "C4-WIDGETS-05",
+        "C4-WIDGETS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-RADIO"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "registered_radio_setter",
+        "receiver_group": "same",
+        "peer_group": "same",
+        "receiver_checked": false,
+        "peer_checked": true,
+        "peer_void": [
+          11,
+          22
+        ],
+        "set_check": false,
+        "callbacks_reentrant": false
+      },
+      "expected": {
+        "receiver_checked": false,
+        "peer_checked": true,
+        "sender_callbacks": [],
+        "peer_callbacks": []
+      }
+    },
+    {
+      "id": "C4-WIDGETS.radio-repeated-true",
+      "rules": [
+        "C4-WIDGETS-05",
+        "C4-WIDGETS-06"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-RADIO"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "registered_radio_setter",
+        "receiver_group": "same",
+        "peer_group": "same",
+        "receiver_checked": true,
+        "peer_checked": true,
+        "peer_void": [
+          11,
+          22
+        ],
+        "set_check": true,
+        "callbacks_reentrant": false
+      },
+      "expected": {
+        "receiver_checked": true,
+        "peer_checked": false,
+        "sender_callbacks": [],
+        "peer_callbacks": [
+          [
+            false,
+            11,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C4-WIDGETS.hide-group-visible-child",
+      "rules": [
+        "C4-WIDGETS-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-HOVER-GROUPS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "hide_on_mouseover_construction",
+        "parent_hidden": false,
+        "child_hidden": false
+      },
+      "expected": {
+        "extra_group_control": false,
+        "child_parent": "owning control",
+        "initial_hover_suppression": false,
+        "child_hidden": false,
+        "parent_needs_mouseover": true
+      }
+    },
+    {
+      "id": "C4-WIDGETS.hide-group-explicit-hidden",
+      "rules": [
+        "C4-WIDGETS-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-HOVER-GROUPS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "hide_on_mouseover_construction",
+        "parent_hidden": false,
+        "child_hidden": true
+      },
+      "expected": {
+        "extra_group_control": false,
+        "child_parent": "owning control",
+        "initial_hover_suppression": false,
+        "child_hidden": true,
+        "parent_needs_mouseover": true
+      }
+    },
+    {
+      "id": "C4-WIDGETS.hide-group-inside-hidden-parent",
+      "rules": [
+        "C4-WIDGETS-07"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-HOVER-GROUPS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "hide_on_mouseover_construction",
+        "parent_hidden": true,
+        "child_hidden": false
+      },
+      "expected": {
+        "extra_group_control": false,
+        "child_parent": "owning control",
+        "initial_hover_suppression": false,
+        "child_hidden": false,
+        "parent_needs_mouseover": true
+      }
+    },
+    {
+      "id": "C4-WIDGETS.replay-size-original",
+      "rules": [
+        "C4-WIDGETS-09"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-REPLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "valid_replay_input",
+        "call": "SetMapSize",
+        "args": [
+          166,
+          118,
+          0,
+          -1
+        ],
+        "grid_size": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "forwarded_integer_inputs": [
+          166,
+          118,
+          0
+        ],
+        "forwarded_color": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "dirty": true,
+        "gameplay_plot_mutations": 0,
+        "return_values_asserted": false,
+        "pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.replay-size-defaults",
+      "rules": [
+        "C4-WIDGETS-09"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-REPLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "valid_replay_input",
+        "call": "SetMapSize",
+        "args": [
+          20,
+          10,
+          0
+        ],
+        "grid_size": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "forwarded_integer_inputs": [
+          20,
+          10,
+          0
+        ],
+        "forwarded_color": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dirty": true,
+        "gameplay_plot_mutations": 0,
+        "return_values_asserted": false,
+        "pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.replay-size-color",
+      "rules": [
+        "C4-WIDGETS-09"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-REPLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "valid_replay_input",
+        "call": "SetMapSize",
+        "args": [
+          20,
+          10,
+          2,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "grid_size": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "forwarded_integer_inputs": [
+          20,
+          10,
+          2
+        ],
+        "forwarded_color": [
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "dirty": true,
+        "gameplay_plot_mutations": 0,
+        "return_values_asserted": false,
+        "pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.replay-plot-color",
+      "rules": [
+        "C4-WIDGETS-09"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-REPLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "valid_replay_input",
+        "call": "SetPlot",
+        "args": [
+          5,
+          6,
+          2,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "grid_size": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "forwarded_integer_inputs": [
+          5,
+          6,
+          2
+        ],
+        "forwarded_color": [
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "dirty": true,
+        "gameplay_plot_mutations": 0,
+        "return_values_asserted": false,
+        "pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.replay-plot-defaults",
+      "rules": [
+        "C4-WIDGETS-09"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-REPLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "valid_replay_input",
+        "call": "SetPlot",
+        "args": [
+          0,
+          0,
+          0
+        ],
+        "grid_size": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "forwarded_integer_inputs": [
+          0,
+          0,
+          0
+        ],
+        "forwarded_color": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dirty": true,
+        "gameplay_plot_mutations": 0,
+        "return_values_asserted": false,
+        "pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.replay-plot-alpha",
+      "rules": [
+        "C4-WIDGETS-09"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-REPLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "valid_replay_input",
+        "call": "SetPlot",
+        "args": [
+          9,
+          9,
+          1,
+          1,
+          0,
+          0,
+          0.5
+        ],
+        "grid_size": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "forwarded_integer_inputs": [
+          9,
+          9,
+          1
+        ],
+        "forwarded_color": [
+          1,
+          0,
+          0,
+          0.5
+        ],
+        "dirty": true,
+        "gameplay_plot_mutations": 0,
+        "return_values_asserted": false,
+        "pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-zero",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0,
+        "second_percent": 0,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "foreground-right",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-quarter",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0.25,
+        "second_percent": 0.25,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "foreground-right",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-half",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0.5,
+        "second_percent": 0.5,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "shadow-left",
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-three-quarter",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0.75,
+        "second_percent": 0.75,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "shadow-left",
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-full",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 1,
+        "second_percent": 1,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "shadow-left",
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-independent-shadow",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0.25,
+        "second_percent": 0.75,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "shadow-left",
+          "foreground-right",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-independent-main",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0.75,
+        "second_percent": 0.25,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-no-shadow",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": false,
+        "percent": 0.5,
+        "second_percent": 1,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": null,
+        "shadow_rgba": null,
+        "submission_order": [
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-odd",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          101,
+          99
+        ],
+        "has_shadow": true,
+        "percent": 0.5,
+        "second_percent": 0.5,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          51,
+          99
+        ],
+        "right_position_offset": [
+          51,
+          0
+        ],
+        "foreground_right_source": [
+          51,
+          0
+        ],
+        "shadow_right_source": [
+          50.5,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "shadow-left",
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-narrow",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          1,
+          10
+        ],
+        "has_shadow": true,
+        "percent": 1,
+        "second_percent": 0,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          1,
+          10
+        ],
+        "right_position_offset": [
+          1,
+          0
+        ],
+        "foreground_right_source": [
+          1,
+          0
+        ],
+        "shadow_right_source": [
+          0.5,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submission_order": [
+          "shadow-right",
+          "foreground-right",
+          "foreground-left",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-custom-alpha",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": true,
+        "percent": 0.25,
+        "second_percent": 0.5,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.25,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": [
+          50.0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.25
+        ],
+        "submission_order": [
+          "shadow-right",
+          "shadow-left",
+          "foreground-right",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    },
+    {
+      "id": "C4-WIDGETS.meter-constructor",
+      "rules": [
+        "C4-WIDGETS-12",
+        "C4-WIDGETS-13",
+        "C4-WIDGETS-14"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "initialized_meter_submission",
+        "size": [
+          100,
+          100
+        ],
+        "has_shadow": false,
+        "percent": 0,
+        "second_percent": 0,
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_alpha": 0.5,
+        "unused_shadow_color": "0,0,0,100"
+      },
+      "expected": {
+        "half_size": [
+          50,
+          100
+        ],
+        "right_position_offset": [
+          50,
+          0
+        ],
+        "foreground_right_source": [
+          50,
+          0
+        ],
+        "shadow_right_source": null,
+        "shadow_rgba": null,
+        "submission_order": [
+          "foreground-right",
+          "ordinary children"
+        ],
+        "pixel_coverage_asserted": false
+      }
+    }
+  ]
+}

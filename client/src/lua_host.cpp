@@ -1,5 +1,9 @@
 #include "lua_host.h"
 namespace c3 {
+int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
+void traceCoreThread(lua_State *L);
+void stopCoreTrace(LuaHost &host);
+void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 static void callsite(lua_State *L, J &record) {
     lua_Debug where;
     for (int level = 1; lua_getstack(L, level, &where); ++level)
@@ -18,6 +22,7 @@ Node *luaControl(lua_State *L, int i) {
 LuaHost::LuaHost(UI &u)
     : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
       data(NULL), closeRequested(false), sequence(0) {
+    coreHandle = 0; frameworkReady = false;
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
     lua_newtable(state); lua_newtable(state); lua_pushliteral(state, "k");
@@ -37,6 +42,7 @@ LuaHost::LuaHost(UI &u)
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
+    if (ui.vfs.profile["m2"].boolean()) stopCoreTrace(*this);
     lua_close(state);
     for (size_t i = 0; i < queries.size(); ++i) delete queries[i].statement;
     delete data;
@@ -87,7 +93,9 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         return J(std::string(s, n));
     }
     if (t == LUA_TUSERDATA) {
-        lua_getmetatable(L, i);
+        if (!lua_getmetatable(L, i)) {
+            J out = J::object(); out["opaque_userdata"] = true; return out;
+        }
         lua_getfield(L, -1, "__info_table");
         if (lua_isstring(L, -1)) {
             J out = J::object(); out["gameinfo_table"] = lua_tostring(L, -1); lua_pop(L, 2); return out;
@@ -99,9 +107,8 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         if (store) {
             J out = J::object(); out["store"] = *(int *)lua_touserdata(L, i); return out;
         }
-        Node **n = (Node **)lua_touserdata(L, i);
         J out = J::object();
-        out["control"] = (*n)->id;
+        out["opaque_userdata"] = true;
         return out;
     }
     if (t == LUA_TTABLE && depth < 8) {
@@ -217,12 +224,15 @@ int LuaHost::providerIndex(lua_State *L) {
     bool known = name == "Locale.ConvertTextKey" || name == "Locale.Lookup" || name == "Locale.HasTextKey" ||
                  name == "TTManager.RegisterBasicControls" || name == "TTManager.GetTypeControlTable" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
-                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name);
+                 name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
+                 ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
+                 (h->providerState.has("sv") && svProvider(name));
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
         callsite(L, record);
         h->calls.add(record);
+        m2Trace(*h, "member lookup", record);
         h->ui.issue(name,
                     table == "Game" || table == "Players" || table == "Map"
                         ? "ABSENT GAMECORE: M3 provider required"
@@ -235,6 +245,7 @@ int LuaHost::providerIndex(lua_State *L) {
         record["stage"] = "member capture"; record["value_type"] = "function"; record["sequence"] = h->sequence++;
         callsite(L, record);
         h->calls.add(record);
+        m2Trace(*h, "member capture", record);
     }
     h->closure(L, n, name);
     return 1;
@@ -247,7 +258,8 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_newtable(L);
     const char *methods[] = {"Add", "Remove", "Call", "Count", "RemoveAll", "CallImmediate"};
     for (int i = 0; i < 6; ++i) {
-        if (prefix == "LuaEvents" ? i == 5 : i >= 2 && i <= 4) continue;
+        bool c4 = name == "Events.SequenceGameInitComplete" || name == "Events.LoadScreenClose" || name == "Events.NotificationAdded";
+        if (prefix == "LuaEvents" ? i == 5 : (i >= 2 && i <= 4 && !(c4 && i == 2))) continue;
         h->closure(L, n, name + "." + methods[i]);
         lua_setfield(L, -2, methods[i]);
     }
@@ -259,6 +271,17 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_setfield(L, 1, lua_tostring(L, 2));
     return 1;
 }
+void LuaHost::prepareCoreUI() {
+    require(contexts.empty() && !services.count("UI"), "CL4 UI must precede context creation");
+    lua_newtable(state);
+    lua_newtable(state);
+    closure(state, NULL, "UI", providerIndex);
+    lua_setfield(state, -2, "__index");
+    lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1);
+    services["UI"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "UI");
+}
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;
@@ -266,6 +289,7 @@ void LuaHost::environment(Node *n) {
     c.thread = lua_newthread(state);
     c.threadRef = luaL_ref(state, LUA_REGISTRYINDEX);
     lua_State *L = c.thread;
+    traceCoreThread(L);
     lua_newtable(L);
     const char *base[] = {"assert",   "collectgarbage", "error", "getmetatable", "ipairs",   "loadstring",
                           "next",     "pairs",          "pcall", "print",        "select",   "setmetatable",
@@ -304,6 +328,7 @@ void LuaHost::environment(Node *n) {
                                "GameDefines"};
     for (size_t i = 0; i < sizeof(providers) / sizeof(*providers); ++i) {
         std::string service = providers[i];
+        if (coreGlobals.count(service)) continue;
         if (providerState["cold_frontend"].boolean() && (service == "Game" || service == "Map" || service == "Players" || service == "Teams"))
             continue;
         if (services.count(service)) {
@@ -327,8 +352,13 @@ void LuaHost::environment(Node *n) {
         if (service == "UIManager") managerRef = services[service];
         lua_setfield(L, -2, providers[i]);
     }
-    // shortcut: context-local MapModData identity is a declared profile input until MEASURE-C2B-ENV.
-    lua_newtable(L);
+    // M2 shares the installed scripts' MapModData guards; M1 retains its C2 profile identity.
+    if (ui.vfs.profile["m2"].boolean() && services.count("MapModData"))
+        lua_rawgeti(L, LUA_REGISTRYINDEX, services["MapModData"]);
+    else {
+        lua_newtable(L);
+        if (ui.vfs.profile["m2"].boolean()) { lua_pushvalue(L, -1); services["MapModData"] = luaL_ref(L, LUA_REGISTRYINDEX); }
+    }
     lua_setfield(L, -2, "MapModData");
     const char *events[] = {"Events", "LuaEvents", "GameEvents"};
     for (int i = 0; i < 3; ++i) {
@@ -347,15 +377,27 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "print");
     closure(L, n, "InStrategicView");
     lua_setfield(L, -2, "InStrategicView");
+    if (ui.vfs.profile["m2"].boolean() || providerState.has("loaded_state")) {
+        const char *globals[] = {"GetGameViewRenderType", "IsGameCoreBusy", "GetStrategicViewOverlays", "GetStrategicViewIconSettings"};
+        for (int i = 0; i < 4; ++i) { closure(L, n, globals[i]); lua_setfield(L, -2, globals[i]); }
+    }
+    svEnvironment(L, n);
+    for (std::set<std::string>::const_iterator i = coreGlobals.begin(); i != coreGlobals.end(); ++i) {
+        lua_getglobal(state, i->c_str()); lua_xmove(state, L, 1); lua_setfield(L, -2, i->c_str());
+    }
     const char *audio[] = {"GetVolumeKnobIDFromName", "GetVolumeKnobValue"};
     for (int i = 0; i < 2; ++i) { closure(L, n, audio[i]); lua_setfield(L, -2, audio[i]); }
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
     contexts[n] = c;
+    if (frameworkReady) registerCoreContext(n);
 }
 bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name) {
     environment(n);
+    J entry = J::object(); entry["context"] = n->instance; entry["source"] = name;
+    entry["sequence"] = ui.vfs.profile["m2"].boolean() ? sequence++ : sequence;
+    m2Trace(*this, "chunk enter", entry);
     lua_State *L = contexts[n].thread;
     int base = lua_gettop(L);
     int rc = luaL_loadbuffer(L, bytes.data(), bytes.size(), name.c_str());
@@ -367,10 +409,12 @@ bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name
         lastFailure = J::object(); lastFailure["stage"] = stage; lastFailure["error"] = message;
         ui.issue("Lua.execute", name + ": " + message, n);
         lua_settop(L, base);
+        entry["completed"] = false; entry["failure"] = lastFailure; m2Trace(*this, "chunk exit", entry);
         return false;
     }
     lua_settop(L, base);
     lastFailure = J();
+    entry["completed"] = true; m2Trace(*this, "chunk exit", entry);
     return true;
 }
 J LuaHost::evaluate(Node *n, const std::string &source) {
@@ -397,7 +441,7 @@ void LuaHost::initialize(Node *n) {
         r["context"] = n->instance;
         r["path"] = n->luaSource;
         r["sha256"] = hash(bytes);
-        r["xml"] = n->source; r["xml_sha256"] = hash(ui.vfs.read(n->source)); r["generation"] = 0;
+        r["xml"] = n->source; r["xml_sha256"] = n->source.empty() ? J() : J(hash(ui.vfs.read(n->source))); r["generation"] = 0;
         r["support_context"] = n == ui.tooltipContext;
         r["environment_ref"] = contexts[n].environment;
         bool completed = execute(n, std::string(bytes.begin(), bytes.end()), "@" + n->luaSource);
@@ -415,6 +459,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     for (std::map<std::string, int>::const_iterator i = n->handlers.begin(); i != n->handlers.end(); ++i)
         if (i->second == ref) trace["phase"] = i->first;
     size_t index = calls.a.size(); calls.add(trace);
+    m2Trace(*this, "callback enter", trace);
     Node *owner = n->isContext() ? n : n->owner;
     if (!owner)
         owner = n;
@@ -433,6 +478,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         calls[index]["diagnostic"] = error; calls[index]["completed"] = false; calls[index]["exit_sequence"] = sequence++;
         ui.issue("Lua.callback", error, n);
         lua_settop(L, base);
+        m2Trace(*this, "callback exit", calls[index]);
         return J();
     }
     int count = lua_gettop(L) - base;
@@ -442,6 +488,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     calls[index]["result"] = count ? typed(L, base + 1) : J(); calls[index]["completed"] = true;
     calls[index]["exit_sequence"] = sequence++;
     lua_settop(L, base);
+    m2Trace(*this, "callback exit", calls[index]);
     return result;
 }
 void LuaHost::cleanup(Node *n) {
@@ -459,6 +506,11 @@ void LuaHost::cleanup(Node *n) {
                 e->second.erase(e->second.begin() + i - 1);
             }
     if (contexts.count(n)) {
+        if (frameworkReady) {
+            lua_getglobal(state, "Threads");
+            lua_rawgeti(state, LUA_REGISTRYINDEX, contexts[n].threadRef);
+            lua_pushnil(state); lua_rawset(state, -3); lua_pop(state, 1);
+        }
         luaL_unref(state, LUA_REGISTRYINDEX, contexts[n].environment);
         luaL_unref(state, LUA_REGISTRYINDEX, contexts[n].threadRef);
         contexts.erase(n);
@@ -529,8 +581,10 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
 }
 void LuaHost::dispatchEvent(const std::string &name, const J &args) {
     J trace = J::object(); trace["event"] = name; trace["args"] = args;
-    trace["stage"] = "explicit fixture dispatch"; trace["sequence"] = sequence++;
+    trace["stage"] = ui.vfs.profile["m2"].boolean() ? "client event delivery; native order NOT VERIFIED" : "explicit fixture dispatch";
+    trace["sequence"] = sequence++;
     trace["call_sequence"] = (int)calls.a.size(); effects["events"].add(trace);
+    m2Trace(*this, "event delivery", trace);
     std::vector<Subscription> &list = subscribers[name];
     size_t count = list.size();
     for (size_t i = 0; i < count && i < list.size(); ++i) {
@@ -599,19 +653,24 @@ int LuaHost::call(lua_State *L) {
     }
     size_t traceIndex = h->calls.a.size();
     h->calls.add(record);
+    m2Trace(*h, "provider enter", record);
     try {
         int results = h->dispatch(L, n, name);
+        if (h->coreHandle && (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
+            h->syncCoreInput();
         J values = J::array();
         for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));
         h->calls[traceIndex]["results"] = values;
         h->calls[traceIndex]["return_arity"] = results;
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
+        m2Trace(*h, "provider exit", h->calls[traceIndex]);
         return results;
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
         callsite(L, h->calls[traceIndex]);
         h->ui.issue(name, e.what(), n);
+        m2Trace(*h, "provider exit", h->calls[traceIndex]);
         lua_pushstring(L, e.what());
     }
     return lua_error(L);
@@ -622,6 +681,10 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    int strategic = svCall(L, n, name);
+    if (strategic >= 0) return strategic;
+    int loaded = loadedCall(L, n, name);
+    if (loaded >= 0) return loaded;
     int environmental = environmentCall(L, name);
     if (environmental >= 0) return environmental;
     int localized = localeCall(L, name);
@@ -651,7 +714,19 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (name.substr(0, 8) == "Control.") {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
+        int extended = m2Control(*this, L, n, method);
+        if (extended >= 0) return extended;
         int at = luaControl(L, 1) ? 2 : 1;
+        if (method == "SetPercent" || method == "SetPercents") {
+            int count = method == "SetPercent" ? 1 : 2;
+            if (lua_gettop(L) != count + 1 || at != 2) {
+                ui.issue(name, "invalid arity; setter not called", n); return 0;
+            }
+            require(count == 1 || n->type == "Meter" || n->type == "TextureBar", "SetPercents receiver type");
+            ui.setPercent(n, lua_tonumber(L, 2));
+            if (count == 2) ui.setPercent(n, lua_tonumber(L, 3), true);
+            return 0;
+        }
         if (method == "BuildInstance" || method == "BuildInstanceForControl" || method == "BuildInstanceForControlAtIndex" || method == "BuildEntry") {
             require(lua_istable(L, at + 1), "UNKNOWN malformed instance output table");
             Node *parent = NULL;
@@ -684,7 +759,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         if (method == "GetButton") { require(n->displayButton != NULL, "no embedded button"); control(L, n->displayButton); return 1; }
         if (method == "CalculateInternals") { require(n->type == "PullDown", "not a PullDown"); ui.calculatePullDown(n); return 0; }
         if (method == "CalculateInternalSize") { require(n->type == "ScrollPanel", "not a ScrollPanel"); ui.calculateScroll(n); return 0; }
-        if (method == "SetCheck") { n->checked = lua_toboolean(L, at) != 0; if (n->checkImage) n->checkImage->hidden = !n->checked; return 0; }
+        if (method == "SetCheck") { ui.setCheck(n, lua_toboolean(L, at) != 0); return 0; }
         if (method == "IsChecked") { lua_pushboolean(L, n->checked); return 1; }
         if (method == "SetValue") { ui.setValue(n, luaL_checknumber(L, at)); return 0; }
         if (method == "SetScrollValue") { ui.setScroll(n, luaL_checknumber(L, at)); return 0; }
@@ -962,9 +1037,12 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 0;
         }
         if (luaEvent) { dispatchLuaEvent(L, event, method == "__call" ? 2 : 1); return 0; }
-        require(event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
+        if (svEvent(L, n, event, method)) return 0;
+        require(event != "Events.NotificationAdded", "Use UI.AddNotification to produce NotificationAdded");
+        bool emptyPayload = event == "Events.SequenceGameInitComplete" || event == "Events.LoadScreenClose";
+        require(emptyPayload || event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
         J a = J::array();
-        for (int i = method == "__call" ? 2 : 1; i <= lua_gettop(L); ++i)
+        for (int i = method == "__call" ? 2 : 1; !emptyPayload && i <= lua_gettop(L); ++i)
             a.add(get(L, i));
         if (method == "CallImmediate")
             dispatchEvent(event, a);

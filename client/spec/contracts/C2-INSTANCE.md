@@ -36,3 +36,10 @@ BuildInstanceForControl without changing template or output-table ownership.
 | C2-INSTANCE-14 | BINARY | UI-C2D-INSTANCE-INDEX-ORDER | Index 0 inserts before the first existing direct child. An interior index inserts before the child previously at that zero-based position, shifting subsequent children and preserving their order. Index equal to the count appends; index 0 in an empty parent creates its first child. Existing direct children count even if hidden or not created from this template. |
 | C2-INSTANCE-15 | BINARY | UI-C2D-INSTANCE-INDEX-OWNERSHIP | Indexed construction uses the receiving context's template/style/environment registry, attaches the new root under the supplied parent and fills the same supplied output table under rules 03–05. It creates fresh controls for every call, initializes them before returning and preserves unrelated output fields. It does not reorder children later by the ID/value stored on their buttons and does not call input handlers. |
 | C2-INSTANCE-16 | UNKNOWN | MEASURE-C2D-INSTANCE | Negative/out-of-range/fractional indices, malformed parent/output, construction failure and duplicate-ID edge cases are not established valid inputs. Do not infer clamping, wrapping or insertion failure behavior. Later Astra may observe the valid boundary cases with an authorized disposable context and log order/ownership/return arity; any invalid-index probe needs separate safety review rather than issuing it against the ordinary owner session. |
+
+
+## C4c addendum
+
+C4-SOURCES-06 narrows rule 11 for NotificationPanel.xml:329: a present empty Name with one Container child is a registered empty-name template, not a missing-name or multiple-root error. This is a declaration rule; it does not replace existing instance ownership/build/destruction rules or generalize malformed templates.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

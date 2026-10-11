@@ -1,0 +1,873 @@
+{
+  "schema": 1,
+  "family": "C6-HEX",
+  "profile": "C6 strategic-view first pass; explicit synthetic stimuli; P2 is separately declared in sv-contract.md",
+  "vectors": [
+    {
+      "id": "C6-HEX.axial-origin",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGameCoreUtils.h:90-99"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "axial": [
+          0,
+          0
+        ],
+        "cube_s": 0,
+        "inverse_grid": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "C6-HEX.axial-odd",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGameCoreUtils.h:90-99"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "grid": [
+          4,
+          3
+        ]
+      },
+      "expected": {
+        "axial": [
+          3,
+          3
+        ],
+        "cube_s": -6,
+        "inverse_grid": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "id": "C6-HEX.axial-even",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGameCoreUtils.h:90-99"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "expected": {
+        "axial": [
+          2,
+          4
+        ],
+        "cube_s": -6,
+        "inverse_grid": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "C6-HEX.axial-negative-odd",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGameCoreUtils.h:90-99"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "grid": [
+          0,
+          -1
+        ]
+      },
+      "expected": {
+        "axial": [
+          1,
+          -1
+        ],
+        "cube_s": 0,
+        "inverse_grid": [
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "C6-HEX.axial-negative-three",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGameCoreUtils.h:90-99"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "grid": [
+          -3,
+          -3
+        ]
+      },
+      "expected": {
+        "axial": [
+          -1,
+          -3
+        ],
+        "cube_s": 4,
+        "inverse_grid": [
+          -3,
+          -3
+        ]
+      }
+    },
+    {
+      "id": "C6-HEX.axial-negative-even",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGameCoreUtils.h:90-99"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "grid": [
+          2,
+          -2
+        ]
+      },
+      "expected": {
+        "axial": [
+          3,
+          -2
+        ],
+        "cube_s": -1,
+        "inverse_grid": [
+          2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "C6-HEX.center-origin",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-HEX-CENTER"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_height": 6,
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "art_center": [
+          128,
+          1280
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.center-odd",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-HEX-CENTER"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_height": 6,
+        "grid": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "art_center": [
+          239,
+          1088
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.center-even",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-HEX-CENTER"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_height": 6,
+        "grid": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "art_center": [
+          350,
+          896
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.center-last-row",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-HEX-CENTER"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_height": 6,
+        "grid": [
+          9,
+          5
+        ]
+      },
+      "expected": {
+        "art_center": [
+          2237,
+          320
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.center-crop-global-parity",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-HEX-CENTER"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_height": 80,
+        "grid": [
+          44,
+          55
+        ]
+      },
+      "expected": {
+        "art_center": [
+          10007,
+          4928
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.ortho",
+      "rules": [
+        "C6-HEX-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-PROJECTION"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_viewport": [
+          1000,
+          800
+        ]
+      },
+      "expected": {
+        "projection": "orthographic-RH",
+        "left": 0,
+        "right": 1000,
+        "top": 0,
+        "bottom": 800,
+        "near": 0,
+        "far": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.center",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_viewport": [
+          1000,
+          800
+        ],
+        "zoom": 1,
+        "pan": [
+          500,
+          400
+        ],
+        "screen": [
+          500,
+          400
+        ]
+      },
+      "expected": {
+        "art": [
+          500,
+          400
+        ],
+        "inverse_screen": [
+          500,
+          400
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.half-zoom",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_viewport": [
+          1000,
+          800
+        ],
+        "zoom": 0.5,
+        "pan": [
+          1000,
+          700
+        ],
+        "screen": [
+          600,
+          300
+        ]
+      },
+      "expected": {
+        "art": [
+          1200,
+          500
+        ],
+        "inverse_screen": [
+          600,
+          300
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.top-left",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_viewport": [
+          1000,
+          800
+        ],
+        "zoom": 2,
+        "pan": [
+          1000,
+          700
+        ],
+        "screen": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "art": [
+          750,
+          500
+        ],
+        "inverse_screen": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.resize-grow",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEWPORT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "old_viewport": [
+          1000,
+          800
+        ],
+        "new_viewport": [
+          1200,
+          1000
+        ],
+        "zoom": 1,
+        "pan": [
+          500,
+          400
+        ]
+      },
+      "expected": {
+        "pan": [
+          600,
+          500
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.resize-shrink",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEWPORT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "old_viewport": [
+          1200,
+          1000
+        ],
+        "new_viewport": [
+          1000,
+          800
+        ],
+        "zoom": 0.5,
+        "pan": [
+          600,
+          500
+        ]
+      },
+      "expected": {
+        "pan": [
+          400,
+          300
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.resize-same",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEWPORT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "old_viewport": [
+          1000,
+          800
+        ],
+        "new_viewport": [
+          1000,
+          800
+        ],
+        "zoom": 2,
+        "pan": [
+          500,
+          400
+        ]
+      },
+      "expected": {
+        "pan": [
+          500,
+          400
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.wrap-10",
+      "rules": [
+        "C6-HEX-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-WRAP"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_width": 10,
+        "art_center": [
+          128,
+          1280
+        ],
+        "strip_indices": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "period": 2220,
+        "images": [
+          [
+            -2092,
+            1280
+          ],
+          [
+            128,
+            1280
+          ],
+          [
+            2348,
+            1280
+          ]
+        ],
+        "canonical_identity_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.wrap-128",
+      "rules": [
+        "C6-HEX-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-WRAP"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_width": 128,
+        "art_center": [
+          239,
+          1088
+        ],
+        "strip_indices": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "period": 28416,
+        "images": [
+          [
+            -28177,
+            1088
+          ],
+          [
+            239,
+            1088
+          ],
+          [
+            28655,
+            1088
+          ]
+        ],
+        "canonical_identity_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.configured-zoom-3834-True",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ZOOM-SETUP"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_width": 3834,
+        "HD": true
+      },
+      "expected": {
+        "configured_lower": 0.5396959781646729,
+        "configured_upper": 1,
+        "interactive_limits_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.configured-zoom-3834-False",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ZOOM-SETUP"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_width": 3834,
+        "HD": false
+      },
+      "expected": {
+        "configured_lower": 0.5396959781646729,
+        "configured_upper": 0.75,
+        "interactive_limits_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.configured-zoom-100-False",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ZOOM-SETUP"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_width": 100,
+        "HD": false
+      },
+      "expected": {
+        "configured_lower": 0.11261261254549026,
+        "configured_upper": 0.11261261254549026,
+        "interactive_limits_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-HEX.configured-zoom-1920-True",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ZOOM-SETUP"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "renderer_width": 1920,
+        "HD": true
+      },
+      "expected": {
+        "configured_lower": 0.27027028799057007,
+        "configured_upper": 1,
+        "interactive_limits_measured": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

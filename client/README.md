@@ -1,5 +1,161 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C4d second M2 pass — PARTIAL
+
+The M2/SV deployment now uses the qualified **CL4** bundle, including its
+single `r1_lua.dll` (`71bec276…`). Native UI installation precedes callback
+drains. The client attaches `InitLuaFramework` to its root and forwards the
+DLL's scratch Deal, real selection objects, input state, ordered notification
+occurrences and pending-renderer minimap requests. Missing `VPUI_loader` and
+PreGame seed access remain errors. No texture handle or notification history
+is manufactured.
+
+C4c's bounded XML/import/Common indexing, Grid auto-size, activated mods,
+font fallback, inline-icon geometry, shared MapModData and widget rules are
+implemented. The eager corpus reaches **65/125 clean in-game contexts**;
+all **569 selected include chunks** execute, with **81/109 paired chunks**
+completed. Four include lookups still fail on unqualified source winners.
+The 22 addins remain NOT RUN because InGame initialization stops at
+`InGame.lua:197` (`MouseEvents.PointerUp`). The paired Lua files for all three
+main panels complete, but their init callbacks stop: TopPanel at
+`TopPanel.lua:3081` (`SetTextureSizeVal`), NotificationPanel at
+`:633` (`SetColor`), UnitPanel at `:916` (`GetOffsetY`). Their remaining
+contracts are in [c4d-open-questions.md](spec/c4d-open-questions.md).
+
+**C4: 181 PASS / 3 FAIL / 32 NOT RUN of 216.** New C4c families contribute
+113 PASS / 0 FAIL / 19 NOT RUN; the original 68/3/13 result is retained.
+The three failures belong to isolated panel-bootstrap, minimap-resource and
+symbolic selected-unit probes; real CL4 bridge checks are reported separately.
+**M1: 707/707**, self-test PASS and all three P2 hashes remain `8f206612…`.
+**C6: 135 PASS / 0 FAIL / 90 NOT RUN of 225**; SV logic is retained, with
+additional disk gates before native audit snapshots and large journal batches.
+Execution and repeatability are separate from **M2 conformance: NOT VERIFIED**
+without the independent Astra reference.
+
+The first-frame HUD is still incomplete: TopPanel's update body has not
+supplied its real-core numbers, and both Meter draws retain UNKNOWN raster
+behavior. The visible text/value list, context failures, source identities,
+frame comparisons, bridge observations and build/gate hashes are retained in
+[c4d-m2.json](../stand/evidence/c4d-m2.json). Full diagnostics are ignored
+`client/out/m2-*`; own-frame previews, including `m2-owner-1917x1060.png`,
+are under ignored `host/work/astra/20261011-c4d/`.
+
+Reproduce with `python client/tools/c4d_profile.py`, then
+`python client/tools/c4b_check.py <fresh-step>` (build, all M1 checks, M2).
+For a second fresh core process on that exact checked executable use
+`python client/tools/c4b_check.py <fresh-repeat> --no-build --reuse-m1 <fresh-step>`.
+Run `python client/tools/run_c4_vectors.py` and
+`python client/tools/sv_check.py <fresh-sv> --already-checked --camera client/out/sv-camera.json --read-check`.
+Memory/disk gates wait without deleting artifacts; large runs use private D:
+junctions. These commands require the already qualified local inputs.
+
+## C6b strategic-view checkpoint — PARTIAL
+
+`--sv` borrows the existing M2 core/Lua owner, resumes the copied Post T128
+through CL3's recorded Back/Refuse choices, and reaches human-active **T129,
+player/team 0, year -775**. The map snapshot contains 19,588 canonical plots:
+3,004 revealed, 144 visible and 16,584 unexplored. Hidden current facts and
+the full-world event stream are not used as map presentation.
+
+This is **resource primitives plus the inherited partial HUD**, not a complete
+strategic map. All 29 visible resource plots are accounted for: 12 drawn and
+17 outside the explicit diagnostic viewport, zero resource refusals. Seven
+additional VP DDS identities are qualified against the actual CL3 DATA and
+eligible mounts, through the existing loaders. C6a's assets, vectors and pins
+are unchanged. Terrain, rivers, features/relief, improvements, cities, units,
+borders/fog/routes, minimap, anchors and previews remain undrawn. The restored
+native camera, hit geometry and GPU pipeline still require A6.
+
+**C6: 135 PASS / 0 FAIL / 90 NOT RUN of 225**, including all 53 ART and 24 HEX
+bounded cases. **M1: 707/707**, self-test PASS, unchanged P2 `8f206612…`.
+**C4: 68 PASS / 3 FAIL / 13 NOT RUN**, unchanged from C4b. HUD: 24/125 clean
+in-game contexts; scratch-deal/selection/minimap bridges remain blocked.
+Two independent T129 loads produce identical plot/observation/legal data and
+six identical P2 frames, SHA256
+`a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606`.
+Native conformance is **NOT VERIFIED**. The 90 unexecuted vector cases and
+13 UNKNOWN rules are not passes.
+
+The original C6b `--m2` profile selected the **CL3 bundle** (same public
+CL2 entry points and Lua hash `b40e1ed6…`); it keeps the original T128 HUD
+behavior. `--sv-command-check --core-only` is a separate disposable experiment:
+an exact current CL3 request moves Warrior1002 `(68,32) → (69,32)`; stale turn
+is refused before submission. Melee/ranged requests have no naturally present
+target and remain NOT RUN. Native selection, hover/pick and mouse-to-command
+integration are not supplied by this experiment. Read-only native path queries
+preserve player observation, plot facts and the legal sequence.
+
+With the retained private profiles/copies present, use fresh run names:
+
+```powershell
+python client/tools/sv_check.py capture1 --camera client/out/sv-camera.json --read-check
+python client/tools/sv_check.py capture2 --already-checked --camera client/out/sv-camera.json --read-check
+python client/tools/sv_check.py commands1 --already-checked --core-only --commands --read-check
+python client/tools/c4b_check.py hud1 --no-build
+python client/tools/run_c4_vectors.py
+```
+
+`sv_m1_inputs.py` restores the accepted private C4b M1 DATA; `sv_profile.py`
+hash-checks/copies the pinned CL3 bundle and prepares both loaded profiles.
+The camera file must explicitly declare its diagnostic provenance; it is not
+an inferred native camera. Expectations stay in Python and never enter the EXE.
+
+C6b recovery adds the **C: ≥10 GB gate** to preparation/build/run/archive
+drivers and each own-client write of at least 1 MiB, including every P2 PNG.
+Below it, or below the existing **6144 MB free-commit** gate, wait 60 seconds
+and log; nothing is killed or deleted. Large run workspaces and archives use
+`D:/civ5-c6b-20261011-relaunch/runs/`, with ignored junctions under this worktree.
+Core runs use their real D: cwd and private `client/out` copies. The existing
+writable-DB/reparse guards are unchanged. `test_sv_gate.py` checks the disk
+boundary, locale, recorded wait, relocation and refusal of a protected path.
+
+See [evidence](../stand/evidence/c6b-strategic-view.json),
+[open questions](spec/c6b-open-questions.md), [report](../host/REPORT.md), and
+the ignored own-frame preview `host/work/astra/20261011-c6b/index.html`.
+Final diagnostics are mirrored to `client/out/sv-*.json`; complete receipts
+are in `client/out/sv-runs/`. The interrupted disk-full pass is NOT RUN.
+
+## C4b M2 checkpoint — PARTIAL
+
+The client now loads the real CL2 x64 core and the owner's verified T128 save
+copy in the same process, attaches the core to the Lua root before context
+creation, and renders three stable P2 frames at 3834x2120. The world is empty.
+**24/125 in-game contexts complete cleanly**, plus ToolTips separately.
+The visible frame remains partially initialized; it is not M2 acceptance.
+
+**M1: 707 PASS / 0 FAIL**, self-test PASS, three unchanged P2 frames
+`8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`.
+**C4: 68 PASS / 3 FAIL / 13 NOT RUN**. Numeric progress and transport fixtures
+are distinct from core producers and pixel conformance, which is NOT VERIFIED.
+
+After the existing private M1 profile is present, run these sequentially from
+the repository root. Use new checkpoint names on each invocation:
+
+```powershell
+python client/tools/c4b_profile.py
+python client/tools/c4b_check.py hud1
+python client/tools/run_c4_vectors.py
+python client/tools/c4b_check.py hud2 --no-build
+python client/tools/c4b_report.py client/out/m2-hud1 --repeat client/out/m2-hud2
+```
+
+The check driver explicitly builds with `--lua-dir client/out/core`, verifies
+that the deployed Lua DLL matches the CL2 bundle, sets the three required core
+environment variables, and checks M1 before loading a core. The ordinary
+`client/build.py` default is unchanged. Each core run gets fresh writable
+DB/text copies under `client/out/core/runs/`; the frozen EXE inputs and save
+remain unchanged. Compiler, linker, runtime shader and core loads use the
+6144 MB free-commit gate. Do not overlap a build and a running client.
+
+Diagnostics and source/parent/hash ledgers stay under ignored `client/out/`.
+The run exits 2 when retained UI diagnostics remain; C4 runner exits 1 for
+its three actual failures. Current own frames all hash to
+`f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6`.
+The first frontier is the absent scratch-deal push bridge (67 calls), followed
+by source-order, minimap, bootstrap/event and control-raster contracts. See
+[questions](spec/c4b-open-questions.md), [evidence](../stand/evidence/c4b-m2.json),
+[report](../host/REPORT.md) and ignored `host/work/astra/20261011-c4b/` previews.
+
 ## C3g provider checkpoint
 
 **DONE for the declared profile: 45/45 contexts; 707 PASS / 0 FAIL / 0 NOT RUN,
@@ -329,3 +485,15 @@ push or merge occurred. The 14a boundary was respected: no analyst artifacts,
 The only authorized outside-tree write is the C3c pipeline status. Final review
 is implementer/Ponytail self-review, not independent acceptance. All-hidden and
 owner M1 acceptance remain blocked; unverified native/reference work is NOT RUN.
+
+C6d adds qualified visible strategic terrain, feature/wonder and relief quads
+on the CL3 snapshot at `C6c-declared-C6b-camera-v1` (**declared test camera**,
+3834x2120 RGBA8 UNORM, one sample). Its T129 frame draws 73 terrain plots,
+9 features, 20 relief sprites and 12 inherited resource icons; hidden plots
+are omitted. River supplied-cell UV and grid inset are implemented, while
+real river joins remain gaps. `sv_c6d_setup.py` preserves the accepted CL3
+inputs; `sv_c6d_tests.py` checks knowledge barriers and actual GPU readback.
+C6 is 345 PASS / 0 FAIL / 90 NOT RUN of 435; M1 remains 707/707 and
+`8f206612…`. See [C6d evidence](../stand/evidence/c6d-strategic-terrain.json)
+and [open questions](spec/c6d-open-questions.md): native conformance is
+**NOT VERIFIED until A6**, and C4d owns the separate CL4/HUD work.

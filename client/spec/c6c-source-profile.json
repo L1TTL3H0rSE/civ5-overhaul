@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "role": "ANALYST under 14a; C6d receives client/spec only",
+  "branch": "codex/C6c",
+  "base_commit": "011b65875980cbafbfd724888a7bab72fb05ff87",
+  "source_files": [
+    {
+      "path": "game/CivilizationV_DX11.exe",
+      "size": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/CameraView.lua",
+      "size": 13321,
+      "sha256": "41eb8a8ec9feeb2a0c1f0f26cf4b5c5506e353fa5e0b103b033cafee39c06dc3",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "size": 47412,
+      "sha256": "fe57b005816a10431f7c2569ce2076bccea5686fc129995aba374b0291517b0c",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "game/Assets/UI/FrontEnd/LoadScreen.lua",
+      "size": 5419,
+      "sha256": "b55f4563c22536c23cad50cb847eacb266320682364d9a71310157b7ff009135",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/GameSetup/LoadScreen.lua",
+      "size": 4772,
+      "sha256": "f0501d7d9e30fdfc0708c467dc3292e8d4f361cea43fecc8dee2c7ba7721d614",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "game/Assets/DLC/VPUI/GameSetup/LoadScreen.lua",
+      "size": 5629,
+      "sha256": "803a3482ad948cf9ace0db2ef6f0d08a14c00cb9c54c4e00c46fa7418f45aa7b",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "size": 5069,
+      "sha256": "b2b6c5ff21cd96a8c7117fef0c01624e46a5e0d397e71a18c3c28b48e19fb209",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "user/cache/Civ5DebugDatabase.db",
+      "size": 8223744,
+      "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "user/cache/Civ5CoreDatabase.db",
+      "size": 2304000,
+      "sha256": "df9bfb353796c678e6287eb0858420732cebec1f9a991900f2cc9426a31fd01e",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "user/config.ini",
+      "size": 8476,
+      "sha256": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "user/GraphicsSettingsDX11.ini",
+      "size": 3845,
+      "sha256": "fa4b10732dc318152b15c43f8a47362897d04b22a96147d4cc836c41dd53d7f9",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "user/UserSettings.ini",
+      "size": 1582,
+      "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+      "qualification": "copied before parsing; original hash rechecked"
+    },
+    {
+      "path": "repository/stand/evidence/c6b-strategic-view.json",
+      "size": 157229,
+      "sha256": "79719c580e0d00ec9628d1d637cfe2218686c364703905eee6ee955e14fa7a36",
+      "qualification": "inherited repository evidence; no new native execution"
+    },
+    {
+      "path": "repository/client/spec/c6b-open-questions.md",
+      "size": 3553,
+      "sha256": "2fdbe391e880e24b652a578e92050c938d63060d7721a4c51432af5ba4dc334e",
+      "qualification": "inherited repository evidence; no new native execution"
+    },
+    {
+      "path": "repository/client/spec/sv-source-profile.json",
+      "size": 58747,
+      "sha256": "2542de0d3d863ca1161ec7c5ea832f4fd6a9200ffa373e618bfad900d06c47b8",
+      "qualification": "inherited repository evidence; no new native execution"
+    },
+    {
+      "path": "repository/client/spec/sv-assets.json",
+      "size": 506926,
+      "sha256": "79834031ad1a2476bf1d84ebe37e48416940e4bda3b958dc4c1aaf2707f443e2",
+      "qualification": "inherited repository evidence; no new native execution"
+    },
+    {
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "size": 11055992,
+      "sha256": "5b46a9239553187d68e3909774eed838d5ce80cd21ad1925e489b3866d74047d",
+      "qualification": "copied before parsing; 201 entries checked against inherited candidates"
+    }
+  ],
+  "binary_areas": [
+    {
+      "id": "UI-C6C-MESH",
+      "bounds": "Shared strategic vertex/index initialization and terrain vertex transform",
+      "result": "Six-vertex hex and ordinary quad; no terrain height.",
+      "private_artifact_count": 2,
+      "private_artifact_manifest_sha256": "7bb290cf734bb8c0157be1b323a64a126fe53f9f093dea8d90fd3013f48797a3"
+    },
+    {
+      "id": "UI-C6C-TERRAIN-PLACEMENT",
+      "bounds": "Normal terrain plot consumer and grid flag branch",
+      "result": "Placement, dimensions, UV, bounded index validity; other overlay branches excluded.",
+      "private_artifact_count": 2,
+      "private_artifact_manifest_sha256": "4dfb9e5678c6b5f6d34a5a5dc748b3755ef1e60b1c9cf3fd346a033d2c325d77"
+    },
+    {
+      "id": "UI-C6C-TERRAIN-LOADER",
+      "bounds": "Terrain category loader through common texture/material creation",
+      "result": "Terrain count/primitive selection and normal material; resource loader is not wonder evidence.",
+      "private_artifact_count": 3,
+      "private_artifact_manifest_sha256": "325868dece0137085b2dd93fb55358985062628b501973d8f611be58c56dd8d6"
+    },
+    {
+      "id": "UI-C6C-MAPSHADER",
+      "bounds": "Strategic shader-family registration plus offline disassembly of its registered bytecode",
+      "result": "Terrain/ordinary/river semantics checked across shader-model 4.0/4.1/5.0 alternatives; no execution.",
+      "private_artifact_count": 3,
+      "private_artifact_manifest_sha256": "1a44ce8b5c86d0c65a2a24792706fa240ad789c629b2bc04320a60a561b1dff2"
+    },
+    {
+      "id": "UI-C6C-SPRITES",
+      "bounds": "Ordinary feature, wonder and relief consumers",
+      "result": "Quad placement and relief suppression; loaded wonder-list compatibility state not fixed.",
+      "private_artifact_count": 3,
+      "private_artifact_manifest_sha256": "fc37457058b80066f3960abc22aa1bcbb00547479d2dc0e8d1c3b23878a50694"
+    },
+    {
+      "id": "UI-C6C-RIVER",
+      "bounds": "River draw consumer, atlas constants and neighbor-mask helpers",
+      "result": "Quad/UV resolved; core-edge mask, anchors and joins UNKNOWN.",
+      "private_artifact_count": 3,
+      "private_artifact_manifest_sha256": "c0dd1592bdafb06226180022b003606459c07232f1d684052bc3fb15dc4c121b"
+    },
+    {
+      "id": "UI-C6C-WRAP",
+      "bounds": "Camera X normalization, repeated-strip entry and texture phase callback",
+      "result": "Closed-interval normalization and copy translation; restored phase UNKNOWN.",
+      "private_artifact_count": 3,
+      "private_artifact_manifest_sha256": "871a3a302a70f31b257fda0180d18f1bfb8288288218a9dd878baff7657ce755"
+    },
+    {
+      "id": "UI-C6C-DRAW-ENTRY",
+      "bounds": "Strategic render entry, draw-group packet and shader constant upload",
+      "result": "Static state selection/constant semantics; final GPU ordering/target overrides UNKNOWN.",
+      "private_artifact_count": 5,
+      "private_artifact_manifest_sha256": "ca3457f559e1f235e9cd42f22b4ed7cc6fe4b192bbfcbaf29e7587ef8588fd1e"
+    },
+    {
+      "id": "UI-C6C-SAMPLER",
+      "bounds": "Sampler descriptor initialization and texture-view resolution",
+      "result": "Normal descriptor linear repeat/LOD; actual bound view format requires capture.",
+      "private_artifact_count": 2,
+      "private_artifact_manifest_sha256": "6f90365af80363ac3f2737b7f9192599258dc289c35f3df0c05d009803867189"
+    },
+    {
+      "id": "UI-C6C-BLEND",
+      "bounds": "Blend descriptor initialization linked to strategic group",
+      "result": "RGB and alpha equations, write mask and group selection.",
+      "private_artifact_count": 2,
+      "private_artifact_manifest_sha256": "174a970aa05434a9a26f2c8196c9b3ac39c19efcf38cab4687b1c4c7db09b072"
+    },
+    {
+      "id": "UI-C6C-RASTER",
+      "bounds": "Raster/depth state initialization and creation, target-dependent selection",
+      "result": "Depth/stencil/cull defaults; actual MSAA/target UNKNOWN.",
+      "private_artifact_count": 3,
+      "private_artifact_manifest_sha256": "77a4d9478d683dfecaec9e01b92a14d3f07a8dc098a924361d48d0f608a7c53c"
+    },
+    {
+      "id": "UI-C6C-PROCEDURAL",
+      "bounds": "Border, route and occlusion consumers linked to bounded shader outputs",
+      "result": "Color/edge/owner sampling semantics for supplied values; cache producers/topology UNKNOWN.",
+      "private_artifact_count": 5,
+      "private_artifact_manifest_sha256": "1a8b5c518c9fda53b1d18230af5f0c818d582e66b5f2667de75238471ebb9dc1"
+    },
+    {
+      "id": "UI-C6C-WORLD-CALIBRATION",
+      "bounds": "Strategic game-start paired conversion and native world/cube transform chain",
+      "result": "Conditional affine coefficients resolved; actual P2 basis/world samples UNKNOWN.",
+      "private_artifact_count": 5,
+      "private_artifact_manifest_sha256": "8a57f9449cc15fad72bfb04aa0a2756d3ab32997e2e471fcd056e95ba60d4136"
+    },
+    {
+      "id": "UI-C6C-CAMERA-LOAD",
+      "bounds": "LookAt/CenterCamera wrappers, game-start and strategic transition candidates",
+      "result": "No proven restored camera or selected-unit/capital decision; UNKNOWN is retained.",
+      "private_artifact_count": 4,
+      "private_artifact_manifest_sha256": "9b8de724fedeb1f1476a7fb1ff3621bbfa6df360d404aa972963233f1c4e4cb1"
+    }
+  ],
+  "shader_identities": [
+    {
+      "role": "terrain-vertex",
+      "size": 616,
+      "sha256": "f75ef7b5c9a15fb384c24d95abcb150eafab05745e935004d06f7caafd65f5c8",
+      "profile": [
+        "vs_5_0"
+      ]
+    },
+    {
+      "role": "terrain-vertex",
+      "size": 616,
+      "sha256": "03b0c2681c92d832ec9ce6e232a2a45bfe32211e03fc2ad22a35b2e394e6eaf7",
+      "profile": [
+        "vs_4_1"
+      ]
+    },
+    {
+      "role": "terrain-vertex",
+      "size": 612,
+      "sha256": "fd11e4850f9ce0dcda40c757408d501d25055d15582d7a9df32aa5cf043e0211",
+      "profile": [
+        "vs_4_0"
+      ]
+    },
+    {
+      "role": "terrain-pixel",
+      "size": 380,
+      "sha256": "beb7e329850931947df949083209e6fa98e15967e9c91b8538be7c5fca407e97",
+      "profile": [
+        "ps_5_0"
+      ]
+    },
+    {
+      "role": "terrain-pixel",
+      "size": 372,
+      "sha256": "8e8fe3de3b968c9617fba012cf1c0436a3f16fd7e9bd9afb975429d7041fd83c",
+      "profile": [
+        "ps_4_1"
+      ]
+    },
+    {
+      "role": "terrain-pixel",
+      "size": 368,
+      "sha256": "7390b20578d1be3bef3df4584df9cf24fd648b3eb2aea7991bb9dc8467e64f14",
+      "profile": [
+        "ps_4_0"
+      ]
+    },
+    {
+      "role": "ordinary-vertex",
+      "size": 580,
+      "sha256": "c09a1609ef7ed6c1d4587ece46035dd7b044cde698f837cba67fb414a9949f76",
+      "profile": [
+        "vs_5_0"
+      ]
+    },
+    {
+      "role": "ordinary-vertex",
+      "size": 580,
+      "sha256": "03f451217f11680e8612bfbc040a46584377f6bea6842f43ec59d8f365e148e5",
+      "profile": [
+        "vs_4_1"
+      ]
+    },
+    {
+      "role": "ordinary-vertex",
+      "size": 576,
+      "sha256": "b59bc23b77cc0d285f83572e857b436018f53660bea2cc73b0b5d6fbf7db263a",
+      "profile": [
+        "vs_4_0"
+      ]
+    },
+    {
+      "role": "ordinary-and-river-pixel",
+      "size": 332,
+      "sha256": "f68da627572a784f2a68117271b84cf9b29e550283a428652db1c89a0676465d",
+      "profile": [
+        "ps_5_0"
+      ]
+    },
+    {
+      "role": "ordinary-and-river-pixel",
+      "size": 324,
+      "sha256": "bed9fa0b8eea5d7e83a2a29e38f7109abdb40f4af919bdf4c99b8c130081c77c",
+      "profile": [
+        "ps_4_1"
+      ]
+    },
+    {
+      "role": "ordinary-and-river-pixel",
+      "size": 320,
+      "sha256": "30a9023bf9ad096bac9347b2dc582a75e8a00c2619b96583d21b802c9ab9bb17",
+      "profile": [
+        "ps_4_0"
+      ]
+    },
+    {
+      "role": "river-vertex",
+      "size": 656,
+      "sha256": "a05cc362d9623376714cf11c8ca03f591663bfbb3dca09972ac1a27eef7a2bf9",
+      "profile": [
+        "vs_5_0"
+      ]
+    },
+    {
+      "role": "river-vertex",
+      "size": 656,
+      "sha256": "14bbe07f72511cfecb26d7266ee7f47f14789aa767ae39e35a8dae3b10f1ca7e",
+      "profile": [
+        "vs_4_1"
+      ]
+    },
+    {
+      "role": "river-vertex",
+      "size": 652,
+      "sha256": "7fd20dac9db948deefb49954f1ab2d27f4cb71525c1c1bd0bafc9932389f24d9",
+      "profile": [
+        "vs_4_0"
+      ]
+    },
+    {
+      "role": "supplied-color-pixel",
+      "size": 280,
+      "sha256": "68c4f9b585701d58845e075b1d565c7e8d7ecf39ee9a6214612404434aa0b545",
+      "profile": [
+        "ps_4_1"
+      ]
+    },
+    {
+      "role": "constant-black-pixel",
+      "size": 280,
+      "sha256": "15959c2395cd36bd8a6ddc2ce4491eca21223561d74cc51e10b719146ac8ff3b",
+      "profile": [
+        "ps_4_1"
+      ]
+    },
+    {
+      "role": "soft-edge-pixel",
+      "size": 372,
+      "sha256": "850335b2533d6b9a130bb0927b8755da86991c2c53411b2af558ad86a168ea5c",
+      "profile": [
+        "ps_4_1"
+      ]
+    },
+    {
+      "role": "owner-colors-pixel",
+      "size": 604,
+      "sha256": "0a4a25a37752e48149c942bb973ddef694aa2007eaec6e335e652e68cc734f21",
+      "profile": [
+        "ps_4_1"
+      ]
+    },
+    {
+      "role": "route-vertex",
+      "size": 524,
+      "sha256": "11b0e2987c82c86347256301afcb8c9a9b95543fda76d882aaa4f2808b38b4b8",
+      "profile": [
+        "vs_4_1"
+      ]
+    },
+    {
+      "role": "route-pixel",
+      "size": 280,
+      "sha256": "68c4f9b585701d58845e075b1d565c7e8d7ecf39ee9a6214612404434aa0b545",
+      "profile": [
+        "ps_4_1"
+      ]
+    }
+  ],
+  "analysis_tools": [
+    {
+      "name": "Windows system d3dcompiler_47.dll / D3DDisassemble only",
+      "sha256": "2e3526354dbcd9cf013f7b741c549df2170fe6af607628442216a21e7d584883"
+    },
+    {
+      "name": "Ghidra 11.0.3 Utility.jar",
+      "sha256": "ca4036648fd14ba46044fa60b65c0307e8f23471377014ac9bb444243b8748c8"
+    },
+    {
+      "name": "Microsoft Java 17 launcher",
+      "sha256": "69ae5108b20bb132442ebe756a41e67f9b33b65b7ae6dc2a87b3b04947bab19e"
+    },
+    {
+      "name": "LLVM 19 objdump",
+      "sha256": "4259892272528efeb292ed8e852967902cf1e5919cf7ea744bd40074cc82b022"
+    }
+  ],
+  "package_recheck": {
+    "entry_count": 201,
+    "container_sha256": "5b46a9239553187d68e3909774eed838d5ce80cd21ad1925e489b3866d74047d",
+    "receipt_sha256": "91fb2c345a88d08fc3d70646849ce4b04d928c0aa791c52d367af3c7f604074c"
+  },
+  "source_scope": {
+    "corpus_keyword_files": 272,
+    "copied_selected_identity_count": 285,
+    "registered_shader_disassemblies": 138,
+    "effects": "No standalone strategic fx/fxo/cso/hlsl source found in installed corpus; strategic shader registrations locate embedded DXBC. FPK index has no effect entries.",
+    "source_selection": "Candidate Lua paths do not establish live VFS winners. Cached DATA and CL3 DATA remain distinct profiles."
+  },
+  "inherited_c6b": {
+    "phase": "human-active T129",
+    "map_size": [
+      166,
+      118
+    ],
+    "pan": [
+      14669,
+      16448
+    ],
+    "zoom": 1,
+    "viewport": [
+      3834,
+      2120
+    ],
+    "HD": true,
+    "plots": {
+      "total": 19588,
+      "revealed": 3004,
+      "visible": 144
+    },
+    "cl3_database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "strategic_art_counts": {
+      "Terrain": 8,
+      "Feature": 27,
+      "Resource": 60,
+      "Improvement": 53,
+      "Unit": 232
+    },
+    "camera_qualification": "diagnostic declaration, not native restored view"
+  },
+  "execution": {
+    "game": false,
+    "engine": false,
+    "native_shader": false,
+    "live_process_memory": false,
+    "patch": false,
+    "downloads": false
+  },
+  "qualification": "Static semantic contract, not pixel/native acceptance; hashes identify bytes, not a loaded winner."
+}

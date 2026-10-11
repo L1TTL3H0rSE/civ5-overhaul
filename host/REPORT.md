@@ -121,6 +121,615 @@ user saves and clients were not edited. No push or merge was performed.
 The full status is `host/work/pipeline/R12/impl-status.md`; disposable run
 folders are listed in `host/work/r12/cleanup.json`, with nothing deleted.
 
+
+# C6e
+
+**STATUS: DONE for requested bounded ANALYST deliverables under decision 14a.**
+The C6f IMPLEMENTER receives **client/spec only**. Native conformance is
+**NOT VERIFIED**; A6 remains blocked until the owner restarts Steam without
+administrator elevation. No game, engine, client, core or native shader ran.
+
+| Scope | Static result | Remaining boundary |
+|---|---|---|
+| Units | Exact art joins; five backdrops/highlights; supplied stationary slots, tint, stack marker, health | Culture/era/embark selection, full stack/selected/garrison/air priority and event history |
+| Cities | Fixed base, supplied-metric native label/hit/health layout, separate EUI banner/capital policy | Native font/switch and hidden city memory |
+| Rivers | Edge-to-atlas table, doubled-row anchors, joins/endpoints and X wrapping | Missing player knowledge; actual GPU coverage/filtering |
+| Routes | Supplied geometry-list consumption, road/rail/pillage color | Mesh generation, widths, joins and bridges remain UNKNOWN |
+| Borders | Six owner bits, strip/corner geometry, major/minor palette | Unknown neighbors; native palette/overlap/raster state |
+| Fog | Full unexplored/hidden masks; core remembered owner/improvement/route | No core remembered terrain/feature; native cache/Lua conversion/history UNKNOWN |
+| Grid | Terrain inset plus conditional uninset-layer composition | Actual clear destination and sample coverage |
+| Picking | Six candidates, float32 strict ties, seam normalization and off-map rejection | Actual input quantization, camera and final input ownership |
+| C6f | Ordered handoff with provider/implementation stops | No implementation acceptance claimed by analyst |
+
+**Contracts and checks.** Eight new families contain 29 BINARY, 10 CORPUS,
+1 DATA and 9 UNKNOWN rule rows. There are 633 new vectors in 42 groups
+(26 computational, 16 provider); old 435 SV vectors remain byte-identical.
+SV schema/reference validation passes 18 families / **1,068** vectors,
+self-test 34 rejection cases. Default **1,079** and 3d **303** plus their
+self-tests remain unchanged. Private analytical checks cover all 128 river
+atlas inputs, 64 owner masks, group minima and 1,296 independent ordinary
+picking oracle samples; exact two/three-center ties and seams have vectors.
+These are analytical/schema checks, not C6f execution or native pixel PASS.
+
+**Evidence and scope.** Corpus/DATA preceded bounded static analysis.
+All 300 original/copy source hashes and all 201 strategic DDS identities
+matched. Ghidra used only a copied project, 3 GiB heap and two workers;
+six export batches and two reference batches completed. Fifteen shader
+roles were checked across 45 registered alternatives, using only system
+D3DDisassemble. Candidate failures were excluded, not counted as closure.
+All ten gates admitted work; minimum free commit 13,237.53 MiB, disk
+41.4 GiB, waits zero. No monitor, deletion, killing, download, push or merge.
+Only allowed spec additions/appendices and six additive validator lines
+changed, plus this requested report, HANDOFF paragraph and pipeline status.
+R12 host code, C4d client code, installed data and other worktrees were not
+modified; main's explicit pipeline-status exception is the sole write there.
+
+Receipts: [contract](../client/spec/c6e-contract.md),
+[C6f handoff](../client/spec/c6f-handoff.md),
+[minimal A6 additions](../client/spec/c6e-unresolved.md),
+[provenance](../client/spec/c6e-provenance.md),
+[source identities](../client/spec/c6e-source-profile.json) and
+[vector coverage](../client/spec/c6e-vector-coverage.json).
+Local delivery commits: `8cc22f4` contract; `7087bfa` handoff; final
+provenance/report commit hash is recorded in the C6e pipeline status.
+
+# C6d
+
+**STATUS: DONE for the requested bounded IMPLEMENTER work under 14a.**
+Native conformance is **NOT VERIFIED until A6**. This is the declared test
+camera `C6c-declared-C6b-camera-v1`, not a restored native view: pan
+(14669,16448), zoom 1, phaseU 0, HD, normal overlay, grid off, physical
+3834x2120, RGBA8 UNORM, one sample.
+
+**Execution and coverage.** Real CL3 human-active T129 draws 73 terrain
+plots, 9 ordinary features, 20 relief sprites and 12 inherited resource
+icons plus the unchanged C4b HUD. Of 144 visible plots, 71 terrain plots
+are offscreen and none lacks qualified terrain art. Features: 22 eligible,
+13 offscreen; wonder: one qualified Fuji, offscreen; relief: 37 eligible,
+17 offscreen. This T129 wonder has no relief; conditional suppression is
+covered by vectors. The 2,860 hidden-revealed and 16,584 unexplored plots
+stay omitted. Twenty visible river plots have 27 edge facts, but no
+qualified edge-to-atlas/anchor/join mapping, so no real river is drawn.
+
+**Implementation.** Same-profile runtime Type/ArtDefineTag joins precede
+asset selection. Terrain uses the six-vertex/four-triangle primitive,
+global row parity and H-y lattice, continuous map-space UV, opaque sampled
+RGB, every selected DDS mip, linear repeat sampling and contracted
+blend/depth/raster states. Features/wonders/relief use RGBA quads in the
+known CPU subsequence. Grid-on uses the contracted inset; river UV is
+computed only for supplied atlas cells. The C6b resource and command
+barriers remain intact. CL4 selection/minimap and C4d HUD changes are
+separate work.
+
+**Checks.** C6 executes **345 PASS / 0 FAIL / 90 NOT RUN of 435**; all 210
+new C6c computational cases run, with expectations only in Python.
+Additional tests pass 61 knowledge cases and eight actual hardware-D3D11
+readback cases (25 sampled pixels): opaque terrain including transparent
+source alpha, both hex caps, grid inset, sprite/additive-alpha blending,
+linear repeat, all mip levels, continuous UV and both wrap directions.
+Every build keeps M1 **707/707**, self-test PASS and P2 frame `8f206612…`.
+Schema/self-tests remain 435/10 SV, 1079/48 default and 303/8 3D; these
+schema checks are not renderer or native acceptance.
+
+**Repeatability.** Two fresh processes produce six identical full-size PNGs:
+`a11e70f5b8235f3ade46e2d4ea5f03819141dc0c3e3db10c647fe75fe8356dcf`.
+Snapshots, observations and legal commands match byte for byte; draw ownership
+matches after normalizing private run paths. Each live process has exactly
+one Lua module, CL3 `b40e1ed6…`. The final executable is `4539de9a…`.
+All 232 memory and 200 disk checks pass without waits; observed minima are
+15,060.3 MB free commit and 42.0 GB free on C:. The inherited HUD's contexts,
+895 diagnostics and draw-status counts match C6b exactly.
+
+**Receipts and boundaries.** Final/repeat run identities, three frames per
+process, stability, layer ownership, shader/build hashes, active Lua-module
+enumeration and all gate receipts are in
+`stand/evidence/c6d-strategic-terrain.json`. The 1917x1060 owner preview is
+ignored at `host/work/astra/20261011-c6d/preview.png`. Public gaps are in
+`client/spec/c6d-open-questions.md`. No analyst artifacts, Firaxis binaries
+or compiled game shaders were inspected; no original game, x86 engine or
+Computer Use was run. No installed inputs, fixtures, pins or other
+worktrees were changed except the expressly requested C6d pipeline status.
+Code stays in `sv_*`, plus one friend declaration in `render.h`; the C6
+runner's suite total is now 435. `m2.cpp`, `lua_host.*`, `main.cpp` and
+`build.py` are untouched. Local commits only; no push/merge. Final review
+is an IMPLEMENTER/Ponytail self-review, not independent acceptance.
+
+# C6c
+
+**STATUS: DONE for the requested ANALYST deliverables under decision 14a.**
+The C6d IMPLEMENTER receives **client/spec only**. The static pass makes
+normal terrain drawable at a declared camera on currently visible, qualified
+plots. This does not complete the native restored view, complete strategic
+map or original-client pixel acceptance: **conformance NOT VERIFIED**.
+
+Worktree/branch: `civ5-c6c` / `codex/C6c`; launch/main HEAD `011b658`.
+Start: 2026-10-11 02:51:42 UTC; four-hour ceiling: 06:51:42 UTC. Work completed
+within the ceiling; the owner status records the final timestamp and commits.
+
+| Scope | Static result | Remaining UNKNOWN |
+|---|---|---|
+| Camera at load | CP camera/load/city-exit corpus separated; configured bounds retained; explicit diagnostic camera | Native saved/recentered pan/zoom/phase, input limits and selected entity behavior |
+| Coordinate bridge | Exact artwork lattice, hex dimensions, screen transform, X-wrap endpoints and conditional world calibration | Loaded world/cube samples, physical/DPI bridge, native picking and anchors |
+| Terrain/layers | Hex topology and map-space UV; grid inset; feature/wonder/relief quads, eligibility; supplied-cell river UV | River/route/border joins, loaded variants, fog history/topology and grid-gap composition |
+| Pipeline | Shader inputs/outputs and semantic constants, linear repeat sampler, blend/depth/raster defaults; bounded procedural outputs | Actual bound profile/formats/target, MSAA/resolve, color space and GPU ordering |
+| C6b diagnostic camera | C6c-declared-C6b-camera-v1: pan(14669,16448), zoom1, 3834x2120, HD, phase0, normal/grid-off, declared UNORM/one sample | This is not restored P2; hidden terrain facts are not filled from the full world |
+| A6 and C6d | Public ordered handoff plus four minimal capture bundles | Execution awaits owner Steam restart without admin and A6's own authorization |
+
+Deliverables: [contract](../client/spec/c6c-contract.md),
+[source identities/areas](../client/spec/c6c-source-profile.json),
+[C6d handoff](../client/spec/c6d-handoff.md),
+[A6 plan](../client/spec/c6c-unresolved.md),
+[provenance](../client/spec/c6c-provenance.md).
+Added C6-TERRAIN/CAMERA/PIPELINE: 28 rules, 21 bounded resolved and 7 UNKNOWN;
+210 analytical vectors in 21 groups of ten. Three existing C6 family documents
+received headed appendices; original rules and vectors were preserved.
+
+Validation: SV **435**, default **1079**, 3d **303**, and all three self-tests
+PASS for schema/references. A second analytical formula/invariant calculation
+PASS for all 210 new cases; it is the same analyst's check, not independent
+review. All 63 inherited vector documents (1607 cases) remain unchanged.
+No renderer, core, game or native shader was executed; C6d/A6 behavior and
+repeatability remain NOT RUN. Schema or analytical PASS is not pixel PASS.
+
+CORPUS/DATA preceded bounded native analysis: 285 copied-input receipts,
+all rechecked against originals; 201 package entries rechecked; 14 address-free
+native areas; 138 registered strategic DXBC blobs disassembled offline with
+the installed system D3DDisassemble only. Three interior Ghidra candidates
+were MISSING, not successful analysis; ambiguous argument/cache recovery was
+retained as UNKNOWN. The C6a cached DB and C6b CL3 DB remain distinct profiles.
+Private game copies, projects, scripts, bytecode and listings remain only in
+own ignored `host/work/analysis/ui/C6c-*`. No game assets entered git.
+
+A6 order: (1) BASE first strategic capture, actual bindings/profile and initial
+camera/knowledge observations; (2) CAMERA paired grid/world/screen values,
+zoom/pan/resize/re-entry/seam sequence; (3) LAYERS cases missing from BASE;
+(4) FOG cold-load knowledge and only the necessary authorized history case.
+Reuse captures. Missing cases stay NOT RUN; native picking/selection/minimap
+and other inherited requests remain separate.
+
+Initial gates: free commit 20174.68 MiB, C: 43.1 GiB. Eight headless admissions:
+minimum free commit 19594.96875 MiB, C: 42.9 GiB, `MAXMEM=3G`, two workers.
+Memory waits **0**, disk waits **0**. No delete-to-free-space or process kill;
+all headless work finished; no monitor started or left running. No download.
+Installed game/mod/save, fixtures, pins, reference bundle, vp-src, main and
+other worktrees unchanged except the explicit owner-status path; `.env` unread.
+No `client/src`, `client/out`, other client/tools or host implementation edits.
+Only the allowed validator received five additive lines. HANDOFF's H1 is
+unchanged on line 1. Largest new public file is 96910 workspace bytes (<1 MiB).
+
+Local commit 1: `fff7fb0` — contract/rules/provenance identities/vectors.
+Local commit 2: `0e35183` — C6d handoff.
+Local commit 3: this REPORT, HANDOFF paragraph, unresolved plan and provenance;
+its final hash is recorded in
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/C6c/impl-status.md`.
+No push or merge. Final contract/Ponytail self-review completed; no independent
+review claimed. Remaining risk: native target/camera/history/topology can still
+change the eventual composited result, even when the declared terrain passes.
+
+---
+
+# C4d
+
+**STATUS: PARTIAL.** The owner HUD is not complete. This IMPLEMENTER pass
+consumes the supplied CL4 ABI and C4c rules; it does not infer additional
+EXE behavior to bypass the next failures.
+
+| Result | Measured outcome |
+|---|---|
+| Execution | 65 clean in-game contexts of 125 attempted; 81/109 paired chunks complete; 569/569 selected include chunks complete. Four include lookups still lack qualified winners. All three main panel files complete, but their init callbacks fail. The 22 addins are NOT RUN behind InGame.lua:197. |
+| Repeatability | Two fresh M2 processes, identical context ledgers, all six P2 frames byte-identical; eight native snapshot/observation file pairs match. |
+| Conformance | **NOT VERIFIED**: independent Astra M2 reference, native ordering, source selection and raster gates remain open. |
+| Coverage | C4 **181 PASS / 3 FAIL / 32 NOT RUN of 216**; C6 **135 PASS / 0 FAIL / 90 NOT RUN of 225**; M1 **707/707**, self-test PASS, original P2 hash retained after every successful build. |
+
+The ordered slice commits are listed in [evidence](../stand/evidence/c4d-m2.json):
+
+1. Qualified/copy-hashed CL4 bundle and one Lua per process. Baseline C4
+   68/3/13 and C6 135/0/90 were rerun before further implementation.
+2. Native Deal/selection, input state, root InitLuaFramework and independent
+   callback stream installed before draining load history. Real Unit1002,
+   City1174 and Plot(68,32) selection checks restore the unselected state.
+   Delayed-death selection is NOT RUN. Minimap metadata stays pending_renderer
+   with null texture fields. Actual VPUI_loader requests remain errors.
+3. C4-AUTOSIZE/PROVIDERS/SOURCES/WIDGETS/GLYPHS/ENV bounded rules: Grid sizing,
+   activated-mod query, XML recovery and independent Lua companions, qualified
+   import/Common inputs, style fallback, icon quads, shared MapModData and
+   bounded widget state. New C4c families: 113/0/19 of 132. Missing seed ABI,
+   native source order and unknown raster/input rules remain explicit.
+4. Eager context/lifecycle execution, exact source positions, draw ownership
+   and visible control values. At P2, 54 draws succeed and two Meter draws
+   fail; the six render diagnostics count those two failures across three frames.
+5. Full C4/C6/M1 runners. Actual T129 callbacks exposed a CL4 field-name mismatch;
+   it was corrected from the runtime journal and rebuilt/retested. Eight Add
+   occurrences for four real notifications are transported to two listeners:
+   four initial deliveries fail in panel callbacks, four rebroadcast deliveries
+   complete. No natural Remove or delayed-death fixture was exercised.
+6. Per-context/frontier evidence, all 256 prior inline occurrence dispositions,
+   own previews and this handoff. Of the inline occurrences, 152 map uniquely
+   (150 currently hidden); 104 remain ambiguous because the old diagnostic
+   lacks a source position. Native pixels are not accepted for any occurrence.
+
+Final executable SHA256:
+`f32806de45c2fafc52a835c6ff96b3a4d7524e16d851782107ff899ff4274dee`.
+M1 P2 SHA256:
+`8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`.
+M2 P2 SHA256, all six frames:
+`09cb2cdf51ad164dcfef68dffda895efb03b4bdad63b6575f296e5299469fc06`.
+Owner 1917x1060 preview SHA256:
+`f306ceb8e16a1a711b63571ae724950731be9c578edd0fc0e57a578e0ba0d20f`.
+Full/half-size PNGs remain ignored under `host/work/astra/20261011-c4d/`.
+
+`--sv` reaches human-active T129, player/team 0, year -775; the read-only
+snapshot check passes. Its resource layer retains 12 drawn / 17 outside the
+viewport / 0 refused of 29 eligible visible plots. Three SV frames are stable,
+SHA256 `a8a00b4f8b91ff4bc3c3c75802530ad50ec217b39479530cfd86b42e7798576c`.
+Only disk-admission calls were added to `sv_session.cpp`; strategic behavior
+and the diagnostic camera were retained. This is not terrain/native-map acceptance.
+
+The next frontier is [c4d-open-questions.md](../client/spec/c4d-open-questions.md):
+InGame `MouseEvents.PointerUp` at :197; TopPanel init `SetTextureSizeVal` at
+:3081; NotificationPanel init `SetColor` at :633 and real NotificationAdded
+`BranchResetAnimation` at :651; UnitPanel init `GetOffsetY` at :916.
+The 24 different-byte import groups, 47 missing declared paths, Shared mount
+eligibility, missing PreGame seed ABI and absent VPUI_loader remain unresolved.
+The three original C4 runner failures remain failures; live bridge observations
+are separate evidence, not a replacement PASS for those isolated probes.
+
+Own-preview inspection confirms visible border/buttons, overlapping initial
+TopPanel text, `UnknownTime`, and the empty map area under the current HUD
+ownership filter. TopPanel still contains initial values such as `Science: OFF`
+and `000 (+000)`; its real-core update body has not completed. A stable partial
+frame is not a completed HUD. This was one combined implementer/Ponytail
+self-review, not independent visual or native acceptance.
+
+Memory/disk admissions observed no waits; minimum recorded free commit
+7739.25 MB and C: 41.7 GB. Runtime/compiler/shader gate logs are retained.
+The shared Python disk log contains one malformed `0}` fragment at line 614
+from concurrent appends; it is preserved and disclosed, so shared-log integrity
+is PARTIAL. Subsequent appends use a file lock; six concurrent processes wrote
+300 complete unique test records. This does not reconstruct lost log content.
+Large run directories/previews use private D: junctions; nothing was killed
+or deleted. Failed compile/driver/SV attempts are retained and excluded from
+successful-run counts.
+
+**14a role boundary complied:** no host/work/analysis, Firaxis executable
+inspection, original game, x86, Computer Use, downloads or .env. DATA was read
+through own loaders; protected inputs and other worktrees were not modified.
+The sole external write is the explicitly requested
+`C:\Dev\_Personal\_Mods\civ5\host\work\pipeline\C4d\impl-status.md`.
+Local commits on `codex/C4d` only; no push/merge. Evidence is below 1 MiB and
+contains hashes/telemetry; no game files or screenshots enter git.
+
+# C4c
+
+**STATUS: DONE for the requested ANALYST deliverables under 14a.** The second
+M2 contract pass answers every C4b question with bounded rules or an explicit
+UNKNOWN and measurement proposal. **C4d receives client/spec only.** This
+does not complete M2 implementation or native acceptance: execution remains
+the C4b partial frontier, and conformance is **NOT VERIFIED**.
+
+The contract/vector commit `628b391` survived the C: disk-full interruption
+at approximately 01:31 UTC on 11 October. Relaunch at 01:50:38 UTC uses the
+new two-hour deadline 03:50:38 UTC. All three uncommitted documents were
+reviewed completely, generated JSON parsed, source/private artifact hashes
+rechecked, and interruption-window final audits discarded as NOT RUN and
+repeated. No truncated file was found. No game, engine, client, capture or
+new Ghidra job was run on relaunch.
+
+## Answers at the C4b frontier
+
+| Question | Answer class and bounded result | Remaining dependency or observation |
+|---|---|---|
+| 1: scratch deal and selection | Resolved EXE wrappers: query current providers, core push/null routes, delayed-death unit filter, no loaded-flag nil shortcut; C4-PROVIDERS-05–07 | CL4-SCRATCH-DEAL / SELECTION own actual object access, push and lifetime. Phase values remain MEASURE-C4C-PHASE. The 67 scratch-deal failures are C4b candidate data. |
+| 2: minimap request | Resolved dot/colon call, zero results, cached EXE metadata, no direct core query or texture creation; C4-PROVIDERS-08 | CL4-MINIMAP owns resource production/publication/lifetime; delivery phase, cold cache and pixels remain observed gates. |
+| 3: reached providers/auto-size | Resolved GetActivatedMods dense fresh ID/Version rows in registry-query order; sync/map seed reads from current PreGame; Grid DoAutoSize child extents/padding/arity | Concrete registry order and seeds are state inputs. CL4-PREGAME required; GridButton and excluded sizing cases remain UNKNOWN. Exact callsites: VPUI_common.lua:12, DebugMenu.lua:8/9, TaskList.lua:44/50. |
+| 4: source/XML | Resolved four declaration-only XML definitions plus independent Lua; conditional Shared Common-index route; import replacement and missing-row skip/continue | All 24 concrete collision winners, 47 evaluated paths and Shared activation/rank remain MEASURE-C4A-SOURCES / MEASURE-C4C-SHARED. Seven paired-Lua failures and 12 XML/source failures retained individually. |
+| 5: draws | Resolved missing font-style fallback, dedicated inline-icon path, Meter defaults/half windows/shadow submission order | Meter radial shader/raster and TextButton input-state layers need the exact A6 captures in c4c-unresolved.md. Numeric/schema PASS does not resolve pixels. |
+| 6: framework diagnostics | Resolved empty Instance Name, Size="15;1" → (15,15), Size="385" → (385,385), bounded FlipAnim/RadioButton/HideOnMouseOver/ReplayMap operations and inline-icon geometry | Timing, hover/raw input, Replay returns/raster and per-occurrence native layout remain named probes. All 256 inline diagnostics and the original control inputs are retained. |
+| MapModData preamble | Resolved shared table/nested identity within one cached GameCore generation, with local global rebinding; C4-ENV | Cross-load resets, FrontEnd and other excluded identities remain MEASURE-C4C-ENV. CL4-LUA-FRAMEWORK must attach InitLuaFramework to the real root; notifications need CL4's actual producers. |
+
+The [contract](../client/spec/c4c-contract.md) maps each answer to exact rules
+and source lines. The [frontier inventory](../client/spec/c4c-frontier.json)
+contains candidate data, not expected native geometry. No concrete import
+winner, loaded object, event schedule or shader was guessed.
+
+## New rules, vectors and evidence
+
+| Family | New rule groups | New vectors |
+|---|---:|---:|
+| C4-PROVIDERS | 10 | 24 |
+| C4-SOURCES | 12 | 32 |
+| C4-AUTOSIZE | 4 | 15 |
+| C4-GLYPHS | 6 | 15 |
+| C4-WIDGETS | 15 | 40 |
+| C4-ENV | 4 | 6 |
+| Total | 51: 34 BINARY, 5 CORPUS, 2 DATA, 10 UNKNOWN | 132 |
+
+Fourteen existing C2/C4 family files receive append-only **C4c addendum**
+sections. All original rules/vectors remain. The validator diff contains
+only two additive registry lines; C6a namespaces/files were not touched.
+Every provider call group has at least three vectors, each computational
+family at least ten. The largest new tracked file is 239,818 bytes.
+
+The corpus-first pass records 101 source identities and 18 rule-producing
+static areas: activated mods, PreGame seeds, selection/deal, minimap request,
+rootless XML, Instance names, pair recovery, import order, Shared Common
+mounting, Grid auto-size, font style, inline glyphs, GameCore environment,
+FlipAnim, RadioButton, hover groups, ReplayMap and Meter. Additional bounded
+TextButton exploration yields a capture request, not a resolved state rule.
+Area identities and SHA256 records are in
+[provenance](../client/spec/c4c-provenance.md) and
+[source index](../client/spec/c4c-source-index.json).
+
+Private analysis stays in ignored `host/work/analysis/ui/C4c-*`. Ghidra
+11.0.3 used MAXMEM=3G and two workers; 21 earlier admitted attempts cover
+19 batches. Two script-compilation failures and one failed Radio peer output
+are retained separately from successful replacements. All headless logs
+finish by 01:06:44 UTC, before the crash; their 21 hashes and all 144 private
+output identities were verified on relaunch. No binary addresses, offsets,
+disassembly or decompiled code are published in client/spec.
+
+## Validation, recovery and limits
+
+Fresh post-relaunch checks:
+
+- Default validator: **48 families / 1079 vectors PASS**; self-test:
+  **48 synthetic sets / 44 rejection cases PASS**.
+- Separate 3d validator: **8 families / 303 vectors PASS**; self-test:
+  **8 sets / 27 rejection cases PASS**.
+- All 947 original default vectors retain their working-tree bytes; all
+  50 default/3d vector files match launch Git content after line-ending
+  normalization. Seven C4b artifact identities and all 101 source identities
+  match; 47 declared paths remain absent.
+- Scope, append-only rules, JSON parsing, local Markdown links, clean-room
+  text scan, file-size ceiling and `git diff --check` pass. The first recovery
+  audit stopped on the known unsuccessful Radio output; the replacement
+  audit distinguishes that retained failure from the verified batch-16 output.
+
+These are documentary/schema/identity checks. Runtime execution,
+repeatability, native source selection/phase, pixel conformance and complete
+in-game coverage are **NOT RUN / NOT VERIFIED by C4c**. Review was analyst
+and Ponytail self-review, not independent acceptance. Original C4b outcomes
+are unchanged by these documents.
+
+Disk gate: 44.0 GiB free at relaunch, above 10 GiB; zero waits. Earlier
+memory gate minimum was 19,826.6328125 MiB against 6,144 MiB, zero waits.
+Relaunch starts no process expected above 1 GiB, no large run/evidence
+directory and no monitor. No deletion, movement or new junction was needed.
+No download, game/engine launch, live-process memory read, EXE patch, CEG work,
+save parsing, protected-input edit, push or merge occurred.
+
+## C4d and A6 handoff
+
+[C4d's ordered handoff](../client/spec/c4d-handoff.md) is: qualified source
+construction; isolated providers/auto-size; environment plus CL4 bootstrap;
+real scratch/selection bridges; minimap/notification producers and lifecycle;
+bounded control/font work; a fresh unchanged-corpus frontier; independent
+native acceptance. Each step names C4b source lines and CL4 dependencies.
+CL4's concurrent delivery was not inspected or certified.
+
+[A6's exact requests](../client/spec/c4c-unresolved.md) identify both original
+MPTurnPanel Meter IDs and GoldenAgeString, their source/resource inputs,
+native visibility requirements, allowed ordinary input states, GPU draw and
+pipeline fields, lossless regions/hashes and explicit NOT RUN cells. A hidden
+Meter must not be forced visible or treated as captured. These are requests
+for the separately authorized observer, not permission for C4d to inspect
+analyst artifacts or execute the original EXE.
+
+Local deliverables are separate commits: contract/vectors `628b391`, ordered
+handoff `8b090c6`, then provenance/unresolved/HANDOFF/this REPORT. The final
+commit IDs, gate records and per-question limits are in the explicitly
+requested owner status `host/work/pipeline/C4c/impl-status.md`.
+
+---
+
+# C6b
+
+**STATUS: PARTIAL.** The resumed C++ client reaches the real CL3 human-active
+T129 checkpoint and draws the contracted resource primitives over the inherited
+C4b HUD at P2 (3834×2120). This is not a complete strategic map: terrain and
+the other active map layers are still missing. Native conformance is
+**NOT VERIFIED** without the supplied A6 camera/pipeline/pixel record.
+[Evidence](../stand/evidence/c6b-strategic-view.json),
+[questions](../client/spec/c6b-open-questions.md),
+[reproduction](../client/README.md).
+
+Two fresh loads produce byte-identical active-team plot snapshots, player
+observations and legal lists, plus six identical PNGs:
+`a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606`.
+The camera is explicitly diagnostic; no restored native transform is claimed.
+There are 19,588 canonical plots, 3,004 revealed and 144 currently visible.
+Of 29 visible resource plots, 12 draw and 17 fall outside the viewport;
+resource refusals and unaccounted plots are zero. Terrain, rivers, features,
+relief, improvements, city/unit layers, borders/fog/routes, minimap, anchors,
+grid/yields/overlays and path layers each have zero draws. HUD remains
+24/125 clean contexts, with 35 owned controls DRAWN and three FAILED.
+
+The actual CL3 database has 380 strategic art rows, versus C6a's cached 274.
+C6b joins its own frozen DB by Type/ArtDefineTag and validates IDs against
+runtime GameInfoTypes. Coffee, amber, jade, olive, lapis, maize and rice use
+seven additional, hashed VP DDS candidates through the existing VFS/DDS
+loaders. Differing candidate hashes are refused. Zero raw mip count retains
+the base level under C1. This qualifies the explicit CL3 DATA input, not a
+native source winner; C6a's asset/vector files and expectations are unchanged.
+
+| C6 actual runner | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|
+| ART | 53 | 0 | 0 |
+| HEX | 24 | 0 | 0 |
+| INPUT | 10 | 0 | 19 |
+| LAYERS | 24 | 0 | 20 |
+| PATH | 0 | 0 | 12 |
+| PLOT | 14 | 0 | 28 |
+| VIEW | 10 | 0 | 11 |
+| Total | 135 | 0 | 90 |
+
+These cases cover 28 of 54 resolved rule groups; the other 26 resolved groups
+and all 13 UNKNOWN gates remain separately unqualified. In particular the
+raw core-fixture and unchanged Lua-consumer cases are not replaced with a
+second game model or echoed expectations. Actual native GeneratePath and
+GetActivePath reads were exercised separately on T129, preserving return
+arity/node fields and unchanged observation/legal/plot state.
+
+The disposable command pass uses exact live CL3 legal requests and the core's
+shared sequence. Warrior1002 moves `(68,32)→(69,32)` with an observed effect;
+a stale turn refuses before submit. Non-city melee/ranged implementations
+have no naturally present target in this checkpoint, so their effect/refusal
+experiments are NOT RUN. The 26 command gaps and four provider requests stay
+listed. Authoritative C4 selection, native hover/pick, tooltip/preview routing
+and original gesture equivalence remain unimplemented/unverified. Static
+captures issue no T129 player command; the two recorded resume diplomacy
+choices are Back (player9/state12) and Refuse (player16/state4).
+
+M1 stays **707/707**, self-test PASS and three exact `8f206612…` frames after
+each resumed build. C4 stays **68 PASS / 3 FAIL / 13 NOT RUN**: unchanged
+init-body, minimap-resource and non-null-selection failures. `--m2` explicitly
+uses the CL3 bundle through its unchanged CL2 entry points and keeps the T128
+HUD route: three frames still hash to `f4ecd397…`, and the core closes cleanly.
+Schema/self-tests pass for 947 default (including the original
+791), 303 3D and 225 SV cases; these are not runtime/native passes.
+
+Recovery preserved every old artifact. The one empty C2-GAME result was
+regenerated; the interrupted 01:31 run is NOT RUN. Whole-output junctions
+were rejected by the existing writable-DB guards, so D: runs use isolated
+real working directories and private input copies, with ignored worktree
+junctions for access. No DB guard was relaxed. Disk ≥10 GB and free commit
+≥6144 MB gates record checks/waits; large own PNG/JSON writes also check C:.
+The relaunch records 167 memory checks and zero memory/disk waits; the final
+JSON/JSONL audit parsed 2,039 files with no invalid result remaining.
+The ignored preview is `host/work/astra/20261011-c6b/index.html`.
+
+For Fable's merge, the shared implementation edits are `client/src/common.cpp`
+(large-write gate; links new `sv_gate.cpp`), `lua_host.cpp/.h` (conditional SV
+providers/events), `main.cpp` (CLI modes), `m2.cpp` (borrowed session/scene and
+checks), `client/build.py`, and `client/tools/c3g_check.py`/`c4b_check.py`
+(disk gates and D: receipts). Remaining implementation files are new `sv_*`
+files. Documentation edits are this section, `client/README.md`, the paragraph
+below HANDOFF's retained H1, and the owned new questions file.
+
+14a complied: no private analyst artifacts, Firaxis binary inspection,
+original game, x86 engine, Computer Use, `.env`, downloads, host/core or VP
+changes. No fixtures, pins, reference bundle or other worktree changed;
+the only main-worktree write is the explicitly requested C6b status. Local
+commits on `codex/C6b`, no push/merge.
+
+---
+
+# CL4
+
+**STATUS: DONE for the requested engine deliverables.** Object/callback/framework
+bridges, two final CL4 processes, CL2 compatibility and both paired CL3 T129/T130
+regressions are **PASS**. No client implementation or original-game acceptance
+is claimed. Final deployment:
+`host/work/cl4/qualified-bin-4/`; fresh run directories are behind
+`host/work/cl4/resume` → `D:\civ5-cl4-resume-20261011`.
+
+CL4 adds opt-in C ABI/Lua routes to the existing in-process core. The original
+CL2/CL3 entry points retain their meanings; the original callers, command
+parser, legal-command/submit/end-turn implementation and diplomacy/deal-choice
+paths are unchanged. [ABI and C4d integration table](core/README.md#cl4).
+
+| Delivery | Measured result and boundary |
+|---|---|
+| Scratch Deal | `UI.GetScratchDeal()` is the DLL's actual scratch workspace, pushed by `ICvScriptSystemUtility1`. VP itself represents it as a table with lightuserdata and its native `LuaTypes.Deal` metatable; CL4 does not construct a replacement. T128: from/to −1, start/duration/end 0, items 0. This resolves the provider route behind C4b observed frontier 1 / C4-STATE-04, not a rerun of C4b's 67 failed client calls. |
+| Selection/input | Native Unit1002 at (68,32), City1174 at (65,33), population 6, and native Plot identity agree with DLL getters and standalone host. Empty selections return one nil. Mode/focus/modifier/popup/city-screen inputs reach the actual core adapter; `CanDoControl` changes with focus. All 543 visible action predicates are exercised with UnitPanel's real argument shape, six offered. Pure selection/input leaves player observation bytes unchanged. |
+| Notifications | Native rebroadcast schedules without immediate Adds; native Update broadcasts/expires and refreshes the audit boundary. T128 cache is empty. T129 has four native IDs; three are dismissible, mandatory production ID324 is not. Forge production through `player_v1` removes ID324, leaving three. Native getters, seven copied Lua Added arguments, duplicate-Add replacement and real Remove callback agree. |
+| Callback/minimap services | Independent streams contain 40,515 total core events and 6,197 UI/engine callbacks, with ordered matching UI/engine payloads. Measured: 12 native Adds, one Remove and one autosave request. Minimap requests expose 166×118 map cells and `pending_renderer`; texture handle, pixel dimensions and padding are null. No successful texture event is invented. |
+| Client-root framework | The DLL's unmodified `InitLuaFramework` registers its listener on the attached root's `Threads`; repeat success preserves identity. The native listener actually requests `VPUI_loader` once. The supplied nine-mod inventory lacks that context; the resolver fails and native VP records `ToolTips.VPUI_loader=false`. Framework registration passes; full VPUI loading remains NOT RUN. |
+| Probe | Own Lua state from the bundle's `r1_lua.dll`, actual UI-shaped calls, standalone interface-getter reference and ordinary-host command replay. Twelve ABI refusals, missing-object cases, owner-thread checks, stack preservation, live-Lua close refusal and stale-handle refusal pass. No unsupported entries occur in the final CL4 runs. |
+
+Scratch allocation is retained from publication until core teardown, including
+the real trade-screen close. EUI's cached object remains identical. After the
+measured T128→T129 close it is empty with from/to 16/0 and native unsigned
+start/duration/end values 4294967295; Lua and interface getters agree. Unit,
+city and plot objects borrow native storage and must be reacquired after
+gameplay mutations. JSON and callback records have copied values; copy borrowed
+JSON before the next JSON-returning call. Close caller Lua before the core.
+All access stays on the opening OS thread; the two Lua states share one Lua DLL.
+
+## Qualification and preserved failures
+
+The final CL4 processes both pass native getter comparison and five standalone
+replay boundaries. Their **44 snapshot/observation files**, both full callback
+journals and all selected bridge values match exactly. Loaded state is this
+adapter's T128 state; it is not a claim about the original executable's first
+frame or automatic selection.
+
+The unchanged CL2 caller passes **42/42 HUD values**, both lifecycle cycles and
+the existing memory/handle limits. All **8** ordinary-host initial/final
+snapshot/observation files at T128/T139 are byte-identical to the preserved,
+hash-verified CL2 baseline. The CL3 T129 caller, its save/reload and standalone
+replay pass on both the committed baseline bundle and the final candidate;
+**52** snapshot/observation files are byte-identical across those processes.
+The additional complete T129→T130 round, save/reload and standalone replay pass
+on both bundles, with **56** snapshot/observation files byte-identical. CL3's
+native deadline controls were not rerun by CL4; their original evidence and
+code remain unchanged.
+
+An earlier resumed candidate failed CL2's unchanged 16 MiB retained-growth
+guard: **21.18 MiB** between closed cycles. The final core allocates the second
+callback queue only when CL4 is enabled, seeding still-undrained load callbacks
+from CL3's existing queue. Old callers do not allocate that queue. The final
+measurement is **8.39 MiB**, with closed handles **130→130**, and all assertions
+kept. The failure is retained; this two-cycle measurement is not an unlimited
+leak-free claim. Already drained CL3 history cannot be reconstructed when CL4
+is enabled later, so C4d should install UI before draining load callbacks.
+
+The resume audit parsed 797 old JSON/JSONL files and 2,839,523 complete JSONL
+records, and found five empty JSON artifacts from the disk-full period. Old
+in-flight work is NOT RUN for qualification. Those files were preserved and
+replacement runs used fresh D: directories; no old result was relabelled PASS.
+The final run audit parses **863 JSON/JSONL files and 2,376,317 JSONL records**
+without errors. During resumed qualification the minimum sampled free commit
+is **17,429.6 MiB** and C: free space is **42.8 GiB**; both gates record **zero
+waits**. Every 43-civ gamecore link uses the 8192 MiB threshold.
+Every uncommitted source was reviewed, and Python syntax/native Lua execution
+were checked. The complete offline build compiled all 173 VP translation units
+with `--jobs 2`; only the final core translation unit needed rebuilding after
+the memory correction. The standalone reference executable was built separately.
+
+Patch order: **17 x64 PASS; 11 x86 source-only PASS**. All 43 patched VP files
+match the fresh apply-check tree byte for byte. No VP source or patch changed.
+**33 pure tests PASS**. Build, probe, input and binary identities, gate samples
+and retained failures are collected in the [CL4 evidence artifact](../stand/evidence/cl4-core-bridges.json). The saved
+T128 input remains `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`.
+
+## Remaining owners and merge notes
+
+C4d must install the UI bridges before EUI includes, bootstrap on the root
+before creating contexts, schedule native notification Update and drain copied
+callbacks. The renderer owns minimap resources and delivery; the client owns
+dirty mapping/coalescing, popup conversion/acknowledgement, contexts, animation
+and lifecycle scheduling, and visibility filtering of full-world callbacks.
+Original event timing and complete unchanged VP/EUI HUD acceptance are
+**NOT VERIFIED / NOT RUN**. C4b observed items 3–6 remain outside this engine
+delivery. No source/mount, control, font, XML or raster gap was disguised.
+
+R12 dependencies stay explicit: grouping/toggling/cycling, command-implied
+selection and HandleAction/mode-target missions; in particular UnitPanel's
+`UI.SelectUnit(unit)` decodes omitted clear as false and refuses rather than
+silently changing it to true. Notification activation/dismissal must use shared
+`player_v1 notification_activate/notification_dismiss` entry points. Synchronous
+gameplay listener ownership remains a separate G12 integration question.
+
+Shared edits for Fable: `host.cpp` has the core-only adapter include/member
+switch and guarded reference hooks; `civ5core64.cpp` selects the derived engine
+and includes the new bridges; `civ5core64.h` only gains the headed CL4 tail block;
+`events.h` gains an optional UI mirror; `build_x64.py` gains offline mode, the
+8192 MiB gamecore-link gate and host-owned native thunks; `memory_gate.py` gains
+an optional minimum and the opt-in C: disk gate. New bridge code is under
+`host/core/lua_bridge*`; README additions are in its separate CL4 section.
+
+This is implementer contract/Ponytail self-review, not independent acceptance.
+No original game or x86 engine was run, no original executable was opened or
+inspected, and no analysis dump was read. No installed game/mod/save, client,
+client-bevy, fixture, pin or reference bundle was changed. The pre-relaunch
+builder's attempted Lua download failed DNS and downloaded no bytes; resumed
+builds use the verified local archive with `--offline`. No process was killed,
+no artifact was deleted to make space, and no push or merge was performed.
+The requested pipeline status is the sole authorized write outside this
+worktree and its D: run junction.
+
+---
 # CL3
 
 **STATUS: DONE for the requested engine deliverables.** The resumed build,
@@ -274,6 +883,296 @@ Eight inherited native UNKNOWN rules remain in [OPEN-QUESTIONS](../client/s1/OPE
 Sources/reproduction: [README](../client/s1/README.md). Compact hashes/counts/configuration/accounting: [evidence](../stand/evidence/s1b-cpp-scene.json). Full actual/expected results, audits and screenshots stay ignored under `client/s1/out/`. This is combined implementer contract/Ponytail self-review, not an independent review.
 
 ---
+
+# C4b
+
+**STATUS: PARTIAL, resumed after the 11 October reboot.** The real x64 CL2
+core loads the verified owner save in this client process and attaches to its
+Lua root before context environments. The unchanged XML/Lua reaches a first
+partial P2 HUD over an empty world. **24/125 in-game contexts complete cleanly**;
+ToolTips is one separate clean support context. **C4 68 PASS / 3 FAIL /
+13 NOT RUN of 84; M1 707/707 kept**, self-test PASS, original P2 hash kept.
+This is implementer execution and self-review under 14a, not M2 acceptance.
+
+## Four independent results
+
+- Execution: PARTIAL. 126 total context attempts including ToolTips,
+  29/105 paired chunks and
+  192/393 includes complete.
+  16/17 invoked callbacks complete;
+  a caught failure with side effects is not clean initialization. There are
+  2276 client call records, 274 diagnostic-bearing calls
+  (including include propagation), and 895 diagnostics.
+- Repeatability: two fresh processes on this exact executable have the same
+  loaded state, full context ledger and all three frame hashes. Each triplet
+  is stable and separated by at least 500 ms. Actual intervals are
+  5.233, 5.240 s in the final run.
+- Conformance: **NOT VERIFIED**. Independent owner-away Astra M2 reference,
+  native T128/T129 phase, emission order, expected regions and translucent
+  world/HUD compositing remain absent. No pixel PASS, masking or tolerance change.
+- Coverage: nine explicit ID/version pairs, 1,339 frozen source identities,
+  24 unresolved different-byte import names and 47 missing declarations.
+  The 183-context specification is a conditional envelope, not the runtime
+  denominator. Two deferred roots retain companion identities; 22 addin
+  entrypoints are NOT RUN after the InGame include failure.
+
+## Slices and actual continuation
+
+| Slice | Implementation, rules and measured limit |
+|---|---|
+| 1 | C2-LOAD-25 and C4-LOAD: independent XML/Lua lookup; selected BaseGame/Expansion2 PC/Common and GameplaySkin roots; private explicit nine-mod activation, source hashes, alternatives and parent/creation ledger. Enabled is never substituted for Activated. Source winners needing registration order stay unresolved. |
+| 2 | Public CL2 open/load/attach/close in the client, one copied CL2 Lua DLL, root attachment before contexts. Windows DLL-search path normalized. Fresh writable core DB/text copies preserve the frozen EXE metadata. Real Game/Map/Players/Teams are retained; DB/GameInfo/GameDefines/UI/Options/Locale/Events stay client-owned. Missing object/callback bridges remain explicit. |
+| 3 | Eager resolved XML contexts, hidden children and actual shared VPUI context use the existing framework. ToolTips bootstraps separately; only two explicit DeferLoad roots delay execution. Ordered chunk/registration/error traces retain caught failures. Missing VPUI_loader bootstrap is NOT RUN because the public ABI does not connect InitLuaFramework to the client root. |
+| 4 | Bounded C4-LOAD/STATE/MINIMAP providers: private registry queries, no-selection arity, loaded/view/state predicates and numeric unit icon lookup. Real core queries observe T128/player0/map166x118. Unsupported scratch-deal, minimap, non-null selection and newly reached providers throw diagnostics; no blanket nil/zero success. |
+| 5 | Own zero-argument SequenceGameInitComplete then LoadScreenClose emissions; queue pump and scheduled update path instrumented. Only TechTree receives the first event and its include fails. No LoadScreenClose listener is delivered. Native notification production/transport, TopPanel/ribbon updates and initial EndTurn dirty handler are NOT RUN. Payload-vector delivery is a labelled post-producer fixture. |
+| 6 | Screen-owned HUD render pass at physical 3834x2120, C2 geometry/text/texture/clipping, bounded C4-PROGRESS arithmetic and C4-TEXTBUTTON setup. Three captures, control tree, ownership and per-draw outcomes retained. World/minimap terrain/WorldAnchor pixels excluded by declared ownership; world empty. Progress raster and one missing font style fail explicitly. |
+| 7 | Independent Python expectation comparison for all 84 C4 entries; exe receives inputs only. Actual PASS/FAIL/NOT RUN retained separately from unchanged 707 M1 vectors. All complete builds ran full M1/self-test/three-frame checks before core load. |
+| 8 | Evidence, source/call/error frontier, repeated-load check, own previews, README/HANDOFF/REPORT and owner status updated. Reviewed interrupted open-questions edit completed with observed questions. Native acceptance remains an analyst/owner-away dependency. |
+
+## Loaded state, events and visible controls
+
+Final core load: 15.870387 s; repeated load: 14.042884 s.
+Final private memory before/after load: 21,708,800 /
+203,735,040 bytes; working set after load:
+213,405,696 bytes. Repeat private after load:
+203,718,656 bytes. These are process samples,
+not peak memory. Both attach-before-context and close-success are true.
+Loaded state is T128, active player 0, map 166x118; no turn/order was issued.
+No-selection, application state and absent world view describe this own client,
+not proof of the original game's first-frame state.
+
+The native trace records 15 entries and 15 returns across
+10 registered bindings. The last is
+Game.IsNetworkMultiPlayer from InGame.lua:27. Engine callbacks still use the
+core's internal script state, as documented by CL2. The own lifecycle emissions
+are candidate sequencing, never a historical T128 replay.
+
+The final manifest has 38 included primitive/caption records:
+{'DRAWN': 35, 'FAILED': 3}. DRAWN means its draw branch completed; it is not a
+visibility, pixel-coverage or native-conformance claim. The frames show default
+and partially initialized XML controls, including overlapping TopPanel text.
+
+- `InGame/WorldView/MPTurnPanel`: `TurnTimeRoot` [DRAWN], `TurnTimeGridFrame` [DRAWN], `TimerCountDown` [DRAWN], `EndTurnTimerButton` [DRAWN], `EndTurnTimeMeter` [FAILED], `EndTurnTimeMeter_TurnEnded` [FAILED], `<unnamed Image>` [DRAWN].
+- `InGame/WorldView/MiniMapPanel`: `ImageBottom` [DRAWN], `StrategicViewButton` [DRAWN], `MapOptionsButton` [DRAWN], `MiniMapGrid` [DRAWN], `MiniMapImage` [DRAWN], `<unnamed Box>` [DRAWN].
+- `InGame/WorldView/ActionInfoPanel`: `EndTurnButton` [DRAWN], `EndTurnText` [DRAWN], `<unnamed Grid>` [DRAWN].
+- `InGame/WorldView/InfoCorner`: `<unnamed Image>` [DRAWN], `PDButton` [DRAWN].
+- `InGame/WorldView/DiploCorner`: `CornerAnchor_Espionage` [DRAWN], `<unnamed Box>` [DRAWN], `DiploButton` [DRAWN], `VassalButton` [DRAWN], `LeagueButton` [DRAWN].
+- `InGame/TopPanel`: `TopPanelBar` [DRAWN], `SciencePerTurn` [DRAWN], `CultureString` [DRAWN], `FaithString` [DRAWN], `GoldPerTurn` [DRAWN], `HappinessString` [DRAWN], `GoldenAgeString` [FAILED], `UnitSupplyString` [DRAWN], `<unnamed Label>` [DRAWN], `MenuButton` [DRAWN], `CivilopediaButton` [DRAWN], `InternationalTradeRoutes` [DRAWN], `LuxuryResources` [DRAWN], `TourismString` [DRAWN], `InstantYieldsIcon` [DRAWN].
+
+## C4 outcomes and next frontier
+
+| Family | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|
+| C4-CORE | 0 | 0 | 6 |
+| C4-EVENT | 10 | 1 | 2 |
+| C4-LOAD | 7 | 0 | 1 |
+| C4-MINIMAP | 3 | 1 | 4 |
+| C4-PROGRESS | 23 | 0 | 0 |
+| C4-STATE | 15 | 1 | 0 |
+| C4-TEXTBUTTON | 10 | 0 | 0 |
+
+The first runtime provider frontier is **UI.GetScratchDeal**, 67 failures,
+starting at EUI_core_library.lua:42 in CivilopediaScreen. C4-STATE-04 requires
+a real core-pushed Deal; the supplied five-function ABI has no bridge. The
+next reached gaps are minimap metadata/resource, DoAutoSize,
+Modding.GetActivatedMods and Network.GetSynchRandSeed. XML-only declaration
+files, Shared/UI eligibility, different-byte source order, invalid XML
+attribute recovery, instance templates and control raster remain contracted
+UNKNOWNs. Exact paths and questions are in
+[c4b-open-questions](../client/spec/c4b-open-questions.md).
+
+- `C4-CORE.null-city` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.null-unit` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.null-plot` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.null-deal` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.registered-owners` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.cl1-not-hud-proof` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-EVENT.init-body-waits` — FAIL: unchanged panel paired chunk failed: {"error":"include execution failed game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua","stage":"Lua top-level execution"}
+- `C4-EVENT.rebroadcast-marks` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-EVENT.consumer-before-request` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-LOAD.hidden-infoaddict` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.request-return` — FAIL: UNKNOWN minimap resource/metadata provider; no texture handle created
+- `C4-MINIMAP.consumer-size` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.payload-normal` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.payload-unsigned` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.payload-padding` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-STATE.valid-unit` — FAIL: UNKNOWN CL2 selected-object push bridge (non-null selection)
+
+## Hashes, repeat commands and retained failures
+
+- client_exe: `34045100ca30a8ab465753e367a605b14ed198f2cd8e2360aac017265fd4dc90`
+- civ5core64: `476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd`
+- CvGameCore_Expansion2: `9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f`
+- r1_lua: `f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00`
+- r1_lua_import_library: `251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf`
+- save: `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`
+- M1_P2: `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`
+- M2_P2: `f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6`
+
+Final run: `client\out\m2-resume11-verified`; repeat: `client\out\m2-resume11-verified-repeat`. Commands and exits
+are in their `commands.json`; raw traces, trees and source manifests are
+hashed in [evidence](../stand/evidence/c4b-m2.json). Own preview PNGs are under
+ignored `host/work/astra/20261011-c4b/`; no game data or images enter git.
+The README gives sequential reproduction commands. Runtime exit 2 records
+the retained UI diagnostics; C4 exit 1 records the three actual failures.
+
+The interrupted pre-reboot boundary step is **NOT RUN**. Resume started at
+`a93f91f`; the original stop commit `430a84c` remains. The resumed uncommitted
+questions were inspected before work and completed with actual observations.
+Retained failed checkpoints: DLL load error126 (path separators fixed);
+successful save load followed by localization hash mismatch (core-writable
+copies separated); one build stopped before link because my previous test
+process still held Lua DLL (process finished naturally, sequential retry);
+one diagnostic-manifest attempt erased draw outcomes (read-only traversal
+plus self-test and full regression rerun). None is relabelled PASS.
+The DB investigation found 1,222 gameplay and 14 localization application
+tables unchanged; only SQLite's sqlite_stat1 table differed. Private frozen
+copies were restored from verified read-only inputs and remain unchanged.
+
+Every completed M1 checkpoint below has 707 PASS / 0 FAIL, self-test exit0
+and the same three M1 baseline frame hashes. Three private M2 option stores
+and the explicit session registry also remain unchanged after both final runs.
+
+| Checkpoint | Commands and actual exits | Executable SHA256 |
+|---|---|---|
+| m2-resume11-boundary | build:0, m1:0, core:1 | c8e4e2cddb54549064c0f2d42f4152020bbe96c1c928dbaf5df0732511674b36 |
+| m2-resume11-final | build:0, m1:0, core:2 | 46d6fb15d636095e10e214efb4eb10d02d74a24c7cdf317c385971ce91eb6e08 |
+| m2-resume11-hud | build:0, m1:0, core:2 | b75ed9e3a8ea44b70d0d4eabe8108ff2d99defd200f730562cab4abcc60431a0 |
+| m2-resume11-observed | build:1 | NOT RUN: link not reached |
+| m2-resume11-path | build:0, m1:0, core:1 | d52c580ff23e11dd9bb55d9348ecd73ff730fa49e3d6db1d259945e8b47f2f96 |
+| m2-resume11-repeat | m1:0, core:2 | 46d6fb15d636095e10e214efb4eb10d02d74a24c7cdf317c385971ce91eb6e08 |
+| m2-resume11-verified | build:0, m1:0, core:2 | 34045100ca30a8ab465753e367a605b14ed198f2cd8e2360aac017265fd4dc90 |
+| m2-resume11-verified-repeat | m1:0, core:2 | 34045100ca30a8ab465753e367a605b14ed198f2cd8e2360aac017265fd4dc90 |
+
+Memory gate this launch: 251 checks,
+0 waits, minimum admitted 20830.324 MB,
+threshold 6144 MB. Historical log: 344 checks,
+40 waits of 60 s, nominal
+2400 s. Interrupted waits are not asserted
+to have completed. Log SHA256: `fca889e7941fd2eed5adb4d815ef51a72d5a6f92f6476bdc6343175971499450`.
+No process was killed. Launch/deadline UTC:
+2026-10-10T23:25:16+00:00 / 2026-10-11T04:25:16+00:00.
+
+**14a and hard constraints complied:** no host/work/analysis access, Firaxis
+binary inspection, original game, x86 engine, Computer Use, .env, downloads,
+protected input edits, fixture/pin/reference changes, host implementation
+edits, push or merge. Installed DATA was read through own loaders. Only own
+worktree implementation/reports, ignored outputs and the explicitly authorized
+main-worktree status path were written. Local commits only on codex/C4b.
+Final review is implementer/Ponytail self-review, not independent acceptance.
+
+Skipped/unavailable: native producer/object bridge, remaining source/raster
+contracts and owner-away Astra acceptance. Risk: this stable partial HUD is
+not a correct or complete playable HUD; blank world is intentional M2 scope.
+
+---
+
+# C5a
+
+**STATUS: PARTIAL — first contract pass delivered; canonical M3 runtime acceptance remains unqualified.** ANALYST under mandate 14a, branch `codex/C5a`, base `ce74fdd3809e373035731e5686d719703670c3b2`. The implementer C5b receives **client/spec only**. No client or core implementation is included.
+
+The [acceptance contract](../client/spec/m3-turn-contract.md) separates loading Post T128 (L128), original-game resume to T129 (R129), and one human turn ending at T130 (H130). The CL0 script selects Rome's Library and fortifies two Warriors and the Pathfinder. Committed CL3 `b798d5e7ddbf5ac3626627cd7296bf846db732ee` provides a separately reported resume/full-turn/standalone result with a different Forge/move/skip script; C5a did not execute it and does not substitute it for this acceptance.
+
+| Deliverable / check | Result and limit |
+|---|---|
+| [Actions](../client/spec/m3-turn-actions.json) | 109 semantic groups: 88 2D-complete / 21 world-dependent. Conditional offers require the real runtime census. |
+| [Command mapping](../client/spec/m3-command-map.json) | 205 entry-point/variant rows: 15 bounded mappings, 176 ABI-gap rows in 12 shared groups, 6 client-provider and 8 map-provider rows. DLL bindings and executable providers remain distinct. |
+| New C5 families | COMMAND, INPUT, SELECT, TURN, EVENT, DIRTY, POPUP, NOTIFY; 60 rule groups: 40 CORPUS, 1 DATA, 11 BINARY, 8 UNKNOWN. 52 bounded resolved groups are not whole-family conformance. |
+| [Turn flow](../client/spec/m3-turn-event-flow.md) | Native records, named Lua transport shapes, source-order edges, Lua-origin emissions and lifecycle are separated. Producer mapping, native scheduling/coalescing and several lifecycle fields remain Q01–Q12. |
+| Vectors | 156 new; default 42 families / 947 schema-reference PASS. 42-set / 40-rejection self-test PASS. Original 791 default vectors unchanged. |
+| 3D regression | 8 families / 303 schema-reference PASS; 8-set / 27-rejection self-test PASS; all 303 unchanged. No 3D behavior executed. |
+| Original-client static analysis | Eight UI area IDs, eight bounded Ghidra passes, 172 named private outputs. No native addresses/code in the specifications. |
+| Memory gate | Eight checks before headless runs, minimum free commit 21,782.34765625 MiB; threshold 6,144 MiB; waits 0; Java heap at most 3G. All headless runs finished; no monitor started or left running. |
+
+The [C5b handoff](../client/spec/c5b-handoff.md) orders work on top of C4b. The canonical dependencies are fortify, inbound core-facing UI selection/focus/mode state, notification activation/dismissal and exact production queue flags. No raw DLL mutation or skip alias qualifies as player_v1 input. Autosave capture, synchronous GameEvents ownership, popup conversion and animation acknowledgements also remain explicit integration/measurement gates. [Questions](../client/spec/c5a-unresolved.md) contain twelve bounded Astra proposals. The strategic-view scope delta is documented separately without deciding the owner's pending map choice.
+
+[Provenance](../client/spec/c5a-provenance.md) and [source identities](../client/spec/c5a-source-identities.json) preserve corpus, binary-area, committed CL3 and protected-save identities. Saves were hash-only inputs; no parse or load. No game, engine, client or launcher launch; no builds, downloads, live-memory reads, installed-file/source/fixture/pin/reference changes, push or merge. Only the permitted vector registry plus requested HANDOFF/REPORT reporting exceptions supplement new specification files. Analysis artifacts stay ignored. The owner's explicitly requested external pipeline status lists local commits and final checks.
+
+Schema-check execution is PASS. Native repeatability, original-client conformance and runtime M3 action/event coverage are NOT RUN by C5a. This is an analyst self-review, not an independent runtime acceptance.
+
+---
+
+# C6a
+
+**STATUS: PARTIAL for native strategic-view compatibility; the first ANALYST
+contract pass is delivered.** Decision 14a, branch `codex/C6a`, launch base
+`f698c3c972a40a847ce56b9a568712c413920ee6`. C6b receives `client/spec` only.
+No original game, engine, launcher, live-memory inspection or RenderDoc was
+run. This is the authoritative M3 map line under decision 62; C5a owns the
+map-free turn/session and C4b owns its implementation.
+
+Deliverables: [strategic contract/P2 regions](../client/spec/sv-contract.md),
+[hashed asset closure](../client/spec/sv-assets.json),
+[family index](../client/spec/sv-contract-families.md),
+[CL3 command map](../client/spec/sv-command-map.json),
+[ordered C6b handoff](../client/spec/c6b-handoff.md),
+[open gates and exact A6 frame/draw/state plan](../client/spec/c6a-unresolved.md),
+[provenance](../client/spec/c6a-provenance.md).
+
+- Seven new C6 families, 67 rules: 31 CORPUS, 3 DATA, 20 BINARY, 13 UNKNOWN;
+  no new CORPUS-public/MEASURED rules. All 54 resolved rules have vectors.
+- Strategic suite **225 vectors**, self-test 7 sets/23 rejection cases PASS;
+  default **791** and 3D **303** schema/reference vectors pass with their
+  self-tests. All 84 existing contract/vector files remain byte-identical.
+  [Validation receipt](../client/spec/c6a-vector-validation.json).
+- Actual vector behavior, native repeatability and pixel acceptance are
+  **NOT RUN**. P2 now declares the whole strategic client composite,
+  including map/minimap, anchors/help and translucent HUD, with unchanged
+  M1/M2 tolerances and presealed regions. No reference-as-background shortcut.
+- DATA: ArtDefine_StrategicView has 274 modded rows, 170 in base core.
+  Terrain/Feature/Resource/Improvement/Unit are the five categories; no
+  Route/City/Border/Fog rows. Candidate closure is **415 files / 20,016,423
+  bytes**, including **337 DDS / 17,513,584 bytes**, 12 containers, 296
+  requests, zero missing names; DXT5 328 / DXT1 7 / BGRA8 2. Runtime mount
+  winners/residency and generated GPU surfaces remain open.
+- Command map: **52 routes**, **3 mapped / 26 command ABI gaps**, 12 local,
+  4 unresolved local, 5 core-read and 2 C5-delegated routes; four additional
+  engine-provider requests. CL3 commit `b798d5e7ddbf5ac3626627cd7296bf846db732ee`
+  is pinned and provisional until merged. No direct mutable-Lua fallback.
+- Native static work: **20 published evidence areas**, eight target batches,
+  125 visits / 124 unique locations plus project-identity audit. Counts
+  include exploratory/documentation helpers, not complete behavior coverage.
+  Arithmetic/options/art/partial layer order are bounded; GPU, picking,
+  retained fog, stacking and event scheduling remain explicit capture gates.
+- Memory: **9 gates, 0 waits**, minimum free commit **21,612.609375 MiB**,
+  threshold 6,144 MiB, MAXMEM 3G; no kills/monitor left running. Final
+  **302/302** original file identities match, including both saves.
+  [Input receipt](../client/spec/c6a-input-verification.json).
+- A6 analysis directory was absent at the final static-pass check; zero
+  runtime captures used. P0 request is a complete strategic frame/draw packet,
+  three P2 PNGs and independent reload; further states cover toggles, fog,
+  camera/wrap, overlays, anchors, picking and preview-only modes. Fable backs
+  up/restores saves and records the game's own autosaves per A5.
+
+No changes to client/src/out, host implementation, other worktrees' code,
+game/mod/save/launcher inputs, fixtures, pins, reference bundles or vp-src;
+no `.env` read. Only new spec files, additive validator registry and the
+requested HANDOFF/REPORT documentation were changed. Local four-deliverable
+commits only; full commit IDs and limits are in the owner-requested
+`C:\Dev\_Personal\_Mods\civ5\host\work\pipeline\C6a\impl-status.md`.
+No push/merge or download. Combined scope/Ponytail self-review completed;
+this is not an independent review or native acceptance.
+
+---
+
+# S1c
+
+**STATUS: DONE for authorized S1c implementation and deterministic accounting.** All 303 actual vectors PASS, zero FAIL/ERROR/SKIP. Scene audit and eight prescribed/diagnostic cells PASS. Final formal EXE repeats 303/303 and an identical heavy P2 PNG from its new directory. P2 small 0/90/180 and heavy 0 were visually inspected. S1d campaign NOT RUN; stack NO DECISION. No native full-map or full M1 acceptance claim.
+
+| Result | Observed evidence |
+|---|---|
+| Scene | Small/heavy at physical P2 and 1080p; 50 distinct heavy poses and all observed stock skin staging palettes matched CPU; exact Vulkan GPU primitive totals 76,274 / 2,502,244. Strict UNORM pipeline/readback verified. |
+| BV1 kept | Source/build.py unchanged; original 189 PASS / 1 known promotion FAIL, 728 loader PASS, 104 DDS PASS / 13 UNSUPPORTED. Same partial provider/menu boundary. |
+| Cold / no-op / incremental | 3 / 5 / 5 successful builds, -j 2; medians 1080.719 / 0.941 / 39.278 s. No-op compiles none; increments compile own crate only; scene source timestamp restored. |
+| Code | 4,012 new nonblank lines: 3,339 native/shader + 673 Python. Reused unchanged 1,139; whole own footprint 5,151. Materialized generated text 420 bytes / 18 lines, separate. |
+| Size / dependencies | EXE 121,854,464 bytes including 54,094,186 embedded COFF symbol/name bytes; external debug files zero. No application DLL; installed Vulkan/NVIDIA runtime separately inventoried. 301 selected Windows packages, 419 locked including own; only PBR/mikktspace added. |
+| Gates | 413 resumed checks, zero waits, minimum 18,173.516 MiB. Pre-reboot 19 declared 60-second waits, last completion unverified. |
+
+All smoke/build performance observations are **NOT VALID — interference**. D3D12 small PNG equals Vulkan; D3D12 GPU queries unavailable. First-correct-Present/GPU-fence startup, actual queue depth/present blocking and attributable GPU residency remain for S1d. All eight native UNKNOWNs remain; fully visible fixed camera gives limited culling coverage. Blending/retargeting/LOD are not exercised.
+
+The first third-cold build failed on a full C: drive after 1210.474 s. Its log/result remain; a new empty uncompressed target completed the third successful cold build. Automatic review rejected deletion of obsolete own objects (`blocked by policy`). Separate reversible recovery compressed inactive own Rust archives: all 1,209 hashes unchanged, no deletion, no EXE/DLL or directory-flag changes. Larger machine-wide free-space recovery is not attributed to that operation.
+
+Role 14a COMPLIED: no private analysis, S1b branch/worktree, Firaxis binaries, third-party Granny reader, .env, Civilization/GameCore engine or Computer Use. Only own targets and own child metadata; installed inputs read by own loaders. No fixture/pin/reference/other-worktree edits beyond the exact requested owner status. No push/merge. Combined implementation/Ponytail self-review, not independent acceptance. Per-vector actual hashes, build commands/raw attempts, URLs/checksums, code lists, screenshots/hashes and limits: [README](../client-bevy/S1-README.md), [evidence](../stand/evidence/s1c-bevy-scene.json), [questions](../client-bevy/S1-OPEN-QUESTIONS.md).
 
 # C3g
 

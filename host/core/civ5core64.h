@@ -62,6 +62,71 @@ CIV5CORE_API int civ5core_save(civ5core_handle handle, const char* new_save_path
  * Copy immediately; close discards undrained events. No caller Lua code runs during capture.
  */
 CIV5CORE_API const char* civ5core_drain_events(civ5core_handle handle);
+
+/* CL4: opt-in core -> client Lua object bridges. Existing attach is unchanged.
+ * All calls use the opening thread and the attached root (or its coroutines).
+ * push returns 1 and adds one native value; 0 leaves the stack unchanged and
+ * sets last_error. The DLL owns the object; Lua must close before the core.
+ * Scratch storage is allocated by the DLL on first access and retained until
+ * close. Its contents are live, including subsequent native SetScratchDeal.
+ * install adds only documented methods to the existing UI table at the root.
+ */
+CIV5CORE_API int civ5core_lua_push_scratch_deal(civ5core_handle handle, lua_State* state);
+CIV5CORE_API int civ5core_lua_install_ui(civ5core_handle handle, lua_State* root);
+/* Borrowed JSON, as for CL3. Reads the actual adapter/DLL getters. */
+CIV5CORE_API const char* civ5core_ui_read(civ5core_handle handle);
+/* Native selection objects: nil is a successful push when no object exists.
+ * Head-unit filters delayed death; selected-unit ID in ui_read does not.
+ * Unit/city/plot values are borrowed, so reacquire after a core mutation.
+ */
+CIV5CORE_API int civ5core_lua_push_head_unit(civ5core_handle handle, lua_State* state);
+CIV5CORE_API int civ5core_lua_push_head_city(civ5core_handle handle, lua_State* state);
+CIV5CORE_API int civ5core_lua_push_selection_plot(civ5core_handle handle, lua_State* state);
+/* These change only adapter selection/input, never perform a player action.
+ * Unit selection reuses the host's single-unit replacement path. (-1,-1)
+ * clears; nonempty selections must belong to the active human. Commands,
+ * cycling/grouping and city selection with production effects require player_v1.
+ */
+CIV5CORE_API int civ5core_ui_select_unit(civ5core_handle handle, int player, int unit);
+CIV5CORE_API int civ5core_ui_select_city(civ5core_handle handle, int player, int city);
+CIV5CORE_API int civ5core_ui_select_plot(civ5core_handle handle, int x, int y);
+typedef struct civ5core_ui_input {
+    uint32_t size;
+    int32_t interface_mode, interface_mode_value;
+    int32_t focused, focused_widget, popup_up, city_screen_up;
+    int32_t alt, shift, ctrl;
+} civ5core_ui_input;
+/* Atomic validated input snapshot; booleans must be 0/1. Not save-file state. */
+CIV5CORE_API int civ5core_ui_set_input(civ5core_handle handle, const civ5core_ui_input* input);
+/* Separate ordered copy of UI/engine callbacks; does not consume CL3 events.
+ * Payload fields/strings are copied. Up to 4096 records; drain until [].
+ * notifications is the active player's native callback cache, not save history.
+ * Rebroadcast only schedules; update runs native notification expiry/broadcast,
+ * takes a fresh audit boundary, and never advances the game turn.
+ */
+CIV5CORE_API const char* civ5core_ui_drain_callbacks(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_ui_notifications(civ5core_handle handle);
+CIV5CORE_API int civ5core_ui_rebroadcast_notifications(civ5core_handle handle);
+CIV5CORE_API int civ5core_ui_update_notifications(civ5core_handle handle);
+/* -1 = error, 0/1 = exact DLL MayUserDismiss result, no dismissal performed. */
+CIV5CORE_API int civ5core_notification_can_dismiss(civ5core_handle handle, int lookup_id);
+/* 7 copied Lua scalar results in NotificationAdded order, or 0/error and no
+ * stack change for an absent current callback record. X/Y remain metadata.
+ */
+CIV5CORE_API int civ5core_lua_push_notification(civ5core_handle handle, lua_State* state, int lookup_id);
+/* Queues a renderer request; returns metadata/status pending_renderer, never a
+ * successful texture broadcast. Map cells are not texture pixels or padding.
+ */
+CIV5CORE_API const char* civ5core_ui_request_minimap(civ5core_handle handle);
+/* Execute the DLL's InitLuaFramework on a coroutine of the attached CLIENT root.
+ * Caller first provides plain Threads and IncludeFileList tables (with the
+ * actual VPUI_core.lua import), and opens standard Lua libraries. Call before
+ * building context environments; repeat success is idempotent. 1 means the
+ * native registration ran, NOT that VPUI_loader was found or loaded. Client
+ * context creation/LoadNewContext stays client-owned, including real failures.
+ * Internal synchronous GameEvents ownership is unchanged by this API.
+ */
+CIV5CORE_API int civ5core_lua_init_framework(civ5core_handle handle, lua_State* root);
 #ifdef __cplusplus
 }
 #endif

@@ -1,0 +1,97 @@
+"""Private D: run workspaces, reached through ignored worktree junctions.
+
+Run from the real D: path so the unchanged client/out database guard still
+rejects every reparse point on a writable path. Only hashed copies enter it.
+"""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+from c4b_profile import identity, OUT, REPO
+from sv_gate import disk_gate
+
+STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
+               else 'D:/' + REPO.name + '-20261011/runs')
+
+
+def write(path, value):
+    path = path.resolve()
+    assert path.is_relative_to(STORAGE.resolve()), 'D: run evidence only'
+    data = json.dumps(value, indent=2) + '\n'
+    if len(data.encode('utf-8')) >= 1 << 20:
+        disk_gate('write ' + path.name)
+    path.write_text(data, encoding='utf-8')
+
+
+def copy_file(source, target):
+    if Path(source).stat().st_size >= 1 << 20:
+        disk_gate('copy ' + Path(source).name)
+    return shutil.copy2(source, target)
+
+
+def large_directory(path):
+    relative = path.relative_to(OUT)
+    assert '..' not in relative.parts and relative.parts, 'private output path required'
+    target = STORAGE / relative
+    assert not path.exists() and not target.exists(), 'fresh run directory required'
+    disk_gate('prepare D: ' + str(relative))
+    target.mkdir(parents=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    quote = lambda p: "'" + str(p).replace("'", "''") + "'"
+    subprocess.run(['powershell', '-NoProfile', '-Command',
+        'New-Item -ItemType Junction -Path ' + quote(path) + ' -Target ' + quote(target) + ' | Out-Null'], check=True)
+    assert path.resolve() == target.resolve(), 'junction target mismatch'
+    return target.resolve()
+
+
+def relocate(value, old, new):
+    if isinstance(value, dict):
+        return {k: relocate(v, old, new) for k, v in value.items()}
+    if isinstance(value, list):
+        return [relocate(v, old, new) for v in value]
+    if isinstance(value, str) and (value == str(old) or value.startswith(str(old) + '\\')):
+        return str(new) + value[len(str(old)):]
+    return value
+
+
+def prepare_run(name, profile_name):
+    root = large_directory(OUT / 'core/runs' / name)
+    out = root / 'client/out'
+    out.mkdir(parents=True)
+    source_profile = OUT / profile_name
+    profile = json.loads(source_profile.read_text())
+    paths = set()
+
+    def collect(value):
+        if isinstance(value, dict):
+            for v in value.values(): collect(v)
+        elif isinstance(value, list):
+            for v in value: collect(v)
+        elif isinstance(value, str) and (value == str(OUT) or value.startswith(str(OUT) + '\\')):
+            paths.add(Path(value))
+
+    collect(profile)
+    records = []
+    for source in sorted(paths):
+        target = out / source.relative_to(OUT)
+        if source.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+        else:
+            before = identity(source)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            copy_file(source, target)
+            after = identity(target)
+            assert before['sha256'] == after['sha256'] and identity(source) == before
+            records.append(dict(source=before, copy=after))
+    shutil.copytree(REPO / 'client/spec', root / 'client/spec')
+    (root / 'client/src').mkdir()
+    snapshot = REPO / 'client/src/sv_snapshot.lua'
+    shutil.copy2(snapshot, root / 'client/src/sv_snapshot.lua')
+    assert identity(snapshot)['sha256'] == identity(root / 'client/src/sv_snapshot.lua')['sha256']
+    profile = relocate(profile, OUT, out)
+    write(out / profile_name, profile)
+    write(out / 'sv-storage.json', dict(source_profile=identity(source_profile),
+        profile=identity(out / profile_name), copies=records, snapshot=identity(snapshot),
+        boundary='real D: cwd; unchanged writable-DB guard; private copies only'))
+    return root, out, profile

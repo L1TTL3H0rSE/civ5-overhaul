@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sv_gate.h"
 #include <exception>
 #include <float.h>
 #include <wincrypt.h>
@@ -59,6 +60,7 @@ Bytes readFile(const std::string &path) {
     return v;
 }
 void writeFile(const std::string &path, const Bytes &v) {
+    if (v.size()>=1024*1024) svDiskGate(path.c_str());
     FILE *f = _wfopen(wide(path).c_str(), L"wb");
     require(f != NULL, "cannot write " + path);
     size_t got = v.empty() ? 0 : fwrite(&v[0], 1, v.size(), f);
@@ -411,6 +413,8 @@ struct XmlReader {
         skip();
         require(p < s.size() && s[p++] == '<' && ++depth < 256, "XML node/depth");
         Xml n;
+        n.sourceOffset = p - 1;
+        n.sourceLine = 1 + (unsigned)std::count(s.begin(), s.begin() + n.sourceOffset, '\n');
         n.tag = name();
         for (;;) {
             ws();
@@ -460,6 +464,9 @@ struct XmlReader {
     }
 };
 Xml parseXml(const std::string &s) {
+    if (s == "<?xml version=\"1.0\" encoding=\"utf-8\"?>") {
+        Xml empty; empty.tag = "Context"; return empty;
+    }
     XmlReader r(s);
     Xml n = r.node();
     r.skip();

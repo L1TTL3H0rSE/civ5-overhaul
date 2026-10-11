@@ -10,6 +10,8 @@ import time
 from asset_inventory import GAME, MODS
 from c3e_report import identity, ledger, vector_accounting
 from c3c_report import load, write
+from sv_gate import disk_gate
+from sv_storage import large_directory, copy_file
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / 'client/out'
@@ -17,12 +19,14 @@ BASELINE = '8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d'
 
 
 def check(step, build=True):
+    disk_gate('M1 checkpoint ' + step)
     directory = OUT / 'c3g' / step
-    directory.mkdir(parents=True, exist_ok=False)
+    large_directory(directory)
     commands = []
     profile = identity(OUT / 'c3c-profile.json')
 
     def run(name, argv, allowed=(0,)):
+        disk_gate(name)
         assert identity(OUT / 'c3c-profile.json') == profile, 'profile changed during checkpoint'
         started = time.time()
         with (directory / (name + '.log')).open('w', encoding='utf-8') as log:
@@ -42,7 +46,7 @@ def check(step, build=True):
     for source in (REPO / 'client/spec/contract-vectors').glob('C2-*.json'):
         assert (OUT / 'vectors' / (source.stem + '.result.json')).stat().st_mtime >= vector_start, 'stale vector family'
     assert (OUT / 'vectors/summary.json').stat().st_mtime >= vector_start, 'stale vector summary'
-    shutil.copytree(OUT / 'vectors', directory / 'vectors')
+    shutil.copytree(OUT / 'vectors', directory / 'vectors', copy_function=copy_file)
     vectors = vector_accounting(REPO / 'client/spec/contract-vectors', directory / 'vectors', 707)
     write(directory / 'vector-accounting.json', vectors)
     run('self-test', [OUT / 'client.exe', '--self-test', '--profile', OUT / 'c3c-profile.json'], (0, 1))
@@ -60,7 +64,7 @@ def check(step, build=True):
     closure.mkdir()
     for path in OUT.glob('m1-*.json'):
         if path.stat().st_mtime >= started:
-            shutil.copy2(path, closure / path.name)
+            copy_file(path, closure / path.name)
     capture = load(OUT / 'm1-profile.json')
     assert capture['physical_client'] == [3834, 2120]
     frames = capture['capture_frames']

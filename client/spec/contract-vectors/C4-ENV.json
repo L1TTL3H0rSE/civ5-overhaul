@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "family": "C4-ENV",
+  "profile": "C4c M2-P2 isolated supplied inputs; ANALYST; no native execution or pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-ENV.same-table",
+      "rules": [
+        "C4-ENV-01",
+        "C4-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GAMECORE-ENV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "contexts": [
+          "A",
+          "B"
+        ],
+        "cached_table": "M",
+        "operations_description": [
+          "expose A",
+          "expose B"
+        ]
+      },
+      "expected": {
+        "rawequal_mapmoddata": true
+      }
+    },
+    {
+      "id": "C4-ENV.field-visible",
+      "rules": [
+        "C4-ENV-01",
+        "C4-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GAMECORE-ENV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "contexts": [
+          "A",
+          "B"
+        ],
+        "cached_table": "M",
+        "operations_description": [
+          "expose A",
+          "expose B",
+          "A.MapModData.guard=7"
+        ]
+      },
+      "expected": {
+        "B_guard": 7
+      }
+    },
+    {
+      "id": "C4-ENV.nested-identity",
+      "rules": [
+        "C4-ENV-01",
+        "C4-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GAMECORE-ENV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "contexts": [
+          "A",
+          "B"
+        ],
+        "cached_table": "M",
+        "operations_description": [
+          "M.UI_bc1=table E",
+          "expose A",
+          "expose B"
+        ]
+      },
+      "expected": {
+        "rawequal_ui_bc1": true
+      }
+    },
+    {
+      "id": "C4-ENV.local-rebind",
+      "rules": [
+        "C4-ENV-01",
+        "C4-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GAMECORE-ENV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "contexts": [
+          "A",
+          "B"
+        ],
+        "cached_table": "M",
+        "operations_description": [
+          "expose A",
+          "expose B",
+          "A.MapModData=table X"
+        ]
+      },
+      "expected": {
+        "A_table": "X",
+        "B_table": "M",
+        "cached_table": "M"
+      }
+    },
+    {
+      "id": "C4-ENV.clear-field",
+      "rules": [
+        "C4-ENV-01",
+        "C4-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GAMECORE-ENV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "contexts": [
+          "A",
+          "B"
+        ],
+        "cached_table": "M",
+        "operations_description": [
+          "M.guard=7",
+          "expose A",
+          "expose B",
+          "A.MapModData.guard=nil"
+        ]
+      },
+      "expected": {
+        "B_guard": null
+      }
+    },
+    {
+      "id": "C4-ENV.later-context",
+      "rules": [
+        "C4-ENV-01",
+        "C4-ENV-02"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-GAMECORE-ENV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "contexts": [
+          "A",
+          "B",
+          "C"
+        ],
+        "cached_table": "M",
+        "operations_description": [
+          "expose A",
+          "expose B",
+          "A.MapModData.guard=9",
+          "expose C"
+        ]
+      },
+      "expected": {
+        "C_table": "M",
+        "C_guard": 9
+      }
+    }
+  ]
+}

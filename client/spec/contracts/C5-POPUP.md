@@ -1,0 +1,17 @@
+# C5-POPUP — turn choices and shown/processed lifecycle
+
+ANALYST C5a; provider family. Additive to C2/C4; reuse their framework and M2 load contract.
+Evidence aliases CP/EUI/vp and all source hashes are defined in `../c5a-provenance.md`.
+CL3 references denote committed open source at the stated provisional commit, not original executable behavior.
+BINARY rules are behavioral statements for the named area only; no native schedule is inferred.
+UNKNOWN rows require the named Astra/engine measurement proposal in `../c5a-unresolved.md`.
+Vectors are synthetic contract expectations; schema validation does not execute Lua, client or core.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C5-POPUP-01 | BINARY | UI-C5-POPUP | SerialEventGameMessagePopup and SerialEventGameMessagePopupShown push one table with 13 fields: Type and Priority integers; Text and Choice1/Choice2/Choice3 strings; Option1/Option2 booleans; Data1..Data5 integers. Missing native array elements for the first two options become false and for the first five data elements become 0. Do not trim fields just because a consumer reads only Data1..3. This is the delivery payload, not a proven CvPopupInfo producer conversion. |
+| C5-POPUP-02 | CORPUS | EUI TechTree.lua:649-706 | TechTree filters relevant popup types, emits PopupShown while handling the popup before QueuePopup, then queues at InGameUtmost and increments semaphore when opening. Close with active popup type calls PopupProcessed.CallImmediate(type,0), clears popup type, decrements semaphore, then DequeuePopup. Shown is not universally emitted only by a show handler. |
+| C5-POPUP-03 | CORPUS | CP ChoosePantheonPopup.lua:169-209 | Pantheon Yes sends active player and selected belief then closes; cancellation does not send a belief. The show/hide handler returns when isInit. On show it increments semaphore, emits Shown, refreshes and hides unit/info panels. On hide it restores panels, emits Processed.CallImmediate(type,0) if popup info exists and decrements semaphore. Active-player or selection change closes it. |
+| C5-POPUP-04 | CORPUS | CP EventChoicePopup.lua:179,256-259; CP EventChoicePopupCity.lua:184,270-273; EUI SocialPolicyPopup.lua:1081,1149,1212-1215 | Player event, city event and policy choices are distinct source paths. Their shown/processed emissions come from the Lua lifecycle, not the CL3 AddPopup capture. Do not synthesize an additional pair for a popup already handled by original scripts. A popup close alone is not a gameplay choice. |
+| C5-POPUP-05 | CORPUS | CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/events.h:popup; CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/gen_stubs.py:event_value | CL3 captures two AddPopup overloads: one has CvPopupInfo fields iData1..3,iFlags,bOption1/2,eButtonPopupType,szText; the other has popup type and extended integer/boolean arrays with sizes. Neither record is already the 13-field Lua table. C2-POPUP queue priority, modal focus, input and context lifecycle remain inherited. |
+| C5-POPUP-06 | UNKNOWN | MEASURE-C5-Q09 | Resolve CvPopupInfo/extended-array to Lua Type/Data1..5/Priority/Choice1..3 population, modal nesting, original priority choice and exact shown/processed queue order. Capture production, tech, event and diplomacy prompts including cancellation, active-player switch and repeated delivery. Do not guess Priority=iFlags or lose array payloads. |

@@ -1,0 +1,713 @@
+{
+  "schema": 1,
+  "family": "C4-GLYPHS",
+  "profile": "C4c M2-P2 isolated supplied inputs; ANALYST; no native execution or pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-GLYPHS.style-match",
+      "rules": [
+        "C4-GLYPHS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FONT-STYLE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "named_style_lookup",
+        "style_names": [
+          "",
+          "Base",
+          "Shadow"
+        ],
+        "requested": "Base"
+      },
+      "expected": {
+        "style_index": 1,
+        "missing_style_exception": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.style-missing",
+      "rules": [
+        "C4-GLYPHS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FONT-STYLE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "named_style_lookup",
+        "style_names": [
+          "",
+          "Shadow"
+        ],
+        "requested": "Base"
+      },
+      "expected": {
+        "style_index": 0,
+        "missing_style_exception": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.style-case",
+      "rules": [
+        "C4-GLYPHS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FONT-STYLE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "named_style_lookup",
+        "style_names": [
+          "",
+          "Base"
+        ],
+        "requested": "base"
+      },
+      "expected": {
+        "style_index": 0,
+        "missing_style_exception": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.style-empty",
+      "rules": [
+        "C4-GLYPHS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FONT-STYLE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "named_style_lookup",
+        "style_names": [
+          "",
+          "Base"
+        ],
+        "requested": ""
+      },
+      "expected": {
+        "style_index": 0,
+        "missing_style_exception": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.style-first-match",
+      "rules": [
+        "C4-GLYPHS-01"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-FONT-STYLE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "named_style_lookup",
+        "style_names": [
+          "Base",
+          "Base"
+        ],
+        "requested": "Base"
+      },
+      "expected": {
+        "style_index": 0,
+        "missing_style_exception": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-golden-age",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          0,
+          -4,
+          22,
+          22
+        ],
+        "next_pen_x": 22,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-font20",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 15,
+        "icon_baseline": 6,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          0,
+          -1,
+          22,
+          22
+        ],
+        "next_pen_x": 22,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 15,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-after-text",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          36,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          36,
+          -4,
+          22,
+          22
+        ],
+        "next_pen_x": 58,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-second-line",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          0,
+          21
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          0,
+          17,
+          22,
+          22
+        ],
+        "next_pen_x": 22,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-negative-bearing",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          10,
+          0
+        ],
+        "glyph": {
+          "a": -2,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          8,
+          -4,
+          22,
+          22
+        ],
+        "next_pen_x": 30,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-spacing",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 2
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          -2,
+          -6,
+          26,
+          26
+        ],
+        "next_pen_x": 22,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-short-icon",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 0,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "width": 12,
+          "height": 12,
+          "originy": 10,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          0,
+          2,
+          12,
+          12
+        ],
+        "next_pen_x": 12,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-tall-icon",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 32,
+          "c": 0,
+          "width": 32,
+          "height": 32,
+          "originy": 30,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          0,
+          -12,
+          32,
+          32
+        ],
+        "next_pen_x": 32,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-ascent-adjust",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": -2,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "width": 22,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          0,
+          -12,
+          22,
+          22
+        ],
+        "next_pen_x": 22,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    },
+    {
+      "id": "C4-GLYPHS.icon-ink-not-advance",
+      "rules": [
+        "C4-GLYPHS-02",
+        "C4-GLYPHS-03",
+        "C4-GLYPHS-04"
+      ],
+      "provenance": "BINARY",
+      "confidence": "high",
+      "evidence": [
+        "UI-C4C-INLINE-GLYPHS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "case": "icon_at_supplied_line_pen",
+        "main_baseline": 12,
+        "icon_baseline": 6,
+        "pen": [
+          0,
+          0
+        ],
+        "glyph": {
+          "a": 1,
+          "b": 23,
+          "c": 0,
+          "width": 18,
+          "height": 22,
+          "originy": 22,
+          "spacing": 0
+        },
+        "icon_styles": [
+          ""
+        ],
+        "main_style": "Base"
+      },
+      "expected": {
+        "padded_quad": [
+          1,
+          -4,
+          18,
+          22
+        ],
+        "next_pen_x": 24,
+        "required_icon_style_lookup": false,
+        "main_height_basis": 12,
+        "final_pixels_asserted": false
+      }
+    }
+  ]
+}

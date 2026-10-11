@@ -14,3 +14,10 @@ ownership, not replacement implementations of gamecore Lua methods.
 | C4-CORE-07 | DATA | repo/stand/evidence/cl1-entries-cpp.json and cl1-surface.json | Keep all 340 historical client-only C++ entries and their measured counts. Their set difference and load-plus-AI interval do not prove 340 HUD requirements; shared/headless-seen calls may also be necessary. Per-screen ownership stays UNKNOWN unless independently established. |
 | C4-CORE-08 | UNKNOWN | MEASURE-C4A-CORE | Determine the exact executed load/first-frame binding set, runtime receiver identity, failed lookups, callback attribution and compile-time feature exposure. The 4,464 receiver-gap sites include possible control/Lua false positives, not a list of missing core implementations. |
 | C4-CORE-09 | UNKNOWN | MEASURE-C4A-CORE; CL2 handoff | Validate the actual in-process x64 build's environment registration, wrapper lifetime, event callbacks and userdata pushes against the declared source/data/save profile. CL1 x86 evidence and public registration names do not establish x64 ABI or execution parity. No engine was run in C4a. |
+
+
+## C4c addendum
+
+C4-PROVIDERS and C4-ENV specify only EXE-visible query/guard semantics. C4d depends on CL4-SCRATCH-DEAL, CL4-SELECTION, CL4-MINIMAP, CL4-NOTIFICATIONS and CL4-LUA-FRAMEWORK as named in c4d-handoff.md. These labels are requirements, not a newly invented core ABI. RegisterScriptData does not substitute for InitLuaFramework, and historical failures are not emissions to replay.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

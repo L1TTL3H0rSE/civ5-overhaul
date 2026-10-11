@@ -1,0 +1,2377 @@
+{
+  "schema": 1,
+  "family": "C6-CAMERA",
+  "profile": "C6c static analytical examples; native/implementation NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-CAMERA.declared-01",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14669,
+          16448
+        ],
+        "screen_center": [
+          1917.0,
+          1060.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-02",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          65,
+          34
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14558,
+          16256
+        ],
+        "screen_center": [
+          1806.0,
+          868.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-03",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          66,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14891,
+          16448
+        ],
+        "screen_center": [
+          2139.0,
+          1060.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-04",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          64,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14447,
+          16448
+        ],
+        "screen_center": [
+          1695.0,
+          1060.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-05",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          65,
+          32
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14558,
+          16640
+        ],
+        "screen_center": [
+          1806.0,
+          1252.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-06",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          60,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          13559,
+          16448
+        ],
+        "screen_center": [
+          807.0,
+          1060.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-07",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          70,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          15779,
+          16448
+        ],
+        "screen_center": [
+          3027.0,
+          1060.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-08",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          65,
+          30
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14558,
+          17024
+        ],
+        "screen_center": [
+          1806.0,
+          1636.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-09",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          65,
+          36
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          14558,
+          15872
+        ],
+        "screen_center": [
+          1806.0,
+          484.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.declared-10",
+      "rules": [
+        "C6-CAMERA-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6b evidence camera declaration",
+        "C6c declared test profile"
+      ],
+      "assets": [
+        "repository/stand/evidence/c6b-strategic-view.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "declared",
+        "profile": "C6c-declared-C6b-camera-v1",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "phase_u": 0
+      },
+      "expected": {
+        "art_center": [
+          128,
+          22784
+        ],
+        "screen_center": [
+          -12624.0,
+          7396.0
+        ],
+        "native_restored": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.projection-01",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          128,
+          22795.25
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "renderer_viewport": [
+          3834,
+          2120
+        ]
+      },
+      "expected": {
+        "screen": [
+          -12624.0,
+          7407.25
+        ],
+        "inverse_art": [
+          128.0,
+          22795.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-02",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          128,
+          22603.25
+        ],
+        "pan": [
+          100,
+          200
+        ],
+        "zoom": 0.5,
+        "renderer_viewport": [
+          1920,
+          1080
+        ]
+      },
+      "expected": {
+        "screen": [
+          974.0,
+          11741.625
+        ],
+        "inverse_art": [
+          128.0,
+          22603.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-03",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          350,
+          22411.25
+        ],
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 0.75,
+        "renderer_viewport": [
+          800,
+          600
+        ]
+      },
+      "expected": {
+        "screen": [
+          662.5,
+          17108.4375
+        ],
+        "inverse_art": [
+          350.0,
+          22411.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-04",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1280,
+          720
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          36758,
+          331.25
+        ],
+        "pan": [
+          -100,
+          40
+        ],
+        "zoom": 2,
+        "renderer_viewport": [
+          1280,
+          720
+        ]
+      },
+      "expected": {
+        "screen": [
+          74356.0,
+          942.5
+        ],
+        "inverse_art": [
+          36758.0,
+          331.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-05",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          14558,
+          16459.25
+        ],
+        "pan": [
+          128,
+          320
+        ],
+        "zoom": 0.125,
+        "renderer_viewport": [
+          100,
+          100
+        ]
+      },
+      "expected": {
+        "screen": [
+          1853.75,
+          2067.40625
+        ],
+        "inverse_art": [
+          14558.0,
+          16459.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-06",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          14558,
+          16267.25
+        ],
+        "pan": [
+          36980,
+          16448
+        ],
+        "zoom": 1,
+        "renderer_viewport": [
+          3834,
+          2120
+        ]
+      },
+      "expected": {
+        "screen": [
+          -20505.0,
+          879.25
+        ],
+        "inverse_art": [
+          14558.0,
+          16267.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-07",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          640,
+          480
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          14780,
+          16459.25
+        ],
+        "pan": [
+          3000,
+          -500
+        ],
+        "zoom": 0.25,
+        "renderer_viewport": [
+          640,
+          480
+        ]
+      },
+      "expected": {
+        "screen": [
+          3265.0,
+          4479.8125
+        ],
+        "inverse_art": [
+          14780.0,
+          16459.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-08",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          256,
+          256
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          128,
+          331.25
+        ],
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1,
+        "renderer_viewport": [
+          256,
+          256
+        ]
+      },
+      "expected": {
+        "screen": [
+          256.0,
+          459.25
+        ],
+        "inverse_art": [
+          128.0,
+          331.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-09",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3440,
+          1440
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          794,
+          331.25
+        ],
+        "pan": [
+          16000,
+          15000
+        ],
+        "zoom": 0.8,
+        "renderer_viewport": [
+          3440,
+          1440
+        ]
+      },
+      "expected": {
+        "screen": [
+          -10444.800000000001,
+          -11015.0
+        ],
+        "inverse_art": [
+          794.0,
+          331.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.projection-10",
+      "rules": [
+        "C6-CAMERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6-SCREEN-MAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1200
+        ],
+        "scale": 1,
+        "group": "projection",
+        "art": [
+          572,
+          331.25
+        ],
+        "pan": [
+          222,
+          192
+        ],
+        "zoom": 1.5,
+        "renderer_viewport": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "screen": [
+          1485.0,
+          808.875
+        ],
+        "inverse_art": [
+          572.0,
+          331.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-01",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          0,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          0,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-02",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          36852,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          36852,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-03",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          -36852,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          0,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-04",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          73704,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          36852,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-05",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          -73704,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          0,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-06",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          -1,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          36851,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-07",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 166,
+        "pan": [
+          36853,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 36852,
+        "normalized_pan": [
+          1,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-08",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 1,
+        "pan": [
+          222,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 222,
+        "normalized_pan": [
+          222,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-09",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 1,
+        "pan": [
+          -0.5,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 222,
+        "normalized_pan": [
+          221.5,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.wrap-10",
+      "rules": [
+        "C6-CAMERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "wrap",
+        "map_width": 4,
+        "pan": [
+          9999.25,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "expected": {
+        "period": 888,
+        "normalized_pan": [
+          231.25,
+          17.5
+        ],
+        "zoom": 0.75
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-01",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -968.0,
+          6152.0
+        ],
+        "world1": [
+          -884.75,
+          6104.0
+        ],
+        "query_art": [
+          14669,
+          16448
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          0.25,
+          0.25
+        ],
+        "offset": [
+          -1000,
+          456
+        ],
+        "query_world": [
+          2667.25,
+          4568.0
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-02",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -813.0,
+          -8128.0
+        ],
+        "world1": [
+          -646.5,
+          -8056.0
+        ],
+        "query_art": [
+          14670,
+          16447
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          0.5,
+          -0.375
+        ],
+        "offset": [
+          -877,
+          416
+        ],
+        "query_world": [
+          6458.0,
+          -5751.625
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-03",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -658.0,
+          11768.0
+        ],
+        "world1": [
+          -408.25,
+          11672.0
+        ],
+        "query_art": [
+          14671,
+          16446
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          0.75,
+          0.5
+        ],
+        "offset": [
+          -754,
+          376
+        ],
+        "query_world": [
+          10249.25,
+          8599.0
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-04",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -503.0,
+          -13904.0
+        ],
+        "world1": [
+          -170.0,
+          -13784.0
+        ],
+        "query_art": [
+          14672,
+          16445
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          1.0,
+          -0.625
+        ],
+        "offset": [
+          -631,
+          336
+        ],
+        "query_world": [
+          14041.0,
+          -9942.125
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-05",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -348.0,
+          17384.0
+        ],
+        "world1": [
+          68.25,
+          17240.0
+        ],
+        "query_art": [
+          14673,
+          16444
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          1.25,
+          0.75
+        ],
+        "offset": [
+          -508,
+          296
+        ],
+        "query_world": [
+          17833.25,
+          12629.0
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-06",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -193.0,
+          -19680.0
+        ],
+        "world1": [
+          306.5,
+          -19512.0
+        ],
+        "query_art": [
+          14674,
+          16443
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          1.5,
+          -0.875
+        ],
+        "offset": [
+          -385,
+          256
+        ],
+        "query_world": [
+          21626.0,
+          -14131.625
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-07",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          -38.0,
+          23000.0
+        ],
+        "world1": [
+          544.75,
+          22808.0
+        ],
+        "query_art": [
+          14675,
+          16442
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          1.75,
+          1.0
+        ],
+        "offset": [
+          -262,
+          216
+        ],
+        "query_world": [
+          25419.25,
+          16658.0
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-08",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          117.0,
+          -25456.0
+        ],
+        "world1": [
+          783.0,
+          -25240.0
+        ],
+        "query_art": [
+          14676,
+          16441
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          2.0,
+          -1.125
+        ],
+        "offset": [
+          -139,
+          176
+        ],
+        "query_world": [
+          29213.0,
+          -18320.125
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-09",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          272.0,
+          28616.0
+        ],
+        "world1": [
+          1021.25,
+          28376.0
+        ],
+        "query_art": [
+          14677,
+          16440
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          2.25,
+          1.25
+        ],
+        "offset": [
+          -16,
+          136
+        ],
+        "query_world": [
+          33007.25,
+          20686.0
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.calibration-10",
+      "rules": [
+        "C6-CAMERA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-WORLD-CALIBRATION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "calibration",
+        "art0": [
+          128,
+          22784
+        ],
+        "art1": [
+          461,
+          22592
+        ],
+        "world0": [
+          427.0,
+          -31232.0
+        ],
+        "world1": [
+          1259.5,
+          -30968.0
+        ],
+        "query_art": [
+          14678,
+          16439
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "scale": [
+          2.5,
+          -1.375
+        ],
+        "offset": [
+          107,
+          96
+        ],
+        "query_world": [
+          36802.0,
+          -22507.625
+        ],
+        "native_p2_values": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-01",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          0,
+          0
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          0,
+          0
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-02",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          64,
+          0
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          1,
+          0
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-03",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          32,
+          55.424
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          0,
+          1
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-04",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          96,
+          55.424
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          1,
+          1
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-05",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          -32,
+          -55.424
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          -1,
+          -1
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-06",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          32,
+          0
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          1,
+          0
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-07",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          31.999,
+          0
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          0,
+          0
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-08",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          0,
+          27.712
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          0,
+          1
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-09",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          0,
+          -27.712
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          0,
+          0
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    },
+    {
+      "id": "C6-CAMERA.cp-grid-10",
+      "rules": [
+        "C6-CAMERA-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP CameraView.lua:129-151"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cp-grid",
+        "samples": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            55.424
+          ]
+        ],
+        "world": [
+          1024,
+          -166.272
+        ],
+        "synthetic_samples": true
+      },
+      "expected": {
+        "raw_grid": [
+          16,
+          -3
+        ],
+        "wrapped": false,
+        "clamped": false,
+        "native_pick": false
+      }
+    }
+  ]
+}

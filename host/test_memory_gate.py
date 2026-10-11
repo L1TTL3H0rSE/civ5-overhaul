@@ -23,6 +23,16 @@ class CommitGate(unittest.TestCase):
             self.assertEqual(len(rows), 160)
             self.assertEqual({r['command'] for r in rows}, {str(i) for i in range(160)})
 
+    def test_43_civ_link_requires_eight_gib(self):
+        work = Path(__file__).parent/'work/cl4/tests'
+        work.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=work) as directory:
+            log = Path(directory)/'gate.jsonl'
+            with patch('host.memory_gate.subprocess.run', side_effect=[SimpleNamespace(stdout='8191'), SimpleNamespace(stdout='8192')]), patch('host.memory_gate.time.sleep') as sleep:
+                self.assertEqual(wait('43-civ-link', log, 8192)['free_commit_mb'], 8192)
+                sleep.assert_called_once_with(60)
+            self.assertEqual([r['minimum_mb'] for r in map(json.loads, log.read_text().splitlines())], [8192, 8192])
+
     def test_wait_is_recorded_before_admission(self):
         work = Path(__file__).parent/'work/cl2/tests'
         work.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,40 @@
+#include "ui.h"
+#include <float.h>
+namespace c3 {
+double progressPercent(double value) {
+    require(_finite(value) != 0, "UNKNOWN non-finite progress input");
+    float narrowed = (float)value;
+    return std::max(0., std::min(1., (double)narrowed));
+}
+std::string progressDirection(const std::string &value, const std::string &previous) {
+    if (!value.empty()) {
+        int first = toupper((unsigned char)value[0]);
+        if (first == 'U') return "Up";
+        if (first == 'D') return "Down";
+        if (first == 'L') return "Left";
+    }
+    return previous;
+}
+J progressExtents(const std::string &type, const std::string &direction, Vec size, double percent) {
+    require((type == "Bar" || type == "TextureBar") && (direction == "Up" || direction == "Down" || direction == "Left"),
+            "UNKNOWN progress geometry type/direction");
+    double extent = direction == "Left" ? size.x : size.y;
+    require(extent >= 0 && _finite(extent), "progress extent must be finite and nonnegative");
+    double p = progressPercent(percent);
+    bool unfilled = type == "Bar" && direction != "Down";
+    double rounded = floor((unfilled ? 1-p : p) * extent + .5);
+    double filled = unfilled ? extent-rounded : rounded;
+    J result = J::object(); result["filled_extent"] = filled; result["remaining_extent"] = extent-filled; return result;
+}
+void UI::setPercent(Node *n, double value, bool next) {
+    require(n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter", "SetPercent receiver type");
+    if (next) { n->nextPercent = progressPercent(value); n->nextPercentAssigned = true; }
+    else { n->percent = progressPercent(value); n->percentAssigned = true; }
+    if (n->type != "Meter" && !n->progressDirection.empty() && n->percentAssigned)
+        n->renderObservation["progress_geometry"] = progressExtents(n->type, n->progressDirection, n->size, n->percent);
+}
+std::string textButtonFont(const Xml &xml, const std::string &inherited, bool resolved) {
+    std::string selected = xml.get("Font", inherited);
+    return resolved && !selected.empty() ? selected : "TwCenMT14";
+}
+}

@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "family": "C5-SELECT",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-SELECT.left",
+      "rules": [
+        "C5-SELECT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1544",
+        "vp/Lua/CvLuaGame.cpp:564-568"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "control": "CycleLeft"
+        }
+      },
+      "expected": {
+        "call": "Game.CycleUnits",
+        "args": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "C5-SELECT.right",
+      "rules": [
+        "C5-SELECT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1544",
+        "vp/Lua/CvLuaGame.cpp:564-568"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "control": "CycleRight"
+        }
+      },
+      "expected": {
+        "call": "Game.CycleUnits",
+        "args": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "C5-SELECT.native-default-flags",
+      "rules": [
+        "C5-SELECT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "unit": "core unit userdata",
+          "args_after_unit": []
+        }
+      },
+      "expected": {
+        "forwarded_flags": [
+          false,
+          false,
+          false
+        ],
+        "lua_result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-SELECT.native-explicit-flags",
+      "rules": [
+        "C5-SELECT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "unit": "core unit userdata",
+          "args_after_unit": [
+            true,
+            1,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "forwarded_flags": [
+          true,
+          true,
+          false
+        ],
+        "lua_result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-SELECT.mode-forward",
+      "rules": [
+        "C5-SELECT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-SELECTION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode_integer": 6
+        }
+      },
+      "expected": {
+        "forward_mode_integer": 6,
+        "lua_result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-SELECT.keep-standby",
+      "rules": [
+        "C5-SELECT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:71-78,363-398,607-634"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "auto_cycle": true,
+          "active_turn": true,
+          "selected": {
+            "ready": true,
+            "automated": false,
+            "delayed_death": false
+          }
+        }
+      },
+      "expected": {
+        "selection_changed": false
+      }
+    },
+    {
+      "id": "C5-SELECT.auto-off",
+      "rules": [
+        "C5-SELECT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:71-78,363-398,607-634"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "auto_cycle": false,
+          "active_turn": true
+        }
+      },
+      "expected": {
+        "selection_changed": false
+      }
+    },
+    {
+      "id": "C5-SELECT.iteration-order",
+      "rules": [
+        "C5-SELECT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:71-78,363-398,607-634"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "auto_cycle": true,
+          "active_turn": true,
+          "selected": null,
+          "iteration": [
+            19,
+            4
+          ],
+          "both_standby": true
+        }
+      },
+      "expected": {
+        "selected_id": 19,
+        "sort_ids": false
+      }
+    },
+    {
+      "id": "C5-SELECT.same-head",
+      "rules": [
+        "C5-SELECT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-2018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "unit_refresh": true,
+          "old_id": 19,
+          "new_id": 19
+        }
+      },
+      "expected": {
+        "Lua_origin_UnitSelectionChanged": []
+      }
+    },
+    {
+      "id": "C5-SELECT.new-head",
+      "rules": [
+        "C5-SELECT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-2018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "unit_refresh": true,
+          "active_player": 0,
+          "old_id": 19,
+          "new_id": 4,
+          "new_hex": [
+            7,
+            8
+          ]
+        }
+      },
+      "expected": {
+        "Lua_origin_UnitSelectionChanged": [
+          [
+            0,
+            19,
+            0,
+            0,
+            0,
+            false,
+            false
+          ],
+          [
+            0,
+            4,
+            7,
+            8,
+            0,
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C5-SELECT.deselect-head",
+      "rules": [
+        "C5-SELECT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-2018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "unit_refresh": true,
+          "active_player": 0,
+          "old_id": 19,
+          "new_id": -1
+        }
+      },
+      "expected": {
+        "Lua_origin_UnitSelectionChanged": [
+          [
+            0,
+            19,
+            0,
+            0,
+            0,
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C5-SELECT.activation-prepares-selection",
+      "rules": [
+        "C5-SELECT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvPlayer.cpp:34050-34059",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/host.cpp:UserInterface"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_branch": "active human turn activation",
+        "selection_list_length": 0
+        }
+      },
+      "expected": {
+        "ordered_source_subsequence": [
+          "rebuild unit-cycle order",
+          "request cycle counter",
+          "selection-camera dirty",
+          "PublishActivePlayerTurnStart"
+        ],
+        "Lua_delivery_schedule_inferred": false
+      }
+    }
+  ]
+}

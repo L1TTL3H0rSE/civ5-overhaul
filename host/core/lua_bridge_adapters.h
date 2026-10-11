@@ -1,0 +1,128 @@
+#pragma once
+#include "lua_bridge_notifications.h"
+
+// Only the opt-in client bridge extends the executable's existing adapters.
+struct Cl4UserInterface : UserInterface {
+    bool scratchPublished;
+    bool clientUiEnabled, focused, focusedWidget, popupUp, cityScreenUp, alt, shift, ctrl, explicitPlot;
+    int selectedCityPlayer, selectedCity, plotX, plotY, modeValue;
+    cl3events::Queue* callbacks;
+    std::map<std::pair<int, int>, Cl4Notification> notifications;
+    unsigned notificationUpdates;
+    Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
+        popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
+        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0) {}
+    ~Cl4UserInterface() { delete callbacks; }
+
+    void enableCallbacks() {
+        if (callbacks) return;
+        callbacks = new cl3events::Queue;
+        // Preserve undrained load callbacks without allocating a second stream for old callers.
+        try {
+            const std::deque<std::string>& records = cl3events::queue->records;
+            for (std::deque<std::string>::const_iterator it = records.begin(); it != records.end(); ++it) {
+                size_t comma = it->find(',');
+                std::string body = it->substr(comma + 1, it->size() - comma - 2);
+                if (body.find("\"kind\":\"ui\",") == 0 || body.find("\"kind\":\"engine\",") == 0)
+                    callbacks->push(body);
+            }
+        } catch (...) { delete callbacks; callbacks = NULL; throw; }
+        cl3events::install(cl3events::queue, callbacks);
+    }
+
+    void publishScratchDeal() {
+        if (scratchDeal == UINT_MAX) {
+            CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+            CvInterfacePtr<ICvGameDeals1> deals(game->GetGameDeals());
+            scratchDeal = deals->CreateDeal();
+        }
+        scratchPublished = true;
+    }
+    void releaseScratchDeal() {
+        // EUI caches this native object across turns; retain its allocation until core teardown.
+        if (!scratchPublished) UserInterface::releaseScratchDeal();
+    }
+    ICvUnit1* GetHeadSelectedUnit() override {
+        if (!clientUiEnabled) return UserInterface::GetHeadSelectedUnit();
+        if (selectedUnit < 0) return NULL;
+        CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)selectedPlayer));
+        ICvUnit1* unit = player->GetUnit(selectedUnit);
+        if (!unit) selectedPlayer = selectedUnit = -1;
+        return unit;
+    }
+    void selectUnit(ICvUnit1* unit, bool clear, bool toggle, bool sound) override {
+        UserInterface::selectUnit(unit, clear, toggle, sound);
+        if (g.status != "fail") { selectedCityPlayer = selectedCity = -1; explicitPlot = false; }
+    }
+    ICvCity1* getHeadSelectedCity() override {
+        if (!clientUiEnabled) return UserInterface::getHeadSelectedCity();
+        if (selectedCity < 0) return NULL;
+        CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)selectedCityPlayer));
+        ICvCity1* city = player->GetCity(selectedCity);
+        if (!city) selectedCityPlayer = selectedCity = -1;
+        return city;
+    }
+    bool isCitySelected(ICvCity1* city) override {
+        if (!clientUiEnabled) return UserInterface::isCitySelected(city);
+        return city && city->GetOwner() == selectedCityPlayer && city->GetID() == selectedCity;
+    }
+    bool isCitySelection() override {
+        if (!clientUiEnabled) return UserInterface::isCitySelection();
+        CvInterfacePtr<ICvCity1> city(getHeadSelectedCity());
+        return city.get() != NULL;
+    }
+    void clearSelectedCities() override {
+        if (!clientUiEnabled) { UserInterface::clearSelectedCities(); return; }
+        selectedCityPlayer = selectedCity = -1;
+    }
+    void selectCity(ICvCity1* city, bool testProduction) override {
+        if (!clientUiEnabled) { UserInterface::selectCity(city, testProduction); return; }
+        if (testProduction) { engineUnsupported("CL4.selectCity.production_requires_player_v1"); return; }
+        if (!city || city->GetOwner() != CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer()) {
+            engineUnsupported("CL4.selectCity.requires_owned_city"); return;
+        }
+        ClearSelectionList(); selectedCityPlayer = city->GetOwner(); selectedCity = city->GetID(); explicitPlot = false;
+        cl3events::Event event("ui", "ui.selectCity");
+        event.arg("city", "ICvCity1*", cl3events::city(city));
+        event.arg("testProduction", "bool", "false"); event.emit();
+    }
+    ICvPlot1* getSelectionPlot() override {
+        if (!clientUiEnabled) return UserInterface::getSelectionPlot();
+        if (explicitPlot) {
+            if (plotX < 0) return NULL;
+            CvInterfacePtr<ICvMap1> map(ctx->GetMap()); return map->GetPlot(plotX, plotY);
+        }
+        if (selectedUnit >= 0) return UserInterface::getSelectionPlot();
+        CvInterfacePtr<ICvCity1> city(getHeadSelectedCity());
+        if (!city) return NULL;
+        CvInterfacePtr<ICvMap1> map(ctx->GetMap()); return map->GetPlot(city->GetX(), city->GetY());
+    }
+    bool isFocused() override { return clientUiEnabled ? focused : UserInterface::isFocused(); }
+    bool isFocusedWidget() override { return clientUiEnabled ? focusedWidget : UserInterface::isFocusedWidget(); }
+    bool isPopupUp() override { return clientUiEnabled ? popupUp : UserInterface::isPopupUp(); }
+    bool isCityScreenUp() override { return clientUiEnabled ? cityScreenUp : UserInterface::isCityScreenUp(); }
+    int GetInterfaceModeValue() override { return clientUiEnabled ? modeValue : UserInterface::GetInterfaceModeValue(); }
+    bool CanDoInterfaceMode(InterfaceModeTypes value, bool testVisible) override {
+        if (!clientUiEnabled) return UserInterface::CanDoInterfaceMode(value, testVisible);
+        if (value < 0 || value >= NUM_INTERFACEMODE_TYPES || isCitySelection()) return false;
+        CvInterfacePtr<ICvUnit1> unit(GetHeadSelectedUnit());
+        return unit && !unit->IsDelayedDeathExported() && unit->CanDoInterfaceMode(value, testVisible);
+    }
+    void ToggleStrategicView() override {
+        if (!clientUiEnabled) { UserInterface::ToggleStrategicView(); return; }
+        // Native canDoControl also emits this request; only the client owns the renderer state.
+        cl3events::Event("ui", "ui.ToggleStrategicView").emit();
+    }
+    void AddNotification(int id, NotificationTypes type, const char* text, const char* summary, int data, int extra, PlayerTypes player, int x, int y) override {
+        Cl4Notification value(id, type, text, summary, data, extra, player, x, y);
+        std::pair<int, int> key(player, id);
+        notifications.erase(key); notifications.insert(std::make_pair(key, value));
+        UserInterface::AddNotification(id, type, text, summary, data, extra, player, x, y);
+    }
+    void RemoveNotification(int id, PlayerTypes player) override {
+        notifications.erase(std::make_pair((int)player, id));
+        UserInterface::RemoveNotification(id, player);
+    }
+};

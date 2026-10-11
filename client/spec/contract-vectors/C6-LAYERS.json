@@ -1,0 +1,1591 @@
+{
+  "schema": 1,
+  "family": "C6-LAYERS",
+  "profile": "C6 strategic-view first pass; explicit synthetic stimuli; P2 is separately declared in sv-contract.md",
+  "vectors": [
+    {
+      "id": "C6-LAYERS.icons-1",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          1
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": true,
+          "resources": true,
+          "improvements": true,
+          "split": true
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-2",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          2
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": false,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-3",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          3
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-4",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          4
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": false,
+          "resources": true,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-5",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          5
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": false,
+          "resources": false,
+          "improvements": true,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-0",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          0
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-6",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          6
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons--1",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [
+          -1
+        ],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.icons-bad-arity",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ICON-MODE"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewIconSetting",
+        "args": [],
+        "old_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": [],
+        "diagnostic": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.features-false",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-FEATURE-FOG"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "StrategicViewShowFeatures",
+        "args": [
+          false
+        ],
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "ordinary_features": false,
+        "natural_wonders": false,
+        "relief": false,
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.features-nil",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-FEATURE-FOG"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "StrategicViewShowFeatures",
+        "args": [
+          null
+        ],
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "ordinary_features": false,
+        "natural_wonders": false,
+        "relief": false,
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.features-zero",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-FEATURE-FOG"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "StrategicViewShowFeatures",
+        "args": [
+          0
+        ],
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "ordinary_features": true,
+        "natural_wonders": true,
+        "relief": true,
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.features-empty-string",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-FEATURE-FOG"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "StrategicViewShowFeatures",
+        "args": [
+          ""
+        ],
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "ordinary_features": true,
+        "natural_wonders": true,
+        "relief": true,
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.features-true",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-FEATURE-FOG"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "StrategicViewShowFeatures",
+        "args": [
+          true
+        ],
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        }
+      },
+      "expected": {
+        "ordinary_features": true,
+        "natural_wonders": true,
+        "relief": true,
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.fog-independent",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-FEATURE-FOG"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "StrategicViewShowFogOfWar",
+        "args": [
+          false
+        ],
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "features": true
+      },
+      "expected": {
+        "fog_drawing": false,
+        "icon_flags": {
+          "units": true,
+          "resources": false,
+          "improvements": false,
+          "split": false
+        },
+        "features": true,
+        "results": [],
+        "changes_team_knowledge": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.overlay-1",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-OVERLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewOverlay",
+        "args": [
+          1
+        ],
+        "previous": 4
+      },
+      "expected": {
+        "selected_index": 1,
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.overlay-9",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-OVERLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewOverlay",
+        "args": [
+          9
+        ],
+        "previous": 4
+      },
+      "expected": {
+        "selected_index": 9,
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.overlay-0",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-OVERLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewOverlay",
+        "args": [
+          0
+        ],
+        "previous": 4
+      },
+      "expected": {
+        "selected_index": 4,
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.overlay-10",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-OVERLAY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "SetStrategicViewOverlay",
+        "args": [
+          10
+        ],
+        "previous": 4
+      },
+      "expected": {
+        "selected_index": 4,
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.relative-enqueue-order",
+      "rules": [
+        "C6-LAYERS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-LAYER-DISPATCH"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "enabled_nonempty": [
+          "city-labels",
+          "resource",
+          "river",
+          "terrain",
+          "units",
+          "selection"
+        ]
+      },
+      "expected": {
+        "subsequence": [
+          "terrain",
+          "river",
+          "resource",
+          "selection",
+          "units",
+          "city-labels"
+        ],
+        "additional_stages_permitted": true,
+        "gpu_order_claimed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.resource-ALL-2-43",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RESOURCE-PLACEMENT"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "icon_mode": "ALL",
+        "resource_cache_index": 2,
+        "resource_texture_count": 43,
+        "plot_origin": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "primitive_rect": [
+          128,
+          64,
+          128,
+          128
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.resource-RESOURCES-2-43",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RESOURCE-PLACEMENT"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "icon_mode": "RESOURCES",
+        "resource_cache_index": 2,
+        "resource_texture_count": 43,
+        "plot_origin": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "primitive_rect": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.resource-ALL-43-43",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RESOURCE-PLACEMENT"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "icon_mode": "ALL",
+        "resource_cache_index": 43,
+        "resource_texture_count": 43,
+        "plot_origin": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "primitive_rect": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.resource-RESOURCES-64-70",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RESOURCE-PLACEMENT"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "icon_mode": "RESOURCES",
+        "resource_cache_index": 64,
+        "resource_texture_count": 70,
+        "plot_origin": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "primitive_rect": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.resource-RESOURCES-63-70",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RESOURCE-PLACEMENT"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "icon_mode": "RESOURCES",
+        "resource_cache_index": 63,
+        "resource_texture_count": 70,
+        "plot_origin": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "primitive_rect": [
+          0,
+          0,
+          256,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-LAYERS.containers-False-False",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitFlagManager.lua:1126-1133",
+        "EUI CityBannerManager.lua:1675-1680"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": false,
+        "show_city_banners": false
+      },
+      "expected": {
+        "ordinary_flags_hidden": false,
+        "garrison_hidden": false,
+        "city_banners_hidden": false,
+        "strike_buttons_hidden": true
+      }
+    },
+    {
+      "id": "C6-LAYERS.containers-False-True",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitFlagManager.lua:1126-1133",
+        "EUI CityBannerManager.lua:1675-1680"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": false,
+        "show_city_banners": true
+      },
+      "expected": {
+        "ordinary_flags_hidden": false,
+        "garrison_hidden": false,
+        "city_banners_hidden": false,
+        "strike_buttons_hidden": true
+      }
+    },
+    {
+      "id": "C6-LAYERS.containers-True-False",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitFlagManager.lua:1126-1133",
+        "EUI CityBannerManager.lua:1675-1680"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": true,
+        "show_city_banners": false
+      },
+      "expected": {
+        "ordinary_flags_hidden": true,
+        "garrison_hidden": true,
+        "city_banners_hidden": true,
+        "strike_buttons_hidden": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.containers-True-True",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitFlagManager.lua:1126-1133",
+        "EUI CityBannerManager.lua:1675-1680"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": true,
+        "show_city_banners": true
+      },
+      "expected": {
+        "ordinary_flags_hidden": true,
+        "garrison_hidden": false,
+        "city_banners_hidden": false,
+        "strike_buttons_hidden": true
+      }
+    },
+    {
+      "id": "C6-LAYERS.city-mode-selection",
+      "rules": [
+        "C6-LAYERS-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI CityBannerManager.lua:1667-1673,998-1010"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "interface_mode": "SELECTION"
+      },
+      "expected": {
+        "banner_button_disabled": false,
+        "banner_tooltip_enabled": true
+      }
+    },
+    {
+      "id": "C6-LAYERS.city-mode-move_to",
+      "rules": [
+        "C6-LAYERS-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI CityBannerManager.lua:1667-1673,998-1010"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "interface_mode": "MOVE_TO"
+      },
+      "expected": {
+        "banner_button_disabled": true,
+        "banner_tooltip_enabled": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.addin-native-reset",
+      "rules": [
+        "C6-LAYERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.lua:176-218,354-385",
+        "C4-MINIMAP-06"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "action": "select-mod-overlay",
+        "previous_overlay_present": true
+      },
+      "expected": {
+        "call_subsequence": [
+          "SetStrategicViewOverlay(1)",
+          "Events.ClearHexHighlights()",
+          "previous-overlay(false)",
+          "new-overlay(true)"
+        ]
+      }
+    },
+    {
+      "id": "C6-LAYERS.yields-work",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1181-1207"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "civilian_yields": true,
+        "can_work": true,
+        "can_found": false,
+        "dont_show_yields": false,
+        "unit_present": true,
+        "unit_plot": [
+          4,
+          5
+        ],
+        "city_screen": false
+      },
+      "expected": {
+        "yield_request": {
+          "kind": "EMPIRE"
+        }
+      }
+    },
+    {
+      "id": "C6-LAYERS.yields-found",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1181-1207"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "civilian_yields": true,
+        "can_work": false,
+        "can_found": true,
+        "dont_show_yields": false,
+        "unit_present": true,
+        "unit_plot": [
+          4,
+          5
+        ],
+        "city_screen": false
+      },
+      "expected": {
+        "yield_request": {
+          "kind": "AREA",
+          "radius": 2,
+          "center": [
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": "C6-LAYERS.yields-dont-show",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1181-1207"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "civilian_yields": true,
+        "can_work": true,
+        "can_found": false,
+        "dont_show_yields": true,
+        "unit_present": true,
+        "unit_plot": [
+          4,
+          5
+        ],
+        "city_screen": false
+      },
+      "expected": {
+        "yield_request": {
+          "kind": "AREA",
+          "radius": 0
+        }
+      }
+    },
+    {
+      "id": "C6-LAYERS.yields-city",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1181-1207"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "civilian_yields": false,
+        "can_work": false,
+        "can_found": false,
+        "dont_show_yields": false,
+        "unit_present": false,
+        "unit_plot": [
+          4,
+          5
+        ],
+        "city_screen": true
+      },
+      "expected": {
+        "yield_request": {
+          "kind": null
+        }
+      }
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-interior",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP New UI/CameraView.lua:94-100,157-177,237-254,335-408"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "addin": "CP CameraView",
+        "map_size": [
+          128,
+          80
+        ],
+        "center_grid": [
+          50,
+          30
+        ],
+        "wrap": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "unique_plot_count": 551,
+        "inclusive_y_range": [
+          21,
+          39
+        ],
+        "raw_inclusive_x_range": [
+          36,
+          64
+        ],
+        "team_revelation_changed": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-corner",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP New UI/CameraView.lua:94-100,157-177,237-254,335-408"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "addin": "CP CameraView",
+        "map_size": [
+          128,
+          80
+        ],
+        "center_grid": [
+          0,
+          0
+        ],
+        "wrap": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "unique_plot_count": 150,
+        "inclusive_y_range": [
+          0,
+          9
+        ],
+        "raw_inclusive_x_range": [
+          -14,
+          14
+        ],
+        "team_revelation_changed": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-wrap-x",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP New UI/CameraView.lua:94-100,157-177,237-254,335-408"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "addin": "CP CameraView",
+        "map_size": [
+          128,
+          80
+        ],
+        "center_grid": [
+          0,
+          0
+        ],
+        "wrap": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "unique_plot_count": 290,
+        "inclusive_y_range": [
+          0,
+          9
+        ],
+        "raw_inclusive_x_range": [
+          -14,
+          14
+        ],
+        "team_revelation_changed": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-small-wrap",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP New UI/CameraView.lua:94-100,157-177,237-254,335-408"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CameraView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "addin": "CP CameraView",
+        "map_size": [
+          10,
+          6
+        ],
+        "center_grid": [
+          0,
+          0
+        ],
+        "wrap": [
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "unique_plot_count": 60,
+        "inclusive_y_range": [
+          0,
+          5
+        ],
+        "raw_inclusive_x_range": [
+          -14,
+          14
+        ],
+        "team_revelation_changed": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-True-False",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base ResourceIconManager.lua:152-178",
+        "CP YieldIconManager.lua:319-352,469-496"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/ResourceIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "base ResourceIconManager",
+        "strategic": true,
+        "saved_resource_hide": false
+      },
+      "expected": {
+        "container_hidden": true
+      }
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-True-True",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base ResourceIconManager.lua:152-178",
+        "CP YieldIconManager.lua:319-352,469-496"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/ResourceIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "base ResourceIconManager",
+        "strategic": true,
+        "saved_resource_hide": true
+      },
+      "expected": {
+        "container_hidden": true
+      }
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-False-False",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base ResourceIconManager.lua:152-178",
+        "CP YieldIconManager.lua:319-352,469-496"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/ResourceIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "base ResourceIconManager",
+        "strategic": false,
+        "saved_resource_hide": false
+      },
+      "expected": {
+        "container_hidden": false
+      }
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-False-True",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base ResourceIconManager.lua:152-178",
+        "CP YieldIconManager.lua:319-352,469-496"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/ResourceIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "base ResourceIconManager",
+        "strategic": false,
+        "saved_resource_hide": true
+      },
+      "expected": {
+        "container_hidden": true
+      }
+    }
+  ]
+}

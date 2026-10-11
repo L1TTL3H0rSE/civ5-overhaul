@@ -1,0 +1,2085 @@
+{
+  "schema": 1,
+  "family": "C6-FOG",
+  "profile": "C6e static analytical expectations; native and C6f NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-FOG.memory-001",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "owner",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": true
+      }
+    },
+    {
+      "id": "C6-FOG.memory-002",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "improvement",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": true
+      }
+    },
+    {
+      "id": "C6-FOG.memory-003",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "route",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": true
+      }
+    },
+    {
+      "id": "C6-FOG.memory-004",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "terrain",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": false
+      }
+    },
+    {
+      "id": "C6-FOG.memory-005",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "feature",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": false
+      }
+    },
+    {
+      "id": "C6-FOG.memory-006",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "river",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": false
+      }
+    },
+    {
+      "id": "C6-FOG.memory-007",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "route_pillage",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": false
+      }
+    },
+    {
+      "id": "C6-FOG.memory-008",
+      "rules": [
+        "C6-FOG-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "memory",
+        "field": "improvement_pillage",
+        "plot_state": "revealed-hidden",
+        "cold_load": true
+      },
+      "expected": {
+        "per_team_remembered": false
+      }
+    },
+    {
+      "id": "C6-FOG.revelation-001",
+      "rules": [
+        "C6-FOG-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "revelation",
+        "revealed": true,
+        "terrain_only": false,
+        "shared_from_team": false,
+        "source_memory_equals_current": false
+      },
+      "expected": {
+        "memory_action": "record-current"
+      }
+    },
+    {
+      "id": "C6-FOG.revelation-002",
+      "rules": [
+        "C6-FOG-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "revelation",
+        "revealed": true,
+        "terrain_only": true,
+        "shared_from_team": false,
+        "source_memory_equals_current": false
+      },
+      "expected": {
+        "memory_action": "unchanged"
+      }
+    },
+    {
+      "id": "C6-FOG.revelation-003",
+      "rules": [
+        "C6-FOG-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "revelation",
+        "revealed": false,
+        "terrain_only": false,
+        "shared_from_team": false,
+        "source_memory_equals_current": false
+      },
+      "expected": {
+        "memory_action": "clear"
+      }
+    },
+    {
+      "id": "C6-FOG.revelation-004",
+      "rules": [
+        "C6-FOG-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "revelation",
+        "revealed": true,
+        "terrain_only": false,
+        "shared_from_team": true,
+        "source_memory_equals_current": true
+      },
+      "expected": {
+        "memory_action": "copy-current-equal-memory"
+      }
+    },
+    {
+      "id": "C6-FOG.revelation-005",
+      "rules": [
+        "C6-FOG-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "revelation",
+        "revealed": true,
+        "terrain_only": false,
+        "shared_from_team": true,
+        "source_memory_equals_current": false
+      },
+      "expected": {
+        "memory_action": "unchanged"
+      }
+    },
+    {
+      "id": "C6-FOG.enum-domains-001",
+      "rules": [
+        "C6-FOG-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enum-domains",
+        "core_enum": "OFF"
+      },
+      "expected": {
+        "core_value": 0,
+        "lua_event_mapping": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6-FOG.enum-domains-002",
+      "rules": [
+        "C6-FOG-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enum-domains",
+        "core_enum": "UNEXPLORED"
+      },
+      "expected": {
+        "core_value": 1,
+        "lua_event_mapping": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6-FOG.enum-domains-003",
+      "rules": [
+        "C6-FOG-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "enum-domains",
+        "core_enum": "NOVIS"
+      },
+      "expected": {
+        "core_value": 2,
+        "lua_event_mapping": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6-FOG.draw-state-001",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 0,
+        "show_fog": false,
+        "grid": false
+      },
+      "expected": {
+        "occlusion": "opaque-black",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-002",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 0,
+        "show_fog": false,
+        "grid": true
+      },
+      "expected": {
+        "occlusion": "opaque-black",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-003",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 0,
+        "show_fog": true,
+        "grid": false
+      },
+      "expected": {
+        "occlusion": "opaque-black",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-004",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 0,
+        "show_fog": true,
+        "grid": true
+      },
+      "expected": {
+        "occlusion": "opaque-black",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-005",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 1,
+        "show_fog": false,
+        "grid": false
+      },
+      "expected": {
+        "occlusion": "none",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-006",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 1,
+        "show_fog": false,
+        "grid": true
+      },
+      "expected": {
+        "occlusion": "none",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-007",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 1,
+        "show_fog": true,
+        "grid": false
+      },
+      "expected": {
+        "occlusion": "black-alpha-0.6",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-008",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 1,
+        "show_fog": true,
+        "grid": true
+      },
+      "expected": {
+        "occlusion": "black-alpha-0.6",
+        "units_retained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-009",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 2,
+        "show_fog": false,
+        "grid": false
+      },
+      "expected": {
+        "occlusion": "none",
+        "units_retained": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-010",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 2,
+        "show_fog": false,
+        "grid": true
+      },
+      "expected": {
+        "occlusion": "none",
+        "units_retained": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-011",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 2,
+        "show_fog": true,
+        "grid": false
+      },
+      "expected": {
+        "occlusion": "none",
+        "units_retained": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.draw-state-012",
+      "rules": [
+        "C6-FOG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-CACHE",
+        "UI-C6E-FOG-DRAW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "draw-state",
+        "native_cache_state": 2,
+        "show_fog": true,
+        "grid": true
+      },
+      "expected": {
+        "occlusion": "none",
+        "units_retained": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-001",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          0,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": false,
+        "branch": "unexplored"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            239,
+            1344.0
+          ],
+          [
+            17,
+            1344.0
+          ],
+          [
+            239,
+            1216.0
+          ],
+          [
+            17,
+            1216.0
+          ],
+          [
+            128.0,
+            1408
+          ],
+          [
+            128.0,
+            1152
+          ]
+        ],
+        "bounds": [
+          17,
+          1152,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-002",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          1,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": true,
+        "branch": "hidden"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            572,
+            1152.0
+          ],
+          [
+            350,
+            1152.0
+          ],
+          [
+            572,
+            1024.0
+          ],
+          [
+            350,
+            1024.0
+          ],
+          [
+            461.0,
+            1216
+          ],
+          [
+            461.0,
+            960
+          ]
+        ],
+        "bounds": [
+          350,
+          960,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-003",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          2,
+          2
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": false,
+        "branch": "unexplored"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            683,
+            960.0
+          ],
+          [
+            461,
+            960.0
+          ],
+          [
+            683,
+            832.0
+          ],
+          [
+            461,
+            832.0
+          ],
+          [
+            572.0,
+            1024
+          ],
+          [
+            572.0,
+            768
+          ]
+        ],
+        "bounds": [
+          461,
+          768,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-004",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          3,
+          3
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": true,
+        "branch": "hidden"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            1016,
+            768.0
+          ],
+          [
+            794,
+            768.0
+          ],
+          [
+            1016,
+            640.0
+          ],
+          [
+            794,
+            640.0
+          ],
+          [
+            905.0,
+            832
+          ],
+          [
+            905.0,
+            576
+          ]
+        ],
+        "bounds": [
+          794,
+          576,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-005",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          0,
+          4
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": false,
+        "branch": "unexplored"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            239,
+            576.0
+          ],
+          [
+            17,
+            576.0
+          ],
+          [
+            239,
+            448.0
+          ],
+          [
+            17,
+            448.0
+          ],
+          [
+            128.0,
+            640
+          ],
+          [
+            128.0,
+            384
+          ]
+        ],
+        "bounds": [
+          17,
+          384,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-006",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          1,
+          5
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": true,
+        "branch": "hidden"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            572,
+            384.0
+          ],
+          [
+            350,
+            384.0
+          ],
+          [
+            572,
+            256.0
+          ],
+          [
+            350,
+            256.0
+          ],
+          [
+            461.0,
+            448
+          ],
+          [
+            461.0,
+            192
+          ]
+        ],
+        "bounds": [
+          350,
+          192,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-007",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          2,
+          0
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": false,
+        "branch": "unexplored"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            683,
+            1344.0
+          ],
+          [
+            461,
+            1344.0
+          ],
+          [
+            683,
+            1216.0
+          ],
+          [
+            461,
+            1216.0
+          ],
+          [
+            572.0,
+            1408
+          ],
+          [
+            572.0,
+            1152
+          ]
+        ],
+        "bounds": [
+          461,
+          1152,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-008",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          3,
+          1
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": true,
+        "branch": "hidden"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            1016,
+            1152.0
+          ],
+          [
+            794,
+            1152.0
+          ],
+          [
+            1016,
+            1024.0
+          ],
+          [
+            794,
+            1024.0
+          ],
+          [
+            905.0,
+            1216
+          ],
+          [
+            905.0,
+            960
+          ]
+        ],
+        "bounds": [
+          794,
+          960,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-009",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          0,
+          2
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": false,
+        "branch": "unexplored"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            239,
+            960.0
+          ],
+          [
+            17,
+            960.0
+          ],
+          [
+            239,
+            832.0
+          ],
+          [
+            17,
+            832.0
+          ],
+          [
+            128.0,
+            1024
+          ],
+          [
+            128.0,
+            768
+          ]
+        ],
+        "bounds": [
+          17,
+          768,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.coverage-010",
+      "rules": [
+        "C6-FOG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-MESH",
+        "UI-C6E-FOG-SHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "coverage",
+        "plot": [
+          1,
+          3
+        ],
+        "map_size": [
+          8,
+          6
+        ],
+        "grid": true,
+        "branch": "hidden"
+      },
+      "expected": {
+        "artwork_vertices": [
+          [
+            572,
+            768.0
+          ],
+          [
+            350,
+            768.0
+          ],
+          [
+            572,
+            640.0
+          ],
+          [
+            350,
+            640.0
+          ],
+          [
+            461.0,
+            832
+          ],
+          [
+            461.0,
+            576
+          ]
+        ],
+        "bounds": [
+          350,
+          576,
+          222,
+          256
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-001",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.0,
+          0.5,
+          1.0,
+          0.25
+        ],
+        "unexplored": false,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.19999998807907104,
+          0.3999999761581421,
+          0.8500000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-002",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.1111111111111111,
+          0.5,
+          0.8888888888888888,
+          0.25
+        ],
+        "unexplored": true,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-003",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.2222222222222222,
+          0.5,
+          0.7777777777777778,
+          0.25
+        ],
+        "unexplored": false,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.08888888359069824,
+          0.19999998807907104,
+          0.31111109256744385,
+          0.8500000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-004",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.3333333333333333,
+          0.5,
+          0.6666666666666667,
+          0.25
+        ],
+        "unexplored": true,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-005",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.4444444444444444,
+          0.5,
+          0.5555555555555556,
+          0.25
+        ],
+        "unexplored": false,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.17777776718139648,
+          0.19999998807907104,
+          0.2222222089767456,
+          0.8500000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-006",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.5555555555555556,
+          0.5,
+          0.4444444444444444,
+          0.25
+        ],
+        "unexplored": true,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-007",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.6666666666666666,
+          0.5,
+          0.33333333333333337,
+          0.25
+        ],
+        "unexplored": false,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.2666666507720947,
+          0.19999998807907104,
+          0.1333333253860474,
+          0.8500000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-008",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.7777777777777778,
+          0.5,
+          0.2222222222222222,
+          0.25
+        ],
+        "unexplored": true,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-009",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          0.8888888888888888,
+          0.5,
+          0.11111111111111116,
+          0.25
+        ],
+        "unexplored": false,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.35555553436279297,
+          0.19999998807907104,
+          0.04444444179534914,
+          0.8500000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.blend-010",
+      "rules": [
+        "C6-FOG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6E-FOG-SHADER",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "destination": [
+          1.0,
+          0.5,
+          0.0,
+          0.25
+        ],
+        "unexplored": true,
+        "target": "explicit UNORM"
+      },
+      "expected": {
+        "result": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FOG.cold-load-001",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "terrain",
+        "state": "revealed-hidden",
+        "source": "raw-current",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": false,
+        "fog_toggle_grants_knowledge": false
+      }
+    },
+    {
+      "id": "C6-FOG.cold-load-002",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "feature",
+        "state": "revealed-hidden",
+        "source": "raw-current",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": false,
+        "fog_toggle_grants_knowledge": false
+      }
+    },
+    {
+      "id": "C6-FOG.cold-load-003",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "owner",
+        "state": "revealed-hidden",
+        "source": "remembered-getter",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": true,
+        "fog_toggle_grants_knowledge": false
+      }
+    },
+    {
+      "id": "C6-FOG.cold-load-004",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "improvement",
+        "state": "revealed-hidden",
+        "source": "remembered-getter",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": true,
+        "fog_toggle_grants_knowledge": false
+      }
+    },
+    {
+      "id": "C6-FOG.cold-load-005",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "route",
+        "state": "revealed-hidden",
+        "source": "remembered-getter",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": true,
+        "fog_toggle_grants_knowledge": false
+      }
+    },
+    {
+      "id": "C6-FOG.cold-load-006",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "unit",
+        "state": "revealed-hidden",
+        "source": "raw-current",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": false,
+        "fog_toggle_grants_knowledge": false
+      }
+    },
+    {
+      "id": "C6-FOG.cold-load-007",
+      "rules": [
+        "C6-FOG-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UI-C6E-FOG"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "cold-load",
+        "field": "city",
+        "state": "revealed-hidden",
+        "source": "raw-current",
+        "show_fog": false
+      },
+      "expected": {
+        "value_qualified": false,
+        "fog_toggle_grants_knowledge": false
+      }
+    }
+  ]
+}

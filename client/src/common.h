@@ -23,6 +23,7 @@ std::string basename(const std::string &path);
 Bytes readFile(const std::string &path);
 void writeFile(const std::string &path, const Bytes &data);
 void writeText(const std::string &path, const std::string &data);
+void memoryGate(const char *command);
 std::string hash(const Bytes &data);
 unsigned u32(const Bytes &b, size_t at);
 unsigned u16(const Bytes &b, size_t at);
@@ -87,6 +88,9 @@ J numbers(double a, double b);
 J numbers(double a, double b, double c, double d);
 
 struct Xml {
+    size_t sourceOffset;
+    unsigned sourceLine;
+    Xml() : sourceOffset(0), sourceLine(0) {}
     std::string tag;
     std::map<std::string, std::string> attr;
     std::vector<Xml> children;

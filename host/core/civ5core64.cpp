@@ -1,8 +1,10 @@
 // Reuse the executable's engine adapters without changing its compiled path.
+#define CIV5_CORE_LIBRARY
 #include "../host.cpp"
 #define CIV5_CORE_EXPORTS
 #include "civ5core64.h"
 #include "commands.h"
+#include "lua_bridge_engine.h"
 #include <psapi.h>
 #include <malloc.h>
 extern void r1_close_logs();
@@ -12,7 +14,7 @@ struct Core {
     HMODULE module, zlib;
     ICvGameContext1* context;
     Database::Connection db, text;
-    Engine engine;
+    Cl4Engine engine;
     cl3events::Queue events;
     bool initialized, localized, loaded, attachmentReady, busy, failed, humanPhase, pendingDiplomacy;
     lua_State* attached;
@@ -443,3 +445,5 @@ extern "C" int civ5core_close(civ5core_handle id) {
     try { checkHandle(id); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core"); destroyCore(); return coreError.empty() ? 1 : 0; }
     catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
+
+#include "lua_bridge.cpp"

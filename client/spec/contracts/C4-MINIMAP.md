@@ -15,3 +15,10 @@ contracts apply where already established.
 | C4-MINIMAP-07 | UNKNOWN | MEASURE-C4A-MINIMAP | Capture actual handle token, dimensions/padding, emission/delivery order, updates and lifetime across context destruction. Do not use the XML's 320x190 as a measured T128 event payload or fabricate a successful texture handle. |
 | C4-MINIMAP-08 | UNKNOWN | MEASURE-C4A-COMPOSITE; MEASURE-C4A-REGIONS | Verify frame draw support and compositing against independent world pixels. Terrain content is outside the region set, but translucent frame treatment still needs a valid compositing reference. |
 | C4-MINIMAP-09 | BINARY | UI-C4A-MINIMAP-PAYLOAD | The native MinimapTextureBroadcastEvent delivery pushes exactly four Lua numbers in consumer order: handle token, width, height, paddingX. The first three are unsigned 32-bit values converted through the number push route; paddingX uses the signed integer push route (Lua 5.1 still reports type number). Values with the unsigned high bit set remain nonnegative. The handle is an opaque numeric resource token, not a client pointer or a fabricated Lua table. Actual T128 values and lifetime remain rule 07. |
+
+
+## C4c addendum
+
+C4-PROVIDERS-08 resolves the reached colon form UI:RequestMinimapBroadcast(): zero Lua results, request from cached EXE metadata, no direct core query or new texture allocation in this wrapper. It does not close resource production/lifetime, cold-cache contents or event delivery timing. CL4-MINIMAP and MEASURE-C4C-PHASE retain those gates.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+from tools.sv_gate import disk_gate
 
 
 def main():
@@ -21,6 +22,7 @@ def main():
     vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
     out = here / 'out'
     out.mkdir(exist_ok=True)
+    disk_gate('client build')
     env = dict(os.environ, INCLUDE=f'{sdk / "Include"};{vc / "include"};{args.lua_include}')
     manifest = out / 'client.manifest'
     manifest.write_text('''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -33,6 +35,7 @@ def main():
         return hashlib.sha256(path.read_bytes()).hexdigest()
     def call(name, argv):
         argv = list(map(str, argv))
+        disk_gate(name)
         while True:
             probe = subprocess.run(['powershell', '-NoProfile', '-Command',
                 '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
@@ -66,6 +69,7 @@ def main():
         lua_sources = any('lua.h' in p.read_text(encoding='utf-8') for p in (here / 'src').glob('*'))
         if lua_sources:
             objects.append(args.lua_dir / 'r1_lua.lib')
+            report['inputs']['r1_lua.lib'] = sha(args.lua_dir / 'r1_lua.lib')
             shutil.copy2(args.lua_dir / 'r1_lua.dll', out / 'r1_lua.dll')
             report['inputs']['r1_lua.dll'] = sha(out / 'r1_lua.dll')
         call('link', [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/SUBSYSTEM:CONSOLE',

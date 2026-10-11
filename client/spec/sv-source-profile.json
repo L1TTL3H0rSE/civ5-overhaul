@@ -1,0 +1,1552 @@
+{
+  "schema": 1,
+  "role": "ANALYST; C6b receives client/spec only",
+  "branch": "codex/C6a",
+  "base_commit": "f698c3c972a40a847ce56b9a568712c413920ee6",
+  "reference": "P2; T128 input resumes to T129 in the real game; phase must be recorded, not simulated by the analyst",
+  "inputs": [
+    {
+      "path": "user/cache/Civ5DebugDatabase.db",
+      "size": 8223744,
+      "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+    },
+    {
+      "path": "user/cache/Civ5CoreDatabase.db",
+      "size": 2304000,
+      "sha256": "df9bfb353796c678e6287eb0858420732cebec1f9a991900f2cc9426a31fd01e"
+    },
+    {
+      "path": "user/cache/Civ5ModsDatabase.db",
+      "size": 1286144,
+      "sha256": "2c955b0c34cb65d3fe8c3f16091d935697d4c2df37eec05c6429cb323dd71d44"
+    },
+    {
+      "path": "user/ModUserData/Enhanced User Interface Options-1.db",
+      "size": 3072,
+      "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+    },
+    {
+      "path": "CL0/AutoSave_Post_0128 BC-0800.Civ5Save",
+      "size": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    {
+      "path": "CL0/astra-cl0-20261010.Civ5Save",
+      "size": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    {
+      "path": "game/CivilizationV_DX11.exe",
+      "size": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+    }
+  ],
+  "settings": [
+    {
+      "path": "user/config.ini",
+      "bytes": 8476,
+      "sha256": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+      "selected_lines": [
+        {
+          "line": 111,
+          "text": "; Thickness of camera rectangle, in pixels"
+        },
+        {
+          "line": 112,
+          "text": "CameraRectThickness = 10.000000"
+        },
+        {
+          "line": 114,
+          "text": "; If ratio of explored area to visible region size is less than this (on both axes), do not draw camera rect."
+        },
+        {
+          "line": 115,
+          "text": "CameraRectThreshold = 1.000000"
+        },
+        {
+          "line": 173,
+          "text": "; Set to 1 to disable YieldIcons system"
+        },
+        {
+          "line": 174,
+          "text": "YieldIcons = 0"
+        },
+        {
+          "line": 179,
+          "text": "; Set to 1 to disable StrategicView system"
+        },
+        {
+          "line": 180,
+          "text": "StrategicView = 0"
+        },
+        {
+          "line": 277,
+          "text": "; Allows the player to give right click movement movement orders while the camera is scrolling"
+        }
+      ]
+    },
+    {
+      "path": "user/GraphicsSettingsDX11.ini",
+      "bytes": 3845,
+      "sha256": "fa4b10732dc318152b15c43f8a47362897d04b22a96147d4cc836c41dd53d7f9",
+      "selected_lines": [
+        {
+          "line": 15,
+          "text": "; Resolution used for cube shadow map.  Please use a power of two."
+        },
+        {
+          "line": 16,
+          "text": "CubeShadowResolution = 1024"
+        },
+        {
+          "line": 24,
+          "text": "; Resolution of skin scattering buffers.  Please use a power of two."
+        },
+        {
+          "line": 25,
+          "text": "SkinResolution = 1024"
+        },
+        {
+          "line": 39,
+          "text": "; Allows leaderhead MSAA, on DX11.  If this is enabled, the game will use an FP16 swap chain (slight perf. penalty).  Note that you may not get AA.  Some DX10 HW does not have FP16AA support."
+        },
+        {
+          "line": 65,
+          "text": "HDStrategicView = 1"
+        },
+        {
+          "line": 135,
+          "text": "MSAASamples = 8"
+        }
+      ]
+    },
+    {
+      "path": "user/UserSettings.ini",
+      "bytes": 1582,
+      "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+      "selected_lines": [
+        {
+          "line": 19,
+          "text": "CivilianYields = 0"
+        },
+        {
+          "line": 25,
+          "text": "GridOn = 0"
+        },
+        {
+          "line": 33,
+          "text": "ResourceOn = 1"
+        },
+        {
+          "line": 35,
+          "text": "YieldOn = 1"
+        },
+        {
+          "line": 51,
+          "text": "Tooltip1Seconds = 150"
+        },
+        {
+          "line": 53,
+          "text": "Tooltip2Seconds = 500"
+        }
+      ]
+    }
+  ],
+  "save_registries": {
+    "astra-cl0-20261010.Civ5Save": {
+      "version": 1,
+      "mods": [
+        {
+          "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+          "version": 17,
+          "name": "(2) Vox Populi"
+        },
+        {
+          "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+          "version": 22,
+          "name": "InfoAddict"
+        },
+        {
+          "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+          "version": 151,
+          "name": "(1) Community Patch"
+        }
+      ],
+      "dlc": [
+        "0e3751a1-f840-4e1b-9706-519bf484e59d",
+        "112c22b2-5308-42b6-b734-171ccab3037b",
+        "293c1ee3-1176-44f6-ac1f-59663826de74",
+        "4255f5f7-d3ab-4e55-acee-4670082040ed",
+        "46eaeffc-7b1d-443d-bfc8-f825dfefb094",
+        "6da07636-4123-4018-b643-6575b4ec336b",
+        "7459ba32-5764-44ae-8e95-01ad0e0efd48",
+        "8871e748-29a4-4910-8c57-8c99e32d0167",
+        "b3030d39-c0d8-4bc7-91b1-7ad1caf585ab",
+        "b685d5de-7cca-4e75-81b4-2f60754e6330",
+        "bbb0d085-a0b1-4475-b007-3e549cf3adc3",
+        "ea67aed5-5859-4875-bf3a-360fe9e55d1b",
+        "ecf7c605-ba11-4cac-8d80-d71306aac471"
+      ]
+    },
+    "AutoSave_Post_0128 BC-0800.Civ5Save": {
+      "version": 1,
+      "mods": [
+        {
+          "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+          "version": 17,
+          "name": "(2) Vox Populi"
+        },
+        {
+          "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+          "version": 22,
+          "name": "InfoAddict"
+        },
+        {
+          "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+          "version": 151,
+          "name": "(1) Community Patch"
+        }
+      ],
+      "dlc": [
+        "0e3751a1-f840-4e1b-9706-519bf484e59d",
+        "112c22b2-5308-42b6-b734-171ccab3037b",
+        "293c1ee3-1176-44f6-ac1f-59663826de74",
+        "4255f5f7-d3ab-4e55-acee-4670082040ed",
+        "46eaeffc-7b1d-443d-bfc8-f825dfefb094",
+        "6da07636-4123-4018-b643-6575b4ec336b",
+        "7459ba32-5764-44ae-8e95-01ad0e0efd48",
+        "8871e748-29a4-4910-8c57-8c99e32d0167",
+        "b3030d39-c0d8-4bc7-91b1-7ad1caf585ab",
+        "b685d5de-7cca-4e75-81b4-2f60754e6330",
+        "bbb0d085-a0b1-4475-b007-3e549cf3adc3",
+        "ea67aed5-5859-4875-bf3a-360fe9e55d1b",
+        "ecf7c605-ba11-4cac-8d80-d71306aac471"
+      ]
+    }
+  },
+  "cl3": {
+    "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+    "files": [
+      {
+        "path": "host/core/civ5core64.h",
+        "bytes": 3730,
+        "sha256": "93f3b25728b7cd026de4d441a88d3b0dae8ab9295456a156c774a4d89a1ae01a"
+      },
+      {
+        "path": "host/core/README.md",
+        "bytes": 16598,
+        "sha256": "1bb2fb885821eff168d367092addbb099e605f2cdd0a65691e8298f2f27af902"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "path": "game/Assets/DLC/DLC_01/StrategicView/Civ5ArtDefines_SV_Mongol_Units.xml",
+      "size": 462,
+      "sha256": "a4a1847c08a82133903f918838d0e266a767c5b7de0973e11ee6136b6aa85de3"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_02/StrategicView/Civ5ArtDefines_SV_DLC02_Improvements.xml",
+      "size": 313,
+      "sha256": "f1f93639573d59fc3538075ea254a727f2b76636dde4b7ea132c3ce068fd5a7f"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_02/StrategicView/Civ5ArtDefines_SV_DLC02_Units.xml",
+      "size": 1111,
+      "sha256": "8a343d60ea20e206cc6d3563787ac9d11ed6534f54164df20fbd702a391a4db2"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_03/StrategicView/Civ5ArtDefines_SV_Polynesia_Improvements.xml",
+      "size": 305,
+      "sha256": "62bc35005ad26bcda647011c1b23e62deedf433c0904cc72edcec30328f0e130"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_03/StrategicView/Civ5ArtDefines_SV_Polynesia_Units.xml",
+      "size": 303,
+      "sha256": "e6fade1aecf5759c3dbc339bc2dc4324e214ffbd735b1ae1e71d4ededd639a9a"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_04/StrategicView/Civ5ArtDefines_SV_Denmark_Improvements.xml",
+      "size": 860,
+      "sha256": "390ee566f8c30ab9d629457ce22814d3e9096a14f01036a3caea48136b2a5a9e"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_04/StrategicView/Civ5ArtDefines_SV_Denmark_Units.xml",
+      "size": 641,
+      "sha256": "32a61ac450edd4e3ded97ffad1d4a33c016aa376c8993574c6d33ea039260f9b"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_05/Scenarios/KoreaScenario/TechTreeUpdate.xml",
+      "size": 13389,
+      "sha256": "ca0d7c04cb7a90ef60fe5076ce0f8a55ec6f881a06c134d4ee0216908c5a7f80"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_05/StrategicView/Civ5ArtDefines_SV_DLC_Korea_Units.xml",
+      "size": 464,
+      "sha256": "6c644c9ebb6088ad00658e64eaeb5939c92071567a16792c442e92fd84cdefe6"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_05/StrategicView/Civ5ArtDefines_SV_Korea_Improvements.xml",
+      "size": 292,
+      "sha256": "f47b7ccc74504d050b299dbfb438d205616231998203edc8a3db32733c74ed8d"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_06/StrategicView/SV_Units/Civ5ArtDefines_SV_WonderScenario.xml",
+      "size": 486,
+      "sha256": "a2cf68ab67639d663c242d6fc6ba20dfbb082ebc4ab839067d530f8f40256cc4"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_07/Scenarios/Conquest of the New World Deluxe/DatabaseUpdates/ArtUpdates.xml",
+      "size": 1972,
+      "sha256": "c0643ac038cf7d7a806cb3762cdef3ead39b6defd09f8fb00e626596b3743ca3"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_07/Scenarios/Conquest of the New World Deluxe/UI/DiploList.lua",
+      "size": 32008,
+      "sha256": "1b9a627caf00e77229a7256d82212dd8821627163531dd26d8a20f0397904f3b"
+    },
+    {
+      "path": "game/Assets/DLC/DLC_07/Scenarios/Conquest of the New World Deluxe/UI/TopPanel.lua",
+      "size": 49030,
+      "sha256": "fe6d3c6f6e516a87f8e4af13dbbc1acd022fc7e0b667d7b9afbe74e59c14bacb"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Gameplay/XML/Interface/CIV5InterfaceModes_Expansion.xml",
+      "size": 520,
+      "sha256": "69bc0b6b96b6568c5fb849a84457877ec23af91ad68fd66b82848e17ce91a5a7"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Scenarios/FallOfRomeScenario/Civ5ArtDefines_SV_FallOfRome_Units.xml",
+      "size": 617,
+      "sha256": "94407c8f64001998a5f010df0150c4995fda024e04aa8082eb2ca6eaac2c6bb6"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Scenarios/FallOfRomeScenario/TopPanel.lua",
+      "size": 44175,
+      "sha256": "0a38e35648c24ec93b5648d28be11fe18d310685f09479fdc85c03837513f49a"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Scenarios/SteampunkScenario/CivilopediaScreen.lua",
+      "size": 284337,
+      "sha256": "5c28363713f4890a33b4b3af9038b570a820dbe9d3629b2e9fbc3fe0ea5f44a2"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/StrategicView/Civ5ArtDefines_SV_Expansion_Features.xml",
+      "size": 802,
+      "sha256": "df831fe7e2504734a2918887b65bc9e14513db0384fc5110f2c2bb98c3580c15"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/StrategicView/Civ5ArtDefines_SV_Expansion_Improvements.xml",
+      "size": 448,
+      "sha256": "b4c77741f4b6bd1e51eb23cefeaf9e024b753e0f91b84ecb50fe4401b46f50ca"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/StrategicView/Civ5ArtDefines_SV_Expansion_Resources.xml",
+      "size": 954,
+      "sha256": "5cac4e77e4d20cca3a7e7b5fa31d1e87f17bf1f8b8c4a3dc3a3e196767c45106"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/StrategicView/Civ5ArtDefines_SV_Expansion_Units.xml",
+      "size": 5441,
+      "sha256": "ff562a47e75a5b975d7abbce2cee313b7ea7fae3347b07240aa5e7b9f012db1e"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/StrategicView/Civ5ArtDefines_SV_SmokySkies_Units.xml",
+      "size": 1215,
+      "sha256": "6cf72c75816d37db8d330569ecb5ca3a4e461f0d30d41e5cd4e0a90fb5e0f786"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Tutorial/lua/TutorialChecks.lua",
+      "size": 93559,
+      "sha256": "c9f8f720786ad4fabe215de1e1f091d80ef0850070a8c65e923e6af9e083a9c8"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/Civilopedia/CivilopediaScreen.lua",
+      "size": 287385,
+      "sha256": "d1d4c29872a4fe10c16c09eb78aaac6c3d4abc7a9beb181425d8597823595bf2"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/CityBannerManager.lua",
+      "size": 48336,
+      "sha256": "c216949cb5a38b79246f739c3a426312d8c4566c234c8c094cddf51021f4a41b"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/CityBannerManager.xml",
+      "size": 16652,
+      "sha256": "4abad679ea28ae7c5f652b5496682cc307dcbceec6d16e1023717cab262a976e"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/CityView/CityView.lua",
+      "size": 98316,
+      "sha256": "09fbc7415f25aa9a6c0f2b503563da729b5a17bde757219d7b7e8b758edadd39"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/DiploList.lua",
+      "size": 27135,
+      "sha256": "d578adef1db865d5051235553d603f12fb1979f2e61e0128e65afc207f4987bb"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/GenericWorldAnchor.lua",
+      "size": 12386,
+      "sha256": "475c5c52e727795e9ff7213a22d37554a508e544f59ec8c43aee79102e7d64c1"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/InGame.lua",
+      "size": 42630,
+      "sha256": "1c910f6d6916db9f1a731422dd27152b9d873277ea74aa5c3003e3481052be24"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/PlotMouseoverInclude.lua",
+      "size": 13853,
+      "sha256": "91e137f3601d57942b3c05f8c075645e816393228d448fd110aa7ebb101275cd"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/Popups/CityStateDiploPopup.lua",
+      "size": 46264,
+      "sha256": "37857a055b0946f87bc112b585592cc2e56598336ea8f77c81f85604791e172a"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/TopPanel.lua",
+      "size": 43063,
+      "sha256": "ed01ea1e611ca15b821ff746c6506116cbfaf0f487aeffcaf07df49c1a48477d"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/UnitFlagManager.lua",
+      "size": 64690,
+      "sha256": "2b1c5a25790d3fbe3d207fa7aa4132a48a56c8e65dac42a7ae98fc31125ae601"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/WorldView/ActionInfoPanel.lua",
+      "size": 21036,
+      "sha256": "49c48c349927a4ba89a5106caf2e75c37c6a9af27b861eea79b32b31af4c38be"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/WorldView/MiniMapPanel.xml",
+      "size": 5513,
+      "sha256": "f4501678a66ece743b005434299be7d5e9421de6ca30d434866f7d592e63463d"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/WorldView/UnitPanel.lua",
+      "size": 55975,
+      "sha256": "18da184e75685a20afb85aee7e50ac3852e32edd7953ad901af8253d2603a415"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/WorldView/WorldView.lua",
+      "size": 33186,
+      "sha256": "f9a143a86a28f5c3c54d45a707f0a002963e87b7a2595ec5fb07284facd5e9b5"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/UI/InGame/YieldIconManager.lua",
+      "size": 9839,
+      "sha256": "70e81e5718d8c20186a17aa89feb166e248c8e9bab6c1b59936924113947dd6f"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Interface/CIV5InterfaceModes_Expansion2.xml",
+      "size": 777,
+      "sha256": "5c1e017bb3a749d95caba5f00255d91edd5e90cb13c7982c7a66ccee0a4c3bd7"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Scenarios/CivilWarScenario/TechTreeUpdate.xml",
+      "size": 129958,
+      "sha256": "8f7cac57ca74f16cdbdad98965b5ebe502a08564b9fb3d3bf121da6d0bd740fc"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Scenarios/ScrambleAfricaScenario/TechTreeUpdate.xml",
+      "size": 48061,
+      "sha256": "7269aa0639257dde2fcc32f6664b6e097ec06091217d11ef401f8510bca038f2"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/StrategicView/Civ5ArtDefines_SV_Expansion2_Inherited_Features.xml",
+      "size": 1476,
+      "sha256": "aaec6e0a09503f031a670d9d75462b72d230318fd5b5980ceaf6e2c3a8abeb9d"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/StrategicView/Civ5ArtDefines_SV_Expansion2_Inherited_Improvements.xml",
+      "size": 1330,
+      "sha256": "2385bf4345824df9cbe316a6d96d29a16e38ccfc2d6d3b5824a9c6109295cefe"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/StrategicView/Civ5ArtDefines_SV_Expansion2_Inherited_Resources.xml",
+      "size": 1459,
+      "sha256": "fc47ca24a09316a5d5283576cb6d39d1acc3fe67d12851b296a92e9510f83829"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/StrategicView/Civ5ArtDefines_SV_Expansion2_Inherited_Units.xml",
+      "size": 7240,
+      "sha256": "b39a91af24827066140482c47f8083e2ffb3b2f4dff3f5a0adb28c7a73a6ef1a"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/Civilopedia/CivilopediaScreen.lua",
+      "size": 302552,
+      "sha256": "2ee2d25004202db0f68d26cd5ae61e171bcaaeb8e15c49780d90590a1be2ce2a"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/CityBannerManager.lua",
+      "size": 49445,
+      "sha256": "c661ebcd04ead9aef5e30b5f8daef4498a7e51e8e8702b5ec21c778ad85b00d2"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/CityBannerManager.xml",
+      "size": 16885,
+      "sha256": "5762dcd6736473ac470aed3a06f6140134a925a94d8112480d927243d9ade7e2"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/CityView/CityView.lua",
+      "size": 109994,
+      "sha256": "35d93d5530e5c4815bc9f53cc30ec266dd5f8247d5dfd4accac2bf17f8dd908f"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/DiploList.lua",
+      "size": 31965,
+      "sha256": "885558d08937ddb6c382dc91cdff7168d27fc87dbef18edfa478ab0366d27733"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/GenericWorldAnchor.lua",
+      "size": 12386,
+      "sha256": "475c5c52e727795e9ff7213a22d37554a508e544f59ec8c43aee79102e7d64c1"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/InGame.lua",
+      "size": 44534,
+      "sha256": "77bbd2010f8150135beca34cc708ede330d6b98a258618cb1159650f4d8402ff"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/PlotHelpManager.lua",
+      "size": 9966,
+      "sha256": "9a32d5c6c72491a84c1971d8f5f7f16a39d6f1590c471c2722313b10d686eb44"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/PlotMouseoverInclude.lua",
+      "size": 15414,
+      "sha256": "6ff6463474648133a545f31f536ac1ee4a9320b2d98449a54d2661110eed75cc"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/CityStateDiploPopup.lua",
+      "size": 43773,
+      "sha256": "b9a220612cd1046381d0703705215b8a29f930bd3bfa7c3b05b7c444ec185967"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DeclareWarPopup.lua",
+      "size": 30606,
+      "sha256": "daa6589eedc48fa12df056bb7dc4a9d188e85968279825005f4e8d43d77f72a8"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/TopPanel.lua",
+      "size": 51165,
+      "sha256": "e1fa9bbeb198fb85fe71b101b6f11ac048721551be5e9de10259bbf20c167aef"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/UnitFlagManager.lua",
+      "size": 65613,
+      "sha256": "d2bfe09c86633e29df346c4cd2f2feacf1cdb5c747798fb34b07eb279a84572f"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/ActionInfoPanel.lua",
+      "size": 24554,
+      "sha256": "b8d9c480fffff3890e9be6eb453b6a59ad6f875096dff035c2658a39168e2b09"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/MiniMapPanel.lua",
+      "size": 19090,
+      "sha256": "7a336231a74f9f3f5ce7a9d86314babfc167b8375e15030bc2e03753d86e8be3"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/MiniMapPanel.xml",
+      "size": 5682,
+      "sha256": "b752271af93d798bcf7dcadc4a53549b482fb0844c6cb2c79e1b8efd04fa72ca"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/UnitPanel.lua",
+      "size": 65749,
+      "sha256": "5b4be7346a6570196e94e638094aa3d14227e8637d7e335a73983d7b35764524"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/WorldView.lua",
+      "size": 34128,
+      "sha256": "3d998dc1b08b19cc94e5f174999a396790368e367a4ea5cb023b8a5c96f83df2"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/YieldIconManager.lua",
+      "size": 9838,
+      "sha256": "55a68343a410edf55e63b3d8dd5d56af01ee619971d8809259af156fcebc84d1"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/StrategicView/Civ5ArtDefines_SV_Shared_Features.xml",
+      "size": 814,
+      "sha256": "9d1a26fceead79c06d1300b96bbdface585dee50ee79d5d423b4906dc8d94371"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/StrategicView/Civ5ArtDefines_SV_Shared_Resources.xml",
+      "size": 583,
+      "sha256": "c0625ffec36fcb20a4dd562a7639361c674ae04dd2be41e7c5cde19522eee073"
+    },
+    {
+      "path": "game/Assets/DLC/Tablet/UI/InGame/PlotHelpManager.lua",
+      "size": 10218,
+      "sha256": "3e95c73a12f7aadc14c2ab0f57b87c85ad637f7d078be13e4f545ca3b1294aca"
+    },
+    {
+      "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+      "size": 72731,
+      "sha256": "62f6b84f0caba160fb28bfc9a07cc9fd4b7762469250deb35e97fd3a8e163f23"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/CityBanners/CityBannerManager.lua",
+      "size": 57744,
+      "sha256": "b7ddb5c0e5f5fa82737a67dbe18e4e793b042349a69677f77d2b3a03e56cf18d"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/CityBanners/CityBannerManager.xml",
+      "size": 14905,
+      "sha256": "a7f1ac4e40e959ab22f8d3d864ade0aff5ef7fffb851e71b6ddf55e9870779cb"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/CityStatePopup/CityStateDiploPopup.lua",
+      "size": 44648,
+      "sha256": "7216163d1ef2527f180591e8de6e54d6fbadb3eb81850e91887b615317703ce2"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/CityView/CityView.lua",
+      "size": 108330,
+      "sha256": "b53da4b9cce6a19c1e1a1385a60d072af92feb01a0188e853c4f35b77dbc73d0"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/CityStateStatusHelper.lua",
+      "size": 32720,
+      "sha256": "fa8efcb99aad75b07b09c97394f2ee8118f6449f688bfc8ee709e4befa6550ce"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_core_library.lua",
+      "size": 25032,
+      "sha256": "67b5244d54d387858b67fb4cfcdd9e495b6c2f674b6873bbec787f69916f2563"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_tooltip_library.lua",
+      "size": 161801,
+      "sha256": "37c21c84603d3589a642c4ffe12b38641d5e7ac70aa648d01e11b488fb5e9733"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Improvements/WorldView.lua",
+      "size": 34232,
+      "sha256": "3ee9b739f6e575bbe13446c246464f8f3bea5e8c66b62cb93130922e6635b8d9"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Improvements/YieldIconManager.lua",
+      "size": 6635,
+      "sha256": "472528ca83ff2d566e9740783c863daaab1edbd5201c2687d55a99927c120da2"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/LeaderHead/LeaderHeadRoot.lua",
+      "size": 41098,
+      "sha256": "723b71e938d3f7b2bed9bb8aeca1fa31f099d1e31bb955d6169734002d0c2e1b"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/LeaderHead/TradeLogic.lua",
+      "size": 95434,
+      "sha256": "43b43060884261958e2c261fc70c1b05c543a9fc2e6ebe9b39506dc112853853"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/MiniMap/MiniMapPanel.lua",
+      "size": 20499,
+      "sha256": "a85fb3b600b4d2058738696e0d047ea643acf471c00b21a22497fa1843c535c5"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/MiniMap/MiniMapPanel.xml",
+      "size": 5360,
+      "sha256": "771c9b84276c0fdd33cba08915d7bdaf08e0108d3d8be76875d59db27767c99f"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/NotificationPanel/NotificationPanel.lua",
+      "size": 67277,
+      "sha256": "56f50995e904a66988f229e3647b09c9b39df84f24e57c101ea1b4385ee41c84"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Options/OptionsMenu.lua",
+      "size": 71123,
+      "sha256": "e4a78f72c172370f4c058006845f6d983eb0959e549ae52992e7d8fe8529f7d3"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/PlotHelp/PlotHelpManager.lua",
+      "size": 43979,
+      "sha256": "6dc0329a2d1a2462bc2cf37f42765deaeada1248d5eca2e445965219f177cebb"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/ToolTips/TechButtonInclude.lua",
+      "size": 24965,
+      "sha256": "d3590478b61a37565301f557bd7d667668fb81074608ac3d3d4f552c76392928"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/TopPanel/TopPanel.lua",
+      "size": 125147,
+      "sha256": "a6dc4051c7fd45998f89257eddfefa6b4d915c31ac606077815d845ccf51b48b"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/UnitFlagManager/UnitFlagManager.lua",
+      "size": 36596,
+      "sha256": "e06ee0b320b776b4d605a3b9a82b1aad5aca9d148aa05f4bd827a3e19cd4b872"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/UnitPanel/UnitPanel.lua",
+      "size": 89008,
+      "sha256": "3f826bca914dd2bc5c538384946c5bc0786202b4a99b5542a8ae832810b5ea7d"
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/Interface/CIV5InterfaceModes.xml",
+      "size": 10221,
+      "sha256": "7d1db5ca08b8efd620c6b14b6df8ba821cad7624e8a263e05eed34f4226ea0e9"
+    },
+    {
+      "path": "game/Assets/SQL/Civ5EngineDatabaseSchema.sql",
+      "size": 14647,
+      "sha256": "b0256a7c05d61af2e48676ba146b46963f5f42a4bbf1e0c56b6929fd6439c6f8"
+    },
+    {
+      "path": "game/Assets/Tutorial/lua/TutorialChecks.lua",
+      "size": 93655,
+      "sha256": "98b424fa6fa6435a1b9f272ee6e9bd025b0ddd8eab9fdbf46b39da4a38280b9f"
+    },
+    {
+      "path": "game/Assets/Tutorial/lua/TutorialEngine.lua",
+      "size": 22296,
+      "sha256": "bb30516b7a9e567b29525b8f39c296c76c28cf9e4307f40edcff32d80ec81d3e"
+    },
+    {
+      "path": "game/Assets/UI/Civilopedia/CivilopediaScreen.lua",
+      "size": 272148,
+      "sha256": "26f28d267cd934af914a10240b428b8f6b9a2322882c04906f41b1f53fd8e078"
+    },
+    {
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/StagingRoom.lua",
+      "size": 77649,
+      "sha256": "382704513bb87e6a149518ed94b7d3a62ea1161141473e9c8fe9431ef604c2c0"
+    },
+    {
+      "path": "game/Assets/UI/FrontEnd/Multiplayer/StagingRoom.xml",
+      "size": 33400,
+      "sha256": "8f6c6afda2d98a8277920e5183a23defae317a2d7623303908a0ca30a6d1b2dc"
+    },
+    {
+      "path": "game/Assets/UI/InGame/Bombardment.lua",
+      "size": 10327,
+      "sha256": "24c8773e40ab255636d657775ae787a08cfc13170cc02b694391ff32641870f7"
+    },
+    {
+      "path": "game/Assets/UI/InGame/CityBannerManager.lua",
+      "size": 45912,
+      "sha256": "8753cfdc73f4734ac3121e3c349ad4bf40a29f35f40e788de525c4eb85602520"
+    },
+    {
+      "path": "game/Assets/UI/InGame/CityBannerManager.xml",
+      "size": 15289,
+      "sha256": "b6e5808ab91d47203617d811f398569d1d481cdabadbb602438e04b94555df35"
+    },
+    {
+      "path": "game/Assets/UI/InGame/CityView/CityView.lua",
+      "size": 96139,
+      "sha256": "3e1243d1827ef2269ecd48da277c02aabf2bc2c50ca81c56aca84988066220cc"
+    },
+    {
+      "path": "game/Assets/UI/InGame/DebugMode.lua",
+      "size": 28216,
+      "sha256": "2abdde6b6239a9b3fe64158d9c8ec04e3b1e4e9591503212d52f7ff9998071b2"
+    },
+    {
+      "path": "game/Assets/UI/InGame/GenericWorldAnchor.lua",
+      "size": 12241,
+      "sha256": "b6d7fa34b72b66a2892e23ff9208c3caa0cc42389a83a3d46fafacfb12ec856a"
+    },
+    {
+      "path": "game/Assets/UI/InGame/InGame.lua",
+      "size": 39801,
+      "sha256": "5d30f21d7544747e697274f097e90fb8486d8edcc5bff74caf5d28dfa86b5197"
+    },
+    {
+      "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "size": 19632,
+      "sha256": "b61b000032615d4d4a4b9ed4acae375492acaf25b181971e6c0c17df12826aee"
+    },
+    {
+      "path": "game/Assets/UI/InGame/PlotHelpManager.lua",
+      "size": 9894,
+      "sha256": "375c4a0599862a09a553c45d1df8c8ea751cbce9bde151975ae8c3b3bc6b15a0"
+    },
+    {
+      "path": "game/Assets/UI/InGame/PlotMouseoverInclude.lua",
+      "size": 13204,
+      "sha256": "469f1ba1ca05808b11f49e25d3b38e5b40f0c17a08764f3a35a68dd10917bb91"
+    },
+    {
+      "path": "game/Assets/UI/InGame/Popups/CityStateDiploPopup.lua",
+      "size": 35494,
+      "sha256": "45a48be7537d77c60e8f725911a69c6955dc43589a48479ca917ce1050deec34"
+    },
+    {
+      "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+      "size": 1383,
+      "sha256": "bd1e85e40dbfda9b4f4d8ad15438156b042f0637696073f7a1ca42b4a0c821e8"
+    },
+    {
+      "path": "game/Assets/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+      "size": 3359,
+      "sha256": "77e35e3a7bbbef7a0cc4a9f79b30d007459b436d7798f3f0eb2ded8bf728b5d4"
+    },
+    {
+      "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+      "size": 1521,
+      "sha256": "71a2c046a822382df79362f842e998ed5c016e9656f08a18a9a947f4071677e5"
+    },
+    {
+      "path": "game/Assets/UI/InGame/ResourceIconManager.lua",
+      "size": 7361,
+      "sha256": "9ff43e2530233d42d18a6fe8db5ed6a3d60b387e25e5152a9cc207bd6fce3ce6"
+    },
+    {
+      "path": "game/Assets/UI/InGame/TopPanel.lua",
+      "size": 34962,
+      "sha256": "716d3e853041289c7e16cfe2a4a1cf556bc7251c7125eadc02d19e6f1fbc71ee"
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitFlagManager.lua",
+      "size": 62446,
+      "sha256": "8aecac69ed0e60ae3d351de22e6a152952b4ea3a36648ef47e8802e591056837"
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitMemberOverlay.lua",
+      "size": 21285,
+      "sha256": "167b5267d6ad34e255b6102ea63fbc91e96a2a5fd598ebb70a74b4b63f540901"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/ActionInfoPanel.lua",
+      "size": 18704,
+      "sha256": "70013960c981ee927f4ac768fc233699ad192fb9a32b241a05e9535510a08eb2"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MiniMapPanel.lua",
+      "size": 17798,
+      "sha256": "9706e7ac89955f2ee474e0ed27c08405e785b6ad70f37f1e0b7f9b4d6c424df2"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MiniMapPanel.xml",
+      "size": 5467,
+      "sha256": "9220da808a1c0a09f46eb138dc11eaaf036872c5a1a3f46954875c6321989de6"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/PathHelpManager.lua",
+      "size": 1655,
+      "sha256": "358dfa34ebe4d092290c07be869675790e5cc28a5f319807e0ed0f9662e2d9f9"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/UnitPanel.lua",
+      "size": 51606,
+      "sha256": "2d5788c722b799ba97234534445dad76ebb148fb4ac10fcfc00dbd5e2336794c"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/WorldView.lua",
+      "size": 33442,
+      "sha256": "7ce9d3ff757a7a495b434f869f6a2f564afb57a08304de6605203a94ecf184d7"
+    },
+    {
+      "path": "game/Assets/UI/InGame/YieldIconManager.lua",
+      "size": 9167,
+      "sha256": "e2868457ee211065d19c4aa93750775c2bcea43d7ab9a129ce0e4a53d8c26801"
+    },
+    {
+      "path": "game/Assets/UI/Options/OptionsMenu.lua",
+      "size": 70204,
+      "sha256": "76247d52606e8486101e91cad3668b3a4a56257ddbd4df991ef182e9a70c5921"
+    },
+    {
+      "path": "game/Assets/Units/Civ5ArtDefines_Units.xml",
+      "size": 44710,
+      "sha256": "e59a7903010df3f7173b4fb00068d308a2c34e5dad8f94de5f433bb8d9d23514"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New Lua/Destination.lua",
+      "size": 3024,
+      "sha256": "d1db0ba4838b81f39f56071c388c20e143626801c25a813779030c3763bc13a0"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/CameraView.lua",
+      "size": 13321,
+      "sha256": "41eb8a8ec9feeb2a0c1f0f26cf4b5c5506e353fa5e0b103b033cafee39c06dc3"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "size": 8264,
+      "sha256": "6707d032935fa5246114e477feeeb80faee3433830effa04ae2df7973f067790"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/EspionageChoicePopup.lua",
+      "size": 10124,
+      "sha256": "4eb3b51b52ac7138a96ce86dcf2a28a7ba1aee99694eef48521e5e7127d32e20"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+      "size": 10025,
+      "sha256": "32e7b63b6143f70edadd7d6e330ce34c69cbba14a2948d1996f476b5dfc42c01"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+      "size": 20358,
+      "sha256": "f60c3de875f598ef1624e5171b70409ae162bcd1e0f84a687fee1776601657e1"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/DeclareWarPopup.lua",
+      "size": 33107,
+      "sha256": "b4e9ac407bc8c82b5b62f709fe176a0fdeb35a77a2354149c603a28c05610b35"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+      "size": 70909,
+      "sha256": "aea05e732dcb44eef69013b3e15fc22b816ee6e4e2d685be95c4978c6a47812a"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "size": 47412,
+      "sha256": "fe57b005816a10431f7c2569ce2076bccea5686fc129995aba374b0291517b0c"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/Bombardment.lua",
+      "size": 10530,
+      "sha256": "ebe2cb27202145ebce250360794ce801e10e4429b690507dadc3c95aaf9b558b"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+      "size": 27643,
+      "sha256": "09707d3cb34e041eb0b74bb149acc879ad0f15c13a9fbf4bb6cedf7723a07529"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.xml",
+      "size": 5780,
+      "sha256": "c1a79235ac5fd80e74abee0743ad148bab62ffd867dc00bc0f56f081b8e2a56c"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/PathHelpManager.lua",
+      "size": 5427,
+      "sha256": "54311f9b12fafbddffcfc8ddc59acc8530556d3f0dcec4da2f0d1e12763a1a92"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/StagingRoom.lua",
+      "size": 80536,
+      "sha256": "d4dccb653d8fcddc54b98e7eb9a87cb88779e580a5c54a11147dd4f9addc3c5c"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+      "size": 34959,
+      "sha256": "6cb53b3e659c329dc3355955bd1d3b673baf6e955727bc7a1e521a636b988d92"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+      "size": 15019,
+      "sha256": "68c9b086e7c5ec63f1c6cbb77307bb3110499f7590aefcd224c90c871cbb6a1c"
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Art/CoreNewTerrainArts.xml",
+      "size": 287,
+      "sha256": "d2846af974bd503bbdd1ee0903bde2c6e10fdd53a4afa6e01f550ea940ae7dae"
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Misc/NewInterfaceModes.xml",
+      "size": 836,
+      "sha256": "953eb805454658338e3459c64749f2fd538970120cca7f02be675b7b288150c0"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/New Lua/GlobalArchaeologistDigSites.lua",
+      "size": 2457,
+      "sha256": "e907ac0e47137cfe77ea89882f2fb702cf20130ee385b84adf51447bd49e914a"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/New UI/OverlayAntiquities.lua",
+      "size": 4842,
+      "sha256": "afc589cdf66075c87d03477f00ce5f8d99284cfc733998cb90b203e54a0da55f"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+      "size": 440966,
+      "sha256": "5d2a62a82d7178644fa2c8bc5b4b4bf68fa83dcd0f192d9250529ab42dcff7ab"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DeclareWarPopup.lua",
+      "size": 36693,
+      "sha256": "e11deb54064e31a68bf78c999735c0af276e85eb8df8b9c0ab80002d52c9eb22"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/PlotMouseoverInclude.lua",
+      "size": 13730,
+      "sha256": "861d0e15dd3b82182235832611de973abe389a6dadf83b3b1239b13bd83a8939"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+      "size": 49675,
+      "sha256": "50f79d0f54445499a531c541ae992ee614aedbfd209ef06f47c99e92209ae7f2"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewFeatureArts.xml",
+      "size": 279,
+      "sha256": "1f541410495cc0615822c3368e8fdd9fdc9b68a417d3fc1b6c074d059ef4a736"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewImprovementArts.xml",
+      "size": 23302,
+      "sha256": "bdcc7a009417f04f76185a3316d39ae5666b24d1b4461ad9e9a6e75be12526d9"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewResourceArts.xml",
+      "size": 44455,
+      "sha256": "d417cb9e0e4dbbe433552d89614bfb2377e7aff68d305a3f6f86da4e57eb8523"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewUnitArts.xml",
+      "size": 104353,
+      "sha256": "fcdf4c13f88f4fcf0290adb42ba82a49b2f10c0d222eacdea5d6e0ec2aee2fe3"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/UnitArtChanges.sql",
+      "size": 10866,
+      "sha256": "2dc5725ef7da8c7e4453cf846c7d31f86e1b4be2d1383c4691c77199bbaf8720"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Mapscripts/Communitu_79a.lua",
+      "size": 266058,
+      "sha256": "99b2b4063c689101b60e7b08f5aa7dde475f8cadd7fed742490532927134eb5d"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "size": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua",
+      "size": 73554,
+      "sha256": "27f983386914e27f052006e8f944a8890bf4d9515428d17f068a853bcc4bc763"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "size": 16377,
+      "sha256": "b35e3ae28ea9d77e8e648257533b59fd84e47edd5eb814b2b875177e8f8e9b57"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.lua",
+      "size": 55230,
+      "sha256": "6c98e5fd041a701cce61404bd6aca8082fc50f40c45817c14c1a8306fed5f14b"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+      "size": 49138,
+      "sha256": "72d8ce60f5ebf28b360de59026f42375063d29c4f87ed238e451e0567330627a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+      "size": 116395,
+      "sha256": "29a8668f72619e0763d1f94b936f6c4b1d9e99f748ff3312d8855ef412e84db8"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+      "size": 24783,
+      "sha256": "a266b75bc6413a21ff09fafa0cf30f0928029fe1da0cf7122ddc791b541fb708"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+      "size": 82503,
+      "sha256": "215b685ed089a5a3eec46d46100e8fc8520576e0493b128cfb21cab3a0cab8e5"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+      "size": 33189,
+      "sha256": "902088900558ce0a2251006c7eb93aa056173a5d32b7b9ed58ba446c6c0b6ecf"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "size": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua",
+      "size": 50458,
+      "sha256": "e2448609bd53b6642d7e02f3cc223132cbaf68535ed7efdbccb8204d92384354"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+      "size": 187881,
+      "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+      "size": 48077,
+      "sha256": "49020c65243c09988e8af2f554005a39640e8fbab35d8b020e156c2b927385c6"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "size": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/DB/Squads.sql",
+      "size": 448,
+      "sha256": "34e774b4e9b5a5bb50e839264a494dd55007cb179449f237cbefcd104d2557a3"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/ThirdParty/PlotIterators.lua",
+      "size": 8892,
+      "sha256": "599997881d1660c611d9a51e4f8e35469463ff8418851fde07337e52935eb753"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/UI/Squads.lua",
+      "size": 35927,
+      "sha256": "8f7727e55b3da57e3dbdcaae20173fe29f03fb4472b41319341ed384ee4d5315"
+    },
+    {
+      "path": "mods/(5) Modpack Maker for VP/ModpackMaker.lua",
+      "size": 10899,
+      "sha256": "2db5cc393153ca6af9d6b9c9276f603906d5f032d22e894874f49d136bf3d337"
+    },
+    {
+      "path": "mods/Gedemon's YnAEMP v25/LUA/Utils/PlotIterators.lua",
+      "size": 8894,
+      "sha256": "264bf4513ec3cced16be2883ac6fc313db8cc0f97b259f4920b85209db8dbcba"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.lua",
+      "size": 24067,
+      "sha256": "0d6e48e856d1b17f952729e8d45e1256befdb0680a8d2c6fc2a9e416f8d5c219"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_MiniMap.lua",
+      "size": 2196,
+      "sha256": "347658df761edf39d65ce6c7f3aa71cdd6ebaee9d6e88e59b095c636ef84fd76"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_MiniMap.xml",
+      "size": 1345,
+      "sha256": "2cea2fbe18f07a87c15946d0b75e6647212d1d2b8e7d09db287784aace30c3c3"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_Overlay.lua",
+      "size": 18085,
+      "sha256": "f883cf5f4bf59ddf3a8339232fda677e20372591d4340f6cc3e11b2707815dd6"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_StrategicMap.lua",
+      "size": 20373,
+      "sha256": "eed84e5bfdf1398c1443cf224b3af099b921e0db5f2ba02a8082ad235912d6dd"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_StrategicMap.xml",
+      "size": 3997,
+      "sha256": "9346712fc2d20122860d13f3e457e492d39e800db7c59bb97f7817a4d092e367"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_API_Terrain.lua",
+      "size": 19705,
+      "sha256": "1908b10da58daa97ea180537a9f05a4caa8c0f96f0c675dd6d48ab101efe4d28"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Controller_Core.lua",
+      "size": 5323,
+      "sha256": "085cd5a1c6c424b77dfefda3f4d3ea17f5953e6c29e575a664520778669ae053"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.lua",
+      "size": 21442,
+      "sha256": "1fcdbbdecfdd79d74321b931b0f0fd5d1db2cd80cd6c0e22ee30ea53321389c4"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.xml",
+      "size": 8300,
+      "sha256": "3b1fc11584f89d3b56e541aafe0408ede9b79145ae2e3a86ba7769685babfc5e"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_ActivePlayerSelection.lua",
+      "size": 2740,
+      "sha256": "049ec3eb576d719489bc0056840ae69b0c7b8b072e34082eb59dcd375d7fa01c"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_CitiesPanel.lua",
+      "size": 24516,
+      "sha256": "97a813c0256eae0e0b371d57abafebf40ba1fea7d97166c8948a406b14eca081"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_PlayersPanel.lua",
+      "size": 18251,
+      "sha256": "5023422ff7b970f2272c3af209cf623ac8e3589ba2079f4fa6e84be5701d1fae"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_PoliciesPanel.lua",
+      "size": 7152,
+      "sha256": "43c23773b8d9abda4bfad5d392ec2827a41999e15791a16323cf95ceec5f3953"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_TechsPanel.lua",
+      "size": 11332,
+      "sha256": "af943985d12420a474fd248988a8958e7eca47d9a7505c734f19e174fb333ef3"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_TerrainPanel.lua",
+      "size": 18635,
+      "sha256": "636e89e141e728d4ebf589808a85101b707e5d748a52a17d44ef9fe3a194515f"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_UnitsPanel.lua",
+      "size": 10385,
+      "sha256": "65a5baa8fde66b4f272743585c96f720a027cab8b157ca5f3edc3ed4b6cf51a5"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+      "size": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+      "size": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/ICvDLLUserInterface.h",
+      "size": 21501,
+      "sha256": "408deadf65c2dcc93b01b6b8f2f3cbf295d2145da46aaf9269c641a611856c58"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvAIOperation.cpp",
+      "size": 112344,
+      "sha256": "53923343086605c6ae65732366c1e115b958a13f9762dcb4d23bede2db118879"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvAStar.cpp",
+      "size": 150341,
+      "sha256": "7bb563dcbcd613c46defc84cb57cfd305facdb8f248bd0da623372ae2ac8f836"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvBarbarians.cpp",
+      "size": 58937,
+      "sha256": "8c2081bd0f6d182722eebaaa1dcb8f2bf8058efbda587ba6af1e5dd18f7de0b5"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvBuilderTaskingAI.cpp",
+      "size": 173793,
+      "sha256": "aa86db5daf3daf7844ce9390ad23b793936d651542b2eef78c5b065c421e0f61"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvBuildingClasses.cpp",
+      "size": 264107,
+      "sha256": "35d961c90c8398e6a4c39172444ed2202c3c26f885e80237e5bec101e5245226"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvCity.cpp",
+      "size": 1234995,
+      "sha256": "01d4c9563f4bb3ec4fc52e1975b122a74122d769edbdfe6f56815f2700ed506d"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvCity.h",
+      "size": 114510,
+      "sha256": "b1aef31fefe99196ac4510241bd6f993973b0762d7a0bf724ec3eb79c32cb919"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvCityConnections.cpp",
+      "size": 25306,
+      "sha256": "5fccf033947c273af6e521784ab6a79c566785d13c30693ad13ebea5adb76f43"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDLLFAStarIFaceBase.h",
+      "size": 1555,
+      "sha256": "9413e28390c5026a739231b988e5371ed69d14c24024621931e0d0813ca88cf4"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDangerPlots.cpp",
+      "size": 36115,
+      "sha256": "5338626d9f09f3862fae52d139f6b084ffdf30fa01bfea3921770a56de4017d0"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDealAI.cpp",
+      "size": 270675,
+      "sha256": "cf9eb773aca713bcc3e87130a972f7681cf2eb9833e30c8b66b3d1d98c436136"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDealClasses.cpp",
+      "size": 219065,
+      "sha256": "bc021adef34e6985d79725fed5d4593170605e490f476039dcf1eb037bada969"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+      "size": 2119024,
+      "sha256": "faefccb6740629ae78ead60829fb6f60cd40a79866eb52dad744384942796d47"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllContext.cpp",
+      "size": 46700,
+      "sha256": "9e2b21b41b6d5f1091662727ddb566f4e428f25c59d20988152df7a2ba3597a1"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllContext.h",
+      "size": 10034,
+      "sha256": "f30f9347d175cc522d01673b37b8f08af6c32ecc4181182e108e7596278b678d"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllDatabaseUtility.cpp",
+      "size": 39675,
+      "sha256": "16e78cdd1586ec09c0fab404ac7cc9445e30e1221c189f755b9de416b8287055"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllInterfaceModeInfo.cpp",
+      "size": 2982,
+      "sha256": "1fa708f75a3ac929275df78aa7fd34b2609898f1837d7caec37606adc6d8fe18"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllInterfaceModeInfo.h",
+      "size": 1318,
+      "sha256": "ccca131d63d4013129dbc624670ed0473f2ec04d19db0f5c3565986db0556b43"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllMap.cpp",
+      "size": 6252,
+      "sha256": "f9320a1719afb854d04eb4128f34bdad96b272a140e091eb5b0c6f6e86d18c4c"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp",
+      "size": 12908,
+      "sha256": "a056b5dca73f7baacc042b6fe4aa810ef8bf9265e6ce1b7303df50e622d3a12c"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.h",
+      "size": 3736,
+      "sha256": "7073d39e829ac7ae781d0c6585c5b3be54d746f06737e29e0d3e3c4ef19528fb"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllUnit.cpp",
+      "size": 11694,
+      "sha256": "070f61b910eae7958b56e43cbb676bea4c14325c8a12ece2de1159fba26e9d4a"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllUnit.h",
+      "size": 3300,
+      "sha256": "908b1a6f9ab1c66700c443aab982bc5cd5a7d6460307123f817b88bc65da6abc"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDllUnitInfo.cpp",
+      "size": 4048,
+      "sha256": "1b37b598905646e67e50cf897830a6ec62a1b01e9567bbc5b7a469c3d3d6dc49"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvEconomicAI.cpp",
+      "size": 226790,
+      "sha256": "d500c9dcd9bf1bf7a85230eeb07b9157fde1d4e29dd88278d8652581b3a64e6f"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvEspionageClasses.cpp",
+      "size": 363526,
+      "sha256": "9df7879fe4e19c066cf77cb2e3aa1214e88b15d49b5ce19283dbcd0cb6000bff"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvGame.cpp",
+      "size": 467813,
+      "sha256": "b895606c0d053cb3919ca30bc33f3c011672b194b39885ad6e5eea77c42a8037"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.cpp",
+      "size": 60753,
+      "sha256": "ca3513fe68e1003dd37ff97d8fd812f63f51d3ca9db8690a3819262140adba8c"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvGameCoreUtils.h",
+      "size": 16632,
+      "sha256": "ade27bcbdd95a79ac4f6d0ce9b78d663c1ce8d8056f9bc5798c451fc68dcc37d"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvGlobals.cpp",
+      "size": 311331,
+      "sha256": "522c673792f919d096d2efcf1e10e74bb20dc241f2317027c691f4ec3d43943a"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvGlobals.h",
+      "size": 138992,
+      "sha256": "a3740ac39530fbcc7f3064e7fa0f86f7c212154c456e5fcc7c9de5b2853d1bee"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvHomelandAI.cpp",
+      "size": 251775,
+      "sha256": "31c1b7649bfa0392a6777a98bf0ac5a9660e6f076f2830409d3fd2c077c10534"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvInfos.cpp",
+      "size": 456387,
+      "sha256": "bf39a27b54adada2e1fb447ff036273f0655c00d4c9b6153b284d3256d39df95"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvInfos.h",
+      "size": 115386,
+      "sha256": "814f885bd16a8bcf3f3c4e38b0824fe4d2861147f86cc6c04a4198477c1f19f4"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp",
+      "size": 91010,
+      "sha256": "5489a65affa9bd730cb593f14b4b4b90168c6928ce7d049553d27581d9719df4"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvMilitaryAI.cpp",
+      "size": 160942,
+      "sha256": "f261f81d3c5ddf31d059204631f71ec1f308d9ad82bd01dcedf7304b25bd5294"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvMinorCivAI.cpp",
+      "size": 600063,
+      "sha256": "a9eaddd1cc98cf53912d7bc2d01e90413574619cce27469ee270346044588ff6"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvNotifications.cpp",
+      "size": 66173,
+      "sha256": "4a0d13c2a1ec523115864a58a33e4970da137ccb61b168608fd60677e6dc13aa"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvPlayer.cpp",
+      "size": 1649209,
+      "sha256": "3494f28570a3622a7cce86a161aa27658c8a6eb74bf559bcc2899a7483869c5b"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvPlayerAI.cpp",
+      "size": 115603,
+      "sha256": "2635c84053dc212744e22e23a0774532923c258acb2426572a77adde5e4995e3"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+      "size": 499199,
+      "sha256": "f77eb6c0d6638bf592986f7b7058e805925cb28f1681a8438cfb6b0f67d788b3"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvPlot.h",
+      "size": 46482,
+      "sha256": "a2ea7faa761c76d38e1cba8ab6a1d81feda2e2a1c7ebd966986ae347ef66419b"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvReligionClasses.cpp",
+      "size": 392644,
+      "sha256": "f5967620d0174017edbf06cf4556261d64410df25f003607975f18d0fb845e68"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvTacticalAI.cpp",
+      "size": 483099,
+      "sha256": "301619b87e60631f1095560d887ff3ad0c270512a499ff83d183babb3630bd1c"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvTacticalAI.h",
+      "size": 59393,
+      "sha256": "ce38427b49279cedef3b47ce29990638f6edae3d1f1c160b575a92282ec9a79c"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvTacticalAnalysisMap.cpp",
+      "size": 42716,
+      "sha256": "84facc3547fee0d57eb2a1360e84d0c9e4f4d29a990c03dc87e38dbc4142aa58"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvTargeting.cpp",
+      "size": 41272,
+      "sha256": "1f18b3cd1ab27ab5bbe68b842cfe3c9471246e570390bf7e10946d0c5f33532e"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvTeam.cpp",
+      "size": 349166,
+      "sha256": "92e8f9865742603873656827bbc3f0adf210d3acc806de6ff67eb0e4395d1dd9"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp",
+      "size": 276542,
+      "sha256": "db5b438c9cbb46ecd5fa1f4627d66240385559121aa13bd931d249bb58808d25"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvUnit.cpp",
+      "size": 1046082,
+      "sha256": "70cf767ff0486c5cab7481f0f1fc2b02eed2c6e5df8d192dd03e4065e9198f87"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvUnit.h",
+      "size": 117540,
+      "sha256": "bace3ef7ff930861a2b7e67df25b46abacfeb3faf5b8c65fb210ffb06721d4ef"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvUnitCombat.cpp",
+      "size": 197033,
+      "sha256": "2d483d0851a517e46b7ca0dd71b2745154a54de04dc19d5ae623f382c10839a3"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvUnitMission.cpp",
+      "size": 70430,
+      "sha256": "e1f7ffa4fd03015335803ab55e241999b1713430a2500e2d2a268a239bc953c8"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvUnitMovement.cpp",
+      "size": 25937,
+      "sha256": "5afc52abac45f788dd5a62d8e3c7bb59735fe92e66ef1e1a710a054eefa93e26"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvVotingClasses.cpp",
+      "size": 495408,
+      "sha256": "71c70a7b342ea335cb676323fed61eaa513aa366389cff8f40eef5cb7f585c38"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaCity.cpp",
+      "size": 240868,
+      "sha256": "58471eec6d270f08657f629dd5d01088146bf448065ef140675c06188b7b358a"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaEnums.cpp",
+      "size": 49866,
+      "sha256": "e047a8c5450fade1bedc19e4401f185542e3212f08769489d681fb7820131498"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp",
+      "size": 143736,
+      "sha256": "d76765d5d282f6cc58cf0b5325422898e8fb499253cde91b124d03ee368b0496"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGameInfo.cpp",
+      "size": 4103,
+      "sha256": "c2e06b37a3a42d505488c95657f4746d5505c23625cfc4eadf24f8c3a70cd698"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp",
+      "size": 673157,
+      "sha256": "92ea0aa294bf94104a7aec3ccd54eaea851621a34f9fb13ce9439324e0e47097"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaPlot.cpp",
+      "size": 88465,
+      "sha256": "5abe1b5e6f1470da1669e6667d3d35fac09defd96fe90260c689a53f1eff1e06"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaPlot.h",
+      "size": 15690,
+      "sha256": "397b7ddf927d79100e3b5ae7e434071f06c89cf89ae23712d9dfb503ebc1584d"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp",
+      "size": 211903,
+      "sha256": "4ff0c0c9bb33ef4914efbc9aea05b67705f9b5931a87c2e95687e14d85eca381"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h",
+      "size": 27559,
+      "sha256": "0eae327ae544b584fd649862fc00ee1b1a5ac3ee6392d69ce5731ba27712b946"
+    }
+  ],
+  "source_selection": {
+    "reuse": "m2-source-profile.json and C4-LOAD; same nine-mod candidate profile",
+    "warning": "Scanned source inventory includes inactive mods/scenarios; presence is not activation.",
+    "unresolved": [
+      "CP versus VP WorldView companion winner and actual include order",
+      "Native asset mount precedence where alternative bytes exist",
+      "Loaded strategic-view state/camera and live option values"
+    ]
+  },
+  "verification": {
+    "game_executed": false,
+    "engine_executed": false,
+    "saves_parsed": "copies only; header/mod registry only",
+    "static_project_identity": {
+      "program": "CivilizationV_DX11.exe",
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "md5": "e5ddc53cdff4356b5fbe2687f4a4640b"
+    }
+  },
+  "limits": [
+    "Cached database and settings are timestamped inputs, not proof of runtime winners.",
+    "No source text, executable offsets, decompilation or game art payloads are distributed."
+  ]
+}

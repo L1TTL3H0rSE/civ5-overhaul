@@ -42,6 +42,7 @@ def main(argv=None):
     parser.add_argument('--opt', choices=('O1', 'O2'), default='O1', help='explicit optimization variant; default flags stay O1')
     parser.add_argument('--host-source', type=Path, help='explicit isolated host source for a preserved measurement profile')
     parser.add_argument('--core', action='store_true', help='also build the in-process CL2 library')
+    parser.add_argument('--offline', action='store_true', help='require the existing verified Lua source archive')
     args = parser.parse_args(argv)
     vp, reference, tc = args.vp.resolve(), Path(build.VP).resolve(), Path(build.TC).resolve()
     if vp == reference or reference in vp.parents:
@@ -107,6 +108,8 @@ def main(argv=None):
         lua = here / 'work/r1/lua-5.1.5'
         archive = lua.parent / 'lua-5.1.5.tar.gz'
         if not archive.exists():
+            if args.offline:
+                raise RuntimeError('offline build requires the local Lua source archive: ' + str(archive))
             archive.parent.mkdir(parents=True, exist_ok=True)
             archive.write_bytes(urllib.request.urlopen(LUA_URL, timeout=60).read())
         if hashlib.sha256(archive.read_bytes()).hexdigest() != LUA_SHA256:
@@ -142,12 +145,15 @@ def main(argv=None):
                 compile_source(here / source, Path(source).stem, ['/I' + str(sqlite)])
             if args.core:
                 compile_source(here / 'core/civ5core64.cpp', 'civ5core64', ['/I' + str(sqlite)])
+                compile_source(here / 'core/lua_bridge_native.cpp', 'cl4_native')
             compile_source(here / 'r1_closed_data.cpp', 'r1_closed_data')
             compile_source(sqlite / 'sqlite3.c', 'sqlite3', ['/DSQLITE_API=__declspec(dllexport)', *('/D' + d for d in SQLITE_DEFINES)])
             for source in lua_sources:
                 compile_source(source, 'lua-' + source.stem, ['/DLUA_BUILD_AS_DLL'])
         # FireWorks implementations are shared source, but linked separately in each module.
         dll_objects = vp_objects + common_objects + [out / 'fireworks.obj', out / 'r1_closed_data.obj']
+        if args.core:
+            dll_objects.append(out / 'cl4_native.obj')
         libpaths = ['/LIBPATH:' + str(Path(build.VC) / 'lib/amd64'), '/LIBPATH:' + str(Path(build.SDK) / 'Lib/x64')]
         libs = ['msvcrt.lib', 'msvcprt.lib', 'kernel32.lib', 'user32.lib', 'winmm.lib', 'advapi32.lib',
                 'shell32.lib', 'ole32.lib', 'psapi.lib']

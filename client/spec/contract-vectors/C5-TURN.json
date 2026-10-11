@@ -1,0 +1,933 @@
+{
+  "schema": 1,
+  "family": "C5-TURN",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-TURN.nil-player",
+      "rules": [
+        "C5-TURN-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:505-527,641-666"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": null
+        }
+      },
+      "expected": {
+        "effect_branch": "waiting"
+      }
+    },
+    {
+      "id": "C5-TURN.nil-blocker",
+      "rules": [
+        "C5-TURN-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:505-527,641-666"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "blocker": null,
+          "waiting_remote": false
+        }
+      },
+      "expected": {
+        "effect_branch": "normal"
+      }
+    },
+    {
+      "id": "C5-TURN.unknown-blocker-visual",
+      "rules": [
+        "C5-TURN-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:505-527,641-666"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "blocker": "unrecognized",
+          "waiting_remote": false
+        }
+      },
+      "expected": {
+        "effect_branch": "normal",
+        "ABI_end_permission_inferred": false
+      }
+    },
+    {
+      "id": "C5-TURN.active-end",
+      "rules": [
+        "C5-TURN-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:505-527,641-666"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_event": "ActivePlayerTurnEnd"
+        }
+      },
+      "expected": {
+        "handler": "SetEndTurnWaiting"
+      }
+    },
+    {
+      "id": "C5-TURN.remote-end",
+      "rules": [
+        "C5-TURN-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:505-527,641-666"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_event": "RemotePlayerTurnEnd"
+        }
+      },
+      "expected": {
+        "handler": "SetEndTurnDirty"
+      }
+    },
+    {
+      "id": "C5-TURN.left-busy",
+      "rules": [
+        "C5-TURN-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:536-557"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "processing_messages": true
+        }
+      },
+      "expected": {
+        "handler_calls": []
+      }
+    },
+    {
+      "id": "C5-TURN.left-vp",
+      "rules": [
+        "C5-TURN-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:536-557"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "processing_messages": false,
+          "VP": true,
+          "shift": false
+        }
+      },
+      "expected": {
+        "before_blocker_read": [
+          "EndTurnsForReadyUnits(true)"
+        ]
+      }
+    },
+    {
+      "id": "C5-TURN.left-vp-shift",
+      "rules": [
+        "C5-TURN-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:536-557"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "processing_messages": false,
+          "VP": true,
+          "shift": true
+        }
+      },
+      "expected": {
+        "before_blocker_read": [
+          "EndTurnsForReadyUnits(true)",
+          "EndTurnsForReadyUnits(false)"
+        ]
+      }
+    },
+    {
+      "id": "C5-TURN.left-units",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "UNITS"
+        }
+      },
+      "expected": {
+        "select_first_ready": true,
+        "with_FX": true,
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.left-stacked_units",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "STACKED_UNITS"
+        }
+      },
+      "expected": {
+        "select_first_ready": true,
+        "with_FX": true,
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.left-unit_needs_orders",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "UNIT_NEEDS_ORDERS"
+        }
+      },
+      "expected": {
+        "select_first_ready": true,
+        "with_FX": true,
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.activate-policy",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "POLICY",
+          "blocking_lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.activate-production",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "PRODUCTION",
+          "blocking_lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.activate-research",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "RESEARCH",
+          "blocking_lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.activate-found_pantheon",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "FOUND_PANTHEON",
+          "blocking_lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.activate-event_choice",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "EVENT_CHOICE",
+          "blocking_lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.activate-city_range_attack",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "CITY_RANGE_ATTACK",
+          "blocking_lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.left-promotion",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "UNIT_PROMOTION"
+        }
+      },
+      "expected": {
+        "select_first_promotion_ready": true,
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.left-ready",
+      "rules": [
+        "C5-TURN-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:298-319,559-575"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "blocker_after_preliminary": "NO_ENDTURN_BLOCKING_TYPE"
+        }
+      },
+      "expected": {
+        "Game.DoControl": "CONTROL_ENDTURN",
+        "ABI_still_preflights": true
+      }
+    },
+    {
+      "id": "C5-TURN.right-policy",
+      "rules": [
+        "C5-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "blocker": "POLICY",
+          "lookup_id": 87
+        }
+      },
+      "expected": {
+        "UI.RemoveNotification_args": [
+          87
+        ],
+        "CONTROL_ENDTURN_calls": 0
+      }
+    },
+    {
+      "id": "C5-TURN.right-ready",
+      "rules": [
+        "C5-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "blocker": "NO_ENDTURN_BLOCKING_TYPE"
+        }
+      },
+      "expected": {
+        "handler_calls": []
+      }
+    },
+    {
+      "id": "C5-TURN.right-city-missing",
+      "rules": [
+        "C5-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn_player": true,
+          "blocker": "CITY_RANGE_ATTACK",
+          "selected_city": null
+        }
+      },
+      "expected": {
+        "handler_calls": []
+      }
+    },
+    {
+      "id": "C5-TURN.flash-no_flash",
+      "rules": [
+        "C5-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:399-454"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "flash": "NO_FLASH"
+        }
+      },
+      "expected": {
+        "visible_flash": null,
+        "normal_mouseover_visible": true
+      }
+    },
+    {
+      "id": "C5-TURN.flash-end_turn",
+      "rules": [
+        "C5-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:399-454"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "flash": "END_TURN"
+        }
+      },
+      "expected": {
+        "visible_flash": "end",
+        "normal_mouseover_visible": false
+      }
+    },
+    {
+      "id": "C5-TURN.flash-science",
+      "rules": [
+        "C5-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:399-454"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "flash": "SCIENCE"
+        }
+      },
+      "expected": {
+        "visible_flash": "science",
+        "normal_mouseover_visible": true
+      }
+    },
+    {
+      "id": "C5-TURN.flash-production",
+      "rules": [
+        "C5-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:399-454"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "flash": "PRODUCTION"
+        }
+      },
+      "expected": {
+        "visible_flash": "production",
+        "normal_mouseover_visible": true
+      }
+    },
+    {
+      "id": "C5-TURN.flash-free_tech",
+      "rules": [
+        "C5-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:399-454"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "flash": "FREE_TECH"
+        }
+      },
+      "expected": {
+        "visible_flash": "free",
+        "normal_mouseover_visible": true
+      }
+    },
+    {
+      "id": "C5-TURN.effect-default-enable",
+      "rules": [
+        "C5-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:399-454"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "effect_disabled": null
+        }
+      },
+      "expected": {
+        "SetDisabled": false
+      }
+    },
+    {
+      "id": "C5-TURN.sp-waiting",
+      "rules": [
+        "C5-TURN-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:457-502"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "multiplayer": false,
+          "waiting_humans": 0,
+          "previous_disabled": false
+        }
+      },
+      "expected": {
+        "text_key": "TXT_KEY_PLEASE_WAIT",
+        "disabled_unchanged": false,
+        "flash": "NO_FLASH"
+      }
+    },
+    {
+      "id": "C5-TURN.same-blocker-new-index",
+      "rules": [
+        "C5-TURN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvPlayer.cpp:10950-10991,34370-34410",
+        "vp/CvGame.cpp:3738-3765"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "previous_type": 3,
+          "new_type": 3,
+          "previous_index": 7,
+          "new_index": 8,
+          "active_player": true
+        }
+      },
+      "expected": {
+        "ordered_native_callbacks": [
+          [
+            "SetEndTurnBlockingChanged",
+            3,
+            3
+          ],
+          [
+            "UpdateEndTurn"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C5-TURN.identical-blocker",
+      "rules": [
+        "C5-TURN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvPlayer.cpp:10950-10991,34370-34410",
+        "vp/CvGame.cpp:3738-3765"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "previous_type": 3,
+          "new_type": 3,
+          "previous_index": 7,
+          "new_index": 7,
+          "active_player": true
+        }
+      },
+      "expected": {
+        "blocking_change_callbacks": []
+      }
+    },
+    {
+      "id": "C5-TURN.deactivation-autosave-order",
+      "rules": [
+        "C5-TURN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvPlayer.cpp:33713-33730,33986-34059,34116-34157",
+        "game/Assets/UI/InGame/TurnProcessing.lua:25-129"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_branch": "active human deactivation",
+          "single_player": true,
+          "first_alive_player": true
+        }
+      },
+      "expected": {
+        "ordered_source_subsequence": [
+          "AutoSave(false,true)",
+          "notification/diplomacy cleanup",
+          "PublishActivePlayerTurnEnd",
+          "PublishPlayerTurnStatus END"
+        ],
+        "Lua_delivery_schedule_inferred": false
+      }
+    }
+  ]
+}

@@ -12,3 +12,10 @@ XML state initialization, not a replacement button/text engine.
 | C4-TEXTBUTTON-04 | BINARY | UI-C4A-TEXTBUTTON-XML | Font is resolved explicitly when supplied and otherwise inherited. If the resulting font is unresolved, this examined path requests TwCenMT14. It then uses the existing native text-attribute/localized String setup. This is a specific control fallback, not permission for arbitrary font substitution during acceptance. |
 | C4-TEXTBUTTON-05 | UNKNOWN | MEASURE-C4A-CONTROLS | Capture constructor/current-state selection, hover/pressed/disabled transitions, hit testing and the FontStyle/MouseOverStyle/ButtonDownStyle/DisabledStyle draw results. XML color-set setup alone does not resolve every state rendering rule. |
 | C4-TEXTBUTTON-06 | UNKNOWN | MEASURE-C4A-REGIONS; MEASURE-C4A-CONTROLS | Confirm static TextButton glyph support, inherited scaling and exact bounds in P2 before accepting its pixels. Reuse the existing glyph-edge tolerance; do not mask the IGE button or clickable top-panel text. |
+
+
+## C4c addendum
+
+C4-GLYPHS-01–05 closes the GoldenAgeString missing-Base diagnostic and common icon geometry. TwCenMT16/Base is the surrounding text style; the icon path does not require Base in FontIcons. Existing state-layer/color rules stay intact. MEASURE-C4C-TEXTBUTTON still requires native state and GPU observations; the font correction is not state/pixel acceptance.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

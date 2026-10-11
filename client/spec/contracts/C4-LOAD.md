@@ -21,3 +21,10 @@ these are not observations of a native frame.
 The vectors use explicit fixture rows and selected-set conditions. They do
 not edit or activate the owner's Mods DB. A no-match include follows the
 existing C2 rule; failure inside a matched chunk is a separate diagnostic.
+
+
+## C4c addendum
+
+C4-SOURCES refines C4b's 12 XML/source failures and seven unselected Lua companions. Declaration-only XML succeeds; source collisions still require the native query order. The Shared Common-index construction route is distinct from UI skin selection. See c4c-frontier.json for every retained collision/missing path and c4d-handoff.md for ordered integration.
+
+Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).

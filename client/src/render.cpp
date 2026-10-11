@@ -34,7 +34,7 @@ static void hr(HRESULT code, const char *what) {
         throw std::runtime_error(b);
     }
 }
-static void shaderMemoryGate(const char *command) {
+void memoryGate(const char *command) {
     for (;;) {
         FILE *pipe = _popen("powershell -NoProfile -Command \"(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })\"", "r");
         require(pipe != NULL, "shader memory gate could not start");
@@ -145,14 +145,14 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     Compile compile = (Compile)GetProcAddress(module, "D3DCompile");
     require(compile != NULL, "D3DCompile export");
     ID3D10Blob *vb = NULL, *pb = NULL, *error = NULL;
-    shaderMemoryGate("D3DCompile vertex");
+    memoryGate("D3DCompile vertex");
     result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "vertex", "vs_5_0",
                      D3DCOMPILE_ENABLE_STRICTNESS, 0, &vb, &error);
     if (FAILED(result) && error)
         fprintf(stderr, "%s\n", (char *)error->GetBufferPointer());
     release(error);
     hr(result, "vertex compile");
-    shaderMemoryGate("D3DCompile pixel");
+    memoryGate("D3DCompile pixel");
     result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "pixel", "ps_5_0",
                      D3DCOMPILE_ENABLE_STRICTNESS, 0, &pb, &error);
     if (FAILED(result) && error)
