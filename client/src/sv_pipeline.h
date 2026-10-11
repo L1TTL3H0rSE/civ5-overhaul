@@ -5,7 +5,7 @@ namespace c3 {
 class SvArt;
 class SvPipeline {
     ID3D11VertexShader *vs;
-    ID3D11PixelShader *terrain, *sprite;
+    ID3D11PixelShader *terrain, *sprite, *solid;
     ID3D11InputLayout *layout;
     ID3D11Buffer *vertices, *constants;
     ID3D11BlendState *blend;
@@ -15,7 +15,7 @@ class SvPipeline {
     std::map<const Texture *,ID3D11ShaderResourceView *> textures;
     void initialize(Renderer &r);
     void bind(Renderer &r);
-    void submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom);
+    void submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom,const J &material=J());
     ID3D11ShaderResourceView *texture(Renderer &r,const std::vector<Texture> &levels);
   public:
     J report;

@@ -1,5 +1,6 @@
 #include "sv_pipeline.h"
 #include "sv_art.h"
+#include "sv_gate.h"
 #include <d3dcommon.h>
 namespace c3 {
 template<class T> static void release(T *&p) { if(p) { p->Release();p=NULL; } }
@@ -30,20 +31,29 @@ J svConstants(const SvPrimitive &p,Vec pan,Vec viewport,double zoom) {
 }
 // Own shader from C6-PIPELINE semantics; no native shader input or bytecode.
 static const char *shader=
-    "cbuffer Draw:register(b0){float4 placement;float4 texcoords;float4 viewport;}"
-    "struct P{float4 p:SV_POSITION;float2 uv:TEXCOORD0;};"
-    "P vertex(float2 q:POSITION){P o;float2 a=q*placement.xy+placement.zw;"
+    "cbuffer Draw:register(b0){float4 placement;float4 texcoords;float4 viewport;float4 color;float4 secondary;float4 effect;}"
+    "struct P{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float2 q:TEXCOORD1;float edge:TEXCOORD2;};"
+    "P vertex(float3 q:POSITION){P o;float2 a=q.xy*placement.xy+placement.zw;"
     "o.p=float4(2*a.x/viewport.x,-2*a.y/viewport.y,0,1);"
-    "o.uv=q*texcoords.xy+texcoords.zw;return o;}"
+    "o.uv=q.xy*texcoords.xy+texcoords.zw;o.q=q.xy;o.edge=q.z;return o;}"
     "Texture2D tex:register(t0);SamplerState samp:register(s0);"
     "float4 terrain(P p):SV_TARGET{return float4(tex.Sample(samp,p.uv).rgb,1);}"
-    "float4 sprite(P p):SV_TARGET{return tex.Sample(samp,p.uv);}";
-SvPipeline::SvPipeline() : vs(NULL),terrain(NULL),sprite(NULL),layout(NULL),vertices(NULL),constants(NULL),
+    "float4 sprite(P p):SV_TARGET{return tex.Sample(samp,p.uv);}"
+    "float4 solid(P p):SV_TARGET{"
+    "if(effect.x==1)return color;"
+    "if(effect.x==2)return p.edge<=.3?float4(color.rgb,1):float4(secondary.rgb,1.42-1.4*p.edge);"
+    "if(effect.x>=6){float h=effect.w;float3 c=h>.66?float3(0,1,0):h>.33?float3(1,1,0):float3(1,0,0);"
+    "return float4((effect.x==6?1-p.q.y>h:p.q.x>h)?float3(0,0,0):c,1);}"
+    "float4 s=tex.Sample(samp,p.uv);"
+    "if(effect.x==3)return float4(color.rgb*s.r,s.a*effect.y*effect.z);"
+    "if(effect.x==4)return float4(color.rgb*s.r+secondary.rgb*s.g,s.a*effect.y);"
+    "return float4(1,1,1,s.a*effect.y);}";
+SvPipeline::SvPipeline() : vs(NULL),terrain(NULL),sprite(NULL),solid(NULL),layout(NULL),vertices(NULL),constants(NULL),
     blend(NULL),raster(NULL),depth(NULL),sampler(NULL),report(J::object()) {}
 SvPipeline::~SvPipeline() {
     for(auto i=textures.begin();i!=textures.end();++i) release(i->second);
     release(sampler);release(depth);release(raster);release(blend);release(constants);release(vertices);
-    release(layout);release(sprite);release(terrain);release(vs);
+    release(layout);release(solid);release(sprite);release(terrain);release(vs);
 }
 void SvPipeline::initialize(Renderer &r) {
     require(!vs,"one SV pipeline initialization");
@@ -54,9 +64,10 @@ void SvPipeline::initialize(Renderer &r) {
     require(module!=NULL,"system shader compiler unavailable");
     typedef HRESULT(WINAPI *Compile)(LPCVOID,SIZE_T,LPCSTR,const D3D10_SHADER_MACRO *,ID3D10Include *,LPCSTR,LPCSTR,UINT,UINT,ID3D10Blob **,ID3D10Blob **);
     Compile compile=(Compile)GetProcAddress(module,"D3DCompile");require(compile!=NULL,"D3DCompile export");
-    const char *entries[]={"vertex","terrain","sprite"};report["shaders"]=J::object();
+    const char *entries[]={"vertex","terrain","sprite","solid"};report["shaders"]=J::object();
     try {
-        for(int i=0;i<3;++i) {
+        for(int i=0;i<4;++i) {
+            svDiskGate((std::string("SV D3DCompile ")+entries[i]).c_str());
             ID3D10Blob *code=NULL,*error=NULL;memoryGate((std::string("C6d D3DCompile ")+entries[i]).c_str());
             HRESULT result=compile(shader,strlen(shader),"c6d-own-shader",NULL,NULL,entries[i],i==0 ? "vs_5_0" : "ps_5_0",1<<11,0,&code,&error);
             if(FAILED(result) && error) fprintf(stderr,"%s\n",(char *)error->GetBufferPointer());release(error);hr(result,"shader compile");
@@ -64,17 +75,17 @@ void SvPipeline::initialize(Renderer &r) {
             if(i==0) {
                 result=r.device->CreateVertexShader(code->GetBufferPointer(),code->GetBufferSize(),NULL,&vs);
                 if(SUCCEEDED(result)) {
-                    D3D11_INPUT_ELEMENT_DESC element={"POSITION",0,DXGI_FORMAT_R32G32_FLOAT,0,0,D3D11_INPUT_PER_VERTEX_DATA,0};
+                    D3D11_INPUT_ELEMENT_DESC element={"POSITION",0,DXGI_FORMAT_R32G32B32_FLOAT,0,0,D3D11_INPUT_PER_VERTEX_DATA,0};
                     result=r.device->CreateInputLayout(&element,1,code->GetBufferPointer(),code->GetBufferSize(),&layout);
                 }
-            } else result=r.device->CreatePixelShader(code->GetBufferPointer(),code->GetBufferSize(),NULL,i==1 ? &terrain : &sprite);
+            } else result=r.device->CreatePixelShader(code->GetBufferPointer(),code->GetBufferSize(),NULL,i==1 ? &terrain : i==2 ? &sprite : &solid);
             release(code);hr(result,"shader/input layout creation");
         }
     } catch(...) { FreeLibrary(module);throw; }
     FreeLibrary(module);
-    D3D11_BUFFER_DESC b={};b.ByteWidth=12*2*sizeof(float);b.Usage=D3D11_USAGE_DYNAMIC;
+    D3D11_BUFFER_DESC b={};b.ByteWidth=12*3*sizeof(float);b.Usage=D3D11_USAGE_DYNAMIC;
     b.BindFlags=D3D11_BIND_VERTEX_BUFFER;b.CPUAccessFlags=D3D11_CPU_ACCESS_WRITE;
-    hr(r.device->CreateBuffer(&b,NULL,&vertices),"primitive buffer");b.ByteWidth=12*sizeof(float);b.BindFlags=D3D11_BIND_CONSTANT_BUFFER;
+    hr(r.device->CreateBuffer(&b,NULL,&vertices),"primitive buffer");b.ByteWidth=24*sizeof(float);b.BindFlags=D3D11_BIND_CONSTANT_BUFFER;
     hr(r.device->CreateBuffer(&b,NULL,&constants),"constant buffer");
     D3D11_BLEND_DESC bl=blending();D3D11_RASTERIZER_DESC rs=rasterization();D3D11_DEPTH_STENCIL_DESC ds=depthState();D3D11_SAMPLER_DESC ss=sampling();
     hr(r.device->CreateBlendState(&bl,&blend),"blend state");hr(r.device->CreateRasterizerState(&rs,&raster),"raster state");
@@ -101,49 +112,69 @@ ID3D11ShaderResourceView *SvPipeline::texture(Renderer &r,const std::vector<Text
 }
 void SvPipeline::bind(Renderer &r) {
     if(!vs) initialize(r);
-    r.context->IASetInputLayout(layout);UINT stride=2*sizeof(float),offset=0;
+    r.context->IASetInputLayout(layout);UINT stride=3*sizeof(float),offset=0;
     r.context->IASetVertexBuffers(0,1,&vertices,&stride,&offset);r.context->VSSetShader(vs,NULL,0);
-    r.context->VSSetConstantBuffers(0,1,&constants);r.context->PSSetSamplers(0,1,&sampler);
+    r.context->VSSetConstantBuffers(0,1,&constants);r.context->PSSetConstantBuffers(0,1,&constants);r.context->PSSetSamplers(0,1,&sampler);
     float factors[]={1,1,1,1};r.context->OMSetBlendState(blend,factors,0xffffffff);
     r.context->RSSetState(raster);r.context->OMSetDepthStencilState(depth,0);
 }
-void SvPipeline::submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom) {
-    J c=svConstants(p,pan,Vec(r.width,r.height),zoom);float data[12]={};
+void SvPipeline::submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom,const J &material) {
+    J c=svConstants(p,pan,Vec(r.width,r.height),zoom);float data[24]={};
     for(int k=0;k<4;++k) { data[k]=(float)c["draw_row0"][k].num();data[k+4]=(float)c["draw_row1"][k].num(); }
     data[8]=(float)c["global_row0_xy"][0].num();data[9]=(float)c["global_row0_xy"][1].num();
+    std::string mode=material["material"].str();int kind=0;
+    const char *kinds[]={"","solid","border","unit-icon","unit-backdrop","unit-highlight","unit-health","city-health"};
+    for(int k=1;k<8;++k) if(mode==kinds[k]) kind=k;
+    require(mode.empty() || kind>0,"qualified SV material");bool procedural=kind==1 || kind==2 || kind>=6;
+    for(int k=0;k<4;++k) { if(material["color"].a.size()>size_t(k)) data[12+k]=(float)material["color"][k].num();if(material["secondary"].a.size()>size_t(k)) data[16+k]=(float)material["secondary"][k].num(); }
+    data[20]=(float)kind;data[21]=(float)material["opacity"].num(1);data[22]=(float)material["pulse"].num(1);data[23]=(float)material["health"].num(1);
     D3D11_MAPPED_SUBRESOURCE mapped;hr(r.context->Map(constants,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"constant map");
     memcpy(mapped.pData,data,sizeof(data));r.context->Unmap(constants,0);
-    float points[24];const Vec *q=p.hex ? svHexVertices : svQuadVertices;
-    for(int k=0;k<p.triangles()*3;++k) { points[2*k]=(float)q[svTriangleIndices[k]].x;points[2*k+1]=(float)q[svTriangleIndices[k]].y; }
+    float points[36];const Vec *q=p.hex ? svHexVertices : svQuadVertices;int count=p.triangles()*3;
+    const J &mesh=material["mesh"];
+    if(mesh.type!=J::Null) { require(mesh["indices"].a.size()==2 && mesh["vertices"].a.size()==4 && mesh["edge_coordinate"].a.size()==4,"border mesh shape");count=6; }
+    for(int k=0;k<count;++k) {
+        if(mesh.type!=J::Null) { int i=(int)mesh["indices"][k/3][k%3].num();points[3*k]=(float)mesh["vertices"][i][0].num();points[3*k+1]=(float)mesh["vertices"][i][1].num();points[3*k+2]=(float)mesh["edge_coordinate"][i].num(); }
+        else { points[3*k]=(float)q[svTriangleIndices[k]].x;points[3*k+1]=(float)q[svTriangleIndices[k]].y;points[3*k+2]=0; }
+    }
     hr(r.context->Map(vertices,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"primitive map");
-    memcpy(mapped.pData,points,p.triangles()*3*2*sizeof(float));r.context->Unmap(vertices,0);
-    ID3D11ShaderResourceView *view=texture(r,levels);r.context->PSSetShaderResources(0,1,&view);
-    r.context->PSSetShader(p.hex ? terrain : sprite,NULL,0);r.context->Draw(p.triangles()*3,0);
+    memcpy(mapped.pData,points,count*3*sizeof(float));r.context->Unmap(vertices,0);
+    ID3D11ShaderResourceView *view=procedural ? NULL : texture(r,levels);r.context->PSSetShaderResources(0,1,&view);
+    r.context->PSSetShader(kind ? solid : p.hex ? terrain : sprite,NULL,0);r.context->Draw(count,0);
 }
 void SvPipeline::draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,bool hd) {
     // Called directly after Renderer::begin; restore its HUD bindings without clearing terrain.
-    ID3D11Buffer *oldBuffer=NULL,*oldConstant=NULL;UINT oldStride=0,oldOffset=0,oldStencil=0;
+    ID3D11Buffer *oldBuffer=NULL,*oldConstant=NULL,*oldPixelConstant=NULL;UINT oldStride=0,oldOffset=0,oldStencil=0;
     ID3D11DepthStencilState *oldDepth=NULL;
     r.context->IAGetVertexBuffers(0,1,&oldBuffer,&oldStride,&oldOffset);r.context->VSGetConstantBuffers(0,1,&oldConstant);
+    r.context->PSGetConstantBuffers(0,1,&oldPixelConstant);
     r.context->OMGetDepthStencilState(&oldDepth,&oldStencil);
     auto restore=[&]() {
         r.context->IASetInputLayout(r.layout);r.context->IASetVertexBuffers(0,1,&oldBuffer,&oldStride,&oldOffset);
         r.context->VSSetShader(r.vs,NULL,0);r.context->PSSetShader(r.ps,NULL,0);r.context->VSSetConstantBuffers(0,1,&oldConstant);
+        r.context->PSSetConstantBuffers(0,1,&oldPixelConstant);
         r.context->PSSetSamplers(0,1,&r.sampler);r.context->RSSetState(r.raster);
         float factors[]={1,1,1,1};r.context->OMSetBlendState(r.blend,factors,0xffffffff);r.context->OMSetDepthStencilState(oldDepth,oldStencil);
-        release(oldBuffer);release(oldConstant);release(oldDepth);
     };
     int submitted=0;
     try {
         bind(r);
         for(size_t i=0;i<draws.a.size();++i) {
-            const J &row=draws[i];if(!row.has("primitive")) continue;const J &m=row["primitive"];SvPrimitive p;
+            const J &row=draws[i];
+            if(row["layer"].str()=="resource") {
+                restore();Texture &t=art.texture(row["asset"].str(),hd);const J &rect=row["physical_rect"];
+                r.sprite(t,Rect(rect[0].num()/r.scale,rect[1].num()/r.scale,rect[2].num()/r.scale,rect[3].num()/r.scale),
+                    Rect(0,0,t.w,t.h),Color(),Rect(0,0,r.width/r.scale,r.height/r.scale));bind(r);continue;
+            }
+            if(!row.has("primitive")) continue;const J &m=row["primitive"];SvPrimitive p;
             p.hex=m["hex"].boolean();p.origin=Vec(m["origin"][0].num(),m["origin"][1].num());p.size=Vec(m["size"][0].num(),m["size"][1].num());
             p.uvOrigin=Vec(m["uv_origin"][0].num(),m["uv_origin"][1].num());p.uvScale=Vec(m["uv_scale"][0].num(),m["uv_scale"][1].num());
-            submit(r,p,art.mips(row["asset"].str(),hd),pan,zoom);++submitted;
+            const std::vector<Texture> empty;
+            submit(r,p,row["asset"].str().empty() ? empty : art.mips(row["asset"].str(),hd),pan,zoom,row);++submitted;
         }
-    } catch(...) { restore();throw; }
-    restore();report["normal_pass_draws_per_frame"]=submitted;report["inherited_resource_draws_per_frame"]=(int)draws.a.size()-submitted;
+    } catch(...) { restore();release(oldBuffer);release(oldConstant);release(oldPixelConstant);release(oldDepth);throw; }
+    restore();release(oldBuffer);release(oldConstant);release(oldPixelConstant);release(oldDepth);
+    report["normal_pass_draws_per_frame"]=submitted;report["inherited_resource_draws_per_frame"]=(int)draws.a.size()-submitted;
     writeText("client/out/sv-pipeline.json",report.dump()+"\n");
 }
 J SvPipeline::probe(const J &in) {
@@ -167,7 +198,7 @@ J SvPipeline::probe(const J &in) {
         SvPrimitive p=c["hex"].boolean() ? svTerrain(center,(int)c["map_width"].num(),(int)c["copy"].num(),c["grid"].boolean(),c["phase"].num()) : svSprite(center,1,0);
         if(c.has("uv_origin")) p.uvOrigin=Vec(c["uv_origin"][0].num(),c["uv_origin"][1].num());
         if(c.has("uv_scale")) p.uvScale=Vec(c["uv_scale"][0].num(),c["uv_scale"][1].num());
-        Vec pan(c["pan"][0].num(),c["pan"][1].num());submit(r,p,levels[n],pan,1);
+        Vec pan(c["pan"][0].num(),c["pan"][1].num());submit(r,p,levels[n],pan,1,c);
         if(c.has("second_center")) { Vec q(c["second_center"][0].num(),c["second_center"][1].num());submit(r,svTerrain(q,166,0,false,0),levels[n],pan,1); }
         ID3D11Texture2D *back=NULL,*staging=NULL;hr(r.swap->GetBuffer(0,__uuidof(ID3D11Texture2D),(void **)&back),"GPU probe backbuffer");
         D3D11_TEXTURE2D_DESC d;back->GetDesc(&d);d.Usage=D3D11_USAGE_STAGING;d.BindFlags=0;d.CPUAccessFlags=D3D11_CPU_ACCESS_READ;

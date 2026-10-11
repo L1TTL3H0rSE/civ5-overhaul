@@ -1,6 +1,12 @@
 #include "sv_draw.h"
 #include "sv_knowledge.h"
+#include "sv_layers.h"
 namespace c3 {
+static int layerOrder(const J &row) {
+    const char *order[]={"unknown-background","terrain","river","ordinary-feature","natural-wonder","relief","resource","city-base","borders","fog","units","city-labels"};
+    for(int i=0;i<sizeof(order)/sizeof(*order);++i) if(row["layer"].str()==order[i]) return i;
+    throw std::runtime_error("unqualified SV layer order");
+}
 static int appendPlot(J &draws,const std::string &layer,const J &plot,const J &entry,const J &snapshot,const J &camera,Vec viewport,Vec pan,double zoom) {
     Vec center=svCenter((int)plot["x"].num(),(int)plot["y"].num(),(int)snapshot["height"].num());
     int width=(int)snapshot["width"].num();double period=222.*width;
@@ -22,26 +28,25 @@ static int appendPlot(J &draws,const std::string &layer,const J &plot,const J &e
     return count;
 }
 void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
-    require(!art,"one SV scene preparation");
     require(camera["provenance"].str()=="explicit diagnostic stimulus; restored native camera UNKNOWN",
         "C6 camera must carry its unqualified diagnostic provenance");
-    require(camera["renderer_viewport"].dump()==numbers(ui.screen.x*ui.scale,ui.screen.y*ui.scale).dump(),"camera physical viewport mismatch");
+    require(camera["renderer_viewport"].a.size()==2 && ceil(camera["renderer_viewport"][0].num()/ui.scale)==ui.screen.x && ceil(camera["renderer_viewport"][1].num()/ui.scale)==ui.screen.y,"camera physical viewport mismatch");
     require(camera["pan"].a.size()==2 && camera["zoom"].type==J::Number && camera["zoom"].num()>0,"explicit positive camera zoom/pan required");
     require(camera["name"].str()=="C6c-declared-C6b-camera-v1" && camera["label"].str()=="declared test camera", "named declared test camera required");
     require(camera["phaseU"].type==J::Number && camera["grid"].type==J::Bool && camera["overlay"].str()=="normal","declared phase/grid/normal overlay required");
     viewport=Vec(camera["renderer_viewport"][0].num(),camera["renderer_viewport"][1].num());
     pan=Vec(camera["pan"][0].num(),camera["pan"][1].num());zoom=camera["zoom"].num();hd=camera["HD"].boolean(true);
-    art=new SvArt(ui.vfs);draws=J::array();report["camera"]=camera;report["status"]="C6d terrain at declared test camera; native conformance NOT VERIFIED";
+    if(!art) art=new SvArt(ui.vfs);draws=J::array();report=J::object();report["camera"]=camera;report["status"]="C6f strategic layers at declared test camera; native conformance NOT VERIFIED";
     report["snapshot_counts"]=snapshot["counts"];report["layers"]=J::object();report["gaps"]=J::array();
     const char *layers[]={"terrain","river","ordinary-feature","natural-wonder","relief","resource","improvement","city-base",
         "selection","units","city-labels","borders","fog","routes","grid","yields","overlays","path","minimap","world-anchors"};
     for (int i=0;i<sizeof(layers)/sizeof(*layers);++i) report["layers"][layers[i]]=0;
     const char *gaps[]={"native restored camera/phase/target remain UNKNOWN; terrain uses C6c declared test camera",
-        "river: supplied-cell UV resolved; edge-to-cell/anchor/join mapping UNKNOWN","feature/wonder: unique same-profile tag chosen; native restored variants/list/fallback UNKNOWN",
-        "improvement: revealed facts and art available, primitive placement UNKNOWN","city-base/units/labels: placement/stack/override UNKNOWN",
-        "borders/fog/routes: materials and geometry UNKNOWN; no reveal-all, guessed tint or native fog conversion",
-        "selection/path/range/yields/overlays: core/consumer/pipeline gates remain; grid inset only, native gap composition UNKNOWN",
-        "minimap/world anchors: CL4 and A6 bridges absent","restored native camera, GPU order/MSAA/color space: NOT VERIFIED"};
+        "river junctions require all edge/water dependencies; missing knowledge stops that junction","feature/wonder: unique same-profile tag chosen; native restored variants/list/fallback UNKNOWN",
+        "improvement: revealed facts and art available, primitive placement UNKNOWN","native city label font/switch and full unit art/stack/history providers remain UNKNOWN",
+        "remembered terrain unavailable; hidden diagnostic background counted; native fog event/cache conversion UNKNOWN; route meshes omitted",
+        "path/range/yields/overlays: core/consumer/pipeline gates remain; grid inset and conditional composition only, native clear/coverage UNKNOWN",
+        "minimap pending_renderer; world anchors uncalibrated","restored native camera, GPU order/MSAA/color space: NOT VERIFIED"};
     for (int i=0;i<sizeof(gaps)/sizeof(*gaps);++i) report["gaps"].add(gaps[i]);
     Database db(ui.vfs.profile["core"]["database"]["path"].str());
     J terrainRows=db.query("SELECT ID,Type,ArtDefineTag FROM Terrains ORDER BY ID");
@@ -136,18 +141,8 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
         require(c["eligible_visible_plots"].num()==c["drawn_plots"].num()+c["outside_viewport"].num()+c["missing_art"].num(),"sprite coverage accounting");
         report["layers"][layer]=c["draws"];
     }
-    J &river=report["layer_coverage"]["river"];
-    river["eligible_visible_plots"]=river["drawn_plots"]=river["outside_viewport"]=river["missing_art"]=0;
-    river["knowledge_unavailable"]=0;river["supplied_cells"]=0;river["visible_edges"]=snapshot["counts"]["river_edges"];
-    for(size_t i=0;i<snapshot["plots"].a.size();++i) {
-        const J &p=snapshot["plots"][i],&r=p["river"];
-        if(!svKnowledgeGap(p,"river").empty()) { river["knowledge_unavailable"]=river["knowledge_unavailable"].num()+1;continue; }
-        if(r["ne"].boolean() || r["w"].boolean() || r["nw"].boolean())
-            river["eligible_visible_plots"]=river["eligible_visible_plots"].num()+1;
-    }
-    river["unresolved_topology"]=river["eligible_visible_plots"];river["reason"]="C6-TERRAIN-08 supplied-cell UV implemented; real edge-to-cell/anchor/join mapping UNKNOWN, omitted";
     report["layer_coverage"]["grid"]["enabled"]=camera["grid"];report["layer_coverage"]["grid"]["inset_plots"]=report["layers"]["grid"];
-    report["layer_coverage"]["grid"]["separate_draws"]=0;report["layer_coverage"]["grid"]["reason"]="C6-TERRAIN-03 terrain inset; native gap composition UNKNOWN";
+    report["layer_coverage"]["grid"]["separate_draws"]=0;report["layer_coverage"]["grid"]["reason"]="terrain inset only; rivers/borders/fog uninset; destination persists in gaps; actual native clear/coverage UNKNOWN";
     size_t beforeResources=draws.a.size();
     J resourceRows=db.query("SELECT ID,Type,ArtDefineTag FROM Resources ORDER BY ID");
     report["core_art_counts"]=db.query("SELECT TileType,COUNT(*) AS count FROM ArtDefine_StrategicView GROUP BY TileType");
@@ -202,7 +197,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
             if (draws.a.size()==before) ++outside;
         } catch (const std::exception &e) { J fail=J::object();fail["plot"]=p["index"];fail["reason"]=e.what();report["resource_failures"].add(fail); }
     }
-    report["layers"]["resource"]=(int)(draws.a.size()-beforeResources);report["draws"]=draws;report["art_reads"]=art->reads;
+    report["layers"]["resource"]=(int)(draws.a.size()-beforeResources);report["art_reads"]=art->reads;
     report["data_requalification"]=art->qualifications;
     std::set<int> drawnPlots;
     for (size_t i=0;i<draws.a.size();++i) if(draws[i]["layer"].str()=="resource") drawnPlots.insert((int)draws[i]["plot_index"].num());
@@ -212,18 +207,21 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     report["resource_coverage"]["no_primitive"]=noPrimitive;
     report["resource_coverage"]["refused"]=(int)report["resource_failures"].a.size();
     require(eligible==drawnPlots.size()+outside+noPrimitive+report["resource_failures"].a.size(),"resource coverage accounting");
-    report["composition"]="terrain, river gap, ordinary feature, natural wonder, relief, inherited resources, C4b screen HUD; C6-LAYERS-04 subsequence; complete native GPU order UNKNOWN";
+    J palettes=svOwnerPalettes(db,snapshot);
+    svAddBorders(draws,report,snapshot,camera,palettes);
+    svAddRivers(draws,report,snapshot,camera,*art,hd);
+    svAddEntities(draws,report,snapshot,camera,palettes,db,*art,hd,sv);
+    svAddFog(draws,report,snapshot,camera,sv["fog_drawing"].boolean());
+    report["art_reads"]=art->reads;report["data_requalification"]=art->qualifications;
+    report["layer_coverage"]["routes"]["eligible"]=snapshot["counts"]["routes"];report["layer_coverage"]["routes"]["drawn"]=0;
+    report["layer_coverage"]["routes"]["unsupported_topology"]=snapshot["counts"]["routes"];report["layer_coverage"]["routes"]["reason"]="ROUTES-04: mesh generation UNKNOWN; remembered type is not geometry or pillage";
+    std::stable_sort(draws.a.begin(),draws.a.end(),[](const J &a,const J &b) { return layerOrder(a)<layerOrder(b); });
+    report["draws"]=draws;
+    report["composition"]="declared unknown background; terrain, rivers, features, relief, resources, city bases, borders, full-hex fog, units, labels, screen HUD; complete native GPU order UNKNOWN";
     writeText("client/out/sv-draw-ownership.json",report.dump()+"\n");
 }
 void SvScene::draw(Renderer &renderer) {
     if (!art) return;
     pipeline.draw(renderer,*art,draws,pan,zoom,hd);
-    Rect clip(0,0,renderer.width/renderer.scale,renderer.height/renderer.scale);
-    for (size_t i=0;i<draws.a.size();++i) {
-        const J &row=draws[i];if(row["layer"].str()!="resource") continue;const J &r=row["physical_rect"];
-        Texture &texture=art->texture(row["asset"].str(),hd);
-        renderer.sprite(texture,Rect(r[0].num()/renderer.scale,r[1].num()/renderer.scale,r[2].num()/renderer.scale,r[3].num()/renderer.scale),
-            Rect(0,0,texture.w,texture.h),Color(),clip);
-    }
 }
 }
