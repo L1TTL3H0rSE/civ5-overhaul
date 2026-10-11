@@ -3,6 +3,14 @@
 
 struct CoreCommandTarget { int player, unit, x, y; };
 
+static void tradeCandidate(std::string& choices, Engine& engine, int sequence, int turn, int player,
+                           const char* type, int value, const std::string& symbol="-") {
+    std::string line=num(turn)+" diplomacy "+num(player)+" -1 "+type+" "+num(g.diplomacyFrom)+" "+num(value)+" "+symbol;
+    DiplomacyChoice a; std::string error;
+    if(!parseDiplomacyChoice("1",line,turn,a,error) || !checkTradeChoice(engine,a,error)) return;
+    choices+=std::string(choices.size()==1?"":",")+"{\"type\":"+jstr(type)+",\"unit\":-1,\"x\":"+num(g.diplomacyFrom)+",\"y\":"+num(value)+",\"symbol\":"+jstr(symbol)+",\"request\":"+jstr("1 "+num(sequence)+" "+line)+"}";
+}
+
 struct CoreCommandList {
     ICvGameContext1* ctx;
     Engine& engine;
@@ -85,14 +93,32 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
                 + num(g.diplomacyFrom) + " " + num(choice) + " -";
             DiplomacyChoice answer; std::string error;
             if (!parseDiplomacyChoice("1", line, turn, answer, error)) throw std::runtime_error(error);
+            if (!checkTradeChoice(engine,answer,error)) continue;
             choices += std::string(choices.size() == 1 ? "" : ",") + "{\"type\":\"diplomacy_choice\",\"unit\":-1,\"x\":"
                 + num(g.diplomacyFrom) + ",\"y\":" + num(choice) + ",\"symbol\":\"-\",\"request\":"
                 + jstr("1 " + num(nextSequence) + " " + line) + "}";
         }
+        std::string trade;
+        if(g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
+            std::string count;
+            if(!engine.scratchCall("return tostring(deal:GetNumItems())",&count)) throw std::runtime_error(g.errMsg);
+            for(int i=0;i<atoi(count.c_str());++i) tradeCandidate(choices,engine,nextSequence,turn,active,"deal_remove",i);
+            for(int i=0;i<2;++i) for(int amount=1;amount<=2;++amount) {
+                std::string giver=num(i?g.diplomacyFrom:active);
+                tradeCandidate(choices,engine,nextSequence,turn,active,"deal_gpt",amount,giver);
+                tradeCandidate(choices,engine,nextSequence,turn,active,"deal_gold",amount,giver);
+                if(amount==1) {
+                    tradeCandidate(choices,engine,nextSequence,turn,active,"deal_embassy",0,giver);
+                    tradeCandidate(choices,engine,nextSequence,turn,active,"deal_open_borders",0,giver);
+                }
+            }
+            trade=",\"trade\":{\"items\":"+g.tradeItems+",\"last_result\":"+(g.tradeResult.empty()?"null":g.tradeResult)
+                +",\"amount_input\":{\"types\":[\"deal_gold\",\"deal_gpt\"],\"min\":1,\"max\":2147483647,\"validation\":\"native IsPossibleToTradeItem on submit; listed amounts are examples\"}}";
+        }
         return "{\"version\":1,\"turn\":" + num(turn) + ",\"player\":" + num(active)
             + ",\"next_sequence\":" + num(nextSequence) + ",\"phase\":\"diplomacy\",\"commands\":" + choices
             + "],\"units\":[],\"diplomacy\":{\"from\":" + num(g.diplomacyFrom) + ",\"state\":" + num(g.diplomacyState)
-            + ",\"message\":" + jstr(g.diplomacyMessage) + "},\"limits\":[\"only the existing host diplomacy buttons are supported\"]}";
+            + ",\"message\":" + jstr(g.diplomacyMessage) + "}"+trade+",\"limits\":[\"trade editing supports removing unique type/giver items, gold/GPT, embassy, open borders and native equalization\"]}";
     }
     bool humanActive = player->IsTurnActive() && g.diplomacyFrom < 0;
     CoreCommandList commands(ctx, engine, nextSequence, turn, active);

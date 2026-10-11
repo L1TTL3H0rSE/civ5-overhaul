@@ -99,6 +99,10 @@ static std::string observationChoices(ICvGameContext1* ctx, lua_State* L, Databa
             const char* key="TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY";
             out += "{\"id\":1,\"text_key\":"+jstr(key)+",\"text\":"+eventLocalized(L,viewer,key,coverage)+"}";
         }
+        else if (g.diplomacyState == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
+            const char* tradeKeys[]={"TXT_KEY_DIPLO_REFUSE","TXT_KEY_DIPLO_ACCEPT","TXT_KEY_DIPLO_MAKE_DEAL_WORK"};
+            for(int i=0;i<3;++i) out+=std::string(i?",":"")+"{\"id\":"+num(i)+",\"text_key\":"+jstr(tradeKeys[i])+",\"text\":"+eventLocalized(L,viewer,tradeKeys[i],coverage)+"}";
+        }
         else if (g.diplomacyState != DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) {
             const char* key=g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER ? "TXT_KEY_DIPLO_REFUSE" : "TXT_KEY_BACK_BUTTON";
             out += "{\"id\":0,\"text_key\":"+jstr(key)+",\"text\":" + eventLocalized(L,viewer,key,coverage) + "}";

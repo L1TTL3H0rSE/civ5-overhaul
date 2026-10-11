@@ -74,7 +74,8 @@ std::string commandReply(const char* status, const std::string& name, const std:
         + ",\"pid\":" + num(GetCurrentProcessId())
         + ",\"turn\":" + num(game->GetGameTurn()) + ",\"active_player\":" + num(game->GetActivePlayer())
         + ",\"phase\":" + jstr(g.diplomacyFrom >= 0 ? "diplomacy" : core->humanPhase ? "human_active" : "initial")
-        + ",\"snapshot\":" + jstr("snap_" + name + ".json") + ",\"error\":" + (error.empty() ? "null" : jstr(error)) + "}";
+        + ",\"snapshot\":" + jstr("snap_" + name + ".json") + ",\"error\":" + (error.empty() ? "null" : jstr(error))
+        + (g.tradeResult.empty()?"":",\"native_result\":"+g.tradeResult) + "}";
 }
 void requestAudit(const std::string& request, const std::string& reply) {
     FILE* file = fopen((std::string(g.arg("out")) + "\\core_requests.jsonl").c_str(), "ab");
@@ -97,11 +98,13 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
                 "invalid request id: expected next positive integer");
     std::getline(input, actionLine);
     core->sequence = id;
+    g.tradeResult.clear();
     Action action;
     DiplomacyChoice answer;
     CvInterfacePtr<ICvGame1> game(core->context->GetGame());
     bool valid = version == "1";
-    if (diplomacy) valid = parseDiplomacyChoice(version, actionLine, game->GetGameTurn(), answer, error);
+    if (diplomacy) valid = parseDiplomacyChoice(version, actionLine, game->GetGameTurn(), answer, error)
+        && checkTradeChoice(core->engine, answer, error);
     else if (!valid) error = "unsupported protocol version";
     else valid = parseAction(num(id) + actionLine, id, core->humanPhase, core->history, action, error)
         && checkAction(core->context, core->engine, action, error, true);
@@ -210,6 +213,10 @@ void destroyCore() {
 }
 
 void initializeCore() {
+        // Match the host's explicit empty callback history, including a zero-turn load.
+        FILE* cityDamageLog=fopen((std::string(g.arg("out"))+"\\city_damage.jsonl").c_str(),"wb");
+        requireCore(cityDamageLog!=NULL,"cannot create city damage journal");
+        requireCore(fclose(cityDamageLog)==0,"cannot close city damage journal");
         Engine& engine = core->engine; ICvGameContext1* ctx = core->context;
         engine.db = &core->db; engine.ctx = ctx; engine.ui.ctx = ctx;
         engine.ui.script = &engine.script; engine.ui.db = &core->db; engine.cache = std::string(g.arg("out")) + "\\"; saveUI = &engine.ui;

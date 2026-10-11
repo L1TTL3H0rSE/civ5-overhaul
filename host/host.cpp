@@ -59,7 +59,7 @@ static struct Run {
     std::vector<int> observePlayers;
     int diplomacyFrom, diplomacyTo, diplomacyState;
     bool diplomacyResponding;
-    std::string diplomacyMessage, diplomacyReply;
+    std::string diplomacyMessage, diplomacyReply, tradeItems, tradeResult;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), commandSequence(0),
@@ -410,13 +410,26 @@ struct UserInterface : UserInterfaceStubs {
     Database::Connection* db;
     int selectedPlayer, selectedUnit;
     unsigned scratchDeal;
+    bool dealInTransit;
+    int offerTradeRepeatCount;
     unsigned unitMessageSequence;
     bool endTurn, dirty[NUM_INTERFACE_DIRTY_BITS];
     int cycle;
     bool noPopups, movedUnit, selectedUnitRevealing;
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
-    UserInterface() : ctx(NULL), script(NULL), db(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    UserInterface() : ctx(NULL), script(NULL), db(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), dealInTransit(false), offerTradeRepeatCount(0), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    bool IsDealInTransit() override { R1_ICV("ui.IsDealInTransit") return dealInTransit; }
+    void SetDealInTransit(bool value) override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.SetDealInTransit"); cl3_event.arg("value", "bool", cl3events::boolean(value)); cl3_event.emit(); }
+        R1_ICV("ui.SetDealInTransit") dealInTransit=value; }
+    int GetOfferTradeRepeatCount() const override { R1_ICV("ui.GetOfferTradeRepeatCount") return offerTradeRepeatCount; }
+    void SetOfferTradeRepeatCount(int value) override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.SetOfferTradeRepeatCount"); cl3_event.arg("value", "int", cl3events::integer(value)); cl3_event.emit(); }
+        R1_ICV("ui.SetOfferTradeRepeatCount") offerTradeRepeatCount=value; }
+    void ChangeOfferTradeRepeatCount(int value) override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.ChangeOfferTradeRepeatCount"); cl3_event.arg("value", "int", cl3events::integer(value)); cl3_event.emit(); }
+        R1_ICV("ui.ChangeOfferTradeRepeatCount") offerTradeRepeatCount+=value; }
     void AddDeferredWonderCommand(WonderCommandType command, ICvCity1* city, BuildingTypes building, int state) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("ui", "ui.AddDeferredWonderCommand");
@@ -721,6 +734,11 @@ struct UserInterface : UserInterfaceStubs {
         }
         R1_ICV("ui.setCanEndTurn") endTurn = b; }
     bool isDirty(InterfaceDirtyBits e) override { R1_ICV("ui.isDirty") return dirty[e]; }
+    void makeInterfaceDirty() override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.makeInterfaceDirty"); cl3_event.emit(); }
+        R1_ICV("ui.makeInterfaceDirty")
+        for(size_t i=0;i<sizeof(dirty)/sizeof(dirty[0]);++i) dirty[i]=true;
+    }
     void setDirty(InterfaceDirtyBits e, bool b) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("ui", "ui.setDirty");
@@ -1064,6 +1082,23 @@ struct Engine : EngineStubs {
         if (!ok) fail(std::string("native scratch deal call failed: ")+(lua_tostring(L,-1)?lua_tostring(L,-1):"non-string result"));
         lua_settop(L,top); deal->Destroy(); return ok;
     }
+    bool refreshTradeItems() {
+        return scratchCall("local rows={}; deal:ResetIterator(); for i=1,deal:GetNumItems() do local t,d,f,a,b,c,flag,p=deal:GetNextItem(); rows[#rows+1]=string.format('{\"index\":%d,\"type\":%d,\"duration\":%d,\"final_turn\":%d,\"data1\":%d,\"data2\":%d,\"data3\":%d,\"flag\":%s,\"from\":%d}',i-1,t,d,f,a,b,c,tostring(flag),p); end; return '['..table.concat(rows,',')..']'",&g.tradeItems);
+    }
+    void DoClearDiplomacyTradeTable() override {
+        if (cl3events::active()) { cl3events::Event cl3_event("engine", "engine.DoClearDiplomacyTradeTable"); cl3_event.emit(); }
+        R1_ICV("engine.DoClearDiplomacyTradeTable")
+        scratchCall("deal:ClearItems()");
+    }
+    void sendNetDealAccepted(PlayerTypes from, PlayerTypes to, ICvDeal1* deal, int value, int ours, int theirs) const override {
+        if (cl3events::active()) { cl3events::Event cl3_event("engine", "engine.sendNetDealAccepted"); cl3_event.arg("from", "PlayerTypes", cl3events::integer(from)); cl3_event.arg("to", "PlayerTypes", cl3events::integer(to)); cl3_event.arg("deal", "ICvDeal1*", cl3events::opaque(deal != NULL)); cl3_event.arg("value", "int", cl3events::integer(value)); cl3_event.arg("ours", "int", cl3events::integer(ours)); cl3_event.arg("theirs", "int", cl3events::integer(theirs)); cl3_event.emit(); }
+        R1_ICV("engine.sendNetDealAccepted")
+        CvInterfacePtr<ICvPlayer1> player(CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer(to));
+        CvInterfacePtr<ICvDealAI1> ai(player->GetDealAI());
+        ai->DoAcceptedDeal(from,deal,value,ours,theirs);
+        g.tradeResult="{\"status\":\"accepted\",\"value\":"+num(value)+",\"ai_offers_value\":"+num(ours)+",\"human_offers_value\":"+num(theirs)+"}";
+        const_cast<UserInterface&>(ui).SetDealInTransit(false);
+    }
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message, LeaderheadAnimationTypes animation, int data) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("engine", "engine.GameplayDiplomacyAILeaderMessage");
@@ -1084,7 +1119,9 @@ struct Engine : EngineStubs {
             if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
                 std::string items;
                 if (!scratchCall("local rows={}; deal:ResetIterator(); assert(deal:GetNumItems()>0); for i=1,deal:GetNumItems() do local t,d,f,a,b,c,flag,p=deal:GetNextItem(); rows[#rows+1]=string.format('{\"type\":%d,\"duration\":%d,\"final_turn\":%d,\"data1\":%d,\"data2\":%d,\"data3\":%d,\"flag\":%s,\"from\":%d}',t,d,f,a,b,c,tostring(flag),p); end; return '['..table.concat(rows,',')..']'",&items)) return;
-                g.diplomacyMessage += "\nOffered items: " + items + "\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).";
+                g.diplomacyMessage += "\nOffered items: " + items;
+                if (!refreshTradeItems()) return;
+                g.tradeResult.clear();
                 FILE* log=fopen((std::string(g.arg("out"))+"\\trade_offers.jsonl").c_str(),"a");
                 if (!log) { fail("cannot journal offered trade"); return; }
                 int wrote=fprintf(log,"{\"turn\":%d,\"from\":%d,\"to\":%d,\"state\":%d,\"items\":%s}\n",CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(),player,active(),state,items.c_str());
@@ -1092,7 +1129,7 @@ struct Engine : EngineStubs {
             }
             ui.diploActive = true; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
         }
-        if (g.diplomacyResponding && player == g.diplomacyFrom && state == DIPLO_UI_STATE_BLANK_DISCUSSION && message && data == -1) {
+        if (g.diplomacyResponding && player == g.diplomacyFrom && (state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_TRADE_AI_REJECTS_OFFER) && message && data == -1) {
             g.diplomacyReply = message; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
         }
 #endif
@@ -1595,6 +1632,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
 
 #include "actions.h"
 #include "session.h"
+#include "core/commands.h"
 
 // All slots remain computer-controlled; no spare major slot exists for VP's SetAIAutoPlay observer.
 static bool playAITurn(ICvGameContext1* ctx, Engine& engine, std::string& err) {
