@@ -51,7 +51,7 @@ virtual bool isDirty(int bit) = 0;
                     continue
                 self.assertIn(f'cl3_event("{prefix}", "{prefix}.{method[2]}")', method[4])
                 count += 1
-        self.assertEqual(count, 40)
+        self.assertEqual(count, 41)
 
 
 if __name__ == '__main__':

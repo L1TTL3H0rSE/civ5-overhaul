@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / 'stand')]
 from host import memory_gate
 from host.cl2_probe.run_host import info
-from host.client_memmap import PMC
+from host.client_memmap import PMC, sample as memory_sample
 from stand import pins, snapdiff, run as stand
 from stand.bench.run_episode import is_x64
 from stand.cl2_compare import extract
@@ -34,7 +34,10 @@ PROGRESS = c.CFUNCTYPE(None, c.c_void_p, c.c_char_p)
 
 
 def write(path, value):
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    data = (json.dumps(value, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+    if len(data) >= 1024 * 1024:
+        memory_gate.disk_wait('evidence-' + path.name, path.parent / 'disk-gates.jsonl')
+    path.write_bytes(data)
 
 
 def read(path):
@@ -133,11 +136,15 @@ def diplomacy_answer(legal, observation):
     require(legal['phase'] == 'diplomacy' and len(observation['choices'].get('diplomacy', [])) == 1,
             'pending callback has no observed native dialog')
     dialog = observation['choices']['diplomacy'][0]
-    choices = legal['commands']
-    require(choices and all(row['type'] == 'diplomacy_choice' and row['x'] == dialog['from']
+    choices = [row for row in legal['commands'] if row['type'] == 'diplomacy_choice']
+    edits = {'deal_remove', 'deal_gold', 'deal_gpt', 'deal_embassy', 'deal_open_borders'} if dialog['state'] == 4 else set()
+    require(all(row['x'] == dialog['from'] and row['type'] in edits | {'diplomacy_choice'} for row in legal['commands']),
+            'legal diplomacy editor differs from observed dialog')
+    require(choices and all(row['x'] == dialog['from']
             and row['y'] in [option['id'] for option in dialog['options']] for row in choices),
             'legal diplomacy choices differ from observed buttons')
-    return min(choices, key=lambda row: (row['y'] != 2, row['y']))
+    decline = 2 if dialog['state'] == 28 else 1 if dialog['state'] in (13, 30) else 0
+    return next(row for row in choices if row['y'] == decline)
 
 
 def preserve_pending(directory, suffix, target, observation):
@@ -158,6 +165,7 @@ def compare_pending(directory, suffix, preserved):
 
 
 def compare_reply(reply, expected):
+    require(reply.get('native_result') == expected.get('native_result'), 'host native trade result differs')
     for key in ('id', 'status', 'turn', 'active_player', 'phase', 'snapshot', 'error'):
         require(reply[key] == expected[key], f'host reply differs on {key}: {reply.get("id")}')
 
@@ -230,6 +238,7 @@ class Core:
         return json.loads(value)
 
     def open(self, directory, save, mods):
+        memory_gate.disk_wait('cl3-open-' + directory.name, self.out / 'disk-gates.jsonl')
         copy_databases(directory)
         self.cwd_before = Path.cwd()
         os.chdir(directory)
@@ -560,6 +569,7 @@ def count_events(result, events):
 
 
 def replay(host, out, save, mods, core_result):
+    memory_gate.disk_wait('cl3-host-replay', out / 'disk-gates.jsonl')
     directory = out / 'host'
     copy_databases(directory)
     command = [str(host), '--mode', 'load', '--out', str(directory), '--game', str(host.parent),
@@ -567,7 +577,7 @@ def replay(host, out, save, mods, core_result):
         '--text', str(directory / 'localization.db'), '--save', str(save), '--turns', '0', '--command', 'none',
         '--diagnostics', 'full', '--observe-players', '0', '--observation-version', '2', '--mods', str(mods),
         '--session', 'stdio', '--profile', 'owner-game', '--save-out', str(directory / 'checkpoint.c5rt')]
-    result = dict(status='RUNNING', command=command, replies=[], comparisons=[])
+    result = dict(status='RUNNING', command=command, replies=[], comparisons=[], turns=[])
     memory_gate.wait('cl3-standalone-host-load', out / 'memory-gates.jsonl')
     started = time.perf_counter()
     with (directory / 'host.log').open('wb') as log:
@@ -588,10 +598,31 @@ def replay(host, out, save, mods, core_result):
             child.stdin.write((request + '\n').encode('ascii'))
             child.stdin.flush()
 
+        previous = started
+
+        def turn_sample(reply):
+            nonlocal previous
+            if result['turns'] and result['turns'][-1]['turn'] == reply['turn']:
+                return
+            now = time.perf_counter()
+            sample = memory_sample(str(child.pid))
+            require(sample['pid'] == child.pid and sample['target_bits'] == 64
+                    and sample['process_memory']['PrivateUsage'] > 0, 'invalid native host memory sample')
+            path = out / ('host-memory-' + str(reply['turn']) + '.json')
+            write(path, sample)
+            result['turns'].append(dict(turn=reply['turn'], seconds=now-previous,
+                private_bytes=sample['process_memory']['PrivateUsage'], memory=info(path)))
+            previous = now
+
         try:
             ready = receive()
             require(ready['status'] == 'ready' and ready['id'] == 0, 'standalone host did not become ready')
+            turn_sample(ready)
             result['comparisons'].append(compare_boundaries(out / 'core', directory, 'initial'))
+            if core_result.get('initial_legal'):
+                send('legal_commands')
+                require(receive()==read(Path(core_result['initial_legal']['path'])), 'standalone initial legal_commands differs')
+                result['initial_legal_equal']=True
             for row in core_result['commands']:
                 send(row['request'])
                 sequence = int(row['request'].split()[1])
@@ -599,6 +630,9 @@ def replay(host, out, save, mods, core_result):
                 for index in row.get('pending', []):
                     pending = core_result['pending_dialogs'][index]
                     compare_reply(reply, pending['reply'])
+                    if core_result.get('query_pending_legal'):
+                        send('legal_commands')
+                        require(receive()==pending['legal'], 'standalone pending legal_commands differs')
                     comparison = compare_pending(directory, f'step_{reply["id"]}', pending['boundary'])
                     result['comparisons'].append(dict(kind='pending', index=index, **comparison))
                     send(pending['request'])
@@ -607,6 +641,7 @@ def replay(host, out, save, mods, core_result):
                 expected = row['reply']
                 compare_reply(reply, expected)
                 sequence = reply['id']
+                turn_sample(reply)
                 result['comparisons'].append(compare_boundaries(out / 'core', directory, f'step_{sequence}'))
             send(f'1 {sequence+1} close')
             closed = True
@@ -636,7 +671,7 @@ def replay(host, out, save, mods, core_result):
         result['all_journal_identities'][name] = dict(
             left=info(left) if left.exists() else None, right=info(right) if right.exists() else None,
             bytes_equal=left.read_bytes() == right.read_bytes() if left.exists() and right.exists() else False)
-    for name in (*pins.JOURNALS, 'diplomacy.jsonl'):
+    for name in (*pins.JOURNALS, 'diplomacy.jsonl', 'trade_actions.jsonl', 'mission_ends.jsonl'):
         left, right = out / 'core' / name, directory / name
         require(left.exists() == right.exists(), 'journal presence differs: ' + name)
         if left.exists():

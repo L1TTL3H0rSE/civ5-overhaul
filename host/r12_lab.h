@@ -1,0 +1,12 @@
+// Explicit test setup on a loaded copy; the normal owner load has no setup script.
+static bool r12LoadedCopySetup(Engine& engine, std::string& error) {
+    // The caller can unset this between loads; VC90 getenv keeps its own stale environment copy.
+    char file[32768]; DWORD length=GetEnvironmentVariableA("CIV5_R12_LAB_SCRIPT",file,sizeof file);
+    if(!length) return true;
+    if(length>=sizeof file) { error="R12 setup path exceeds Windows path bound"; return false; }
+    lua_State* L=engine.script.state(); int top=lua_gettop(L);
+    r1_call("r12.loaded_copy_setup",jstr(file).c_str());
+    bool ok=luaL_loadfile(L,file)==0 && lua_pcall(L,0,0,0)==0;
+    if(!ok) error=std::string("R12 loaded-copy setup failed: ")+(lua_tostring(L,-1)?lua_tostring(L,-1):"unknown Lua error");
+    lua_settop(L,top); return ok;
+}

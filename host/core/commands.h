@@ -19,20 +19,22 @@ struct CoreCommandList {
     CoreCommandList(ICvGameContext1* c, Engine& e, int s, int t, int p)
         : ctx(c), engine(e), sequence(s), turn(t), player(p), json("[") {}
 
-    void add(const char* type, int unit = -1, int x = -1, int y = -1, const std::string& symbol = "-") {
+    void add(const char* type, int unit = -1, int x = -1, int y = -1, const std::string& symbol = "-", const std::vector<PlayerMovePath>* paths=NULL, const PlayerMovePath* preview=NULL) {
         std::string line = num(sequence) + " " + num(turn) + " human_active " + num(player) + " "
             + num(unit) + " " + type + " " + num(x) + " " + num(y) + " " + symbol;
         Action action; std::string error; std::vector<Action> history;
         if (!parseAction(line, sequence, true, history, action, error))
             throw std::runtime_error("legal command candidate: " + error);
-        bool allowed = checkAction(ctx, engine, action, error, true);
+        bool allowed = checkAction(ctx, engine, action, error, true, paths);
         if (!g.errMsg.empty()) throw std::runtime_error(g.errMsg);
         if (error.find("cannot observe") != std::string::npos || error.find("unavailable") != std::string::npos)
             throw std::runtime_error("legal command query: " + error);
         if (!allowed) return;
         json += std::string(json.size() == 1 ? "" : ",") + "{\"type\":" + jstr(type)
             + ",\"unit\":" + num(unit) + ",\"x\":" + num(x) + ",\"y\":" + num(y)
-            + ",\"symbol\":" + jstr(symbol) + ",\"request\":" + jstr("1 " + line) + "}";
+            + ",\"symbol\":" + jstr(symbol) + ",\"request\":" + jstr("1 " + line);
+        if(preview) json+=",\"path\":{\"turns\":"+num(preview->turns)+",\"plots\":"+preview->plots+",\"columns\":[\"x\",\"y\",\"native_turn\",\"moves_left\"],\"mode\":\"visible_information\",\"preview_flags\":258,\"execution_flags\":0}";
+        json+="}";
     }
 
     void registry(const char* type, const char* table, int unit = -1, int x = -1, int y = -1) {
@@ -151,34 +153,58 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
         }
         CvInterfacePtr<ICvMap1> map(ctx->GetMap());
         std::vector<CoreCommandTarget> targets;
+        std::vector<CoreCommandTarget> cityTargets;
         for (int i = 0; i < map->NumPlots(); ++i) {
             CvInterfacePtr<ICvPlot1> plot(map->GetPlotByIndex(i));
-            if (!plot->IsVisible(player->GetTeam(), false) || plot->IsCity()) continue;
+            if (!plot->IsVisible(player->GetTeam(), false)) continue;
+            if(plot->IsCity()) {
+                CvInterfacePtr<ICvCity1> city(plot->GetPlotCity());
+                if(city && city->GetOwner()!=active) { CoreCommandTarget target={city->GetOwner(),city->GetID(),city->GetX(),city->GetY()}; cityTargets.push_back(target); }
+                continue;
+            }
             for (int j = 0; j < plot->GetNumUnits(); ++j) {
                 CvInterfacePtr<ICvUnit1> unit(plot->GetUnitByIndex(j));
                 if (!unit || unit->GetOwner() == active || !unit->IsCombatUnit() || unit->IsInvisible(player->GetTeam(), false)) continue;
                 CoreCommandTarget target = {unit->GetOwner(), unit->GetID(), unit->GetX(), unit->GetY()}; targets.push_back(target);
             }
         }
+        for(size_t c=0;c<cities.size();++c) for(size_t j=0;j<targets.size();++j) {
+            const CoreCommandTarget& target=targets[j];
+            commands.add("city_ranged_attack",cities[c],target.x,target.y,num(target.player)+":"+num(target.unit));
+        }
         for (size_t i = 0; i < units.size(); ++i) {
             CvInterfacePtr<ICvUnit1> unit(player->GetUnit(units[i]));
             commands.registry("promotion", "UnitPromotions", units[i]);
             commands.add("continue_mission", units[i]);
+            const char* orders[]={"fortify","sleep","alert","wake","heal","upgrade","pillage"};
+            for(int order=0;order<7;++order) commands.add(orders[order],units[i]);
             if (!unit->ReadyToSelect() || unit->IsBusy() || unit->MovesLeft() <= 0) continue;
             commands.add("skip", units[i]); commands.add("found", units[i]);
-            commands.add("build", units[i], unit->GetX(), unit->GetY(), "BUILD_FARM");
+            commands.registry("build", "Builds", units[i], unit->GetX(), unit->GetY());
+            std::vector<PlayerMovePath> paths; std::string pathError;
+            if(!playerMovePaths(engine,active,units[i],paths,pathError)) throw std::runtime_error(pathError);
+            for(size_t p=0;p<paths.size();++p) {
+                const PlayerMovePath& path=paths[p];
+                commands.add("move_to",units[i],path.x,path.y,"-",&paths,&path);
+                commands.add("embark",units[i],path.x,path.y,"-",&paths,&path);
+                commands.add("disembark",units[i],path.x,path.y,"-",&paths,&path);
+            }
             CvInterfacePtr<ICvPlot1> from(map->GetPlot(unit->GetX(), unit->GetY()));
             for (int direction = 0; direction < NUM_DIRECTION_TYPES; ++direction) {
                 CvInterfacePtr<ICvPlot1> to(from->GetNeighboringPlot((DirectionTypes)direction));
-                // shortcut: visible targets still inherit invisible-blocker effects; revisit with a fog-safe movement preview.
                 if (to && to->IsVisible(player->GetTeam(), false)) {
-                    int x, y; to->GetPosition(x, y); commands.add("move", units[i], x, y);
+                    int x, y; to->GetPosition(x, y); commands.add("move", units[i], x, y,"-",&paths);
                 }
             }
             for (size_t j = 0; j < targets.size(); ++j) {
                 const CoreCommandTarget& target = targets[j]; std::string symbol = num(target.player) + ":" + num(target.unit);
                 commands.add("attack", units[i], target.x, target.y, symbol);
                 commands.add("ranged_attack", units[i], target.x, target.y, symbol);
+            }
+            for(size_t j=0;j<cityTargets.size();++j) {
+                const CoreCommandTarget& target=cityTargets[j]; std::string symbol=num(target.player)+":"+num(target.unit);
+                commands.add("attack_city",units[i],target.x,target.y,symbol);
+                commands.add("ranged_attack_city",units[i],target.x,target.y,symbol);
             }
         }
         Database::Results events;
@@ -191,7 +217,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
         + ",\"next_sequence\":" + num(nextSequence) + ",\"phase\":"
         + jstr(g.diplomacyFrom >= 0 ? "diplomacy" : humanActive ? "human_active" : "initial")
         + ",\"commands\":" + commands.json + "],\"units\":" + readiness
-        + ",\"limits\":[\"fortify is not a host command\",\"move targets are visible adjacent plots only\","
-          "\"attacks target visible non-city combat units only\",\"BUILD_FARM is the only host build command\","
+        + ",\"limits\":[\"legacy move is adjacent; move_to previews traverse visible plots only, ignore invisible stacking units and danger, and may differ from ordinary native execution as information changes\","
+          "\"combat requires visible targets and an existing war\","
           "\"only the existing host diplomacy buttons are supported\"]}";
 }

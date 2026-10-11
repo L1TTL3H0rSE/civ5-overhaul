@@ -325,6 +325,7 @@ extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
         if (!loadSave(core->context, save.c_str(), coreError)) throw std::runtime_error(coreError);
         CvInterfacePtr<ICvGame1>(core->context->GetGame())->DoGameStarted();
         CvInterfacePtr<ICvMap1> map(core->context->GetMap()); map->RecalculateLandmasses();
+        if(!r12LoadedCopySetup(core->engine,coreError)) throw std::runtime_error(coreError);
         CvInterfacePtr<ICvGame1>(core->context->GetGame())->UpdateTestEndTurn();
         if (!validate(core->context, coreError)) throw std::runtime_error(coreError);
         r1_call("core.loaded.lock_depth", num(core->engine.depth).c_str());

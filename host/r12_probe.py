@@ -1,0 +1,282 @@
+"""R12 real x64 core script and identical standalone replay; no timeout kills."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import subprocess
+import shutil
+import sqlite3
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from host.cl3_probe import run as cl3
+from stand.bench import agent
+from stand.bench.run_episode import wire_command
+
+WORK = ROOT / 'host/work/r12'
+cl3.WORK = WORK / 'inputs'
+
+
+def wire(command, sequence, obs):
+    row = wire_command(command, sequence, obs)
+    if row['type'] in ('production', 'train', 'project', 'process') and row['unit'] == -1:
+        row['unit'] = next(c['id'] for c in obs['own']['cities'] if (c['x'], c['y']) == (row['x'], row['y']))
+    return ' '.join(str(row[k]) for k in ('version', 'id', 'turn', 'phase', 'player', 'unit', 'type', 'x', 'y', 'symbol'))
+
+
+def editor_plan(legal, player, mode='editor'):
+    if mode in ('gold', 'gpt'):
+        kind = 'deal_' + mode
+        candidate = next(row for row in legal['commands'] if row['type'] == kind)
+        return [(kind, 2147483647, candidate['symbol'], True),
+                (kind, candidate['y'], candidate['symbol'], False), ('diplomacy_choice', 0, '-', False)]
+    item = next(row for row in legal['trade']['items'] if row['from'] == player and row['type'] in (5, 11))
+    kind = 'deal_open_borders' if item['type'] == 5 else 'deal_embassy'
+    plan = [('deal_remove', item['index'], '-', False),
+            (kind, 0, str(player), False), (kind, 0, str(player), True)]
+    return plan + [('diplomacy_choice', 0, '-', False)]
+
+
+def preserve_pending_copy(directory, suffix, target, observation):
+    """Copy native bytes inside the callback; run the full Python audit after it returns."""
+    target.mkdir(parents=True)
+    names = dict(snapshot=f'snap_{suffix}.json', observation=f'obs_{suffix}_p{observation["viewer"]["player"]}.json',
+                 audit=f'observation_audit_{suffix}.json')
+    cl3.require(cl3.read(directory/names['observation']) == observation, 'pending observation differs from native sidecar')
+    result = {}
+    for kind, name in names.items():
+        source, dest = directory/name, target/(kind+'.json')
+        if source.stat().st_size >= 1024*1024:
+            cl3.memory_gate.disk_wait('pending-copy-'+kind, target/'disk-gates.jsonl')
+        shutil.copy2(source, dest)
+        result[kind] = cl3.info(dest)
+    return result
+
+
+def audit_pending(directory, pending):
+    if not pending:
+        return
+    with sqlite3.connect((directory/'gameplay.db').as_uri()+'?mode=ro', uri=True) as db:
+        promotions = dict(db.execute('SELECT ID,Type FROM UnitPromotions'))
+    for item in pending:
+        copied = item['boundary']
+        snapshot, obs = (cl3.read(Path(copied[k]['path'])) for k in ('snapshot','observation'))
+        player = obs['viewer']['player']
+        audit = cl3.stand.validate_observation_audit(cl3.read(Path(copied['audit']['path'])), snapshot, [player])
+        cl3.stand.validate_observation(obs, snapshot, audit, player, promotions)
+        cl3.stand.validate_combat(snapshot)
+        item['deferred_audit'] = 'PASS'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--save', default=cl3.SAVE)
+    parser.add_argument('--turns', type=int, default=6)
+    parser.add_argument('--hostile', action='store_true')
+    parser.add_argument('--coop-choice', type=int, choices=(1,2,3,4), default=1)
+    parser.add_argument('--checkpoint-turn', type=int, help='also preserve a healthy intermediate v2 checkpoint')
+    parser.add_argument('--trade', choices=('accept','edit','counter','editor','gold','gpt'))
+    parser.add_argument('--core-only', action='store_true')
+    parser.add_argument('--query-legal', action='store_true', help='compare R12 standalone pending legal queries')
+    parser.add_argument('--organic', action='store_true', help='B1 discovery: list mandatory choices; submit ordinary B1 orders directly')
+    parser.add_argument('--reference-t152', type=Path, help='read-only R11 final snapshot, compared on reaching the reconstructed boundary')
+    parser.add_argument('--finish-existing', action='store_true', help='finish reload/replay after a recorded harness-only failure')
+    parser.add_argument('--bundle', type=Path, default=ROOT/'host/out/x64-43')
+    parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    if not args.worker:
+        cl3.require(WORK.resolve() in out.parents and (args.finish_existing or not out.exists()), 'fresh private R12 output required')
+        began=time.perf_counter()
+        child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),*sys.argv[1:],'--worker'])
+        code=child.wait()
+        if out.exists():
+            cl3.write(out/'process.json',dict(pid=child.pid,exit=code,seconds=time.perf_counter()-began))
+            report_path=out/'run.json'
+            if report_path.exists():
+                report=cl3.read(report_path)
+                if code and report['status']=='RUNNING':
+                    report.update(status='FAIL',error='native worker exited before finalization',native_exit=code)
+                    cl3.write(report_path,report)
+        return code
+    if args.finish_existing:
+        cl3.require(WORK.resolve() in out.parents and out.is_dir(), 'existing private R12 run required')
+        report=cl3.read(out/'run.json'); result=report['core']; bundle=args.bundle.resolve()
+        cl3.require(result.get('save') and result.get('final_suffix') and all(r['reply']['status']=='ok' for r in result['commands']), 'cannot recover an unfinished native command')
+        cl3.require(cl3.info(Path(result['save']['path']))==result['save'], 'checkpoint changed')
+        os.environ.update(cl3.ENVIRONMENT)
+        core=cl3.Core(bundle,out)
+        try:
+            result['reload']=core.open(out/'verified-reload',Path(result['save']['path']),out/'mods.json')
+            core.json('observe')
+            result['reload']['comparison']=cl3.compare_boundaries(out/'core',out/'verified-reload',result['final_suffix'],'initial')
+            core.close(); result['status']='PASS'
+            report['host']=cl3.replay(bundle/'civ5host64.exe',out,Path(report['input']['path']),out/'mods.json',result)
+            report['recovered_harness_error']=report.pop('error',None)
+            report['status']='PASS'
+        except Exception as error:
+            report.update(status='FAIL',error=str(error))
+        finally:
+            core.close(); cl3.write(out/'run.json',report)
+        return 0 if report['status']=='PASS' else 1
+    cl3.require(WORK.resolve() in out.parents and not out.exists(), 'fresh R12 output required')
+    out.mkdir(parents=True)
+    bundle = args.bundle.resolve()
+    save = (cl3.WORK / args.save).resolve()
+    mods = out / 'mods.json'
+    cl3.write(mods, cl3.registry(cl3.WORK / cl3.SAVE))
+    os.environ.update(cl3.ENVIRONMENT)
+    report = dict(status='RUNNING', input=cl3.info(save), environment=cl3.ENVIRONMENT,
+                  callback_observations='API at callback entry, native command sidecars after edits; copied-byte audits run after end_turn returns',
+                  binaries=[cl3.info(p) for p in [bundle/'civ5host64.exe', *sorted(bundle.glob('*.dll'))]],
+                  core=dict(status='RUNNING', pid=os.getpid(), commands=[], pending_dialogs=[], turns=[], choices=[]))
+    result = report['core']
+    result['query_pending_legal']=args.query_legal
+    cl3.write(out/'run.json', report)
+    core = cl3.Core(bundle, out)
+    directory = out/'core'
+    errors = []
+
+    def record():
+        cl3.write(out/'run.json', report)
+
+    def drain():
+        while core.json('drain_events'):
+            pass
+
+    def progress(_, payload):
+        try:
+            row = json.loads(payload)
+            drain()
+            if row['status'] != 'pending':
+                return
+            obs = core.json('observe')
+            legal = core.json('legal_commands')
+            dialog = obs['choices']['diplomacy'][0]
+            choice = 2 if args.hostile and dialog['state'] == 13 else min(o['id'] for o in dialog['options'])
+            if dialog['state'] == 30:
+                choice = args.coop_choice
+            plan = [('diplomacy_choice', button, '-', button==99) for button in
+                    ([99, choice] if (args.hostile and dialog['state'] == 13) or dialog['state'] == 30 else [choice])]
+            if args.trade and dialog['state']==4:
+                plan=[]
+                if args.trade=='accept' and not result.get('trade_refusal_exercised'):
+                    plan=[('deal_remove',999,'-',True)]
+                    result['trade_refusal_exercised']=True
+                if args.trade in ('edit','counter'):
+                    remove=next(item for item in legal['trade']['items'] if item['from']==0)
+                    plan += [('deal_remove',remove['index'],'-',False),
+                             ('diplomacy_choice',1 if args.trade=='edit' else 2,'-',False)]
+                plan += [('diplomacy_choice',0 if args.trade=='edit' else 1,'-',False)]
+                if args.trade in ('editor', 'gold', 'gpt'):
+                    plan = editor_plan(legal, obs['viewer']['player'], args.trade)
+            for kind,button,symbol,refusal in plan:
+                legal = core.json('legal_commands')
+                sequence = legal['next_sequence']
+                request = f'1 {sequence} {obs["turn"]} diplomacy 0 -1 {kind} {dialog["from"]} {button} {symbol}'
+                index = len(result['pending_dialogs'])
+                pending_started = time.perf_counter()
+                pending = dict(index=index, reply={k:v for k,v in row.items() if k!='legal'}, legal=legal,
+                    request=request, boundary=preserve_pending_copy(directory, f'step_{row["id"]}', out/'pending'/str(index), obs))
+                pending['copy_seconds'] = time.perf_counter()-pending_started
+                result['pending_dialogs'].append(pending)
+                record()
+                submit_started = time.perf_counter()
+                answer = core.json('submit', request.encode('ascii'))
+                pending['submit_seconds'] = time.perf_counter()-submit_started
+                pending['answer'] = answer
+                record()
+                cl3.require(answer['status'] == ('rejected' if refusal else 'ok'), 'diplomacy result: '+json.dumps(answer))
+                row = answer
+                obs = cl3.read(directory/f'obs_step_{answer["id"]}_p{obs["viewer"]["player"]}.json')
+                if not obs['choices']['diplomacy']:
+                    break
+            cl3.require(not obs['choices']['diplomacy'], 'trade edit sequence left a mandatory response pending')
+        except Exception as error:
+            errors.append(str(error))
+            report['callback_errors'] = errors
+            record()
+
+    callback = cl3.PROGRESS(progress)
+    started = previous = time.perf_counter()
+    try:
+        result['load'] = core.open(directory, save, mods)
+        obs = core.json('observe')
+        initial = obs['turn']
+        suffix = 'initial'
+        sequence = 1
+        for _ in range(1600):
+            if not result['turns'] or result['turns'][-1]['turn'] != obs['turn']:
+                now = time.perf_counter()
+                result['turns'].append(dict(turn=obs['turn'], seconds=now-previous,
+                    private_bytes=cl3.private_bytes(), snapshot=cl3.info(directory/f'snap_{suffix}.json')))
+                previous = now
+                print('TURN', obs['turn'], result['turns'][-1]['seconds'], flush=True)
+                if args.checkpoint_turn == obs['turn']:
+                    checkpoint = out/f'checkpoint-t{obs["turn"]}.c5rt'
+                    core.checked(core.dll.civ5core_save(core.handle, cl3.encoded(checkpoint)))
+                    result['intermediate_save'] = cl3.info(checkpoint)
+                if args.reference_t152 and obs['turn']==152:
+                    result['r11_t152'] = dict(reference=cl3.info(args.reference_t152), tolerance=0,
+                        paths=cl3.compare_paths(cl3.read(args.reference_t152), cl3.read(directory/f'snap_{suffix}.json')))
+                    record()
+            if obs['turn'] >= initial + args.turns:
+                break
+            response = agent.decide(obs)
+            cl3.require(response['command'] is not None, 'B1 blocked: '+str(response['reason']))
+            command = response['command']
+            mandatory_choice = obs['mandatory']['blocking_type'] not in (-1, 5)
+            legal = core.json('legal_commands') if not args.organic or mandatory_choice else None
+            request = wire(command, sequence, obs)
+            if legal:
+                cl3.require(request in [a['request'] for a in legal['commands']], 'B1 command missing from legal_commands: '+request)
+            if obs['mandatory']['blocking_type'] not in (-1, 5):
+                result['choices'].append(dict(turn=obs['turn'], mandatory=obs['mandatory'], choices=obs['choices'], legal=legal))
+            pending_start = len(result['pending_dialogs'])
+            step_started = time.perf_counter()
+            result['pending_request'] = request
+            record()
+            reply = core.json('end_turn', 90000, callback, None) if command['type']=='end_turn' else core.json('submit', request.encode('ascii'))
+            audit_pending(directory, result['pending_dialogs'][pending_start:])
+            result['commands'].append(dict(request=request, reply=reply, kind=command['type'],
+                pending=list(range(pending_start,len(result['pending_dialogs']))), seconds=time.perf_counter()-step_started))
+            del result['pending_request']
+            record()
+            cl3.require(not errors, '; '.join(errors))
+            cl3.require(reply['status']=='ok', 'native command failed: '+json.dumps(reply))
+            sequence = reply['id'] + 1
+            suffix = f'step_{reply["id"]}'
+            _, obs = cl3.boundary(directory, suffix, core.json('observe'))
+            drain()
+        else:
+            raise ValueError('1600 command limit')
+        result['final_suffix'] = suffix
+        checkpoint = out/'checkpoint.c5rt'
+        core.checked(core.dll.civ5core_save(core.handle, cl3.encoded(checkpoint)))
+        result['save'] = cl3.info(checkpoint)
+        core.close()
+        result['reload'] = core.open(out/'reload', checkpoint, mods)
+        core.json('observe')
+        result['reload']['comparison'] = cl3.compare_boundaries(directory, out/'reload', suffix, 'initial')
+        core.close()
+        result['status'] = 'PASS'
+        record()
+        if not args.core_only:
+            report['host'] = cl3.replay(bundle/'civ5host64.exe', out, save, mods, result)
+        report['status'] = 'PASS'
+    except Exception as error:
+        report.update(status='FAIL', error=str(error))
+        print('FAIL', error, flush=True)
+    finally:
+        core.close()
+        report['seconds'] = time.perf_counter()-started
+        report['input_unchanged'] = cl3.info(save)==report['input']
+        record()
+    return 0 if report['status']=='PASS' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

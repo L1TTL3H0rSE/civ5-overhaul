@@ -764,6 +764,20 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 }
 #endif
 struct Engine : EngineStubs {
+    void GameplayUnitMissionEnd(ICvUnit1* unit) override {
+        if (cl3events::active()) {
+            cl3events::Event cl3_event("engine", "engine.GameplayUnitMissionEnd");
+            cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit)); cl3_event.emit();
+        }
+        R1_ICV("engine.GameplayUnitMissionEnd")
+        if(!unit) { fail("mission-end callback omitted the unit"); return; }
+        // VP already set its mission timer to zero; this void callback publishes the completion.
+        FILE* log=fopen((std::string(g.arg("out"))+"\\mission_ends.jsonl").c_str(),"a");
+        if(!log) { fail("cannot journal mission completion"); return; }
+        int wrote=fprintf(log,"{\"turn\":%d,\"player\":%d,\"unit\":%d,\"x\":%d,\"y\":%d,\"moves\":%d}\n",
+            CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(),unit->GetOwner(),unit->GetID(),unit->GetX(),unit->GetY(),unit->MovesLeft());
+        if(fclose(log) || wrote<0) fail("mission completion journal write failed");
+    }
     ScriptSystem script;
     UserInterface ui;
     Database::Connection* db;
@@ -1630,6 +1644,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
 
 #include "actions.h"
 #include "session.h"
+#include "r12_lab.h"
 #include "core/commands.h"
 
 // All slots remain computer-controlled; no spare major slot exists for VP's SetAIAutoPlay observer.
@@ -1938,6 +1953,7 @@ static int runHost(int argc, char** argv) {
 #endif
     // Publish current readiness before the first action/snapshot. The exe refreshes this per frame;
     // snapshots and rejected requests must only read it. Auto-end-turn is disabled by this host.
+    if (go && mode == "load") go=r12LoadedCopySetup(engine,err);
     if (go && mode != "init") CvInterfacePtr<ICvGame1>(ctx->GetGame())->UpdateTestEndTurn();
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
 #ifdef CIV5_CL2_REFERENCE

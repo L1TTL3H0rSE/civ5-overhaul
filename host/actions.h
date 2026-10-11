@@ -3,10 +3,21 @@ struct Action {
     int seq, turn, player, unit, x, y, targetPlayer, targetUnit;
     std::string phase, type, checkpoint;
 };
+#include "player_move.h"
+#include "city_attack.h"
 
 static bool productionAction(const std::string& type) { return type == "production" || type == "train" || type == "project" || type == "process"; }
 static bool promotionAction(const std::string& type) { return type == "promote" || type == "promotion"; }
 static bool attackAction(const std::string& type) { return type == "attack" || type == "ranged_attack"; }
+static const char* unitOrderMission(const std::string& type) {
+    return type=="fortify"?"MISSION_FORTIFY":type=="sleep"?"MISSION_SLEEP":type=="alert"?"MISSION_ALERT":type=="heal"?"MISSION_HEAL":type=="pillage"?"MISSION_PILLAGE":NULL;
+}
+static bool unitOrderAction(const std::string& type) { return unitOrderMission(type) || type=="wake" || type=="upgrade"; }
+static bool plotWorkState(lua_State* L, const std::string& plot, std::vector<int>& values) {
+    const char* fields[]={":GetImprovementType()",":GetRouteType()",":GetFeatureType()",":IsImprovementPillaged()",":IsRoutePillaged()"};
+    for(int i=0;i<5;++i) { int value=-1; if(!readOnlyScalar(L,plot+fields[i],value)) return false; values.push_back(value); }
+    return true;
+}
 static OrderTypes productionOrder(const std::string& type) { return type == "train" ? ORDER_TRAIN : type == "project" ? ORDER_CREATE : type == "process" ? ORDER_MAINTAIN : ORDER_CONSTRUCT; }
 static const char* productionGetter(const std::string& type) { return type == "train" ? ":GetProductionUnit()" : type == "project" ? ":GetProductionProject()" : type == "process" ? ":GetProductionProcess()" : ":GetProductionBuilding()"; }
 
@@ -27,11 +38,12 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "continue_mission" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
-         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal")) {
+         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal" && !unitOrderAction(a.type) && !playerMoveAction(a.type) && !cityAttackAction(a.type))) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
-    if (a.type == "league_enact" || a.type == "league_repeal") parameters = a.unit == -1 && a.x >= 0 && (a.type == "league_enact" ? a.y >= -1 : a.y == -1) && a.checkpoint == "-";
+    if(playerMoveAction(a.type)) parameters=a.unit>=0 && a.x>=0 && a.y>=0 && a.checkpoint=="-";
+    else if (a.type == "league_enact" || a.type == "league_repeal") parameters = a.unit == -1 && a.x >= 0 && (a.type == "league_enact" ? a.y >= -1 : a.y == -1) && a.checkpoint == "-";
     else if (a.type == "event_choice") parameters = a.unit == -1 && a.x >= 0 && a.y >= 0 && a.checkpoint == "-";
     else if (a.type == "research") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "TECH_");
     else if (a.type == "policy_branch") parameters = a.unit == -1 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "POLICY_BRANCH_");
@@ -40,10 +52,10 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
     else if (a.type == "promotion") parameters = a.unit >= 0 && a.x == -1 && a.y == -1 && actionTypeKey(a.checkpoint, "PROMOTION_");
     else if (a.type == "production") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "BUILDING_");
     else if (a.type == "train") parameters = a.unit >= -1 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint, "UNIT_");
-    else if (a.type == "build") parameters = a.unit >= 0 && a.x >= 0 && a.y >= 0 && a.checkpoint == "BUILD_FARM";
+    else if (a.type == "build") parameters = a.unit >= 0 && a.x >= 0 && a.y >= 0 && actionTypeKey(a.checkpoint,"BUILD_");
     else if (a.type == "promote") parameters = a.unit >= 0 && a.x == -1 && a.y == -1 &&
         (a.checkpoint == "PROMOTION_SHOCK_1" || a.checkpoint == "PROMOTION_DRILL_1");
-    else if (attackAction(a.type)) {
+    else if (attackAction(a.type) || cityAttackAction(a.type)) {
         size_t split = a.checkpoint.find(':');
         if (split != std::string::npos && split > 0 && split + 1 < a.checkpoint.size() &&
             a.checkpoint.find(':', split + 1) == std::string::npos) {
@@ -144,7 +156,7 @@ static bool readActions(const char* path, std::vector<Action>& actions, std::str
 }
 
 // Preflight reads readiness at the last accepted action boundary; a rejection must not refresh caches.
-static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& err, bool singleStep = false) {
+static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& err, bool singleStep = false, const std::vector<PlayerMovePath>* paths=NULL) {
     CvInterfacePtr<ICvGame1> game(ctx->GetGame());
     if (game->GetGameTurn() != a.turn || game->GetActivePlayer() != a.player) {
         err = "action " + num(a.seq) + ": wrong turn or active player"; return false;
@@ -154,6 +166,20 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         err = "action phase is not human_active"; return false;
     }
     std::string lp = "Players[" + num(a.player) + "]";
+    if(playerMoveAction(a.type) && !checkPlayerMove(ctx,engine,a,err,paths)) return false;
+    if(a.type=="move" && paths && !checkPlayerMove(ctx,engine,a,err,paths)) return false;
+    if(cityAttackAction(a.type) && !checkCityAttack(ctx,engine,a,err)) return false;
+    if(unitOrderAction(a.type)) {
+        CvInterfacePtr<ICvUnit1> unit(pl->GetUnit(a.unit));
+        if(!unit || unit->IsBusy()) { err="unit order requires an owned non-busy unit"; return false; }
+        std::string lu=lp+":GetUnitByID("+num(a.unit)+")", predicate;
+        if(a.type=="wake") predicate="not "+lu+":IsAutomated() and ("+lu+":GetActivityType()==ActivityTypes.ACTIVITY_HOLD or "+lu+":GetActivityType()==ActivityTypes.ACTIVITY_SLEEP or "+lu+":GetActivityType()==ActivityTypes.ACTIVITY_HEAL or "+lu+":GetActivityType()==ActivityTypes.ACTIVITY_SENTRY)";
+        else if(a.type=="upgrade") predicate=lu+":CanDoCommand("+num(COMMAND_UPGRADE)+",-1,-1,0,1)";
+        else predicate=lu+":CanStartMission("+num(infoType(ctx,unitOrderMission(a.type)))+",-1,-1,nil,0)";
+        int allowed=0;
+        if(!readOnlyScalar(engine.script.state(),predicate,allowed)) { err="native unit order applicability unavailable"; return false; }
+        if(!allowed || (a.type!="wake" && unit->MovesLeft()<=0)) { err="native "+std::string(a.type=="wake"?"activity is not wakeable":a.type=="upgrade"?"CanDoCommand(UPGRADE) refused":"CanStartMission refused")+": "+a.type; return false; }
+    }
     if (a.type == "continue_mission") {
         ICvUnit1* unit = pl->GetUnit(a.unit);
         bool ready = canContinueMission(ctx, unit);
@@ -236,9 +262,9 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
         }
         if (a.type == "build") {
             int id = actionInfo(ctx, a, engine.db), allowed = 0;
-            if (id < 0 || u->GetUnitType() != infoType(ctx, "UNIT_WORKER") || u->GetX() != a.x || u->GetY() != a.y ||
+            if (id < 0 || u->GetX() != a.x || u->GetY() != a.y ||
                 !readOnlyScalar(engine.script.state(), lp + ":GetUnitByID(" + num(a.unit) + "):CanBuild(Map.GetPlot(" + num(a.x) + "," + num(a.y) + ")," + num(id) + ",0,1)", allowed) || !allowed) {
-                err = "build requires a ready owned Worker on the applicable target"; return false;
+                err = "build requires an owned ready builder at the target and native CanBuild=true"; return false;
             }
         }
         if (a.type == "found") {
@@ -247,7 +273,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
                 err = "found command not applicable"; return false;
             }
         }
-        if (a.type == "move") {
+        if (a.type == "move" && !paths) {
             CvInterfacePtr<ICvMap1> map(ctx->GetMap());
             if (a.x < 0 || a.y < 0 || a.x >= map->GetGridWidth() || a.y >= map->GetGridHeight()) {
                 err = "move destination not applicable: outside map"; return false;
@@ -313,6 +339,63 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
             if (unit) unit->Destroy();
             if (!busy) break;
             engine.update(game);
+        }
+    } else if(cityAttackAction(a.type)) {
+        if(!executeCityAttack(ctx,engine,a,err)) return false;
+    } else if(playerMoveAction(a.type)) {
+        CvInterfacePtr<ICvUnit1> before(pl->GetUnit(a.unit));
+        int x=before->GetX(),y=before->GetY(),moves=before->MovesLeft();
+        if(!journal(ctx,a.phase.c_str(),a.player,a.unit,a.type.c_str(),"{\"x\":"+num(a.x)+",\"y\":"+num(a.y)+",\"mission_flags\":0}")) return false;
+        ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)a.player,a.unit,(MissionTypes)infoType(ctx,"MISSION_MOVE_TO"),a.x,a.y,0,false);
+        for(int frame=0;frame<200;++frame) {
+            engine.update(game);
+            CvInterfacePtr<ICvUnit1> unit(pl->GetUnit(a.unit));
+            if(!unit || !unit->IsBusy()) break;
+        }
+        CvInterfacePtr<ICvUnit1> unit(pl->GetUnit(a.unit));
+        if(!unit || unit->IsBusy() || ((unit->GetX()==x && unit->GetY()==y) || unit->MovesLeft()>=moves)) { err="native MOVE_TO did not advance; current engine route differs from visible-information preview"; return false; }
+        if(a.type!="move_to") {
+            int embarked=-1;
+            if(!readOnlyScalar(engine.script.state(),"Players["+num(a.player)+"]:GetUnitByID("+num(a.unit)+"):IsEmbarked()",embarked)
+                || unit->GetX()!=a.x || unit->GetY()!=a.y || embarked!=(a.type=="embark"?1:0)) { err="native embark/disembark effect mismatch"; return false; }
+        }
+        g.movedUnit=a.unit; g.movesAfterCommand=unit->MovesLeft();
+    } else if (unitOrderAction(a.type)) {
+        CvInterfacePtr<ICvUnit1> beforeUnit(pl->GetUnit(a.unit));
+        int x=beforeUnit->GetX(),y=beforeUnit->GetY(),moves=beforeUnit->MovesLeft(),upgrade=-1;
+        std::string lu="Players["+num(a.player)+"]:GetUnitByID("+num(a.unit)+")";
+        std::string plot="Map.GetPlot("+num(x)+","+num(y)+")";
+        std::vector<int> beforePlot,afterPlot;
+        std::vector<int> beforeUnits;
+        if(a.type=="upgrade") {
+            int iterator=0;
+            for(ICvUnit1* u=pl->FirstUnit(&iterator); u; u=pl->NextUnit(&iterator)) { beforeUnits.push_back(u->GetID()); u->Destroy(); }
+        }
+        if(a.type=="pillage" && !plotWorkState(engine.script.state(),plot,beforePlot)) { err="pillage plot state unavailable"; return false; }
+        if(a.type=="upgrade" && !readOnlyScalar(engine.script.state(),lu+":GetUpgradeUnitType()",upgrade)) { err="native upgrade target unavailable"; return false; }
+        if(!journal(ctx,a.phase.c_str(),a.player,a.unit,a.type.c_str(),"{}")) return false;
+        if(a.type=="wake") {
+            lua_State* L=engine.script.state(); int top=lua_gettop(L);
+            std::string code=lu+":SetActivityType(ActivityTypes.ACTIVITY_AWAKE)";
+            bool ok=luaL_loadstring(L,code.c_str())==0 && lua_pcall(L,0,0,0)==0;
+            lua_settop(L,top); if(!ok) { err="native wake failed"; return false; }
+        } else if(a.type=="upgrade") ctx->GetNetMessageHandler()->ResponseDoCommand((PlayerTypes)a.player,a.unit,COMMAND_UPGRADE,-1,-1,false);
+        else ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)a.player,a.unit,(MissionTypes)infoType(ctx,unitOrderMission(a.type)),-1,-1,0,false);
+        engine.update(game);
+        CvInterfacePtr<ICvUnit1> afterUnit(pl->GetUnit(a.unit));
+        if(a.type=="upgrade") {
+            int iterator=0, replacements=0;
+            for(ICvUnit1* u=pl->FirstUnit(&iterator); u; u=pl->NextUnit(&iterator)) {
+                if(std::find(beforeUnits.begin(),beforeUnits.end(),u->GetID())==beforeUnits.end() && u->GetUnitType()==upgrade && u->GetX()==x && u->GetY()==y) ++replacements;
+                u->Destroy();
+            }
+            if(afterUnit || replacements!=1) { err="upgrade did not replace the unit with one native upgrade"; return false; }
+        } else if(!afterUnit || afterUnit->IsBusy() || afterUnit->GetX()!=x || afterUnit->GetY()!=y) { err="unit order lost or moved the unit"; return false; }
+        else if(a.type=="pillage") {
+            if(!plotWorkState(engine.script.state(),plot,afterPlot) || beforePlot==afterPlot) { err="pillage did not change native improvement/route state"; return false; }
+        } else {
+            int activity=-1,expected=a.type=="wake"?ACTIVITY_AWAKE:a.type=="heal"?ACTIVITY_HEAL:a.type=="alert"?ACTIVITY_SENTRY:ACTIVITY_SLEEP;
+            if(!readOnlyScalar(engine.script.state(),lu+":GetActivityType()",activity) || activity!=expected || afterUnit->MovesLeft()!=moves) { err="native unit activity or movement effect mismatch"; return false; }
         }
     } else if (a.type == "policy") {
         int id = actionInfo(ctx, a, engine.db), applied = 0;
@@ -406,15 +489,17 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
         if (attacker) attacker->Destroy(); if (defender) defender->Destroy(); enemy->Destroy();
         if (g.movedUnit == a.unit) { g.movedUnit = -1; g.movesAfterCommand = -1; }
     } else if (a.type == "build") {
-        int id = actionInfo(ctx, a, engine.db), before = -1, progress = -1, finished = 0;
+        int id = actionInfo(ctx, a, engine.db), before = -1, progress = -1;
         std::string plot = "Map.GetPlot(" + num(a.x) + "," + num(a.y) + ")";
+        std::vector<int> beforePlot,afterPlot;
+        if(!plotWorkState(engine.script.state(),plot,beforePlot)) { err="build plot state unavailable"; return false; }
         if (!readOnlyScalar(engine.script.state(), plot + ":GetBuildProgress(" + num(id) + ")", before)) { err = "build progress unavailable"; return false; }
         if (!journal(ctx, a.phase.c_str(), a.player, a.unit, "build", "{\"x\":" + num(a.x) + ",\"y\":" + num(a.y) + ",\"build\":" + jstr(a.checkpoint) + "}")) return false;
         ctx->GetNetMessageHandler()->ResponsePushMission((PlayerTypes)a.player, a.unit, (MissionTypes)infoType(ctx, "MISSION_BUILD"), id, -1, 0, false);
         engine.update(game);
         if (!readOnlyScalar(engine.script.state(), plot + ":GetBuildProgress(" + num(id) + ")", progress) ||
-            !readOnlyScalar(engine.script.state(), plot + ":GetImprovementType()==" + num(infoType(ctx, "IMPROVEMENT_FARM")) + " and not " + plot + ":IsImprovementPillaged()", finished) ||
-            (!finished && progress <= before)) { err = "build neither advanced nor completed the improvement"; return false; }
+            !plotWorkState(engine.script.state(),plot,afterPlot) ||
+            (beforePlot==afterPlot && progress <= before)) { err = "build neither advanced nor changed the native improvement/route/feature state"; return false; }
         // Work may consume restored movement on later turns; its own progress is the continuation proof.
         if (g.movedUnit == a.unit) { g.movedUnit = -1; g.movesAfterCommand = -1; }
     } else {
