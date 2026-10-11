@@ -269,7 +269,7 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         DWORD attr = GetFileAttributesA(out.c_str());
         requireCore(attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY), "output directory must exist");
         core = new Core; core->id = ++generation; core->directory = directory;
-        cl3events::install(&core->events);
+        cl3events::install(&core->events, &core->engine.ui.callbacks);
         char journal[32768]; DWORD journalSize = GetEnvironmentVariableA("CIV5_R1_JOURNAL", journal, sizeof journal);
         requireCore(journalSize < sizeof journal, "journal environment path too long");
         core->hadJournal = journalSize != 0; if (journalSize) core->previousJournal = journal;

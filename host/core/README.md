@@ -328,3 +328,51 @@ missions and other gameplay changes require the shared player_v1 entry points
 owned by R12. CL4 neither calls mutating native Lua as a substitute nor guesses
 a wire request. Client window/context focus, popup lifecycle and render state
 remain client inputs; selection alone does not imply a city screen is visible.
+
+Notification/HUD services:
+
+- `civ5core_ui_drain_callbacks` has its own ordered queue of copied UI/engine
+  callbacks, including notification Add/Remove, dirty flags, popups and native
+  minimap marks. Pulls do not consume `civ5core_drain_events`. Both streams
+  preserve native parameter names/types and production order. The HUD stream
+  omits GameEvents/LuaEvents; its sequence numbers are independent. Drain in
+  batches until `[]`; strings are borrowed until the next JSON-returning call.
+- `civ5core_ui_notifications` returns the active player's callback cache, keyed
+  by player and native lookup ID, sorted by ID for inspection. It is not a
+  fabricated saved list or a UI bundle order. An Add for an existing ID updates
+  its copied record; Remove erases it. Raw callbacks retain every occurrence.
+- `UI.RebroadcastNotifications()` / `civ5core_ui_rebroadcast_notifications`
+  calls native `Rebroadcast` and produces no immediate Add events. At a chosen
+  UI update boundary, `civ5core_ui_update_notifications` invokes the DLL's real
+  `CvNotifications::Update` for the active human. It expires/broadcasts native
+  entries, writes a fresh command audit boundary and does not advance the turn.
+  This requires the matching open VP DLL's `Civ5CL4UpdateNotifications` export.
+- `civ5core_lua_push_notification(handle,L,lookup_id)` pushes exactly seven
+  copied scalars: ID, signed type, tooltip, summary, data, extra, player. The
+  client calls its NotificationAdded listeners with these arguments. X/Y stay
+  metadata, not extra Lua arguments. A missing cached record refuses with no
+  stack change. NotificationRemoved uses the callback's ID/player pair. The
+  caller owns scheduling; the bridge does not invoke a Lua listener itself.
+- `civ5core_notification_can_dismiss` returns the real native permission (−1
+  on ABI error). Activation and user dismissal can cause game/policy/deal
+  effects: `UI.ActivateNotification` and `UI.RemoveNotification` explicitly
+  raise the missing `player_v1 notification_activate/notification_dismiss`
+  dependency. R12 must supply that shared boundary before these inputs work.
+  No guessed popup or direct gameplay mutator is substituted.
+
+`UI.RequestMinimapBroadcast()` (dot or colon) returns zero Lua values and queues
+`CL4.RequestMinimapBroadcast`. Its C ABI counterpart returns
+`status:"pending_renderer"`, native map width/height **in cells**, and null
+texture handle/width/height/padding. The core does not render a minimap and
+cannot supply an original-executable GPU resource. These null metadata fields
+are an explicit absent renderer resource, never a successful texture event.
+The client/map renderer owns creation, pixel dimensions, padding, replacement,
+release and eventual `MinimapTextureBroadcastEvent` delivery. It must not use
+166×118 map cells or XML dimensions as measured texture dimensions.
+
+With CL4 UI enabled, actual `AutoSave(initial,postTurn)` requests join the
+callback stream; the adapter writes no autosave. The client still owns dirty
+mapping/coalescing, popup conversion/acknowledgements, lifecycle events,
+animations, and visibility filtering of full-world engine callbacks. These
+services answer the C4b producer question and parts of C5a G03/G12, not a
+claim of original event timing or complete M3 input support.

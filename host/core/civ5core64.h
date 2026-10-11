@@ -97,6 +97,26 @@ typedef struct civ5core_ui_input {
 } civ5core_ui_input;
 /* Atomic validated input snapshot; booleans must be 0/1. Not save-file state. */
 CIV5CORE_API int civ5core_ui_set_input(civ5core_handle handle, const civ5core_ui_input* input);
+/* Separate ordered copy of UI/engine callbacks; does not consume CL3 events.
+ * Payload fields/strings are copied. Up to 4096 records; drain until [].
+ * notifications is the active player's native callback cache, not save history.
+ * Rebroadcast only schedules; update runs native notification expiry/broadcast,
+ * takes a fresh audit boundary, and never advances the game turn.
+ */
+CIV5CORE_API const char* civ5core_ui_drain_callbacks(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_ui_notifications(civ5core_handle handle);
+CIV5CORE_API int civ5core_ui_rebroadcast_notifications(civ5core_handle handle);
+CIV5CORE_API int civ5core_ui_update_notifications(civ5core_handle handle);
+/* -1 = error, 0/1 = exact DLL MayUserDismiss result, no dismissal performed. */
+CIV5CORE_API int civ5core_notification_can_dismiss(civ5core_handle handle, int lookup_id);
+/* 7 copied Lua scalar results in NotificationAdded order, or 0/error and no
+ * stack change for an absent current callback record. X/Y remain metadata.
+ */
+CIV5CORE_API int civ5core_lua_push_notification(civ5core_handle handle, lua_State* state, int lookup_id);
+/* Queues a renderer request; returns metadata/status pending_renderer, never a
+ * successful texture broadcast. Map cells are not texture pixels or padding.
+ */
+CIV5CORE_API const char* civ5core_ui_request_minimap(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

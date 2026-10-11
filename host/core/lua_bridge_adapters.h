@@ -1,13 +1,17 @@
 #pragma once
+#include "lua_bridge_notifications.h"
 
 // Only the opt-in client bridge extends the executable's existing adapters.
 struct Cl4UserInterface : UserInterface {
     bool scratchPublished;
     bool clientUiEnabled, focused, focusedWidget, popupUp, cityScreenUp, alt, shift, ctrl, explicitPlot;
     int selectedCityPlayer, selectedCity, plotX, plotY, modeValue;
+    cl3events::Queue callbacks;
+    std::map<std::pair<int, int>, Cl4Notification> notifications;
+    unsigned notificationUpdates;
     Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
         popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
-        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0) {}
+        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), notificationUpdates(0) {}
 
     void publishScratchDeal() {
         if (scratchDeal == UINT_MAX) {
@@ -83,4 +87,14 @@ struct Cl4UserInterface : UserInterface {
     bool isPopupUp() override { return clientUiEnabled ? popupUp : UserInterface::isPopupUp(); }
     bool isCityScreenUp() override { return clientUiEnabled ? cityScreenUp : UserInterface::isCityScreenUp(); }
     int GetInterfaceModeValue() override { return clientUiEnabled ? modeValue : UserInterface::GetInterfaceModeValue(); }
+    void AddNotification(int id, NotificationTypes type, const char* text, const char* summary, int data, int extra, PlayerTypes player, int x, int y) override {
+        Cl4Notification value(id, type, text, summary, data, extra, player, x, y);
+        std::pair<int, int> key(player, id);
+        notifications.erase(key); notifications.insert(std::make_pair(key, value));
+        UserInterface::AddNotification(id, type, text, summary, data, extra, player, x, y);
+    }
+    void RemoveNotification(int id, PlayerTypes player) override {
+        notifications.erase(std::make_pair((int)player, id));
+        UserInterface::RemoveNotification(id, player);
+    }
 };

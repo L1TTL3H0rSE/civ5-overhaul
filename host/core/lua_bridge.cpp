@@ -33,12 +33,14 @@ void uiMethod(lua_State* L, const char* name, lua_CFunction function) {
     lua_setfield(L, -2, name);
 }
 void installUiState(lua_State* L);
+void installUiCallbacks(lua_State* L);
 std::string readUiState();
 int installUi(lua_State* L) {
     lua_getglobal(L, "UI");
     if (!lua_istable(L, -1)) return luaL_error(L, "CL4 requires the client's UI table");
     uiMethod(L, "GetScratchDeal", uiScratchDeal);
     installUiState(L);
+    installUiCallbacks(L);
     return 0;
 }
 }
@@ -94,3 +96,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 }
 
 #include "lua_bridge_state.cpp"
+#include "lua_bridge_callbacks.cpp"

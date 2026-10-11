@@ -1,0 +1,7 @@
+// These thunks are linked into our open VP DLL; no VP source or patch is changed.
+#include "CvGameCoreDLLPCH.h"
+#include "CvNotifications.h"
+
+extern "C" __declspec(dllexport) void Civ5CL4UpdateNotifications(int player) {
+    GET_PLAYER((PlayerTypes)player).GetNotifications()->Update();
+}

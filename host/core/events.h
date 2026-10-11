@@ -107,12 +107,15 @@ struct Queue {
     }
 };
 static Queue* queue = NULL;
-inline void install(Queue* value) { queue = value; }
+static Queue* uiQueue = NULL;
+inline void install(Queue* value, Queue* ui = NULL) { queue = value; uiQueue = ui; }
 inline bool active() { return queue != NULL; }
 struct Event {
     std::string row;
     bool first;
-    Event(const char* kind, const char* name, const char* dispatch = NULL) : first(true) {
+    bool uiCallback;
+    Event(const char* kind, const char* name, const char* dispatch = NULL) : first(true),
+        uiCallback(!strcmp(kind, "ui") || !strcmp(kind, "engine")) {
         row = "\"kind\":" + jstr(kind) + ",\"name\":" + jstr(name);
         if (dispatch) row += ",\"dispatch\":" + jstr(dispatch);
         row += ",\"payload\":[";
@@ -121,7 +124,10 @@ struct Event {
         row += std::string(first ? "" : ",") + "{\"name\":" + jstr(name) + ",\"type\":" + jstr(type) + ",\"value\":" + value + "}";
         first = false;
     }
-    void emit() { if (queue) queue->push(row + "]"); }
+    void emit() {
+        if (queue) queue->push(row + "]");
+        if (uiQueue && uiCallback) uiQueue->push(row + "]");
+    }
 };
 
 inline int recordLua(lua_State* L) {
