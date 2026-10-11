@@ -529,7 +529,7 @@ extern "C" const char* civ5core_drain_events(civ5core_handle id) {
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();
     try {
-        checkHandle(id, true); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
+        checkHandle(id, core && core->turnFiber); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume/close must use the original caller fiber");
             core->cancelTurn = true;

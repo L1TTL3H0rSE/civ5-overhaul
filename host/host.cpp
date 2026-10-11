@@ -591,35 +591,37 @@ struct UserInterface : UserInterfaceStubs {
         selectionEvent("clear", NULL);
     }
     void InsertIntoSelectionList(ICvUnit1* unit, bool clear, bool toggle, bool group, bool sound, bool minimal) override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.InsertIntoSelectionList"); cl3_event.arg("unit", "ICvUnit1*", cl3events::unit(unit)); cl3_event.arg("clear", "bool", cl3events::boolean(clear)); cl3_event.arg("toggle", "bool", cl3events::boolean(toggle)); cl3_event.arg("group", "bool", cl3events::boolean(group)); cl3_event.arg("sound", "bool", cl3events::boolean(sound)); cl3_event.arg("minimal", "bool", cl3events::boolean(minimal)); cl3_event.emit(); }
         R1_ICV("ui.InsertIntoSelectionList")
         if(!clear || toggle || group || sound || minimal) { engineUnsupported("ui.InsertIntoSelectionList.group_flags"); return; }
         selectUnit(unit,true,false,false);
     }
     void makeSelectionListDirty() override {
+        if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.makeSelectionListDirty"); cl3_event.emit(); }
         R1_ICV("ui.makeSelectionListDirty")
         setDirty(SelectionButtons_DIRTY_BIT,true);
         setDirty(UnitInfo_DIRTY_BIT,true);
     }
     void clearSelectedCities() override {
         R1_ICV("ui.clearSelectedCities")
-        if(cl3events::active()) { cl3events::Event event("ui","ui.clearSelectedCities"); event.emit(); }
+        if(cl3events::active()) { cl3events::Event cl3_event("ui", "ui.clearSelectedCities"); cl3_event.emit(); }
         // The standalone adapter never retains a selected city; CL4 clears its real input cache.
     }
     void lookAtSelectionPlot(bool release) override {
         R1_ICV("ui.lookAtSelectionPlot")
         if(cl3events::active()) {
-            cl3events::Event event("ui","ui.lookAtSelectionPlot");
-            event.arg("bRelease","bool",cl3events::boolean(release)); event.emit();
+            cl3events::Event cl3_event("ui", "ui.lookAtSelectionPlot");
+            cl3_event.arg("bRelease","bool",cl3events::boolean(release)); cl3_event.emit();
         }
     }
     void ActivateNotification(int id, NotificationTypes type, const char* text, int x, int y, int data, int extra, PlayerTypes player) override {
         R1_ICV("ui.ActivateNotification")
         if(cl3events::active()) {
-            cl3events::Event event("ui","ui.ActivateNotification");
-            event.arg("iID","int",cl3events::integer(id)); event.arg("type","NotificationTypes",cl3events::integer(type));
-            event.arg("cString","const char*",cl3events::string(text)); event.arg("iX","int",cl3events::integer(x));
-            event.arg("iY","int",cl3events::integer(y)); event.arg("iGameIndex","int",cl3events::integer(data));
-            event.arg("iExtraGameDataValue","int",cl3events::integer(extra)); event.arg("ePlayer","PlayerTypes",cl3events::integer(player)); event.emit();
+            cl3events::Event cl3_event("ui", "ui.ActivateNotification");
+            cl3_event.arg("iID","int",cl3events::integer(id)); cl3_event.arg("type","NotificationTypes",cl3events::integer(type));
+            cl3_event.arg("cString","const char*",cl3events::string(text)); cl3_event.arg("iX","int",cl3events::integer(x));
+            cl3_event.arg("iY","int",cl3events::integer(y)); cl3_event.arg("iGameIndex","int",cl3events::integer(data));
+            cl3_event.arg("iExtraGameDataValue","int",cl3events::integer(extra)); cl3_event.arg("ePlayer","PlayerTypes",cl3events::integer(player)); cl3_event.emit();
         }
         FILE* file=fopen((std::string(g.arg("out"))+"\\notification_activations.jsonl").c_str(),"ab");
         if(!file) { fail("cannot open notification activation journal"); return; }
@@ -1133,6 +1135,7 @@ struct Engine : EngineStubs {
     PlayerTypes active() { return CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer(); }
     void sendTurnComplete() override { R1_ICV("engine.sendTurnComplete") turnComplete[active()] = true; }
     void sendAutoMoves() override {
+        if (cl3events::active()) { cl3events::Event cl3_event("engine", "engine.sendAutoMoves"); cl3_event.emit(); }
         R1_ICV("engine.sendAutoMoves")
         typedef void (*AutoMoves)(int);
         AutoMoves run=(AutoMoves)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5AutoMoves");
@@ -1141,11 +1144,11 @@ struct Engine : EngineStubs {
     }
     void TradeVisuals_ActivatePopupRoute(int route) override {
         R1_ICV("engine.TradeVisuals_ActivatePopupRoute")
-        if(cl3events::active()) { cl3events::Event event("engine","engine.TradeVisuals_ActivatePopupRoute"); event.arg("iRoute","int",cl3events::integer(route)); event.emit(); }
+        if(cl3events::active()) { cl3events::Event cl3_event("engine", "engine.TradeVisuals_ActivatePopupRoute"); cl3_event.arg("iRoute","int",cl3events::integer(route)); cl3_event.emit(); }
     }
     void TradeVisuals_DeactivatePopupRoute() override {
         R1_ICV("engine.TradeVisuals_DeactivatePopupRoute")
-        if(cl3events::active()) { cl3events::Event event("engine","engine.TradeVisuals_DeactivatePopupRoute"); event.emit(); }
+        if(cl3events::active()) { cl3events::Event cl3_event("engine", "engine.TradeVisuals_DeactivatePopupRoute"); cl3_event.emit(); }
     }
     bool sendTurnUnready() override { R1_ICV("engine.sendTurnUnready") turnComplete[active()] = false; ++unready; return true; }   // a unit still needs orders: the exe cancels the local end turn
     bool scratchCall(const std::string& code, std::string* result=NULL) {

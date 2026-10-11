@@ -51,7 +51,7 @@ virtual bool isDirty(int bit) = 0;
                     continue
                 self.assertIn(f'cl3_event("{prefix}", "{prefix}.{method[2]}")', method[4])
                 count += 1
-        self.assertEqual(count, 41)
+        self.assertEqual(count, 48)  # The original 41 plus seven CL5 event callbacks.
 
 
 if __name__ == '__main__':

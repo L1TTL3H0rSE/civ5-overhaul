@@ -10,12 +10,24 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from host.cl3_probe import run as cl3
+from host.cl4_probe.run import BridgeCore
 
 
-class Core(cl3.Core):
+class Core(BridgeCore):
     def __init__(self, bundle, out):
+        cl3.require(all(cl3.is_x64(bundle/name) for name in ('civ5host64.exe','civ5core64.dll','CvGameCore_Expansion2.dll','r1_lua.dll')),'CL5 requires the complete x64 bundle')
         super().__init__(bundle, out)
         cl3.signature(self.dll, 'civ5core_end_turn_interactive', c.c_char_p, [c.c_uint64, c.c_uint32])
+        for name in ('ui_state','turn_timer'):
+            cl3.signature(self.dll,'civ5core_'+name,c.c_char_p,[c.c_uint64])
+
+    def open(self,directory,save,mods):
+        result=super().open(directory,save,mods)
+        self.execute('UI=UI or {}')
+        self.checked(self.dll.civ5core_lua_install_ui(self.handle,self.state))
+        cl3.require(self.execute('CL5Deal=UI.GetScratchDeal(); return type(CL5Deal)',1)==['table'],'native scratch missing')
+        result['cl4_ui_enabled']=True
+        return result
 
 
 def envelope(reply, status=None):
@@ -26,7 +38,7 @@ def envelope(reply, status=None):
     return result
 
 
-def turn(core, out, report, delay=0, refusal=False):
+def turn(core, out, report, delay=0, refusal=False, mandatory=None):
     result = report['core']
     legal = core.json('legal_commands')
     action = next(row for row in legal['commands'] if row['type'] == 'end_turn')
@@ -35,7 +47,10 @@ def turn(core, out, report, delay=0, refusal=False):
     began = time.perf_counter()
     reply = core.json('end_turn_interactive', 90000)
     outer_finalized = False
+    pauses=0
     while reply['status'] == 'pending_decision':
+        pauses+=1
+        cl3.require(pauses<=32,'more than 32 human decisions in one turn')
         observation = core.json('observe')
         legal = core.json('legal_commands')
         cl3.require(legal == reply['legal'], 'pending immutable legal description differs')
@@ -44,6 +59,14 @@ def turn(core, out, report, delay=0, refusal=False):
                 row.update(reply=envelope(reply,'ok'),seconds=time.perf_counter()-began)
                 outer_finalized=True
             result.setdefault('mandatory_blockers',[]).append(dict(turn=reply['turn'],blocking_type=reply['blocking_type']))
+            if mandatory:
+                if mandatory(core,legal,observation) is False:
+                    result['final_suffix']=f'step_{reply["id"]}'
+                    result['final_pending']=reply['blocking_type']
+                    cl3.write(out/'run.json',report)
+                    return reply
+                reply=core.json('end_turn_interactive',90000)
+                continue
             action=next((a for a in legal['commands'] if a['type']=='production' and a['symbol']=='BUILDING_LIBRARY'),None)
             if action is None: action=cl3.choose(legal,observation,False,True)
             cl3.require(action and action['type']!='end_turn','no answer for mandatory choice')
@@ -55,9 +78,11 @@ def turn(core, out, report, delay=0, refusal=False):
         cl3.require(reply['decision_kind'] == 'diplomacy', 'unexpected decision kind')
         if delay:
             start = time.perf_counter()
+            timer=core.json('turn_timer')
             while time.perf_counter() - start < delay:
                 time.sleep(min(10, delay - (time.perf_counter() - start)))
                 cl3.require(core.json('observe') == observation, 'human wait changed observation')
+                cl3.require(core.json('turn_timer')==timer,'DLL timer ran during the human wait')
                 while core.json('drain_events'):
                     pass
                 print('WAIT', round(time.perf_counter() - start, 1), flush=True)
@@ -74,6 +99,8 @@ def turn(core, out, report, delay=0, refusal=False):
                 fields = wire.split(); fields[8] = '99'; wire = ' '.join(fields)
             index = len(result['pending_dialogs'])
             pending = dict(index=index, reply=current, legal=legal, request=wire,
+                descriptor={key:reply.get(key) for key in ('native_message','message_provenance','decision_kind')},
+                timer=core.json('turn_timer'),
                 boundary=cl3.preserve_pending(out/'core', f'step_{current["id"]}', out/'pending'/str(index), observation))
             result['pending_dialogs'].append(pending); row['pending'].append(index)
             answer = core.json('submit', wire.encode('ascii'))
@@ -114,6 +141,12 @@ def main():
         if args.cancel:
             reply = core.json('end_turn_interactive', 90000)
             cl3.require(reply['status']=='pending_decision', 'cancel needs real pending decision')
+            before=core.json('observe')
+            cl3.require(core.json('end_turn_interactive',90000)==reply,'resume without answer changed pending decision')
+            cl3.require(not core.dll.civ5core_end_turn_interactive(core.handle,89999),'changed continuation deadline accepted')
+            cl3.require(not core.dll.civ5core_save(core.handle,cl3.encoded(out/'refused.c5rt')),'diplomacy checkpoint was saved')
+            cl3.require(not (out/'refused.c5rt').exists() and core.json('observe')==before,'refused pending operation changed state')
+            report['pending_refusals']='PASS'
             core.close()
             report['cancel'] = 'PASS'
             report['reopen'] = core.open(out/'reopen',save,mods)
