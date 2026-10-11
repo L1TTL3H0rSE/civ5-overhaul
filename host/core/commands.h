@@ -45,6 +45,35 @@ struct CoreCommandList {
         while (rows.Step()) add(type, unit, x, y, rows.GetText(0));
     }
 
+    void interactive() {
+        std::string lp="Players["+num(player)+"]";
+        int count=0;
+        if(!readOnlyScalar(engine.script.state(),lp+":GetNumNotifications()",count)) throw std::runtime_error("notification count unavailable");
+        for(int i=0;i<count;++i) {
+            int id=-1;
+            if(!readOnlyScalar(engine.script.state(),lp+":GetNotificationIndex("+num(i)+")",id)) throw std::runtime_error("notification identity unavailable");
+            add("notification_activate",-1,id); add("notification_dismiss",-1,id);
+        }
+        add("unit_cycle",-1,1,0); add("unit_cycle",-1,0,0); add("unit_cycle",-1,1,1);
+        add("end_ready_units",-1,0); add("end_ready_units",-1,1);
+        registry("research_choice","Technologies",0,0,-1);
+        registry("research_choice","Technologies",1,0,-1);
+        add("research_choice",0,0,-1,"NO_TECH");
+        if(!readOnlyScalar(engine.script.state(),lp+":GetNumFreeTechs()",count)) throw std::runtime_error("free research count unavailable");
+        if(count>0) registry("research_choice","Technologies",0,count,-1);
+        for(int victim=0;victim<MAX_MAJOR_CIVS;++victim) if(victim!=player) {
+            if(!readOnlyScalar(engine.script.state(),lp+":GetNumTechsToSteal("+num(victim)+")",count)) throw std::runtime_error("stolen research count unavailable");
+            if(count>0) registry("research_choice","Technologies",0,0,victim);
+        }
+        registry("ideology_choice","PolicyBranchTypes"); add("ideology_switch");
+        registry("pantheon","Beliefs"); registry("reformation","Beliefs");
+        typedef const char* (*Candidates)(int);
+        Candidates candidates=(Candidates)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5CandidateTuples");
+        if(!candidates) throw std::runtime_error("CL5 native candidate export unavailable");
+        std::istringstream tuples(candidates(player)); std::string type,symbol; int entity,x,y;
+        while(tuples>>type>>entity>>x>>y>>symbol) add(type.c_str(),entity,x,y,symbol);
+    }
+
     void congress() {
         Database::Results rows;
         if (!engine.db->Execute(rows, "SELECT r.ID,d.ID,d.Type FROM Resolutions r JOIN ResolutionDecisions d ON d.Type=r.ProposerDecision ORDER BY r.ID"))
@@ -143,6 +172,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
     }
     readiness += "]";
     if (humanActive) {
+        commands.interactive();
         commands.registry("research", "Technologies");
         commands.registry("policy_branch", "PolicyBranchTypes");
         commands.registry("policy", "Policies");
@@ -152,6 +182,11 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
             commands.registry("train", "Units", cities[i], city->GetX(), city->GetY());
             commands.registry("project", "Projects", cities[i], city->GetX(), city->GetY());
             commands.registry("process", "Processes", cities[i], city->GetX(), city->GetY());
+            const char* tables[]={"Units","Buildings","Projects","Processes"};
+            for(int order=0;order<4;++order) commands.registry("production_push",tables[order],cities[i],order,4);
+            int count=0;
+            if(!readOnlyScalar(engine.script.state(),"Players["+num(active)+"]:GetCityByID("+num(cities[i])+"):GetOrderQueueLength()",count)) throw std::runtime_error("production queue unavailable");
+            for(int q=0;q<count;++q) { commands.add("production_pop",cities[i],q); commands.add("production_swap",cities[i],q); }
         }
         CvInterfacePtr<ICvMap1> map(ctx->GetMap());
         std::vector<CoreCommandTarget> targets;
@@ -176,6 +211,10 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
         }
         for (size_t i = 0; i < units.size(); ++i) {
             CvInterfacePtr<ICvUnit1> unit(player->GetUnit(units[i]));
+            commands.add("automate",units[i],-1,-1,"AUTOMATE_BUILD"); commands.add("automate",units[i],-1,-1,"AUTOMATE_EXPLORE");
+            commands.add("automation_stop",units[i]); commands.add("mission_cancel",units[i]); commands.add("mission_cancel_all",units[i]);
+            commands.add("unit_link",units[i]); commands.add("unit_unlink",units[i]);
+            commands.add("skip_append",units[i]); commands.registry("build_append","Builds",units[i]);
             commands.registry("promotion", "UnitPromotions", units[i]);
             commands.add("continue_mission", units[i]);
             const char* orders[]={"fortify","sleep","alert","wake","heal","upgrade","pillage"};
@@ -188,6 +227,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
             for(size_t p=0;p<paths.size();++p) {
                 const PlayerMovePath& path=paths[p];
                 commands.add("move_to",units[i],path.x,path.y,"-",&paths,&path);
+                commands.add("group_move_to",units[i],path.x,path.y,"-",&paths,&path);
                 commands.add("embark",units[i],path.x,path.y,"-",&paths,&path);
                 commands.add("disembark",units[i],path.x,path.y,"-",&paths,&path);
             }
