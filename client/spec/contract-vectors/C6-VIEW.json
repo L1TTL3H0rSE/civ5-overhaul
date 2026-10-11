@@ -1,0 +1,642 @@
+{
+  "schema": 1,
+  "family": "C6-VIEW",
+  "profile": "C6 strategic-view first pass; explicit synthetic stimuli; P2 is separately declared in sv-contract.md",
+  "vectors": [
+    {
+      "id": "C6-VIEW.enter",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEW"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "ToggleStrategicView",
+        "args": [],
+        "view_present": true,
+        "current_mode": 1
+      },
+      "expected": {
+        "results": [],
+        "requested_mode": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.leave",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEW"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "ToggleStrategicView",
+        "args": [],
+        "view_present": true,
+        "current_mode": 2
+      },
+      "expected": {
+        "results": [],
+        "requested_mode": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.other-mode",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEW"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "ToggleStrategicView",
+        "args": [],
+        "view_present": true,
+        "current_mode": 0
+      },
+      "expected": {
+        "results": [],
+        "requested_mode": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.no-view",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEW"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "ToggleStrategicView",
+        "args": [],
+        "view_present": false
+      },
+      "expected": {
+        "results": [],
+        "transition": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.bad-arity",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-VIEW"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "ToggleStrategicView",
+        "args": [
+          false
+        ],
+        "view_present": true,
+        "current_mode": 1
+      },
+      "expected": {
+        "results": [],
+        "diagnostic": true,
+        "transition": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.f10-data",
+      "rules": [
+        "C6-VIEW-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.lua:103-106,647-655",
+        "CvGame.cpp CONTROL_TOGGLE_STRATEGIC_VIEW",
+        "DATA Controls row"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "control": "CONTROL_TOGGLE_STRATEGIC_VIEW"
+      },
+      "expected": {
+        "hotkey": "KB_F10",
+        "ctrl": false,
+        "alt": false,
+        "shift": false,
+        "target": "ToggleStrategicView"
+      }
+    },
+    {
+      "id": "C6-VIEW.event-False-False",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "event": "StrategicViewStateChanged",
+        "native_flags": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "lua_types": [
+          "boolean",
+          "boolean"
+        ],
+        "results": [
+          false,
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.event-True-False",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "event": "StrategicViewStateChanged",
+        "native_flags": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "lua_types": [
+          "boolean",
+          "boolean"
+        ],
+        "results": [
+          true,
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.event-True-True",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "event": "StrategicViewStateChanged",
+        "native_flags": [
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "lua_types": [
+          "boolean",
+          "boolean"
+        ],
+        "results": [
+          true,
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.lua-zero-truth",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "lua_event_args": [
+          0,
+          false
+        ]
+      },
+      "expected": {
+        "converted_flags": [
+          true,
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-VIEW.button-False",
+      "rules": [
+        "C6-VIEW-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.lua:110-129"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": false,
+        "grid_option": true
+      },
+      "expected": {
+        "resources_disabled": false,
+        "resources_alpha": 1,
+        "button": "MainStrategicButton.dds",
+        "update_order": [
+          "legend",
+          "options"
+        ]
+      }
+    },
+    {
+      "id": "C6-VIEW.button-True",
+      "rules": [
+        "C6-VIEW-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.lua:110-129"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": true,
+        "grid_option": true
+      },
+      "expected": {
+        "resources_disabled": true,
+        "resources_alpha": 0.5,
+        "button": "MainWorldButton.dds",
+        "update_order": [
+          "legend",
+          "options"
+        ]
+      }
+    },
+    {
+      "id": "C6-VIEW.new-player-options",
+      "rules": [
+        "C6-VIEW-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MiniMapPanel.lua:150-247,310-325,663-679"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "player_options": null,
+        "ordinary_options": {
+          "grid": false,
+          "yield_": true,
+          "resource": true
+        }
+      },
+      "expected": {
+        "SVIconMode": 1,
+        "SVOverlayMode": 1,
+        "SVShowFeatures": true,
+        "SVShowFOW": true,
+        "ordinary_options_source": "OptionsManager"
+      }
+    },
+    {
+      "id": "C6-VIEW.player-None-True",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP WorldView.lua:854-874",
+        "VP WorldView.lua:1202-1217"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "new_player": 2,
+        "stored": null,
+        "current_strategic": true
+      },
+      "expected": {
+        "toggle": true,
+        "restored": false
+      }
+    },
+    {
+      "id": "C6-VIEW.player-None-False",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP WorldView.lua:854-874",
+        "VP WorldView.lua:1202-1217"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "new_player": 2,
+        "stored": null,
+        "current_strategic": false
+      },
+      "expected": {
+        "toggle": false,
+        "restored": false
+      }
+    },
+    {
+      "id": "C6-VIEW.player-True-False",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP WorldView.lua:854-874",
+        "VP WorldView.lua:1202-1217"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "new_player": 2,
+        "stored": true,
+        "current_strategic": false
+      },
+      "expected": {
+        "toggle": true,
+        "restored": true
+      }
+    },
+    {
+      "id": "C6-VIEW.player-True-True",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP WorldView.lua:854-874",
+        "VP WorldView.lua:1202-1217"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "new_player": 2,
+        "stored": true,
+        "current_strategic": true
+      },
+      "expected": {
+        "toggle": false,
+        "restored": true
+      }
+    },
+    {
+      "id": "C6-VIEW.player-False-True",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP WorldView.lua:854-874",
+        "VP WorldView.lua:1202-1217"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "new_player": 2,
+        "stored": false,
+        "current_strategic": true
+      },
+      "expected": {
+        "toggle": true,
+        "restored": false
+      }
+    },
+    {
+      "id": "C6-VIEW.no-active-player",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP WorldView.lua:854-874",
+        "VP WorldView.lua:1202-1217"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "new_player": -1,
+        "current_strategic": true
+      },
+      "expected": {
+        "toggle": false
+      }
+    },
+    {
+      "id": "C6-VIEW.gameview_none",
+      "rules": [
+        "C6-VIEW-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1305-1313"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "queried_render_type": "GAMEVIEW_NONE",
+        "event_argument": "ignored"
+      },
+      "expected": {
+        "worldview_controls_hidden": true,
+        "staging_room_hidden": false
+      }
+    },
+    {
+      "id": "C6-VIEW.gameview_strategic",
+      "rules": [
+        "C6-VIEW-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1305-1313"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "queried_render_type": "GAMEVIEW_STRATEGIC",
+        "event_argument": "ignored"
+      },
+      "expected": {
+        "worldview_controls_hidden": false,
+        "staging_room_hidden": true
+      }
+    }
+  ]
+}

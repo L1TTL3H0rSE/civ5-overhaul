@@ -1,0 +1,20 @@
+# C6-PLOT — computational family
+
+ANALYST C6a. Core facts and active-team knowledge. This family computes core-visible facts only; it does not assert native retained cache or GPU appearance. All normal human examples use debug=false unless explicitly stated.
+
+Sources and area identities: `../c6a-provenance.md`, `../sv-source-profile.json`.
+UNKNOWN proposals: `../c6a-unresolved.md`. Vectors are explicit stimuli and
+expected bounded observations, not recorded native outcomes. File hashes in
+vector expectations are DATA identities even when a neighboring rule is BINARY.
+
+| Rule | Class | Evidence | Required observable behavior |
+|---|---|---|---|
+| C6-PLOT-01 | CORPUS | CvPlot.cpp:478-496; CvEnums.h FogOfWarModeTypes | GetActiveFogOfWarMode uses active-team revelation/visibility with the game debug flag. Unrevealed is UNEXPLORED (enum 1), revealed but not visible is NOVIS (enum 2), visible is OFF (enum 0). These are core enum values, not HexFOWStateChanged event values. |
+| C6-PLOT-02 | CORPUS | CvPlot.cpp:4673-4686; CvLuaPlot.cpp:913-920 | IsVisible(team,debug=false) is false for NO_TEAM and otherwise tests positive visibility count. The explicit debug argument bypasses the count only when the game is also in debug mode. The Lua argument is optional and defaults false. |
+| C6-PLOT-03 | CORPUS | CvPlot.cpp:7709-7728; CvLuaPlot.cpp:1520-1528 | GetResourceType(NO_TEAM) returns the raw resource. For a valid team and an existing resource, a barbarian camp first returns NO_RESOURCE, even in debug/observer mode. Otherwise return it if debug/observer, ignore-tech, team tech revelation, team force revelation or plot force revelation allows it; else NO_RESOURCE. This method does not itself test plot revelation. Lua omitted-team calls use NO_TEAM; do not expose that raw result as an active-team map icon. |
+| C6-PLOT-04 | CORPUS | CvPlot.cpp:11711-11751,12501-12522,12559-12580 | Revealed owner, improvement and route queries return the specified team memory. They return current state only when both the explicit debug argument and game debug mode are true. Hidden changes do not automatically replace team memory. A valid team is a precondition, not an unchecked array index supplied by the UI. |
+| C6-PLOT-05 | CORPUS | CvMap.h:164-179; CvMap.cpp plot; CvLuaMap.cpp | Core plot identity is canonical grid x+y*width with Map dimensions/wrap flags. For an unwrapped out-of-range coordinate Map.plot returns null. Wrapped positive coordinates use remainder; negative coordinates use range+(coord%range) in this source. Consequently negative exact multiples map to range and fail final bounds, not zero. Preserve this observed boundary when adapting calls; do not invent toroidal Y rendering from a core flag. |
+| C6-PLOT-06 | CORPUS | CvDllPlot.cpp:163-225; CvDllInterfaces.h ICvPlot1; S1-PLOT | River NE/W/NW edge booleans and E/SE/SW flow directions, plot type, terrain and feature come from the core. S1-PLOT field meanings can feed map-file import only. Native map relief derives from GetPlotType: mountain -> mountains, hills -> hills, land/ocean -> no relief. Do not use Terrain ID 7/8 as a replacement for plot type. |
+| C6-PLOT-07 | CORPUS | EUI CityBannerManager.lua:1683-1711 | The EUI HexFOWStateChanged consumer treats event fowType=0 as invisible and destroys affected city banners; whole-map=true applies that to all. Other event values refresh banners. This event encoding differs from core FOGOFWARMODE_OFF=0; no identity translation is contracted. |
+| C6-PLOT-08 | UNKNOWN | MEASURE-C6-FOG; MEASURE-C6-EVENTS | Recover actual active-team render-cache updates for terrain/features/resources/improvements/routes/cities/units, stale knowledge, exploration edges and hotseat changes; capture numeric event conversion. Never display the full-world CL3 event payload or observe JSON directly as a player view. |
+| C6-PLOT-09 | UNKNOWN | MEASURE-C6-FOG-OFF | Record exactly what fog-off renders for unexplored versus previously revealed plots and whether switches affect pick targets/help. It does not authorize a client-created reveal-all dataset. Debug and observer are separate cases outside the human reference. |

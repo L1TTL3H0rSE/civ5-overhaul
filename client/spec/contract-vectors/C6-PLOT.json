@@ -1,0 +1,1324 @@
+{
+  "schema": 1,
+  "family": "C6-PLOT",
+  "profile": "C6 strategic-view first pass; explicit synthetic stimuli; P2 is separately declared in sv-contract.md",
+  "vectors": [
+    {
+      "id": "C6-PLOT.fog-1",
+      "rules": [
+        "C6-PLOT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:478-496",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "revealed": false,
+        "visible": false,
+        "game_debug": false
+      },
+      "expected": {
+        "core_fog_enum": 1
+      }
+    },
+    {
+      "id": "C6-PLOT.fog-2",
+      "rules": [
+        "C6-PLOT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:478-496",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "revealed": true,
+        "visible": false,
+        "game_debug": false
+      },
+      "expected": {
+        "core_fog_enum": 2
+      }
+    },
+    {
+      "id": "C6-PLOT.fog-0",
+      "rules": [
+        "C6-PLOT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:478-496",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "revealed": true,
+        "visible": true,
+        "game_debug": false
+      },
+      "expected": {
+        "core_fog_enum": 0
+      }
+    },
+    {
+      "id": "C6-PLOT.visible-zero",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:4673-4686",
+        "CvLuaPlot.cpp:913-920"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "visibility_count": 0,
+        "debug_arg": false,
+        "game_debug": false
+      },
+      "expected": {
+        "visible": false
+      }
+    },
+    {
+      "id": "C6-PLOT.visible-positive",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:4673-4686",
+        "CvLuaPlot.cpp:913-920"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "visibility_count": 1,
+        "debug_arg": false,
+        "game_debug": false
+      },
+      "expected": {
+        "visible": true
+      }
+    },
+    {
+      "id": "C6-PLOT.visible-no-team",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:4673-4686",
+        "CvLuaPlot.cpp:913-920"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": -1,
+        "visibility_count": 2,
+        "debug_arg": false,
+        "game_debug": false
+      },
+      "expected": {
+        "visible": false
+      }
+    },
+    {
+      "id": "C6-PLOT.visible-debug-arg-only",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:4673-4686",
+        "CvLuaPlot.cpp:913-920"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "visibility_count": 0,
+        "debug_arg": true,
+        "game_debug": false
+      },
+      "expected": {
+        "visible": false
+      }
+    },
+    {
+      "id": "C6-PLOT.visible-debug-both",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:4673-4686",
+        "CvLuaPlot.cpp:913-920"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "visibility_count": 0,
+        "debug_arg": true,
+        "game_debug": true
+      },
+      "expected": {
+        "visible": true
+      }
+    },
+    {
+      "id": "C6-PLOT.visible-debug-no-team",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:4673-4686",
+        "CvLuaPlot.cpp:913-920"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": -1,
+        "visibility_count": 0,
+        "debug_arg": true,
+        "game_debug": true
+      },
+      "expected": {
+        "visible": true
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-hidden-tech",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": -1,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-tech",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": true,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-force-team",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": true,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-force-plot",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": true
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-debug",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": true,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-observer",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": false,
+        "observer": true,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-ignore-tech",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": false,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": true,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-camp-debug",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": 7,
+        "camp": true,
+        "game_debug": true,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": -1,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-raw-no-team",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": -1,
+        "resource": 7,
+        "camp": true,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": 7,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.resource-no-resource",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:7709-7728",
+        "CvLuaPlot.cpp:1520-1528"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "team": 0,
+        "resource": -1,
+        "camp": false,
+        "game_debug": false,
+        "observer": false,
+        "ignore_tech": false,
+        "tech_revealed": false,
+        "team_force": false,
+        "plot_force": false
+      },
+      "expected": {
+        "resource": -1,
+        "plot_revelation_checked_by_this_api": false
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-owner-False-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "owner",
+        "current": 4,
+        "remembered": 2,
+        "team": 0,
+        "debug_arg": false,
+        "game_debug": false
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-owner-True-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "owner",
+        "current": 4,
+        "remembered": 2,
+        "team": 0,
+        "debug_arg": true,
+        "game_debug": false
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-owner-True-True",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "owner",
+        "current": 4,
+        "remembered": 2,
+        "team": 0,
+        "debug_arg": true,
+        "game_debug": true
+      },
+      "expected": {
+        "value": 4
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-improvement-False-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "improvement",
+        "current": 12,
+        "remembered": 3,
+        "team": 0,
+        "debug_arg": false,
+        "game_debug": false
+      },
+      "expected": {
+        "value": 3
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-improvement-True-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "improvement",
+        "current": 12,
+        "remembered": 3,
+        "team": 0,
+        "debug_arg": true,
+        "game_debug": false
+      },
+      "expected": {
+        "value": 3
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-improvement-True-True",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "improvement",
+        "current": 12,
+        "remembered": 3,
+        "team": 0,
+        "debug_arg": true,
+        "game_debug": true
+      },
+      "expected": {
+        "value": 12
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-route-False-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "route",
+        "current": 1,
+        "remembered": -1,
+        "team": 0,
+        "debug_arg": false,
+        "game_debug": false
+      },
+      "expected": {
+        "value": -1
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-route-True-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "route",
+        "current": 1,
+        "remembered": -1,
+        "team": 0,
+        "debug_arg": true,
+        "game_debug": false
+      },
+      "expected": {
+        "value": -1
+      }
+    },
+    {
+      "id": "C6-PLOT.memory-route-True-True",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvPlot.cpp:11711-11751,12501-12522,12559-12580"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "field": "route",
+        "current": 1,
+        "remembered": -1,
+        "team": 0,
+        "debug_arg": true,
+        "game_debug": true
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "C6-PLOT.index",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          3,
+          2
+        ],
+        "wrap": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": [
+          3,
+          2,
+          23
+        ]
+      }
+    },
+    {
+      "id": "C6-PLOT.outside",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          10,
+          2
+        ],
+        "wrap": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": null
+      }
+    },
+    {
+      "id": "C6-PLOT.wrap-right",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          10,
+          2
+        ],
+        "wrap": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": [
+          0,
+          2,
+          20
+        ]
+      }
+    },
+    {
+      "id": "C6-PLOT.wrap-left",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          -1,
+          2
+        ],
+        "wrap": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": [
+          9,
+          2,
+          29
+        ]
+      }
+    },
+    {
+      "id": "C6-PLOT.negative-multiple",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          -10,
+          2
+        ],
+        "wrap": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": null
+      }
+    },
+    {
+      "id": "C6-PLOT.wrap-y",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          3,
+          6
+        ],
+        "wrap": [
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": [
+          3,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "C6-PLOT.no-wrap-y",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvMap.h:164-179",
+        "CvMap.cpp plot",
+        "CvLuaMap.cpp"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "map_size": [
+          10,
+          6
+        ],
+        "plot": [
+          3,
+          6
+        ],
+        "wrap": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "canonical_plot_and_index": null
+      }
+    },
+    {
+      "id": "C6-PLOT.plot_mountain",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllPlot.cpp:163-225",
+        "CvDllInterfaces.h ICvPlot1",
+        "S1-PLOT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "plot_type": "PLOT_MOUNTAIN"
+      },
+      "expected": {
+        "relief": "mountains"
+      }
+    },
+    {
+      "id": "C6-PLOT.plot_hills",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllPlot.cpp:163-225",
+        "CvDllInterfaces.h ICvPlot1",
+        "S1-PLOT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "plot_type": "PLOT_HILLS"
+      },
+      "expected": {
+        "relief": "hills"
+      }
+    },
+    {
+      "id": "C6-PLOT.plot_land",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllPlot.cpp:163-225",
+        "CvDllInterfaces.h ICvPlot1",
+        "S1-PLOT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "plot_type": "PLOT_LAND"
+      },
+      "expected": {
+        "relief": null
+      }
+    },
+    {
+      "id": "C6-PLOT.plot_ocean",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllPlot.cpp:163-225",
+        "CvDllInterfaces.h ICvPlot1",
+        "S1-PLOT"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "plot_type": "PLOT_OCEAN"
+      },
+      "expected": {
+        "relief": null
+      }
+    },
+    {
+      "id": "C6-PLOT.event-fow-False-0",
+      "rules": [
+        "C6-PLOT-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI CityBannerManager.lua:1683-1711"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "event": "HexFOWStateChanged",
+        "fowType": 0,
+        "isWholeMap": false
+      },
+      "expected": {
+        "action": "destroy",
+        "scope": "affected-plot"
+      }
+    },
+    {
+      "id": "C6-PLOT.event-fow-True-0",
+      "rules": [
+        "C6-PLOT-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI CityBannerManager.lua:1683-1711"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "event": "HexFOWStateChanged",
+        "fowType": 0,
+        "isWholeMap": true
+      },
+      "expected": {
+        "action": "destroy",
+        "scope": "all-city-banners"
+      }
+    },
+    {
+      "id": "C6-PLOT.event-fow-False-1",
+      "rules": [
+        "C6-PLOT-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI CityBannerManager.lua:1683-1711"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "event": "HexFOWStateChanged",
+        "fowType": 1,
+        "isWholeMap": false
+      },
+      "expected": {
+        "action": "refresh",
+        "scope": "affected-plot"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1550 @@
+{
+  "schema": 1,
+  "family": "C6-ART",
+  "profile": "C6 strategic-view first pass; explicit synthetic stimuli; P2 is separately declared in sv-contract.md",
+  "vectors": [
+    {
+      "id": "C6-ART.rows-terrain",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "row_count": 7
+      }
+    },
+    {
+      "id": "C6-ART.rows-feature",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Feature"
+      },
+      "expected": {
+        "row_count": 26
+      }
+    },
+    {
+      "id": "C6-ART.rows-resource",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Resource"
+      },
+      "expected": {
+        "row_count": 43
+      }
+    },
+    {
+      "id": "C6-ART.rows-improvement",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Improvement"
+      },
+      "expected": {
+        "row_count": 34
+      }
+    },
+    {
+      "id": "C6-ART.rows-unit",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Unit"
+      },
+      "expected": {
+        "row_count": 164
+      }
+    },
+    {
+      "id": "C6-ART.rows-route",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Route"
+      },
+      "expected": {
+        "row_count": 0
+      }
+    },
+    {
+      "id": "C6-ART.rows-city",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "City"
+      },
+      "expected": {
+        "row_count": 0
+      }
+    },
+    {
+      "id": "C6-ART.rows-border",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Border"
+      },
+      "expected": {
+        "row_count": 0
+      }
+    },
+    {
+      "id": "C6-ART.rows-fog",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json database ArtDefine_StrategicView",
+        "Civ5DebugDatabase.db"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "tile_type": "Fog"
+      },
+      "expected": {
+        "row_count": 0
+      }
+    },
+    {
+      "id": "C6-ART.join-terrain_grass",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_GRASS",
+        "art_tag": "ART_DEF_TERRAIN_GRASS",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexGrasslands.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_plains",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_PLAINS",
+        "art_tag": "ART_DEF_TERRAIN_PLAINS",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexPlains.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_desert",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_DESERT",
+        "art_tag": "ART_DEF_TERRAIN_DESERT",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexDesert.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_tundra",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_TUNDRA",
+        "art_tag": "ART_DEF_TERRAIN_TUNDRA",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexTundra.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_snow",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_SNOW",
+        "art_tag": "ART_DEF_TERRAIN_SNOW",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexSnow.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_coast",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_COAST",
+        "art_tag": "ART_DEF_TERRAIN_COAST",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexCoast.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_ocean",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_OCEAN",
+        "art_tag": "ART_DEF_TERRAIN_OCEAN",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexOcean.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_mountain",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_MOUNTAIN",
+        "art_tag": "ART_DEF_TERRAIN_MOUNTAIN",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-terrain_hill",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Terrains",
+        "type": "TERRAIN_HILL",
+        "art_tag": "ART_DEF_TERRAIN_HILL",
+        "tile_type": "Terrain"
+      },
+      "expected": {
+        "asset_candidates": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-feature_ice",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Features",
+        "type": "FEATURE_ICE",
+        "art_tag": "ART_DEF_FEATURE_ICE",
+        "tile_type": "Feature"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_Ice.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-feature_jungle",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Features",
+        "type": "FEATURE_JUNGLE",
+        "art_tag": "ART_DEF_FEATURE_JUNGLE",
+        "tile_type": "Feature"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_Jungle.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-feature_marsh",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Features",
+        "type": "FEATURE_MARSH",
+        "art_tag": "ART_DEF_FEATURE_MARSH",
+        "tile_type": "Feature"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_Marsh.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-resource_iron",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Resources",
+        "type": "RESOURCE_IRON",
+        "art_tag": "ART_DEF_RESOURCE_IRON",
+        "tile_type": "Resource"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_Iron.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-resource_horse",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Resources",
+        "type": "RESOURCE_HORSE",
+        "art_tag": "ART_DEF_RESOURCE_HORSE",
+        "tile_type": "Resource"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_Horse.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-resource_coal",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Resources",
+        "type": "RESOURCE_COAL",
+        "art_tag": "ART_DEF_RESOURCE_COAL",
+        "tile_type": "Resource"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_Coal.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-improvement_city_ruins",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Improvements",
+        "type": "IMPROVEMENT_CITY_RUINS",
+        "art_tag": "ART_DEF_IMPROVEMENT_CITY_RUINS",
+        "tile_type": "Improvement"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_CityRuins.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-improvement_barbarian_camp",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Improvements",
+        "type": "IMPROVEMENT_BARBARIAN_CAMP",
+        "art_tag": "ART_DEF_IMPROVEMENT_BARBARIAN_CAMP",
+        "tile_type": "Improvement"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_BarbarianCamp.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.join-improvement_goody_hut",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-TABLE",
+        "DATA sv-assets.json bindings"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "table": "Improvements",
+        "type": "IMPROVEMENT_GOODY_HUT",
+        "art_tag": "ART_DEF_IMPROVEMENT_GOODY_HUT",
+        "tile_type": "Improvement"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_AncientRuins.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.terrain_grass",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_GRASS"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexGrasslands.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_plains",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_PLAINS"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexPlains.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_desert",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_DESERT"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexDesert.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_tundra",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_TUNDRA"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexTundra.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_snow",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_SNOW"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexSnow.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_coast",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_COAST"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexCoast.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_ocean",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_OCEAN"
+      },
+      "expected": {
+        "asset_candidates": [
+          "SV_TerrainHexOcean.dds"
+        ]
+      }
+    },
+    {
+      "id": "C6-ART.terrain_mountain",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_MOUNTAIN"
+      },
+      "expected": {
+        "asset_candidates": []
+      }
+    },
+    {
+      "id": "C6-ART.terrain_hill",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json Terrains and ArtDefine_StrategicView"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "terrain": "TERRAIN_HILL"
+      },
+      "expected": {
+        "asset_candidates": []
+      }
+    },
+    {
+      "id": "C6-ART.hills-terrain_snow",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RELIEF",
+        "CORPUS CvDllPlot.cpp GetPlotType",
+        "DATA Terrains"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "eligible_relief": "hills",
+        "terrain": "TERRAIN_SNOW"
+      },
+      "expected": {
+        "asset": "SV_Hills_on_snow.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.hills-terrain_tundra",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RELIEF",
+        "CORPUS CvDllPlot.cpp GetPlotType",
+        "DATA Terrains"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "eligible_relief": "hills",
+        "terrain": "TERRAIN_TUNDRA"
+      },
+      "expected": {
+        "asset": "SV_Hills_on_tundra.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.hills-terrain_grass",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RELIEF",
+        "CORPUS CvDllPlot.cpp GetPlotType",
+        "DATA Terrains"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "eligible_relief": "hills",
+        "terrain": "TERRAIN_GRASS"
+      },
+      "expected": {
+        "asset": "SV_Hills.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mountains-terrain_snow",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RELIEF",
+        "CORPUS CvDllPlot.cpp GetPlotType",
+        "DATA Terrains"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "eligible_relief": "mountains",
+        "terrain": "TERRAIN_SNOW"
+      },
+      "expected": {
+        "asset": "SV_Mountains_on_snow.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mountains-terrain_tundra",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RELIEF",
+        "CORPUS CvDllPlot.cpp GetPlotType",
+        "DATA Terrains"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "eligible_relief": "mountains",
+        "terrain": "TERRAIN_TUNDRA"
+      },
+      "expected": {
+        "asset": "SV_Mountains.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mountains-terrain_desert",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-RELIEF",
+        "CORPUS CvDllPlot.cpp GetPlotType",
+        "DATA Terrains"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "eligible_relief": "mountains",
+        "terrain": "TERRAIN_DESERT"
+      },
+      "expected": {
+        "asset": "SV_Mountains.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.city-base",
+      "rules": [
+        "C6-ART-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-ART-STARTUP"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "layer": "city-base",
+        "branch": "examined-normal"
+      },
+      "expected": {
+        "asset": "SV_Ancient_Africa_Large_City.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.movement-list",
+      "rules": [
+        "C6-ART-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-MOVEMENT-TEXTURES"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "request": "movement-texture-list"
+      },
+      "expected": {
+        "ordered_assets": [
+          "SV_MovementNodeOneTurn.dds",
+          "SV_MovementNodeTwoTurns.dds",
+          "SV_MovementNodeThreeTurns.dds",
+          "SV_MovementNodeInaccessible.dds",
+          "SV_MovementNodeEmbark.dds",
+          "SV_MovementNodeAttack.dds",
+          "SV_swappingNode.dds",
+          "SV_MovementNodeAttack_GLOW.dds",
+          "SV_MovementNodeEmbark_GLOW.dds",
+          "SV_swappingGLOW.dds"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mips-True-256-256-9",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-TEXTURE-MIPS"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "HD": true,
+        "dds_size": [
+          256,
+          256
+        ],
+        "mips": 9
+      },
+      "expected": {
+        "upload_size": [
+          256,
+          256
+        ],
+        "upload_mips": 9,
+        "first_original_mip": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mips-False-256-256-9",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-TEXTURE-MIPS"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "HD": false,
+        "dds_size": [
+          256,
+          256
+        ],
+        "mips": 9
+      },
+      "expected": {
+        "upload_size": [
+          128,
+          128
+        ],
+        "upload_mips": 8,
+        "first_original_mip": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mips-False-256-256-1",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-TEXTURE-MIPS"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "HD": false,
+        "dds_size": [
+          256,
+          256
+        ],
+        "mips": 1
+      },
+      "expected": {
+        "upload_size": [
+          256,
+          256
+        ],
+        "upload_mips": 1,
+        "first_original_mip": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mips-False-1-8-4",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-TEXTURE-MIPS"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "HD": false,
+        "dds_size": [
+          1,
+          8
+        ],
+        "mips": 4
+      },
+      "expected": {
+        "upload_size": [
+          1,
+          4
+        ],
+        "upload_mips": 3,
+        "first_original_mip": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.mips-True-1-1-1",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-TEXTURE-MIPS"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "HD": true,
+        "dds_size": [
+          1,
+          1
+        ],
+        "mips": 1
+      },
+      "expected": {
+        "upload_size": [
+          1,
+          1
+        ],
+        "upload_mips": 1,
+        "first_original_mip": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-ART.identity-dxt1",
+      "rules": [
+        "C6-ART-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json files/requests/containers",
+        "C1 texture-and-font-formats.md",
+        "C2-TEXTURE"
+      ],
+      "assets": [
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_terrainhexcoast.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "asset": "game/Resource/DX9/StrategicViewTextures.fpk::sv_terrainhexcoast.dds"
+      },
+      "expected": {
+        "bytes": 43832,
+        "sha256": "e368da9168b42fcb997f7a28d5cd2e44fa345c1c217be4cc41e6ca8751e87952",
+        "dds": {
+          "width": 256,
+          "height": 256,
+          "format": "DXT1",
+          "mip_count": 9
+        }
+      }
+    },
+    {
+      "id": "C6-ART.identity-dxt5",
+      "rules": [
+        "C6-ART-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json files/requests/containers",
+        "C1 texture-and-font-formats.md",
+        "C2-TEXTURE"
+      ],
+      "assets": [
+        "game/Resource/DX9/AncientWondersTextures.fpk::sv_hittite_warchariot.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "asset": "game/Resource/DX9/AncientWondersTextures.fpk::sv_hittite_warchariot.dds"
+      },
+      "expected": {
+        "bytes": 22000,
+        "sha256": "56747f5a5985dc902973ea1e7c0011426fb91bdd1500db5ca3727cb95263330f",
+        "dds": {
+          "width": 128,
+          "height": 128,
+          "format": "DXT5",
+          "mip_count": 8
+        }
+      }
+    },
+    {
+      "id": "C6-ART.identity-bgra8",
+      "rules": [
+        "C6-ART-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "sv-assets.json files/requests/containers",
+        "C1 texture-and-font-formats.md",
+        "C2-TEXTURE"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/StrategicView/SV_Resources/SV_Bison.dds"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "asset": "game/Assets/DLC/Shared/StrategicView/SV_Resources/SV_Bison.dds"
+      },
+      "expected": {
+        "bytes": 349652,
+        "sha256": "e338e255f7356b67872983e0c48ded3c62814f8fb914e694a8ffb5d11154907b",
+        "dds": {
+          "width": 256,
+          "height": 256,
+          "format": "BGRA8",
+          "mip_count": 9
+        }
+      }
+    },
+    {
+      "id": "C6-ART.unit-distinct-art-inputs",
+      "rules": [
+        "C6-ART-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvDllUnitInfo.cpp:99-111",
+        "DATA Units.UnitArtInfo/CulturalVariation/EraVariation",
+        "C4-STATE-09"
+      ],
+      "assets": [
+        "user/cache/Civ5DebugDatabase.db",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDllUnitInfo.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "unit_type": "UNIT_SETTLER"
+      },
+      "expected": {
+        "unit_art_info": "ART_DEF_UNIT__SETTLER",
+        "flag_atlas": "UNIT_FLAG_ATLAS",
+        "flag_icon_offset": 0,
+        "renderer_override_resolved": false
+      }
+    }
+  ]
+}
