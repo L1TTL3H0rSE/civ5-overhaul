@@ -1,3 +1,124 @@
+# C4c
+
+**STATUS: DONE for the requested ANALYST deliverables under 14a.** The second
+M2 contract pass answers every C4b question with bounded rules or an explicit
+UNKNOWN and measurement proposal. **C4d receives client/spec only.** This
+does not complete M2 implementation or native acceptance: execution remains
+the C4b partial frontier, and conformance is **NOT VERIFIED**.
+
+The contract/vector commit `628b391` survived the C: disk-full interruption
+at approximately 01:31 UTC on 11 October. Relaunch at 01:50:38 UTC uses the
+new two-hour deadline 03:50:38 UTC. All three uncommitted documents were
+reviewed completely, generated JSON parsed, source/private artifact hashes
+rechecked, and interruption-window final audits discarded as NOT RUN and
+repeated. No truncated file was found. No game, engine, client, capture or
+new Ghidra job was run on relaunch.
+
+## Answers at the C4b frontier
+
+| Question | Answer class and bounded result | Remaining dependency or observation |
+|---|---|---|
+| 1: scratch deal and selection | Resolved EXE wrappers: query current providers, core push/null routes, delayed-death unit filter, no loaded-flag nil shortcut; C4-PROVIDERS-05–07 | CL4-SCRATCH-DEAL / SELECTION own actual object access, push and lifetime. Phase values remain MEASURE-C4C-PHASE. The 67 scratch-deal failures are C4b candidate data. |
+| 2: minimap request | Resolved dot/colon call, zero results, cached EXE metadata, no direct core query or texture creation; C4-PROVIDERS-08 | CL4-MINIMAP owns resource production/publication/lifetime; delivery phase, cold cache and pixels remain observed gates. |
+| 3: reached providers/auto-size | Resolved GetActivatedMods dense fresh ID/Version rows in registry-query order; sync/map seed reads from current PreGame; Grid DoAutoSize child extents/padding/arity | Concrete registry order and seeds are state inputs. CL4-PREGAME required; GridButton and excluded sizing cases remain UNKNOWN. Exact callsites: VPUI_common.lua:12, DebugMenu.lua:8/9, TaskList.lua:44/50. |
+| 4: source/XML | Resolved four declaration-only XML definitions plus independent Lua; conditional Shared Common-index route; import replacement and missing-row skip/continue | All 24 concrete collision winners, 47 evaluated paths and Shared activation/rank remain MEASURE-C4A-SOURCES / MEASURE-C4C-SHARED. Seven paired-Lua failures and 12 XML/source failures retained individually. |
+| 5: draws | Resolved missing font-style fallback, dedicated inline-icon path, Meter defaults/half windows/shadow submission order | Meter radial shader/raster and TextButton input-state layers need the exact A6 captures in c4c-unresolved.md. Numeric/schema PASS does not resolve pixels. |
+| 6: framework diagnostics | Resolved empty Instance Name, Size="15;1" → (15,15), Size="385" → (385,385), bounded FlipAnim/RadioButton/HideOnMouseOver/ReplayMap operations and inline-icon geometry | Timing, hover/raw input, Replay returns/raster and per-occurrence native layout remain named probes. All 256 inline diagnostics and the original control inputs are retained. |
+| MapModData preamble | Resolved shared table/nested identity within one cached GameCore generation, with local global rebinding; C4-ENV | Cross-load resets, FrontEnd and other excluded identities remain MEASURE-C4C-ENV. CL4-LUA-FRAMEWORK must attach InitLuaFramework to the real root; notifications need CL4's actual producers. |
+
+The [contract](../client/spec/c4c-contract.md) maps each answer to exact rules
+and source lines. The [frontier inventory](../client/spec/c4c-frontier.json)
+contains candidate data, not expected native geometry. No concrete import
+winner, loaded object, event schedule or shader was guessed.
+
+## New rules, vectors and evidence
+
+| Family | New rule groups | New vectors |
+|---|---:|---:|
+| C4-PROVIDERS | 10 | 24 |
+| C4-SOURCES | 12 | 32 |
+| C4-AUTOSIZE | 4 | 15 |
+| C4-GLYPHS | 6 | 15 |
+| C4-WIDGETS | 15 | 40 |
+| C4-ENV | 4 | 6 |
+| Total | 51: 34 BINARY, 5 CORPUS, 2 DATA, 10 UNKNOWN | 132 |
+
+Fourteen existing C2/C4 family files receive append-only **C4c addendum**
+sections. All original rules/vectors remain. The validator diff contains
+only two additive registry lines; C6a namespaces/files were not touched.
+Every provider call group has at least three vectors, each computational
+family at least ten. The largest new tracked file is 239,818 bytes.
+
+The corpus-first pass records 101 source identities and 18 rule-producing
+static areas: activated mods, PreGame seeds, selection/deal, minimap request,
+rootless XML, Instance names, pair recovery, import order, Shared Common
+mounting, Grid auto-size, font style, inline glyphs, GameCore environment,
+FlipAnim, RadioButton, hover groups, ReplayMap and Meter. Additional bounded
+TextButton exploration yields a capture request, not a resolved state rule.
+Area identities and SHA256 records are in
+[provenance](../client/spec/c4c-provenance.md) and
+[source index](../client/spec/c4c-source-index.json).
+
+Private analysis stays in ignored `host/work/analysis/ui/C4c-*`. Ghidra
+11.0.3 used MAXMEM=3G and two workers; 21 earlier admitted attempts cover
+19 batches. Two script-compilation failures and one failed Radio peer output
+are retained separately from successful replacements. All headless logs
+finish by 01:06:44 UTC, before the crash; their 21 hashes and all 144 private
+output identities were verified on relaunch. No binary addresses, offsets,
+disassembly or decompiled code are published in client/spec.
+
+## Validation, recovery and limits
+
+Fresh post-relaunch checks:
+
+- Default validator: **48 families / 1079 vectors PASS**; self-test:
+  **48 synthetic sets / 44 rejection cases PASS**.
+- Separate 3d validator: **8 families / 303 vectors PASS**; self-test:
+  **8 sets / 27 rejection cases PASS**.
+- All 947 original default vectors retain their working-tree bytes; all
+  50 default/3d vector files match launch Git content after line-ending
+  normalization. Seven C4b artifact identities and all 101 source identities
+  match; 47 declared paths remain absent.
+- Scope, append-only rules, JSON parsing, local Markdown links, clean-room
+  text scan, file-size ceiling and `git diff --check` pass. The first recovery
+  audit stopped on the known unsuccessful Radio output; the replacement
+  audit distinguishes that retained failure from the verified batch-16 output.
+
+These are documentary/schema/identity checks. Runtime execution,
+repeatability, native source selection/phase, pixel conformance and complete
+in-game coverage are **NOT RUN / NOT VERIFIED by C4c**. Review was analyst
+and Ponytail self-review, not independent acceptance. Original C4b outcomes
+are unchanged by these documents.
+
+Disk gate: 44.0 GiB free at relaunch, above 10 GiB; zero waits. Earlier
+memory gate minimum was 19,826.6328125 MiB against 6,144 MiB, zero waits.
+Relaunch starts no process expected above 1 GiB, no large run/evidence
+directory and no monitor. No deletion, movement or new junction was needed.
+No download, game/engine launch, live-process memory read, EXE patch, CEG work,
+save parsing, protected-input edit, push or merge occurred.
+
+## C4d and A6 handoff
+
+[C4d's ordered handoff](../client/spec/c4d-handoff.md) is: qualified source
+construction; isolated providers/auto-size; environment plus CL4 bootstrap;
+real scratch/selection bridges; minimap/notification producers and lifecycle;
+bounded control/font work; a fresh unchanged-corpus frontier; independent
+native acceptance. Each step names C4b source lines and CL4 dependencies.
+CL4's concurrent delivery was not inspected or certified.
+
+[A6's exact requests](../client/spec/c4c-unresolved.md) identify both original
+MPTurnPanel Meter IDs and GoldenAgeString, their source/resource inputs,
+native visibility requirements, allowed ordinary input states, GPU draw and
+pipeline fields, lossless regions/hashes and explicit NOT RUN cells. A hidden
+Meter must not be forced visible or treated as captured. These are requests
+for the separately authorized observer, not permission for C4d to inspect
+analyst artifacts or execute the original EXE.
+
+Local deliverables are separate commits: contract/vectors `628b391`, ordered
+handoff `8b090c6`, then provenance/unresolved/HANDOFF/this REPORT. The final
+commit IDs, gate records and per-question limits are in the explicitly
+requested owner status `host/work/pipeline/C4c/impl-status.md`.
+
 # CL3
 
 **STATUS: DONE for the requested engine deliverables.** The resumed build,
