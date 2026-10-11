@@ -17,7 +17,7 @@ def main():
     parser.add_argument('--bundle', type=Path, default=ROOT/'host/out/x64-43')
     args = parser.parse_args()
     out = args.bundle.resolve()
-    if ROOT not in out.parents:
+    if ROOT not in out.parents and (ROOT/'host/out').resolve() not in out.parents:
         parser.error('bundle must be private to this worktree')
     tc = ROOT.with_name('civ5')/'toolchain'
     sdk = tc/'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'

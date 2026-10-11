@@ -2,8 +2,10 @@
 import json
 from pathlib import Path
 import subprocess
+import threading
 import time
 
+_log_lock = threading.Lock()
 
 def wait(name, log):
     log = Path(log)
@@ -17,7 +19,7 @@ def wait(name, log):
         print(f'DISK {name}: {free:.1f} GB; ' + ('PASS' if free >= 10 else 'WAIT 60 s'), flush=True)
         # This small admission log is the only write permitted while waiting.
         log.parent.mkdir(parents=True, exist_ok=True)
-        with log.open('a', encoding='utf-8') as stream:
+        with _log_lock, log.open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row)+'\n')
         if free >= 10:
             return row

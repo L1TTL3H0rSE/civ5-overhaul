@@ -336,7 +336,8 @@ def main():
     # Keep the worktree path through the explicitly provisioned D: run junction.
     out, bundle = Path(os.path.abspath(args.out)), args.bundle.resolve()
     require(WORK in out.parents and not out.exists(), 'output must be fresh under host/work/cl4')
-    require(ROOT in bundle.parents, 'bundle must belong to this worktree')
+    require(ROOT in bundle.parents or (ROOT/'host/out').resolve() in bundle.parents,
+            'bundle must belong to this worktree')
     for name in ('civ5core64.dll','CvGameCore_Expansion2.dll','civ5host64.exe','cl4_reference.exe'):
         require(cl3.is_x64(bundle/name), 'x64 binary required: '+name)
     inputs = [info(WORK/name) for name in (cl3.SAVE,'modded.db','localization.db','ui-inventory.json')]

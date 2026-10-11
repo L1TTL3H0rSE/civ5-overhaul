@@ -9,6 +9,24 @@ from host.memory_gate import disk_wait, wait
 
 
 class CommitGate(unittest.TestCase):
+    def test_disk_hook_rechecks_after_memory_wait(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory)/'memory.jsonl'
+            with patch.dict('os.environ', {'CIV5_CL4_DISK_GATE_LOG': str(Path(directory)/'disk.jsonl')}), patch('host.disk_gate.wait') as disk, patch('host.memory_gate.subprocess.run', side_effect=[SimpleNamespace(stdout='8191'), SimpleNamespace(stdout='8192')]), patch('host.memory_gate.time.sleep'):
+                self.assertEqual(wait('43-civ-link', log, 8192)['free_commit_mb'], 8192)
+            self.assertEqual(disk.call_count, 2)
+
+    def test_parallel_cl4_disk_receipts(self):
+        from host import disk_gate
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory)/'disk.jsonl'
+            with patch('host.disk_gate.subprocess.run', return_value=SimpleNamespace(stdout='20')), patch('builtins.print'):
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    list(pool.map(lambda i: disk_gate.wait(str(i), log), range(160)))
+            rows = list(map(json.loads, log.read_text().splitlines()))
+            self.assertEqual(len(rows), 160)
+            self.assertEqual({r['command'] for r in rows}, {str(i) for i in range(160)})
+
     def test_parallel_compilers_preserve_every_json_receipt(self):
         work = Path(__file__).parent/'work/cl2/tests'
         work.mkdir(parents=True, exist_ok=True)

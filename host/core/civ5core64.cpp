@@ -189,6 +189,7 @@ void destroyCore() {
     if (!closing) return;
     cl3events::install(NULL);
     std::deque<std::string>().swap(closing->events.records); // Discard queued notifications before freeing the game heap.
+    delete closing->engine.ui.callbacks; closing->engine.ui.callbacks = NULL;
     closing->loaded = false;
     if (closing->initialized) closing->context->Uninit();
     // The internal state can own gamecore finalizers, so close it before unloading VP.
