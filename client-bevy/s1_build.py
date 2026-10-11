@@ -77,8 +77,8 @@ def main():
         gate('cargo '+args.label, 8192)
     sources = {str(path.relative_to(ROOT)):sha(path) for path in
                [HERE/'Cargo.toml', HERE/'Cargo.lock', HERE/'build.rs',
-                *sorted((HERE/'s1').glob('*.rs')), *sorted((HERE/'s1').glob('*.wgsl')),
-                *sorted((HERE/'src').glob('*.rs')), *sorted((HERE/'src').glob('*.wgsl')),
+                *sorted((HERE/'s1').glob('*.rs')), *sorted((HERE/'s1').glob('*.wesl')),
+                *sorted((HERE/'src').glob('*.rs')), *sorted((HERE/'src').glob('*.wesl')),
                 HERE/'src/client.manifest']}
     started = time.perf_counter()
     with (OUT/f'{args.label}.log').open('w', encoding='utf-8') as log:

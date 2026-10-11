@@ -285,7 +285,11 @@ impl<'a> Context<'a> {
                 let parameters = &data["ParameterSet0"];
                 let names = array(&parameters["ParamNames"])?;
                 let sizes = array(&parameters["ParamSize"])?;
-                require(names.len() == integer(&parameters["ParamCount"])? && names.len() == sizes.len(), "material parameter count")?;
+                require(
+                    names.len() == integer(&parameters["ParamCount"])?
+                        && names.len() == sizes.len(),
+                    "material parameter count",
+                )?;
                 Ok(
                     json!({"shader":data["ShaderSet"],"alpha_mode":data["AlphaMode"],"z_mode":data["ZMode"],"alpha_ref":data["AlphaRef"],"skin_bone_count":data["SkinBoneCount"],"parameter_names":names.iter().map(granny::scalar).collect::<Vec<_>>(),"parameter_sizes":sizes.iter().map(granny::scalar).collect::<Vec<_>>()}),
                 )

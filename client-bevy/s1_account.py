@@ -15,9 +15,9 @@ import s1_build
 AREAS = {'import/container': ['s1/codec.rs', 's1/granny.rs'],
          'mesh/skeleton/animation': ['s1/model.rs'],
          'terrain': ['s1/terrain.rs', 's1/scene_data.rs'],
-         'material/shader': ['s1/scene.wgsl'],
+         'material/shader': ['s1/scene.wesl', 's1/preview.wesl'],
          'renderer/platform': ['s1/main.rs', 's1/scene.rs'],
-         'diagnostics/vector/build': ['s1/vectors.rs', 's1_vectors.py', 's1_build.py', 's1_account.py', 's1_audit.py', 'test_s1.py']}
+         'diagnostics/vector/build': ['s1/vectors.rs', 's1_vectors.py', 's1_build.py', 's1_account.py', 's1_audit.py', 's1_bv1.py', 'test_s1.py']}
 
 
 def accounting():
@@ -29,7 +29,7 @@ def accounting():
     assert all(new[k].get('checksum')==p.get('checksum') for k,p in old.items() if k in new)
     removed = [old[k] for k in old.keys()-new.keys()]
     added = [new[k] for k in new.keys()-old.keys()]
-    counts = {area:{name:sum(bool(line.strip()) for line in (HERE/name).read_text().splitlines())
+    counts = {area:{name:sum(bool(line.strip()) for line in (HERE/name).read_text(encoding='utf-8').splitlines())
                     for name in names if (HERE/name).exists()} for area,names in AREAS.items()}
     archives = []
     checksums = {f"{p['name']}-{p['version']}":p['checksum'] for p in new.values() if 'checksum' in p}
@@ -40,8 +40,10 @@ def accounting():
     result = dict(lock=dict(sha256=sha(HERE/'Cargo.lock'), original_sha256=pin['bv1_lock_sha256'],
                            packages=len(new), added=sorted(added,key=lambda p:(p['name'],p['version'])), removed=removed),
                   source_lines=counts, new_source_total=sum(sum(files.values()) for files in counts.values()),
-                  reused_files={'src/assets.rs':sum(bool(line.strip()) for line in (HERE/'src/assets.rs').read_text().splitlines())},
-                  reuse_scope='Entire in-repo source module included; only reachable FPK/DDS/hash code retained by release link.',
+                  reused_files={name:sum(bool(line.strip()) for line in (HERE/name).read_text(encoding='utf-8').splitlines()) for name in ('src/assets.rs','build.rs','build.py','measure.py')},
+                  reuse_scope='Whole modules counted: native assets.rs and build.rs; Python uses environment/memory from build.py and windows from measure.py. Only reachable native code survives the release link.',
+                  source_count_scope='File categories; renderer/platform includes material and GPU-skin bridges plus render diagnostics. Declarative spec data, generated and third-party code excluded.',
+                  feature_delta=json.loads((OUT/'feature-delta.json').read_text()) if (OUT/'feature-delta.json').exists() else None,
                   archives=archives, archive_bytes=sum(p['bytes'] for p in archives),
                   timing_campaign='NOT RUN: separate paired task S1d')
     save(OUT/'accounting.json',result)
@@ -52,6 +54,7 @@ def builds():
     """3 empty artifact directories, 5 no-op and 5 timestamp-only increments."""
     directory=OUT/'build-measurement'
     directory.mkdir(parents=True,exist_ok=True)
+    assert directory.resolve().is_relative_to(HERE.resolve()/'out'/'s1')
     command=[sys.executable,str(HERE/'s1_build.py'),'build','--bin','civ5-s1']
     rows=[]
     for i in range(3):

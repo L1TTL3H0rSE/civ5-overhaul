@@ -309,15 +309,31 @@ impl Piece {
             .lines()
             .map(|line| {
                 let mut fields = line.split(',').map(str::trim).collect::<Vec<_>>();
-                while fields.last() == Some(&"") { fields.pop(); }
+                while fields.last() == Some(&"") {
+                    fields.pop();
+                }
                 fields
             })
             .filter(|r| !r.is_empty())
             .collect();
         require(rows.len() == 11, "piece CSV rows")?;
-        require(rows.iter().map(Vec::len).eq([1,1,1,1,1,2,4,4,4,4,2]), "piece CSV columns")?;
-        let nums =
-            |r: &Vec<&str>| -> Result<Vec<u64>> { r.iter().map(|s| Ok(if let Some(hex) = s.strip_prefix("0x") { u64::from_str_radix(hex,16)? } else { s.parse()? })).collect() };
+        require(
+            rows.iter()
+                .map(Vec::len)
+                .eq([1, 1, 1, 1, 1, 2, 4, 4, 4, 4, 2]),
+            "piece CSV columns",
+        )?;
+        let nums = |r: &Vec<&str>| -> Result<Vec<u64>> {
+            r.iter()
+                .map(|s| {
+                    Ok(if let Some(hex) = s.strip_prefix("0x") {
+                        u64::from_str_radix(hex, 16)?
+                    } else {
+                        s.parse()?
+                    })
+                })
+                .collect()
+        };
         let dependencies: Vec<_> = rows[1..5].iter().map(|r| r[0]).collect();
         let masks: Vec<_> = rows[6..10].iter().map(nums).collect::<Result<_>>()?;
         let d = inputs.get(&(prefix + "_H.dds"))?;

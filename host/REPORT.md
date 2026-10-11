@@ -1,8 +1,8 @@
 # S1c
 
-**STATUS: PARTIAL / IN PROGRESS.** Isolated S1 CPU sources are written; the first Cargo build is waiting for the explicit 8192 MiB commit gate. Computational conformance: **0 PASS / 0 FAIL / 303 NOT RUN**. Scene audit, screenshots and BV1 binary regression are NOT RUN. Schema checks pass separately (303 S1; 791 current C2+C4). Existing four BV1 Python checks and three S1 runner/gate tests PASS. No GPU work before the computational gate; no timing campaign or stack recommendation.
+**STATUS: PARTIAL only for pending formal build accounting.** Steps 1–3 pass: 303/303 actual vectors, all scene audit/capture cells and unchanged original BV1 limits. Native renderer and menu build with pinned Rust/Bevy, -j 2 and memory/link gates. See [README](../client-bevy/S1-README.md) and [evidence](../stand/evidence/s1c-bevy-scene.json) for exact counts, hashes, feature deltas, observed facilities and retained failures.
 
-Profile c6afea2 / S1-3D-v1; launch ce74fdd; local commits 264f85b and 533786a. Cargo.lock and dependency versions/features unchanged. 298 fetched archives (39853664 bytes) match lock checksums. Rust 1.99.0 GNU, Bevy 0.20.0, crate-local Cargo home, two jobs and per-link gates. Role 14a complied; no game/engine/Computer Use/Firaxis inspection, private analysis, S1b or .env reads. See [README](../client-bevy/S1-README.md), [evidence](../stand/evidence/s1c-bevy-scene.json), and the owner S1c impl-status.md. S1d owns the paired campaign; any smoke time is NOT VALID — interference.
+P2/1080p small/heavy pass; 50 source poses and GPU skin staging palettes are checked; Vulkan GPU primitive totals equal 76,274 / 2,502,244. D3D12 small PNG equals Vulkan, but D3D12 GPU queries are unavailable. All timings are NOT VALID — interference; the Vulkan process also had the owner OBS hook. BV1 remains 189 PASS / 1 known promotion FAIL, 728 loader PASS and the same partial provider boundary. No S1d campaign or stack recommendation. Role 14a complied; only own scene/menu targets, no Civilization/GameCore, Computer Use, private analysis, S1b or Firaxis inspection.
 
 # C3g
 

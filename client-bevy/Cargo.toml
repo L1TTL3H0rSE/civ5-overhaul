@@ -6,7 +6,7 @@ publish = false
 default-run = "civ5-client-bevy"
 
 [features]
-s1 = []
+s1 = ["bevy/bevy_pbr"]
 
 [[bin]]
 name = "civ5-s1"

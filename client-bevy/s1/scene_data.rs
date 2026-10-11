@@ -23,6 +23,7 @@ pub struct Placement {
     pub yaw: f64,
 }
 pub struct Scene {
+    pub preparation_ms: BTreeMap<String, f64>,
     pub heavy: bool,
     pub ground: Vec<Ground>,
     pub placements: Vec<Placement>,
@@ -52,9 +53,15 @@ pub fn bounds(mesh: &Mesh) -> ([f64; 3], [f64; 3]) {
 }
 impl Scene {
     pub fn load(inputs: &Inputs, heavy: bool) -> Result<Self> {
+        let started = std::time::Instant::now();
+        let mut preparation_ms = BTreeMap::new();
         let mut context = Context::new(inputs);
         let (warrior, skeleton, animation) = context.warrior()?;
         let forest = context.mesh(&json!({"model_index":0}))?;
+        preparation_ms.insert(
+            "gr2_mesh_skeleton_animation".into(),
+            started.elapsed().as_secs_f64() * 1000.,
+        );
         require(
             forest.name == "Object11" && !forest.skinned,
             "selected static forest mesh",
@@ -69,6 +76,7 @@ impl Scene {
             "unit anchor scale profile",
         )?;
         let map = Map::parse(inputs.get(terrain::MAP)?)?;
+        let ground_started = std::time::Instant::now();
         let n = if heavy { 40 } else { 7 };
         let (population, unit_plots) = map.population(n, n)?;
         let crop = map.crop([44, 55], [7, 7])?;
@@ -144,7 +152,16 @@ impl Scene {
             (a.plot[1], a.plot[0], &a.kind, a.ordinal)
                 .cmp(&(b.plot[1], b.plot[0], &b.kind, b.ordinal))
         });
+        preparation_ms.insert(
+            "terrain_and_placements".into(),
+            ground_started.elapsed().as_secs_f64() * 1000.,
+        );
+        preparation_ms.insert(
+            "all_scene_preparation".into(),
+            started.elapsed().as_secs_f64() * 1000.,
+        );
         Ok(Self {
+            preparation_ms,
             heavy,
             ground,
             placements,

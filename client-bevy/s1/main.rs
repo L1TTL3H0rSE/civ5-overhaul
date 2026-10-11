@@ -10,6 +10,7 @@ mod assets;
 mod codec;
 mod granny;
 mod model;
+mod scene;
 mod scene_data;
 mod terrain;
 mod vectors;
@@ -59,10 +60,12 @@ fn checked_file(path: &Path, expected: u64) -> Result<Vec<u8>> {
 pub struct Inputs {
     pub files: BTreeMap<String, Vec<u8>>,
     pub hashes: BTreeMap<String, String>,
+    pub read_bytes: usize,
 }
 struct StreamPack {
     file: std::fs::File,
     entries: BTreeMap<String, (u64, usize)>,
+    table_bytes: usize,
 }
 impl StreamPack {
     fn open(path: &Path) -> Result<Self> {
@@ -115,13 +118,18 @@ impl StreamPack {
             )?;
             ranges.push((offset, size));
         }
-        let mut end = (file.stream_position()? + 3) & !3;
+        let table_bytes = file.stream_position()? as usize;
+        let mut end = (table_bytes as u64 + 3) & !3;
         for (offset, size) in ranges {
             require(offset == end, "FPK payload order")?;
             end = (offset + size as u64 + 3) & !3;
         }
         require(end == length, "FPK file extent")?;
-        Ok(Self { file, entries })
+        Ok(Self {
+            file,
+            entries,
+            table_bytes,
+        })
     }
     fn read(&mut self, name: &str, expected: usize) -> Result<Vec<u8>> {
         let &(offset, size) = self.entries.get(name).ok_or("FPK member")?;
@@ -139,6 +147,7 @@ impl Inputs {
         let mut streams = BTreeMap::new();
         let mut files = BTreeMap::new();
         let mut hashes = BTreeMap::new();
+        let mut read_bytes = 0;
         for row in array(&manifest["files"])? {
             if scene_only && row["scene"] != true {
                 continue;
@@ -165,6 +174,7 @@ impl Inputs {
                             &root.join(container.strip_prefix("game/").ok_or("game root")?),
                         )?,
                     );
+                    read_bytes += streams[container].table_bytes;
                 }
                 streams
                     .get_mut(container)
@@ -180,6 +190,7 @@ impl Inputs {
                         &root.join(container.strip_prefix("game/").ok_or("game root")?),
                         integer(&expected["bytes"])? as u64,
                     )?;
+                    read_bytes += data.len();
                     // Whole-container hashing belongs to offline preflight, not renderer startup.
                     if !scene_only {
                         let expected = array(&manifest["containers"])?
@@ -200,6 +211,9 @@ impl Inputs {
                     integer(&row["bytes"])? as u64,
                 )?
             };
+            if scene_only || !row["container"].is_string() {
+                read_bytes += data.len();
+            }
             let hash = assets::hash(&data);
             require(
                 data.len() == integer(&row["bytes"])? && hash == string(&row["sha256"])?,
@@ -208,7 +222,11 @@ impl Inputs {
             hashes.insert(name.to_owned(), hash);
             files.insert(name.to_owned(), data);
         }
-        Ok(Self { files, hashes })
+        Ok(Self {
+            files,
+            hashes,
+            read_bytes,
+        })
     }
     pub fn get(&self, path: &str) -> Result<&[u8]> {
         self.files
@@ -229,12 +247,14 @@ impl Inputs {
     }
 }
 fn run() -> Result<()> {
+    let started = std::time::Instant::now();
     let mut args = BTreeMap::new();
     let mut words = std::env::args().skip(1);
     while let Some(key) = words.next() {
         args.insert(key, words.next().ok_or("option value")?);
     }
     if args.contains_key("--self-test") {
+        scene::self_test()?;
         require(codec::crc32(b"123456789") == 0xcbf43926, "CRC32 self-check")?;
         require(bytes(&[0; 4], usize::MAX, 2).is_err(), "checked extent")?;
         require(terrain::Map::parse(&[0; 42]).is_err(), "bad map rejected")?;
@@ -264,10 +284,15 @@ fn run() -> Result<()> {
         println!("PASS S1 boundary and math self-checks");
         return Ok(());
     }
+    let io_started = std::time::Instant::now();
     let inputs = Inputs::load(
         Path::new(args.get("--install").ok_or("--install required")?),
-        args.contains_key("--audit"),
+        args.contains_key("--audit") || args.contains_key("--scene"),
     )?;
+    let io_ms = io_started.elapsed().as_secs_f64() * 1000.;
+    if args.contains_key("--scene") {
+        return scene::run(inputs, &args, started, io_ms);
+    }
     if let Some(path) = args.get("--audit") {
         let heavy = args.get("--workload").is_some_and(|s| s == "heavy");
         let frame = args
