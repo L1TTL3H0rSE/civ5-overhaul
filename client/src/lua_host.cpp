@@ -1,4 +1,5 @@
 #include "lua_host.h"
+#include "m2_surface.h"
 namespace c3 {
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
@@ -39,6 +40,7 @@ LuaHost::LuaHost(UI &u)
     effects["create_attempts"] = 0;
     effects["pregame_loads"] = J::array();
     effects["unknown_global_reads"] = J::array();
+    nativeRuntime();
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
@@ -162,7 +164,15 @@ void LuaHost::proxy(lua_State *L, const char *lib) {
     lua_getglobal(state, lib);
     if (L != state)
         lua_xmove(state, L, 1);
-    if (std::string(lib) == "os") {
+    if (nativeEnabled() && std::string(lib) != "debug") {
+        lua_newtable(L);
+        const J &entries = nativeSurface()["entries"];
+        for (auto i = entries.o.begin(); i != entries.o.end(); ++i) if (i->second["receiver_or_namespace"].str() == lib) {
+            std::string key = i->second["name"].str(); lua_getfield(L, -2, key.c_str()); lua_setfield(L, -2, key.c_str());
+        }
+        if (std::string(lib) == "math") for (const char *key : {"pi", "huge"}) { lua_getfield(L, -2, key); lua_setfield(L, -2, key); }
+        lua_remove(L, -2);
+    } else if (std::string(lib) == "os") {
         lua_newtable(L);
         const char *keys[] = {"clock", "date", "difftime", "time", "tmpname"};
         for (int i = 0; i < 5; ++i) {
@@ -212,6 +222,7 @@ int LuaHost::controlIndex(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     const char *key = luaL_checkstring(L, 2);
+    if (h->nativeEnabled() && nativeControlEntry(n, key).type == J::Null) { lua_pushnil(L); return 1; }
     h->closure(L, n, std::string("Control.") + key);
     return 1;
 }
@@ -231,6 +242,7 @@ int LuaHost::providerIndex(lua_State *L) {
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
                  ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
                  (h->providerState.has("sv") && svProvider(name));
+    if (h->nativeEnabled()) known = nativeEntry(table == "TTManager" ? "ToolTipManager." + std::string(key) : name).type != J::Null || known;
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -391,6 +403,7 @@ void LuaHost::environment(Node *n) {
     }
     const char *audio[] = {"GetVolumeKnobIDFromName", "GetVolumeKnobValue"};
     for (int i = 0; i < 2; ++i) { closure(L, n, audio[i]); lua_setfield(L, -2, audio[i]); }
+    nativeEnvironment(L, n);
     lua_pushvalue(L, -1);
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
@@ -689,6 +702,17 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    if (nativeEnabled() && name.substr(0, 8) == "Control.") {
+        const J &entry = nativeControlEntry(n, name.substr(8));
+        require(entry.type != J::Null, "control receiver does not expose " + name);
+        const J &count = entry["arity"]["actual_stack_exact"];
+        // Four text/tooltip descriptors say stack 0 while reading slot 2; retain their qualified area rules.
+        if (count.num() > 0 && (lua_gettop(L) != count.num() || luaControl(L, 1) != n)) {
+            ui.issue(name, "native exact-stack/null receiver diagnostic; operation not invoked", n); return 0;
+        }
+    }
+    int runtime = nativeRuntimeCall(L, n, name);
+    if (runtime >= 0) return runtime;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);
@@ -1073,6 +1097,11 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     }
     if (name.substr(0, 5) == "Game." || name.substr(0, 8) == "Players." || name.substr(0, 4) == "Map.")
         throw std::runtime_error("ABSENT GAMECORE: M3 must supply " + name);
+    if (nativeEnabled()) {
+        const J &entry = nativeEntry(name);
+        if (entry.type != J::Null) throw std::runtime_error(entry["provider_dependency"].str("MEASURE-C4G-BINDING") +
+            ": provider unavailable for " + name + " (" + entry["rule_id"].str() + ")");
+    }
     throw std::runtime_error("UNKNOWN external provider; no contract default for " + name);
 }
 } // namespace c3

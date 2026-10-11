@@ -34,6 +34,8 @@ def large_directory(path):
     relative = path.relative_to(OUT)
     assert '..' not in relative.parts and relative.parts, 'private output path required'
     target = STORAGE / relative
+    if path.parent.resolve() == target.parent.resolve():
+        target = STORAGE / 'isolated' / relative
     assert not path.exists() and not target.exists(), 'fresh run directory required'
     disk_gate('prepare D: ' + str(relative))
     target.mkdir(parents=True)

@@ -24,14 +24,14 @@ def record(row):
 def disk_gate(command):
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
-            '[math]::Round((Get-PSDrive C).Free/1GB,1)'],
+            '[math]::Round((Get-PSDrive C).Free/1GB,1); [math]::Round((Get-PSDrive D).Free/1GB,1)'],
             capture_output=True, text=True, check=True)
-        free = float(result.stdout.strip().replace(',', '.'))
-        assert free >= 0, 'invalid C: free-space result'
-        wait = 0 if free >= 10 else 60
-        row = dict(command=command, time=time.time(), free_c_gb=free, wait_seconds=wait)
+        free, free_d = (float(v.replace(',', '.')) for v in result.stdout.split())
+        assert free >= 0 and free_d >= 0, 'invalid free-space result'
+        wait = 0 if free >= 10 and free_d >= 60 else 60
+        row = dict(command=command, time=time.time(), free_c_gb=free, free_d_gb=free_d, wait_seconds=wait)
         record(row)
-        print(f'DISK {command}: {free:.1f} GB on C:; ' + ('WAIT 60 s' if wait else 'PASS'), flush=True)
+        print(f'DISK {command}: C {free:.1f}, D {free_d:.1f} GB; ' + ('WAIT 60 s' if wait else 'PASS'), flush=True)
         if not wait:
             return
         time.sleep(wait)

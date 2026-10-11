@@ -47,6 +47,7 @@ class LuaHost : public Hooks {
     int dispatch(lua_State *L, Node *node, const std::string &name);
     void closure(lua_State *L, Node *node, const std::string &name, lua_CFunction fn = call);
     void proxy(lua_State *L, const char *library);
+    void nativeEnvironment(lua_State *L, Node *node);
 
   public:
     UI &ui;
@@ -100,6 +101,9 @@ class LuaHost : public Hooks {
     int options(lua_State *L, const std::string &name);
     int preGame(lua_State *L, Node *node, const std::string &name);
     void bootstrap();
+    bool nativeEnabled() const;
+    void nativeRuntime();
+    int nativeRuntimeCall(lua_State *L, Node *node, const std::string &name);
     void prepareCoreUI();
     void initializeCoreFramework();
     void registerCoreContext(Node *node);

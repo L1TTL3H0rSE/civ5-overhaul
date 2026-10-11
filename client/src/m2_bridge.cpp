@@ -150,16 +150,25 @@ void LuaHost::registerCoreContext(Node *n) {
         "local threads,thread,env=...; local keys={'ContextPtr','Events','LuaEvents','UI','Matchmaking','PreGame','Controls'}; "
         "local values={}; for i,k in ipairs(keys) do values[i]=rawget(env,k); rawset(env,k,nil) end; "
         "threads[thread]=env; for i,k in ipairs(keys) do env[k]=values[i] end; "
-        "for i,k in ipairs(keys) do env[k]=values[i] end";
+        "for i,k in ipairs(keys) do env[k]=values[i] end; "
+        "return {environment_identity=rawequal(rawget(env,'_ENV'),env),listener_pending=getmetatable(env)~=nil,"
+        "route='Matchmaking, PreGame, Controls'}";
     int top = lua_gettop(state);
     require(luaL_loadstring(state, registration) == 0, "framework registration compile");
     lua_getglobal(state, "Threads");
     lua_rawgeti(state, LUA_REGISTRYINDEX, context.threadRef);
     lua_rawgeti(state, LUA_REGISTRYINDEX, context.environment);
-    int rc = lua_pcall(state, 3, 0, 0);
+    int rc = lua_pcall(state, 3, 1, 0);
     std::string error = rc ? lua_tostring(state, -1) : "";
+    J registered = rc ? J() : get(state, -1);
     lua_settop(state, top);
     require(rc == 0, "CL4 context registration: " + error);
+    if (!effects.has("framework_registrations")) effects["framework_registrations"] = J::array();
+    registered["context"] = n->instance; registered["environment_ref"] = context.environment;
+    registered["support"] = name == "ToolTips" || name == "VPUI_loader";
+    registered["completed"] = registered["environment_identity"].boolean() && !registered["listener_pending"].boolean();
+    effects["framework_registrations"].add(registered);
+    m2Trace(*this, "context registration", registered);
 }
 void LuaHost::syncCoreInput() {
     if (!coreHandle) return;

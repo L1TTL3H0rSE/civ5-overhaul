@@ -4,6 +4,7 @@ namespace c3 {
 std::string m2Ownership(Node *node);
 J c4cVector(Vfs &vfs, const std::string &family, const J &input);
 J c4eVector(Vfs &vfs, const std::string &family, const J &input);
+J c4gVector(Vfs &vfs, const std::string &family, const std::string &id, const J &input);
 J notificationArgs(const J &row);
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
@@ -173,7 +174,12 @@ J runC4Vectors(Vfs &vfs, const J &doc) {
     J profile = vfs.profile, output = J::object(); output["results"] = J::array();
     for (size_t i = 0; i < doc["vectors"].a.size(); ++i) {
         const J &vector = doc["vectors"][i]; J row = J::object(); row["id"] = vector["id"];
-        try { vfs.profile = profile; row["actual"] = c4Vector(vfs, doc["family"].str(), vector["input"]); }
+        try {
+            vfs.profile = profile; std::string family = doc["family"].str();
+            bool c4g = family == "C4-SURFACE" || family == "C4-SIGNALS" || family == "C4-HANDLES" || family == "C4-MOTION" ||
+                family == "C4-NATIVEUI" || family == "C4-UNICODE" || family == "C4-SETTINGS" || family == "C4-PROTOCOLS" || family == "C4-RENDERAPI";
+            row["actual"] = c4g ? c4gVector(vfs, family, vector["id"].str(), vector["input"]) : c4Vector(vfs, family, vector["input"]);
+        }
         catch (const std::exception &e) {
             std::string error = e.what(); row[error.substr(0, 8) == "NOT RUN:" ? "not_run" : "error"] = error;
         }
