@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "family": "C5-INPUT",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-INPUT.no-active-turn",
+      "rules": [
+        "C5-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1003-1015"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_exists": true,
+          "active_turn_player": false
+        }
+      },
+      "expected": {
+        "Game.HandleAction_calls": 0
+      }
+    },
+    {
+      "id": "C5-INPUT.no-action-row",
+      "rules": [
+        "C5-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1003-1015"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_exists": false,
+          "active_turn_player": true
+        }
+      },
+      "expected": {
+        "Game.HandleAction_calls": 0
+      }
+    },
+    {
+      "id": "C5-INPUT.valid-action",
+      "rules": [
+        "C5-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1003-1015"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_id": 28,
+          "action_exists": true,
+          "active_turn_player": true
+        }
+      },
+      "expected": {
+        "Game.HandleAction_args": [
+          28
+        ],
+        "boundary_interception_required": true
+      }
+    },
+    {
+      "id": "C5-INPUT.disabled",
+      "rules": [
+        "C5-INPUT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1041-1069,1113-1124",
+        "vp/Lua/CvLuaGameInfo.cpp:35-94"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "visible_preflight": true,
+          "execution_preflight": false
+        }
+      },
+      "expected": {
+        "alpha": 0.6,
+        "disabled": true
+      }
+    },
+    {
+      "id": "C5-INPUT.enabled",
+      "rules": [
+        "C5-INPUT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1041-1069,1113-1124",
+        "vp/Lua/CvLuaGameInfo.cpp:35-94"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "visible_preflight": true,
+          "execution_preflight": true
+        }
+      },
+      "expected": {
+        "alpha": 1.0,
+        "disabled": false
+      }
+    },
+    {
+      "id": "C5-INPUT.action-not-row-id",
+      "rules": [
+        "C5-INPUT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1041-1069,1113-1124",
+        "vp/Lua/CvLuaGameInfo.cpp:35-94"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_id": 44,
+          "underlying_database_id": 9
+        }
+      },
+      "expected": {
+        "button_void1": 44
+      }
+    },
+    {
+      "id": "C5-INPUT.delete-confirm",
+      "rules": [
+        "C5-INPUT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvGame.cpp:3178-3252,3257-3438",
+        "vp/Lua/CvLuaGame.cpp:545-549"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ConfirmCommand": true
+        }
+      },
+      "expected": {
+        "request_confirmation_popup": true,
+        "mutation_before_confirmation": false
+      }
+    },
+    {
+      "id": "C5-INPUT.rebuild-confirm",
+      "rules": [
+        "C5-INPUT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvGame.cpp:3178-3252,3257-3438",
+        "vp/Lua/CvLuaGame.cpp:545-549"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "core_requires_rebuild_confirmation": true
+        }
+      },
+      "expected": {
+        "request_confirmation_popup": true,
+        "initial_mission_added": false
+      }
+    },
+    {
+      "id": "C5-INPUT.end-key-focus",
+      "rules": [
+        "C5-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/Lua/CvLuaGameInfo.cpp:35-94",
+        "vp/CvGame.cpp:3543-3550",
+        "CP InGame.lua InputHandler",
+        "CP/VP WorldView.lua InputHandler"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "control": "CONTROL_ENDTURN",
+          "canEndTurn": true,
+          "focused": true
+        }
+      },
+      "expected": {
+        "CanDoControl": false
+      }
+    },
+    {
+      "id": "C5-INPUT.cold-registry",
+      "rules": [
+        "C5-INPUT-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Civ5DebugDatabase.db cold snapshot",
+        "CP Database Changes/Misc/MissionsChanges.sql:1-7",
+        "CP CoreNewMissions.xml:4-17"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source": "cold cache",
+          "type": "MISSION_FORTIFY",
+          "HotKey": "KB_F"
+        }
+      },
+      "expected": {
+        "loaded_action_id_proven": false,
+        "owner_offer_proven": false
+      }
+    }
+  ]
+}

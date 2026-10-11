@@ -1,4 +1,4 @@
-"""Validate C2/C4 vector documents, not UI behavior. Stdlib only; no game access.
+"""Validate C2/C4/C5 vector documents, not UI behavior. Stdlib only; no game access.
 
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
@@ -16,11 +16,13 @@ FAMILIES = {"C2-" + x for x in (
     "GAME-menu", "NET-menu", "MOD-menu", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "OPTIONS-menu", "GAMECORE-exposure", "DB", "AUDIO-menu", "TOOLTIP")}
 FAMILIES |= {"C4-" + x for x in ("LOAD", "EVENT", "STATE", "MINIMAP", "PROGRESS", "CORE", "TEXTBUTTON")}
+FAMILIES |= {"C5-" + x for x in ("COMMAND", "INPUT", "SELECT", "TURN", "EVENT", "DIRTY", "POPUP", "NOTIFY")}
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
 COMPUTATION |= {"C4-PROGRESS", "C4-TEXTBUTTON"}
-RULE_ROW = r"^\| (C[24]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
+COMPUTATION |= {"C5-COMMAND", "C5-TURN", "C5-DIRTY", "C5-NOTIFY"}
+RULE_ROW = r"^\| (C[245]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
 
@@ -200,14 +202,14 @@ def main():
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
         COMPUTATION = FAMILIES.copy()
-        RULE_ROW = RULE_ROW.replace("C[24]-", "(?:C[24]|S1)-")
+        RULE_ROW = RULE_ROW.replace("C[245]-", "(?:C[245]|S1)-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = "S1" if args.suite == "3d" else "C[24]"
+    prefix = "S1" if args.suite == "3d" else "C[245]"
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
@@ -224,7 +226,7 @@ def main():
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-        count = validate_document(doc, rules, m2_assets if path.stem.startswith("C4-") else assets)
+        count = validate_document(doc, rules, m2_assets if path.stem.startswith(("C4-", "C5-")) else assets)
         require(doc["family"] == path.stem, "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")

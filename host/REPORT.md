@@ -335,6 +335,31 @@ not a correct or complete playable HUD; blank world is intentional M2 scope.
 
 ---
 
+# C5a
+
+**STATUS: PARTIAL — first contract pass delivered; canonical M3 runtime acceptance remains unqualified.** ANALYST under mandate 14a, branch `codex/C5a`, base `ce74fdd3809e373035731e5686d719703670c3b2`. The implementer C5b receives **client/spec only**. No client or core implementation is included.
+
+The [acceptance contract](../client/spec/m3-turn-contract.md) separates loading Post T128 (L128), original-game resume to T129 (R129), and one human turn ending at T130 (H130). The CL0 script selects Rome's Library and fortifies two Warriors and the Pathfinder. Committed CL3 `b798d5e7ddbf5ac3626627cd7296bf846db732ee` provides a separately reported resume/full-turn/standalone result with a different Forge/move/skip script; C5a did not execute it and does not substitute it for this acceptance.
+
+| Deliverable / check | Result and limit |
+|---|---|
+| [Actions](../client/spec/m3-turn-actions.json) | 109 semantic groups: 88 2D-complete / 21 world-dependent. Conditional offers require the real runtime census. |
+| [Command mapping](../client/spec/m3-command-map.json) | 205 entry-point/variant rows: 15 bounded mappings, 176 ABI-gap rows in 12 shared groups, 6 client-provider and 8 map-provider rows. DLL bindings and executable providers remain distinct. |
+| New C5 families | COMMAND, INPUT, SELECT, TURN, EVENT, DIRTY, POPUP, NOTIFY; 60 rule groups: 40 CORPUS, 1 DATA, 11 BINARY, 8 UNKNOWN. 52 bounded resolved groups are not whole-family conformance. |
+| [Turn flow](../client/spec/m3-turn-event-flow.md) | Native records, named Lua transport shapes, source-order edges, Lua-origin emissions and lifecycle are separated. Producer mapping, native scheduling/coalescing and several lifecycle fields remain Q01–Q12. |
+| Vectors | 156 new; default 42 families / 947 schema-reference PASS. 42-set / 40-rejection self-test PASS. Original 791 default vectors unchanged. |
+| 3D regression | 8 families / 303 schema-reference PASS; 8-set / 27-rejection self-test PASS; all 303 unchanged. No 3D behavior executed. |
+| Original-client static analysis | Eight UI area IDs, eight bounded Ghidra passes, 172 named private outputs. No native addresses/code in the specifications. |
+| Memory gate | Eight checks before headless runs, minimum free commit 21,782.34765625 MiB; threshold 6,144 MiB; waits 0; Java heap at most 3G. All headless runs finished; no monitor started or left running. |
+
+The [C5b handoff](../client/spec/c5b-handoff.md) orders work on top of C4b. The canonical dependencies are fortify, inbound core-facing UI selection/focus/mode state, notification activation/dismissal and exact production queue flags. No raw DLL mutation or skip alias qualifies as player_v1 input. Autosave capture, synchronous GameEvents ownership, popup conversion and animation acknowledgements also remain explicit integration/measurement gates. [Questions](../client/spec/c5a-unresolved.md) contain twelve bounded Astra proposals. The strategic-view scope delta is documented separately without deciding the owner's pending map choice.
+
+[Provenance](../client/spec/c5a-provenance.md) and [source identities](../client/spec/c5a-source-identities.json) preserve corpus, binary-area, committed CL3 and protected-save identities. Saves were hash-only inputs; no parse or load. No game, engine, client or launcher launch; no builds, downloads, live-memory reads, installed-file/source/fixture/pin/reference changes, push or merge. Only the permitted vector registry plus requested HANDOFF/REPORT reporting exceptions supplement new specification files. Analysis artifacts stay ignored. The owner's explicitly requested external pipeline status lists local commits and final checks.
+
+Schema-check execution is PASS. Native repeatability, original-client conformance and runtime M3 action/event coverage are NOT RUN by C5a. This is an analyst self-review, not an independent runtime acceptance.
+
+---
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.

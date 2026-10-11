@@ -1,0 +1,801 @@
+{
+  "schema": 1,
+  "family": "C5-EVENT",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-EVENT.empty-pull",
+      "rules": [
+        "C5-EVENT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/events.h:Queue/Event",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "queued_records": []
+        }
+      },
+      "expected": {
+        "drain": []
+      }
+    },
+    {
+      "id": "C5-EVENT.fifo-pull",
+      "rules": [
+        "C5-EVENT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/events.h:Queue/Event",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "queued_sequences": [
+            11,
+            12,
+            13
+          ]
+        }
+      },
+      "expected": {
+        "first_sequences": [
+          11,
+          12,
+          13
+        ],
+        "second_drain": []
+      }
+    },
+    {
+      "id": "C5-EVENT.limit",
+      "rules": [
+        "C5-EVENT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/events.h:Queue/Event",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "queued_count": 4097,
+          "first_seq": 11
+        }
+      },
+      "expected": {
+        "first_drain_count": 4096,
+        "last_first_seq": 4106,
+        "second_drain_sequences": [
+          4107
+        ]
+      }
+    },
+    {
+      "id": "C5-EVENT.arity-ActivePlayerTurnStart",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "ActivePlayerTurnStart"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-ActivePlayerTurnEnd",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "ActivePlayerTurnEnd"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-RemotePlayerTurnStart",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "RemotePlayerTurnStart"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-RemotePlayerTurnEnd",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "RemotePlayerTurnEnd"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventGameDataDirty",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventGameDataDirty"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventTurnTimerDirty",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventTurnTimerDirty"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventCityInfoDirty",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventCityInfoDirty"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventScoreDirty",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventScoreDirty"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventEndTurnDirty",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventEndTurnDirty"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventUnitInfoDirty",
+      "rules": [
+        "C5-EVENT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-DIRTY-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventUnitInfoDirty"
+        }
+      },
+      "expected": {
+        "lua_arguments": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-GameplaySetActivePlayer",
+      "rules": [
+        "C5-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "GameplaySetActivePlayer",
+          "stored_integers": [
+            8,
+            -1
+          ]
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          8,
+          -1
+        ],
+        "push_routes": [
+          "integer",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-InterfaceModeChanged",
+      "rules": [
+        "C5-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "InterfaceModeChanged",
+          "stored_integers": [
+            8,
+            -1
+          ]
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          8,
+          -1
+        ],
+        "push_routes": [
+          "integer",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-SerialEventGameMessagePopupProcessed",
+      "rules": [
+        "C5-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "SerialEventGameMessagePopupProcessed",
+          "stored_integers": [
+            8,
+            -1
+          ]
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          8,
+          -1
+        ],
+        "push_routes": [
+          "integer",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.blocking-shape",
+      "rules": [
+        "C5-EVENT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "EndTurnBlockingChanged",
+          "stored_integers": [
+            4,
+            7
+          ]
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          4,
+          7
+        ],
+        "push_routes": [
+          "number",
+          "number"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.removed-shape",
+      "rules": [
+        "C5-EVENT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-NOTIFICATION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "NotificationRemoved",
+          "stored_integers": [
+            87,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          87,
+          0
+        ],
+        "push_routes": [
+          "number",
+          "number"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-AIProcessingStartedForPlayer",
+      "rules": [
+        "C5-EVENT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "AIProcessingStartedForPlayer",
+          "stored_player": 4,
+          "stored_tag": "fixture-tag"
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          4,
+          "fixture-tag"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.arity-AIProcessingEndedForPlayer",
+      "rules": [
+        "C5-EVENT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_delivery": "AIProcessingEndedForPlayer",
+          "stored_player": 4,
+          "stored_tag": "fixture-tag"
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          4,
+          "fixture-tag"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.selection-shape",
+      "rules": [
+        "C5-EVENT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-SELECTION-EVENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "stored_integers": [
+            0,
+            19,
+            7,
+            8,
+            0
+          ],
+          "stored_booleans": [
+            true,
+            false
+          ]
+        }
+      },
+      "expected": {
+        "lua_arguments": [
+          0,
+          19,
+          7,
+          8,
+          0,
+          true,
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.call-queued",
+      "rules": [
+        "C5-EVENT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-POPUP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "ActivePlayerTurnStart",
+          "method": "Call"
+        }
+      },
+      "expected": {
+        "transport": "queue",
+        "immediate_delivery_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.call-immediate",
+      "rules": [
+        "C5-EVENT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-TURN-EVENTS",
+        "UI-C5-POPUP"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "ActivePlayerTurnStart",
+          "method": "CallImmediate"
+        }
+      },
+      "expected": {
+        "transport": "synchronous dispatch"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-EVENT.gameevent-test",
+      "rules": [
+        "C5-EVENT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/host.cpp:ScriptSystem",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/events.h:recordLua"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "record_kind": "GameEvents",
+          "dispatch": "TestAll",
+          "internal_listener_return": false
+        }
+      },
+      "expected": {
+        "original_sync_return_preserved": true,
+        "queued_UI_replay_cannot_replace_return": true
+      }
+    },
+    {
+      "id": "C5-EVENT.opaque-payload",
+      "rules": [
+        "C5-EVENT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/host.cpp:ScriptSystem",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/events.h:recordLua"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "record_kind": "LuaEvents",
+          "value_type": "userdata"
+        }
+      },
+      "expected": {
+        "value": {
+          "opaque": true
+        },
+        "reconstruct_userdata": false
+      }
+    }
+  ]
+}

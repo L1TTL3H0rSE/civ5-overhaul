@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "family": "C5-NOTIFY",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-NOTIFY.duplicate-id",
+      "rules": [
+        "C5-NOTIFY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:613-664"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_ids": [
+            87
+          ],
+          "added_id": 87
+        }
+      },
+      "expected": {
+        "new_instances": 0,
+        "new_bundle_entries": 0
+      }
+    },
+    {
+      "id": "C5-NOTIFY.unknown-type",
+      "rules": [
+        "C5-NOTIFY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:613-664"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_ids": [],
+          "added_id": 87,
+          "type_name_known": false
+        }
+      },
+      "expected": {
+        "type_name": "Generic",
+        "lookup_id": 87
+      }
+    },
+    {
+      "id": "C5-NOTIFY.religion-autoactivate",
+      "rules": [
+        "C5-NOTIFY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:613-664"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "NOTIFICATION_FOUND_RELIGION",
+          "predefined_button": true,
+          "instance_exists": false,
+          "id": 87
+        }
+      },
+      "expected": {
+        "UI.ActivateNotification_args": [
+          87
+        ]
+      }
+    },
+    {
+      "id": "C5-NOTIFY.bundle-next",
+      "rules": [
+        "C5-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:543-575"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ],
+          "sequence": 1,
+          "mouse_exit": false
+        }
+      },
+      "expected": {
+        "sequence": 2,
+        "activate_id": 102
+      }
+    },
+    {
+      "id": "C5-NOTIFY.bundle-wrap",
+      "rules": [
+        "C5-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:543-575"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ],
+          "sequence": 3,
+          "mouse_exit": false
+        }
+      },
+      "expected": {
+        "sequence": 1,
+        "activate_id": 87
+      }
+    },
+    {
+      "id": "C5-NOTIFY.bundle-after-exit",
+      "rules": [
+        "C5-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:543-575"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ],
+          "sequence": 2,
+          "mouse_exit": true
+        }
+      },
+      "expected": {
+        "sequence": 2,
+        "mouse_exit": false,
+        "activate_id": 102
+      }
+    },
+    {
+      "id": "C5-NOTIFY.quest-world-branch",
+      "rules": [
+        "C5-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:543-575"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "selected_type": "NOTIFICATION_MINOR_QUEST",
+          "plot_available": true
+        }
+      },
+      "expected": {
+        "LookAt_and_FX": true,
+        "UI.ActivateNotification_calls": 0
+      }
+    },
+    {
+      "id": "C5-NOTIFY.remove-selected",
+      "rules": [
+        "C5-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:577-608"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ctrl": false,
+          "shift": true,
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ],
+          "sequence": 2
+        }
+      },
+      "expected": {
+        "remove_requests": [
+          102
+        ]
+      }
+    },
+    {
+      "id": "C5-NOTIFY.remove-bundle",
+      "rules": [
+        "C5-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:577-608"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ctrl": false,
+          "shift": false,
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ]
+        }
+      },
+      "expected": {
+        "remove_requests": [
+          87,
+          102,
+          145
+        ]
+      }
+    },
+    {
+      "id": "C5-NOTIFY.ctrl-source-loop",
+      "rules": [
+        "C5-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:577-608"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ctrl": true,
+          "lua_length_active_table": 2,
+          "sparse_ids": [
+            87,
+            102
+          ]
+        }
+      },
+      "expected": {
+        "remove_requests": [
+          0,
+          1,
+          2
+        ],
+        "substitute_sparse_ID_iteration": false
+      }
+    },
+    {
+      "id": "C5-NOTIFY.remove-last",
+      "rules": [
+        "C5-NOTIFY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:671-712"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "bundle_ids": [
+            87
+          ],
+          "remove_id": 87
+        }
+      },
+      "expected": {
+        "remaining_ids": [],
+        "instance_removed": true
+      }
+    },
+    {
+      "id": "C5-NOTIFY.remove-reset-sequence",
+      "rules": [
+        "C5-NOTIFY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:671-712"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ],
+          "sequence": 3,
+          "remove_id": 145
+        }
+      },
+      "expected": {
+        "remaining_ids": [
+          87,
+          102
+        ],
+        "sequence": 1,
+        "button_void1": 87
+      }
+    },
+    {
+      "id": "C5-NOTIFY.remove-preserve-sequence",
+      "rules": [
+        "C5-NOTIFY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:671-712"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "bundle_ids": [
+            87,
+            102,
+            145
+          ],
+          "sequence": 2,
+          "remove_id": 87
+        }
+      },
+      "expected": {
+        "remaining_ids": [
+          102,
+          145
+        ],
+        "sequence": 2,
+        "button_void1": 145
+      }
+    },
+    {
+      "id": "C5-NOTIFY.remove-bridge",
+      "rules": [
+        "C5-NOTIFY-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-NOTIFICATION"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lua_id": 87
+        }
+      },
+      "expected": {
+        "native_id": 87,
+        "lua_result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-NOTIFY.permission-notification_production-false",
+      "rules": [
+        "C5-NOTIFY-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvNotifications.cpp:336-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "matched_type": "NOTIFICATION_PRODUCTION",
+          "POLICY_SAVING": false
+        }
+      },
+      "expected": {
+        "MayUserDismiss": false
+      }
+    },
+    {
+      "id": "C5-NOTIFY.permission-notification_policy-false",
+      "rules": [
+        "C5-NOTIFY-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvNotifications.cpp:336-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "matched_type": "NOTIFICATION_POLICY",
+          "POLICY_SAVING": false
+        }
+      },
+      "expected": {
+        "MayUserDismiss": false
+      }
+    },
+    {
+      "id": "C5-NOTIFY.permission-notification_policy-true",
+      "rules": [
+        "C5-NOTIFY-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvNotifications.cpp:336-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "matched_type": "NOTIFICATION_POLICY",
+          "POLICY_SAVING": true
+        }
+      },
+      "expected": {
+        "MayUserDismiss": true
+      }
+    },
+    {
+      "id": "C5-NOTIFY.permission-notification_city_tile-false",
+      "rules": [
+        "C5-NOTIFY-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvNotifications.cpp:336-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "matched_type": "NOTIFICATION_CITY_TILE",
+          "POLICY_SAVING": false
+        }
+      },
+      "expected": {
+        "MayUserDismiss": true
+      }
+    },
+    {
+      "id": "C5-NOTIFY.missing-id",
+      "rules": [
+        "C5-NOTIFY-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvNotifications.cpp:336-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lookup_id_found": false
+        }
+      },
+      "expected": {
+        "MayUserDismiss": false
+      }
+    },
+    {
+      "id": "C5-NOTIFY.production-popup",
+      "rules": [
+        "C5-NOTIFY-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvNotifications.cpp:721-1080",
+        "C4-EVENT-05,13"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "NOTIFICATION_PRODUCTION",
+          "city_owned": true,
+          "city_id": 3,
+          "game_data_order": 1,
+          "extra_item": 8
+        }
+      },
+      "expected": {
+        "popup": "BUTTONPOPUP_CHOOSEPRODUCTION",
+        "Data1": 3,
+        "Data2": 1,
+        "Data3": 8,
+        "Option2": false
+      }
+    }
+  ]
+}
