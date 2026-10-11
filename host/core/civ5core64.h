@@ -132,10 +132,15 @@ CIV5CORE_API int civ5core_lua_init_framework(civ5core_handle handle, lua_State* 
  * normal final command reply. Answer using submit, then call again to resume.
  * timeout bounds engine execution (1..90000 ms), excluding time returned to UI.
  * A suspended turn keeps its timeout. Observe/legal/events/submit remain usable;
- * save and ordinary mutations are refused. Close cancels and unwinds the turn.
+ * During diplomacy only its answers may mutate state; save is refused. A mandatory
+ * human checkpoint permits its choices and save v2. Close cancels/unwinds the turn.
  * The existing synchronous end_turn and scripted callback contract are unchanged.
  */
 CIV5CORE_API const char* civ5core_end_turn_interactive(civ5core_handle handle, uint32_t timeout_ms);
+/* Read-only copied state for reload/UI reconstruction; safe while waiting for a
+ * decision. Runtime clocks are separate and are not persistence equality fields. */
+CIV5CORE_API const char* civ5core_ui_state(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_turn_timer(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

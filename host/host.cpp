@@ -1714,6 +1714,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
 }
 
 #include "actions.h"
+#include "cl5_readback.h"
 #include "session.h"
 #include "r12_lab.h"
 #include "core/commands.h"

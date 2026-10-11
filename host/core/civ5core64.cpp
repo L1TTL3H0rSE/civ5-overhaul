@@ -504,7 +504,7 @@ extern "C" const char* civ5core_end_turn(civ5core_handle id, uint32_t timeout,
 extern "C" int civ5core_save(civ5core_handle id, const char* path) {
     coreError.clear();
     try {
-        checkLoaded(id); CoreOperation operation; ensureBoundary();
+        checkLoaded(id,core && core->turnFiber && core->pendingDiplomacy && g.diplomacyFrom<0); CoreOperation operation; ensureBoundary();
         requireCore(g.diplomacyFrom < 0, "save refused during pending diplomacy");
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)core->player));
@@ -540,6 +540,17 @@ extern "C" int civ5core_close(civ5core_handle id) {
     }
     catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
+extern "C" const char* civ5core_ui_state(civ5core_handle id) {
+    coreError.clear();
+    try { checkLoaded(id,true); CoreOperation operation; coreJson=cl5UiState(core->engine); return coreJson.c_str(); }
+    catch(const std::exception& error) { coreError=error.what(); return NULL; }
+}
+extern "C" const char* civ5core_turn_timer(civ5core_handle id) {
+    coreError.clear();
+    try { checkLoaded(id,true); CoreOperation operation; coreJson=cl5Timer(); return coreJson.c_str(); }
+    catch(const std::exception& error) { coreError=error.what(); return NULL; }
+}
+
 extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_t timeout) {
     coreError.clear();
     try {
