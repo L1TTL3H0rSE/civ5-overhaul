@@ -1,5 +1,22 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C6f strategic layers and clicks
+
+`--sv` shares C4d's qualified CL4 bundle and its single Lua. At the declared
+T129 camera it draws terrain plus **14 river junctions, 76 border pieces,
+168 fog masks, 2 city bases and 2 units (6 primitives)**. Full-hex fog and
+terrain grid inset preserve knowledge limits; native labels, unknown unit
+representatives and route meshes stay omitted. Exact picking is **64/64**;
+`--sv-click-test` selects Warrior 1002 through CL4 and moves it from (68,32)
+to (69,32) through the existing CL3 route, with core readback and frames.
+`--sv-live` keeps the own window open for the same bounded map-click path.
+C6 is **937 PASS / 0 FAIL / 131 NOT RUN of 1068**; M1 remains **707/707** and
+`8f206612…`; C4 remains **181/3/32 of 216**. Native conformance is
+**NOT VERIFIED until A6**. See [evidence](../stand/evidence/c6f-strategic-layers.json)
+and [provider limits](spec/c6f-open-questions.md). Reproduce with
+`python client/tools/sv_profile.py`, a fresh `c4b_check.py <step> --no-core`,
+then `python client/tools/sv_check.py <fresh-run> --already-checked --camera client/out/sv-camera.json --read-check --click-test`.
+
 ## C4d second M2 pass — PARTIAL
 
 The M2/SV deployment now uses the qualified **CL4** bundle, including its

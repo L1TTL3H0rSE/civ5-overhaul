@@ -1,3 +1,30 @@
+# C6f
+
+**STATUS: DONE for bounded IMPLEMENTER deliverables under decision 14a**, local branch `codex/C6f`.
+The qualified CL4 bundle is shared by `--m2` and `--sv`; bundle hashes and
+the single `r1_lua.dll` are checked, and UI/callback consumers precede load
+callback draining. No host implementation was changed.
+
+C6: **937 PASS / 0 FAIL / 131 NOT RUN of 1068**, including **64/64 picking**.
+At the declared T129 camera: 73 terrain, 9 feature, 20 relief, 12 resource,
+14 river-junction, 76 border, 2 city-base, 6 unit and 168 fog primitives;
+85 hidden diagnostic backgrounds are counted separately, restored hidden
+terrain = 0. Actual window clicks select Warrior 1002 through CL4, submit
+the bounded CL3 move (68,32) → (69,32), and verify its new core position.
+HUD interception, window origin/resize, fog/grid knowledge boundaries and
+independent three-frame captures are recorded in
+[c6f-strategic-layers.json](../stand/evidence/c6f-strategic-layers.json).
+
+M1 remains **707/707**, self-test PASS, P2 `8f206612…`; C4 remains
+**181/3/32 of 216**. Native conformance remains **NOT VERIFIED until A6**.
+Native label fonts/metrics, unknown unit art/representatives/history,
+road/rail meshes and inherited camera/GPU/WorldView gaps are explicitly
+stopped in [c6f-open-questions.md](../client/spec/c6f-open-questions.md).
+Role boundary complied with: no private analysis, Firaxis binary/shader
+inspection, original game, x86, Computer Use, downloads or protected-input
+changes; local commits only, no push/merge. Full hashes, gate receipts,
+failures and limits are in the evidence and owner-authorized impl-status.
+
 # C6e
 
 **STATUS: DONE for requested bounded ANALYST deliverables under decision 14a.**
