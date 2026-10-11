@@ -3,9 +3,11 @@ import json
 import shutil
 
 from c4b_profile import identity, write, OUT, REPO
+from sv_gate import disk_gate
 
 
 def main():
+    disk_gate('preserved M1 input copies')
     source = REPO.parent / 'civ5-c4b/client/out'
     profile = json.loads((source / 'c3c-profile.json').read_text())
     records = []

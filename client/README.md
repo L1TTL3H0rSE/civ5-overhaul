@@ -1,5 +1,71 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C6b strategic-view checkpoint — PARTIAL
+
+`--sv` borrows the existing M2 core/Lua owner, resumes the copied Post T128
+through CL3's recorded Back/Refuse choices, and reaches human-active **T129,
+player/team 0, year -775**. The map snapshot contains 19,588 canonical plots:
+3,004 revealed, 144 visible and 16,584 unexplored. Hidden current facts and
+the full-world event stream are not used as map presentation.
+
+This is **resource primitives plus the inherited partial HUD**, not a complete
+strategic map. All 29 visible resource plots are accounted for: 12 drawn and
+17 outside the explicit diagnostic viewport, zero resource refusals. Seven
+additional VP DDS identities are qualified against the actual CL3 DATA and
+eligible mounts, through the existing loaders. C6a's assets, vectors and pins
+are unchanged. Terrain, rivers, features/relief, improvements, cities, units,
+borders/fog/routes, minimap, anchors and previews remain undrawn. The restored
+native camera, hit geometry and GPU pipeline still require A6.
+
+**C6: 135 PASS / 0 FAIL / 90 NOT RUN of 225**, including all 53 ART and 24 HEX
+bounded cases. **M1: 707/707**, self-test PASS, unchanged P2 `8f206612…`.
+**C4: 68 PASS / 3 FAIL / 13 NOT RUN**, unchanged from C4b. HUD: 24/125 clean
+in-game contexts; scratch-deal/selection/minimap bridges remain blocked.
+Two independent T129 loads produce identical plot/observation/legal data and
+six identical P2 frames, SHA256
+`a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606`.
+Native conformance is **NOT VERIFIED**. The 90 unexecuted vector cases and
+13 UNKNOWN rules are not passes.
+
+The current `--m2` profile explicitly selects the **CL3 bundle** (same public
+CL2 entry points and Lua hash `b40e1ed6…`); it keeps the original T128 HUD
+behavior. `--sv-command-check --core-only` is a separate disposable experiment:
+an exact current CL3 request moves Warrior1002 `(68,32) → (69,32)`; stale turn
+is refused before submission. Melee/ranged requests have no naturally present
+target and remain NOT RUN. Native selection, hover/pick and mouse-to-command
+integration are not supplied by this experiment. Read-only native path queries
+preserve player observation, plot facts and the legal sequence.
+
+With the retained private profiles/copies present, use fresh run names:
+
+```powershell
+python client/tools/sv_check.py capture1 --camera client/out/sv-camera.json --read-check
+python client/tools/sv_check.py capture2 --already-checked --camera client/out/sv-camera.json --read-check
+python client/tools/sv_check.py commands1 --already-checked --core-only --commands --read-check
+python client/tools/c4b_check.py hud1 --no-build
+python client/tools/run_c4_vectors.py
+```
+
+`sv_m1_inputs.py` restores the accepted private C4b M1 DATA; `sv_profile.py`
+hash-checks/copies the pinned CL3 bundle and prepares both loaded profiles.
+The camera file must explicitly declare its diagnostic provenance; it is not
+an inferred native camera. Expectations stay in Python and never enter the EXE.
+
+C6b recovery adds the **C: ≥10 GB gate** to preparation/build/run/archive
+drivers and each own-client write of at least 1 MiB, including every P2 PNG.
+Below it, or below the existing **6144 MB free-commit** gate, wait 60 seconds
+and log; nothing is killed or deleted. Large run workspaces and archives use
+`D:/civ5-c6b-20261011-relaunch/runs/`, with ignored junctions under this worktree.
+Core runs use their real D: cwd and private `client/out` copies. The existing
+writable-DB/reparse guards are unchanged. `test_sv_gate.py` checks the disk
+boundary, locale, recorded wait, relocation and refusal of a protected path.
+
+See [evidence](../stand/evidence/c6b-strategic-view.json),
+[open questions](spec/c6b-open-questions.md), [report](../host/REPORT.md), and
+the ignored own-frame preview `host/work/astra/20261011-c6b/index.html`.
+Final diagnostics are mirrored to `client/out/sv-*.json`; complete receipts
+are in `client/out/sv-runs/`. The interrupted disk-full pass is NOT RUN.
+
 ## C4b M2 checkpoint — PARTIAL
 
 The client now loads the real CL2 x64 core and the owner's verified T128 save

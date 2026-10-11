@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 
 import c4b_profile as m2
+from sv_gate import disk_gate
 
 
 def deploy():
@@ -41,6 +42,7 @@ def deploy():
 
 
 def main():
+    disk_gate('CL3 profile and input copies')
     # C4b's profile creation remains one implementation; this invocation selects CL3.
     m2.deploy = deploy
     m2.freeze()
