@@ -1,3 +1,57 @@
+# C7a
+
+**STATUS: DONE for the first ANALYST contract pass under decision14a**, local
+branch `codex/C7a`, base `3ec24bcc644c94d83df7c92092d07238511f47c4`.
+The implementer C7b receives `client/spec` only. No client or engine
+implementation was changed; this is not M4 execution/acceptance.
+
+The [M4 contract](../client/spec/m4-ten-turns-contract.md) binds accepted M3
+H130 → H140, deterministic M4-P1 human inputs through original UI/qualified
+commands, per-command/per-turn standalone parity, an in-game private v2 save,
+same-process and fresh-process reload, and a separately labelled H141
+continuation check. The owner-away reference procedure assigns save backups
+and restoration to Fable and records the original game's own autosaves.
+
+Inventory: **49** conditional interaction rows, **41 2D-complete / 6
+world-dependent / 2 separate 3D-line**. Original speech/buttons/trade tables
+and still leader images are 2D; animated leaders are separate. The command
+map has **20 mapped / 18 ABI-gap** groups plus7 client providers,4 world
+providers and2 3D groups. Eight mapped groups include provisional R12
+extensions pinned at `dc2bfbef9f0ec5eb53c65967e44f63c45f5bd9de`.
+
+New contracts: **9 families,64 rules,55 bounded resolved / 9 UNKNOWN,191
+vectors**. Resolved evidence:35 CORPUS,10 DATA/project requirements,10 BINARY.
+Every resolved group has≥3 vectors; five computational families each have≥10.
+All validator suites/self-tests pass; unchanged totals default1332,3d303,
+sv1068. These are schema/reference/coverage checks, not runtime vector PASS.
+See [validation receipt](../client/spec/c7a-validation.json) and
+[ordered handoff](../client/spec/c7b-handoff.md).
+
+Save rule: **all client writes use a recorded private save directory; no
+owner Saves/ModdedSaves write without the owner's word**, including quick,
+auto, overwrite and deletion. CL3 saves layout2 `.c5rt`; copied original
+`.Civ5Save` inputs use CL2's loader. Producer identity remains strict:
+DLL and standalone save/reload their own checkpoints. Owner cadence2 and
+retention20 are DATA; CL4 already captures native AutoSave requests. The
+private round2/4/6/8/10 policy is explicitly separate from unknown original
+file-phase/rotation semantics.
+
+Corpus/data preceded bounded headless static analysis: Save/Load/FileTime,
+Diplomacy and Timer areas;10 passes,59 completed target records in a private
+copied project, MAXMEM3G. Minimum free commit16099.4MiB≥6144; disk samples
+40.5/40.5/40.1GiB≥10. Memory/disk waits0; no monitor left running. No game,
+host/core or client executed; no downloads, patches, CEG or live-memory reads.
+Protected input hashes were checked before copying and again after analysis.
+
+Open: human waiting beyond the current synchronous90s callback bound, safe
+pending diplomacy reads, audited missing commands, source/lifecycle and
+notification scheduling, complete persistence readback, private save/load
+failure UI and Astra/C6 visual conformance. R12's identical T178 timeouts
+prove failure repeatability only; T189 continuations remain NOT RUN for full
+qualification. Bounded intermediate reload successes are preserved separately.
+Details: [unresolved](../client/spec/c7a-unresolved.md),
+[provenance](../client/spec/c7a-provenance.md). Local commits only; no push/merge.
+
 # C6f
 
 **STATUS: DONE for bounded IMPLEMENTER deliverables under decision 14a**, local branch `codex/C6f`.
