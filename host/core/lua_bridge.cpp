@@ -100,3 +100,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 #include "lua_bridge_callbacks.cpp"
 #include "lua_bridge_framework.cpp"
 #include "lua_bridge_pregame.cpp"
+#include "lua_bridge_data.cpp"

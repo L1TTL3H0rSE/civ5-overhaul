@@ -148,6 +148,16 @@ CIV5CORE_API const char* civ5core_turn_timer(civ5core_handle handle);
  */
 CIV5CORE_API int civ5core_lua_install_pregame(civ5core_handle handle, lua_State* root);
 CIV5CORE_API const char* civ5core_pregame(civ5core_handle handle);
+/* Provider-index order, skipping NULL infos without renumbering their IDs.
+ * Push adds one dense 1-based array; native index/ID are explicit row fields.
+ */
+CIV5CORE_API const char* civ5core_unit_combat_infos(civ5core_handle handle);
+CIV5CORE_API int civ5core_lua_push_unit_combat_infos(civ5core_handle handle, lua_State* state);
+/* Actual loaded ArtDefine rows with SQL rowid provenance. Native renderer
+ * registry indices/order are unavailable in the open DLL, explicitly null;
+ * this diagnostic MUST NOT be installed as ArtInfo/framework completion.
+ */
+CIV5CORE_API const char* civ5core_art_data(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

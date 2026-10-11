@@ -1,0 +1,337 @@
+{
+  "task": "CL-C4G-UNIT-COMBAT-INFOS and CL-C4G-ART-DATA",
+  "status": "PARTIAL",
+  "combat_status": "PASS",
+  "art_status": "UNAVAILABLE CL6-02",
+  "combat": {
+    "available": true,
+    "provider_count": 27,
+    "rows": [
+      {
+        "ID": 0,
+        "ProviderIndex": 0,
+        "Type": "UNITCOMBAT_RECON",
+        "Description": "Recon"
+      },
+      {
+        "ID": 1,
+        "ProviderIndex": 1,
+        "Type": "UNITCOMBAT_ARCHER",
+        "Description": "Archery"
+      },
+      {
+        "ID": 2,
+        "ProviderIndex": 2,
+        "Type": "UNITCOMBAT_MOUNTED",
+        "Description": "Mounted"
+      },
+      {
+        "ID": 3,
+        "ProviderIndex": 3,
+        "Type": "UNITCOMBAT_MELEE",
+        "Description": "Melee"
+      },
+      {
+        "ID": 4,
+        "ProviderIndex": 4,
+        "Type": "UNITCOMBAT_SIEGE",
+        "Description": "Siege"
+      },
+      {
+        "ID": 5,
+        "ProviderIndex": 5,
+        "Type": "UNITCOMBAT_GUN",
+        "Description": "Gunpowder"
+      },
+      {
+        "ID": 6,
+        "ProviderIndex": 6,
+        "Type": "UNITCOMBAT_ARMOR",
+        "Description": "Armored"
+      },
+      {
+        "ID": 7,
+        "ProviderIndex": 7,
+        "Type": "UNITCOMBAT_HELICOPTER",
+        "Description": "Helicopter"
+      },
+      {
+        "ID": 8,
+        "ProviderIndex": 8,
+        "Type": "UNITCOMBAT_NAVALRANGED",
+        "Description": "Naval Ranged"
+      },
+      {
+        "ID": 9,
+        "ProviderIndex": 9,
+        "Type": "UNITCOMBAT_FIGHTER",
+        "Description": "Fighter"
+      },
+      {
+        "ID": 10,
+        "ProviderIndex": 10,
+        "Type": "UNITCOMBAT_BOMBER",
+        "Description": "Bomber"
+      },
+      {
+        "ID": 11,
+        "ProviderIndex": 11,
+        "Type": "UNITCOMBAT_NAVALMELEE",
+        "Description": "Naval Melee"
+      },
+      {
+        "ID": 12,
+        "ProviderIndex": 12,
+        "Type": "UNITCOMBAT_SUBMARINE",
+        "Description": "Submarine"
+      },
+      {
+        "ID": 13,
+        "ProviderIndex": 13,
+        "Type": "UNITCOMBAT_CARRIER",
+        "Description": "Carrier"
+      },
+      {
+        "ID": 14,
+        "ProviderIndex": 14,
+        "Type": "UNITCOMBAT_MISSILE",
+        "Description": "Missile"
+      },
+      {
+        "ID": 15,
+        "ProviderIndex": 15,
+        "Type": "UNITCOMBAT_NUKE",
+        "Description": "Nuclear Weapon"
+      },
+      {
+        "ID": 16,
+        "ProviderIndex": 16,
+        "Type": "UNITCOMBAT_SETTLER",
+        "Description": "Settler"
+      },
+      {
+        "ID": 17,
+        "ProviderIndex": 17,
+        "Type": "UNITCOMBAT_WORKER",
+        "Description": "Worker"
+      },
+      {
+        "ID": 18,
+        "ProviderIndex": 18,
+        "Type": "UNITCOMBAT_WORKBOAT",
+        "Description": "Work Boat"
+      },
+      {
+        "ID": 19,
+        "ProviderIndex": 19,
+        "Type": "UNITCOMBAT_CARAVAN",
+        "Description": "Caravan"
+      },
+      {
+        "ID": 20,
+        "ProviderIndex": 20,
+        "Type": "UNITCOMBAT_CARGO",
+        "Description": "Cargo"
+      },
+      {
+        "ID": 21,
+        "ProviderIndex": 21,
+        "Type": "UNITCOMBAT_MISSIONARY",
+        "Description": "Missionary"
+      },
+      {
+        "ID": 22,
+        "ProviderIndex": 22,
+        "Type": "UNITCOMBAT_INQUISITOR",
+        "Description": "Inquisitor"
+      },
+      {
+        "ID": 23,
+        "ProviderIndex": 23,
+        "Type": "UNITCOMBAT_DIPLOMACY",
+        "Description": "Diplomacy"
+      },
+      {
+        "ID": 24,
+        "ProviderIndex": 24,
+        "Type": "UNITCOMBAT_ARCHAEOLOGIST",
+        "Description": "Archaeologist"
+      },
+      {
+        "ID": 25,
+        "ProviderIndex": 25,
+        "Type": "UNITCOMBAT_SPECIAL_PEOPLE",
+        "Description": "Great Person"
+      },
+      {
+        "ID": 26,
+        "ProviderIndex": 26,
+        "Type": "UNITCOMBAT_SPACESHIP",
+        "Description": "Spaceship Part"
+      }
+    ]
+  },
+  "unchanged_t129": true,
+  "unloaded_refused": true,
+  "art": {
+    "native_registry_available": false,
+    "native_registry": null,
+    "gap": "CL6-02",
+    "reason": "Open DLL exposes no native art service or index map; SQL rowid is not renderer registry order",
+    "database_order": "rowid; provenance only"
+  },
+  "art_tables": {
+    "ArtDefine_UnitInfos": {
+      "count": 274,
+      "first": {
+        "database_rowid": 1,
+        "Type": "ART_DEF_UNIT_ANTI_AIRCRAFT_GUN",
+        "DamageStates": 1,
+        "Formation": "ThreeBigGuns",
+        "UnitFlagAtlas": "",
+        "UnitFlagIconOffset": null,
+        "IconAtlas": "",
+        "PortraitIndex": null
+      },
+      "last": {
+        "database_rowid": 274,
+        "Type": "ART_DEF_UNIT_MERC",
+        "DamageStates": 1,
+        "Formation": "UnFormed",
+        "UnitFlagAtlas": "",
+        "UnitFlagIconOffset": null,
+        "IconAtlas": "",
+        "PortraitIndex": null
+      },
+      "sha256": "8b84820c75612343fc2bacc126bdcd6ea572cdd77120f0fad83519d3a50cd5a7"
+    },
+    "ArtDefine_UnitInfoMemberInfos": {
+      "count": 406,
+      "first": {
+        "database_rowid": 1,
+        "UnitInfoType": "ART_DEF_UNIT_ANTI_AIRCRAFT_GUN",
+        "UnitMemberInfoType": "ART_DEF_UNIT_MEMBER_ANTIAIRCRAFTGUN",
+        "NumMembers": 3
+      },
+      "last": {
+        "database_rowid": 410,
+        "UnitInfoType": "ART_DEF_UNIT_MERC",
+        "UnitMemberInfoType": "ART_DEF_UNIT_MERC_GUERILLA",
+        "NumMembers": 14
+      },
+      "sha256": "b64235fc1ab82fae66874adbdeb10d3eb49c9b73302b2dffc58022202d3ffcd6"
+    },
+    "ArtDefine_UnitMemberInfos": {
+      "count": 367,
+      "first": {
+        "database_rowid": 1,
+        "Type": "ART_DEF_UNIT_MEMBER_ANTIAIRCRAFTGUN",
+        "Scale": 0.11999999731779099,
+        "ZOffset": null,
+        "Domain": "",
+        "Model": "Assets/Units/AntiAircraftGun/AntiAircraftGun.fxsxml",
+        "MaterialTypeTag": "METAL",
+        "MaterialTypeSoundOverrideTag": "METALSM"
+      },
+      "last": {
+        "database_rowid": 367,
+        "Type": "ART_DEF_UNIT_MERC_GUERILLA",
+        "Scale": 0.14,
+        "ZOffset": null,
+        "Domain": "",
+        "Model": "RussianSF.fxsxml",
+        "MaterialTypeTag": "CLOTH",
+        "MaterialTypeSoundOverrideTag": "FLESH"
+      },
+      "sha256": "2795ac4d5f753e1a5d28c67c65b2d7e609f63d0dca3b0d94a66828c39ac08a5e"
+    },
+    "ArtDefine_LandmarkTypes": {
+      "count": 178,
+      "first": {
+        "database_rowid": 1,
+        "Type": "ART_DEF_IMPROVEMENT_NONE",
+        "LandmarkType": "Improvement",
+        "FriendlyName": "None"
+      },
+      "last": {
+        "database_rowid": 178,
+        "Type": "ART_DEF_RESOURCE_LAKE_FISH",
+        "LandmarkType": "Resource",
+        "FriendlyName": "LakeFish"
+      },
+      "sha256": "8556c33959ccda1bce5c6c4dd86f8637bd7d1a1e9f60439e94730c3f0725b2f1"
+    },
+    "ArtDefine_Landmarks": {
+      "count": 667,
+      "first": {
+        "database_rowid": 1,
+        "Era": "Ancient",
+        "State": "Constructed",
+        "Scale": 0.75,
+        "ImprovementType": "ART_DEF_IMPROVEMENT_ACADEMY",
+        "LayoutHandler": "SNAPSHOT",
+        "ResourceType": "ART_DEF_RESOURCE_ALL",
+        "Model": "Assets/Buildings/Improvements/Academy/ANC_Academy.fxsxml",
+        "TerrainContour": 1,
+        "Tech": null
+      },
+      "last": {
+        "database_rowid": 668,
+        "Era": "Industrial",
+        "State": "Pillaged",
+        "Scale": 1,
+        "ImprovementType": "ART_DEF_IMPROVEMENT_PLANTATION",
+        "LayoutHandler": "SNAPSHOT",
+        "ResourceType": "ART_DEF_RESOURCE_FIGS",
+        "Model": "pl_plantation_ind_grapes.fxsxml",
+        "TerrainContour": 1,
+        "Tech": null
+      },
+      "sha256": "edb75d57a62f593e954efe4aff4dfb2e9da24692d11038af46f51010d9f1e26b"
+    }
+  },
+  "load": {
+    "open_seconds": 0.04648930000257678,
+    "load_seconds": 11.461052300001029,
+    "private_loaded_bytes": 212881408,
+    "cl4_ui_enabled": true
+  },
+  "owner_copy": {
+    "path": "D:\\civ5-cl6-20261011\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
+    "bytes": 1842543,
+    "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+  },
+  "input_unchanged": true,
+  "native": {
+    "path": "D:\\civ5-cl6-20261011\\cl6\\data-1\\run.json",
+    "bytes": 1298563,
+    "sha256": "30d68b86c5a9035dbd64d5d37cf6d75be47b1c8f7ac81d6f5b3402aca973710b"
+  },
+  "build": {
+    "path": "D:\\civ5-cl6-20261011\\cl6\\data-build-2.json",
+    "bytes": 3610,
+    "sha256": "4334c0b56cebb525f7fb145277f102ac8f124cf4355cd87fab04631641bb7ae9"
+  },
+  "binaries": [
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\civ5core64.dll",
+      "bytes": 1519104,
+      "sha256": "72eebd429d050ea39481ab3b03ed55caff40dce63ed4b2ce20271603d7a8433e"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\CvGameCore_Expansion2.dll",
+      "bytes": 17318400,
+      "sha256": "b20ba3515f1a9ce5b3aa45aecca7a073ff4c4e4011b7bd7b0466e7a584f957bc"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "limits": [
+    "Open gamecore has no loaded native art registry or type-index map. SQL ArtDefine rowids are provenance, never renderer indices.",
+    "ArtInfo and its registration/listener signal are not fabricated. Required Units/UniqueUnits/Wonders/Resources/Improvements registry keys and order remain CL6-02.",
+    "UnitCombat GetDescription is already localized by native CvBaseInfo::CacheResults, returned without client substitution."
+  ]
+}
