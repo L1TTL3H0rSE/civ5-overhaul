@@ -1,5 +1,8 @@
 #include "sv.h"
 #include "vector_probe.h"
+#include "sv_art.h"
+#include "sv_geometry.h"
+#include "sv_input.h"
 namespace c3 {
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
@@ -16,9 +19,39 @@ static J vector(Vfs &v, const std::string &family, const J &in) {
     if (in.has("icon_flags")) sv["icons"] = in["icon_flags"];
     if (in.has("features")) sv["features"] = in["features"];
     if (in.has("previous")) sv["overlay"] = in["previous"];
+    if (in.has("stored_grid")) sv["mouse_grid"]=in["stored_grid"];
+    if (in.has("strategic")) view["render_mode"]=in["strategic"].boolean() ? 2 : 1;
+    if (in.has("native_hit")) sv["resource_hit"]=in["native_hit"];
     p.start(); J out = J::object();
+    if (family=="C6-VIEW" && in.has("control")) {
+        J row=p.lua.dataRow("Controls",in["control"]);
+        out["hotkey"]=row["HotKey"];out["ctrl"]=row["CtrlDown"].num()!=0;out["alt"]=row["AltDown"].num()!=0;out["shift"]=row["ShiftDown"].num()!=0;
+        require(svHandleKey(p.lua,p.context,VK_F10,false,false,false),"unmodified hotkey was not consumed");
+        require(sv["requested_mode"].num()==2,"hotkey did not call the view provider");out["target"]="ToggleStrategicView";return out;
+    }
+    if (family=="C6-INPUT" && in.has("recorded_rectangles")) {
+        out["first_match"]=svCityHit(in["recorded_rectangles"],Vec(in["point"][0].num(),in["point"][1].num()));return out;
+    }
+    if (family == "C6-HEX") return svGeometryVector(in);
+    if (family == "C6-ART") return svArtVector(v,p.lua,in);
+    if (family == "C6-PLOT") {
+        if (in.has("revealed")) { out["core_fog_enum"]=svFog(in["revealed"].boolean(),in["visible"].boolean());return out; }
+        if (in.has("map_size")) {
+            out["canonical_plot_and_index"]=svCanonical((int)in["plot"][0].num(),(int)in["plot"][1].num(),
+                (int)in["map_size"][0].num(),(int)in["map_size"][1].num(),in["wrap"][0].boolean(),in["wrap"][1].boolean());return out;
+        }
+        if (in.has("plot_type")) {
+            std::string type=in["plot_type"].str();std::string relief=svRelief(type=="PLOT_MOUNTAIN" ? 0 : type=="PLOT_HILLS" ? 1 : 2);
+            out["relief"]=relief.empty() ? J() : J(relief);return out;
+        }
+    }
+    if (family == "C6-LAYERS" && in.has("resource_cache_index")) {
+        out["primitive_rect"]=svResourceRect(Vec(in["plot_origin"][0].num(),in["plot_origin"][1].num()),
+            (int)in["resource_cache_index"].num(),(int)in["resource_texture_count"].num(),in["icon_mode"].str()=="ALL");return out;
+    }
     if (in.has("call") && LuaHost::svProvider(in["call"].str())) {
-        out["results"] = raw(p.call(in["call"].str(), in["args"]));
+        J values=p.call(in["call"].str(),in["args"]);out["results"]=raw(values);
+        out["lua_types"]=J::array();for (size_t i=0;i<values.a.size();++i) out["lua_types"].add(values[i]["type"]);
         out["diagnostic"] = !ui.missing.a.empty();
         out["transition"] = sv.has("requested_mode");
         if (sv.has("requested_mode")) out["requested_mode"] = sv["requested_mode"];
@@ -33,6 +66,11 @@ static J vector(Vfs &v, const std::string &family, const J &in) {
         p.lua.pump();
         out["results"] = p.lua.evaluate(p.context, "return __event");
         out["lua_types"] = p.lua.evaluate(p.context, "return __types"); return out;
+    }
+    if (family=="C6-VIEW" && in.has("lua_event_args")) {
+        p.run("Events.StrategicViewStateChanged.Add(function(a,b) __event={a,b} end)");
+        p.call("Events.StrategicViewStateChanged",in["lua_event_args"]);p.lua.pump();
+        out["converted_flags"]=p.lua.evaluate(p.context,"return __event");return out;
     }
     out["not_run"] = "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN";
     return out;

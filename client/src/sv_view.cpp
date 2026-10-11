@@ -1,7 +1,8 @@
 #include "sv.h"
 namespace c3 {
 static const char *globals[] = {"ToggleStrategicView", "SetStrategicViewIconSetting",
-    "StrategicViewShowFeatures", "StrategicViewShowFogOfWar", "SetStrategicViewOverlay"};
+    "StrategicViewShowFeatures", "StrategicViewShowFogOfWar", "SetStrategicViewOverlay",
+    "MouseOverStrategicViewResource", "ProcessStrategicViewMouseClick"};
 void svInitialize(LuaHost &lua) {
     lua.providerState["sv"] = parseJson("{\"icons\":{\"units\":true,\"resources\":true,\"improvements\":true,\"split\":true},"
         "\"features\":true,\"fog_drawing\":true,\"overlay\":1}");
@@ -10,7 +11,7 @@ void svInitialize(LuaHost &lua) {
 }
 bool LuaHost::svProvider(const std::string &name) {
     for (int i = 0; i < sizeof(globals)/sizeof(*globals); ++i) if (name == globals[i]) return true;
-    return false;
+    return name=="UI.GetMouseOverHex";
 }
 void LuaHost::svEnvironment(lua_State *L, Node *n) {
     if (!providerState.has("sv")) return;
@@ -23,11 +24,31 @@ void svViewEvent(LuaHost &lua, bool strategic, bool showCityBanners) {
     event.args = J::array(); event.args.add(strategic); event.args.add(showCityBanners);
     lua.pending.push_back(event);
 }
+bool LuaHost::svEvent(lua_State *L,Node *n,const std::string &event,const std::string &method) {
+    if (!providerState.has("sv") || event!="Events.StrategicViewStateChanged") return false;
+    int first=method=="__call" ? 2 : 1;
+    if (lua_gettop(L)-first+1!=2) { ui.issue(event,"two strategic booleans required",n);return true; }
+    J args=J::array();args.add(lua_toboolean(L,first)!=0);args.add(lua_toboolean(L,first+1)!=0);
+    if (method=="CallImmediate") dispatchEvent(event,args);
+    else { PendingEvent pendingEvent;pendingEvent.name=event;pendingEvent.args=args;pending.push_back(pendingEvent); }
+    return true;
+}
 int LuaHost::svCall(lua_State *L, Node *n, const std::string &name) {
     if (!providerState.has("sv") || !svProvider(name)) return -1;
-    int arity = name == "ToggleStrategicView" ? 0 : 1;
+    if (name=="UI.GetMouseOverHex") {
+        const J &grid=providerState["sv"]["mouse_grid"];
+        require(grid.a.size()==2,"MEASURE-C6-PICK: no qualified screen-to-hex result");
+        lua_pushinteger(L,(int)grid[0].num());lua_pushinteger(L,(int)grid[1].num());return 2;
+    }
+    bool resourceHit=name=="MouseOverStrategicViewResource", click=name=="ProcessStrategicViewMouseClick";
+    int arity = name == "ToggleStrategicView" || resourceHit || click ? 0 : 1;
     if (lua_gettop(L) != arity) { ui.issue(name, "invalid arity; zero results, no state change", n); return 0; }
     J &sv = providerState["sv"], &view = providerState["loaded_state"];
+    if (resourceHit || click) {
+        if (resourceHit && (!view["game_view_present"].boolean() || view["render_mode"].num()!=2)) { lua_pushboolean(L,0);return 1; }
+        const J &hit=sv[resourceHit ? "resource_hit" : "click_consumed"];
+        require(hit.type==J::Bool,"MEASURE-C6-PICK: native hit/click result unavailable");push(L,hit);return 1;
+    }
     if (name == "ToggleStrategicView") {
         if (!view["game_view_present"].boolean()) return 0;
         int mode = view["render_mode"].num() == 2 ? 1 : 2;

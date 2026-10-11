@@ -223,7 +223,8 @@ int LuaHost::providerIndex(lua_State *L) {
                  name == "TTManager.RegisterBasicControls" || name == "TTManager.GetTypeControlTable" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
-                 ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name));
+                 ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
+                 (h->providerState.has("sv") && svProvider(name));
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -1013,6 +1014,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 0;
         }
         if (luaEvent) { dispatchLuaEvent(L, event, method == "__call" ? 2 : 1); return 0; }
+        if (svEvent(L, n, event, method)) return 0;
         require(event != "Events.NotificationAdded", "Use UI.AddNotification to produce NotificationAdded");
         bool emptyPayload = event == "Events.SequenceGameInitComplete" || event == "Events.LoadScreenClose";
         require(emptyPayload || event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
