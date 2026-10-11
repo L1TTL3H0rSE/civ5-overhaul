@@ -171,11 +171,11 @@ def exercise(bundle, out, report):
             result['callback_errors'].append(str(error))
 
     try:
-        result['load'] = core.open(out/'core', save, mods)
+        result['selection_load'] = core.open(out/'selection-core', save, mods)
         initial = core.json('observe')
         before = core.last_json
         require(initial['turn'] == 128, 'exact owner T128 required')
-        result['hud_before'] = cl3.hud_check(core.hud(), *cl3.boundary(out/'core', 'initial', initial))
+        result['hud_before'] = cl3.hud_check(core.hud(), *cl3.boundary(out/'selection-core', 'initial', initial))
         foreign = core.lua.luaL_newstate()
         require(foreign, 'cannot create independent Lua state')
         try:
@@ -233,6 +233,24 @@ def exercise(bundle, out, report):
         core.json('observe')
         require(core.last_json == before, 'pure selection/input changed player observation')
         result['selection'] = dict(status='PASS', unit=unit, city=city, input=focus, action_predicates=predicates, observation_byte_equal=True)
+        drain()
+        require(any(r['name']=='ui.ToggleStrategicView' for r in ui_records), 'native strategic-view request not captured')
+        result['selection']['streams'] = {name: dict(summary) for name, summary in streams.items()}
+        core.close()
+        for name in streams:
+            (out/(name+'.jsonl')).rename(out/('selection-'+name+'.jsonl'))
+        streams = {name: dict(total=0, first_sequence=1, last_sequence=0, by_kind=Counter(), by_name=Counter(), order='PASS')
+                   for name in ('drain_events', 'ui_drain_callbacks')}
+        ui_records.clear(); engine_records.clear()
+        # Replay gameplay from a fresh load; standalone receives no client-only selection inputs.
+        result['load'] = core.open(out/'core', save, mods)
+        core.json('observe')
+        require(core.last_json == before, 'fresh gameplay load differs from selection test input')
+        core.execute('UI={}; CL4HeldDeal=nil')
+        core.checked(core.dll.civ5core_lua_install_ui(core.handle, core.state))
+        core.execute('CL4HeldDeal=UI.GetScratchDeal()')
+        require(core.json('ui_read') == state and core.script('objects.lua', 1)[0] == deal,
+                'fresh gameplay bridge differs from measured native objects')
         refused(core.dll.civ5core_lua_init_framework(core.handle, core.state), 'missing framework prerequisites')
         inventory = read(WORK/'ui-inventory.json')
         includes = ','.join(json.dumps(Path(r['copy']).as_posix()) for r in inventory['vpui_sources'])
@@ -310,7 +328,6 @@ def exercise(bundle, out, report):
         require([{k:v for k,v in r.items() if k!='seq'} for r in ui_records] ==
                 [{k:v for k,v in r.items() if k!='seq'} for r in engine_records], 'independent HUD/core callback streams differ')
         require(any(r['name']=='engine.AutoSave' for r in ui_records), 'actual autosave request not captured')
-        require(any(r['name']=='ui.ToggleStrategicView' for r in ui_records), 'native strategic-view request not captured')
         result['notifications_t129'] = dict(status='PASS', before=cache, after=after, getter_comparison=comparison,
             after_getter_comparison=after_comparison, lua_payloads=payloads, native_can_dismiss=permissions, removed=removed)
         result['minimap'] = mini
