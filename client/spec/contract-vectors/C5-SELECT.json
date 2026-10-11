@@ -376,6 +376,40 @@
           ]
         ]
       }
+    },
+    {
+      "id": "C5-SELECT.activation-prepares-selection",
+      "rules": [
+        "C5-SELECT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvPlayer.cpp:34050-34059",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/host.cpp:UserInterface"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_branch": "active human turn activation",
+        "selection_list_length": 0
+        }
+      },
+      "expected": {
+        "ordered_source_subsequence": [
+          "rebuild unit-cycle order",
+          "request cycle counter",
+          "selection-camera dirty",
+          "PublishActivePlayerTurnStart"
+        ],
+        "Lua_delivery_schedule_inferred": false
+      }
     }
   ]
 }

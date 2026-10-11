@@ -10,8 +10,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -40,8 +40,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -70,8 +70,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -100,8 +100,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -129,8 +129,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -158,8 +158,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -187,8 +187,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -215,8 +215,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:submitRequest"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -244,7 +244,7 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:executeAction/checkAction",
         "EUI CityView.lua:1088-1125",
         "EUI TechTree.lua:210-214"
       ],
@@ -276,7 +276,7 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:executeAction/checkAction",
         "EUI CityView.lua:1088-1125",
         "EUI TechTree.lua:210-214"
       ],
@@ -307,7 +307,7 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:executeAction/checkAction",
         "EUI CityView.lua:1088-1125",
         "EUI TechTree.lua:210-214"
       ],
@@ -337,7 +337,7 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:executeAction/checkAction",
         "EUI CityView.lua:1088-1125",
         "EUI TechTree.lua:210-214"
       ],
@@ -371,7 +371,7 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:executeAction/checkAction",
         "EUI CityView.lua:1088-1125",
         "EUI TechTree.lua:210-214"
       ],
@@ -405,8 +405,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -433,8 +433,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -462,8 +462,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -490,8 +490,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -518,8 +518,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -546,8 +546,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -574,8 +574,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -602,8 +602,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -630,8 +630,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:canContinueMission"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -733,8 +733,8 @@
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:corePendingDiplomacy"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:corePendingDiplomacy"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
@@ -757,14 +757,78 @@
       }
     },
     {
+      "id": "C5-COMMAND.direct-dll-bypass",
+      "rules": [
+        "C5-COMMAND-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h",
+        "vp/Lua/CvLuaGame.cpp:545-549,594-637",
+        "mandate 8n"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "entry": "Game.HandleAction",
+          "direct_DLL_mutation": true,
+          "player_v1_submission": false
+        }
+      },
+      "expected": {
+        "qualifies_as_M3_input": false,
+        "requires_single_boundary_interception": true,
+        "call_old_mutator_and_submit": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.stale-owner",
+      "rules": [
+        "C5-COMMAND-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h:coreLegalCommands",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h:checkAction"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "request_player": 0,
+          "requested_entity_owner": 1,
+          "current_preflight": "wrong owner",
+          "valid_next_sequence": true
+        }
+      },
+      "expected": {
+        "status": "rejected",
+        "force_success_from_old_legal_list": false,
+        "accepted_mutation": false
+      }
+    },
+    {
       "id": "C5-COMMAND.nested-id",
       "rules": [
         "C5-COMMAND-05"
       ],
       "provenance": "CORPUS",
       "evidence": [
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
-        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:corePendingDiplomacy"
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.h",
+        "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/civ5core64.cpp:corePendingDiplomacy"
       ],
       "assets": [
         "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"

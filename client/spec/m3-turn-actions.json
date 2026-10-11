@@ -3,7 +3,7 @@
   "task": "C5a",
   "role": "ANALYST",
   "milestone": "M3",
-  "abi_commit": "b58199391329cc92c443bfeb6a0b5bdc1f7ae136",
+  "abi_commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
   "definitions": {
     "2D-complete": "Interaction requires no new plot picking; not an implementation claim.",
     "world-dependent": "Plot-target input or world view/animation; map line.",
@@ -49,7 +49,9 @@
       "label": "Next unit",
       "classification": "2D-complete",
       "context": "UnitPanel",
-      "controls": "dynamic GameInfoActions button; UnitActionButton/BuildCityButton",
+      "controls": [
+        "Controls.CycleLeft"
+      ],
       "entry_points": [
         "Game.CycleUnits"
       ],
@@ -60,20 +62,28 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "unit:1544",
+            "unit:1544-1548",
             "game-binding:564-568"
           ]
         }
       ],
-      "note": "Right arrow calls (true,false,false); actual cycle order is core-owned.",
-      "symbols": []
+      "note": "CycleLeft calls (true,true,false), labelled next in source; actual cycle order is core-owned.",
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1544-1548"
+        ]
+      }
     },
     {
       "id": "unit-cycle-prev",
       "label": "Previous unit",
       "classification": "2D-complete",
       "context": "UnitPanel",
-      "controls": "dynamic GameInfoActions button; UnitActionButton/BuildCityButton",
+      "controls": [
+        "Controls.CycleRight"
+      ],
       "entry_points": [
         "Game.CycleUnits"
       ],
@@ -84,13 +94,19 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "unit:1544",
+            "unit:1550-1554",
             "game-binding:564-568"
           ]
         }
       ],
-      "note": "Left arrow calls (true,true,false); do not infer boolean direction from the label.",
-      "symbols": []
+      "note": "CycleRight calls (true,false,false), labelled previous in source.",
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1550-1554"
+        ]
+      }
     },
     {
       "id": "unit-select",
@@ -114,7 +130,13 @@
         }
       ],
       "note": "Camera/FX side effect separated; selected core unit must stay synchronized.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-cycle-ready",
@@ -145,7 +167,8 @@
         "CONTROL_LASTUNIT",
         "CONTROL_NEXTUNIT",
         "CONTROL_PREVUNIT"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "unit-skip",
@@ -172,7 +195,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_SKIP"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-fortify",
@@ -199,7 +228,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_FORTIFY"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-sleep",
@@ -226,7 +261,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_SLEEP"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-alert",
@@ -253,7 +294,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_ALERT"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-heal",
@@ -280,7 +327,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_HEAL"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-garrison",
@@ -307,7 +360,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_GARRISON"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-setup",
@@ -334,7 +393,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_SET_UP_FOR_RANGED_ATTACK"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-intercept",
@@ -361,7 +426,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_AIRPATROL"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-pillage",
@@ -388,7 +459,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_PILLAGE"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-found",
@@ -415,7 +492,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_FOUND"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-great-person-current",
@@ -456,7 +539,13 @@
         "MISSION_FREE_LUXURY",
         "MISSION_JOIN",
         "MISSION_CONSTRUCT"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-religion-current",
@@ -486,7 +575,13 @@
         "MISSION_ENHANCE_RELIGION",
         "MISSION_SPREAD_RELIGION",
         "MISSION_REMOVE_HERESY"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-plunder-trade",
@@ -513,7 +608,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_PLUNDER_TRADE_ROUTE"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-sealift",
@@ -540,7 +641,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_SEALIFT"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-lead",
@@ -567,7 +674,13 @@
       "note": "The core owns eligibility and effects. Confirm popups and any ensuing 2D choice must finish before submitting the mutation. Unavailable/legacy symbols are not invented buttons.",
       "symbols": [
         "MISSION_LEAD"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-wake",
@@ -594,7 +707,13 @@
       "note": "No new plot target. Delete retains ConfirmCommand and explicit confirmation; automation later moves units but its initiating choice is 2D.",
       "symbols": [
         "COMMAND_WAKE"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-delete",
@@ -621,7 +740,13 @@
       "note": "No new plot target. Delete retains ConfirmCommand and explicit confirmation; automation later moves units but its initiating choice is 2D.",
       "symbols": [
         "COMMAND_DELETE"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-upgrade",
@@ -648,7 +773,13 @@
       "note": "No new plot target. Delete retains ConfirmCommand and explicit confirmation; automation later moves units but its initiating choice is 2D.",
       "symbols": [
         "COMMAND_UPGRADE"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-cancel",
@@ -676,7 +807,13 @@
       "symbols": [
         "COMMAND_CANCEL",
         "COMMAND_CANCEL_ALL"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-stop-automation",
@@ -703,7 +840,13 @@
       "note": "No new plot target. Delete retains ConfirmCommand and explicit confirmation; automation later moves units but its initiating choice is 2D.",
       "symbols": [
         "COMMAND_STOP_AUTOMATION"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-automate",
@@ -731,7 +874,13 @@
       "symbols": [
         "AUTOMATE_BUILD",
         "AUTOMATE_EXPLORE"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-gift-current",
@@ -758,7 +907,13 @@
       "note": "No new plot target. Delete retains ConfirmCommand and explicit confirmation; automation later moves units but its initiating choice is 2D.",
       "symbols": [
         "COMMAND_GIFT"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-promotion",
@@ -786,7 +941,13 @@
       "symbols": [
         "COMMAND_PROMOTION",
         "PROMOTION_*"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-build-farm",
@@ -813,7 +974,13 @@
       "note": "CL3 subset; preserve source rebuild confirmation before command.",
       "symbols": [
         "BUILD_FARM"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-build-other",
@@ -840,7 +1007,13 @@
       "note": "Action subtype BUILD provides MissionData; do not treat route-to mode as current-tile construction.",
       "symbols": [
         "BUILD_* except BUILD_FARM"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1003-1124"
+        ]
+      }
     },
     {
       "id": "unit-continue",
@@ -868,7 +1041,8 @@
       "note": "CL3 continue_mission covers saved MOVE_TO only; not generic automation or skip-all.",
       "symbols": [
         "CONTROL_AUTOMOVES"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "trade-route-list",
@@ -894,7 +1068,8 @@
       "note": "Choice is from offered cities. Route line/preview remains world-dependent; ABI missing.",
       "symbols": [
         "MISSION_ESTABLISH_TRADE_ROUTE"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "trade-home-list",
@@ -920,7 +1095,8 @@
       "note": "",
       "symbols": [
         "MISSION_CHANGE_TRADE_UNIT_HOME_CITY"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "admiral-port-list",
@@ -946,14 +1122,17 @@
       "note": "",
       "symbols": [
         "MISSION_CHANGE_ADMIRAL_PORT"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "unit-rename",
       "label": "Rename unit",
       "classification": "2D-complete",
       "context": "RenameUnitPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.UnitNameButton right click"
+      ],
       "entry_points": [
         "Network.SendRenameUnit"
       ],
@@ -969,7 +1148,13 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "unit:1602"
+        ]
+      }
     },
     {
       "id": "world-move",
@@ -983,7 +1168,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1003,7 +1188,8 @@
         "INTERFACEMODE_MOVE_TO",
         "INTERFACEMODE_MOVE_TO_TYPE",
         "INTERFACEMODE_MOVE_TO_ALL"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-attack",
@@ -1017,7 +1203,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1033,7 +1219,8 @@
       "note": "",
       "symbols": [
         "INTERFACEMODE_ATTACK"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-ranged",
@@ -1047,7 +1234,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1064,7 +1251,8 @@
       "symbols": [
         "MISSION_RANGE_ATTACK",
         "INTERFACEMODE_RANGE_ATTACK"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-route",
@@ -1078,7 +1266,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1095,7 +1283,8 @@
       "symbols": [
         "MISSION_ROUTE_TO",
         "INTERFACEMODE_ROUTE_TO"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-swap",
@@ -1109,7 +1298,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1125,7 +1314,8 @@
       "note": "",
       "symbols": [
         "MISSION_SWAP_UNITS"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-embark",
@@ -1139,7 +1329,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1158,7 +1348,8 @@
         "MISSION_DISEMBARK",
         "INTERFACEMODE_EMBARK",
         "INTERFACEMODE_DISEMBARK"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-airlift",
@@ -1172,7 +1363,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1189,7 +1380,8 @@
       "symbols": [
         "MISSION_AIRLIFT",
         "INTERFACEMODE_AIRLIFT"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-rebase",
@@ -1203,7 +1395,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1220,7 +1412,8 @@
       "symbols": [
         "MISSION_REBASE",
         "INTERFACEMODE_REBASE"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-paradrop",
@@ -1234,7 +1427,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1251,7 +1444,8 @@
       "symbols": [
         "MISSION_PARADROP",
         "INTERFACEMODE_PARADROP"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-airstrike",
@@ -1265,7 +1459,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1284,7 +1478,8 @@
         "MISSION_AIR_SWEEP",
         "INTERFACEMODE_AIRSTRIKE",
         "INTERFACEMODE_AIR_SWEEP"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-nuke",
@@ -1298,7 +1493,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1315,7 +1510,8 @@
       "symbols": [
         "MISSION_NUKE",
         "INTERFACEMODE_NUKE"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-gift-target",
@@ -1329,7 +1525,7 @@
         "Game.SelectionListMove",
         "Game.SelectionListGameNetMessage"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1345,14 +1541,17 @@
       "note": "",
       "symbols": [
         "INTERFACEMODE_GIFT_UNIT"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "city-production-building",
       "label": "Choose building production",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "selection instance.Button, Void1=orderID, Void2=itemID"
+      ],
       "entry_points": [
         "Game.CityPushOrder"
       ],
@@ -1370,14 +1569,22 @@
         }
       ],
       "note": "Mapped only for exact CL3 queue flags or separately proven equivalence of this empty queue.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:1180-1204,1259-1263,1278"
+        ]
+      }
     },
     {
       "id": "city-production-unit",
       "label": "Choose unit production",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "selection instance.Button, Void1=orderID, Void2=itemID"
+      ],
       "entry_points": [
         "Game.CityPushOrder"
       ],
@@ -1395,14 +1602,22 @@
         }
       ],
       "note": "Current legal train offer and queue flags required.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:1180-1204,1259-1263,1278"
+        ]
+      }
     },
     {
       "id": "city-production-project",
       "label": "Choose project production",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "selection instance.Button, Void1=orderID, Void2=itemID"
+      ],
       "entry_points": [
         "Game.CityPushOrder"
       ],
@@ -1420,14 +1635,22 @@
         }
       ],
       "note": "Current legal project offer and queue flags required.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:1180-1204,1259-1263,1278"
+        ]
+      }
     },
     {
       "id": "city-production-process",
       "label": "Choose production process",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "selection instance.Button, Void1=orderID, Void2=itemID"
+      ],
       "entry_points": [
         "Game.CityPushOrder"
       ],
@@ -1445,14 +1668,23 @@
         }
       ],
       "note": "Current legal process offer and queue flags required.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:1180-1204,1259-1263,1278"
+        ]
+      }
     },
     {
       "id": "city-queue",
       "label": "Append/reorder/remove/repeat production queue",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "selection instance.Button",
+        "queue instance.PQremove"
+      ],
       "entry_points": [
         "Game.CityPushOrder",
         "Game.SelectedCitiesGameNetMessage"
@@ -1471,14 +1703,24 @@
         }
       ],
       "note": "Shift/Ctrl/Alt and queue edits exceed fixed CL3 operation.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:1180-1204,1278,1411"
+        ]
+      }
     },
     {
       "id": "city-purchase",
       "label": "Buy unit/building/project with gold or faith",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "selection instance.GoldButton",
+        "selection instance.FaithButton",
+        "queue instance.PQGoldButton"
+      ],
       "entry_points": [
         "Game.CityPurchaseUnit",
         "Game.CityPurchaseBuilding",
@@ -1498,7 +1740,13 @@
         }
       ],
       "note": "Keep purchase-yield, city ownership and affordability; not production command.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:1205-1213,1278-1284,1461"
+        ]
+      }
     },
     {
       "id": "city-focus",
@@ -1523,7 +1771,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "city-growth",
@@ -1548,14 +1797,19 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "city-sell",
       "label": "Sell building",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "building sellButton",
+        "Controls.YesButton",
+        "Controls.NoButton"
+      ],
       "entry_points": [
         "Network.SendSellBuilding"
       ],
@@ -1573,19 +1827,31 @@
         }
       ],
       "note": "Confirmation and one-sale legality remain core-owned.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:784,2615-2637"
+        ]
+      }
     },
     {
       "id": "city-citizens",
       "label": "Specialists/unemployed/automation and reset citizens",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "specialist slot",
+        "Controls.BoxOSlackers",
+        "Controls.NoAutoSpecialistCheckbox",
+        "Controls.ResetSpecialistsButton"
+      ],
       "entry_points": [
         "Network.SendDoTask",
-        "Network.SendUpdateCityCitizens"
+        "Network.SendUpdateCityCitizens",
+        "Game.SelectedCitiesGameNetMessage"
       ],
-      "provider_owner": "EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1599,14 +1865,23 @@
         }
       ],
       "note": "No plot picking variant only; TASK_CHANGE_WORKING_PLOT is separate.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:911,2650-2663"
+        ]
+      }
     },
     {
       "id": "city-rename",
       "label": "Rename city",
       "classification": "2D-complete",
       "context": "CityView / city popup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.EditButton",
+        "Controls.CityNameTitleBarLabel right click"
+      ],
       "entry_points": [
         "Network.SendRenameCity"
       ],
@@ -1624,7 +1899,13 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:2666-2670"
+        ]
+      }
     },
     {
       "id": "city-fate",
@@ -1649,19 +1930,24 @@
         }
       ],
       "note": "Explicit current popup and owned/just-captured city; never infer a default.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "city-select-list",
       "label": "Select city/cycle cities from list",
       "classification": "2D-complete",
       "context": "CityView / ribbon",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.NextCityButton",
+        "Controls.PrevCityButton",
+        "unit/city ribbon instances"
+      ],
       "entry_points": [
         "UI.DoSelectCityAtPlot",
         "Game.CycleCities"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1674,7 +1960,14 @@
         }
       ],
       "note": "Known city identity can select UI panel without plot picking. Entering original full city-screen world view is separately gated.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city:2638-2642",
+          "unit:770"
+        ]
+      }
     },
     {
       "id": "world-city-view",
@@ -1699,7 +1992,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-city-plot",
@@ -1728,7 +2022,8 @@
         "TASK_CHANGE_WORKING_PLOT",
         "INTERFACEMODE_PURCHASE_PLOT",
         "INTERFACEMODE_CITY_PLOT_SELECTION"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-city-range",
@@ -1740,7 +2035,7 @@
         "Game.SelectedCitiesGameNetMessage",
         "UI.SetInterfaceMode"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -1755,14 +2050,19 @@
       "note": "",
       "symbols": [
         "INTERFACEMODE_CITY_RANGE_ATTACK"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "research",
       "label": "Ordinary research selection",
       "classification": "2D-complete",
       "context": "TechTree",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "thisTechButton.TechButton",
+        "thisTechButton[B + buttonNum]",
+        "Controls.CloseButton"
+      ],
       "entry_points": [
         "Network.SendResearch"
       ],
@@ -1778,14 +2078,24 @@
         }
       ],
       "note": "No free techs; discover=0, steal=-1, shift=false only.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "tech:397-399,584,662"
+        ]
+      }
     },
     {
       "id": "research-queue",
       "label": "Research queue / clear queue",
       "classification": "2D-complete",
       "context": "TechTree",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "thisTechButton.TechButton",
+        "thisTechButton[B + buttonNum]",
+        "Controls.CloseButton"
+      ],
       "entry_points": [
         "Network.SendResearch"
       ],
@@ -1801,14 +2111,24 @@
         }
       ],
       "note": "Shift or NO_TECH differs from CL3 ordinary research.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "tech:397-399,584,662"
+        ]
+      }
     },
     {
       "id": "research-free",
       "label": "Choose free technology",
       "classification": "2D-complete",
       "context": "TechTree",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "thisTechButton.TechButton",
+        "thisTechButton[B + buttonNum]",
+        "Controls.CloseButton"
+      ],
       "entry_points": [
         "Network.SendResearch"
       ],
@@ -1824,14 +2144,24 @@
         }
       ],
       "note": "Preserve discover count; CL3 excludes free-tech state.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "tech:397-399,584,662"
+        ]
+      }
     },
     {
       "id": "research-steal",
       "label": "Choose technology to steal",
       "classification": "2D-complete",
       "context": "TechTree",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "thisTechButton.TechButton",
+        "thisTechButton[B + buttonNum]",
+        "Controls.CloseButton"
+      ],
       "entry_points": [
         "Network.SendResearch"
       ],
@@ -1847,14 +2177,27 @@
         }
       ],
       "note": "Preserve victim player; not ordinary research.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "tech:397-399,584,662"
+        ]
+      }
     },
     {
       "id": "policy",
       "label": "Adopt policy/tenet",
       "classification": "2D-complete",
       "context": "SocialPolicyPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "controlTable.PolicyIcon",
+        "Controls.Yes",
+        "Controls.No",
+        "entry.TenetButton",
+        "Controls.TenetConfirmYes",
+        "Controls.TenetConfirmNo"
+      ],
       "entry_points": [
         "Network.SendUpdatePolicies"
       ],
@@ -1870,14 +2213,24 @@
         }
       ],
       "note": "Policy branch flag matters; current CanAdoptPolicy and legal offer required.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "policy:1065,1085,1091,1121,1152,1158"
+        ]
+      }
     },
     {
       "id": "policy-branch",
       "label": "Unlock policy branch",
       "classification": "2D-complete",
       "context": "SocialPolicyPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "branch thisButton",
+        "Controls.Yes",
+        "Controls.No"
+      ],
       "entry_points": [
         "Network.SendUpdatePolicies"
       ],
@@ -1893,14 +2246,24 @@
         }
       ],
       "note": "isPolicy=false and value=true; unlock branch, not ideology change.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "policy:822,1085,1091"
+        ]
+      }
     },
     {
       "id": "ideology",
       "label": "Choose/change ideology",
       "classification": "2D-complete",
       "context": "SocialPolicyPopup / ChooseIdeologyPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.SwitchIdeologyButton",
+        "Controls.ChangeIdeologyConfirmYes",
+        "Controls.ChangeIdeologyConfirmNo"
+      ],
       "entry_points": [
         "Network.SendIdeologyChoice",
         "Network.SendChangeIdeology"
@@ -1917,14 +2280,25 @@
         }
       ],
       "note": "Separate messages and side effects.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "policy:693,1192,1197"
+        ]
+      }
     },
     {
       "id": "pantheon",
       "label": "Choose pantheon/reformation belief",
       "classification": "2D-complete",
       "context": "ChoosePantheonPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "instance.Button",
+        "Controls.Yes",
+        "Controls.No",
+        "Controls.CloseButton"
+      ],
       "entry_points": [
         "Network.SendFoundPantheon"
       ],
@@ -1940,14 +2314,29 @@
         }
       ],
       "note": "Preserve actual popup mode and offered belief; no default.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "pantheon:45,147,169,175"
+        ]
+      }
     },
     {
       "id": "religion-found",
       "label": "Found religion: beliefs/name/icon",
       "classification": "2D-complete",
       "context": "ChooseReligionPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "instance.Button",
+        "tSlotDetail.SelectButton",
+        "Controls.LabelReligionName",
+        "Controls.FoundReligion",
+        "Controls.Yes",
+        "Controls.No",
+        "Controls.ChangeNameOKButton",
+        "Controls.ChangeNameCancelButton"
+      ],
       "entry_points": [
         "Network.SendFoundReligion"
       ],
@@ -1963,14 +2352,29 @@
         }
       ],
       "note": "Choose valid distinct beliefs in their actual slots.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "religion:228,340,387,406,435,439,455,459,503"
+        ]
+      }
     },
     {
       "id": "religion-enhance",
       "label": "Enhance religion",
       "classification": "2D-complete",
       "context": "ChooseReligionPopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "instance.Button",
+        "tSlotDetail.SelectButton",
+        "Controls.LabelReligionName",
+        "Controls.FoundReligion",
+        "Controls.Yes",
+        "Controls.No",
+        "Controls.ChangeNameOKButton",
+        "Controls.ChangeNameCancelButton"
+      ],
       "entry_points": [
         "Network.SendEnhanceReligion"
       ],
@@ -1986,14 +2390,24 @@
         }
       ],
       "note": "Not the same payload as founding.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "religion:228,340,387,406,435,439,455,459,503"
+        ]
+      }
     },
     {
       "id": "player-event",
       "label": "Player event choice",
       "classification": "2D-complete",
       "context": "EventChoicePopup",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "controlTable.Button",
+        "Controls.ConfirmButton",
+        "Controls.HideButton"
+      ],
       "entry_points": [
         "Player.DoEventChoice"
       ],
@@ -2009,14 +2423,24 @@
         }
       ],
       "note": "CL3 event_choice x=parent event ID,y=choice ID; currently one actual legal choice.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "player-event:122,213,236"
+        ]
+      }
     },
     {
       "id": "city-event",
       "label": "City event choice",
       "classification": "2D-complete",
       "context": "EventChoicePopupCity",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "controlTable.Button",
+        "Controls.ConfirmButton",
+        "Controls.HideButton"
+      ],
       "entry_points": [
         "City.DoCityEventChoice"
       ],
@@ -2032,7 +2456,13 @@
         }
       ],
       "note": "CL3 player-event command cannot represent this.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "city-event:126,218,250"
+        ]
+      }
     },
     {
       "id": "league-enact",
@@ -2055,7 +2485,8 @@
         }
       ],
       "note": "resolution Type ID and decision value; legal enumeration includes no-choice=-1.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "league-repeal",
@@ -2078,7 +2509,8 @@
         }
       ],
       "note": "active resolution instance ID, not Type ID.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "league-vote",
@@ -2103,7 +2535,8 @@
         }
       ],
       "note": "Proposal commands do not implement votes.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "league-name",
@@ -2126,7 +2559,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "diplo-vote",
@@ -2149,7 +2583,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "archaeology",
@@ -2172,7 +2607,8 @@
         }
       ],
       "note": "Excavation choice is 2D; selecting excavation plot is map input.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "great-person-choice",
@@ -2197,7 +2633,8 @@
         }
       ],
       "note": "Separate legal choice domains.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "goody-choice",
@@ -2220,7 +2657,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "faith-purchase",
@@ -2232,7 +2670,7 @@
         "Network.SendFaithPurchase",
         "Player.DoSetDisableAutomaticFaithPurchase"
       ],
-      "provider_owner": "EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2244,7 +2682,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "barbarian-ransom",
@@ -2267,7 +2706,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "return-civilian",
@@ -2290,7 +2730,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "diplomacy-answer",
@@ -2313,7 +2754,8 @@
         }
       ],
       "note": "CL3 only existing pending dialogue/button subset; leader scene separately world-dependent.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "diplomacy-deal",
@@ -2328,7 +2770,7 @@
         "UI.DoEqualizeDealWithHuman",
         "Game.DoFromUIDiploEvent"
       ],
-      "provider_owner": "EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2340,7 +2782,8 @@
         }
       ],
       "note": "Exact current event/deal and terms required; CL3 diplomacy_choice is not a universal deal API.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "diplomacy-war",
@@ -2352,7 +2795,7 @@
         "Network.SendChangeWar",
         "Game.DoFromUIDiploEvent"
       ],
-      "provider_owner": "EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2364,7 +2807,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "minor-policy",
@@ -2385,7 +2829,7 @@
         "Game.DoMinorPledgeProtection",
         "Player.SetQuestInfluenceDisabled"
       ],
-      "provider_owner": "EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2397,7 +2841,8 @@
         }
       ],
       "note": "Split concrete payloads in command map; no default policy.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "espionage",
@@ -2421,7 +2866,8 @@
         }
       ],
       "note": "City list choice is 2D.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "great-works",
@@ -2435,7 +2881,7 @@
         "Network.SendSetSwappableGreatWork",
         "Player.DoSwapGreatWorksHuman"
       ],
-      "provider_owner": "EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2447,7 +2893,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "vassal",
@@ -2471,7 +2918,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "warning",
@@ -2494,14 +2942,17 @@
         }
       ],
       "note": "Only actual supplied warning; no catch-all auto-dismiss.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "notification-activate",
       "label": "Activate notification / choose item in bundle",
       "classification": "2D-complete",
       "context": "NotificationPanel",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "predefined notification Controls[name] or dynamically built instance.Button"
+      ],
       "entry_points": [
         "UI.ActivateNotification"
       ],
@@ -2518,14 +2969,22 @@
         }
       ],
       "note": "ID is native lookup ID, not bundle index. Popup, selection and camera outcomes must be split by actual type.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "notification:543-575,600-608,613-660"
+        ]
+      }
     },
     {
       "id": "notification-dismiss",
       "label": "Dismiss one/bundle notifications",
       "classification": "2D-complete",
       "context": "NotificationPanel",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "same notification Button, right click / touch double click"
+      ],
       "entry_points": [
         "UI.RemoveNotification"
       ],
@@ -2542,7 +3001,13 @@
         }
       ],
       "note": "Core MayUserDismiss governs mandatory choices; preserve shift/control branch and ring IDs.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "notification:577-608"
+        ]
+      }
     },
     {
       "id": "notification-rebroadcast",
@@ -2565,7 +3030,8 @@
         }
       ],
       "note": "Source-driven refresh, not gameplay mutation; native rebroadcast marks items and subsequent core update delivers.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-notification-camera",
@@ -2590,14 +3056,17 @@
         }
       ],
       "note": "No new human plot choice, but the action itself is a world effect; retain an explicit out-of-map record.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "end-turn-preliminary",
       "label": "End-turn handler resolves ready/linked units",
       "classification": "2D-complete",
       "context": "ActionInfoPanel",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.EndTurnButton left click with current Shift state"
+      ],
       "entry_points": [
         "Player.EndTurnsForReadyUnits"
       ],
@@ -2614,14 +3083,24 @@
         }
       ],
       "note": "Always true first; Shift adds false before re-reading blocker. Not identical to end_turn or continue_mission.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "end:536-559,653"
+        ]
+      }
     },
     {
       "id": "end-turn",
       "label": "End current human turn",
       "classification": "2D-complete",
       "context": "ActionInfoPanel / input",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.EndTurnButton left click",
+        "Controls.EndTurnText",
+        "four named flash alphas and MouseOverAlpha"
+      ],
       "entry_points": [
         "Game.DoControl"
       ],
@@ -2641,14 +3120,22 @@
       "symbols": [
         "CONTROL_ENDTURN",
         "CONTROL_ENDTURN_ALT"
-      ]
+      ],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "end:399-454,653-654"
+        ]
+      }
     },
     {
       "id": "end-turn-blocker",
       "label": "Resolve blocking choice / select unit needing orders",
       "classification": "2D-complete",
       "context": "ActionInfoPanel",
-      "controls": "source-defined buttons/list/input handlers",
+      "controls": [
+        "Controls.EndTurnButton left/right click"
+      ],
       "entry_points": [
         "UI.ActivateNotification",
         "UI.SelectUnit"
@@ -2665,7 +3152,13 @@
         }
       ],
       "note": "Left/right click branches are different; city ranged strike still needs map target.",
-      "symbols": []
+      "symbols": [],
+      "control_provenance": {
+        "resolved_by": "CORPUS",
+        "evidence": [
+          "end:536-605,653-654"
+        ]
+      }
     },
     {
       "id": "end-turn-force",
@@ -2691,7 +3184,8 @@
       "note": "Cannot be silently mapped to ordinary end_turn; modifiers/focus/eligibility require reference.",
       "symbols": [
         "CONTROL_FORCEENDTURN"
-      ]
+      ],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "popup-close",
@@ -2717,7 +3211,8 @@
         }
       ],
       "note": "Lua owns shown/processed emissions at source-specific points; generic close cannot auto-choose gameplay.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "overview-navigation",
@@ -2730,7 +3225,7 @@
         "Events.SerialEventGameMessagePopup",
         "LuaEvents.OpenInfoCorner"
       ],
-      "provider_owner": "DLL + EXE provider + Lua",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2743,7 +3238,8 @@
         }
       ],
       "note": "Reuse M2/C2 providers; navigation alone makes no player_v1 mutation.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "squad-management",
@@ -2757,7 +3253,7 @@
         "Unit.RemoveFromSquad",
         "Unit.SetSquadEndMovementType"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "existing entity or explicit 2D choice; no plot picking",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2769,7 +3265,8 @@
         }
       ],
       "note": "No-plot membership/configuration through selection requires an ABI extension. Plot-click/box assignment is separately world-dependent.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-squad-move",
@@ -2783,7 +3280,7 @@
         "Unit.AssignToSquad",
         "Unit.RemoveFromSquad"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2795,7 +3292,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-minor-improvement",
@@ -2807,7 +3305,7 @@
         "Game.DoMinorGiftTileImprovement",
         "UI.SetInterfaceMode"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2819,7 +3317,8 @@
         }
       ],
       "note": "",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-strategic",
@@ -2832,7 +3331,7 @@
         "UI.LookAt",
         "Game.DoControl"
       ],
-      "provider_owner": "DLL + EXE",
+      "provider_owner": "DLL + EXE provider",
       "target": "world plot/view/animation",
       "availability": "conditional on loaded GameInfoActions, source context and core predicates; not asserted offered at T129",
       "provenance": [
@@ -2845,7 +3344,8 @@
         }
       ],
       "note": "Owner decision pending; not an M3 map implementation choice.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-leader",
@@ -2870,7 +3370,8 @@
         }
       ],
       "note": "Dialogue buttons are separate 2D actions; scene rendering belongs to map/3D line.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     },
     {
       "id": "world-animation",
@@ -2895,7 +3396,8 @@
         }
       ],
       "note": "Core progression waits/acknowledgements must still be contracted; omitting pixels is not fabricating acknowledgements.",
-      "symbols": []
+      "symbols": [],
+      "control_resolution": "See context/callsite evidence; concrete runtime instance and input routing remain census Q03/Q04. No invented control ID."
     }
   ]
 }

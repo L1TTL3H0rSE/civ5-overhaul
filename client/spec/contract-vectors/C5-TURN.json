@@ -893,6 +893,41 @@
       "expected": {
         "blocking_change_callbacks": []
       }
+    },
+    {
+      "id": "C5-TURN.deactivation-autosave-order",
+      "rules": [
+        "C5-TURN-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "vp/CvPlayer.cpp:33713-33730,33986-34059,34116-34157",
+        "game/Assets/UI/InGame/TurnProcessing.lua:25-129"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_branch": "active human deactivation",
+          "single_player": true,
+          "first_alive_player": true
+        }
+      },
+      "expected": {
+        "ordered_source_subsequence": [
+          "AutoSave(false,true)",
+          "notification/diplomacy cleanup",
+          "PublishActivePlayerTurnEnd",
+          "PublishPlayerTurnStatus END"
+        ],
+        "Lua_delivery_schedule_inferred": false
+      }
     }
   ]
 }

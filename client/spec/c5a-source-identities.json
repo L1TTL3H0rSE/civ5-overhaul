@@ -1,0 +1,883 @@
+{
+  "schema": 1,
+  "task": "C5a",
+  "generated_utc": "2026-10-11T00:17:42.585409+00:00",
+  "line_convention": "Original bytes hashed. CRCRLF, CRLF and CR are normalized to one LF for quoted source line numbers.",
+  "roots": {
+    "game": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+    "mods": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+    "vp": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src\\CvGameCoreDLL_Expansion2",
+    "vp-util": "C:\\Dev\\_Personal\\_Mods\\civ5\\vp-src\\CvGameCoreDLLUtil\\include",
+    "repo": "C:\\Dev\\_Personal\\_Mods\\civ5-c5a",
+    "CL0": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0"
+  },
+  "corpus": [
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/LeagueProjectPopup.lua",
+      "bytes": 10124,
+      "sha256": "3a596e52a6a35bce441c1b6e297fdecf5a946cace2ecdb584a3ae160892230c7"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/LeagueSplash.lua",
+      "bytes": 3279,
+      "sha256": "a11b7e9027485158aa1b87f1ade233bdab97a33c853f3d52062845ab0922acbc"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/NotificationPanel/DiploList.lua",
+      "bytes": 377,
+      "sha256": "388e1070af2a6396b6ff6c4e1218214c76ca2a7f1509af91dd646b5779b13771"
+    },
+    {
+      "path": "game/Assets/UI/InGame/NewTurn.lua",
+      "bytes": 1725,
+      "sha256": "b1d32bbef530a5aa5fc2d20e7480a4ff89bd550972d90093974d822ac70bf454"
+    },
+    {
+      "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+      "bytes": 1503,
+      "sha256": "d734af0fdf58a12722d9516dd7f7385e4f364659999f241ecf1c5465778e531c"
+    },
+    {
+      "path": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "bytes": 4570,
+      "sha256": "0d6f1b277a53c5700fc35f57748e3fab5475028a598b12851276adfd087802fb"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/Advisors.lua",
+      "bytes": 8944,
+      "sha256": "0aa2d9e95960d4e28da8a89976370fbeda3bb07832365962dbf99a8cc734c916"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+      "bytes": 9428,
+      "sha256": "4c72154729dff7afe086fe8bc9e66c0b46a37b399c36f47990fd189c08d0e4bb"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+      "bytes": 10025,
+      "sha256": "32e7b63b6143f70edadd7d6e330ce34c69cbba14a2948d1996f476b5dfc42c01"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+      "bytes": 20358,
+      "sha256": "f60c3de875f598ef1624e5171b70409ae162bcd1e0f84a687fee1776601657e1"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+      "bytes": 7385,
+      "sha256": "8841e238770a679bbc89c52e0684ea26b4e4a7cf04857d13ab5aa41c407ed6e7"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+      "bytes": 23137,
+      "sha256": "5923c565e8e8dc42104fe2953652c190ba6f54f28fd8d679f0f6742e9cf7cd34"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+      "bytes": 70909,
+      "sha256": "aea05e732dcb44eef69013b3e15fc22b816ee6e4e2d685be95c4978c6a47812a"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "bytes": 47412,
+      "sha256": "fe57b005816a10431f7c2569ce2076bccea5686fc129995aba374b0291517b0c"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/LeagueOverview.lua",
+      "bytes": 57686,
+      "sha256": "4947a048adf0dfbf19a54fcc8d1da5ee8ff2b4579434aa0f124376632b4cee33"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+      "bytes": 27643,
+      "sha256": "09707d3cb34e041eb0b74bb149acc879ad0f15c13a9fbf4bb6cedf7723a07529"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.lua",
+      "bytes": 40999,
+      "sha256": "31ca5fbadb459bd4111049c243c51a5de203a84474ccd43fec117b65f9b534a2"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+      "bytes": 34959,
+      "sha256": "6cb53b3e659c329dc3355955bd1d3b673baf6e955727bc7a1e521a636b988d92"
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Misc/CoreNewMissions.xml",
+      "bytes": 620,
+      "sha256": "93dda457284eeb1555c1651d03d03af645203f2e441c96a6eebbcea002d4e300"
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Misc/MissionsChanges.sql",
+      "bytes": 175,
+      "sha256": "29e3b4e7955f1d7fc6a54d10711b9c70fdf77413012aa845020998f9df2cc44c"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/New UI/OverlayAntiquities_MiniMapOverlayHook.lua",
+      "bytes": 658,
+      "sha256": "fcfa6eadb8922f1b367ca1d6aff6a946b114a54fd7ec7a9e46f3bf29bec3bd17"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+      "bytes": 61426,
+      "sha256": "d280fe83cf5d3e9ff027a1ee390432779fd2a9a84aa2db0e3842f8cc8450dc89"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+      "bytes": 49675,
+      "sha256": "50f79d0f54445499a531c541ae992ee614aedbfd209ef06f47c99e92209ae7f2"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+      "bytes": 29113,
+      "sha256": "7b51133df42561bec513a374132aeb1273aba7354e204bed42712ae3fac0ec3f"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "bytes": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.lua",
+      "bytes": 55230,
+      "sha256": "6c98e5fd041a701cce61404bd6aca8082fc50f40c45817c14c1a8306fed5f14b"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+      "bytes": 49138,
+      "sha256": "72d8ce60f5ebf28b360de59026f42375063d29c4f87ed238e451e0567330627a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+      "bytes": 116395,
+      "sha256": "29a8668f72619e0763d1f94b936f6c4b1d9e99f748ff3312d8855ef412e84db8"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "bytes": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+      "bytes": 50560,
+      "sha256": "23d2197949bd6fc5ee3bf3038e73dcb22d8136dc334ef8135a0d5fa6bc8ff4f7"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+      "bytes": 187881,
+      "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "bytes": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/DB/Squads.sql",
+      "bytes": 448,
+      "sha256": "34e774b4e9b5a5bb50e839264a494dd55007cb179449f237cbefcd104d2557a3"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/UI/Squads.lua",
+      "bytes": 35927,
+      "sha256": "8f7727e55b3da57e3dbdcaae20173fe29f03fb4472b41319341ed384ee4d5315"
+    },
+    {
+      "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemInGame.lua",
+      "bytes": 7125,
+      "sha256": "0c754d9f358adfafbea0ff5370b1e91a5b243451f050be37e5cb8588cfbf850b"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ChoosePantheonPopup.lua",
+      "bytes": 5843,
+      "sha256": "a66a0f0eecd1de2791289f70fac5eb218d1e3f8e72290f935e4076ef0b12b473"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ChooseReligionPopup.lua",
+      "bytes": 26726,
+      "sha256": "e8e57c5b4740034abc4d67c7978f7297d5f09436b59051151d0b990dbe3561fd"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_MiniMap.lua",
+      "bytes": 2196,
+      "sha256": "347658df761edf39d65ce6c7f3aa71cdd6ebaee9d6e88e59b095c636ef84fd76"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_NotificationPanel.lua",
+      "bytes": 26587,
+      "sha256": "29877b41e7c951fa2bdec4b634d4f304474c4f92bdb958c097b059e3e921d156"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ProductionPopup.lua",
+      "bytes": 40264,
+      "sha256": "81ec541c74cd0645b50317c4cb4fdbd85bf881f2ea71f64db8ab456494a0422a"
+    },
+    {
+      "path": "vp-util/CvEnums.h",
+      "bytes": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239"
+    },
+    {
+      "path": "vp-util/ICvDLLUserInterface.h",
+      "bytes": 21501,
+      "sha256": "408deadf65c2dcc93b01b6b8f2f3cbf295d2145da46aaf9269c641a611856c58"
+    },
+    {
+      "path": "vp-util/ICvDLLUtility.h",
+      "bytes": 21971,
+      "sha256": "bca13a1a01a5c6387d9793e0b548b1e5b0a7fdf732f0904fb2915cbf3f2bd803"
+    },
+    {
+      "path": "vp/CvDllNetMessageHandler.cpp",
+      "bytes": 46259,
+      "sha256": "ef215212613a0e155d5632d2e6bd562d813c100cbb09e2974116190e0c5e045a"
+    },
+    {
+      "path": "vp/CvDllNetMessageHandler.h",
+      "bytes": 7877,
+      "sha256": "a73debfdb985556ded5db7a635f6e8cef3d75bca85c9521cf135cf3b3e1d308e"
+    },
+    {
+      "path": "vp/CvDllPlayer.cpp",
+      "bytes": 16422,
+      "sha256": "fd741783265955cad535ab9d0afe2e806b0df15f06b99a447d793e5200780e04"
+    },
+    {
+      "path": "vp/CvGame.cpp",
+      "bytes": 467813,
+      "sha256": "b895606c0d053cb3919ca30bc33f3c011672b194b39885ad6e5eea77c42a8037"
+    },
+    {
+      "path": "vp/CvNotifications.cpp",
+      "bytes": 66173,
+      "sha256": "4a0d13c2a1ec523115864a58a33e4970da137ccb61b168608fd60677e6dc13aa"
+    },
+    {
+      "path": "vp/CvPlayer.cpp",
+      "bytes": 1649209,
+      "sha256": "3494f28570a3622a7cce86a161aa27658c8a6eb74bf559bcc2899a7483869c5b"
+    },
+    {
+      "path": "vp/CvUnit.cpp",
+      "bytes": 1046082,
+      "sha256": "70cf767ff0486c5cab7481f0f1fc2b02eed2c6e5df8d192dd03e4065e9198f87"
+    },
+    {
+      "path": "vp/CvUnitMission.cpp",
+      "bytes": 70430,
+      "sha256": "e1f7ffa4fd03015335803ab55e241999b1713430a2500e2d2a268a239bc953c8"
+    },
+    {
+      "path": "vp/Lua/CvLuaGame.cpp",
+      "bytes": 143736,
+      "sha256": "d76765d5d282f6cc58cf0b5325422898e8fb499253cde91b124d03ee368b0496"
+    },
+    {
+      "path": "vp/Lua/CvLuaGameInfo.cpp",
+      "bytes": 4103,
+      "sha256": "c2e06b37a3a42d505488c95657f4746d5505c23625cfc4eadf24f8c3a70cd698"
+    },
+    {
+      "path": "vp/Lua/CvLuaPlayer.cpp",
+      "bytes": 673157,
+      "sha256": "92ea0aa294bf94104a7aec3ccd54eaea851621a34f9fb13ce9439324e0e47097"
+    },
+    {
+      "path": "vp/Lua/CvLuaSupport.cpp",
+      "bytes": 15867,
+      "sha256": "a5f07adf4937f0638090d765b61982eafc587bcb366558d2e9b2c2bb6079258f"
+    },
+    {
+      "path": "vp/Lua/CvLuaUnit.cpp",
+      "bytes": 211903,
+      "sha256": "4ff0c0c9bb33ef4914efbc9aea05b67705f9b5931a87c2e95687e14d85eca381"
+    }
+  ],
+  "inherited_repo_inputs": [
+    {
+      "path": "civ5-plan.md",
+      "bytes": 324135,
+      "sha256": "94f691b36c0393d190036498cace48499551607eeacde3f06d0fd39d384ba1c7"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 80458,
+      "sha256": "a69d1b453afb1e9f501e55205e48379cb065ad8bd36b3afda34c728e5654738a"
+    },
+    {
+      "path": "client/spec/m2-hud-contract.md",
+      "bytes": 20904,
+      "sha256": "f8e91c4317c2fea7f67afcf73ff14f94fb4804d5c19fefdd2c34da7f8f104be1"
+    },
+    {
+      "path": "client/spec/m2-event-sequence.md",
+      "bytes": 8868,
+      "sha256": "4a28d5f3d5767df63ee5e2a02e1390ae92f4f81e15946b84e403ae825e2226ad"
+    },
+    {
+      "path": "client/spec/m2-contract-families.md",
+      "bytes": 7281,
+      "sha256": "4021b8bd7047a78947cb8d2556574130a87a18edceddf4235dce3b901652a34d"
+    },
+    {
+      "path": "client/spec/c4a-unresolved.md",
+      "bytes": 14508,
+      "sha256": "50937b344e01c8a4f032b48092a29170e1c4c2a536ff2cf07b8db271497e7006"
+    },
+    {
+      "path": "client/spec/c4b-handoff.md",
+      "bytes": 9001,
+      "sha256": "65599946ceeb084ca556582ea262984cacbfeac8b4a5c5cf21c1a70f362b5007"
+    },
+    {
+      "path": "client/spec/contracts/README.md",
+      "bytes": 18629,
+      "sha256": "9e2b7f7ced54bcc9b4962fbe150a74eaed680764d517e0a0a5982d30f90b5fd6"
+    },
+    {
+      "path": "client/spec/ui-api-catalog.md",
+      "bytes": 5259,
+      "sha256": "ffc8e7eb2b38f9628269eed3f3865d9cd375a1a3ea734ac09785188bd9723b23"
+    },
+    {
+      "path": "client/spec/ui-api-catalog.json",
+      "bytes": 7709,
+      "sha256": "530d46dff7e673a7090d385104c067139aa3e144b87de14fefebf98df059be0b"
+    },
+    {
+      "path": "client/spec/m2-callsite-sources.json",
+      "bytes": 116279,
+      "sha256": "de378e2a08f1d084a6665ac6b3ebbe3482d42b0582e758a7ecdf5a3b8005f3b9"
+    },
+    {
+      "path": "client/spec/m2-exe-api-calls.json",
+      "bytes": 308282,
+      "sha256": "ef632b72e1e8a9bc1ceb0ee07ce66f89083e4e4d283ea8b457282770185d0f1d"
+    },
+    {
+      "path": "client/spec/m2-gamecore-calls.json",
+      "bytes": 674036,
+      "sha256": "e4ba67e0ef100473ff34caaf41d75de300c796190099cd566939b0e869b1df2d"
+    },
+    {
+      "path": "client/spec/m2-event-callsites.json",
+      "bytes": 200494,
+      "sha256": "c882487d90604a9099fefd8e9fef345ae37532f3e8d8eb93cb5f20fe247bb89a"
+    },
+    {
+      "path": "client/spec/m2-hud-assets.json",
+      "bytes": 563980,
+      "sha256": "3b946a8b9b3b902180ad522193fad12c3761bca32e06c48946146234d38e67c7"
+    },
+    {
+      "path": "client/spec/contracts/C2-AUDIO-menu.md",
+      "bytes": 4784,
+      "sha256": "f8ed99500d5d1e50b22ed05d32f6af789a6561ff2ebab664e19b8df395cf7086"
+    },
+    {
+      "path": "client/spec/contracts/C2-DB.md",
+      "bytes": 8813,
+      "sha256": "e9df9344afdc1a2652da92dfb559ae254d4a38c21bf63841ecf4208e72cae736"
+    },
+    {
+      "path": "client/spec/contracts/C2-DEFAULTS.md",
+      "bytes": 6764,
+      "sha256": "0d52b0967ce7bca4cc6e26482a92893587124afd6bdc4d2d6029a7ea1d70953d"
+    },
+    {
+      "path": "client/spec/contracts/C2-EDIT.md",
+      "bytes": 12732,
+      "sha256": "9ba36a12b57be0b9ff08c80170c486a8ed07a27971b074ee81212e6fc0905eca"
+    },
+    {
+      "path": "client/spec/contracts/C2-ENV.md",
+      "bytes": 16168,
+      "sha256": "28389dcbcb1f90f8b31e45877f0d037ac33dcbfe9d5194828181fa066934e0b0"
+    },
+    {
+      "path": "client/spec/contracts/C2-EVENT.md",
+      "bytes": 7148,
+      "sha256": "2611a809dcce9292d31bf5053bdeaed6aa3c30b72753136d695c2a63e7e228a5"
+    },
+    {
+      "path": "client/spec/contracts/C2-GAME-menu.md",
+      "bytes": 17179,
+      "sha256": "6961a877f04313e4abf67f0afd507abc5e18793a563b02f1ad5c79fd3517acae"
+    },
+    {
+      "path": "client/spec/contracts/C2-GAMECORE-exposure.md",
+      "bytes": 10300,
+      "sha256": "c4ec20f8aa9df4a8eb17ccaf2db57a544ddd6c1814eed42231b637cbd8531a7b"
+    },
+    {
+      "path": "client/spec/contracts/C2-INPUT.md",
+      "bytes": 3442,
+      "sha256": "61283c9777c499cfbfe465cf9e5c603e100a63248e9aed35257312e406075ea1"
+    },
+    {
+      "path": "client/spec/contracts/C2-INSTANCE.md",
+      "bytes": 8671,
+      "sha256": "53d6a216ba553c667294ffd6e5b2cdaa116201759e1baab4bd73e6f767e4b686"
+    },
+    {
+      "path": "client/spec/contracts/C2-LAYOUT.md",
+      "bytes": 8901,
+      "sha256": "464b509842fd3330e181b8f54b0418e9dac7421e4ccc5e6ea4234e33ec240025"
+    },
+    {
+      "path": "client/spec/contracts/C2-LIFETIME.md",
+      "bytes": 2987,
+      "sha256": "cf2c0848e3abfef69ddad808f22b025509caf2963bbddeeaf52c7b0918ed7c84"
+    },
+    {
+      "path": "client/spec/contracts/C2-LOAD.md",
+      "bytes": 17740,
+      "sha256": "1c7fd088ee055a085e0b1bc3a4b753af23c04ee96dfe5bd5bc217ef6dacf2f5c"
+    },
+    {
+      "path": "client/spec/contracts/C2-LOCALE.md",
+      "bytes": 10473,
+      "sha256": "1eb591e5c2af8df3b56a5716b095a1969e41cc8374378cf60fc9b1f2e05865fc"
+    },
+    {
+      "path": "client/spec/contracts/C2-MOD-menu.md",
+      "bytes": 19603,
+      "sha256": "2bef624ef18fe4006f1dd79e418d5e12bd52e11915bae040631a9751a9565f75"
+    },
+    {
+      "path": "client/spec/contracts/C2-NET-menu.md",
+      "bytes": 4675,
+      "sha256": "b65c0105b05aaa4217dc127978c611a75a486b8e79f5625c9827c7084d8fb377"
+    },
+    {
+      "path": "client/spec/contracts/C2-OPTIONS-menu.md",
+      "bytes": 17819,
+      "sha256": "4cf78f224efbad24608e66253c312c7c4b2b3ea1c7f39d8d51ed1dedbf16fb0c"
+    },
+    {
+      "path": "client/spec/contracts/C2-POPUP.md",
+      "bytes": 2711,
+      "sha256": "2b6bf7113b1aee6ef7488c70489cc3bf2dec7e58b3e88227c578099ea678a249"
+    },
+    {
+      "path": "client/spec/contracts/C2-PREGAME-menu.md",
+      "bytes": 15711,
+      "sha256": "3b4987c3fe76275545b1951d99ee4a2c47a2c1ba87f181901b8a538f3a37d8d9"
+    },
+    {
+      "path": "client/spec/contracts/C2-SCALE.md",
+      "bytes": 7795,
+      "sha256": "a4ca47f284eaf46ddd2e3a22ace6010edadfacc79435f353878fefa9b2774919"
+    },
+    {
+      "path": "client/spec/contracts/C2-SCROLL.md",
+      "bytes": 6176,
+      "sha256": "11183888bcd895421908f71e348300f5d4c44b091d3d65521d31cbad6600f724"
+    },
+    {
+      "path": "client/spec/contracts/C2-STACK.md",
+      "bytes": 2903,
+      "sha256": "b8f0882a5420c988b850eba3ba4b54795843479457c78e7e4c5b9bb6aba5e8b9"
+    },
+    {
+      "path": "client/spec/contracts/C2-STYLE.md",
+      "bytes": 6709,
+      "sha256": "b14facc8d0a118be5334a8f93fdb6e8eafafb98d3770b0b92e8d030f364ec1c8"
+    },
+    {
+      "path": "client/spec/contracts/C2-TEXT.md",
+      "bytes": 16995,
+      "sha256": "bf3d79cad24d578fde2e21e6f1849815e3f6f5f9d84169b0041aec69a6836229"
+    },
+    {
+      "path": "client/spec/contracts/C2-TEXTURE.md",
+      "bytes": 9109,
+      "sha256": "bcd183a0f0335a01816b20407f23fa249cd7a46e5d75aaf3b615edd3b41adff0"
+    },
+    {
+      "path": "client/spec/contracts/C2-TIME.md",
+      "bytes": 2979,
+      "sha256": "602dc8b5ae526f0a798ae91006d3eb694fbc75896f4b4ebb771949a8b04d749b"
+    },
+    {
+      "path": "client/spec/contracts/C2-TOOLTIP.md",
+      "bytes": 6310,
+      "sha256": "8aa0835da1ed88c043a4657c58caa853146a2f7880b476e24a7f4ee40a6fbae0"
+    },
+    {
+      "path": "client/spec/contracts/C4-CORE.md",
+      "bytes": 3692,
+      "sha256": "b2355841724bcb4794f16c82decca15b78c1ff11a678e87fe9c231694b89c21d"
+    },
+    {
+      "path": "client/spec/contracts/C4-EVENT.md",
+      "bytes": 5475,
+      "sha256": "2cfc80f6f82f6ca123b629fcc77e49e92013aab0ec5363b05153c4c87bab2d6e"
+    },
+    {
+      "path": "client/spec/contracts/C4-LOAD.md",
+      "bytes": 4356,
+      "sha256": "9542f6bef550bb163aac16b2b7f77cab59f4851521932afd652c5eda15cd05e1"
+    },
+    {
+      "path": "client/spec/contracts/C4-MINIMAP.md",
+      "bytes": 3612,
+      "sha256": "4265cec804d057ec16e3104c1eda541f9e04dffa6e759da506e23c3f7fa045b8"
+    },
+    {
+      "path": "client/spec/contracts/C4-PROGRESS.md",
+      "bytes": 4897,
+      "sha256": "ab6de60fd77c9ad9e414c5520ad31e9877883eb7cd1960fbbcc39e1156e059c3"
+    },
+    {
+      "path": "client/spec/contracts/C4-STATE.md",
+      "bytes": 5239,
+      "sha256": "5e9708964ddbb9d4636d665ac07a82a7192725cc50dc5c4311c63ef0897e34d2"
+    },
+    {
+      "path": "client/spec/contracts/C4-TEXTBUTTON.md",
+      "bytes": 2172,
+      "sha256": "084c6b802f1fa408403ba685ce6121f0c9ac3abecc625dc01f49d1ccd4cfe039"
+    }
+  ],
+  "owner_reference": [
+    {
+      "path": "CL0/game-status.md",
+      "bytes": 14680,
+      "sha256": "470506e1283ba80d44d88dd593b1f7772abd6a6ce39f59bf5923d218c79d5a9f"
+    },
+    {
+      "path": "CL0/game-session/05-load-resume-france.jpg",
+      "bytes": 355396,
+      "sha256": "9f2c6d19db4c45b418a216b4ac767b9d5280fa145dcb184b2f542b3d0e116329"
+    },
+    {
+      "path": "CL0/game-session/06-loaded-T129.jpg",
+      "bytes": 701185,
+      "sha256": "309779b7560792900a79d707aadbff978db6e19d4c4e142dcef70a480fe7316d"
+    }
+  ],
+  "saves": [
+    {
+      "path": "CL0/game-session/AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "use": "hash-only; no parsing or load"
+    },
+    {
+      "path": "CL0/game-session/astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e",
+      "use": "hash-only; no parsing or load"
+    }
+  ],
+  "original_client": {
+    "path": "game/CivilizationV_DX11.exe",
+    "bytes": 16982584,
+    "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "use": "offline static UI areas only"
+  },
+  "cl3_committed_inputs": [
+    {
+      "source": "host/core/civ5core64.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 3730,
+      "sha256": "93f3b25728b7cd026de4d441a88d3b0dae8ab9295456a156c774a4d89a1ae01a"
+    },
+    {
+      "source": "host/core/README.md",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 16598,
+      "sha256": "1bb2fb885821eff168d367092addbb099e605f2cdd0a65691e8298f2f27af902"
+    },
+    {
+      "source": "host/core/commands.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 11382,
+      "sha256": "7ec7dbebce3294f8f7c7d518bf57fa9d68b4d1cdcc09018978bf8baf30e10106"
+    },
+    {
+      "source": "host/core/events.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 8755,
+      "sha256": "430ef9473f95faddc8300e97a9b688920f3cfa6ec9eb21a20e5bd3e1e4d1e3b2"
+    },
+    {
+      "source": "host/core/turn.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 1342,
+      "sha256": "6e9cd84bd4e5c3bc0abb30157ca42abf4bd11e7f83105aa0aa67f7d1784d7510"
+    },
+    {
+      "source": "host/core/civ5core64.cpp",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 24597,
+      "sha256": "6b7ac260a892450ab9864bfdf46e0b28bb9d785eeb076ed72a600aac2fe64b8c"
+    },
+    {
+      "source": "host/host.cpp",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 127500,
+      "sha256": "47323367a242ffc965964dd1c83915660e9b810d3f180f8b7b58e90efa1ec707"
+    },
+    {
+      "source": "host/actions.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 34726,
+      "sha256": "0aab252fd051252212b752ab8555a3a9d586009797e70e576fb404dba03e1e71"
+    },
+    {
+      "source": "host/gen_stubs.py",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 7836,
+      "sha256": "3ad4dabafbde0b4f57505300d0e42fb16efb12ed4b864464c1294acc98cb0d48"
+    },
+    {
+      "source": "host/observation.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 19392,
+      "sha256": "b48a91444794cd1224cc295f1b28b9488378ede6f9b0f8e6c600e68265162ac6"
+    },
+    {
+      "source": "host/observation_choices.h",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 6917,
+      "sha256": "4fda425f6b3e4a16571c7365df21f8898f059db4522b296823eaad4bddb32bf6"
+    },
+    {
+      "source": "host/cl3_probe/run.py",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 39217,
+      "sha256": "fdf645052f2b1cdf430cebf6e4cbbf607aa83c9c90c0f41506b2aa46316179d5"
+    },
+    {
+      "source": "stand/evidence/cl3-turn-in-process.json",
+      "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+      "bytes": 279635,
+      "sha256": "b9e8e303773849ab481f9f70e8bdef54fd49ef7797fbfce41e48eb86c12f9b7e"
+    }
+  ],
+  "cold_data": {
+    "path": "user/cache/Civ5DebugDatabase.db",
+    "bytes": 8223744,
+    "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c",
+    "qualification": "Copied read-only snapshot lacks CustomModOptions; discovery only, not owner loaded VP database."
+  },
+  "baseline_vector_files": [
+    {
+      "path": "client/spec/contract-vectors/C2-AUDIO-menu.json",
+      "sha256": "ac2ff8f2cbeec5d7a5c664e080deb511c638d6eab2cefa19c7144dfe76be12a3",
+      "bytes": 11805
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-DB.json",
+      "sha256": "f03306adcec05dbeb41fe3e2367a9b0990da25b30e8f15b002ea140bf6f454b8",
+      "bytes": 27748
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-DEFAULTS.json",
+      "sha256": "dd333212b24e69caedb408e8dd792192468adc02f3bb96ca1587383dcd3be466",
+      "bytes": 10353
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-EDIT.json",
+      "sha256": "b3961a009dc626da1505d1dce43fa2aee355b8d73ed1a5beb04c0561b08b9e9b",
+      "bytes": 32959
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-ENV.json",
+      "sha256": "63e72602f3741e93131677fbcbbca969c6f955d44ba0601aac88848cf91bb02c",
+      "bytes": 33755
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-EVENT.json",
+      "sha256": "e857706a13e516517bc17ff4a5fa02a31303d322a5c4e7aee46734c194bd74b6",
+      "bytes": 17703
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-GAME-menu.json",
+      "sha256": "abf21278b25f3ad2ab921023870ceda459ebf3e9761d86d10dca0741910988d9",
+      "bytes": 130693
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-GAMECORE-exposure.json",
+      "sha256": "166194095fcc69fc1aa35c47cf0a13e47d2dc80e344ef9651d6a859989b012b7",
+      "bytes": 18719
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-INPUT.json",
+      "sha256": "80011755befcceac5761dc19b149b123535d072b5134bd36a1ebf63f8d749892",
+      "bytes": 10667
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-INSTANCE.json",
+      "sha256": "506c5a9561b3d3d9599717691a34df625aae37f83a7ffc82a6d6d159f09b9199",
+      "bytes": 31333
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LAYOUT.json",
+      "sha256": "9b910ad1c3e267a717bd5776136a61e3537da45fcc25df91d0a92b62bc1fce09",
+      "bytes": 126964
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LIFETIME.json",
+      "sha256": "e86aeacdf717f9f8361a3a3b0a3c2e41b94d25d459855e74228f132613621553",
+      "bytes": 6983
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LOAD.json",
+      "sha256": "2e15930533e88b1f329bddfefa3ed54e563ab20ff5423ff74931db74e94d674f",
+      "bytes": 62752
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-LOCALE.json",
+      "sha256": "7f08457abaa3f63763b01b8d612d28dde64b73eedafba9fcdbed3f6549846461",
+      "bytes": 49595
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-MOD-menu.json",
+      "sha256": "cf15e997144bd2584319c050c62b45ed08424672eb674f4dc7082a593fd97c41",
+      "bytes": 188685
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-NET-menu.json",
+      "sha256": "7b933360bd80ec02c9bd1f0b090f21c82ade71fb15c5bafb7de99b3b638354ea",
+      "bytes": 8006
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-OPTIONS-menu.json",
+      "sha256": "7f3c3ab0fa8bf78b55e9f1e104dc7cccbeb4d8e0dcd230e251698d5df2a241ed",
+      "bytes": 32094
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-POPUP.json",
+      "sha256": "deda0102da56cb9fa0a9fef37bb168f1494f1d6ec099c45ebb20c798e208104d",
+      "bytes": 17427
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-PREGAME-menu.json",
+      "sha256": "8f00b6baf6fb93842eb8b8f0f3a31cbe7b9affd8cfb32f879406710ad06fb6ac",
+      "bytes": 29602
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-SCALE.json",
+      "sha256": "d9d8d6babb2872e130bbccf60d50d82460b0f069d27711024b7be07235ca9d08",
+      "bytes": 43261
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-SCROLL.json",
+      "sha256": "7f8e558ef6fa3a5b0aca0dc5fbfa1bcd74df38954848a9576d1098145509e874",
+      "bytes": 29164
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-STACK.json",
+      "sha256": "19a82bbba8b6cf92f1dce39eb80091a2e1b43f06743a21524be9b8a8b9e1eca5",
+      "bytes": 17012
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-STYLE.json",
+      "sha256": "68077d7e601a5e3dc1c3c631b9f011849f156b455a94834120eaf27a41c013a1",
+      "bytes": 23878
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TEXT.json",
+      "sha256": "82215943b6dd63101a88b21a7869ced27df20724b10f56e9b29850486e0bda1e",
+      "bytes": 95076
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TEXTURE.json",
+      "sha256": "7955a5adadb542c4c6aed709da2a8c58e6974b5a6e4de8cbf29a63a1d601bd20",
+      "bytes": 86544
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TIME.json",
+      "sha256": "bb8fd593cb9feb0b66d21cd4b97be3f56a73d1d3ca37f745d5ee6e5b94d597ea",
+      "bytes": 6178
+    },
+    {
+      "path": "client/spec/contract-vectors/C2-TOOLTIP.json",
+      "sha256": "902b27f48405c8589ca6eae95df7a4823bd9ce411e89ac71d7d0366531e147c8",
+      "bytes": 27675
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-CORE.json",
+      "sha256": "064fcbc955e2d2226fd57a79e3919cc0bb82965ae7ed5761f200f556b7e06667",
+      "bytes": 4550
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-EVENT.json",
+      "sha256": "07ecd5ecc164288bb39ef2328479bedd4a819725738058eea2466548b6e3b405",
+      "bytes": 12594
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-LOAD.json",
+      "sha256": "0ae625b435a64850c1fe4a72378461145729b587b382a3af3c65cbcf5f60bea5",
+      "bytes": 7286
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-MINIMAP.json",
+      "sha256": "83fccf74686e50804e1d127e89318d77082b4c661a514640871c4f5b548aff06",
+      "bytes": 7520
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-PROGRESS.json",
+      "sha256": "28600d0c86b478e62436d036a0e6680b398afaa20c18bba586e4dc72eee2a291",
+      "bytes": 16535
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-STATE.json",
+      "sha256": "49d5b1c4c842453cd4427e2d33c3daf3ecc849701d81c3d80aef6ce2e64dfc75",
+      "bytes": 13379
+    },
+    {
+      "path": "client/spec/contract-vectors/C4-TEXTBUTTON.json",
+      "sha256": "092adfdf0d538cab1854e3b4923bd252660c4f108f896a480959296fa45f3cbb",
+      "bytes": 9061
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-ANIMATION.json",
+      "sha256": "045f2778c880bc7770cf630c59c940b8c3d37e29763187d70fcb4b31bc270e04",
+      "bytes": 277750
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-GRANNY.json",
+      "sha256": "eb3dddbf5bbc1121139ace82246ae2d8776a876a2032554614bfab565dd6e5e6",
+      "bytes": 62610
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-HEX.json",
+      "sha256": "058afa37d5f83587a775961d8d94c46cbf0c7a09acdddab4f362479b35b942aa",
+      "bytes": 23361
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-MATERIAL.json",
+      "sha256": "9efa3d81c635aad3c32cfe7d989791a76d1f33db24ee97ee05841cc0d92994e3",
+      "bytes": 28812
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-MESH.json",
+      "sha256": "af01ee9166dfa536f28c3fcf6986d5098040a5136d6141aad8d4921a91e00116",
+      "bytes": 36593
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-PLOT.json",
+      "sha256": "485505bc67592ac014fea5ac973fb3e3a74d937c9fc47d9af5b7309af8851137",
+      "bytes": 40442
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-SKELETON.json",
+      "sha256": "3106ec66a755ea3b83951ac553ad548b94d0d4c945c0ac4056ded0f6eb7dcf9e",
+      "bytes": 43499
+    },
+    {
+      "path": "client/spec/3d/contract-vectors/S1-TERRAIN.json",
+      "sha256": "1a9327b380ea817b90a955b80851a064097688967a334d3299e4fb2f4b3a2162",
+      "bytes": 44667
+    }
+  ],
+  "limits": [
+    "Source hash does not establish selected/active override. Inherit M2 source-selection gates.",
+    "Original client data/code is not redistributed; only hashes and contracts are tracked.",
+    "CL3 evidence is another session's committed qualification; C5a executed no engine."
+  ]
+}

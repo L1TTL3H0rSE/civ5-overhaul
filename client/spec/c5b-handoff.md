@@ -8,7 +8,7 @@ This contract pass did not launch a game, engine or client.
 Read `m3-turn-contract.md`, `m3-turn-actions.json`, `m3-command-map.json`,
 `m3-turn-event-flow.md`, C5 families/vectors and `c5a-unresolved.md`. The original
 M2 contracts and unresolved gates still apply. The pinned ABI is provisional
-CL3 `b58199391329cc92c443bfeb6a0b5bdc1f7ae136`; re-read the merged header and
+CL3 `b798d5e7ddbf5ac3626627cd7296bf846db732ee`; re-read the merged header and
 command definitions before coding. An ABI addition is not resolved merely
 because a new function name exists: validate its offered choices, side effects,
 refusals and standalone replay equivalence.
@@ -96,9 +96,9 @@ then one manual End Turn from T129 to T130. These are CL0's recorded actions,
 not a license to replace them with skip. A no-orders unit panel, successful
 production push, or a T128→T129 host run alone does not meet that script.
 
-The command map has 204 entry-point/variant rows: 15 bounded mappings,
-175 ABI gaps, 6 client provider rows and 8 map provider rows. These are coverage
-rows, not 175 independent engine features. Twelve gap groups collapse shared
+The command map has 205 entry-point/variant rows: 15 bounded mappings,
+176 ABI gaps, 6 client provider rows and 8 map provider rows. These are coverage
+rows, not 176 independent engine features. Twelve gap groups collapse shared
 causes. In particular UI selection, notification and lifecycle gaps can block
 many rows at once. The lexical Network.Send frontier has 46 names: 42 gameplay
 names classified, four outside the owner SP turn (chat, unready, options sync,
@@ -113,8 +113,8 @@ record it rather than choosing a default or rerouting to an unrelated command.
 ## Contract verification and consumer conventions
 
 Use `python client/tools/contract_vectors.py --self-test` and the default suite;
-also preserve `--suite 3d` and its self-test. This pass adds 152 C5 vectors to the
-unchanged 791 default vectors, total 943; 3D remains 303. Provider families each
+also preserve `--suite 3d` and its self-test. This pass adds 156 C5 vectors to the
+unchanged 791 default vectors, total 947; 3D remains 303. Provider families each
 have at least three vectors, computational families at least ten. The current
 validator checks schema, provenance and references only.
 

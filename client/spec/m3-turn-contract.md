@@ -31,10 +31,10 @@ rows. A trade destination selected from a city list is a 2D choice; drawing the
 route is a world feature. Future or currently unavailable actions are conditional
 coverage, not an assertion that T129 offers them.
 
-The committed ABI examined is CL3 `b58199391329cc92c443bfeb6a0b5bdc1f7ae136`,
-read with `git show` only. It is provisional until merged. The additive header,
-commands and implementation define this snapshot; its README still describes
-CL2 and is not an up-to-date list of commands. See `m3-command-map.json` for
+The committed ABI examined is CL3 `b798d5e7ddbf5ac3626627cd7296bf846db732ee`,
+read with `git show` only. It is provisional until merged. A final refresh from
+the initially examined b581993 snapshot found unchanged ABI/behavior, an updated
+README and qualification evidence. See `m3-command-map.json` for
 per-entry-point subsets and gaps, and `c5a-provenance.md` for hashes.
 
 ## Start state: loading T128 is not playing the human's T129
@@ -62,10 +62,14 @@ Distinguish these checkpoints explicitly:
 3. **H130:** one human turn starting at R129 has been ended and control returns
    at T130. A host's L128→R129 advance alone is not M3.
 
-The current CL3 ABI has no dedicated resume/update-to-human API. Whether load
-already reaches R129 with the correct diplomacy remains a contract gap to close
-with CL3 and measurement Q01. Calling `end_turn` merely to manufacture R129
-without identifying the phase would invalidate the test.
+CL3's committed qualification records the honest engine route: load leaves
+Post T128, with four human units at zero movement, then an offered `end_turn`
+continues that saved round to T129. Label this call **resume**, outside the one
+M3 human turn. Its separate full-turn probe also reaches T130 after a different
+movement/production/skip script; it does not execute the CL0 fortify script or
+the original client UI. Q01 must still match the original game's resume-time
+prompts, explicit answers and R129 state. Do not automatically import the
+probe's scripted diplomacy-answer policy into the human client.
 
 ## Canonical script and stop conditions
 

@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "role": "ANALYST",
-  "abi_commit": "b58199391329cc92c443bfeb6a0b5bdc1f7ae136",
+  "abi_commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
   "provisional_until_merged": true,
   "count_unit": "Entry-point + action variant rows; grouped variants do not count runtime buttons. Mapped means a bounded semantic mapping, not a working integration.",
   "counts": {
-    "ABI_gap": 175,
+    "ABI_gap": 176,
     "mapped": 15,
     "map_provider": 8,
     "client_provider": 6
@@ -31,121 +31,121 @@
       "type": "skip",
       "extent": "Owned ready unit; not fortify.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "found",
       "extent": "Current-tile founding only.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "build",
       "extent": "BUILD_FARM only.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "promotion",
       "extent": "Loaded legal PROMOTION_*; promote alias is legacy SHOCK_1/DRILL_1 only.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "research",
       "extent": "Ordinary nonfree research, no theft/Shift queue.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "production",
       "extent": "Building, exact fixed queue flags.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "train",
       "extent": "Unit, exact fixed queue flags.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "project",
       "extent": "Project, exact fixed queue flags.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "process",
       "extent": "Process, exact fixed queue flags.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "policy",
       "extent": "Policy/tenet allowed by native adoption predicate.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "policy_branch",
       "extent": "Locked branch allowed by native unlock predicate.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "event_choice",
       "extent": "Player event only.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "league_enact",
       "extent": "Type ID and proposer choice.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "league_repeal",
       "extent": "Active instance ID.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "continue_mission",
       "extent": "Only saved MOVE_TO, owned nonbusy unit with moves; full CONTROL_AUTOMOVES mapping G07.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "move",
       "extent": "Visible adjacent destination only; full WorldView move mapping G10.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "attack",
       "extent": "Visible non-city combat-unit target only; full UI attack mapping G10.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "ranged_attack",
       "extent": "Visible non-city combat-unit target only; full UI range mapping G10.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "end_turn",
       "extent": "Readiness+no blocking choice+no pending saved MOVE_TO continuation.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     },
     {
       "type": "diplomacy_choice",
       "extent": "Only current pending observed host button, inside documented callback; full dialogue/deal mapping G08.",
       "provenance": "CORPUS",
-      "evidence": "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h"
+      "evidence": "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h"
     }
   ],
   "entries": [
@@ -160,7 +160,7 @@
       "cl3_command": null,
       "gap_id": "G02",
       "source_evidence": [
-        "unit:1544",
+        "unit:1544-1548",
         "game-binding:564-568"
       ],
       "callsite_samples": [],
@@ -168,7 +168,7 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "unit:1544",
+            "unit:1544-1548",
             "game-binding:564-568"
           ]
         }
@@ -188,7 +188,7 @@
       "cl3_command": null,
       "gap_id": "G02",
       "source_evidence": [
-        "unit:1544",
+        "unit:1550-1554",
         "game-binding:564-568"
       ],
       "callsite_samples": [],
@@ -196,7 +196,7 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "unit:1544",
+            "unit:1550-1554",
             "game-binding:564-568"
           ]
         }
@@ -367,8 +367,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -651,8 +651,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -1055,8 +1055,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -1099,8 +1099,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -3702,8 +3702,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -3746,8 +3746,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -3790,8 +3790,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -3834,8 +3834,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -4297,6 +4297,36 @@
     },
     {
       "id": "MAP-102",
+      "action_id": "city-citizens",
+      "entry_point": "Game.SelectedCitiesGameNetMessage",
+      "variant": "Specialists/unemployed/automation and reset citizens",
+      "classification": "2D-complete",
+      "owner": "DLL gamecore",
+      "status": "ABI_gap",
+      "cl3_command": null,
+      "gap_id": "G05",
+      "source_evidence": [
+        "city:997-1140",
+        "city:2578-2629",
+        "m2-exe-api-calls.json:Network.SendDoTask"
+      ],
+      "callsite_samples": [],
+      "provenance": [
+        {
+          "resolved_by": "CORPUS",
+          "evidence": [
+            "city:997-1140",
+            "city:2578-2629",
+            "m2-exe-api-calls.json:Network.SendDoTask"
+          ]
+        }
+      ],
+      "legality": "Use source/core predicates and current legal_commands; never infer from display state. Unknown input is not a sent command.",
+      "on_refusal": "No UI prediction of successful mutation. Keep reply, consume accepted envelope ID, re-query state/legal choices. NULL/error is not an ordinary refusal.",
+      "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
+    },
+    {
+      "id": "MAP-103",
       "action_id": "city-rename",
       "entry_point": "Network.SendRenameCity",
       "variant": "Rename city",
@@ -4333,7 +4363,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-103",
+      "id": "MAP-104",
       "action_id": "city-fate",
       "entry_point": "Network.SendDoTask",
       "variant": "Annex/puppet/raze/return/liberate city choice",
@@ -4420,7 +4450,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-104",
+      "id": "MAP-105",
       "action_id": "city-select-list",
       "entry_point": "UI.DoSelectCityAtPlot",
       "variant": "Select city/cycle cities from list",
@@ -4510,7 +4540,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-105",
+      "id": "MAP-106",
       "action_id": "city-select-list",
       "entry_point": "Game.CycleCities",
       "variant": "Select city/cycle cities from list",
@@ -4538,7 +4568,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-106",
+      "id": "MAP-107",
       "action_id": "world-city-view",
       "entry_point": "UI.DoSelectCityAtPlot",
       "variant": "City-screen 3D world view",
@@ -4628,7 +4658,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-107",
+      "id": "MAP-108",
       "action_id": "world-city-view",
       "entry_point": "UI.SetCityScreenViewingMode",
       "variant": "City-screen 3D world view",
@@ -4708,7 +4738,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-108",
+      "id": "MAP-109",
       "action_id": "world-city-plot",
       "entry_point": "Network.SendDoTask",
       "variant": "Change citizen worked plot / purchase plot",
@@ -4791,7 +4821,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-109",
+      "id": "MAP-110",
       "action_id": "world-city-plot",
       "entry_point": "Network.SendCityBuyPlot",
       "variant": "Change citizen worked plot / purchase plot",
@@ -4829,7 +4859,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-110",
+      "id": "MAP-111",
       "action_id": "world-city-plot",
       "entry_point": "UI.SetInterfaceMode",
       "variant": "Change citizen worked plot / purchase plot",
@@ -4925,7 +4955,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-111",
+      "id": "MAP-112",
       "action_id": "world-city-range",
       "entry_point": "Game.SelectedCitiesGameNetMessage",
       "variant": "City ranged strike target",
@@ -4953,7 +4983,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-112",
+      "id": "MAP-113",
       "action_id": "world-city-range",
       "entry_point": "UI.SetInterfaceMode",
       "variant": "City ranged strike target",
@@ -5051,7 +5081,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-113",
+      "id": "MAP-114",
       "action_id": "research",
       "entry_point": "Network.SendResearch",
       "variant": "Ordinary research selection",
@@ -5090,8 +5120,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         },
         {
@@ -5115,7 +5145,7 @@
       "source_to_ABI_integration": "Mapping specifies the bounded command semantics; interception into player_v1 and UI-state bridge are not yet implemented/qualified."
     },
     {
-      "id": "MAP-114",
+      "id": "MAP-115",
       "action_id": "research-queue",
       "entry_point": "Network.SendResearch",
       "variant": "Research queue / clear queue",
@@ -5165,7 +5195,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-115",
+      "id": "MAP-116",
       "action_id": "research-free",
       "entry_point": "Network.SendResearch",
       "variant": "Choose free technology",
@@ -5215,7 +5245,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-116",
+      "id": "MAP-117",
       "action_id": "research-steal",
       "entry_point": "Network.SendResearch",
       "variant": "Choose technology to steal",
@@ -5265,7 +5295,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-117",
+      "id": "MAP-118",
       "action_id": "policy",
       "entry_point": "Network.SendUpdatePolicies",
       "variant": "Adopt policy/tenet",
@@ -5304,8 +5334,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         },
         {
@@ -5329,7 +5359,7 @@
       "source_to_ABI_integration": "Mapping specifies the bounded command semantics; interception into player_v1 and UI-state bridge are not yet implemented/qualified."
     },
     {
-      "id": "MAP-118",
+      "id": "MAP-119",
       "action_id": "policy-branch",
       "entry_point": "Network.SendUpdatePolicies",
       "variant": "Unlock policy branch",
@@ -5368,8 +5398,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         },
         {
@@ -5393,7 +5423,7 @@
       "source_to_ABI_integration": "Mapping specifies the bounded command semantics; interception into player_v1 and UI-state bridge are not yet implemented/qualified."
     },
     {
-      "id": "MAP-119",
+      "id": "MAP-120",
       "action_id": "ideology",
       "entry_point": "Network.SendIdeologyChoice",
       "variant": "Choose/change ideology",
@@ -5426,7 +5456,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-120",
+      "id": "MAP-121",
       "action_id": "ideology",
       "entry_point": "Network.SendChangeIdeology",
       "variant": "Choose/change ideology",
@@ -5459,7 +5489,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-121",
+      "id": "MAP-122",
       "action_id": "pantheon",
       "entry_point": "Network.SendFoundPantheon",
       "variant": "Choose pantheon/reformation belief",
@@ -5492,7 +5522,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-122",
+      "id": "MAP-123",
       "action_id": "religion-found",
       "entry_point": "Network.SendFoundReligion",
       "variant": "Found religion: beliefs/name/icon",
@@ -5525,7 +5555,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-123",
+      "id": "MAP-124",
       "action_id": "religion-enhance",
       "entry_point": "Network.SendEnhanceReligion",
       "variant": "Enhance religion",
@@ -5558,7 +5588,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-124",
+      "id": "MAP-125",
       "action_id": "player-event",
       "entry_point": "Player.DoEventChoice",
       "variant": "Player event choice",
@@ -5581,8 +5611,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -5598,7 +5628,7 @@
       "source_to_ABI_integration": "Mapping specifies the bounded command semantics; interception into player_v1 and UI-state bridge are not yet implemented/qualified."
     },
     {
-      "id": "MAP-125",
+      "id": "MAP-126",
       "action_id": "city-event",
       "entry_point": "City.DoCityEventChoice",
       "variant": "City event choice",
@@ -5624,7 +5654,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-126",
+      "id": "MAP-127",
       "action_id": "league-enact",
       "entry_point": "Network.SendLeagueProposeEnact",
       "variant": "Propose congress enactment",
@@ -5658,8 +5688,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -5676,7 +5706,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-127",
+      "id": "MAP-128",
       "action_id": "league-repeal",
       "entry_point": "Network.SendLeagueProposeRepeal",
       "variant": "Propose congress repeal",
@@ -5710,8 +5740,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -5728,7 +5758,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-128",
+      "id": "MAP-129",
       "action_id": "league-vote",
       "entry_point": "Network.SendLeagueVoteEnact",
       "variant": "Congress vote/abstain",
@@ -5766,7 +5796,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-129",
+      "id": "MAP-130",
       "action_id": "league-vote",
       "entry_point": "Network.SendLeagueVoteRepeal",
       "variant": "Congress vote/abstain",
@@ -5804,7 +5834,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-130",
+      "id": "MAP-131",
       "action_id": "league-vote",
       "entry_point": "Network.SendLeagueVoteAbstain",
       "variant": "Congress vote/abstain",
@@ -5842,7 +5872,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-131",
+      "id": "MAP-132",
       "action_id": "league-name",
       "entry_point": "Network.SendLeagueEditName",
       "variant": "Rename congress",
@@ -5880,7 +5910,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-132",
+      "id": "MAP-133",
       "action_id": "diplo-vote",
       "entry_point": "Network.SendDiploVote",
       "variant": "Legacy diplomatic vote",
@@ -5913,7 +5943,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-133",
+      "id": "MAP-134",
       "action_id": "archaeology",
       "entry_point": "Network.SendArchaeologyChoice",
       "variant": "Choose archaeology reward",
@@ -5946,7 +5976,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-134",
+      "id": "MAP-135",
       "action_id": "great-person-choice",
       "entry_point": "Network.SendGreatPersonChoice",
       "variant": "Choose free/faith/Maya great person",
@@ -5979,7 +6009,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-135",
+      "id": "MAP-136",
       "action_id": "great-person-choice",
       "entry_point": "Network.SendFaithGreatPersonChoice",
       "variant": "Choose free/faith/Maya great person",
@@ -6012,7 +6042,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-136",
+      "id": "MAP-137",
       "action_id": "great-person-choice",
       "entry_point": "Network.SendMayaBonusChoice",
       "variant": "Choose free/faith/Maya great person",
@@ -6045,7 +6075,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-137",
+      "id": "MAP-138",
       "action_id": "goody-choice",
       "entry_point": "Network.SendGoodyChoice",
       "variant": "Choose goody reward",
@@ -6078,7 +6108,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-138",
+      "id": "MAP-139",
       "action_id": "faith-purchase",
       "entry_point": "Network.SendFaithPurchase",
       "variant": "Faith purchase/automatic faith preference",
@@ -6111,7 +6141,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-139",
+      "id": "MAP-140",
       "action_id": "faith-purchase",
       "entry_point": "Player.DoSetDisableAutomaticFaithPurchase",
       "variant": "Faith purchase/automatic faith preference",
@@ -6137,7 +6167,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-140",
+      "id": "MAP-141",
       "action_id": "barbarian-ransom",
       "entry_point": "Network.SendBarbarianRansom",
       "variant": "Barbarian ransom choice",
@@ -6175,7 +6205,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-141",
+      "id": "MAP-142",
       "action_id": "return-civilian",
       "entry_point": "Network.SendReturnCivilian",
       "variant": "Return captured civilian",
@@ -6213,7 +6243,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-142",
+      "id": "MAP-143",
       "action_id": "diplomacy-answer",
       "entry_point": "Game.DoFromUIDiploEvent",
       "variant": "Answer currently pending AI dialogue",
@@ -6239,7 +6269,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-143",
+      "id": "MAP-144",
       "action_id": "diplomacy-deal",
       "entry_point": "UI.DoProposeDeal",
       "variant": "Create/accept/refuse trade deal",
@@ -6287,7 +6317,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-144",
+      "id": "MAP-145",
       "action_id": "diplomacy-deal",
       "entry_point": "UI.DoDemand",
       "variant": "Create/accept/refuse trade deal",
@@ -6325,7 +6355,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-145",
+      "id": "MAP-146",
       "action_id": "diplomacy-deal",
       "entry_point": "UI.DoFinalizePlayerDeal",
       "variant": "Create/accept/refuse trade deal",
@@ -6383,7 +6413,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-146",
+      "id": "MAP-147",
       "action_id": "diplomacy-deal",
       "entry_point": "UI.DoEqualizeDealWithHuman",
       "variant": "Create/accept/refuse trade deal",
@@ -6421,7 +6451,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-147",
+      "id": "MAP-148",
       "action_id": "diplomacy-deal",
       "entry_point": "Game.DoFromUIDiploEvent",
       "variant": "Create/accept/refuse trade deal",
@@ -6447,7 +6477,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-148",
+      "id": "MAP-149",
       "action_id": "diplomacy-war",
       "entry_point": "Network.SendChangeWar",
       "variant": "Declare war / peace-related choice",
@@ -6525,7 +6555,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-149",
+      "id": "MAP-150",
       "action_id": "diplomacy-war",
       "entry_point": "Game.DoFromUIDiploEvent",
       "variant": "Declare war / peace-related choice",
@@ -6551,7 +6581,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-150",
+      "id": "MAP-151",
       "action_id": "minor-policy",
       "entry_point": "Network.SendPledgeMinorProtection",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6589,7 +6619,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-151",
+      "id": "MAP-152",
       "action_id": "minor-policy",
       "entry_point": "Network.SendMinorNoUnitSpawning",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6622,7 +6652,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-152",
+      "id": "MAP-153",
       "action_id": "minor-policy",
       "entry_point": "Network.SendMinorCivEnterTerritory",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6655,7 +6685,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-153",
+      "id": "MAP-154",
       "action_id": "minor-policy",
       "entry_point": "Network.SendLiberateMinor",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6698,7 +6728,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-154",
+      "id": "MAP-155",
       "action_id": "minor-policy",
       "entry_point": "Game.DoMinorGoldGift",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6724,7 +6754,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-155",
+      "id": "MAP-156",
       "action_id": "minor-policy",
       "entry_point": "Game.DoMinorBullyGold",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6750,7 +6780,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-156",
+      "id": "MAP-157",
       "action_id": "minor-policy",
       "entry_point": "Game.DoMinorBullyUnit",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6776,7 +6806,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-157",
+      "id": "MAP-158",
       "action_id": "minor-policy",
       "entry_point": "Game.DoMinorBullyAnnex",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6802,7 +6832,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-158",
+      "id": "MAP-159",
       "action_id": "minor-policy",
       "entry_point": "Game.DoMinorBuyout",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6828,7 +6858,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-159",
+      "id": "MAP-160",
       "action_id": "minor-policy",
       "entry_point": "Game.DoMinorPledgeProtection",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6854,7 +6884,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-160",
+      "id": "MAP-161",
       "action_id": "minor-policy",
       "entry_point": "Player.SetQuestInfluenceDisabled",
       "variant": "City-state protection, gifts, bullying, annex/buyout, quests, spawning",
@@ -6880,7 +6910,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-161",
+      "id": "MAP-162",
       "action_id": "espionage",
       "entry_point": "Network.SendMoveSpy",
       "variant": "Assign spy / stage coup",
@@ -6958,7 +6988,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-162",
+      "id": "MAP-163",
       "action_id": "espionage",
       "entry_point": "Network.SendStageCoup",
       "variant": "Assign spy / stage coup",
@@ -6991,7 +7021,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-163",
+      "id": "MAP-164",
       "action_id": "great-works",
       "entry_point": "Network.SendMoveGreatWorks",
       "variant": "Move/swap/set swappable great works",
@@ -7029,7 +7059,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-164",
+      "id": "MAP-165",
       "action_id": "great-works",
       "entry_point": "Network.SendSwapGreatWorks",
       "variant": "Move/swap/set swappable great works",
@@ -7067,7 +7097,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-165",
+      "id": "MAP-166",
       "action_id": "great-works",
       "entry_point": "Network.SendSetSwappableGreatWork",
       "variant": "Move/swap/set swappable great works",
@@ -7105,7 +7135,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-166",
+      "id": "MAP-167",
       "action_id": "great-works",
       "entry_point": "Player.DoSwapGreatWorksHuman",
       "variant": "Move/swap/set swappable great works",
@@ -7131,7 +7161,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-167",
+      "id": "MAP-168",
       "action_id": "vassal",
       "entry_point": "Team.DoApplyVassalTax",
       "variant": "Set vassal tax / liberate vassal",
@@ -7157,7 +7187,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-168",
+      "id": "MAP-169",
       "action_id": "vassal",
       "entry_point": "Team.DoLiberateVassal",
       "variant": "Set vassal tax / liberate vassal",
@@ -7183,7 +7213,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-169",
+      "id": "MAP-170",
       "action_id": "warning",
       "entry_point": "Network.SendIgnoreWarning",
       "variant": "Acknowledge current gameplay warning",
@@ -7226,7 +7256,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-170",
+      "id": "MAP-171",
       "action_id": "notification-activate",
       "entry_point": "UI.ActivateNotification",
       "variant": "Activate notification / choose item in bundle",
@@ -7288,7 +7318,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-171",
+      "id": "MAP-172",
       "action_id": "notification-dismiss",
       "entry_point": "UI.RemoveNotification",
       "variant": "Dismiss one/bundle notifications",
@@ -7350,7 +7380,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-172",
+      "id": "MAP-173",
       "action_id": "notification-rebroadcast",
       "entry_point": "UI.RebroadcastNotifications",
       "variant": "Refresh active-player notification list",
@@ -7383,7 +7413,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-173",
+      "id": "MAP-174",
       "action_id": "world-notification-camera",
       "entry_point": "UI.LookAt",
       "variant": "Notification camera/FX-only action",
@@ -7473,7 +7503,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-174",
+      "id": "MAP-175",
       "action_id": "world-notification-camera",
       "entry_point": "Events.GameplayFX",
       "variant": "Notification camera/FX-only action",
@@ -7563,7 +7593,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-175",
+      "id": "MAP-176",
       "action_id": "end-turn-preliminary",
       "entry_point": "Player.EndTurnsForReadyUnits",
       "variant": "End-turn handler resolves ready/linked units",
@@ -7591,7 +7621,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-176",
+      "id": "MAP-177",
       "action_id": "end-turn",
       "entry_point": "Game.DoControl",
       "variant": "End current human turn",
@@ -7616,8 +7646,8 @@
         {
           "resolved_by": "CORPUS",
           "evidence": [
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
-            "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/core/commands.h",
+            "CL3@b798d5e7ddbf5ac3626627cd7296bf846db732ee:host/actions.h"
           ]
         }
       ],
@@ -7633,7 +7663,7 @@
       "source_to_ABI_integration": "Mapping specifies the bounded command semantics; interception into player_v1 and UI-state bridge are not yet implemented/qualified."
     },
     {
-      "id": "MAP-177",
+      "id": "MAP-178",
       "action_id": "end-turn-blocker",
       "entry_point": "UI.ActivateNotification",
       "variant": "Resolve blocking choice / select unit needing orders",
@@ -7693,7 +7723,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-178",
+      "id": "MAP-179",
       "action_id": "end-turn-blocker",
       "entry_point": "UI.SelectUnit",
       "variant": "Resolve blocking choice / select unit needing orders",
@@ -7769,7 +7799,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-179",
+      "id": "MAP-180",
       "action_id": "end-turn-force",
       "entry_point": "Game.DoControl",
       "variant": "Force-end-turn hotkey / alternate control",
@@ -7797,7 +7827,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-180",
+      "id": "MAP-181",
       "action_id": "popup-close",
       "entry_point": "UIManager.DequeuePopup",
       "variant": "Close/back/confirm/cancel current 2D popup",
@@ -7826,7 +7856,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-181",
+      "id": "MAP-182",
       "action_id": "popup-close",
       "entry_point": "Events.SerialEventGameMessagePopupShown",
       "variant": "Close/back/confirm/cancel current 2D popup",
@@ -7916,7 +7946,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-182",
+      "id": "MAP-183",
       "action_id": "popup-close",
       "entry_point": "Events.SerialEventGameMessagePopupProcessed",
       "variant": "Close/back/confirm/cancel current 2D popup",
@@ -7945,7 +7975,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-183",
+      "id": "MAP-184",
       "action_id": "overview-navigation",
       "entry_point": "Game.DoControl",
       "variant": "Open/close information panels, lists, advisors, pedia",
@@ -7973,7 +8003,7 @@
       "condition": "Only screen-opening controls; gameplay/control variants remain separate rows. DLL entry, client screen provider integration required."
     },
     {
-      "id": "MAP-184",
+      "id": "MAP-185",
       "action_id": "overview-navigation",
       "entry_point": "Events.SerialEventGameMessagePopup",
       "variant": "Open/close information panels, lists, advisors, pedia",
@@ -8063,7 +8093,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-185",
+      "id": "MAP-186",
       "action_id": "overview-navigation",
       "entry_point": "LuaEvents.OpenInfoCorner",
       "variant": "Open/close information panels, lists, advisors, pedia",
@@ -8091,7 +8121,7 @@
       "condition": "Reuse original context/Lua emission path. No player_v1 gameplay mutation for this provider operation."
     },
     {
-      "id": "MAP-186",
+      "id": "MAP-187",
       "action_id": "squad-management",
       "entry_point": "UI.SetInterfaceMode",
       "variant": "Assign/configure squad from controls",
@@ -8187,35 +8217,9 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-187",
-      "action_id": "squad-management",
-      "entry_point": "Unit.AssignToSquad",
-      "variant": "Assign/configure squad from controls",
-      "classification": "2D-complete",
-      "owner": "DLL gamecore",
-      "status": "ABI_gap",
-      "cl3_command": null,
-      "gap_id": "G09",
-      "source_evidence": [
-        "squads:245-252,389,416-427"
-      ],
-      "callsite_samples": [],
-      "provenance": [
-        {
-          "resolved_by": "CORPUS",
-          "evidence": [
-            "squads:245-252,389,416-427"
-          ]
-        }
-      ],
-      "legality": "Use source/core predicates and current legal_commands; never infer from display state. Unknown input is not a sent command.",
-      "on_refusal": "No UI prediction of successful mutation. Keep reply, consume accepted envelope ID, re-query state/legal choices. NULL/error is not an ordinary refusal.",
-      "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
-    },
-    {
       "id": "MAP-188",
       "action_id": "squad-management",
-      "entry_point": "Unit.RemoveFromSquad",
+      "entry_point": "Unit.AssignToSquad",
       "variant": "Assign/configure squad from controls",
       "classification": "2D-complete",
       "owner": "DLL gamecore",
@@ -8241,7 +8245,7 @@
     {
       "id": "MAP-189",
       "action_id": "squad-management",
-      "entry_point": "Unit.SetSquadEndMovementType",
+      "entry_point": "Unit.RemoveFromSquad",
       "variant": "Assign/configure squad from controls",
       "classification": "2D-complete",
       "owner": "DLL gamecore",
@@ -8266,6 +8270,32 @@
     },
     {
       "id": "MAP-190",
+      "action_id": "squad-management",
+      "entry_point": "Unit.SetSquadEndMovementType",
+      "variant": "Assign/configure squad from controls",
+      "classification": "2D-complete",
+      "owner": "DLL gamecore",
+      "status": "ABI_gap",
+      "cl3_command": null,
+      "gap_id": "G09",
+      "source_evidence": [
+        "squads:245-252,389,416-427"
+      ],
+      "callsite_samples": [],
+      "provenance": [
+        {
+          "resolved_by": "CORPUS",
+          "evidence": [
+            "squads:245-252,389,416-427"
+          ]
+        }
+      ],
+      "legality": "Use source/core predicates and current legal_commands; never infer from display state. Unknown input is not a sent command.",
+      "on_refusal": "No UI prediction of successful mutation. Keep reply, consume accepted envelope ID, re-query state/legal choices. NULL/error is not an ordinary refusal.",
+      "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
+    },
+    {
+      "id": "MAP-191",
       "action_id": "world-squad-move",
       "entry_point": "UI.SetInterfaceMode",
       "variant": "Squad movement/base plot choice or box assignment",
@@ -8361,7 +8391,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-191",
+      "id": "MAP-192",
       "action_id": "world-squad-move",
       "entry_point": "Unit.DoSquadMovement",
       "variant": "Squad movement/base plot choice or box assignment",
@@ -8387,7 +8417,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-192",
+      "id": "MAP-193",
       "action_id": "world-squad-move",
       "entry_point": "Unit.AssignToSquad",
       "variant": "Squad movement/base plot choice or box assignment",
@@ -8413,7 +8443,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-193",
+      "id": "MAP-194",
       "action_id": "world-squad-move",
       "entry_point": "Unit.RemoveFromSquad",
       "variant": "Squad movement/base plot choice or box assignment",
@@ -8439,7 +8469,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-194",
+      "id": "MAP-195",
       "action_id": "world-minor-improvement",
       "entry_point": "Game.DoMinorGiftTileImprovement",
       "variant": "Gift tile improvement to city-state",
@@ -8465,7 +8495,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-195",
+      "id": "MAP-196",
       "action_id": "world-minor-improvement",
       "entry_point": "UI.SetInterfaceMode",
       "variant": "Gift tile improvement to city-state",
@@ -8561,7 +8591,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-196",
+      "id": "MAP-197",
       "action_id": "world-strategic",
       "entry_point": "ToggleStrategicView",
       "variant": "Toggle strategic map, camera, overlays and plot tooltips",
@@ -8590,7 +8620,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-197",
+      "id": "MAP-198",
       "action_id": "world-strategic",
       "entry_point": "UI.LookAt",
       "variant": "Toggle strategic map, camera, overlays and plot tooltips",
@@ -8680,7 +8710,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-198",
+      "id": "MAP-199",
       "action_id": "world-strategic",
       "entry_point": "Game.DoControl",
       "variant": "Toggle strategic map, camera, overlays and plot tooltips",
@@ -8708,7 +8738,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-199",
+      "id": "MAP-200",
       "action_id": "world-leader",
       "entry_point": "Events.AILeaderMessage",
       "variant": "Display leader scene",
@@ -8737,7 +8767,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-200",
+      "id": "MAP-201",
       "action_id": "world-leader",
       "entry_point": "UI.SetLeaderHeadRootUp",
       "variant": "Display leader scene",
@@ -8772,7 +8802,7 @@
       "condition": "No command/state API in the pinned ABI qualifies this full entry-point variant. See named gap; never bypass player_v1 using a DLL mutator."
     },
     {
-      "id": "MAP-201",
+      "id": "MAP-202",
       "action_id": "world-animation",
       "entry_point": "Events.RunCombatSim",
       "variant": "Combat/movement/world FX animations",
@@ -8799,7 +8829,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-202",
+      "id": "MAP-203",
       "action_id": "world-animation",
       "entry_point": "Events.EndCombatSim",
       "variant": "Combat/movement/world FX animations",
@@ -8826,7 +8856,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-203",
+      "id": "MAP-204",
       "action_id": "world-animation",
       "entry_point": "Events.GameplayFX",
       "variant": "Combat/movement/world FX animations",
@@ -8914,7 +8944,7 @@
       "native_binding_extent": "CORPUS call/consumer evidence only; unexamined executable argument conversion/scheduling remains UNKNOWN, measure Q03/Q04/Q09/Q10 as applicable."
     },
     {
-      "id": "MAP-204",
+      "id": "MAP-205",
       "action_id": "unit-gift-current",
       "entry_point": "Network.SendGiftUnit",
       "variant": "Confirmed gift to an explicitly supplied player",
@@ -9017,7 +9047,7 @@
       "id": "G12",
       "owner": "CL3 + C5b",
       "title": "Resume/events/script/animation/autosave lifecycle",
-      "required": "Dedicated resume-to-human, synchronous GameEvents ownership, callback scheduling, popup conversion/acknowledgements and autosave trigger are not supplied as a complete client integration by this ABI."
+      "required": "Qualify documented Post T128 end_turn resume against the original UI. Synchronous GameEvents ownership, callback scheduling, popup conversion/acknowledgements and autosave trigger are not supplied as a complete client integration by this ABI."
     }
   ],
   "network_frontier": {
