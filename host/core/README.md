@@ -376,3 +376,39 @@ mapping/coalescing, popup conversion/acknowledgements, lifecycle events,
 animations, and visibility filtering of full-world engine callbacks. These
 services answer the C4b producer question and parts of C5a G03/G12, not a
 claim of original event timing or complete M3 input support.
+
+Framework bootstrap:
+
+1. Load/attach as before, install CL4 UI, open the standard Lua libraries on the
+   **client root**, and provide its plain `Threads` and `IncludeFileList` tables.
+   The include list must contain the actual selected `VPUI_core.lua` import.
+2. Call `civ5core_lua_init_framework(handle,root)` before creating context
+   environments. A small host-owned export in the open DLL calls the unmodified
+   `LuaSupport::InitLuaFramework`. Only during that call, `GetScriptSystem`
+   creates `VP_LUAAPI` as a coroutine of this root. Its registry `_LOADED._G`
+   points at the client globals, so the native listener attaches to the client's
+   existing `Threads` table. The temporary registry reference is released;
+   native `Threads` retains the coroutine/closures until caller Lua closes.
+3. The client creates/registers its real context environments, their StateName,
+   base library entries and native registration sequence. Native VP takes over
+   context metatables; a fallback-only environment is insufficient for routines
+   such as Lua's base `print`, which looks up `tostring` in the current globals.
+   The client still supplies actual `GameInfo`, engine namespace exposure,
+   ToolTips, `ContextPtr`, mounts and `LoadNewContext`.
+
+Repeat bootstrap success is idempotent. Missing prerequisites refuse before
+native execution and may be corrected; an attempted native bootstrap failure
+requires a fresh caller state. Errors ignored by VP's `luaL_dostring` wrapper
+are recovered from the framework coroutine stack and reported by the ABI.
+The old internal framework and synchronous GameEvents/accumulator ownership
+remain unchanged: this adds the client framework, not a second dispatch of
+internal gameplay hooks. Both Lua states still use the one bundled Lua DLL.
+
+Success means **framework registered**, not VPUI loaded. The probe follows the
+actual native thread listener to its `ContextPtr:LoadNewContext('VPUI_loader')`
+request. The supplied nine-mod owner inventory has no such context, so the
+probe's resolver raises that real absence and native VP records
+`ToolTips.VPUI_loader=false`. It never creates a success placeholder or replays
+historical failure counts. Loading the complete unchanged VPUI context stack
+remains a client/source-resolution dependency; G12 synchronous gameplay hook
+ownership and original event scheduling are still open.

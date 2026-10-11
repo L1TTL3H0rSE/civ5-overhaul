@@ -117,6 +117,15 @@ CIV5CORE_API int civ5core_lua_push_notification(civ5core_handle handle, lua_Stat
  * successful texture broadcast. Map cells are not texture pixels or padding.
  */
 CIV5CORE_API const char* civ5core_ui_request_minimap(civ5core_handle handle);
+/* Execute the DLL's InitLuaFramework on a coroutine of the attached CLIENT root.
+ * Caller first provides plain Threads and IncludeFileList tables (with the
+ * actual VPUI_core.lua import), and opens standard Lua libraries. Call before
+ * building context environments; repeat success is idempotent. 1 means the
+ * native registration ran, NOT that VPUI_loader was found or loaded. Client
+ * context creation/LoadNewContext stays client-owned, including real failures.
+ * Internal synchronous GameEvents ownership is unchanged by this API.
+ */
+CIV5CORE_API int civ5core_lua_init_framework(civ5core_handle handle, lua_State* root);
 #ifdef __cplusplus
 }
 #endif
