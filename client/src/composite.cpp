@@ -21,7 +21,8 @@ Node *UI::embedded(Node *parent, Xml x, const std::string &type) {
 }
 void UI::composite(Node *n) {
     const Xml &x = n->xml;
-    if (n->type == "CheckBox") {
+    bool checkbox = n->type == "CheckBox" || n->type == "RadioButton";
+    if (checkbox) {
         n->size = pair(x.get("ButtonSize", "32,32"), screen);
         n->checked = flag(x.get("IsChecked"));
         Xml button; button.attr["Size"] = sizeText(n->size);
@@ -33,10 +34,10 @@ void UI::composite(Node *n) {
         check.attr["Texture"] = x.get("CheckTexture", "CheckMark.dds");
         n->checkImage = embedded(n, check, "Image"); n->checkImage->hidden = !n->checked;
     }
-    if (n->type == "CheckBox" || n->type == "EditBox") {
+    if (checkbox || n->type == "EditBox") {
         Xml label; label.attr["Font"] = n->font; label.attr["FontStyle"] = n->fontStyle;
-        label.attr["Anchor"] = n->type == "CheckBox" ? x.get("TextAnchor", "L,C") : "L,C";
-        label.attr["AnchorSide"] = n->type == "CheckBox" ? x.get("TextAnchorSide", "O,I") : "I,I";
+        label.attr["Anchor"] = checkbox ? x.get("TextAnchor", "L,C") : "L,C";
+        label.attr["AnchorSide"] = checkbox ? x.get("TextAnchorSide", "O,I") : "I,I";
         label.attr["Offset"] = x.get("TextOffset", "0,0");
         n->caption = embedded(n, label, "Label");
         for (int i = 0; i < 4; ++i) n->caption->palette[i] = n->palette[i];

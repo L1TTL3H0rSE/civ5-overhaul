@@ -1,4 +1,5 @@
 #include "sv_session.h"
+#include "sv_gate.h"
 namespace c3 {
 SvSession::SvSession() : handle(0), lua(NULL), observe(NULL), legalCommands(NULL), submit(NULL),
     endTurn(NULL), drainEvents(NULL), lastError(NULL), choice(0), eventSequence(0), report(J::object()) {}
@@ -17,6 +18,7 @@ void SvSession::drain() {
         if (events.a.empty()) return;
         FILE *log = fopen("client/out/sv-core-events.jsonl", "ab"); require(log != NULL, "SV event log");
         std::string line = events.dump() + "\n";
+        if (line.size() >= 1 << 20) svDiskGate("SV callback journal batch");
         bool written = fwrite(line.data(), 1, line.size(), log) == line.size(); fclose(log);
         require(written, "SV event log write");
         for (size_t i = 0; i < events.a.size(); ++i) {
@@ -46,6 +48,7 @@ void SvSession::progress(void *user, const char *json) {
                 if (match) { require(candidate == NULL, "ambiguous diplomacy choice"); candidate = &c; }
             }
             require(candidate != NULL, "recorded diplomacy response is not currently offered");
+            svDiskGate("SV native diplomacy audit snapshots");
             J response = s.copied(s.submit(s.handle, (*candidate)["request"].str().c_str()));
             J row = J::object(); row["dialogue"] = legal["diplomacy"]; row["request"] = (*candidate)["request"];
             row["reply"] = response; row["provenance"] = record["provenance"];
@@ -74,6 +77,7 @@ void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile) {
     J state = svRoot(host, "return {turn=Game.GetGameTurn(),active=Game.GetActivePlayer(),ending=Players[Game.GetActivePlayer()]:IsTurnActive()}");
     require(state["turn"].num() == 128 && state["active"].num() == 0, "primary CL3 load checkpoint changed");
     report["resume_reason"] = "owner-authorized CL3 probe recipe: Post T128 automatic remainder; no new T129 End Turn";
+    svDiskGate("SV native resume audit snapshots");
     J result = copied(endTurn(handle, 90000, progress, this));
     report["resume_reply"] = result; report["callback_error"] = callbackError;
     require(callbackError.empty(), callbackError);
@@ -136,6 +140,7 @@ J SvSession::command(int player, int unit, int turn, const std::string &type, in
     }
     require(svRoot(*lua,query).boolean(),"bounded strategic route preflight failed");
     J row = J::object(); row["request"] = (*candidate)["request"];
+    svDiskGate("SV native command audit snapshots");
     row["reply"] = copied(submit(handle, (*candidate)["request"].str().c_str()));
     report["commands"].add(row);
     require(row["reply"]["status"].str() != "error", "CL3 command error; close poisoned session");

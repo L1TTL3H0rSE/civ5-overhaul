@@ -1,5 +1,6 @@
 #include "lua_host.h"
 namespace c3 {
+int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
@@ -21,6 +22,7 @@ Node *luaControl(lua_State *L, int i) {
 LuaHost::LuaHost(UI &u)
     : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
       data(NULL), closeRequested(false), sequence(0) {
+    coreHandle = 0; frameworkReady = false;
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
     lua_newtable(state); lua_newtable(state); lua_pushliteral(state, "k");
@@ -269,6 +271,17 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_setfield(L, 1, lua_tostring(L, 2));
     return 1;
 }
+void LuaHost::prepareCoreUI() {
+    require(contexts.empty() && !services.count("UI"), "CL4 UI must precede context creation");
+    lua_newtable(state);
+    lua_newtable(state);
+    closure(state, NULL, "UI", providerIndex);
+    lua_setfield(state, -2, "__index");
+    lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1);
+    services["UI"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "UI");
+}
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;
@@ -378,6 +391,7 @@ void LuaHost::environment(Node *n) {
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
     contexts[n] = c;
+    if (frameworkReady) registerCoreContext(n);
 }
 bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name) {
     environment(n);
@@ -492,6 +506,11 @@ void LuaHost::cleanup(Node *n) {
                 e->second.erase(e->second.begin() + i - 1);
             }
     if (contexts.count(n)) {
+        if (frameworkReady) {
+            lua_getglobal(state, "Threads");
+            lua_rawgeti(state, LUA_REGISTRYINDEX, contexts[n].threadRef);
+            lua_pushnil(state); lua_rawset(state, -3); lua_pop(state, 1);
+        }
         luaL_unref(state, LUA_REGISTRYINDEX, contexts[n].environment);
         luaL_unref(state, LUA_REGISTRYINDEX, contexts[n].threadRef);
         contexts.erase(n);
@@ -637,6 +656,8 @@ int LuaHost::call(lua_State *L) {
     m2Trace(*h, "provider enter", record);
     try {
         int results = h->dispatch(L, n, name);
+        if (h->coreHandle && (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
+            h->syncCoreInput();
         J values = J::array();
         for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));
         h->calls[traceIndex]["results"] = values;
@@ -693,6 +714,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (name.substr(0, 8) == "Control.") {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
+        int extended = m2Control(*this, L, n, method);
+        if (extended >= 0) return extended;
         int at = luaControl(L, 1) ? 2 : 1;
         if (method == "SetPercent" || method == "SetPercents") {
             int count = method == "SetPercent" ? 1 : 2;
@@ -736,7 +759,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         if (method == "GetButton") { require(n->displayButton != NULL, "no embedded button"); control(L, n->displayButton); return 1; }
         if (method == "CalculateInternals") { require(n->type == "PullDown", "not a PullDown"); ui.calculatePullDown(n); return 0; }
         if (method == "CalculateInternalSize") { require(n->type == "ScrollPanel", "not a ScrollPanel"); ui.calculateScroll(n); return 0; }
-        if (method == "SetCheck") { n->checked = lua_toboolean(L, at) != 0; if (n->checkImage) n->checkImage->hidden = !n->checked; return 0; }
+        if (method == "SetCheck") { ui.setCheck(n, lua_toboolean(L, at) != 0); return 0; }
         if (method == "IsChecked") { lua_pushboolean(L, n->checked); return 1; }
         if (method == "SetValue") { ui.setValue(n, luaL_checknumber(L, at)); return 0; }
         if (method == "SetScrollValue") { ui.setScroll(n, luaL_checknumber(L, at)); return 0; }

@@ -3,6 +3,7 @@
 #include "sv_draw.h"
 #include "sv_path.h"
 #include "sv_commands.h"
+#include "sv_gate.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
@@ -70,6 +71,7 @@ class Core {
         const std::string working[] = {database, localization};
         report["working_data"] = J::object();
         for (int i = 0; i < 2; ++i) {
+            svDiskGate("M2 working DATA copy");
             require(CopyFileW(wide(config[data[i]]["path"].str()).c_str(), wide(working[i]).c_str(), TRUE) != 0,
                     "M2 core needs fresh writable DATA copies: " + working[i]);
             require(hash(readFile(working[i])) == report["data_before"][data[i]].str(), "M2 DATA copy mismatch");
@@ -89,6 +91,7 @@ class Core {
         // ALTERED_SEARCH_PATH requires Windows separators to locate sibling dependencies.
         std::replace(libraryPath.begin(), libraryPath.end(), '/', '\\');
         report["library_path"] = libraryPath;
+        svDiskGate("M2 core library load");
         memoryGate("M2 core library load");
         library = LoadLibraryExW(wide(libraryPath).c_str(), NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
         report["library_load_error"] = library ? 0 : (double)GetLastError();
@@ -102,12 +105,14 @@ class Core {
         require(open && loadSave && close && error && attach, "CL2 public ABI export missing");
         std::string registry = config["registry"].str();
         civ5core_options options = {sizeof(options), output.c_str(), registry.c_str()};
+        svDiskGate("M2 core open");
         memoryGate("M2 core open");
         report["memory_before_open"] = processMemory();
         double start = seconds();
         handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
         if (!handle) throw std::runtime_error(error());
         report["open_seconds"] = seconds() - start;
+        svDiskGate("M2 core save load");
         memoryGate("M2 core save load");
         report["memory_before_load"] = processMemory();
         start = seconds();
@@ -151,6 +156,12 @@ class Core {
                 lua.coreGlobals.insert(lua_tostring(lua.state, -2));
             lua_pop(lua.state, 1);
         }
+        lua.prepareCoreUI();
+        auto install = (decltype(&civ5core_lua_install_ui))GetProcAddress(library, "civ5core_lua_install_ui");
+        require(install != NULL, "CL4 UI installer missing");
+        if (!install(handle, lua.state)) throw std::runtime_error(error());
+        lua.coreHandle = handle;
+        report["cl4_ui_installed_before_drain"] = true;
         require(lua.coreGlobals.count("Game") && lua.coreGlobals.count("Players") &&
                 lua.coreGlobals.count("Map") && lua.coreGlobals.count("Teams"), "core namespaces absent after attachment");
         report["attached"] = true; report["root_before_contexts"] = true;
@@ -196,6 +207,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     UI ui(v, physical.x, physical.y);
     LuaHost lua(ui);
     core.bind(lua);
+    lua.initializeCoreFramework();
+    lua.checkCoreBridges();
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"game_view_present\":false,\"core_busy\":false,\"city_screen_up\":false}");
     SvSession strategic;
     if (args.count("--sv")) {
@@ -237,6 +250,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     diagnostics(ui, lua);
     lifecycle(lua, "Events.SequenceGameInitComplete");
     lifecycle(lua, "Events.LoadScreenClose");
+    lua.pumpCoreCallbacks(true);
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
     diagnostics(ui, lua);
@@ -261,6 +275,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         Sleep(600);
         double now = seconds();
         ui.tick(ui.root, now-previous); previous = now;
+        lua.pumpCoreCallbacks(true);
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);

@@ -18,6 +18,12 @@ std::vector<std::string> tokens(const std::string &s) {
 }
 Vec pair(const std::string &s, Vec screen) {
     std::vector<std::string> t = tokens(s);
+    if (t.size() == 1) {
+        char *end = NULL;
+        strtol(t[0].c_str(), &end, 10);
+        require(end != t[0].c_str(), "UNKNOWN nonnumeric single pair " + s);
+        t.push_back(t[0]);
+    }
     require(t.size() >= 2, "UNKNOWN incomplete pair " + s);
     return Vec(t[0][0] == 'F' || t[0][0] == 'f' ? screen.x : atoi(t[0].c_str()),
                t[1][0] == 'F' || t[1][0] == 'f' ? screen.y : atoi(t[1].c_str()));
@@ -149,6 +155,7 @@ TextRun measure(const Font &f, const std::string &text, double wrap, double trun
         TextGlyph placed;
         placed.glyph = &g;
         placed.font = chars[i].font;
+        placed.icon = chars[i].font != &f;
         placed.primary = chars[i].color;
         placed.x = x;
         placed.y = y;
@@ -225,6 +232,9 @@ Node::Node(const std::string &tag)
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
     percent = nextPercent = 0; percentAssigned = nextPercentAssigned = false;
+    flipColumns = 1; flipLast = flipFrame = 0; flipSpeed = 30; flipRate = 0;
+    hasShadow = explicitFlipFrame = false; shadowAlpha = .5;
+    replay = J::object();
     if (tag == "GridButton")
         size = Vec(256, 38);
     needsMouse = button();
@@ -331,6 +341,7 @@ Xml UI::styled(const Xml &x, Node *owner) const {
     require(style != NULL, "style missing " + name);
     out = *style;
     out.tag = x.tag;
+    out.sourceOffset = x.sourceOffset; out.sourceLine = x.sourceLine;
     const char *positive[] = {"Hidden",        "Disabled",           "NoClip",           "NeedsMouseOver",
                               "ConsumeMouse",  "ConsumeMouseButton", "ConsumeMouseOver", "ConsumeMouseWheel",
                               "NoStateChange", "DeferLoad",          "AutoSize"};
@@ -419,6 +430,29 @@ void UI::apply(Node *n, const Xml &source) {
     }
     if (n->type == "Bar" || n->type == "TextureBar")
         n->progressDirection = c3::progressDirection(x.get("Direction"), n->progressDirection);
+    if (n->type == "Grid") n->gridPadding = pair(x.get("Padding", "0,0"), screen);
+    if (n->type == "Meter") {
+        n->hasShadow = flag(x.get("HasShadow"));
+        n->shadowAlpha = atof(x.get("ShadowAlpha", "0.5").c_str());
+    }
+    if (n->type == "FlipAnim") {
+        n->flipColumns = atoi(x.get("Columns", "1").c_str());
+        if (!n->flipColumns) n->flipColumns = 1;
+        n->flipSpeed = atof(x.get("Speed", "30").c_str());
+        if (x.has("StepSize")) {
+            n->flipStep = pair(x.get("StepSize"), screen);
+            n->flipLast = atoi(x.get("FrameCount", "1").c_str()) - 1;
+        }
+        require(n->flipLast >= 0 && n->flipColumns > 0, "UNKNOWN invalid FlipAnim initialization");
+        n->flipRate = n->flipLast > 0 ? n->flipSpeed/n->flipLast : 0;
+        setFrame(n, 0);
+    }
+    if (n->type == "RadioButton") n->radioGroup = x.get("RadioGroup");
+    if (n->type == "ReplayMap") {
+        n->replay["dirty"] = true;
+        n->replay["plots"] = J::array();
+        n->replay["raster"] = "UNKNOWN MEASURE-C4C-REPLAY; no GPU resource fabricated";
+    }
     n->wrap = atof(x.get("WrapWidth", "-1").c_str());
     n->truncate = atof(x.get("TruncateWidth", "-1").c_str());
     if (x.has("TruncateWidth"))
@@ -458,9 +492,17 @@ void UI::append(Node *n, const std::vector<Xml> &children, bool hoverOnly) {
             append(n, x.children, true);
             continue;
         }
+        if (x.tag == "HideOnMouseOver") {
+            n->needsMouse = true;
+            size_t first = n->children.size();
+            append(n, x.children, false);
+            n->hideOnHover.insert(n->hideOnHover.end(), n->children.begin() + first, n->children.end());
+            continue;
+        }
         if (x.tag == "Instance" || x.tag == "InstanceData") {
             Node *registry = x.tag == "InstanceData" ? n : n->isContext() ? n : n->owner;
-            if (registry && !x.get("Name").empty() && x.children.size() == 1)
+            if (!x.has("Name")) continue;
+            if (registry && x.children.size() == 1)
                 registry->templates[x.get("Name")] = x.children[0];
             else issue("Instance.template", "UNKNOWN missing name or multiple template roots", n);
             continue;
@@ -512,7 +554,8 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     static const char *known[] = {"Context",   "LuaContext",  "Grid",       "Box",        "Image",
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
                                   "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
-                                  "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter"};
+                                  "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter",
+                                  "FlipAnim", "RadioButton", "ReplayMap"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])
@@ -582,8 +625,8 @@ void UI::calculate(Node *n) {
         n->size = n->run.size;
     } else if (n->button() && n->assigned)
         n->run = measure(vfs.font(n->font), n->text, n->wrap, n->truncate, n->leading, this, n->palette[0]);
-    if ((n->type == "Label" || n->button()) && n->assigned && n->run.mixedFonts)
-        issue("Text.inline_icon_alignment", "UNKNOWN MEASURE-C2C-TEXT: mixed-font baseline/wrap/truncation", n);
+    if ((n->type == "Label" || n->button()) && n->assigned && n->run.mixedFonts && (n->wrap > 0 || n->truncate > 0))
+        issue("Text.inline_icon_alignment", "UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation", n);
     if (n->type == "Stack") {
         bool vertical = n->growth == "Bottom" || n->growth == "Top";
         double along = 0, cross = 0;
@@ -605,7 +648,7 @@ void UI::calculate(Node *n) {
         setText(n->caption, obscure ? std::string(codepoints(n->text).size(), '*') : n->text);
         if (n->text.empty()) { n->xml.attr["CursorPosition"] = "0"; n->xml.attr["SelectionPosition"] = "0"; }
     }
-    if (n->type == "CheckBox" && n->caption && n->assigned) setText(n->caption, n->text);
+    if ((n->type == "CheckBox" || n->type == "RadioButton") && n->caption && n->assigned) setText(n->caption, n->text);
 }
 // C2-LAYOUT-13/14: outside children keep the panel's unscrolled origin.
 bool scrollsWithParent(const Node *n) {
@@ -888,27 +931,36 @@ void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opa
     std::string style = n->fontStyle.empty() ? "Base" : n->fontStyle;
     size_t layerCount = 0;
     for (size_t k = 0; k < n->run.glyphs.size(); ++k) {
-        const Font &font = *n->run.glyphs[k].font;
-        require(font.layers.count(style) != 0, "missing ggxml style " + style);
-        layerCount = std::max(layerCount, font.layers.find(style)->second.size());
+        const TextGlyph &p = n->run.glyphs[k];
+        if (p.icon) continue;
+        const Font &font = *p.font;
+        const std::string &selected = font.styleNames[namedStyleIndex(font.styleNames, style)];
+        require(font.layers.count(selected) != 0, "UNKNOWN font style without layers");
+        layerCount = std::max(layerCount, font.layers.find(selected)->second.size());
     }
-    for (size_t reverse = layerCount; reverse > 0; --reverse) {
+    for (size_t reverse = std::max(size_t(1), layerCount); reverse > 0; --reverse) {
         size_t i = reverse - 1;
         for (size_t k = 0; k < n->run.glyphs.size(); ++k) {
-            const TextGlyph &p = n->run.glyphs[k];
-            const Font &f = *p.font;
-            const std::vector<Xml> &layers = f.layers.find(style)->second;
-            if (i >= layers.size()) continue;
-            std::string name = layers[i].get("tex");
-            require(f.textures.count(name) != 0, "ggxml texture reference");
-            Texture &t = vfs.texture(f.textures.find(name)->second);
-            Color c = i == 0 ? p.primary : n->palette[std::min(i, size_t(3))];
-            c.a *= opacity;
+            const TextGlyph &p = n->run.glyphs[k]; const Font &f = *p.font;
+            std::string texture;
+            if (p.icon) {
+                if (i != 0) continue;
+                require(f.textures.size() == 1, "UNKNOWN inline icon texture selection");
+                texture = f.textures.begin()->second;
+            } else {
+                const std::string &selected = f.styleNames[namedStyleIndex(f.styleNames, style)];
+                const std::vector<Xml> &layers = f.layers.find(selected)->second;
+                if (i >= layers.size()) continue;
+                std::string name = layers[i].get("tex");
+                require(f.textures.count(name) != 0, "ggxml texture reference");
+                texture = f.textures.find(name)->second;
+            }
+            Texture &t = vfs.texture(texture);
+            Color c = i == 0 ? p.primary : n->palette[std::min(i, size_t(3))]; c.a *= opacity;
             const Glyph &g = *p.glyph;
-            if (g.ch == 32 || g.w == 0 || g.h == 0)
-                continue;
-            Rect dest(origin.x + p.x + g.a - f.spacing, origin.y + p.y + f.baseline() - g.oy - f.spacing,
-                      g.w + 2 * f.spacing, g.h + 2 * f.spacing);
+            if (g.ch == 32 || g.w == 0 || g.h == 0) continue;
+            Rect dest = inlineGlyphQuad(g, f.spacing, p.icon ? n->run.baseline : 0, f.baseline(),
+                                        Vec(origin.x + p.x, origin.y + p.y));
             Rect src((g.u - f.spacing) * double(t.w) / f.w, (g.v - f.spacing) * double(t.h) / f.h,
                      (g.w + 2 * f.spacing) * double(t.w) / f.w, (g.h + 2 * f.spacing) * double(t.h) / f.h);
             r.sprite(t, dest, src, c, clip);
@@ -974,6 +1026,10 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
         Color c = n->color;
         c.a *= opacity;
         try {
+            if (n->type == "Meter") n->renderObservation["meter_submission"] = meterSubmission(*n);
+            if (n->type == "FlipAnim" && !n->explicitFlipFrame)
+                throw std::runtime_error("UNKNOWN MEASURE-C4C-FLIP: original animation phase; explicit frame geometry implemented");
+            if (n->type == "ReplayMap") throw std::runtime_error("UNKNOWN MEASURE-C4C-REPLAY: renderer and Lua returns");
             if (n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter")
                 throw std::runtime_error("UNKNOWN C4-PROGRESS-11 raster/crop/shadow; arithmetic state retained");
             if (items[item].caption) {
@@ -1065,6 +1121,29 @@ J UI::dump(Node *n) const {
     r["text"] = n->assigned ? J(n->text) : J();
     r["font"] = n->font;
     r["font_style"] = n->fontStyle;
+    r["xml_offset"] = (double)n->xml.sourceOffset;
+    r["xml_line"] = (int)n->xml.sourceLine;
+    if (n->assigned && n->run.mixedFonts) {
+        r["inline_icons"] = J::array();
+        for (size_t i = 0; i < n->run.glyphs.size(); ++i) {
+            const TextGlyph &p = n->run.glyphs[i]; if (!p.icon) continue;
+            J icon = J::object(); icon["glyph"] = p.glyph->ch;
+            icon["pen"] = numbers(p.x, p.y);
+            icon["quad"] = inlineGlyphQuad(*p.glyph, p.font->spacing, n->run.baseline, p.font->baseline(), Vec(p.x, p.y)).json();
+            icon["advance"] = p.glyph->advance();
+            icon["layout"] = n->wrap > 0 || n->truncate > 0 ? "UNKNOWN mixed-token wrap/truncation" : "bounded explicit-line geometry";
+            icon["pixels"] = "NOT VERIFIED"; r["inline_icons"].add(icon);
+        }
+    }
+    if (n->type == "ReplayMap") r["replay"] = n->replay;
+    if (n->type == "FlipAnim") {
+        r["flip_frame"] = n->flipFrame; r["flip_rate"] = n->flipRate;
+        r["flip_phase"] = n->explicitFlipFrame ? "explicit SetFrame" : "UNKNOWN original animation phase";
+    }
+    if (!n->hideOnHover.empty()) {
+        r["hide_on_hover_children"] = (int)n->hideOnHover.size();
+        r["hover_transition"] = "UNKNOWN MEASURE-C4C-HOVER";
+    }
     if (n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter") {
         r["percent"] = n->percentAssigned ? J(n->percent) : J();
         r["next_percent"] = n->nextPercentAssigned ? J(n->nextPercent) : J();

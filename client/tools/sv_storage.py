@@ -11,16 +11,23 @@ import subprocess
 from c4b_profile import identity, OUT, REPO
 from sv_gate import disk_gate
 
-STORAGE = Path('D:/civ5-c6d-20261011/runs')
+STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
+               else 'D:/' + REPO.name + '-20261011/runs')
 
 
 def write(path, value):
     path = path.resolve()
     assert path.is_relative_to(STORAGE.resolve()), 'D: run evidence only'
-    text = json.dumps(value, indent=2) + '\n'
-    if len(text.encode('utf-8')) >= 1024**2:
+    data = json.dumps(value, indent=2) + '\n'
+    if len(data.encode('utf-8')) >= 1 << 20:
         disk_gate('write ' + path.name)
-    path.write_text(text, encoding='utf-8')
+    path.write_text(data, encoding='utf-8')
+
+
+def copy_file(source, target):
+    if Path(source).stat().st_size >= 1 << 20:
+        disk_gate('copy ' + Path(source).name)
+    return shutil.copy2(source, target)
 
 
 def large_directory(path):
@@ -73,9 +80,7 @@ def prepare_run(name, profile_name):
         else:
             before = identity(source)
             target.parent.mkdir(parents=True, exist_ok=True)
-            if before['bytes'] >= 1024**2:
-                disk_gate('run copy ' + source.name)
-            shutil.copy2(source, target)
+            copy_file(source, target)
             after = identity(target)
             assert before['sha256'] == after['sha256'] and identity(source) == before
             records.append(dict(source=before, copy=after))

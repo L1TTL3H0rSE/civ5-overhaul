@@ -88,6 +88,9 @@ J numbers(double a, double b);
 J numbers(double a, double b, double c, double d);
 
 struct Xml {
+    size_t sourceOffset;
+    unsigned sourceLine;
+    Xml() : sourceOffset(0), sourceLine(0) {}
     std::string tag;
     std::map<std::string, std::string> attr;
     std::vector<Xml> children;

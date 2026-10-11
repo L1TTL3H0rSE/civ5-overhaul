@@ -312,7 +312,8 @@ Font::Font(const Bytes &bytes) {
         for (size_t i = 0; i < styles->children.size(); ++i) {
             const Xml &st = styles->children[i];
             const Xml *ls = st.child("layers");
-            if (ls)
+            styleNames.push_back(st.get("name"));
+            if (ls && !layers.count(st.get("name")))
                 layers[st.get("name")] = ls->children;
         }
 }
@@ -386,7 +387,8 @@ J resolveMounted(const J &mounts, const J &root, const std::string &request) {
 J enumerateLua(const J &mounts, const J &root) {
     J out = J::array();
     for (size_t i = mounts.a.size() + 1; i > 0; --i) {
-        const J &entries = i == 1 ? root : mounts[i - 2]["entries"];
+        const J &entries = i == 1 ? root : mounts[i - 2].has("qualified_include_order")
+            ? mounts[i - 2]["qualified_include_order"] : mounts[i - 2]["entries"];
         for (size_t j = 0; j < entries.a.size(); ++j) {
             std::string path = entries[j].type == J::String ? entries[j].str() : entries[j]["path"].str();
             std::string key = lower(path);
@@ -410,6 +412,20 @@ void Vfs::configureMounts(const J &input) {
     resolved.clear();
     profile = input;
     mounts = orderMounts(eligibleMounts(input["mounts_in_registration_order"], input));
+    for (size_t i = 0; i < mounts.a.size(); ++i) {
+        J &mount = mounts[i];
+        if (mount.has("qualified_import_rows")) {
+            J index = importIndex(mount["qualified_import_rows"]);
+            mount["entries"] = J::array();
+            for (auto j = index["index_by_normalized_basename"].o.begin(); j != index["index_by_normalized_basename"].o.end(); ++j)
+                mount["entries"].add(j->second);
+            require(mount.has("qualified_include_order"), "UNKNOWN imported include enumeration order");
+        }
+        if (mount.has("qualified_common_index")) {
+            require(mount.has("active") && mount.has("override") && mount.has("ui_priority"), "qualified Common eligibility/rank required");
+            mount["entries"] = commonPackageIndex(mount["qualified_common_index"]);
+        }
+    }
     rootEntries = input["root_entries"];
     refreshIncludes();
 }

@@ -413,6 +413,8 @@ struct XmlReader {
         skip();
         require(p < s.size() && s[p++] == '<' && ++depth < 256, "XML node/depth");
         Xml n;
+        n.sourceOffset = p - 1;
+        n.sourceLine = 1 + (unsigned)std::count(s.begin(), s.begin() + n.sourceOffset, '\n');
         n.tag = name();
         for (;;) {
             ws();
@@ -462,6 +464,9 @@ struct XmlReader {
     }
 };
 Xml parseXml(const std::string &s) {
+    if (s == "<?xml version=\"1.0\" encoding=\"utf-8\"?>") {
+        Xml empty; empty.tag = "Context"; return empty;
+    }
     XmlReader r(s);
     Xml n = r.node();
     r.skip();

@@ -9,6 +9,7 @@ from contextlib import closing
 
 from asset_inventory import Corpus, GAME, MODS, parse_xml, tree_files
 from m1_profile import DATA, destination
+from sv_gate import disk_gate
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / 'client/out'
@@ -20,7 +21,10 @@ def identity(path):
 
 
 def write(path, value):
-    destination(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    data = json.dumps(value, indent=2) + '\n'
+    if len(data.encode('utf-8')) >= 1 << 20:
+        disk_gate('write ' + path.name)
+    destination(path).write_text(data, encoding='utf-8')
 
 
 def deploy():

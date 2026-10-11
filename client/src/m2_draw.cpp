@@ -39,6 +39,9 @@ J m2DrawManifest(UI &ui) {
         row["draw_error"] = n->renderObservation["draw_error"][part];
         row["rect"] = n->rect.json(); row["physical_rect"] = numbers(n->rect.x*ui.scale, n->rect.y*ui.scale, n->rect.w*ui.scale, n->rect.h*ui.scale);
         row["clip"] = items[i].clip.json(); row["text"] = n->assigned ? J(n->text) : J();
+        row["xml_line"] = (int)n->xml.sourceLine; row["xml_offset"] = (double)n->xml.sourceOffset;
+        row["percent"] = n->percentAssigned ? J(n->percent) : J();
+        row["checked"] = n->checked; row["value"] = n->value;
         row["texture"] = texture; row["state"] = "candidate controls; expected region geometry NOT SEALED";
         rows.add(row);
     }

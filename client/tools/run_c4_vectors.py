@@ -1,4 +1,4 @@
-"""Execute the 84 C4 vectors; expectations stay here, never in client input."""
+"""Execute 84 original plus 132 C4c vectors; expectations never enter client input."""
 import json
 from pathlib import Path
 import subprocess
@@ -6,6 +6,7 @@ import copy
 import hashlib
 import sqlite3
 import time
+import argparse
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
@@ -21,6 +22,32 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if 'paired_lua' in value or 'independently_selected_lua' in value:
+        directory = out / ('source-fixture-' + serial)
+        stem = value.get('context_stem', 'CompanionProbe')
+        selected = value.get('paired_lua', value.get('independently_selected_lua'))
+        xml = value.get('xml', value.get('selected_xml_definition'))
+        if xml == 'selected.xml':
+            xml = '<Context/>'
+        files = {'xml/' + stem + '.xml': xml,
+                 'lower/' + stem + '.xml': '<Context><UnqualifiedFallback/></Context>',
+                 selected + '/' + stem + '.lua': '__paired_executions=(__paired_executions or 0)+1'}
+        for relative, contents in files.items():
+            path = directory / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding='utf-8')
+        value['prepared_sources'] = dict(root=str(directory), stem=stem, companion=selected,
+            identities={p: hashlib.sha256(text.encode()).hexdigest() for p,text in files.items()})
+    if 'query_prepared' in value:
+        target = out / f'fixture-mods-{serial}.db'
+        with closing(sqlite3.connect(':memory:')) as db:
+            if value['query_prepared']:
+                db.execute('CREATE TABLE Mods(ModID TEXT, Version INTEGER, Activated INTEGER)')
+                db.executemany('INSERT INTO Mods VALUES(?,?,1)', value['query_rows'])
+            else:
+                db.execute('CREATE TABLE Unrelated(ID INTEGER)')
+            target.write_bytes(db.serialize())
+        value['prepared_mods'] = str(target)
     if value.get('selected_set') or value.get('profile') or value.get('stage'):
         value['runtime_profile_file'] = str(OUT / 'm2-profile.json')
     if value.get('profile'):
@@ -58,12 +85,17 @@ def outcome(response, expected):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--baseline', action='store_true', help='original 84 C4b vectors only')
+    args = parser.parse_args()
     out = OUT / 'c4-vectors'
     out.mkdir(exist_ok=True)
     executable = hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest()
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
                    started=time.time(), executable_sha256=executable, inputs={})
     for path in sorted((REPO / 'client/spec/contract-vectors').glob('C4-*.json')):
+        if args.baseline and path.stem in ('C4-PROVIDERS', 'C4-SOURCES', 'C4-AUTOSIZE', 'C4-GLYPHS', 'C4-WIDGETS', 'C4-ENV'):
+            continue
         doc = json.loads(path.read_text(encoding='utf-8'))
         target = out / path.name
         inputs = stimulus(doc)
@@ -97,7 +129,8 @@ def main():
             summary[status] += counts[status]
         (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
         print(path.stem, counts, flush=True)
-    assert len(summary['vectors']) == 84 and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == 84
+    total = 84 if args.baseline else 216
+    assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()
     (OUT / 'm2-c4-vectors.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
