@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "task": "C4g",
+  "role": "ANALYST",
+  "launch_main": "1e40793",
+  "binary": {
+    "name": "CivilizationV_DX11.exe",
+    "bytes": 16982584,
+    "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+  },
+  "inputs": [
+    {
+      "name": "civ5-plan.md",
+      "bytes": 373402,
+      "sha256": "301f964bbf6c60786b24db65f67d385b6c5c3c537a5c5900d4b8427983f6d460",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "c4f-open-questions.md",
+      "bytes": 6096,
+      "sha256": "61502ed5da046643ab935cc52456b9a5f59037aaf63b77254ce175b031af7f15",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "c4e-contract.md",
+      "bytes": 13376,
+      "sha256": "e6cdd2d33e4dd754fc58f0ecf20edf26cbb0930f06e6d6de97dec37d4681f4f5",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "c4e-unresolved.md",
+      "bytes": 7424,
+      "sha256": "0713bd47e157b9383930f2b7d666e5f3488edc26d10801146b414cf31ed9238a",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "c4c-contract.md",
+      "bytes": 14124,
+      "sha256": "8a837d40f020756a68aea2eebb2fd3368b18bcb578b10a84ef27a5538b8b238a",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "ui-api-catalog.md",
+      "bytes": 5259,
+      "sha256": "ffc8e7eb2b38f9628269eed3f3865d9cd375a1a3ea734ac09785188bd9723b23",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "c4e-source-index.json",
+      "bytes": 312465,
+      "sha256": "6c82f0b610854a2b438934a3f8ef16896cd6d40fef0b987059c1539237fe9252",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "c4f-m2.json",
+      "bytes": 905115,
+      "sha256": "c0167f9ac59a572d06a6eb89d1f1469a82fd42674c9de382a095bf88ff88c2c1",
+      "scope": "own launch checkout"
+    },
+    {
+      "name": "impl-status.md",
+      "bytes": 1039281,
+      "sha256": "666ba021b9f9f2c8092e497e683eaa7cf178ab8084c14d72348827d41438b5d8",
+      "scope": "read-only main/public source"
+    },
+    {
+      "name": "CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd",
+      "scope": "read-only main/public source"
+    },
+    {
+      "name": "ICvDLLUserInterface.h",
+      "bytes": 21501,
+      "sha256": "408deadf65c2dcc93b01b6b8f2f3cbf295d2145da46aaf9269c641a611856c58",
+      "scope": "read-only main/public source"
+    },
+    {
+      "name": "CvEnums.h",
+      "bytes": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239",
+      "scope": "read-only main/public source"
+    }
+  ],
+  "private_area_fingerprints": [
+    {
+      "area": "C4g-all-controls",
+      "artifact_count": 317,
+      "artifact_bytes": 109961,
+      "evidence_set_sha256": "2167599128a4e502b985c6d1f5b16a9e6660e58c03450d9eb9a73dcad211e636",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-all-providers",
+      "artifact_count": 738,
+      "artifact_bytes": 444706,
+      "evidence_set_sha256": "e6c2388337737879d3e284d9d4c94279da699991fa08fa2db957431300ac032a",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-artinfo",
+      "artifact_count": 11,
+      "artifact_bytes": 31514,
+      "evidence_set_sha256": "73752d416f44395a0e925b65cb4f82eacefcd31db237065f906c0c1c3ea11834",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-binding",
+      "artifact_count": 14,
+      "artifact_bytes": 9333,
+      "evidence_set_sha256": "23832f42e540d310129b56b20b94a135fabf7f780f3402e43f97bda41eecd334",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-closure",
+      "artifact_count": 157,
+      "artifact_bytes": 153141,
+      "evidence_set_sha256": "b36aa75e9af7c05f0188d6712b79ce2d5badb5dea5a28c6d9931fcc5561566bb",
+      "excluded_oversized_disassemblies": 2
+    },
+    {
+      "area": "C4g-control-bodies",
+      "artifact_count": 249,
+      "artifact_bytes": 164770,
+      "evidence_set_sha256": "f2af9fa13e58ea762615180cbc6a60473b86b31c34d7a2a349f76508c0948539",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-controls",
+      "artifact_count": 24,
+      "artifact_bytes": 7280,
+      "evidence_set_sha256": "1e29c14b8748cd837fb17d8ccfb34e8f537dfe4ba480d9b62185a6c5e4e3b81e",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-deeper",
+      "artifact_count": 159,
+      "artifact_bytes": 98802,
+      "evidence_set_sha256": "f12935035041beb7abebd63418b652ffd415b3c81e02db6700101034a3d53694",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-detail",
+      "artifact_count": 51,
+      "artifact_bytes": 93189,
+      "evidence_set_sha256": "51601ed35b2732d0a69c336ece621bfd2d0cae189e5fa55fad9a3f7c631ba2f7",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-event-delivery",
+      "artifact_count": 507,
+      "artifact_bytes": 178317,
+      "evidence_set_sha256": "a2c7172c2d5992058fc4c0be7a4913d5727b26318eb98cce45a3eaa438626b0c",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-event-invoke",
+      "artifact_count": 512,
+      "artifact_bytes": 208414,
+      "evidence_set_sha256": "3c9ee2c6e4d9c70e51d03c8511625e3d0c820ea859bef33112ba3165eafc2665",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-event-listeners",
+      "artifact_count": 512,
+      "artifact_bytes": 447770,
+      "evidence_set_sha256": "577b1a88fe6229bad88d2a0b09fb20b3d580a9b02a35c6daf456fd4b8a4dc717",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-event-methods",
+      "artifact_count": 768,
+      "artifact_bytes": 630136,
+      "evidence_set_sha256": "158c9017e4e3a2ca280e97c4ff54b8c30a82e70818a2befd9e421e1c82fd4184",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-event-payload",
+      "artifact_count": 262,
+      "artifact_bytes": 209606,
+      "evidence_set_sha256": "36b10fb2997bf23aeeb76654e8c224c32d856cf30984ef64143f0bafc8b7916b",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-event-stack",
+      "artifact_count": 252,
+      "artifact_bytes": 138566,
+      "evidence_set_sha256": "b97162b28c8420b8a6531f5be30d6fd8891365a37895f37271447cb4f3ea4d95",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-events",
+      "artifact_count": 302,
+      "artifact_bytes": 129584,
+      "evidence_set_sha256": "364342d50787b493091332d192266ef230fb19f9242947e81e6b4fe2118794fe",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-extra",
+      "artifact_count": 29,
+      "artifact_bytes": 31163,
+      "evidence_set_sha256": "8b16fb531840b205e1050aec99280a2323ef2a99f74bc131f9b8b1d67fa90d6f",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-final-priority",
+      "artifact_count": 10,
+      "artifact_bytes": 17209,
+      "evidence_set_sha256": "56bfabaac6819dea35699613f28d13ea796134f7787ba09f4fa7192b4b00194c",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-native",
+      "artifact_count": 256,
+      "artifact_bytes": 87383241,
+      "evidence_set_sha256": "f38d76f4ab2b5b099bd4496ba135e925dc70500d6bd94adb6604de9aff48760a",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-providers",
+      "artifact_count": 11,
+      "artifact_bytes": 8087,
+      "evidence_set_sha256": "a180ae493a418bb2e5bf7794734c3e68a1d900d7421eba643d736cee03a450f1",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-registry",
+      "artifact_count": 30,
+      "artifact_bytes": 130011,
+      "evidence_set_sha256": "95d97e84a2a4f6a8091b68da71bf6ab465566bb3ce2c7cbc1c7dfe5c66d0730f",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-remaining",
+      "artifact_count": 59,
+      "artifact_bytes": 48353,
+      "evidence_set_sha256": "3de8b7f23ac400e7f336dd3f4c70c394e87a6bbdc86ad113ff0ed116a315bd8b",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-types",
+      "artifact_count": 31,
+      "artifact_bytes": 21057,
+      "evidence_set_sha256": "5a8f5ec2bb85db097999eabbc8673f7a11ae0a9b2d78770c7171990a8ca1504f",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-ui-consumers",
+      "artifact_count": 17,
+      "artifact_bytes": 20020,
+      "evidence_set_sha256": "1ce932eefab94b7ebd3d231972d8ac51fd9ae80b85bb806f8070f4963baf562a",
+      "excluded_oversized_disassemblies": 0
+    },
+    {
+      "area": "C4g-ui-service",
+      "artifact_count": 161,
+      "artifact_bytes": 103260,
+      "evidence_set_sha256": "6f1f4f92c4f199a4d789fe57575e02493b9ed09b8cbe4c422e3630114ef82530",
+      "excluded_oversized_disassemblies": 0
+    }
+  ],
+  "native_registrars": [
+    {
+      "area": "UI",
+      "decoded_closures": 207,
+      "mapped": 207,
+      "missing_count": 0
+    },
+    {
+      "area": "OptionsManager",
+      "decoded_closures": 194,
+      "mapped": 194,
+      "missing_count": 0
+    },
+    {
+      "area": "PreGame",
+      "decoded_closures": 104,
+      "mapped": 104,
+      "missing_count": 0
+    },
+    {
+      "area": "Network",
+      "decoded_closures": 79,
+      "mapped": 79,
+      "missing_count": 0
+    },
+    {
+      "area": "Modding",
+      "decoded_closures": 63,
+      "mapped": 63,
+      "missing_count": 0
+    },
+    {
+      "area": "Locale",
+      "decoded_closures": 32,
+      "mapped": 32,
+      "missing_count": 0
+    },
+    {
+      "area": "Matchmaking",
+      "decoded_closures": 29,
+      "mapped": 29,
+      "missing_count": 0
+    },
+    {
+      "area": "Steam",
+      "decoded_closures": 13,
+      "mapped": 13,
+      "missing_count": 0
+    },
+    {
+      "area": "Events-graphics",
+      "decoded_closures": 25,
+      "mapped": 25,
+      "missing_count": 0
+    },
+    {
+      "area": "Events-game",
+      "decoded_closures": 186,
+      "mapped": 186,
+      "missing_count": 0
+    },
+    {
+      "area": "Events-app",
+      "decoded_closures": 46,
+      "mapped": 46,
+      "missing_count": 0
+    },
+    {
+      "area": "Path",
+      "decoded_closures": 11,
+      "mapped": 11,
+      "missing_count": 0
+    },
+    {
+      "area": "Environment",
+      "decoded_closures": 15,
+      "mapped": 15,
+      "missing_count": 0
+    },
+    {
+      "area": "ContentManager",
+      "decoded_closures": 6,
+      "mapped": 6,
+      "missing_count": 0
+    },
+    {
+      "area": "MemTracker",
+      "decoded_closures": 6,
+      "mapped": 6,
+      "missing_count": 0
+    },
+    {
+      "area": "Profiler",
+      "decoded_closures": 5,
+      "mapped": 5,
+      "missing_count": 0
+    },
+    {
+      "area": "Automation",
+      "decoded_closures": 6,
+      "mapped": 6,
+      "missing_count": 0
+    },
+    {
+      "area": "ContextInclude",
+      "decoded_closures": 2,
+      "mapped": 2,
+      "missing_count": 0
+    }
+  ],
+  "gates": {
+    "ghidra_admissions": 39,
+    "waits": 0,
+    "minimum_free_commit_mib": 17808.72265625,
+    "minimum_free_disk_gib": 39.7,
+    "MAXMEM": "3G",
+    "large_public_write_checks": [
+      {
+        "utc": "2026-10-11T10:20:47.1049294Z",
+        "purpose": "surface JSON parts",
+        "free_disk_gib": 39.8,
+        "threshold": 10,
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T10:51:19.2963986Z",
+        "free_disk_gib": 39.7,
+        "threshold": 10,
+        "purpose": "final public surface generation",
+        "admitted": true
+      },
+      {
+        "utc": "2026-10-11T10:59:35.2519908Z",
+        "free_disk_gib": 39.7,
+        "threshold": 10,
+        "purpose": "final audited public generation",
+        "admitted": true
+      }
+    ]
+  },
+  "limits": [
+    "Fingerprints are evidence identity, not proof of native behavior.",
+    "Private project/cache/native coordinates and decompiled text are excluded from this public receipt.",
+    "Raw nearby-string discovery candidates are not accepted method names.",
+    "No game/engine/target binary execution, downloads, live memory or CEG work."
+  ]
+}

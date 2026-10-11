@@ -1,3 +1,15 @@
+# C4g
+
+**STATUS: DONE for ANALYST contract deliverables under decision 14a**, local branch `codex/C4g`, launch main `1e40793`. The IMPLEMENTER C4h receives `client/spec` only. This status does not claim HUD implementation or native conformance.
+
+The complete enumerated native UI areas contain **1,458 effective entries in 63 areas**: Control/Context methods, UI and service namespaces, 256 Events objects with operations, globals, returned userdata/iterators and dynamic protocols. ArtInfo and its framework registration signal are included as injected data. The manifest crosses **50,746 calls in 435 source identities**: **23,348 exact native + 10,118 Lua-defined + 5,630 public core/mod-defined = 39,096 resolved**, **3,984 native candidates**, **7,666 UNKNOWN with proposals**. Shadowed/reused instance names remain candidates. All 58 earlier UNKNOWN control spellings and both PARTIAL replay spellings have bounded rule links.
+
+Nine new families supply **144 qualified rules, 11 UNKNOWN rules and 433 vectors**. Default validator **65 families / 1765 vectors**, self-test **65 synthetic sets / 58 rejection cases**, 3D **303** and SV **1068** PASS; these are schema/reference checks, not UI execution. All 82 prior vector files remain unchanged. Manifest/source/rule integrity checks are recorded in [c4g-verification.json](../client/spec/c4g-verification.json).
+
+The [C4h handoff](../client/spec/c4h-handoff.md) covers the addin gate, TopPanel, NotificationPanel, Unit userdata portraits, ToolTips/VPUI, sizing/text/replay, Locale, MiniMap/C6 world conversion, PreGame/session, yields and PlotHelp, followed by every remaining native area. Named CL dependencies cover real core/selection, unit-combat enumeration, slot state, R12 tuples, options, localization/date, database/mod/art data, world, files, application, input, Steam and audio. Target **125/125 full lifecycles and 22/22 actual addin executions** is conditional on those providers/source winners and a fresh generation; **C4f remains the last measurement, 77/125 and 0/22**. A6/Astra remain blocked pending the owner's non-admin Steam restart.
+
+Static analysis used the copied own Ghidra project, MAXMEM=3G and 39 admitted memory/disk gates, **zero waits**. No original executable/engine, client or host was run; no downloads, live memory, CEG, protected-input changes, push or merge. No monitor was started. Private artifacts stay ignored under own analysis; public files contain no native coordinates or decompiled code. The required main-checkout pipeline status is the sole external write. [Provenance](../client/spec/c4g-provenance.md), [remaining clauses](../client/spec/c4g-unresolved.md), [native contract](../client/spec/c4g-contract.md).
+
 # C6f
 
 **STATUS: DONE for bounded IMPLEMENTER deliverables under decision 14a**, local branch `codex/C6f`.
