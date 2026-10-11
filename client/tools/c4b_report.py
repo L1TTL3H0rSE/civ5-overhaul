@@ -75,19 +75,30 @@ def observe(directory):
                 elif row['stage'] == 'core return':
                     native_returns += 1
     unknown = [r for r in calls if r.get('diagnostic')]
+    callbacks = [r for r in calls if r.get('api') == 'Lua.callback']
+    draws = [r for r in get('draw-ownership', []) if r['included']]
+    if frames:
+        assert all(r.get('draw_status') in ('DRAWN', 'FAILED', 'SKIPPED after geometry failure') for r in draws), 'missing draw outcome'
     return dict(directory=str(directory.relative_to(REPO)), core=get('core', {}),
         contexts=dict(attempted=len(ledger), complete=sum(r['complete'] for r in ledger),
                       in_game_attempted=len(in_game), in_game_complete=sum(r['complete'] for r in in_game),
                       support_attempted=len(ledger)-len(in_game),
                       chunk_completed=sum(r['chunk_completed'] for r in ledger), ledger=ledger),
-        chunks=dict(total=len(chunks), completed=sum(r.get('completed', False) for r in chunks)),
+        chunks=dict(total=len(chunks), completed=sum(r.get('completed', False) for r in chunks),
+            paired=sum(not r.get('include') for r in chunks),
+            paired_completed=sum(r.get('completed', False) and not r.get('include') for r in chunks),
+            includes=sum(bool(r.get('include')) for r in chunks),
+            includes_completed=sum(r.get('completed', False) and bool(r.get('include')) for r in chunks)),
+        callbacks=dict(total=len(callbacks), completed=sum(r.get('completed', False) for r in callbacks),
+            event_deliveries=[r for r in callbacks if r.get('event')]),
         calls=len(calls), unsupported_calls=len(unknown),
         frontier=[{k:r[k] for k in ('api', 'context', 'source', 'line', 'diagnostic') if k in r} for r in unknown],
         core_calls=dict(entries=sum(native.values()), returns=native_returns, functions=dict(native), last_entry=last_native),
         diagnostics=dict(total=len(missing), labels=dict(Counter(r['api'] for r in missing))),
         events=get('events', []), frames=frames, frame_intervals=intervals,
         frame_stability=('STABLE' if stable else 'DIFFERENT') if len(frames) == 3 else 'NOT RUN',
-        visible_hud_controls=[{k:r[k] for k in ('context', 'id', 'type', 'ordinal')}
+        draw_statuses=dict(Counter(r['draw_status'] for r in draws)),
+        visible_hud_controls=[{k:r[k] for k in ('context', 'id', 'type', 'ordinal', 'draw_status', 'draw_error') if k in r}
                               for r in get('draw-ownership', []) if r['included']],
         commands=read(directory / 'commands.json', []), m1=read(directory / 'm1.json', {}))
 
@@ -113,6 +124,9 @@ def main():
     assert final['m1']['executable']['sha256'] == executable['sha256']
     assert c4.get('executable_sha256') == executable['sha256'], 'C4 outcomes must match the reported executable'
     assert final['m1']['vectors']['PASS'] == 707 and final['m1']['vectors']['FAIL'] == 0
+    if repeat:
+        assert repeat['m1']['executable']['sha256'] == executable['sha256'], 'repeat must use the same executable'
+        assert repeat['m1']['vectors']['PASS'] == 707 and repeat['m1']['vectors']['FAIL'] == 0
     gates = [json.loads(line) for line in (OUT / 'memory-gates.jsonl').read_text().splitlines()]
     admitted = [r for r in gates if not r['wait_seconds']]
     waits = [r for r in gates if r['wait_seconds']]
@@ -129,6 +143,8 @@ def main():
         shutil.copy2(directory / target.name, target)
         previews.append(identity(target))
     artifacts = {str(p.relative_to(REPO)): identity(p) for p in directory.iterdir() if p.is_file()}
+    if args.repeat:
+        artifacts.update({str(p.relative_to(REPO)): identity(p) for p in args.repeat.resolve().iterdir() if p.is_file()})
     artifacts['client/out/m2-c4-vectors.json'] = identity(OUT / 'm2-c4-vectors.json')
     results = dict(execution='PARTIAL' if final['contexts']['attempted'] else 'NOT RUN',
         repeatability=dict(frames=final['frame_stability'], repeated_load='NOT RUN' if not repeat else 'MEASURED',
@@ -143,7 +159,7 @@ def main():
     report = dict(schema='C4b-M2-implementation-1', status='PARTIAL', recorded_utc=datetime.now(timezone.utc).isoformat(),
         branch='codex/C4b', stop_commit_preserved='430a84c', decision59='private CL2 Lua bundle; explicit --lua-dir; default unchanged',
         results=results, final=final, repeat=None if not repeat else {k:repeat[k] for k in
-            ('directory', 'core', 'chunks', 'calls', 'unsupported_calls', 'diagnostics', 'frames', 'frame_stability', 'commands')},
+            ('directory', 'core', 'chunks', 'callbacks', 'calls', 'unsupported_calls', 'diagnostics', 'frames', 'frame_stability', 'commands')},
         vectors={k:c4[k] for k in ('PASS', 'FAIL', 'NOT RUN', 'families', 'executable_sha256', 'inputs')},
         vector_outcomes=[dict(id=r['id'], status=r['status'], errors=r['errors']) for r in c4['vectors']],
         executable=executable, build=build, deployment=read(directory / 'm2-deployment.json', []),
