@@ -1,7 +1,7 @@
 # S1c contract questions and preserved limits
 
-No new genuine contract gap has been established yet. Implementation errors
-and pending execution are not native-behavior discoveries. This file will
+No new genuine contract gap was established by this implementation. The retained
+implementation failures are not native-behavior discoveries. This file will
 identify any reproducible disagreement by rule/vector before proposing a
 profile change; no shared expectation will be modified in this task.
 

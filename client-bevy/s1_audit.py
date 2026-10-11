@@ -115,13 +115,14 @@ def audit(base, cell):
     assert render['submitted_vertices'] == n*n*918 + trees*9 + units*863
     assert render['unsupported_bins'] == 0 and render['direct_draws'] == 7
     assert render['pipelines_waiting'] == 0
+    assert {view['main_format'] for view in render['view_textures']} == {'Rgba8Unorm'}
     diagnostics = {d['path']: d['value'] for d in data['diagnostics']}
     gpu_triangles = diagnostics.get('render/main_opaque_pass_3d/clipper_invocations')
     if backend == 'vulkan' or gpu_triangles is not None:
         assert gpu_triangles == triangles, 'GPU primitive statistics differ from logical scene'
     for group in render['opaque_bins']:
         assert group['pipeline_ready'] and group['samples'] == 1
-        assert 'Rgba8Unorm' in group['targets'] and 'blend: None' in group['targets']
+        assert 'format: Rgba8Unorm,' in group['targets'] and 'blend: None' in group['targets']
         assert 'GreaterEqual' in group['depth'] and 'depth_write_enabled: Some(true)' in group['depth']
         double = any(k in group['kinds'] for k in ('warrior', 'forest'))
         assert ('cull_mode: None' if double else 'cull_mode: Some(Back)') in group['primitive']

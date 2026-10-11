@@ -1,10 +1,10 @@
 # S1c Bevy S1-3D-v1
 
-Steps 1–3 pass: **303/303 actual vectors**, scene audit and prescribed captures,
-plus unchanged BV1 behavior within its original known limits. The formal
-3 cold / 5 no-op / 5 incremental build series is pending. S1d owns the paired
-performance campaign; all smoke times here are **NOT VALID — interference**.
-No stack recommendation or full-map compatibility claim follows.
+**S1c DONE for authorized implementation and deterministic accounting.**
+303/303 actual vectors, scene audit/captures and the 3 cold / 5 no-op /
+5 incremental build procedure pass. Original BV1 behavior is preserved within
+its known limits. S1d owns the paired campaign: all smoke/build timing here is
+**NOT VALID — interference**. Stack verdict: **NO DECISION**; no full-map claim.
 
 The frozen analyst commit is `c6afea28ee8a86a26c857d3f87449d87f7fbbf91`, launch
 `ce74fdd3809e373035731e5686d719703670c3b2`, branch `codex/S1c`.
@@ -39,14 +39,18 @@ Use a fresh suffix to retain failed attempts. Scene smokes stop after readiness
 and lossless readback; `heavy-advance-smoke` advances integer simulation frames
 and all 50 independently phased palettes. This is not a throughput campaign.
 The build series requires three previously absent owned target directories;
-it preserves each EXE/hash/log, then removes only its verified disposable
-cold-1/cold-2 directory. No shared cache is cleared. Incremental tests touch
+it preserves cold-1/cold-2 EXEs and every build hash/log, then removes only those
+verified disposable directories. The final successful cold directory retains
+the last incremental EXE. This run retained failed cold-3 and completed fresh
+cold-3-r2. No shared cache is cleared. Incremental tests touch
 only the scene module timestamp and restore it.
 
 ## Executed acceptance
 
 Both small/heavy pass at physical 3834×2120 and 1920×1080. Win32 client rectangles
 independently confirm these sizes, despite the current desktop being 1920×1080.
+Live system DPI is 144 (150%); the scene explicitly overrides its scale factor
+to 1.0, so these are physical client/target pixels, not logical dimensions.
 P2 small frames 0/90/180 and heavy frame 0 were inspected: complete patch,
 relief, forests and Warrior. Frame changes are confined to the Warrior region.
 All 42/1368 forests and 1/50 units are present in the semantic audit and engine
@@ -106,6 +110,42 @@ not redistributable game assets. Module telemetry additionally observed the
 owner's 303,576-byte OBS graphics-hook64.dll in Vulkan; it is not our dependency.
 Neither that hook nor any concurrent process was stopped.
 
+Release uses `debug=false`, `strip="debuginfo"` and ordinary optimized Cargo
+defaults. `lto` is unset; no cross-crate LTO or fast-math is requested. Separate debug-symbol files are zero
+bytes. The EXE still contains 54,094,186 bytes of COFF symbols/name strings;
+these remain included in deployable EXE size, not deducted as external symbols.
+Different successful links carry different PE timestamps; their raw hashes
+remain recorded individually.
+
+### Build measurements
+
+All times are seconds and **NOT VALID — interference** for ranking. Three
+successful builds began in separate empty owned directories with source and
+packages present. OS caches were not cleared. Cargo timing includes codegen,
+build-script/link work and link-gate overhead; pre-Cargo hashing/gate/setup is
+outside the timer. All 13 source snapshots and lock hashes match.
+
+| Procedure | Median, s | Min–max, s |
+|---|---:|---:|
+| Cold artifact (3) | 1080.719 | 1059.520–1088.264 |
+| Warm no-op (5) | 0.941 | 0.887–2.997 |
+| Timestamp incremental (5) | 39.278 | 36.011–40.584 |
+
+No-op logs compile nothing; each increment rebuilds only `civ5-client-bevy`.
+The scene module timestamp was restored. The first third-cold attempt failed
+after 1210.474 s on a full C: drive; its log/result remain and it is excluded
+from successful-build statistics. Automatic review rejected deletion of old
+own objects (`blocked by policy`). Recovery compressed only 1,209 inactive
+own `.rlib`/`.rmeta` files with NTFS: every hash remained unchanged, no file
+was deleted, and EXE/DLL/directory flags were unchanged. Compact logs establish
+1,520,575,345 saved bytes; larger free-space recovery includes other activity.
+The fresh retry target is uncompressed.
+
+Final formal EXE: `out/s1/build-measurement/cold-3-r2/release/civ5-s1.exe`,
+SHA256 `315a22622d14fcb847c362f6c129165194a56e81c0bfc6dc74820b82bd3d8bfa`.
+Fetch commands took 43.645 s and 1.610 s, including cache hits; earlier toolchain
+setup time was not recorded. Cached archives total 42,207,365 bytes.
+
 Resolved Windows build packages: 301 including this crate (BV1 299). Locked
 packages: 419 including this crate; 300 fetched archives match lock checksums.
 The bounded package update preserved every previous version/checksum and added:
@@ -115,6 +155,41 @@ The bounded package update preserved every previous version/checksum and added:
 
 Full transitive feature deltas, file-by-file nonblank line counts, artifact
 hashes and raw-log references are in [the evidence](../stand/evidence/s1c-bevy-scene.json).
+The following counts include comments and exclude blank lines:
+
+| New source area | Lines |
+|---|---:|
+| Import/container | 706 |
+| Mesh/skeleton/CPU animation | 538 |
+| Terrain and placements | 597 |
+| Material/shaders | 51 |
+| Renderer/platform | 1,147 |
+| Diagnostics/vector/build tools | 973 |
+| **New total** | **4,012** |
+
+New native/shader code is 3,339 lines; new Python tooling is 673. Reused BV1
+native/build modules add 809 lines and reused Python modules add 330, with zero
+modified lines in those modules: **5,151 whole-module own lines** in total.
+The 812-line scene module includes material, skin-palette, window/render and
+diagnostic integration; facility rows above overlap that module and are not
+separately additive. Cargo.toml adds nine nonblank configuration lines.
+Generated text in the final target is five files, 420 bytes / 18 nonblank lines,
+including our one-line 71-byte resource script. Unmaterialized macro expansion
+and runtime shader translation volume is NOT AVAILABLE, not zero. Source
+packages and OS/GPU drivers remain in the dependency inventory.
+
+The primary Vulkan smoke observed 82 modules: the EXE, 70 Windows modules,
+nine NVIDIA driver/optional modules, the 1,730,096-byte Vulkan loader and one
+303,576-byte OBS hook. Application DLL packaging is zero bytes; Vulkan/driver
+components are installed prerequisites with observed file sizes listed
+separately. D3D12 observed 73 modules. Not every observed vendor component is
+a required application redistributable; file sizes are not resident memory.
+
+Memory gates after reboot: 413 checks, zero waits, minimum 18,173.516 MiB free
+commit. The prior launch recorded 19 requested 60-second waits; the last
+completion is unverified. Resume elapsed wall time is recorded in evidence,
+including compilation/recovery; pre-reboot engineering hours are not recorded.
+
 Forced morph/tangent features of the PBR dependency are recorded but unexercised.
 Official crate URLs/checksums were declared in owner status before fetch/use.
 The existing verified official Rustfmt component was reused; no Rust download
@@ -124,7 +199,9 @@ in `1354903`; interrupted pre-reboot native work remains NOT RUN.
 Initial API/BC3-extent/pipeline-readiness/PNG-adapter failures are retained.
 Eight Python checks and native boundary/projection/axis self-checks pass.
 The final combined implementation/Ponytail review is self-review, not independent.
-Formal cold/warm/incremental results will be added after the owned build series.
+The final formal EXE independently passes all 303 vectors and heavy P2 from
+its new directory without a project Lua DLL. Every native result hash and the
+heavy PNG match the audited run; only the PE timestamp differs between EXEs.
 
 [All eight native UNKNOWN areas](S1-OPEN-QUESTIONS.md) remain. First correct
 Present and GPU-fence startup, presentation blocking/actual queue depth and

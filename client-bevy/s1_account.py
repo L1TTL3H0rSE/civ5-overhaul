@@ -46,6 +46,40 @@ def accounting():
                   feature_delta=json.loads((OUT/'feature-delta.json').read_text()) if (OUT/'feature-delta.json').exists() else None,
                   archives=archives, archive_bytes=sum(p['bytes'] for p in archives),
                   timing_campaign='NOT RUN: separate paired task S1d')
+    native = sum(n for files in counts.values() for name,n in files.items() if Path(name).suffix in ('.rs','.wesl'))
+    reused = result['reused_files']
+    result['whole_target_lines'] = dict(new_native_and_shader=native, new_tools=result['new_source_total']-native,
+                                      reused_native_and_build=reused['src/assets.rs']+reused['build.rs'],
+                                      reused_tools=reused['build.py']+reused['measure.py'],
+                                      total=result['new_source_total']+sum(reused.values()))
+    result['reused_changes'] = subprocess.check_output(['git','diff',pin['launch_commit'],'--numstat','--',
+                                                        *['client-bevy/'+name for name in reused]],cwd=ROOT,text=True)
+    assert not result['reused_changes'], 'Reused BV1 modules changed; account for their diff explicitly'
+    measurement = OUT/'build-measurement.json'
+    series = json.loads(measurement.read_text(encoding='utf-8')) if measurement.exists() else None
+    target = Path(series['runs'][-1]['environment']['CARGO_TARGET_DIR']) if series else HERE/'target'
+    assert target.resolve().is_relative_to(HERE.resolve())
+    if not (target/'release/civ5-s1.exe').exists():
+        target = HERE/'target'
+    generated = []
+    for path in sorted((target/'release/build').glob('*/out/**/*')):
+        if path.is_file() and path.suffix in ('.rs','.wesl','.wgsl','.h','.c','.cpp','.rc'):
+            generated.append(dict(path=str(path.relative_to(ROOT)), bytes=path.stat().st_size, sha256=sha(path),
+                                  nonblank_lines=sum(bool(line.strip()) for line in path.read_text(encoding='utf-8').splitlines()),
+                                  owner='our resource build' if path.name=='manifest.rc' else 'dependency build output'))
+    result['generated_source_artifacts'] = dict(files=generated, bytes=sum(p['bytes'] for p in generated),
+                                               nonblank_lines=sum(p['nonblank_lines'] for p in generated),
+                                               scope='Materialized source files under build-script out directories, including generated/copied dependency text. Macro expansions and runtime shader translations are not materialized/countable here; not included in own lines.')
+    if series:
+        units = {}
+        for row in series['runs']:
+            label = row['label']
+            units[label] = [line.strip().removeprefix('Compiling ') for line in (OUT/f'{label}.log').read_text(encoding='utf-8').splitlines() if line.strip().startswith('Compiling ')]
+            if label.startswith('warm-'):
+                assert not units[label], 'A reported no-op rebuilt code'
+            if label.startswith('incremental-'):
+                assert len(units[label])==1 and units[label][0].startswith('civ5-client-bevy v0.1.0 '), 'Increment rebuilt an unexpected unit'
+        result['rebuilt_units_by_run'] = units
     save(OUT/'accounting.json',result)
     return result
 
