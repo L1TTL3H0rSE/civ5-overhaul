@@ -1,0 +1,3 @@
+# C4g addendum: hashed surface parts retain their bytes on Windows checkout.
+m2-ui-surface*.json text eol=lf
+c4g-*.json text eol=lf

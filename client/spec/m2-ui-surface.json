@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "task": "C4g",
+  "role": "ANALYST",
+  "launch_main": "1e40793",
+  "binary": {
+    "name": "CivilizationV_DX11.exe",
+    "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+  },
+  "scope": "M2 installed game plus owner nine-mod source profile; full enumerated native areas, including unreached registrations; dynamic protocols are represented by factories, not a finite invented name list",
+  "counts": {
+    "logical_entries": 1458,
+    "entries_by_area": {
+      "AlphaAnim": 5,
+      "AnimControl": 12,
+      "Automation": 6,
+      "BarControl": 3,
+      "ButtonControl": 10,
+      "ButtonControlBase": 10,
+      "CheckBoxControl": 6,
+      "ColorBoxButtonControl": 1,
+      "ColorBoxControl": 3,
+      "ContentManager": 6,
+      "ControlBase": 49,
+      "ControlHandle": 3,
+      "DB": 8,
+      "EditBoxControl": 12,
+      "Events": 256,
+      "FlipAnim": 1,
+      "GameDefines": 1,
+      "GameEvents": 1,
+      "GameInfo": 2,
+      "Globals": 99,
+      "GridButtonControl": 7,
+      "GridControl": 4,
+      "HttpRequest": 3,
+      "ImageControl": 10,
+      "LineControl": 4,
+      "Locale": 32,
+      "LuaContext": 16,
+      "LuaEvents": 1,
+      "Matchmaking": 29,
+      "MemTracker": 6,
+      "MeterControl": 4,
+      "Modding": 64,
+      "Network": 79,
+      "NetworkSocket": 5,
+      "OptionsManager": 193,
+      "Path": 11,
+      "PreGame": 104,
+      "Profiler": 5,
+      "ProfilerTimer": 2,
+      "PullDownControl": 9,
+      "RadioButtonControl": 1,
+      "ReplayMapControl": 2,
+      "SaveData": 5,
+      "ScrollAnim": 5,
+      "ScrollPanelControl": 10,
+      "SlideAnim": 2,
+      "SliderControl": 4,
+      "StackControl": 2,
+      "Steam": 13,
+      "TextButtonControl": 2,
+      "TextControl": 11,
+      "TextureBarControl": 5,
+      "ToolTipManager": 4,
+      "UI": 207,
+      "UIManager": 34,
+      "UserData": 5,
+      "WorldAnchorControl": 3,
+      "coroutine": 6,
+      "debug": 1,
+      "math": 29,
+      "os": 5,
+      "string": 13,
+      "table": 7
+    },
+    "typed_descriptor_rows": 318,
+    "events_distinct": 256,
+    "event_registration_rows": 257,
+    "event_operations_per_object": 7,
+    "event_call_metamethod": true,
+    "options_distinct": 193,
+    "options_registration_rows": 194,
+    "forwarded_runtime_members": 72,
+    "dynamic_protocol_slots": 6,
+    "returned_callable_protocols": 5,
+    "corpus_source_identities": 435,
+    "corpus_call_sites": 50746,
+    "resolution": {
+      "mod-defined": 5630,
+      "UNKNOWN": 7666,
+      "Lua-defined": 10118,
+      "native": 23348,
+      "native-candidates": 3984
+    },
+    "exact_native_entries_reached": 896,
+    "native_return_clauses_unknown": 9,
+    "exact_reached_return_clauses_unknown": 0,
+    "producer_qualification": {
+      "qualified no payload": 97,
+      "partially qualified": 13,
+      "qualified scalar tuple": 103,
+      "qualified bounded": 27,
+      "UNKNOWN": 3,
+      "qualified rejection": 13
+    }
+  },
+  "parts": {
+    "sources": {
+      "path": "m2-ui-surface-sources.json",
+      "sha256": "43b0a6777ddbcd8c79320fc8b6a376814b0ca4863a6a35987c25b2f951560101",
+      "bytes": 90975
+    },
+    "supplemental_witnesses": [
+      {
+        "path": "m2-ui-surface-witnesses-01.json",
+        "count": 622,
+        "sha256": "eea92fcbfe32ae4ee150b15d7ffeab49029cceb4aa407eed7a882fc6fd6e319f",
+        "bytes": 117157
+      }
+    ],
+    "native_entries": [
+      {
+        "path": "m2-ui-surface-native-01.json",
+        "count": 559,
+        "sha256": "8501bcbe836865585145a494f355da28f99a6c4609273941b58a66610e3bb5db",
+        "bytes": 899576
+      },
+      {
+        "path": "m2-ui-surface-native-02.json",
+        "count": 517,
+        "sha256": "18764d7258c87e7d67c60dd0c5e3a0dd27685229f3872872e209a79058b0b7e7",
+        "bytes": 898124
+      },
+      {
+        "path": "m2-ui-surface-native-03.json",
+        "count": 382,
+        "sha256": "82205b12670922dd8b8532abc9031578021cd1d2c6b94198d35a6b54d3711c93",
+        "bytes": 748189
+      }
+    ],
+    "corpus_call_sites": [
+      {
+        "path": "m2-ui-surface-calls-01.json",
+        "count": 2166,
+        "sha256": "87ca49fdb740813e1e2d5a890cfb4db7e5d62a6bebbd1af897666b898746ab92",
+        "bytes": 899999
+      },
+      {
+        "path": "m2-ui-surface-calls-02.json",
+        "count": 2340,
+        "sha256": "36d3869c56e9cc74fbdf4f7cc29a9656590cb0d955bbf2fe1d8fab4106828a09",
+        "bytes": 899992
+      },
+      {
+        "path": "m2-ui-surface-calls-03.json",
+        "count": 2322,
+        "sha256": "91a2f16a7098202bdedb8f1f3953c6a2c166a429ea2ceea4805f3a979d07ef59",
+        "bytes": 900016
+      },
+      {
+        "path": "m2-ui-surface-calls-04.json",
+        "count": 2226,
+        "sha256": "77c2374c53826cc276a1c2440d463a4bb99c4f71ada2c880e5ccbe6ee200d66b",
+        "bytes": 899922
+      },
+      {
+        "path": "m2-ui-surface-calls-05.json",
+        "count": 2269,
+        "sha256": "ac945efc9d68ad16e0125d68a31788d695ea4e82898f456491ac763f91651320",
+        "bytes": 899262
+      },
+      {
+        "path": "m2-ui-surface-calls-06.json",
+        "count": 2292,
+        "sha256": "944b1d9f5e26c0e16fbccfa24a086cd9c5e22af48e204aeafe9d2412a22fe61d",
+        "bytes": 899695
+      },
+      {
+        "path": "m2-ui-surface-calls-07.json",
+        "count": 2281,
+        "sha256": "294437907d17ffa5a46434676890b6a3534ba820d063471c01689156726e53b1",
+        "bytes": 899887
+      },
+      {
+        "path": "m2-ui-surface-calls-08.json",
+        "count": 2059,
+        "sha256": "cc71342b09d9ca06a6259b121aaa06d55c02c40ccb4f75045c86af8a872487d0",
+        "bytes": 900009
+      },
+      {
+        "path": "m2-ui-surface-calls-09.json",
+        "count": 2256,
+        "sha256": "bce3ba15eecacfce9fbc0bbc0071789cc92d3ce26f36ef2549f5caebe66b1d5c",
+        "bytes": 900014
+      },
+      {
+        "path": "m2-ui-surface-calls-10.json",
+        "count": 2145,
+        "sha256": "2b19274614852e219a0091e0d7c3ed90ca38176742f8043d2b661b07c53fa0e4",
+        "bytes": 899972
+      },
+      {
+        "path": "m2-ui-surface-calls-11.json",
+        "count": 2308,
+        "sha256": "0537a867ad3c0bb3962ba41bf60fb411a2d3c24d872ff80e2e78b0666dac9ca9",
+        "bytes": 899781
+      },
+      {
+        "path": "m2-ui-surface-calls-12.json",
+        "count": 2199,
+        "sha256": "ca6b3c257c9aabbbf562938441b2c87f95229811bbef56a7506991cbd76ad141",
+        "bytes": 899739
+      },
+      {
+        "path": "m2-ui-surface-calls-13.json",
+        "count": 2183,
+        "sha256": "f15bc3a1f54f9c1629f7ff6bf29e3ad3e1d6dcb757b6472ea57e6b9e352ba4e3",
+        "bytes": 899746
+      },
+      {
+        "path": "m2-ui-surface-calls-14.json",
+        "count": 2030,
+        "sha256": "74568e1ef16ac70d612b22c43eeafb13982c0062105216d794a7b47674a6e3f1",
+        "bytes": 899807
+      },
+      {
+        "path": "m2-ui-surface-calls-15.json",
+        "count": 2364,
+        "sha256": "aafd2c13c882b5a27e344060dac7cf0b2782c9a6d22f91d393d86d7a6e6dc481",
+        "bytes": 899941
+      },
+      {
+        "path": "m2-ui-surface-calls-16.json",
+        "count": 2286,
+        "sha256": "d7998909a89add9efe0738a2da7e26230cac7ade45fbaf1a6a640777180a8147",
+        "bytes": 899806
+      },
+      {
+        "path": "m2-ui-surface-calls-17.json",
+        "count": 2274,
+        "sha256": "eaf80cd2351efac1695c56780884d6b8baf0030518bd5aba7e838088d4b7343f",
+        "bytes": 900030
+      },
+      {
+        "path": "m2-ui-surface-calls-18.json",
+        "count": 2196,
+        "sha256": "715593e562725ebef857837208eac0beff6d1e9d159be296b437a6329f37d84e",
+        "bytes": 899716
+      },
+      {
+        "path": "m2-ui-surface-calls-19.json",
+        "count": 2153,
+        "sha256": "882b3fb4428b3502d5cb809212565f38e4b5fac0053c573fed21df38d06625a6",
+        "bytes": 899966
+      },
+      {
+        "path": "m2-ui-surface-calls-20.json",
+        "count": 2259,
+        "sha256": "81f832de816367f0fd6456b28d5ada380ec8d9f43601e3db9bd0cdf598e85d1b",
+        "bytes": 899616
+      },
+      {
+        "path": "m2-ui-surface-calls-21.json",
+        "count": 2295,
+        "sha256": "a184435af2b1d8622d907a21c6f14ede17920fa5af57ae289c9be85df7a733b5",
+        "bytes": 899969
+      },
+      {
+        "path": "m2-ui-surface-calls-22.json",
+        "count": 2240,
+        "sha256": "0268a945480fcc1a83b57a6a7947123ba978a9de79e07a4f106b86b0290b7ee1",
+        "bytes": 899759
+      },
+      {
+        "path": "m2-ui-surface-calls-23.json",
+        "count": 1603,
+        "sha256": "0331a6c9fa6894c204a60aa8eee4acae4a44eef3da27c2127f87d6bc499150a5",
+        "bytes": 659696
+      }
+    ]
+  },
+  "lua_exposure_parents": {
+    "LuaContext": "ControlBase",
+    "SlideAnim": "AnimControl",
+    "AnimControl": "ControlBase",
+    "FlipAnim": "AnimControl",
+    "AlphaAnim": "AnimControl",
+    "ScrollAnim": "AnimControl",
+    "BarControl": "ControlBase",
+    "ButtonControl": "ButtonControlBase",
+    "ButtonControlBase": "ControlBase",
+    "CheckBoxControl": "ButtonControlBase",
+    "ColorBoxButtonControl": "ButtonControlBase",
+    "ColorBoxControl": "ControlBase",
+    "EditBoxControl": "ButtonControlBase",
+    "GridButtonControl": "ButtonControlBase",
+    "GridControl": "ControlBase",
+    "ImageControl": "ControlBase",
+    "LineControl": "ControlBase",
+    "MeterControl": "ControlBase",
+    "PullDownControl": "ButtonControlBase",
+    "RadioButtonControl": "CheckBoxControl",
+    "ReplayMapControl": "ControlBase",
+    "ScrollPanelControl": "ControlBase",
+    "SliderControl": "ButtonControlBase",
+    "StackControl": "ControlBase",
+    "TextButtonControl": "ButtonControlBase",
+    "TextControl": "ControlBase",
+    "TextureBarControl": "ControlBase",
+    "WorldAnchorControl": "ControlBase"
+  },
+  "injected_data": [
+    {
+      "id": "ArtInfo",
+      "kind": "shared injected data table",
+      "fields": [
+        "Units",
+        "UniqueUnits",
+        "UnitMembers",
+        "Wonders",
+        "Resources",
+        "Improvements"
+      ],
+      "rules": [
+        "C4-RENDERAPI-13",
+        "C4-RENDERAPI-14",
+        "C4-RENDERAPI-15",
+        "C4-RENDERAPI-16"
+      ],
+      "provenance": {
+        "kind": "BINARY",
+        "area": "UI-C4G-ARTINFO"
+      },
+      "provider": "CL-C4G-ART-DATA"
+    },
+    {
+      "id": "_ArtInfoListener",
+      "kind": "internal injected userdata",
+      "operations": [
+        "__gc"
+      ],
+      "rules": [
+        "C4-RENDERAPI-13"
+      ],
+      "provenance": {
+        "kind": "BINARY",
+        "area": "UI-C4G-ARTINFO"
+      }
+    }
+  ],
+  "duplicate_registrations": [
+    {
+      "area": "Events",
+      "name": "UnitHexHighlight",
+      "rows": 2
+    },
+    {
+      "area": "OptionsManager",
+      "name": "HasUserChangedResolution",
+      "rows": 2
+    }
+  ],
+  "semantics": {
+    "call_site_count": "lexical occurrences, including unexecuted function bodies; exact native count excludes native-candidates and UNKNOWN receiver candidates",
+    "resolution": "native is a static entry link, not proof of successful execution; Lua-defined is a declaration/runtime witness, not proof of include winner",
+    "dead_code": "none inferred without a reachability proof",
+    "zero_results": "distinct from one nil, false, zero or empty table",
+    "argument_positions": "actual Lua stack; colon adds self; null exact count is not an asserted zero-argument signature",
+    "signature_limits": "positive direct conversions and checked adapter branches; per-entry UNKNOWN/partial clauses and proposal remain normative",
+    "events": "entry names count event objects; each object expands into seven named operations plus __call",
+    "dynamic": "GameInfo/GameDefines/LuaEvents/GameEvents/debug names supplied by their providers; not finite EXE name enumerations"
+  },
+  "documents": [
+    "c4g-contract.md",
+    "c4g-unresolved.md",
+    "c4g-provenance.md",
+    "c4h-handoff.md"
+  ]
+}
