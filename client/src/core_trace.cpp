@@ -1,0 +1,77 @@
+#include "m2.h"
+namespace c3 {
+static std::map<lua_CFunction, J> coreFunctions;
+static FILE *coreLog = NULL;
+static FILE *luaLog = NULL;
+void m2Trace(LuaHost &host, const std::string &stage, const J &value) {
+    if (!luaLog || !host.ui.vfs.profile["m2"].boolean()) return;
+    J row = J::object(); row["stage"] = stage; row["value"] = value;
+    std::string line = row.dump() + "\n";
+    require(fwrite(line.data(), 1, line.size(), luaLog) == line.size() && fflush(luaLog) == 0, "M2 live Lua trace write");
+}
+static void registeredFunctions(lua_State *L, int table, const std::string &path, std::set<const void *> &seen, int depth) {
+    if (depth > 4 || !lua_istable(L, table) || !seen.insert(lua_topointer(L, table)).second) return;
+    if (table < 0) table += lua_gettop(L) + 1;
+    lua_pushnil(L);
+    while (lua_next(L, table)) {
+        std::string key = lua_type(L, -2) == LUA_TSTRING ? lua_tostring(L, -2) : J(lua_tonumber(L, -2)).dump();
+        std::string name = path + "." + key;
+        if (lua_iscfunction(L, -1)) {
+            J &names = coreFunctions[lua_tocfunction(L, -1)];
+            if (names.type == J::Null) names = J::array();
+            names.add(name);
+        } else if (lua_istable(L, -1)) registeredFunctions(L, -1, name, seen, depth+1);
+        lua_pop(L, 1);
+    }
+}
+static void coreHook(lua_State *L, lua_Debug *where) {
+    int top = lua_gettop(L);
+    lua_getfield(L, LUA_REGISTRYINDEX, "C4b.core_trace_owner");
+    LuaHost *host = (LuaHost *)lua_touserdata(L, -1); lua_pop(L, 1);
+    if (!host || !coreLog || !lua_getinfo(L, "nf", where)) return;
+    lua_CFunction function = lua_tocfunction(L, -1); lua_pop(L, 1);
+    if (!function || !coreFunctions.count(function)) return;
+    try {
+        J row = J::object(); row["sequence"] = host->sequence++;
+        row["stage"] = where->event == LUA_HOOKCALL ? "core enter" : "core return";
+        row["registered_aliases"] = coreFunctions[function]; row["called_name"] = where->name ? where->name : "";
+        for (auto i = host->contexts.begin(); i != host->contexts.end(); ++i)
+            if (i->second.thread == L) row["context"] = i->first->instance;
+        lua_Debug caller;
+        for (int level = 1; lua_getstack(L, level, &caller); ++level)
+            if (lua_getinfo(L, "Sl", &caller) && caller.currentline > 0) {
+                row["source"] = caller.source ? caller.source : ""; row["line"] = caller.currentline; break;
+            }
+        if (where->event == LUA_HOOKCALL) {
+            row["arguments"] = J::array();
+            for (int i = 1; i <= top; ++i) {
+                J arg = J::object(); int type = lua_type(L, i); arg["type"] = lua_typename(L, type);
+                if (type == LUA_TNUMBER || type == LUA_TSTRING || type == LUA_TBOOLEAN || type == LUA_TNIL) arg["value"] = host->get(L, i);
+                row["arguments"].add(arg);
+            }
+        }
+        std::string line = row.dump() + "\n";
+        require(fwrite(line.data(), 1, line.size(), coreLog) == line.size() && fflush(coreLog) == 0, "core trace write");
+    } catch (const std::exception &e) { lua_settop(L, top); luaL_error(L, "%s", e.what()); }
+    lua_settop(L, top);
+}
+void traceCoreThread(lua_State *L) { if (coreLog) lua_sethook(L, coreHook, LUA_MASKCALL | LUA_MASKRET, 0); }
+void startCoreTrace(LuaHost &host) {
+    require(coreLog == NULL, "one core trace per process");
+    coreLog = fopen("client/out/m2-core-calls.jsonl", "wb"); require(coreLog != NULL, "open core trace");
+    luaLog = fopen("client/out/m2-execution.jsonl", "wb"); require(luaLog != NULL, "open Lua trace");
+    std::set<const void *> seen;
+    for (auto i = host.coreGlobals.begin(); i != host.coreGlobals.end(); ++i) {
+        lua_getglobal(host.state, i->c_str()); registeredFunctions(host.state, -1, *i, seen, 0); lua_pop(host.state, 1);
+    }
+    lua_pushlightuserdata(host.state, &host); lua_setfield(host.state, LUA_REGISTRYINDEX, "C4b.core_trace_owner");
+    traceCoreThread(host.state);
+}
+void stopCoreTrace(LuaHost &host) {
+    for (auto i = host.contexts.begin(); i != host.contexts.end(); ++i) lua_sethook(i->second.thread, NULL, 0, 0);
+    lua_sethook(host.state, NULL, 0, 0);
+    if (coreLog) { fclose(coreLog); coreLog = NULL; }
+    if (luaLog) { fclose(luaLog); luaLog = NULL; }
+    coreFunctions.clear();
+}
+}

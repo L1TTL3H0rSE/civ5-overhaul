@@ -1,5 +1,46 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C4b M2 checkpoint — PARTIAL
+
+The client now loads the real CL2 x64 core and the owner's verified T128 save
+copy in the same process, attaches the core to the Lua root before context
+creation, and renders three stable P2 frames at 3834x2120. The world is empty.
+**24/125 in-game contexts complete cleanly**, plus ToolTips separately.
+The visible frame remains partially initialized; it is not M2 acceptance.
+
+**M1: 707 PASS / 0 FAIL**, self-test PASS, three unchanged P2 frames
+`8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`.
+**C4: 68 PASS / 3 FAIL / 13 NOT RUN**. Numeric progress and transport fixtures
+are distinct from core producers and pixel conformance, which is NOT VERIFIED.
+
+After the existing private M1 profile is present, run these sequentially from
+the repository root. Use new checkpoint names on each invocation:
+
+```powershell
+python client/tools/c4b_profile.py
+python client/tools/c4b_check.py hud1
+python client/tools/run_c4_vectors.py
+python client/tools/c4b_check.py hud2 --no-build
+python client/tools/c4b_report.py client/out/m2-hud1 --repeat client/out/m2-hud2
+```
+
+The check driver explicitly builds with `--lua-dir client/out/core`, verifies
+that the deployed Lua DLL matches the CL2 bundle, sets the three required core
+environment variables, and checks M1 before loading a core. The ordinary
+`client/build.py` default is unchanged. Each core run gets fresh writable
+DB/text copies under `client/out/core/runs/`; the frozen EXE inputs and save
+remain unchanged. Compiler, linker, runtime shader and core loads use the
+6144 MB free-commit gate. Do not overlap a build and a running client.
+
+Diagnostics and source/parent/hash ledgers stay under ignored `client/out/`.
+The run exits 2 when retained UI diagnostics remain; C4 runner exits 1 for
+its three actual failures. Current own frames all hash to
+`f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6`.
+The first frontier is the absent scratch-deal push bridge (67 calls), followed
+by source-order, minimap, bootstrap/event and control-raster contracts. See
+[questions](spec/c4b-open-questions.md), [evidence](../stand/evidence/c4b-m2.json),
+[report](../host/REPORT.md) and ignored `host/work/astra/20261011-c4b/` previews.
+
 ## C3g provider checkpoint
 
 **DONE for the declared profile: 45/45 contexts; 707 PASS / 0 FAIL / 0 NOT RUN,

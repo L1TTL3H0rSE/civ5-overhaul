@@ -1,0 +1,80 @@
+#include "lua_host.h"
+namespace c3 {
+bool LuaHost::loadedProvider(const std::string &name) {
+    const char *names[] = {"Modding.GetActivatedModEntryPoints", "Modding.GetEvaluatedFilePath",
+        "UI.GetHeadSelectedUnit", "UI.GetSelectedUnitID", "UI.GetHeadSelectedCity", "UI.GetScratchDeal",
+        "UI.IsLoadedGame", "UI.GetCurrentGameState", "UI.GetInterfaceMode", "UI.IsCityScreenUp",
+        "UI.GetUnitPortraitIcon", "UI.GetUnitFlagIcon", "UI.RequestMinimapBroadcast", "UI.RebroadcastNotifications"};
+    for (int i = 0; i < sizeof(names)/sizeof(*names); ++i) if (name == names[i]) return true;
+    return false;
+}
+int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
+    if (!ui.vfs.profile["m2"].boolean() && !providerState.has("loaded_state")) return -1;
+    const J &state = providerState["loaded_state"];
+    int at = lua_istable(L, 1) ? 2 : 1;
+    if (name == "Modding.GetActivatedModEntryPoints") {
+        J args = J::array(); args.add(luaL_checkstring(L, 1));
+        J rows = modRows("SELECT e.* FROM ModEntryPoints e JOIN Mods m ON e.ModID=m.ModID AND e.Version=m.Version WHERE m.Activated=1 AND e.Type=?", args);
+        int id = (int)iterators.size(); iterators.push_back(rows); iteratorPositions.push_back(0);
+        closure(L, n, "ScenarioIterator." + J(id).dump()); return 1;
+    }
+    if (name == "Modding.GetEvaluatedFilePath") {
+        J args = J::array(); args.add(luaL_checkstring(L, 1)); args.add((int)luaL_checkinteger(L, 2)); args.add(luaL_checkstring(L, 3));
+        J rows = modRows("SELECT ModID,Version,Path,md5,EvaluatedPath FROM ModFiles WHERE ModID=? AND Version=? AND Path=?", args);
+        if (rows.a.empty()) return 0;
+        push(L, rows[0]); return 1;
+    }
+    if (name == "UI.GetHeadSelectedUnit" || name == "UI.GetSelectedUnitID" || name == "UI.GetHeadSelectedCity") {
+        std::string key = name == "UI.GetHeadSelectedCity" ? "selected_city" : "selected_unit";
+        require(state.has(key), "UNKNOWN selection provider state");
+        const J &selected = state[key];
+        if (name == "UI.GetSelectedUnitID") { push(L, selected.type == J::Null ? J(-1) : selected["id"]); return 1; }
+        require(selected.type == J::Null || (key == "selected_unit" && selected["delayed_death"].boolean()),
+                "UNKNOWN CL2 selected-object push bridge (non-null selection)");
+        lua_pushnil(L); return 1;
+    }
+    if (name == "UI.GetScratchDeal") {
+        if (state.has("scratch_deal") && state["scratch_deal"].type == J::Null) { lua_pushnil(L); return 1; }
+        throw std::runtime_error("UNKNOWN CL2 scratch-deal object push bridge; cold-menu nil is not loaded state");
+    }
+    if (name == "InStrategicView" || name == "GetGameViewRenderType" || name == "IsGameCoreBusy") {
+        if (lua_gettop(L) != 0) { ui.issue(name, "invalid arity; zero results", n); return 0; }
+        if (name == "IsGameCoreBusy") {
+            require(state.has("core_busy"), "UNKNOWN core busy provider/thread"); push(L, state["core_busy"]); return 1;
+        }
+        require(state.has("game_view_present"), "UNKNOWN game view provider");
+        int mode = 0;
+        if (state["game_view_present"].boolean()) {
+            require(state["render_mode"].type == J::Number, "UNKNOWN view render mode"); mode = (int)state["render_mode"].num();
+        }
+        push(L, name == "InStrategicView" ? J(mode == 2) : J(mode)); return 1;
+    }
+    const char *queries[] = {"UI.IsLoadedGame", "UI.GetCurrentGameState", "UI.GetInterfaceMode", "UI.IsCityScreenUp"};
+    const char *keys[] = {"loaded_game", "application_state", "interface_mode", "city_screen_up"};
+    for (int i = 0; i < 4; ++i) if (name == queries[i]) {
+        require(state.has(keys[i]), "UNKNOWN loaded-state field: " + std::string(keys[i]));
+        push(L, i == 1 && state[keys[i]].type == J::Null ? J(-1) : state[keys[i]]); return 1;
+    }
+    if (name == "UI.GetUnitPortraitIcon" || name == "UI.GetUnitFlagIcon") {
+        require(lua_type(L, at) == LUA_TNUMBER, "UNKNOWN unit icon userdata route");
+        require(lua_gettop(L) == at || (lua_type(L, at+1) == LUA_TNUMBER && lua_tonumber(L, at+1) < 0),
+                "UNKNOWN owner-specific unit icon override");
+        J row = dataRow("Units", get(L, at));
+        bool portrait = name == "UI.GetUnitPortraitIcon";
+        push(L, row.type == J::Null ? J(-1) : row[portrait ? "PortraitIndex" : "UnitFlagIconOffset"]);
+        push(L, row.type == J::Null ? J("") : row[portrait ? "IconAtlas" : "UnitFlagAtlas"]); return 2;
+    }
+    if (name == "GetStrategicViewOverlays" || name == "GetStrategicViewIconSettings") {
+        const char *overlays[] = {"NONE", "CULTURE", "PASSABLE_TERRAIN", "UNIT_CULTURE", "UNIT_TYPE", "UNIT_DOMAIN", "UNIT_COMBAT_TYPE", "TRADE_ROUTES", "RESOURCES"};
+        const char *icons[] = {"ALL", "NONE", "UNITS", "RESOURCES", "IMPROVEMENTS"};
+        bool overlay = name == "GetStrategicViewOverlays"; J list = J::array();
+        for (int i = 0; i < (overlay ? 9 : 5); ++i) list.add(std::string(overlay ? "TXT_KEY_SV_OVERLAY_" : "TXT_KEY_SV_ICONS_") + (overlay ? overlays[i] : icons[i]));
+        push(L, list); return 1;
+    }
+    if (name == "UI.RequestMinimapBroadcast")
+        throw std::runtime_error("UNKNOWN minimap resource/metadata provider; no texture handle created");
+    if (name == "UI.RebroadcastNotifications")
+        throw std::runtime_error("UNKNOWN CL2 notification rebroadcast/update callback transport");
+    return -1;
+}
+}

@@ -60,6 +60,7 @@ class LuaHost : public Hooks {
     J executed;
     J lastFailure;
     J providerState, effects;
+    std::set<std::string> coreGlobals;
     J pregame;
     std::vector<Database *> stores;
     std::vector<J> iterators;
@@ -80,6 +81,8 @@ class LuaHost : public Hooks {
     static bool pregameProvider(const std::string &name);
     static bool optionsProvider(const std::string &name);
     static bool environmentProvider(const std::string &name);
+    static bool loadedProvider(const std::string &name);
+    int loadedCall(lua_State *L, Node *node, const std::string &name);
     int environmentCall(lua_State *L, const std::string &name);
     static bool localeProvider(const std::string &name);
     int localeCall(lua_State *L, const std::string &name);

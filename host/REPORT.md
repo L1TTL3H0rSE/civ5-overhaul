@@ -152,6 +152,189 @@ Sources/reproduction: [README](../client/s1/README.md). Compact hashes/counts/co
 
 ---
 
+# C4b
+
+**STATUS: PARTIAL, resumed after the 11 October reboot.** The real x64 CL2
+core loads the verified owner save in this client process and attaches to its
+Lua root before context environments. The unchanged XML/Lua reaches a first
+partial P2 HUD over an empty world. **24/125 in-game contexts complete cleanly**;
+ToolTips is one separate clean support context. **C4 68 PASS / 3 FAIL /
+13 NOT RUN of 84; M1 707/707 kept**, self-test PASS, original P2 hash kept.
+This is implementer execution and self-review under 14a, not M2 acceptance.
+
+## Four independent results
+
+- Execution: PARTIAL. 126 total context attempts including ToolTips,
+  29/105 paired chunks and
+  192/393 includes complete.
+  16/17 invoked callbacks complete;
+  a caught failure with side effects is not clean initialization. There are
+  2276 client call records, 274 diagnostic-bearing calls
+  (including include propagation), and 895 diagnostics.
+- Repeatability: two fresh processes on this exact executable have the same
+  loaded state, full context ledger and all three frame hashes. Each triplet
+  is stable and separated by at least 500 ms. Actual intervals are
+  5.233, 5.240 s in the final run.
+- Conformance: **NOT VERIFIED**. Independent owner-away Astra M2 reference,
+  native T128/T129 phase, emission order, expected regions and translucent
+  world/HUD compositing remain absent. No pixel PASS, masking or tolerance change.
+- Coverage: nine explicit ID/version pairs, 1,339 frozen source identities,
+  24 unresolved different-byte import names and 47 missing declarations.
+  The 183-context specification is a conditional envelope, not the runtime
+  denominator. Two deferred roots retain companion identities; 22 addin
+  entrypoints are NOT RUN after the InGame include failure.
+
+## Slices and actual continuation
+
+| Slice | Implementation, rules and measured limit |
+|---|---|
+| 1 | C2-LOAD-25 and C4-LOAD: independent XML/Lua lookup; selected BaseGame/Expansion2 PC/Common and GameplaySkin roots; private explicit nine-mod activation, source hashes, alternatives and parent/creation ledger. Enabled is never substituted for Activated. Source winners needing registration order stay unresolved. |
+| 2 | Public CL2 open/load/attach/close in the client, one copied CL2 Lua DLL, root attachment before contexts. Windows DLL-search path normalized. Fresh writable core DB/text copies preserve the frozen EXE metadata. Real Game/Map/Players/Teams are retained; DB/GameInfo/GameDefines/UI/Options/Locale/Events stay client-owned. Missing object/callback bridges remain explicit. |
+| 3 | Eager resolved XML contexts, hidden children and actual shared VPUI context use the existing framework. ToolTips bootstraps separately; only two explicit DeferLoad roots delay execution. Ordered chunk/registration/error traces retain caught failures. Missing VPUI_loader bootstrap is NOT RUN because the public ABI does not connect InitLuaFramework to the client root. |
+| 4 | Bounded C4-LOAD/STATE/MINIMAP providers: private registry queries, no-selection arity, loaded/view/state predicates and numeric unit icon lookup. Real core queries observe T128/player0/map166x118. Unsupported scratch-deal, minimap, non-null selection and newly reached providers throw diagnostics; no blanket nil/zero success. |
+| 5 | Own zero-argument SequenceGameInitComplete then LoadScreenClose emissions; queue pump and scheduled update path instrumented. Only TechTree receives the first event and its include fails. No LoadScreenClose listener is delivered. Native notification production/transport, TopPanel/ribbon updates and initial EndTurn dirty handler are NOT RUN. Payload-vector delivery is a labelled post-producer fixture. |
+| 6 | Screen-owned HUD render pass at physical 3834x2120, C2 geometry/text/texture/clipping, bounded C4-PROGRESS arithmetic and C4-TEXTBUTTON setup. Three captures, control tree, ownership and per-draw outcomes retained. World/minimap terrain/WorldAnchor pixels excluded by declared ownership; world empty. Progress raster and one missing font style fail explicitly. |
+| 7 | Independent Python expectation comparison for all 84 C4 entries; exe receives inputs only. Actual PASS/FAIL/NOT RUN retained separately from unchanged 707 M1 vectors. All complete builds ran full M1/self-test/three-frame checks before core load. |
+| 8 | Evidence, source/call/error frontier, repeated-load check, own previews, README/HANDOFF/REPORT and owner status updated. Reviewed interrupted open-questions edit completed with observed questions. Native acceptance remains an analyst/owner-away dependency. |
+
+## Loaded state, events and visible controls
+
+Final core load: 15.870387 s; repeated load: 14.042884 s.
+Final private memory before/after load: 21,708,800 /
+203,735,040 bytes; working set after load:
+213,405,696 bytes. Repeat private after load:
+203,718,656 bytes. These are process samples,
+not peak memory. Both attach-before-context and close-success are true.
+Loaded state is T128, active player 0, map 166x118; no turn/order was issued.
+No-selection, application state and absent world view describe this own client,
+not proof of the original game's first-frame state.
+
+The native trace records 15 entries and 15 returns across
+10 registered bindings. The last is
+Game.IsNetworkMultiPlayer from InGame.lua:27. Engine callbacks still use the
+core's internal script state, as documented by CL2. The own lifecycle emissions
+are candidate sequencing, never a historical T128 replay.
+
+The final manifest has 38 included primitive/caption records:
+{'DRAWN': 35, 'FAILED': 3}. DRAWN means its draw branch completed; it is not a
+visibility, pixel-coverage or native-conformance claim. The frames show default
+and partially initialized XML controls, including overlapping TopPanel text.
+
+- `InGame/WorldView/MPTurnPanel`: `TurnTimeRoot` [DRAWN], `TurnTimeGridFrame` [DRAWN], `TimerCountDown` [DRAWN], `EndTurnTimerButton` [DRAWN], `EndTurnTimeMeter` [FAILED], `EndTurnTimeMeter_TurnEnded` [FAILED], `<unnamed Image>` [DRAWN].
+- `InGame/WorldView/MiniMapPanel`: `ImageBottom` [DRAWN], `StrategicViewButton` [DRAWN], `MapOptionsButton` [DRAWN], `MiniMapGrid` [DRAWN], `MiniMapImage` [DRAWN], `<unnamed Box>` [DRAWN].
+- `InGame/WorldView/ActionInfoPanel`: `EndTurnButton` [DRAWN], `EndTurnText` [DRAWN], `<unnamed Grid>` [DRAWN].
+- `InGame/WorldView/InfoCorner`: `<unnamed Image>` [DRAWN], `PDButton` [DRAWN].
+- `InGame/WorldView/DiploCorner`: `CornerAnchor_Espionage` [DRAWN], `<unnamed Box>` [DRAWN], `DiploButton` [DRAWN], `VassalButton` [DRAWN], `LeagueButton` [DRAWN].
+- `InGame/TopPanel`: `TopPanelBar` [DRAWN], `SciencePerTurn` [DRAWN], `CultureString` [DRAWN], `FaithString` [DRAWN], `GoldPerTurn` [DRAWN], `HappinessString` [DRAWN], `GoldenAgeString` [FAILED], `UnitSupplyString` [DRAWN], `<unnamed Label>` [DRAWN], `MenuButton` [DRAWN], `CivilopediaButton` [DRAWN], `InternationalTradeRoutes` [DRAWN], `LuxuryResources` [DRAWN], `TourismString` [DRAWN], `InstantYieldsIcon` [DRAWN].
+
+## C4 outcomes and next frontier
+
+| Family | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|
+| C4-CORE | 0 | 0 | 6 |
+| C4-EVENT | 10 | 1 | 2 |
+| C4-LOAD | 7 | 0 | 1 |
+| C4-MINIMAP | 3 | 1 | 4 |
+| C4-PROGRESS | 23 | 0 | 0 |
+| C4-STATE | 15 | 1 | 0 |
+| C4-TEXTBUTTON | 10 | 0 | 0 |
+
+The first runtime provider frontier is **UI.GetScratchDeal**, 67 failures,
+starting at EUI_core_library.lua:42 in CivilopediaScreen. C4-STATE-04 requires
+a real core-pushed Deal; the supplied five-function ABI has no bridge. The
+next reached gaps are minimap metadata/resource, DoAutoSize,
+Modding.GetActivatedMods and Network.GetSynchRandSeed. XML-only declaration
+files, Shared/UI eligibility, different-byte source order, invalid XML
+attribute recovery, instance templates and control raster remain contracted
+UNKNOWNs. Exact paths and questions are in
+[c4b-open-questions](../client/spec/c4b-open-questions.md).
+
+- `C4-CORE.null-city` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.null-unit` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.null-plot` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.null-deal` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.registered-owners` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-CORE.cl1-not-hud-proof` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-EVENT.init-body-waits` — FAIL: unchanged panel paired chunk failed: {"error":"include execution failed game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua","stage":"Lua top-level execution"}
+- `C4-EVENT.rebroadcast-marks` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-EVENT.consumer-before-request` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-LOAD.hidden-infoaddict` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.request-return` — FAIL: UNKNOWN minimap resource/metadata provider; no texture handle created
+- `C4-MINIMAP.consumer-size` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.payload-normal` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.payload-unsigned` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-MINIMAP.payload-padding` — NOT RUN: required core/source/native producer path not yet available to this probe
+- `C4-STATE.valid-unit` — FAIL: UNKNOWN CL2 selected-object push bridge (non-null selection)
+
+## Hashes, repeat commands and retained failures
+
+- client_exe: `34045100ca30a8ab465753e367a605b14ed198f2cd8e2360aac017265fd4dc90`
+- civ5core64: `476f285caadc6b744e7cc2f7d3c8893d2a463602eb849aea1bf8ca28baef64dd`
+- CvGameCore_Expansion2: `9f5c8e294cf8efce85912130b16f5321048ca44caf8ef7cd5446661bee0ec37f`
+- r1_lua: `f858aac3217d95aa3fb228059032a5eacea198ae32dbc9e5c5ee8365a073be00`
+- r1_lua_import_library: `251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf`
+- save: `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`
+- M1_P2: `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`
+- M2_P2: `f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6`
+
+Final run: `client\out\m2-resume11-verified`; repeat: `client\out\m2-resume11-verified-repeat`. Commands and exits
+are in their `commands.json`; raw traces, trees and source manifests are
+hashed in [evidence](../stand/evidence/c4b-m2.json). Own preview PNGs are under
+ignored `host/work/astra/20261011-c4b/`; no game data or images enter git.
+The README gives sequential reproduction commands. Runtime exit 2 records
+the retained UI diagnostics; C4 exit 1 records the three actual failures.
+
+The interrupted pre-reboot boundary step is **NOT RUN**. Resume started at
+`a93f91f`; the original stop commit `430a84c` remains. The resumed uncommitted
+questions were inspected before work and completed with actual observations.
+Retained failed checkpoints: DLL load error126 (path separators fixed);
+successful save load followed by localization hash mismatch (core-writable
+copies separated); one build stopped before link because my previous test
+process still held Lua DLL (process finished naturally, sequential retry);
+one diagnostic-manifest attempt erased draw outcomes (read-only traversal
+plus self-test and full regression rerun). None is relabelled PASS.
+The DB investigation found 1,222 gameplay and 14 localization application
+tables unchanged; only SQLite's sqlite_stat1 table differed. Private frozen
+copies were restored from verified read-only inputs and remain unchanged.
+
+Every completed M1 checkpoint below has 707 PASS / 0 FAIL, self-test exit0
+and the same three M1 baseline frame hashes. Three private M2 option stores
+and the explicit session registry also remain unchanged after both final runs.
+
+| Checkpoint | Commands and actual exits | Executable SHA256 |
+|---|---|---|
+| m2-resume11-boundary | build:0, m1:0, core:1 | c8e4e2cddb54549064c0f2d42f4152020bbe96c1c928dbaf5df0732511674b36 |
+| m2-resume11-final | build:0, m1:0, core:2 | 46d6fb15d636095e10e214efb4eb10d02d74a24c7cdf317c385971ce91eb6e08 |
+| m2-resume11-hud | build:0, m1:0, core:2 | b75ed9e3a8ea44b70d0d4eabe8108ff2d99defd200f730562cab4abcc60431a0 |
+| m2-resume11-observed | build:1 | NOT RUN: link not reached |
+| m2-resume11-path | build:0, m1:0, core:1 | d52c580ff23e11dd9bb55d9348ecd73ff730fa49e3d6db1d259945e8b47f2f96 |
+| m2-resume11-repeat | m1:0, core:2 | 46d6fb15d636095e10e214efb4eb10d02d74a24c7cdf317c385971ce91eb6e08 |
+| m2-resume11-verified | build:0, m1:0, core:2 | 34045100ca30a8ab465753e367a605b14ed198f2cd8e2360aac017265fd4dc90 |
+| m2-resume11-verified-repeat | m1:0, core:2 | 34045100ca30a8ab465753e367a605b14ed198f2cd8e2360aac017265fd4dc90 |
+
+Memory gate this launch: 251 checks,
+0 waits, minimum admitted 20830.324 MB,
+threshold 6144 MB. Historical log: 344 checks,
+40 waits of 60 s, nominal
+2400 s. Interrupted waits are not asserted
+to have completed. Log SHA256: `fca889e7941fd2eed5adb4d815ef51a72d5a6f92f6476bdc6343175971499450`.
+No process was killed. Launch/deadline UTC:
+2026-10-10T23:25:16+00:00 / 2026-10-11T04:25:16+00:00.
+
+**14a and hard constraints complied:** no host/work/analysis access, Firaxis
+binary inspection, original game, x86 engine, Computer Use, .env, downloads,
+protected input edits, fixture/pin/reference changes, host implementation
+edits, push or merge. Installed DATA was read through own loaders. Only own
+worktree implementation/reports, ignored outputs and the explicitly authorized
+main-worktree status path were written. Local commits only on codex/C4b.
+Final review is implementer/Ponytail self-review, not independent acceptance.
+
+Skipped/unavailable: native producer/object bridge, remaining source/raster
+contracts and owner-away Astra acceptance. Risk: this stable partial HUD is
+not a correct or complete playable HUD; blank world is intentional M2 scope.
+
+---
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.

@@ -10,6 +10,10 @@ bool flag(const std::string &value);
 Rect intersect(const Rect &a, const Rect &b);
 bool hit(const Rect &r, Vec point, const Rect &clip);
 Vec mousePoint(Vec physical, double scale);
+double progressPercent(double value);
+std::string progressDirection(const std::string &value, const std::string &previous);
+J progressExtents(const std::string &type, const std::string &direction, Vec size, double percent);
+std::string textButtonFont(const Xml &xml, const std::string &inherited, bool resolved);
 struct TextGlyph {
     const Glyph *glyph;
     const Font *font;
@@ -61,6 +65,10 @@ struct Node {
     Rect rect;
     Color color;
     Color palette[4];
+    Color buttonPalettes[4][4];
+    std::string progressDirection;
+    double percent, nextPercent;
+    bool percentAssigned, nextPercentAssigned;
     bool hidden, disabled, hoverOnly, hover, armed, defer, initialized, luaFailed, alive, popupActive, noClip,
         needsMouse, consume, consumeButton, consumeOver, consumeWheel, noStateChange, assigned;
     bool outsideX, outsideY;
@@ -114,6 +122,7 @@ class UI {
     J tooltipRefresh;
     Hooks *hooks;
     J missing;
+    J contextLoads;
     std::map<std::string, Color> colors;
     std::map<std::string, std::vector<Color>> palettes;
     std::map<std::string, Xml> styles;
@@ -127,6 +136,7 @@ class UI {
     Xml styled(const Xml &x, Node *owner) const;
     Node *create(const Xml &x, Node *parent = NULL, Node *owner = NULL, const std::string &instance = "");
     Node *loadContext(const std::string &instance, Node *parent, const Xml *declaration = NULL);
+    Node *loadM2Context(const std::string &instance, Node *parent, const Xml *declaration);
     void bootstrapTooltips();
     void declareTooltip(Node *owner, const Xml &xml);
     void tooltipChanged(Node *node);
@@ -136,6 +146,7 @@ class UI {
     void calculateScroll(Node *node);
     void calculatePullDown(Node *node);
     void setValue(Node *node, double value);
+    void setPercent(Node *node, double percent, bool next = false);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);
@@ -152,7 +163,8 @@ class UI {
     void tick(Node *node, double delta);
     bool input(Node *node, unsigned message, int wp, int lp);
     bool mouse(Node *node, unsigned message, Vec point, const Rect &clip);
-    void collectDraw(Node *node, std::vector<DrawItem> &items, const Rect *clip = NULL, double opacity = 1, bool popupPass = false);
+    void collectDraw(Node *node, std::vector<DrawItem> &items, const Rect *clip = NULL, double opacity = 1, bool popupPass = false,
+                     bool recordObservation = true);
     void draw(Renderer &renderer, Node *node, const Rect *clip = NULL, double opacity = 1, bool popupPass = false);
     void drawText(Renderer &renderer, Node *node, Vec origin, const Rect &clip, double alpha);
     J dump(Node *node) const;
