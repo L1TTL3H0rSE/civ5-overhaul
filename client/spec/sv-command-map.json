@@ -1,0 +1,1112 @@
+{
+  "schema": 1,
+  "role": "ANALYST C6a; descriptive map contract, not a callable ABI extension",
+  "status": "provisional until pinned CL3 commit is merged",
+  "cl3": {
+    "commit": "b798d5e7ddbf5ac3626627cd7296bf846db732ee",
+    "files": [
+      {
+        "path": "host/core/civ5core64.h",
+        "bytes": 3730,
+        "sha256": "93f3b25728b7cd026de4d441a88d3b0dae8ab9295456a156c774a4d89a1ae01a"
+      },
+      {
+        "path": "host/core/README.md",
+        "bytes": 16598,
+        "sha256": "1bb2fb885821eff168d367092addbb099e605f2cdd0a65691e8298f2f27af902"
+      }
+    ]
+  },
+  "additional_source": {
+    "path": "host/CONTRACT.md",
+    "base_commit": "f698c3c972a40a847ce56b9a568712c413920ee6",
+    "sha256": "6a76e6103fbc943bc96d8ef47cea6bfc6b8210baed3a9edc70472314c2e9dac9"
+  },
+  "invariants": [
+    "One live core and owner thread; caller Lua must share r1_lua and close before core.",
+    "civ5core_observe is fog-filtered player observation v2. Full snapshots/audits are private; drain_events is full-world.",
+    "Copy borrowed JSON before any next JSON-returning ABI call; distinguish NULL/last_error from status rejected.",
+    "Use returned legal request verbatim. Accepted envelopes, including refusal, advance ID. Refresh state and legal list after each command.",
+    "Map x/y in the wire are canonical core grid coordinates, never native axial, artwork or screen coordinates.",
+    "CvLuaGame.SelectionListMove reads plot argument 1 and Shift argument 3; Alt/Ctrl handling in WorldView occurs before this binding. Core may redirect eligible moves to swaps.",
+    "No direct Game.SelectionListGameNetMessage, Unit.PushMission or other mutating attached Lua fallback around CL3.",
+    "Command bridge gaps block native-fidelity acceptance of reached interactions; a disabled/no-op replacement is not a pass.",
+    "C5 owns end-turn/progress/diplomacy interruption and shared session sequencing; C6 owns map intent and presentation.",
+    "No commands were executed by C6a. MAPPED means bounded documented support, not native-game equivalence."
+  ],
+  "counts": {
+    "total": 52,
+    "by_status": {
+      "LOCAL": 12,
+      "LOCAL_UNRESOLVED": 4,
+      "CORE_READ": 5,
+      "MAPPED": 3,
+      "ABI_GAP": 26,
+      "DELEGATED_C5": 2
+    },
+    "mapped": 3,
+    "abi_gaps": 26,
+    "engine_provider_requests": 4
+  },
+  "entries": [
+    {
+      "id": "C6-CMD-toggle",
+      "status": "LOCAL",
+      "input": "MiniMap button / unmodified F10",
+      "native_route": "ToggleStrategicView -> native view mode",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-VIEW-01/02"
+      ]
+    },
+    {
+      "id": "C6-CMD-icon-mode",
+      "status": "LOCAL",
+      "input": "Strategic icon dropdown",
+      "native_route": "SetStrategicViewIconSetting",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-LAYERS-01"
+      ]
+    },
+    {
+      "id": "C6-CMD-overlay",
+      "status": "LOCAL",
+      "input": "Native or mod overlay dropdown",
+      "native_route": "SetStrategicViewOverlay / overlay callback",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-LAYERS-03/08"
+      ]
+    },
+    {
+      "id": "C6-CMD-features",
+      "status": "LOCAL",
+      "input": "Strategic features checkbox",
+      "native_route": "StrategicViewShowFeatures",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-LAYERS-02"
+      ]
+    },
+    {
+      "id": "C6-CMD-fog-display",
+      "status": "LOCAL",
+      "input": "Strategic fog checkbox",
+      "native_route": "StrategicViewShowFogOfWar",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-LAYERS-02"
+      ]
+    },
+    {
+      "id": "C6-CMD-grid-yields-resources",
+      "status": "LOCAL",
+      "input": "Ordinary map options",
+      "native_route": "UI visibility providers and RequestYieldDisplay",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-LAYERS-08/09/13"
+      ]
+    },
+    {
+      "id": "C6-CMD-plot-select",
+      "status": "LOCAL",
+      "input": "Selection left release not consumed by strategic hit",
+      "native_route": "UI.LocationSelect with Ctrl/Alt/Shift, unchanged city/unit fallback",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-INPUT-01"
+      ]
+    },
+    {
+      "id": "C6-CMD-mode",
+      "status": "LOCAL",
+      "input": "Unit/city action mode or cancel",
+      "native_route": "UI.SetInterfaceMode; mode-change old/new handlers and highlights",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-INPUT-05/06"
+      ]
+    },
+    {
+      "id": "C6-CMD-edge-pan",
+      "status": "LOCAL",
+      "input": "Enter/leave screen edge",
+      "native_route": "SerialEventCameraStart/StopMoving*",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-INPUT-08"
+      ]
+    },
+    {
+      "id": "C6-CMD-tooltip",
+      "status": "LOCAL",
+      "input": "Dwell over map/resource",
+      "native_route": "PlotHelpManager, MouseOverStrategicViewResource, active-team reveal check",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-INPUT-04"
+      ]
+    },
+    {
+      "id": "C6-CMD-hover",
+      "status": "LOCAL",
+      "input": "Pointer movement over map",
+      "native_route": "UI.GetMouseOverHex and SerialEventMouseOverHex -> preview request",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-INPUT-02; C6-PATH-04"
+      ]
+    },
+    {
+      "id": "C6-CMD-clear-preview",
+      "status": "LOCAL",
+      "input": "Selection/mode/path reset",
+      "native_route": "ClearHexHighlightStyle for owned path styles",
+      "conditions": [
+        "UI event reaches this consumer after inherited C2/C4 routing",
+        "No gameplay mutation implied"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-PATH-05"
+      ]
+    },
+    {
+      "id": "C6-CMD-camera",
+      "status": "LOCAL_UNRESOLVED",
+      "input": "Wheel/keyboard/drag camera input",
+      "native_route": "Native camera controller",
+      "conditions": [
+        "No CL3 gameplay command is implied by a camera/hit test alone"
+      ],
+      "cl3": null,
+      "provenance": "UNKNOWN",
+      "evidence": [
+        "MEASURE-C6-CAMERA"
+      ]
+    },
+    {
+      "id": "C6-CMD-strategic-object-hit",
+      "status": "LOCAL_UNRESOLVED",
+      "input": "Strategic city/unit/resource overlap click",
+      "native_route": "ProcessStrategicViewMouseClick",
+      "conditions": [
+        "No CL3 gameplay command is implied by a camera/hit test alone"
+      ],
+      "cl3": null,
+      "provenance": "UNKNOWN",
+      "evidence": [
+        "MEASURE-C6-PICK"
+      ]
+    },
+    {
+      "id": "C6-CMD-minimap-recenter",
+      "status": "LOCAL_UNRESOLVED",
+      "input": "Minimap normalized click",
+      "native_route": "MinimapClickedEvent(x,y) -> camera",
+      "conditions": [
+        "No CL3 gameplay command is implied by a camera/hit test alone"
+      ],
+      "cl3": null,
+      "provenance": "UNKNOWN",
+      "evidence": [
+        "MEASURE-C6-MINIMAP"
+      ]
+    },
+    {
+      "id": "C6-CMD-place-unit",
+      "status": "LOCAL_UNRESOLVED",
+      "input": "PLACE_UNIT ejection target",
+      "native_route": "EjectHandler clears place-unit selection, checks city/CanPlaceUnitAt and resets mode; the send is commented out",
+      "conditions": [
+        "VP has no executed ejection send in this handler; CP also references unitPlot without a local definition",
+        "Do not invent UI.EjectGarrison or a successful gameplay command"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:168-197",
+        "VP WorldView.lua:1079-1105",
+        "MEASURE-C6-INPUT"
+      ]
+    },
+    {
+      "id": "C6-CMD-plot-facts",
+      "status": "CORE_READ",
+      "input": "Draw a revealed plot",
+      "native_route": "Map.GetPlot, plot terrain/feature/plot-type/rivers",
+      "conditions": [
+        "Use attached real core Lua on its owner thread",
+        "Filter for active team before presentation",
+        "No mutating Lua fallback",
+        "Unknown native selection/preview details retain their capture gates"
+      ],
+      "cl3": {
+        "api": "civ5core_lua_attach",
+        "use": "existing real read/query bindings; not a new C ABI"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-PLOT",
+        "CL3 committed header and README"
+      ]
+    },
+    {
+      "id": "C6-CMD-plot-knowledge",
+      "status": "CORE_READ",
+      "input": "Draw ownership/resource/improvement/route",
+      "native_route": "Game.GetActiveTeam and core team-qualified/revealed accessors",
+      "conditions": [
+        "Use attached real core Lua on its owner thread",
+        "Filter for active team before presentation",
+        "No mutating Lua fallback",
+        "Unknown native selection/preview details retain their capture gates"
+      ],
+      "cl3": {
+        "api": "civ5core_lua_attach",
+        "use": "existing real read/query bindings; not a new C ABI"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-PLOT-01/04",
+        "CL3 committed header and README"
+      ]
+    },
+    {
+      "id": "C6-CMD-unit-city",
+      "status": "CORE_READ",
+      "input": "Draw selectable unit/city state",
+      "native_route": "Real Players/Map/Unit/City bindings plus active-team eligibility",
+      "conditions": [
+        "Use attached real core Lua on its owner thread",
+        "Filter for active team before presentation",
+        "No mutating Lua fallback",
+        "Unknown native selection/preview details retain their capture gates"
+      ],
+      "cl3": {
+        "api": "civ5core_lua_attach",
+        "use": "existing real read/query bindings; not a new C ABI"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-PLOT-08; C6-LAYERS-11",
+        "CL3 committed header and README"
+      ]
+    },
+    {
+      "id": "C6-CMD-path",
+      "status": "CORE_READ",
+      "input": "Hover movement destination",
+      "native_route": "Unit.GeneratePath/GetActivePath/GetWaypointPath",
+      "conditions": [
+        "Use attached real core Lua on its owner thread",
+        "Filter for active team before presentation",
+        "No mutating Lua fallback",
+        "Unknown native selection/preview details retain their capture gates"
+      ],
+      "cl3": {
+        "api": "civ5core_lua_attach",
+        "use": "existing real read/query bindings; not a new C ABI"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-PATH-01/03",
+        "CL3 committed header and README"
+      ]
+    },
+    {
+      "id": "C6-CMD-range",
+      "status": "CORE_READ",
+      "input": "Enter movement/ranged/embark/etc. mode",
+      "native_route": "Core CanDoInterfaceMode/CanRangeStrikeAt/CanEmbarkOnto and native preview requests",
+      "conditions": [
+        "Use attached real core Lua on its owner thread",
+        "Filter for active team before presentation",
+        "No mutating Lua fallback",
+        "Unknown native selection/preview details retain their capture gates"
+      ],
+      "cl3": {
+        "api": "civ5core_lua_attach",
+        "use": "existing real read/query bindings; not a new C ABI"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6-PATH-04/06",
+        "CL3 committed header and README"
+      ]
+    },
+    {
+      "id": "C6-CMD-move-adjacent",
+      "status": "MAPPED",
+      "input": "Unmodified single-unit move to a currently visible adjacent legal plot",
+      "native_route": "Game.SelectionListMove / PUSH_MISSION MISSION_MOVE_TO",
+      "conditions": [
+        "Owned selected unit at human_active checkpoint",
+        "Exactly one adjacent visible destination",
+        "No queue/group/alternate action/war branch",
+        "Core CanSwapWithUnitHere is false for this route",
+        "Exact request present in current legal_commands",
+        "Native destination/stacking and mission preflight passes"
+      ],
+      "cl3": {
+        "api": "civ5core_submit",
+        "type": "move",
+        "wire_shape": "1 ID TURN human_active PLAYER UNIT move X Y -",
+        "request_source": "copy exact legal_commands request; the shape is explanatory, not a request generator"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:459-1027",
+        "CvLuaGame.cpp SelectionListMove/SelectionListGameNetMessage",
+        "host/CONTRACT.md player_v1 and R5 actions",
+        "CL3 committed README M3 command bounds"
+      ]
+    },
+    {
+      "id": "C6-CMD-melee-unit",
+      "status": "MAPPED",
+      "input": "Unmodified adjacent attack on a visible non-city enemy combat unit already at war",
+      "native_route": "CP AttackIntoTile / Game.SelectionListMove -> MISSION_MOVE_TO; CL3 attack dispatch uses MOVEFLAG_ATTACK",
+      "conditions": [
+        "Owned selected melee attacker",
+        "Visible adjacent non-city identified target already at war",
+        "No ambiguous multiple combat defenders",
+        "No ranged/air/queued/war-declaration branch",
+        "Exact request present in current legal_commands"
+      ],
+      "cl3": {
+        "api": "civ5core_submit",
+        "type": "attack",
+        "wire_shape": "1 ID TURN human_active PLAYER UNIT attack X Y TARGET_PLAYER:TARGET_UNIT",
+        "request_source": "copy exact legal_commands request; the shape is explanatory, not a request generator"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:459-1027",
+        "CvLuaGame.cpp SelectionListMove/SelectionListGameNetMessage",
+        "host/CONTRACT.md player_v1 and R5 actions",
+        "CL3 committed README M3 command bounds"
+      ]
+    },
+    {
+      "id": "C6-CMD-ranged-unit",
+      "status": "MAPPED",
+      "input": "Dedicated single-unit ranged attack on an identified visible non-city enemy at war",
+      "native_route": "PUSH_MISSION MISSION_RANGE_ATTACK",
+      "conditions": [
+        "Owned selected ranged unit",
+        "Target visible, identified, non-city and already at war",
+        "Core CanRangeStrikeAt(x,y,true,false) succeeds",
+        "No queued/air/city-bombard/war-declaration branch",
+        "Exact request present in current legal_commands"
+      ],
+      "cl3": {
+        "api": "civ5core_submit",
+        "type": "ranged_attack",
+        "wire_shape": "1 ID TURN human_active PLAYER UNIT ranged_attack X Y TARGET_PLAYER:TARGET_UNIT",
+        "request_source": "copy exact legal_commands request; the shape is explanatory, not a request generator"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:459-1027",
+        "CvLuaGame.cpp SelectionListMove/SelectionListGameNetMessage",
+        "host/CONTRACT.md player_v1 and R5 actions",
+        "CL3 committed README M3 command bounds"
+      ]
+    },
+    {
+      "id": "C6-CMD-move-long",
+      "status": "ABI_GAP",
+      "input": "Move to non-adjacent destination",
+      "native_route": "MISSION_MOVE_TO",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-move-long",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Arbitrary destination and native path/mission execution; CL3 move is one adjacent plot only",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-move-hidden",
+      "status": "ABI_GAP",
+      "input": "Move toward currently nonvisible destination",
+      "native_route": "MISSION_MOVE_TO",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-move-hidden",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "A native-fidelity fog-aware destination/legality contract; CL3 candidates enumerate visible adjacent plots",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-queue",
+      "status": "ABI_GAP",
+      "input": "Shift move or append waypoint",
+      "native_route": "PUSH_MISSION with Shift/append",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-queue",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited queue insertion preserving mission order/flags; do not split into adjacent submit calls",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-move-type",
+      "status": "ABI_GAP",
+      "input": "MOVE_TO_TYPE mode",
+      "native_route": "InterfaceModes.Mission / selected-type movement",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-move-type",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited selected-type/group semantics and atomic preflight",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-move-all",
+      "status": "ABI_GAP",
+      "input": "MOVE_TO_ALL mode",
+      "native_route": "InterfaceModes.Mission / selected-group movement",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-move-all",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited selected-group semantics and selection identity",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-route",
+      "status": "ABI_GAP",
+      "input": "ROUTE_TO mode",
+      "native_route": "MISSION_ROUTE_TO",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-route",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Route mission/build choice, path and queue semantics; Farm build is not route construction",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-embark",
+      "status": "ABI_GAP",
+      "input": "Explicit EMBARK mode, left or right release",
+      "native_route": "MISSION_EMBARK after CanEmbarkOnto",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-embark",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Explicit embark mission plus queue flags; do not assume adjacent move has equivalent UI semantics",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-disembark",
+      "status": "ABI_GAP",
+      "input": "Explicit DISEMBARK mode",
+      "native_route": "MISSION_DISEMBARK after CanDisembarkOnto",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-disembark",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Explicit disembark mission plus queue flags",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-city-bombard",
+      "status": "ABI_GAP",
+      "input": "Strategic city strike anchor then target",
+      "native_route": "SelectedCitiesGameNetMessage DO_TASK TASK_RANGED_ATTACK",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-city-bombard",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "City-ID targeted bombard with native legality, event and effect guards",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-city-attack",
+      "status": "ABI_GAP",
+      "input": "Attack a city from the map",
+      "native_route": "Native attack/range mission on city plot",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-city-attack",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "City targets: current bounded attack/ranged candidates exclude them",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-declare-war",
+      "status": "ABI_GAP",
+      "input": "Click attack that requires declaration of war",
+      "native_route": "Native declaration popup then mission",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-declare-war",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Explicit user-approved war response and dependent mission; do not auto-declare",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-airstrike",
+      "status": "ABI_GAP",
+      "input": "AIRSTRIKE mode or air-unit right release",
+      "native_route": "AirStrike / MISSION_MOVE_TO or mode mission",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-airstrike",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Air-specific legality, target and mission semantics",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-air-sweep",
+      "status": "ABI_GAP",
+      "input": "AIR_SWEEP mode",
+      "native_route": "InterfaceModes.Mission MISSION_AIR_SWEEP",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-air-sweep",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited air-sweep command",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-rebase",
+      "status": "ABI_GAP",
+      "input": "REBASE or VP aircraft relocation",
+      "native_route": "MISSION_REBASE",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-rebase",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Rebase and mass-rebase ordering; current move is not an air rebase",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-airlift",
+      "status": "ABI_GAP",
+      "input": "AIRLIFT mode",
+      "native_route": "InterfaceModes.Mission MISSION_AIRLIFT",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-airlift",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Airlift command and native source/destination capacity checks",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-sealift",
+      "status": "ABI_GAP",
+      "input": "SEALIFT mode",
+      "native_route": "InterfaceModes.Mission MISSION_SEALIFT",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-sealift",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "VP sealift command and applicability",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-paradrop",
+      "status": "ABI_GAP",
+      "input": "PARADROP mode",
+      "native_route": "InterfaceModes.Mission MISSION_PARADROP",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-paradrop",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Paradrop command and target legality",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-nuke",
+      "status": "ABI_GAP",
+      "input": "NUKE mode",
+      "native_route": "InterfaceModes.Mission MISSION_NUKE",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-nuke",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Explicit nuclear target/confirmation/war and command handling",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-garrison",
+      "status": "ABI_GAP",
+      "input": "VP ranged-unit right click own city branch",
+      "native_route": "MISSION_GARRISON",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-garrison",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Garrison action; move-only success is not the same mission",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-cancel-all",
+      "status": "ABI_GAP",
+      "input": "Right click selected unit current plot without Shift",
+      "native_route": "DO_COMMAND COMMAND_CANCEL_ALL",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-cancel-all",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited cancellation preserving refusal/no-mutation guarantees",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-ctrl-compound",
+      "status": "ABI_GAP",
+      "input": "Ctrl right click move plus alert/build/GP/religion/trade",
+      "native_route": "Multiple queued native missions",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-ctrl-compound",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Ordered compound mission dispatch and per-action audit; no partial client replay",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-trade-home",
+      "status": "ABI_GAP",
+      "input": "Alt/VP trade-home destination branch",
+      "native_route": "MISSION_CHANGE_TRADE_UNIT_HOME_CITY",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-trade-home",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Trade unit relocation/home-city action and specialized preview",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-unit-swap",
+      "status": "ABI_GAP",
+      "input": "Move to a plot for which core CanSwapWithUnitHere is true",
+      "native_route": "Game.SelectionListMove -> GAMEMESSAGE_SWAP_UNITS; PUSH_MISSION also redirects except ROUTE_TO",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "CvGame.cpp:2767-2856; CvLuaGame.cpp:584-608",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-unit-swap",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited swap dispatch, two-unit identity and native atomic effect; there is no SWAP_UNITS InterfaceModes row in this snapshot",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-gift-unit",
+      "status": "ABI_GAP",
+      "input": "GIFT_UNIT mode selects an owned gift-eligible unit",
+      "native_route": "CP GiftUnit -> BUTTONPOPUP_GIFT_CONFIRM; gameplay requires explicit confirmation",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:199-316",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-gift-unit",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited confirmed unit gift; a map click alone only requests the popup",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-gift-improvement",
+      "status": "ABI_GAP",
+      "input": "GIFT_TILE_IMPROVEMENT target in a city-state",
+      "native_route": "Game.DoMinorGiftTileImprovement after CanMajorGiftTileImprovementAtPlot",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:199-316",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-gift-improvement",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Audited city-state improvement gift command and gold/plot effects",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-queued-combat",
+      "status": "ABI_GAP",
+      "input": "Shift attack/ranged/air mission",
+      "native_route": "PUSH_MISSION append=true",
+      "conditions": [
+        "Conditional on native core legality and selected live Lua companion",
+        "No unsupported command is submitted; no silent success or direct mutable Lua"
+      ],
+      "cl3": null,
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua mission/range/right-release handlers",
+        "CL3 committed README bounded vocabulary"
+      ],
+      "abi_gap": {
+        "id": "C6-GAP-queued-combat",
+        "owner": "CL3 engine follow-up coordinated with C5/C6",
+        "needed": "Queue-aware combat; current bounded attack request has no equivalent queue parameter",
+        "implemented": false
+      }
+    },
+    {
+      "id": "C6-CMD-saved-move-continue",
+      "status": "DELEGATED_C5",
+      "input": "Explicit resume of selected saved MOVE_TO mission",
+      "native_route": "ResponseAutoMission through continue_mission",
+      "conditions": [
+        "Own unit can_continue_mission from current legal result",
+        "Preserve saved destination/flags; never replace with a new map move"
+      ],
+      "cl3": {
+        "api": "civ5core_submit",
+        "type": "continue_mission",
+        "request_source": "legal_commands"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "host/CONTRACT.md R11",
+        "CL3 committed README; C5 session owner"
+      ]
+    },
+    {
+      "id": "C6-CMD-turn-and-unitpanel",
+      "status": "DELEGATED_C5",
+      "input": "End turn, skip/found/Farm, research/production/promotion and decisions",
+      "native_route": "Existing C5 M3 interaction contract",
+      "conditions": [
+        "Share one owner thread, active checkpoint, legal request IDs and event drain",
+        "C6 does not create another turn/command loop"
+      ],
+      "cl3": {
+        "api": "existing CL3 submit/end_turn as C5 defines"
+      },
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3 committed header and README",
+        "Task scope: C5a owns map-free turn flow"
+      ]
+    }
+  ],
+  "engine_provider_requests": [
+    {
+      "id": "C6-ENGINE-MAP-KNOWLEDGE",
+      "class_": "UNKNOWN",
+      "need": "Document a coherent active-team map projection, including revealed/stale plot state and units/cities. Existing observe is fog-filtered player v2 but not a complete strategic renderer ABI. Full-world drain_events requires filtering before UI dispatch.",
+      "proposal": "MEASURE-C6-FOG; reconcile with existing real Lua readers before adding any C API"
+    },
+    {
+      "id": "C6-ENGINE-PREVIEW",
+      "class_": "UNKNOWN",
+      "need": "Expose/bridge native-compatible movement/range preview data and event conversion without full-world leakage. legal_commands omissions can depend on concealed blockers; they are not a faithful preview.",
+      "proposal": "MEASURE-C6-PREVIEW; use core pathfinding, no client movement model"
+    },
+    {
+      "id": "C6-ENGINE-EVENTS",
+      "class_": "UNKNOWN",
+      "need": "Map drained seq/kind/name/payload into the original EXE UI event semantics. Do not equate internal callbacks with SerialEvent/HexFOW Lua emissions.",
+      "proposal": "MEASURE-C6-EVENTS; preserve order/arity/lifetime and selected companion"
+    },
+    {
+      "id": "C6-ENGINE-SELECTION",
+      "class_": "UNKNOWN",
+      "need": "Reconcile client UI selection/interface modes with exact owned unit/city identities sent through CL3, including death, movement, active-player changes and multi-selection.",
+      "proposal": "MEASURE-C6-INPUT; selection itself is client state, not a gameplay mutation"
+    }
+  ]
+}

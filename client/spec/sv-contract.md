@@ -157,7 +157,7 @@ CORPUS, C6-PLOT: use the active team, revealed owner/improvement/route and
 team-qualified resource APIs. `GetResourceType()` without a team returns
 raw information and is unsuitable as a display filter. Core visibility and
 resource-tech rules are distinct from plot revelation. Hidden enemy units
-must not leak through unfiltered CL3 observation/events, preview candidates,
+must not leak through full-world CL3 events/private snapshots, preview candidates,
 tooltips, city labels or pick targets. Native retained-cache/ghost rendering
 and debug/observer behavior remain separate from the human reference.
 
@@ -177,7 +177,8 @@ bounded CL3 commands and ABI gaps. CL3 is pinned to committed
 the returned legal request verbatim and refresh after each command. C5a owns
 turn progress, interruption handling and shared command sequencing. Attached
 mutating Lua functions bypass CL3 auditing; their presence is not authority
-to use them as a command fallback. Do not break a multi-hex/queued/group
+to use them as a command fallback. `civ5core_observe` is the fog-filtered
+player observation; it is distinct from the full-world event stream. Do not break a multi-hex/queued/group
 order into convenient adjacent commands and call it native behavior.
 
 ## Acceptance P2 — declaration, NOT RUN
