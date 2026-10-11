@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "task": "C4g",
+  "role": "ANALYST",
+  "result": "PASS",
+  "scope": "Integrity, source hashes and contract schema only; UI/native behavior NOT RUN",
+  "native_entries": 1458,
+  "areas": 63,
+  "corpus_sources": 435,
+  "supplemental_sources": 622,
+  "source_hashes_rechecked": 1057,
+  "call_sites": 50746,
+  "resolution": {
+    "mod-defined": 5630,
+    "UNKNOWN": 7666,
+    "Lua-defined": 10118,
+    "native": 23348,
+    "native-candidates": 3984
+  },
+  "original_vector_files_unchanged": 82,
+  "original_default_vectors": 1332,
+  "new_vectors": 433,
+  "new_families": [
+    {
+      "family": "C4-SURFACE",
+      "qualified_rules": 13,
+      "unknown_rules": 1,
+      "vectors": 39,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-HANDLES",
+      "qualified_rules": 29,
+      "unknown_rules": 1,
+      "vectors": 87,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-MOTION",
+      "qualified_rules": 7,
+      "unknown_rules": 1,
+      "vectors": 21,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-UNICODE",
+      "qualified_rules": 7,
+      "unknown_rules": 1,
+      "vectors": 21,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-NATIVEUI",
+      "qualified_rules": 24,
+      "unknown_rules": 1,
+      "vectors": 73,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-SIGNALS",
+      "qualified_rules": 23,
+      "unknown_rules": 2,
+      "vectors": 69,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-SETTINGS",
+      "qualified_rules": 7,
+      "unknown_rules": 1,
+      "vectors": 21,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-PROTOCOLS",
+      "qualified_rules": 19,
+      "unknown_rules": 2,
+      "vectors": 57,
+      "minimum_vectors_per_qualified_rule": 3
+    },
+    {
+      "family": "C4-RENDERAPI",
+      "qualified_rules": 15,
+      "unknown_rules": 1,
+      "vectors": 45,
+      "minimum_vectors_per_qualified_rule": 3
+    }
+  ],
+  "new_qualified_rules": 144,
+  "new_unknown_rules": 11,
+  "c4e_adjacent_unknown_spellings": 58,
+  "c4e_partial_replay_spellings": 2,
+  "manifest_part_count": 28,
+  "maximum_part_bytes": 900030,
+  "commands": [
+    {
+      "command": "python -X utf8 client/tools/contract_vectors.py",
+      "exit_code": 0,
+      "summary": "PASS: 65 families, 1765 vectors. Schema/references only; UI behavior NOT RUN.",
+      "log_sha256": "a473cb2597f3f52d335c9f28c7ede7fc4aad723220ca95871797ba72b41d6392"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --self-test",
+      "exit_code": 0,
+      "summary": "PASS: 65 synthetic family sets; 58 rejection cases; rule-name parsing. Schema only.",
+      "log_sha256": "14fc409619f158ce8c2cc61c19db8dcc9ff1a08391786421db2309ed147db7e5"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --suite 3d",
+      "exit_code": 0,
+      "summary": "PASS: 8 families, 303 vectors. Schema/references only; UI behavior NOT RUN.",
+      "log_sha256": "ba28b1d26a1a8ab73637db411ea7eb714bc6b0c0652628ea3fdba1ad6a020304"
+    },
+    {
+      "command": "python client/tools/contract_vectors.py --suite sv",
+      "exit_code": 0,
+      "summary": "PASS: 18 families, 1068 vectors. Schema/references only; UI behavior NOT RUN.",
+      "log_sha256": "108d22a1faf5634c9599ed6d959d80fdedfe9640ae2b440fe456dc2f69fafe1a"
+    }
+  ],
+  "checks": [
+    "unique source/call/native identities",
+    "part byte count and SHA256",
+    "exact/candidate/UNKNOWN resolution accounting",
+    "every native/call rule reference resolves",
+    "all 435 and 622 source hashes current",
+    "82 original vector files unchanged",
+    "at least three vectors per qualified rule and ten per new family",
+    "all 58 UNKNOWN and two PARTIAL C4e spelling links present",
+    "new tracked paths within authorized scope and each at most 1 MiB",
+    "public binary-address/decompilation-pattern scan",
+    "HANDOFF H1 retained and C4g paragraph below it",
+    "REPORT starts with C4g"
+  ],
+  "limitations": [
+    "Self-review, not independent review.",
+    "No game, engine, native behavior, UI implementation or owner pixels executed.",
+    "Source definition is not active load-order or runtime receiver proof."
+  ]
+}

@@ -19,6 +19,8 @@ FAMILIES = {"C2-" + x for x in (
 FAMILIES |= {"C4-" + x for x in ("LOAD", "EVENT", "STATE", "MINIMAP", "PROGRESS", "CORE", "TEXTBUTTON")}
 FAMILIES |= {"C4-" + x for x in ("PROVIDERS", "SOURCES", "AUTOSIZE", "GLYPHS", "WIDGETS", "ENV")}
 FAMILIES |= {"C4-" + x for x in ("EXPORTS", "CONTROL", "ANIMATION", "OPTIONS", "SESSION", "DATA", "PROFILE", "CALLBACKS")}
+# C4g addendum: new documents only; retain every existing suite member.
+FAMILIES |= {"C4-" + x for x in ("SURFACE", "HANDLES", "MOTION", "UNICODE", "NATIVEUI", "SIGNALS", "SETTINGS", "PROTOCOLS", "RENDERAPI")}
 FAMILIES |= {"C5-" + x for x in ("COMMAND", "INPUT", "SELECT", "TURN", "EVENT", "DIRTY", "POPUP", "NOTIFY")}
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
@@ -26,6 +28,7 @@ COMPUTATION = {"C2-" + x for x in (
 COMPUTATION |= {"C4-PROGRESS", "C4-TEXTBUTTON"}
 COMPUTATION |= {"C4-SOURCES", "C4-AUTOSIZE", "C4-GLYPHS", "C4-WIDGETS"}
 COMPUTATION |= {"C4-CONTROL", "C4-ANIMATION", "C4-DATA", "C4-PROFILE", "C4-CALLBACKS"}
+COMPUTATION |= {"C4-" + x for x in ("SURFACE", "HANDLES", "MOTION", "UNICODE", "NATIVEUI", "SIGNALS", "SETTINGS", "PROTOCOLS", "RENDERAPI")}
 COMPUTATION |= {"C5-COMMAND", "C5-TURN", "C5-DIRTY", "C5-NOTIFY"}
 RULE_ROW = r"^\| (C[245]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20

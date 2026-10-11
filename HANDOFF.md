@@ -16,6 +16,8 @@ M4 playability and native/Astra conformance are NOT RUN, not a PASS. Owner save
 folders remain read-only without the owner's word; every client save write
 must use its private directory. [Provenance](client/spec/c7a-provenance.md).
 
+**C4g addendum — ANALYST closure deliverables under 14a, `codex/C4g`.** The address-free [native UI surface](client/spec/m2-ui-surface.json) enumerates 1,458 entries in 63 areas and all 50,746 calls in 435 M2 source identities: 39,096 static ownership resolutions, 3,984 receiver candidates, 7,666 UNKNOWN with proposals. Nine new families add 144 qualified rules, 11 UNKNOWN rows and 433 vectors; default validator 1765, 3D 303, SV 1068 and self-test PASS (schema only). [C4h handoff](client/spec/c4h-handoff.md) groups one implementation pass by native area and names CL/provider dependencies; expected 125/125 contexts and 22/22 executed addins is conditional, not measured. C4f remains 77/125 and 0/22; native behavior and owner pixels NOT RUN/NOT VERIFIED. C4h receives client/spec only; [limits and provenance](client/spec/c4g-provenance.md), [unresolved clauses](client/spec/c4g-unresolved.md).
+
 **C6f — DONE for bounded IMPLEMENTER deliverables under 14a, `codex/C6f`, 11 October.**
 `--sv` now shares C4d's qualified CL4 bundle and single Lua. Qualified river
 junctions (14), border pieces (76), full-hex fog masks (168), city bases (2)
