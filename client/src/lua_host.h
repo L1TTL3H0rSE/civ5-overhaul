@@ -82,6 +82,9 @@ class LuaHost : public Hooks {
     static bool optionsProvider(const std::string &name);
     static bool environmentProvider(const std::string &name);
     static bool loadedProvider(const std::string &name);
+    static bool svProvider(const std::string &name);
+    int svCall(lua_State *L, Node *node, const std::string &name);
+    void svEnvironment(lua_State *L, Node *node);
     int loadedCall(lua_State *L, Node *node, const std::string &name);
     int environmentCall(lua_State *L, const std::string &name);
     static bool localeProvider(const std::string &name);

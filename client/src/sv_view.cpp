@@ -1,0 +1,55 @@
+#include "sv.h"
+namespace c3 {
+static const char *globals[] = {"ToggleStrategicView", "SetStrategicViewIconSetting",
+    "StrategicViewShowFeatures", "StrategicViewShowFogOfWar", "SetStrategicViewOverlay"};
+void svInitialize(LuaHost &lua) {
+    lua.providerState["sv"] = parseJson("{\"icons\":{\"units\":true,\"resources\":true,\"improvements\":true,\"split\":true},"
+        "\"features\":true,\"fog_drawing\":true,\"overlay\":1}");
+    lua.providerState["loaded_state"]["game_view_present"] = true;
+    lua.providerState["loaded_state"]["render_mode"] = 1;
+}
+bool LuaHost::svProvider(const std::string &name) {
+    for (int i = 0; i < sizeof(globals)/sizeof(*globals); ++i) if (name == globals[i]) return true;
+    return false;
+}
+void LuaHost::svEnvironment(lua_State *L, Node *n) {
+    if (!providerState.has("sv")) return;
+    for (int i = 0; i < sizeof(globals)/sizeof(*globals); ++i) {
+        closure(L, n, globals[i]); lua_setfield(L, -2, globals[i]);
+    }
+}
+void svViewEvent(LuaHost &lua, bool strategic, bool showCityBanners) {
+    PendingEvent event; event.name = "Events.StrategicViewStateChanged";
+    event.args = J::array(); event.args.add(strategic); event.args.add(showCityBanners);
+    lua.pending.push_back(event);
+}
+int LuaHost::svCall(lua_State *L, Node *n, const std::string &name) {
+    if (!providerState.has("sv") || !svProvider(name)) return -1;
+    int arity = name == "ToggleStrategicView" ? 0 : 1;
+    if (lua_gettop(L) != arity) { ui.issue(name, "invalid arity; zero results, no state change", n); return 0; }
+    J &sv = providerState["sv"], &view = providerState["loaded_state"];
+    if (name == "ToggleStrategicView") {
+        if (!view["game_view_present"].boolean()) return 0;
+        int mode = view["render_mode"].num() == 2 ? 1 : 2;
+        sv["requested_mode"] = mode;
+        view["render_mode"] = mode;
+        PendingEvent changed; changed.name = "Events.GameViewTypeChanged";
+        changed.args = J::array(); changed.args.add(mode); pending.push_back(changed);
+        // The second flag's native producer is UNKNOWN: emit only explicitly supplied state.
+        if (sv.has("show_city_banners")) svViewEvent(*this, mode == 2, sv["show_city_banners"].boolean());
+        else ui.issue(name, "MEASURE-C6-EVENTS: second strategic flag producer unavailable", n);
+    } else if (name == "SetStrategicViewIconSetting") {
+        int index = (int)lua_tointeger(L, 1);
+        if (index >= 1 && index <= 5) {
+            sv["icons"]["units"] = index == 1 || index == 3;
+            sv["icons"]["resources"] = index == 1 || index == 4;
+            sv["icons"]["improvements"] = index == 1 || index == 5;
+            sv["icons"]["split"] = index == 1;
+        }
+    } else if (name == "SetStrategicViewOverlay") {
+        int index = (int)lua_tointeger(L, 1);
+        if (index >= 1 && index <= 9) sv["overlay"] = index;
+    } else sv[name == "StrategicViewShowFeatures" ? "features" : "fog_drawing"] = lua_toboolean(L, 1) != 0;
+    return 0;
+}
+}
