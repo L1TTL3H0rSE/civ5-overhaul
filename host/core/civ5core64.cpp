@@ -4,6 +4,7 @@
 #define CIV5_CORE_EXPORTS
 #include "civ5core64.h"
 #include "commands.h"
+#include "lua_bridge_engine.h"
 #include <psapi.h>
 extern void r1_close_logs();
 
@@ -12,7 +13,7 @@ struct Core {
     HMODULE module, zlib;
     ICvGameContext1* context;
     Database::Connection db, text;
-    Engine engine;
+    Cl4Engine engine;
     cl3events::Queue events;
     bool initialized, localized, loaded, attachmentReady, busy, failed, humanPhase, pendingDiplomacy;
     lua_State* attached;

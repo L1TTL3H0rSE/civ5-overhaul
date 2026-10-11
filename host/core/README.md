@@ -290,3 +290,41 @@ All bridges run on the opening thread. Lua coroutines sharing the attached
 registry may query; an independent state is refused. A push returns 1 and adds
 exactly one result, or 0 with `last_error` and no result. The in-process fault
 domain and inherited allocation/assertion limits documented above still apply.
+
+Selection/input additions:
+
+| ABI / installed Lua method | Meaning |
+|---|---|
+| `lua_push_head_unit` / `UI.GetHeadSelectedUnit()` | DLL-pushed native Unit, or one nil for no unit/delayed death. |
+| `lua_push_head_city` / `UI.GetHeadSelectedCity()` | DLL-pushed native City, or one nil. |
+| `lua_push_selection_plot` / `UI.GetSelectionPlot()` | DLL-pushed native Plot, or one nil. |
+| `UI.GetSelectedUnitID()` | ID of the raw selection, or −1; deliberately does not filter delayed death. |
+| `ui_select_unit(player,id)` | Owned, live single-unit replacement through the shared host `selectUnit`; (−1,−1) clears. |
+| `ui_select_city(player,id)` | Owned city selection without production testing/actions; (−1,−1) clears. |
+| `ui_select_plot(x,y)` | Explicit in-bounds selection plot; (−1,−1) explicitly selects no plot. |
+| `ui_set_input(&input)` | Validated mode/value, focus/widget-focus, popup/city-screen flags and alt/shift/ctrl. |
+| `UI.GetInterfaceMode/GetInterfaceModeValue/IsCityScreenUp` | Reads these adapter values. |
+| `UI.SetInterfaceMode(mode)` | Validates/stores the mode through the adapter, zero Lua results; executes no mission. |
+| `UI.SelectUnit(unit,true,0,0)` | Native Unit decoding and shared host replacement selection, zero results. Other flag combinations explicitly refuse. |
+
+ABI names in this table have the `civ5core_` prefix. Unit/city selection replaces
+the other head selection and resumes deriving the selection plot from the live
+entity. A later explicit plot selection overrides that derivation, including
+an explicit nil. Missing entities clear stale adapter IDs. Unit/city/plot Lua
+values borrow native storage: reacquire after gameplay mutations, especially
+deletion/capture, and never use them after core teardown. The input snapshot
+is transient UI state; the existing save-v2 selection contract is unchanged.
+
+At T128 the opt-in adapter has no selected unit/city/plot, mode 1, mode value 0,
+and false focus/modifier/popup/city-screen flags. These are this host's measured
+loaded values, not a claim about the original executable's first-frame choice.
+The probe selects actual Warrior1002 and Rome1174, checks native object identity,
+clears to nil, and checks refusals without changing the player observation.
+Changing focus changes the real `Game.CanDoControl(CONTROL_SELECTCAPITAL)` result.
+
+G02 is only partly covered. Multi-selection/toggle/audio semantics, cycling,
+`DoSelectCityAtPlot` with production effects, `HandleAction`, mode-targeted
+missions and other gameplay changes require the shared player_v1 entry points
+owned by R12. CL4 neither calls mutating native Lua as a substitute nor guesses
+a wire request. Client window/context focus, popup lifecycle and render state
+remain client inputs; selection alone does not imply a city screen is visible.

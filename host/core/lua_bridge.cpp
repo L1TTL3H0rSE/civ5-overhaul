@@ -32,10 +32,13 @@ void uiMethod(lua_State* L, const char* name, lua_CFunction function) {
     lua_pushcclosure(L, function, 1);
     lua_setfield(L, -2, name);
 }
+void installUiState(lua_State* L);
+std::string readUiState();
 int installUi(lua_State* L) {
     lua_getglobal(L, "UI");
     if (!lua_istable(L, -1)) return luaL_error(L, "CL4 requires the client's UI table");
     uiMethod(L, "GetScratchDeal", uiScratchDeal);
+    installUiState(L);
     return 0;
 }
 }
@@ -67,6 +70,7 @@ extern "C" int civ5core_lua_install_ui(civ5core_handle id, lua_State* L) {
             coreError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "CL4 UI registration failed";
             lua_pop(L, 1); return 0;
         }
+        core->engine.ui.clientUiEnabled = true;
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
@@ -84,7 +88,9 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
                 + ",\"to_player\":" + num(deal->GetToPlayer()) + ",\"start_turn\":" + num(deal->GetStartTurn())
                 + ",\"duration\":" + num(deal->GetDuration()) + ",\"end_turn\":" + num(deal->GetEndTurn()) + "}";
         }
-        coreJson += "}";
+        coreJson += readUiState() + "}";
         return coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
+
+#include "lua_bridge_state.cpp"

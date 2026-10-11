@@ -1,0 +1,182 @@
+namespace {
+struct SelectionPush { ICvScriptSystemUtility1* scripts; ICvUnknown* object; int kind; };
+int pushSelection(lua_State* L) {
+    SelectionPush* call = (SelectionPush*)lua_touserdata(L, 1);
+    if (call->kind == 0) call->scripts->PushCvUnitInstance(L, (ICvUnit1*)call->object);
+    else if (call->kind == 1) call->scripts->PushCvCityInstance(L, (ICvCity1*)call->object);
+    else call->scripts->PushCvPlotInstance(L, (ICvPlot1*)call->object);
+    return 1;
+}
+int pushSelected(civ5core_handle id, lua_State* L, int kind) {
+    coreError.clear();
+    try {
+        checkClientLua(id, L);
+        core->engine.ui.clientUiEnabled = true;
+        ICvUnknown* object = NULL;
+        if (kind == 0) {
+            ICvUnit1* unit = core->engine.ui.GetHeadSelectedUnit();
+            if (unit && unit->IsDelayedDeathExported()) { unit->Destroy(); unit = NULL; }
+            object = unit;
+        } else if (kind == 1) object = core->engine.ui.getHeadSelectedCity();
+        else object = core->engine.ui.getSelectionPlot();
+        CvInterfacePtr<ICvUnknown> owned(object);
+        SelectionPush call = {core->context->GetScriptSystemUtility(), object, kind};
+        lua_pushcfunction(L, pushSelection); lua_pushlightuserdata(L, &call);
+        if (lua_pcall(L, 1, 1, 0)) {
+            coreError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "native selection push failed";
+            lua_pop(L, 1); return 0;
+        }
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+void checkUi(civ5core_handle id) {
+    checkLoaded(id);
+    requireCore(core->engine.ui.clientUiEnabled, "install CL4 UI before setting client input");
+}
+void checkPlayer(int player) {
+    CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+    requireCore(player >= 0 && player < MAX_PLAYERS && player == game->GetActivePlayer(), "selection requires the active player");
+    CvInterfacePtr<ICvPlayer1> owner(game->GetPlayer((PlayerTypes)player));
+    requireCore(owner->IsHuman(), "selection requires an active human");
+}
+int uiHeadUnit(lua_State* L) {
+    if (!civ5core_lua_push_head_unit(bridgeHandle(L), L)) return luaL_error(L, "%s", civ5core_last_error());
+    return 1;
+}
+int uiHeadCity(lua_State* L) {
+    if (!civ5core_lua_push_head_city(bridgeHandle(L), L)) return luaL_error(L, "%s", civ5core_last_error());
+    return 1;
+}
+int uiSelectionPlot(lua_State* L) {
+    if (!civ5core_lua_push_selection_plot(bridgeHandle(L), L)) return luaL_error(L, "%s", civ5core_last_error());
+    return 1;
+}
+enum UiQuery { SelectedUnitID, InterfaceMode, CityScreenUp, InterfaceModeValue };
+int uiStateQuery(lua_State* L) {
+    int value = 0, kind = (int)lua_tointeger(L, lua_upvalueindex(2));
+    try {
+        checkClientLua(bridgeHandle(L), L);
+        Cl4UserInterface& ui = core->engine.ui;
+        if (kind == SelectedUnitID) { CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit()); value = unit ? unit->GetID() : -1; }
+        else if (kind == InterfaceMode) value = ui.getInterfaceMode();
+        else if (kind == CityScreenUp) value = ui.isCityScreenUp();
+        else value = ui.GetInterfaceModeValue();
+    } catch (const std::exception& error) { coreError = error.what(); return luaL_error(L, "%s", coreError.c_str()); }
+    if (kind == CityScreenUp) lua_pushboolean(L, value); else lua_pushinteger(L, value);
+    return 1;
+}
+int uiSelectUnit(lua_State* L) {
+    int player = -1, unitID = -1;
+    // Only the shared host's replacement selection has a qualified effect path.
+    if (!lua_toboolean(L, 2) || luaL_optint(L, 3, 0) || luaL_optint(L, 4, 0))
+        return luaL_error(L, "CL4 SelectUnit requires (unit,true,0,0); other selection modes need player_v1 support");
+    try {
+        checkClientLua(bridgeHandle(L), L);
+        requireCore(lua_istable(L, 1) != 0, "SelectUnit requires a native Unit");
+        requireCore(lua_getmetatable(L, 1) != 0, "SelectUnit requires a native Unit metatable");
+        lua_getglobal(L, "LuaTypes"); lua_getfield(L, -1, "Unit");
+        bool valid = lua_rawequal(L, -1, -3) != 0; lua_pop(L, 3);
+        requireCore(valid, "SelectUnit requires the native Unit metatable");
+        CvInterfacePtr<ICvUnit1> unit(core->context->GetScriptSystemUtility()->GetCvUnitInstance(L, 1, false));
+        requireCore(unit.get() != NULL, "SelectUnit requires a live native Unit");
+        player = unit->GetOwner(); unitID = unit->GetID();
+    } catch (const std::exception& error) { coreError = error.what(); return luaL_error(L, "%s", coreError.c_str()); }
+    if (!civ5core_ui_select_unit(bridgeHandle(L), player, unitID)) return luaL_error(L, "%s", civ5core_last_error());
+    return 0;
+}
+int uiSetMode(lua_State* L) {
+    lua_Number value = luaL_checknumber(L, 1);
+    if (!_finite(value) || value < 0 || value >= NUM_INTERFACEMODE_TYPES || value != (int)value)
+        return luaL_error(L, "invalid interface mode");
+    try {
+        checkClientLua(bridgeHandle(L), L);
+        core->engine.ui.setInterfaceMode((InterfaceModeTypes)(int)value);
+    } catch (const std::exception& error) { coreError = error.what(); return luaL_error(L, "%s", coreError.c_str()); }
+    return 0;
+}
+void installUiState(lua_State* L) {
+    uiMethod(L, "GetHeadSelectedUnit", uiHeadUnit);
+    uiMethod(L, "GetHeadSelectedCity", uiHeadCity);
+    uiMethod(L, "GetSelectionPlot", uiSelectionPlot);
+    uiMethod(L, "SelectUnit", uiSelectUnit);
+    uiMethod(L, "SetInterfaceMode", uiSetMode);
+    const char* names[] = {"GetSelectedUnitID", "GetInterfaceMode", "IsCityScreenUp", "GetInterfaceModeValue"};
+    for (int i = 0; i < 4; ++i) {
+        civ5core_handle* id = (civ5core_handle*)lua_newuserdata(L, sizeof(civ5core_handle)); *id = core->id;
+        lua_pushinteger(L, i); lua_pushcclosure(L, uiStateQuery, 2); lua_setfield(L, -2, names[i]);
+    }
+}
+std::string readUiState() {
+    Cl4UserInterface& ui = core->engine.ui;
+    if (!ui.clientUiEnabled) return ",\"client_ui_enabled\":false";
+    CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit());
+    CvInterfacePtr<ICvCity1> city(ui.getHeadSelectedCity());
+    CvInterfacePtr<ICvPlot1> plot(ui.getSelectionPlot());
+    return ",\"client_ui_enabled\":true,\"unit\":" + cl3events::unit(unit.get())
+        + ",\"head_unit\":" + cl3events::unit(unit && !unit->IsDelayedDeathExported() ? unit.get() : NULL)
+        + ",\"city\":" + cl3events::city(city.get()) + ",\"plot\":" + cl3events::plot(plot.get())
+        + ",\"interface_mode\":" + num(ui.getInterfaceMode()) + ",\"interface_mode_value\":" + num(ui.GetInterfaceModeValue())
+        + ",\"focused\":" + cl3events::boolean(ui.isFocused()) + ",\"focused_widget\":" + cl3events::boolean(ui.isFocusedWidget())
+        + ",\"popup_up\":" + cl3events::boolean(ui.isPopupUp()) + ",\"city_screen_up\":" + cl3events::boolean(ui.isCityScreenUp())
+        + ",\"alt\":" + cl3events::boolean(core->engine.altKey()) + ",\"shift\":" + cl3events::boolean(core->engine.shiftKey())
+        + ",\"ctrl\":" + cl3events::boolean(core->engine.ctrlKey());
+}
+}
+
+extern "C" int civ5core_lua_push_head_unit(civ5core_handle id, lua_State* L) { return pushSelected(id, L, 0); }
+extern "C" int civ5core_lua_push_head_city(civ5core_handle id, lua_State* L) { return pushSelected(id, L, 1); }
+extern "C" int civ5core_lua_push_selection_plot(civ5core_handle id, lua_State* L) { return pushSelected(id, L, 2); }
+
+extern "C" int civ5core_ui_select_unit(civ5core_handle id, int player, int unitID) {
+    coreError.clear();
+    try {
+        checkUi(id);
+        if (player == -1 && unitID == -1) { core->engine.ui.ClearSelectionList(); return 1; }
+        checkPlayer(player); requireCore(unitID >= 0, "invalid unit ID");
+        CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)player));
+        CvInterfacePtr<ICvUnit1> unit(owner->GetUnit(unitID));
+        requireCore(unit && !unit->IsDelayedDeathExported(), "selected unit is absent or delayed-death");
+        core->engine.ui.selectUnit(unit.get(), true, false, false);
+        requireCore(g.status != "fail", g.errMsg.c_str());
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+extern "C" int civ5core_ui_select_city(civ5core_handle id, int player, int cityID) {
+    coreError.clear();
+    try {
+        checkUi(id);
+        if (player == -1 && cityID == -1) { core->engine.ui.clearSelectedCities(); return 1; }
+        checkPlayer(player); requireCore(cityID >= 0, "invalid city ID");
+        CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)player));
+        CvInterfacePtr<ICvCity1> city(owner->GetCity(cityID));
+        requireCore(city.get() != NULL, "selected city is absent");
+        core->engine.ui.selectCity(city.get(), false);
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+extern "C" int civ5core_ui_select_plot(civ5core_handle id, int x, int y) {
+    coreError.clear();
+    try {
+        checkUi(id);
+        CvInterfacePtr<ICvMap1> map(core->context->GetMap());
+        requireCore((x == -1 && y == -1) || (x >= 0 && x < map->GetGridWidth() && y >= 0 && y < map->GetGridHeight()), "selection plot out of bounds");
+        core->engine.ui.plotX = x; core->engine.ui.plotY = y; core->engine.ui.explicitPlot = true;
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+extern "C" int civ5core_ui_set_input(civ5core_handle id, const civ5core_ui_input* input) {
+    coreError.clear();
+    try {
+        checkUi(id);
+        requireCore(input && input->size == sizeof *input, "invalid UI input size");
+        requireCore(input->interface_mode >= 0 && input->interface_mode < NUM_INTERFACEMODE_TYPES, "invalid interface mode");
+        const int flags[] = {input->focused, input->focused_widget, input->popup_up, input->city_screen_up, input->alt, input->shift, input->ctrl};
+        for (int i = 0; i < 7; ++i) requireCore(flags[i] == 0 || flags[i] == 1, "UI input booleans must be 0 or 1");
+        Cl4UserInterface& ui = core->engine.ui;
+        ui.setInterfaceMode((InterfaceModeTypes)input->interface_mode); ui.modeValue = input->interface_mode_value;
+        ui.focused = input->focused != 0; ui.focusedWidget = input->focused_widget != 0;
+        ui.popupUp = input->popup_up != 0; ui.cityScreenUp = input->city_screen_up != 0;
+        ui.alt = input->alt != 0; ui.shift = input->shift != 0; ui.ctrl = input->ctrl != 0;
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}

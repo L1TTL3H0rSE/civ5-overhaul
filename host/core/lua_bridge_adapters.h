@@ -3,7 +3,11 @@
 // Only the opt-in client bridge extends the executable's existing adapters.
 struct Cl4UserInterface : UserInterface {
     bool scratchPublished;
-    Cl4UserInterface() : scratchPublished(false) {}
+    bool clientUiEnabled, focused, focusedWidget, popupUp, cityScreenUp, alt, shift, ctrl, explicitPlot;
+    int selectedCityPlayer, selectedCity, plotX, plotY, modeValue;
+    Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
+        popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
+        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0) {}
 
     void publishScratchDeal() {
         if (scratchDeal == UINT_MAX) {
@@ -17,4 +21,66 @@ struct Cl4UserInterface : UserInterface {
         // EUI caches this native object across turns; retain its allocation until core teardown.
         if (!scratchPublished) UserInterface::releaseScratchDeal();
     }
+    ICvUnit1* GetHeadSelectedUnit() override {
+        if (!clientUiEnabled) return UserInterface::GetHeadSelectedUnit();
+        if (selectedUnit < 0) return NULL;
+        CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)selectedPlayer));
+        ICvUnit1* unit = player->GetUnit(selectedUnit);
+        if (!unit) selectedPlayer = selectedUnit = -1;
+        return unit;
+    }
+    void selectUnit(ICvUnit1* unit, bool clear, bool toggle, bool sound) override {
+        UserInterface::selectUnit(unit, clear, toggle, sound);
+        if (g.status != "fail") { selectedCityPlayer = selectedCity = -1; explicitPlot = false; }
+    }
+    ICvCity1* getHeadSelectedCity() override {
+        if (!clientUiEnabled) return UserInterface::getHeadSelectedCity();
+        if (selectedCity < 0) return NULL;
+        CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)selectedCityPlayer));
+        ICvCity1* city = player->GetCity(selectedCity);
+        if (!city) selectedCityPlayer = selectedCity = -1;
+        return city;
+    }
+    bool isCitySelected(ICvCity1* city) override {
+        if (!clientUiEnabled) return UserInterface::isCitySelected(city);
+        return city && city->GetOwner() == selectedCityPlayer && city->GetID() == selectedCity;
+    }
+    bool isCitySelection() override {
+        if (!clientUiEnabled) return UserInterface::isCitySelection();
+        CvInterfacePtr<ICvCity1> city(getHeadSelectedCity());
+        return city.get() != NULL;
+    }
+    void clearSelectedCities() override {
+        if (!clientUiEnabled) { UserInterface::clearSelectedCities(); return; }
+        selectedCityPlayer = selectedCity = -1;
+    }
+    void selectCity(ICvCity1* city, bool testProduction) override {
+        if (!clientUiEnabled) { UserInterface::selectCity(city, testProduction); return; }
+        if (testProduction) { engineUnsupported("CL4.selectCity.production_requires_player_v1"); return; }
+        if (!city || city->GetOwner() != CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer()) {
+            engineUnsupported("CL4.selectCity.requires_owned_city"); return;
+        }
+        ClearSelectionList(); selectedCityPlayer = city->GetOwner(); selectedCity = city->GetID(); explicitPlot = false;
+        cl3events::Event event("ui", "ui.selectCity");
+        event.arg("city", "ICvCity1*", cl3events::city(city));
+        event.arg("testProduction", "bool", "false"); event.emit();
+    }
+    ICvPlot1* getSelectionPlot() override {
+        if (!clientUiEnabled) return UserInterface::getSelectionPlot();
+        if (explicitPlot) {
+            if (plotX < 0) return NULL;
+            CvInterfacePtr<ICvMap1> map(ctx->GetMap()); return map->GetPlot(plotX, plotY);
+        }
+        if (selectedUnit >= 0) return UserInterface::getSelectionPlot();
+        CvInterfacePtr<ICvCity1> city(getHeadSelectedCity());
+        if (!city) return NULL;
+        CvInterfacePtr<ICvMap1> map(ctx->GetMap()); return map->GetPlot(city->GetX(), city->GetY());
+    }
+    bool isFocused() override { return clientUiEnabled ? focused : UserInterface::isFocused(); }
+    bool isFocusedWidget() override { return clientUiEnabled ? focusedWidget : UserInterface::isFocusedWidget(); }
+    bool isPopupUp() override { return clientUiEnabled ? popupUp : UserInterface::isPopupUp(); }
+    bool isCityScreenUp() override { return clientUiEnabled ? cityScreenUp : UserInterface::isCityScreenUp(); }
+    int GetInterfaceModeValue() override { return clientUiEnabled ? modeValue : UserInterface::GetInterfaceModeValue(); }
 };

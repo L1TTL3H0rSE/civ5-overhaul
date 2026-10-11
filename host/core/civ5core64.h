@@ -74,6 +74,29 @@ CIV5CORE_API int civ5core_lua_push_scratch_deal(civ5core_handle handle, lua_Stat
 CIV5CORE_API int civ5core_lua_install_ui(civ5core_handle handle, lua_State* root);
 /* Borrowed JSON, as for CL3. Reads the actual adapter/DLL getters. */
 CIV5CORE_API const char* civ5core_ui_read(civ5core_handle handle);
+/* Native selection objects: nil is a successful push when no object exists.
+ * Head-unit filters delayed death; selected-unit ID in ui_read does not.
+ * Unit/city/plot values are borrowed, so reacquire after a core mutation.
+ */
+CIV5CORE_API int civ5core_lua_push_head_unit(civ5core_handle handle, lua_State* state);
+CIV5CORE_API int civ5core_lua_push_head_city(civ5core_handle handle, lua_State* state);
+CIV5CORE_API int civ5core_lua_push_selection_plot(civ5core_handle handle, lua_State* state);
+/* These change only adapter selection/input, never perform a player action.
+ * Unit selection reuses the host's single-unit replacement path. (-1,-1)
+ * clears; nonempty selections must belong to the active human. Commands,
+ * cycling/grouping and city selection with production effects require player_v1.
+ */
+CIV5CORE_API int civ5core_ui_select_unit(civ5core_handle handle, int player, int unit);
+CIV5CORE_API int civ5core_ui_select_city(civ5core_handle handle, int player, int city);
+CIV5CORE_API int civ5core_ui_select_plot(civ5core_handle handle, int x, int y);
+typedef struct civ5core_ui_input {
+    uint32_t size;
+    int32_t interface_mode, interface_mode_value;
+    int32_t focused, focused_widget, popup_up, city_screen_up;
+    int32_t alt, shift, ctrl;
+} civ5core_ui_input;
+/* Atomic validated input snapshot; booleans must be 0/1. Not save-file state. */
+CIV5CORE_API int civ5core_ui_set_input(civ5core_handle handle, const civ5core_ui_input* input);
 #ifdef __cplusplus
 }
 #endif
