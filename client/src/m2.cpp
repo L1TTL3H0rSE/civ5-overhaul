@@ -1,5 +1,6 @@
 #include "m2.h"
 #include "sv_session.h"
+#include "sv_draw.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
@@ -201,6 +202,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     }
     startCoreTrace(lua);
     core.report["ui_state_basis"] = "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED";
+    if (strategic.active()) core.report["ui_state_basis"] = "C6b human-active T129; C4b HUD and explicit diagnostic strategic view; native restoration NOT VERIFIED";
     // Probe the real root without constructing or caching a context environment.
     const char *probe = "return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize())}";
     require(luaL_loadstring(lua.state, probe) == 0, "core probe compile");
@@ -231,8 +233,20 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
     diagnostics(ui, lua);
+    SvScene scene;
+    if (strategic.active()) {
+        require(args.count("--sv-camera"), "restored C6 camera UNKNOWN; provide explicit --sv-camera diagnostic stimulus");
+        J camera=jsonFile(args.find("--sv-camera")->second);
+        require(camera["show_city_banners"].type==J::Bool,"explicit second strategic flag required; native producer UNKNOWN");
+        lua.providerState["sv"]["show_city_banners"]=camera["show_city_banners"];
+        lua.evaluate(ui.root,"ToggleStrategicView(); return nil");
+        try { lua.pump(); } catch (const std::exception &e) { ui.issue("C6 view entry",e.what(),ui.root); }
+        ui.layout(ui.root);
+        scene.prepare(ui,strategic.plots,camera);
+    }
     Renderer renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
+    if (strategic.active()) renderer.probe["world"]=scene.report;
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
     renderer.probe["frames"] = J::array();
     double previous = seconds();
@@ -242,13 +256,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.tick(ui.root, now-previous); previous = now;
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
         ui.layout(ui.root);
-        renderer.begin(); ui.draw(renderer, ui.root);
+        renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);
         writeText("client/out/m2-draw-ownership.json", m2DrawManifest(ui).dump() + "\n");
-        std::string path = "client/out/m2-frame-" + J(i+1).dump() + ".png";
+        std::string path = std::string(strategic.active() ? "client/out/sv-frame-" : "client/out/m2-frame-") + J(i+1).dump() + ".png";
         renderer.screenshot(path); renderer.present();
         J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;
         renderer.probe["frames"].add(frame);
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
+        if (strategic.active()) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
         diagnostics(ui, lua);
     }
     ui.destroy(ui.root);

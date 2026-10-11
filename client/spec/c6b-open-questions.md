@@ -27,6 +27,12 @@ source. No native binary or private analyst artifacts were inspected.
    this does not qualify identical runtime type/asset selection. Join core
    numeric IDs to its own Type/ArtDefineTag first and qualify those names
    against the C6a candidate envelope. Never index C6a tables with CL3 IDs.
+   The T129 snapshot reaches RESOURCE_COFFEE, AMBER, JADE, OLIVE, LAPIS,
+   MAIZE and RICE, absent from the C6a Resources bindings. Ten visible cells
+   were refused by the art join in the first capture. Please requalify the
+   loaded DATA profile before extending the asset envelope or claiming a
+   complete active resource layer. Runtime GameInfoTypes also validates the
+   numeric-ID-to-Type join; this is distinct from native mount selection.
 
 The 26 command ABI gaps and four engine provider requests remain exactly the
 ones in `sv-command-map.json`. Native conformance is NOT VERIFIED until A6;

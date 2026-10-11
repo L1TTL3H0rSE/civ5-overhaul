@@ -9,6 +9,12 @@ local result = {active_player=active, team=team, turn=Game.GetGameTurn(),
     width=width, height=height, wrap_x=Map.IsWrapX(), wrap_y=Map.IsWrapY(), plot_batches={},
     counts={unexplored=0, revealed=0, visible=0, resources=0, improvements=0, routes=0, cities=0, units=0, river_edges=0}}
 local capital = player:GetCapitalCity()
+result.type_ids={}
+for name,id in pairs(GameInfoTypes) do
+    if name:match('^RESOURCE_') or name:match('^TERRAIN_') or name:match('^FEATURE_') or name:match('^IMPROVEMENT_') or name:match('^UNIT_') then
+        result.type_ids[name]=id
+    end
+end
 result.checkpoint = {turn=result.turn, year=Game.GetGameTurnYear(), active_player=active, team=team,
     human=player:IsHuman(), turn_active=player:IsTurnActive()}
 if capital then result.capital={x=capital:GetX(),y=capital:GetY(),id=capital:GetID()} end
