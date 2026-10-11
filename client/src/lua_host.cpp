@@ -279,6 +279,14 @@ int LuaHost::eventIndex(lua_State *L) {
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     std::string prefix = lua_tostring(L, lua_upvalueindex(3));
     std::string name = prefix + "." + luaL_checkstring(L, 2);
+    if (h->nativeEnabled() && prefix == "GameEvents") {
+        lua_newtable(L); const J &methods = nativeEntry("GameEvents.*")["operations"];
+        for (size_t i = 0; i < methods.a.size(); ++i) if (methods[i].str().substr(0, 2) != "__") {
+            h->closure(L, n, name + "." + methods[i].str()); lua_setfield(L, -2, methods[i].str().c_str());
+        }
+        lua_newtable(L); h->closure(L, n, name + ".__call"); lua_setfield(L, -2, "__call"); lua_setmetatable(L, -2);
+        lua_pushvalue(L, -1); lua_setfield(L, 1, lua_tostring(L, 2)); return 1;
+    }
     if (h->nativeEnabled() && prefix == "Events") {
         if (nativeEntry(name).type == J::Null) { lua_pushnil(L); return 1; }
         lua_newtable(L);
@@ -1101,6 +1109,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     }
     if (name.substr(0, 7) == "Events." || name.substr(0, 10) == "LuaEvents." ||
         name.substr(0, 11) == "GameEvents.") {
+        require(!nativeEnabled() || name.substr(0, 11) != "GameEvents.",
+            "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement");
         size_t split = name.find_last_of('.');
         std::string event = name.substr(0, split), method = name.substr(split + 1);
         bool luaEvent = name.substr(0, 10) == "LuaEvents.";

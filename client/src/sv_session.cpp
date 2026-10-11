@@ -69,7 +69,7 @@ void SvSession::progress(void *user, const char *json) {
     } catch (const std::exception &e) { s.callbackError = e.what(); }
     catch (...) { s.callbackError = "unknown progress exception"; }
 }
-void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile) {
+void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile, bool commandExperiment) {
     handle = core; lua = &host; choices = profile["sv_resume_choices"];
     HMODULE module = GetModuleHandleA("civ5core64.dll"); require(module != NULL, "borrow M2 CL3 module");
     observe = (decltype(observe))GetProcAddress(module, "civ5core_observe");
@@ -91,19 +91,42 @@ void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile) {
     auto interactive = (decltype(&civ5core_end_turn_interactive))GetProcAddress(module, "civ5core_end_turn_interactive");
     require(interactive != NULL, "CL5 interactive continuation export missing");
     J result;
-    for (;;) {
+    report["resume_api"] = commandExperiment ? "CL5 interactive; disposable command experiment" : "CL3 synchronous on CL5; unchanged T129 capture state";
+    if (!commandExperiment) {
+        // A CL5 mandatory pause forbids caller Lua reads; the synchronous API returns the same checkpoint idle.
+        result = copied(endTurn(handle, 90000, progress, this));
+        require(callbackError.empty(), callbackError); drain();
+    } else for (;;) {
         svDiskGate("CL5 interactive continuation audit snapshots");
         result = copied(interactive(handle, 90000));
         report["progress"].add(result); drain();
         writeText("client/out/sv-session.json", report.dump()+"\n");
         if (result["status"].str() != "pending_decision") break;
-        if (result["decision_kind"].str() == "mandatory_choice") break;
+        if (result["decision_kind"].str() == "mandatory_choice") {
+            require(result["turn"].num() == 129 && result["blocking_type"].num() == 2 && !report.has("mandatory_resume_command"),
+                "CL-C4G-GAMECORE-SURFACE: no qualified disposable choice for this mandatory checkpoint");
+            J current = copied(legalCommands(handle)), selected;
+            for (size_t i = 0; i < current["commands"].a.size(); ++i) {
+                const J &c = current["commands"][i];
+                if (c["type"].str() == "production_push" && c["unit"].num() == 1174 && c["x"].num() == 1 &&
+                    c["y"].num() == 4 && c["symbol"].str() == "BUILDING_LIBRARY") {
+                    require(selected.type == J::Null, "ambiguous canonical Library tuple"); selected = c;
+                }
+            }
+            require(selected.type != J::Null, "CL5 canonical M3 Library tuple absent; no guessed mandatory answer");
+            svDiskGate("CL5 disposable mandatory Library audit snapshots");
+            J row = J::object(); row["candidate"] = selected; row["reply"] = copied(submit(handle, selected["request"].str().c_str()));
+            row["scope"] = "canonical CL5 M3 Library tuple on disposable command copy; not a HUD capture choice";
+            report["mandatory_resume_command"] = row;
+            writeText("client/out/sv-session.json", report.dump()+"\n");
+            require(row["reply"]["status"].str() == "ok", "canonical Library choice refused"); continue;
+        }
         require(result["decision_kind"].str() == "diplomacy", "unqualified CL5 pending decision");
         answerPending();
     }
     report["resume_reply"] = result;
     J checkpoint = copied(legalCommands(handle));
-    require((result["status"].str() == "ok" || (result["status"].str() == "pending_decision" && result["decision_kind"].str() == "mandatory_choice")) &&
+    require(result["status"].str() == "ok" &&
         checkpoint["turn"].num() == 129 && checkpoint["phase"].str() == "human_active", "CL5 did not reach healthy human-active T129");
     require(choice == choices.a.size(), "recorded resume dialogue sequence changed");
     svInitialize(host); refresh();

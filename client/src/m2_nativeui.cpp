@@ -2,7 +2,8 @@
 namespace c3 {
 static void namedContexts(Node *node, const std::string &name, std::vector<Node *> &found) {
     if (!node || !node->alive) return;
-    std::string file = node->source.substr(node->source.find_last_of("/\\") + 1);
+    const std::string &source = node->source.empty() ? node->luaSource : node->source;
+    std::string file = source.substr(source.find_last_of("/\\") + 1);
     size_t dot = file.find_last_of('.'); if (dot != std::string::npos) file.resize(dot);
     if (node->isContext() && lower(file) == lower(name)) found.push_back(node);
     for (size_t i = 0; i < node->children.size(); ++i) namedContexts(node->children[i], name, found);
@@ -137,6 +138,37 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
         require(adopt, "CL-C4G-GAMECORE-SURFACE: policy removal tuple unsupported by CL5");
         J row = dataRow(policy ? "Policies" : "PolicyBranchTypes", id); require(row["Type"].type == J::String, "policy ID absent");
         coreCommand(policy ? "policy" : "policy_branch", -1, -1, -1, row["Type"].str()); return 0;
+    }
+    if (name == "Game.CycleUnits") {
+        require(lua_gettop(L) == 3 && lua_toboolean(L, 1), "CL-C4G-NETWORK-COMMANDS: CL5 unit_cycle qualifies clear=true and the complete three-Boolean tuple");
+        coreCommand("unit_cycle", -1, lua_toboolean(L, 2) ? 1 : 0, lua_toboolean(L, 3) ? 1 : 0, "-"); return 0;
+    }
+    if (name == "Game.CityPushOrder") {
+        require(coreHandle && lua_istable(L, 1), "CL-C4G-NETWORK-COMMANDS: live core City required");
+        lua_getfield(L, 1, "__instance"); require(lua_islightuserdata(L, -1), "City native instance absent");
+        void *instance = lua_touserdata(L, -1); lua_pop(L, 1);
+        int identity[2]; const char *methods[] = {"GetOwner", "GetID"};
+        for (int i = 0; i < 2; ++i) {
+            lua_getfield(L, 1, methods[i]); lua_pushvalue(L, 1);
+            if (lua_pcall(L, 1, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
+            identity[i] = (int)luaL_checkinteger(L, -1); lua_pop(L, 1);
+        }
+        lua_getglobal(L, "Players"); lua_rawgeti(L, -1, identity[0]);
+        lua_getfield(L, -1, "GetCityByID"); lua_pushvalue(L, -2); lua_pushinteger(L, identity[1]);
+        if (lua_pcall(L, 2, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
+        require(lua_istable(L, -1), "City is not live in its owner collection");
+        lua_getfield(L, -1, "__instance"); bool same = lua_touserdata(L, -1) == instance; lua_pop(L, 4);
+        require(same, "City wrapper identity differs from the live native City");
+        lua_getglobal(L, "Game"); lua_getfield(L, -1, "GetActivePlayer");
+        if (lua_pcall(L, 0, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
+        bool owned = lua_tointeger(L, -1) == identity[0]; lua_pop(L, 2);
+        require(owned, "CL-C4G-NETWORK-COMMANDS: production City is not owned by the active player");
+        int order = (int)lua_tointeger(L, 2), data = (int)lua_tointeger(L, 3), flags = 0;
+        const char *tables[] = {"Units", "Buildings", "Projects", "Processes"};
+        require(order >= 0 && order < 4, "CL-C4G-NETWORK-COMMANDS: production order domain unsupported");
+        for (int i = 0; i < 3; ++i) if (!lua_isnoneornil(L, i + 4) && lua_toboolean(L, i + 4)) flags |= 1 << i;
+        J row = dataRow(tables[order], data); require(row["Type"].type == J::String, "production ID absent from loaded database");
+        coreCommand("production_push", identity[1], order, flags, row["Type"].str()); return 0;
     }
     return -1;
 }

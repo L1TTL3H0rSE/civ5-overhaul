@@ -69,9 +69,10 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
         legal["player"].dump() + " " + J(unit).dump() + " " + type + " " + J(x).dump() + " " + J(y).dump() + " " + symbol;
     svDiskGate("CL5 client command audit snapshots");
     J reply = copied(bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str()));
-    if (!effects.has("cl5_commands")) effects["cl5_commands"] = J::array();
+    if (effects["cl5_commands"].type == J::Null) effects["cl5_commands"] = J::array();
     J record = J::object(); record["request"] = request; record["reply"] = reply;
-    record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
+    if (reply["status"].str() == "error") coreFailure = reply["error"].str("CL5 command error");
+    else record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
     effects["cl5_commands"].add(record);
     require(reply["status"].str() == "ok", "CL5 command refused: " + reply.dump());
     refreshCoreUI(); return reply;
@@ -112,6 +113,52 @@ static J rootRead(LuaHost &host, const char *code) {
     J result = rc ? J() : host.get(L, -1); lua_settop(L, top);
     require(rc == 0, "CL4 client bridge check: " + error); return result;
 }
+void LuaHost::checkCL5Commands() {
+    J report = J::object(); report["scope"] = "disposable resumed T129 copy; actual Lua adapters and native replies; no HUD capture";
+    report["attempts"] = J::array();
+    const char *types[] = {"unit_cycle", "research_choice", "production_push", "policy", "notification_activate", "notification_dismiss"};
+    for (int i = 0; i < 6; ++i) {
+        J row = J::object(); row["type"] = types[i];
+        if (!coreFailure.empty()) { row["status"] = "NOT RUN"; row["reason"] = coreFailure; report["attempts"].add(row); continue; }
+        J legal = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle)), candidate;
+        for (size_t j = 0; j < legal["commands"].a.size(); ++j)
+            if (legal["commands"][j]["type"].str() == types[i]) { candidate = legal["commands"][j]; break; }
+        row["phase"] = legal["phase"]; row["turn"] = legal["turn"];
+        if (candidate.type == J::Null) { row["status"] = "NOT RUN"; row["reason"] = "no native legal example at this measured state"; report["attempts"].add(row); continue; }
+        row["candidate"] = candidate;
+        J args = J::array(); std::string api;
+        int x = (int)candidate["x"].num(), y = (int)candidate["y"].num(), unit = (int)candidate["unit"].num();
+        if (i == 0) { api = "Game.CycleUnits"; args.add(true); args.add(x != 0); args.add(y != 0); }
+        if (i == 1) { api = "Network.SendResearch"; args.add(dataRow("Technologies", candidate["symbol"])["ID"]); args.add(x); args.add(y); args.add(unit != 0); }
+        if (i == 3) { api = "Network.SendUpdatePolicies"; args.add(dataRow("Policies", candidate["symbol"])["ID"]); args.add(true); args.add(true); }
+        if (i >= 4) { api = i == 4 ? "UI.ActivateNotification" : "UI.RemoveNotification"; args.add(x); }
+        int top = lua_gettop(state); size_t before = effects["cl5_commands"].a.size();
+        try {
+            row["before_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
+            if (i == 2) {
+                const char *tables[] = {"Units", "Buildings", "Projects", "Processes"}; require(x >= 0 && x < 4, "legal production domain");
+                J data = dataRow(tables[x], candidate["symbol"]); require(data["ID"].type == J::Number, "legal production symbol missing");
+                std::string code = "local c=assert(Players[Game.GetActivePlayer()]:GetCityByID(" + J(unit).dump() + ")); Game.CityPushOrder(c," +
+                    J(x).dump() + "," + data["ID"].dump() + "," + (y & 1 ? "true" : "false") + "," + (y & 2 ? "true" : "false") + "," + (y & 4 ? "true" : "false") + "); return true";
+                row["lua"] = code; rootRead(*this, code.c_str());
+            } else {
+                row["api"] = api; row["args"] = args; closure(state, NULL, api);
+                for (size_t j = 0; j < args.a.size(); ++j) push(state, args[j]);
+                if (lua_pcall(state, (int)args.a.size(), LUA_MULTRET, 0)) throw std::runtime_error(lua_tostring(state, -1));
+                require(lua_gettop(state) == top, "command wrapper changed zero-result contract");
+            }
+            require(effects["cl5_commands"].a.size() == before + 1, "command adapter did not submit exactly once");
+            row["command"] = effects["cl5_commands"].a.back();
+            require(row["command"]["request"].str() == candidate["request"].str(), "Lua tuple differs from selected native legal example");
+            row["after_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
+            row["status"] = "EXECUTED";
+        } catch (const std::exception &e) { row["status"] = "FAILED"; row["error"] = e.what(); }
+        lua_settop(state, top); report["attempts"].add(row);
+        writeText("client/out/m2-cl5-command-check.json", report.dump() + "\n");
+    }
+    report["semantics"] = "EXECUTED means exact legal tuple accepted through the adapter; native effects are retained, wider gameplay conformance is not asserted";
+    writeText("client/out/m2-cl5-command-check.json", report.dump() + "\n");
+}
 void LuaHost::checkCoreBridges() {
     J report = J::object();
     report["before"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
@@ -149,9 +196,14 @@ void LuaHost::checkCoreBridges() {
 }
 void LuaHost::initializeCoreFramework() {
     require(coreHandle && contexts.empty(), "CL4 framework requires attached root before contexts");
+    // Public CvLuaGame tuples enter the same guarded human-command boundary as Network.
+    lua_getglobal(state, "Game");
+    closure(state, NULL, "Game.CycleUnits"); lua_setfield(state, -2, "CycleUnits");
+    closure(state, NULL, "Game.CityPushOrder"); lua_setfield(state, -2, "CityPushOrder");
+    lua_pop(state, 1);
     lua_getglobal(state, "UI");
-    const char *clientSetters[] = {"SetInterfaceMode", "SetInterfaceModeValue", "SetCityScreenUp"};
-    for (int i = 0; i < 3; ++i) { closure(state, NULL, std::string("UI.") + clientSetters[i]); lua_setfield(state, -2, clientSetters[i]); }
+    const char *clientSetters[] = {"SetInterfaceMode", "SetInterfaceModeValue", "SetCityScreenUp", "ActivateNotification", "RemoveNotification"};
+    for (int i = 0; i < sizeof(clientSetters)/sizeof(*clientSetters); ++i) { closure(state, NULL, std::string("UI.") + clientSetters[i]); lua_setfield(state, -2, clientSetters[i]); }
     lua_pop(state, 1);
     lua_newtable(state); lua_setglobal(state, "Threads");
     J includes = J::array();
@@ -182,7 +234,7 @@ void LuaHost::initializeCoreFramework() {
 void LuaHost::registerCoreContext(Node *n) {
     LuaContext &context = contexts[n];
     lua_State *L = context.thread;
-    std::string name = n->id.empty() ? n->instance.substr(n->instance.find_last_of('/') + 1) : n->id;
+    std::string name = n->id.empty() ? n->instance.substr(n->instance.find_last_of("/\\") + 1) : n->id;
     lua_pushlstring(L, name.data(), name.size()); lua_setglobal(L, "StateName");
     // VP observes registration before the client's already-built service values are published.
     const char *registration =
@@ -205,7 +257,8 @@ void LuaHost::registerCoreContext(Node *n) {
     if (!effects.has("framework_registrations")) effects["framework_registrations"] = J::array();
     registered["context"] = n->instance; registered["environment_ref"] = context.environment;
     registered["support"] = name == "ToolTips" || name == "VPUI_loader";
-    registered["completed"] = registered["environment_identity"].boolean() && !registered["listener_pending"].boolean();
+    registered["framework_ignored_tooltips"] = name == "ToolTips";
+    registered["completed"] = (name == "ToolTips" || registered["environment_identity"].boolean()) && !registered["listener_pending"].boolean();
     effects["framework_registrations"].add(registered);
     m2Trace(*this, "context registration", registered);
 }

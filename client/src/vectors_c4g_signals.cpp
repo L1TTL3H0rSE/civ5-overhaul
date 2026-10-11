@@ -26,7 +26,6 @@ J c4gSignalsVector(MenuProbe &p, const std::string &id, const J &in) {
         out["protected"] = !propagated; out["bridge_success"] = p.lua.calls.a.back()["completed"]; return out;
     }
     if (in.has("namespace")) {
-        require(in["namespace"].str() != "GameEvents", "NOT RUN: dynamic GameEvents requires attached shared core");
         std::string name = in["namespace"].str() + "." + in["name"].str();
         out["dynamic_name"] = p.lua.evaluate(p.context, "return type(" + name + ")== 'table'");
         out["has_CallImmediate"] = p.lua.evaluate(p.context, "return " + name + ".CallImmediate ~= nil"); return out;

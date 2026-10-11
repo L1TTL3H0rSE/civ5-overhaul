@@ -25,7 +25,7 @@ class SvSession {
     J report, plots, legal;
     SvSession();
     ~SvSession();
-    void start(civ5core_handle core, LuaHost &host, const J &profile);
+    void start(civ5core_handle core, LuaHost &host, const J &profile, bool commandExperiment = false);
     void refresh();
     void verifyReadOnly();
     // Explicit intent identity; native C4 head-selection coherence still needs the CL4 bridge.
