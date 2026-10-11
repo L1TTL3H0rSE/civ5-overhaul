@@ -11,7 +11,8 @@ import subprocess
 from c4b_profile import identity, OUT, REPO
 from sv_gate import disk_gate
 
-STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs')
+STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
+               else 'D:/' + REPO.name + '-20261011/runs')
 
 
 def write(path, value):

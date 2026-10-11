@@ -269,6 +269,17 @@ int LuaHost::eventIndex(lua_State *L) {
     lua_setfield(L, 1, lua_tostring(L, 2));
     return 1;
 }
+void LuaHost::prepareCoreUI() {
+    require(contexts.empty() && !services.count("UI"), "CL4 UI must precede context creation");
+    lua_newtable(state);
+    lua_newtable(state);
+    closure(state, NULL, "UI", providerIndex);
+    lua_setfield(state, -2, "__index");
+    lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1);
+    services["UI"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "UI");
+}
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;

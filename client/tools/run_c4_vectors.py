@@ -6,6 +6,7 @@ import copy
 import hashlib
 import sqlite3
 import time
+import argparse
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
@@ -58,12 +59,17 @@ def outcome(response, expected):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--baseline', action='store_true', help='original 84 C4b vectors only')
+    args = parser.parse_args()
     out = OUT / 'c4-vectors'
     out.mkdir(exist_ok=True)
     executable = hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest()
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
                    started=time.time(), executable_sha256=executable, inputs={})
     for path in sorted((REPO / 'client/spec/contract-vectors').glob('C4-*.json')):
+        if args.baseline and path.stem in ('C4-PROVIDERS', 'C4-SOURCES', 'C4-AUTOSIZE', 'C4-GLYPHS', 'C4-WIDGETS', 'C4-ENV'):
+            continue
         doc = json.loads(path.read_text(encoding='utf-8'))
         target = out / path.name
         inputs = stimulus(doc)
@@ -97,7 +103,8 @@ def main():
             summary[status] += counts[status]
         (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
         print(path.stem, counts, flush=True)
-    assert len(summary['vectors']) == 84 and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == 84
+    total = 84 if args.baseline else 216
+    assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()
     (OUT / 'm2-c4-vectors.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')

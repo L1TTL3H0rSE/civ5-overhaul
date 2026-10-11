@@ -3,6 +3,7 @@
 #include "sv_draw.h"
 #include "sv_path.h"
 #include "sv_commands.h"
+#include "sv_gate.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
@@ -89,6 +90,7 @@ class Core {
         // ALTERED_SEARCH_PATH requires Windows separators to locate sibling dependencies.
         std::replace(libraryPath.begin(), libraryPath.end(), '/', '\\');
         report["library_path"] = libraryPath;
+        svDiskGate("M2 core library load");
         memoryGate("M2 core library load");
         library = LoadLibraryExW(wide(libraryPath).c_str(), NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
         report["library_load_error"] = library ? 0 : (double)GetLastError();
@@ -102,12 +104,14 @@ class Core {
         require(open && loadSave && close && error && attach, "CL2 public ABI export missing");
         std::string registry = config["registry"].str();
         civ5core_options options = {sizeof(options), output.c_str(), registry.c_str()};
+        svDiskGate("M2 core open");
         memoryGate("M2 core open");
         report["memory_before_open"] = processMemory();
         double start = seconds();
         handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
         if (!handle) throw std::runtime_error(error());
         report["open_seconds"] = seconds() - start;
+        svDiskGate("M2 core save load");
         memoryGate("M2 core save load");
         report["memory_before_load"] = processMemory();
         start = seconds();
@@ -145,6 +149,11 @@ class Core {
             lua_pop(lua.state, 1);
         }
         if (!attach(handle, lua.state)) throw std::runtime_error(error());
+        lua.prepareCoreUI();
+        auto install = (decltype(&civ5core_lua_install_ui))GetProcAddress(library, "civ5core_lua_install_ui");
+        require(install != NULL, "CL4 UI installer missing");
+        if (!install(handle, lua.state)) throw std::runtime_error(error());
+        report["cl4_ui_installed_before_drain"] = true;
         lua_pushnil(lua.state);
         while (lua_next(lua.state, LUA_GLOBALSINDEX)) {
             if (lua_type(lua.state, -2) == LUA_TSTRING && !existing.count(lua_tostring(lua.state, -2)))

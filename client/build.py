@@ -35,6 +35,7 @@ def main():
         return hashlib.sha256(path.read_bytes()).hexdigest()
     def call(name, argv):
         argv = list(map(str, argv))
+        disk_gate(name)
         while True:
             probe = subprocess.run(['powershell', '-NoProfile', '-Command',
                 '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],

@@ -95,6 +95,7 @@ class LuaHost : public Hooks {
     int options(lua_State *L, const std::string &name);
     int preGame(lua_State *L, Node *node, const std::string &name);
     void bootstrap();
+    void prepareCoreUI();
     void loadPreGameSettings(const std::string &phase);
     void resetSlots();
     void setMapScript(const std::string &path);
