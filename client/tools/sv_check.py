@@ -3,7 +3,6 @@ import argparse
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import time
@@ -57,7 +56,7 @@ def main():
     run('c6-vectors', [sys.executable, 'client/tools/run_sv_vectors.py'], (0, 1))
     root, runtime_out, profile = prepare_run('sv-'+args.step, 'sv-profile.json')
     for name in ('sv-profile.json', 'sv-storage.json'):
-        shutil.copy2(runtime_out / name, directory / name)
+        copy_file(runtime_out / name, directory / name)
     before = identity(Path(profile['core']['save']['path']))
     frozen = list(profile['core']['bundle_files'].values()) + [profile['core'][k]
         for k in ('database', 'localization', 'registry_identity', 'save')]
@@ -88,7 +87,7 @@ def main():
             for path in runtime_out.glob(pattern):
                 if path.stat().st_mtime >= start:
                     copy_file(path, directory / path.name)
-        shutil.copy2(OUT / 'sv-vectors.json', directory / 'sv-vectors.json')
+        copy_file(OUT / 'sv-vectors.json', directory / 'sv-vectors.json')
         write(directory / 'identity.json', dict(executable=identity(OUT / 'client.exe'),
             profile=identity(runtime_out / 'sv-profile.json'), source_profile=identity(OUT / 'sv-profile.json'),
             artifacts=[identity(p) for p in directory.iterdir() if p.is_file()]))

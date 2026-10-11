@@ -1,6 +1,8 @@
 #include "m2.h"
+#include "sv_gate.h"
 #include "../../host/core/civ5core64.h"
 namespace c3 {
+void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 template<class T> static T bridge(const char *name) {
     T result = (T)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name);
     require(result != NULL, std::string("CL4 export missing: ") + name);
@@ -11,10 +13,10 @@ static void accepted(int result) {
 }
 static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
 J notificationArgs(const J &row) {
-    const char *keys[] = {"iID", "type", "cTooltip", "cSummary", "iGameData", "iExtraGameData", "ePlayer"};
+    const char *keys[] = {"id", "type", "text", "summary", "data", "extra", "player"};
     J fields = J::object(), args = J::array();
     for (size_t i = 0; i < row["payload"].a.size(); ++i) fields[row["payload"][i]["name"].str()] = row["payload"][i]["value"];
-    require(fields.has("iID") && fields.has("ePlayer"), "CL4 notification ID/player payload contract");
+    require(fields["id"].type == J::Number && fields["player"].type == J::Number, "CL4 notification ID/player payload contract");
     if (row["name"].str() == "ui.AddNotification") {
         for (int i = 0; i < 7; ++i) {
             require(fields.has(keys[i]), "CL4 notification field missing: " + std::string(keys[i]));
@@ -23,7 +25,7 @@ J notificationArgs(const J &row) {
         }
     } else {
         require(row["name"].str() == "ui.RemoveNotification", "CL4 notification event name");
-        args.add(fields["iID"]); args.add(fields["ePlayer"]);
+        args.add(fields["id"]); args.add(fields["player"]);
     }
     return args;
 }
@@ -139,13 +141,17 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         accepted(bridge<decltype(&civ5core_ui_rebroadcast_notifications)>("civ5core_ui_rebroadcast_notifications")(coreHandle));
         effects["cl4_initial_rebroadcast"] = "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED";
     }
-    if (update) accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
+    if (update) {
+        svDiskGate("CL4 notification update audit snapshots");
+        accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
+    }
     for (;;) {
         J batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle));
         require(batch.type == J::Array, "CL4 callback array required");
         if (batch.a.empty()) break;
         for (size_t i = 0; i < batch.a.size(); ++i) {
             J row = batch[i];
+            m2Trace(*this, "CL4 callback dequeue", row);
             row["client_sequence"] = sequence++;
             row["disposition"] = "NOT RUN: callback-to-Lua mapping/visibility requires contract";
             std::string name = row["name"].str();

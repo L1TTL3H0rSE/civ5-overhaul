@@ -101,7 +101,7 @@ static J c4Vector(Vfs &v, const std::string &family, const J &in) {
         p.lua.evaluate(p.context, "Events.NotificationAdded.Add(function(...) "
             "__received={...}; __types={}; __arity=select('#',...); "
             "for i=1,__arity do __types[i]=type(select(i,...)) end end); return nil");
-        const char *keys[] = {"iID", "type", "cTooltip", "cSummary", "iGameData", "iExtraGameData", "ePlayer"};
+        const char *keys[] = {"id", "type", "text", "summary", "data", "extra", "player"};
         J record = J::object(); record["name"] = "ui.AddNotification"; record["payload"] = J::array();
         for (int i = 6; i >= 0; --i) {
             J field = J::object(); field["name"] = keys[i]; field["value"] = in["native_event_fields_in_delivery_order"][i];

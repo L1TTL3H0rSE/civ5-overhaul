@@ -1,4 +1,5 @@
 #include "m2.h"
+#include "sv_gate.h"
 namespace c3 {
 static std::map<lua_CFunction, J> coreFunctions;
 static FILE *coreLog = NULL;
@@ -7,6 +8,7 @@ void m2Trace(LuaHost &host, const std::string &stage, const J &value) {
     if (!luaLog || !host.ui.vfs.profile["m2"].boolean()) return;
     J row = J::object(); row["stage"] = stage; row["value"] = value;
     std::string line = row.dump() + "\n";
+    if (line.size() >= 1 << 20) svDiskGate("M2 execution journal row");
     require(fwrite(line.data(), 1, line.size(), luaLog) == line.size() && fflush(luaLog) == 0, "M2 live Lua trace write");
 }
 static void registeredFunctions(lua_State *L, int table, const std::string &path, std::set<const void *> &seen, int depth) {
