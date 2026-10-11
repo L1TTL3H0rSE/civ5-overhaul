@@ -6,12 +6,29 @@ struct Cl4UserInterface : UserInterface {
     bool scratchPublished;
     bool clientUiEnabled, focused, focusedWidget, popupUp, cityScreenUp, alt, shift, ctrl, explicitPlot;
     int selectedCityPlayer, selectedCity, plotX, plotY, modeValue;
-    cl3events::Queue callbacks;
+    cl3events::Queue* callbacks;
     std::map<std::pair<int, int>, Cl4Notification> notifications;
     unsigned notificationUpdates;
     Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
         popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
-        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), notificationUpdates(0) {}
+        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0) {}
+    ~Cl4UserInterface() { delete callbacks; }
+
+    void enableCallbacks() {
+        if (callbacks) return;
+        callbacks = new cl3events::Queue;
+        // Preserve undrained load callbacks without allocating a second stream for old callers.
+        try {
+            const std::deque<std::string>& records = cl3events::queue->records;
+            for (std::deque<std::string>::const_iterator it = records.begin(); it != records.end(); ++it) {
+                size_t comma = it->find(',');
+                std::string body = it->substr(comma + 1, it->size() - comma - 2);
+                if (body.find("\"kind\":\"ui\",") == 0 || body.find("\"kind\":\"engine\",") == 0)
+                    callbacks->push(body);
+            }
+        } catch (...) { delete callbacks; callbacks = NULL; throw; }
+        cl3events::install(cl3events::queue, callbacks);
+    }
 
     void publishScratchDeal() {
         if (scratchDeal == UINT_MAX) {
@@ -87,6 +104,17 @@ struct Cl4UserInterface : UserInterface {
     bool isPopupUp() override { return clientUiEnabled ? popupUp : UserInterface::isPopupUp(); }
     bool isCityScreenUp() override { return clientUiEnabled ? cityScreenUp : UserInterface::isCityScreenUp(); }
     int GetInterfaceModeValue() override { return clientUiEnabled ? modeValue : UserInterface::GetInterfaceModeValue(); }
+    bool CanDoInterfaceMode(InterfaceModeTypes value, bool testVisible) override {
+        if (!clientUiEnabled) return UserInterface::CanDoInterfaceMode(value, testVisible);
+        if (value < 0 || value >= NUM_INTERFACEMODE_TYPES || isCitySelection()) return false;
+        CvInterfacePtr<ICvUnit1> unit(GetHeadSelectedUnit());
+        return unit && !unit->IsDelayedDeathExported() && unit->CanDoInterfaceMode(value, testVisible);
+    }
+    void ToggleStrategicView() override {
+        if (!clientUiEnabled) { UserInterface::ToggleStrategicView(); return; }
+        // Native canDoControl also emits this request; only the client owns the renderer state.
+        cl3events::Event("ui", "ui.ToggleStrategicView").emit();
+    }
     void AddNotification(int id, NotificationTypes type, const char* text, const char* summary, int data, int extra, PlayerTypes player, int x, int y) override {
         Cl4Notification value(id, type, text, summary, data, extra, player, x, y);
         std::pair<int, int> key(player, id);

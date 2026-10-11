@@ -36,7 +36,8 @@ extern "C" const char* civ5core_ui_drain_callbacks(civ5core_handle id) {
     try {
         requireCore(core && id && core->id == id, "invalid or closed core handle");
         requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
-        coreJson = core->engine.ui.callbacks.drain();
+        core->engine.ui.enableCallbacks();
+        coreJson = core->engine.ui.callbacks->drain();
         return coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }

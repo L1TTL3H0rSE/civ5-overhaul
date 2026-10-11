@@ -1,5 +1,6 @@
 """Admission gate for CL2 compiler/linker and native load operations."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
@@ -9,6 +10,13 @@ def wait(name, log, minimum_mb=6144):
     log = Path(log)
     log.parent.mkdir(parents=True, exist_ok=True)
     while True:
+        if os.environ.get('CIV5_CL4_DISK_GATE_LOG'):
+            # Recheck disk after every memory wait, including unchanged CL2/CL3 callers.
+            try:
+                from . import disk_gate
+            except ImportError:
+                import disk_gate
+            disk_gate.wait(name, os.environ['CIV5_CL4_DISK_GATE_LOG'])
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
             '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
             capture_output=True, text=True, check=True)

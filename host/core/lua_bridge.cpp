@@ -72,6 +72,7 @@ extern "C" int civ5core_lua_install_ui(civ5core_handle id, lua_State* L) {
             coreError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "CL4 UI registration failed";
             lua_pop(L, 1); return 0;
         }
+        core->engine.ui.enableCallbacks();
         core->engine.ui.clientUiEnabled = true;
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
@@ -87,8 +88,8 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
             CvInterfacePtr<ICvDeal1> deal(core->engine.ui.GetScratchDeal());
             requireCore(deal.get() != NULL, "native scratch deal missing");
             coreJson += "{\"from_player\":" + num(deal->GetFromPlayer())
-                + ",\"to_player\":" + num(deal->GetToPlayer()) + ",\"start_turn\":" + num(deal->GetStartTurn())
-                + ",\"duration\":" + num(deal->GetDuration()) + ",\"end_turn\":" + num(deal->GetEndTurn()) + "}";
+                + ",\"to_player\":" + num(deal->GetToPlayer()) + ",\"start_turn\":" + cl3events::integer(deal->GetStartTurn())
+                + ",\"duration\":" + cl3events::integer(deal->GetDuration()) + ",\"end_turn\":" + cl3events::integer(deal->GetEndTurn()) + "}";
         }
         coreJson += readUiState() + "}";
         return coreJson.c_str();

@@ -54,6 +54,7 @@ int uiSelectionPlot(lua_State* L) {
 enum UiQuery { SelectedUnitID, InterfaceMode, CityScreenUp, InterfaceModeValue };
 int uiStateQuery(lua_State* L) {
     int value = 0, kind = (int)lua_tointeger(L, lua_upvalueindex(2));
+    bool failed = false;
     try {
         checkClientLua(bridgeHandle(L), L);
         Cl4UserInterface& ui = core->engine.ui;
@@ -61,12 +62,14 @@ int uiStateQuery(lua_State* L) {
         else if (kind == InterfaceMode) value = ui.getInterfaceMode();
         else if (kind == CityScreenUp) value = ui.isCityScreenUp();
         else value = ui.GetInterfaceModeValue();
-    } catch (const std::exception& error) { coreError = error.what(); return luaL_error(L, "%s", coreError.c_str()); }
+    } catch (const std::exception& error) { coreError = error.what(); failed = true; }
+    if (failed) return luaL_error(L, "%s", coreError.c_str());
     if (kind == CityScreenUp) lua_pushboolean(L, value); else lua_pushinteger(L, value);
     return 1;
 }
 int uiSelectUnit(lua_State* L) {
     int player = -1, unitID = -1;
+    bool failed = false;
     // Only the shared host's replacement selection has a qualified effect path.
     if (!lua_toboolean(L, 2) || luaL_optint(L, 3, 0) || luaL_optint(L, 4, 0))
         return luaL_error(L, "CL4 SelectUnit requires (unit,true,0,0); other selection modes need player_v1 support");
@@ -80,18 +83,21 @@ int uiSelectUnit(lua_State* L) {
         CvInterfacePtr<ICvUnit1> unit(core->context->GetScriptSystemUtility()->GetCvUnitInstance(L, 1, false));
         requireCore(unit.get() != NULL, "SelectUnit requires a live native Unit");
         player = unit->GetOwner(); unitID = unit->GetID();
-    } catch (const std::exception& error) { coreError = error.what(); return luaL_error(L, "%s", coreError.c_str()); }
+    } catch (const std::exception& error) { coreError = error.what(); failed = true; }
+    if (failed) return luaL_error(L, "%s", coreError.c_str());
     if (!civ5core_ui_select_unit(bridgeHandle(L), player, unitID)) return luaL_error(L, "%s", civ5core_last_error());
     return 0;
 }
 int uiSetMode(lua_State* L) {
     lua_Number value = luaL_checknumber(L, 1);
+    bool failed = false;
     if (!_finite(value) || value < 0 || value >= NUM_INTERFACEMODE_TYPES || value != (int)value)
         return luaL_error(L, "invalid interface mode");
     try {
         checkClientLua(bridgeHandle(L), L);
         core->engine.ui.setInterfaceMode((InterfaceModeTypes)(int)value);
-    } catch (const std::exception& error) { coreError = error.what(); return luaL_error(L, "%s", coreError.c_str()); }
+    } catch (const std::exception& error) { coreError = error.what(); failed = true; }
+    if (failed) return luaL_error(L, "%s", coreError.c_str());
     return 0;
 }
 void installUiState(lua_State* L) {

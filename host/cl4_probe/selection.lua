@@ -9,6 +9,7 @@ assert(UI.GetHeadSelectedUnit() == unit and UI.GetSelectedUnitID() == unit:GetID
 assert(unit:IsSelected())
 assert(UI.GetSelectionPlot() == Map.GetPlot(unit:GetX(), unit:GetY()))
 assert(not pcall(UI.SelectUnit, unit, false, 0, 0))
+assert(not pcall(UI.SelectUnit, unit)) -- UnitPanel's omitted flag is false; this shared-host variant is still missing.
 assert(not pcall(UI.SelectUnit, {}, true, 0, 0))
 assert(UI.GetHeadSelectedUnit() == unit)
 local mode = UI.GetInterfaceMode()
