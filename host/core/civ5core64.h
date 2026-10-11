@@ -158,6 +158,11 @@ CIV5CORE_API int civ5core_lua_push_unit_combat_infos(civ5core_handle handle, lua
  * this diagnostic MUST NOT be installed as ArtInfo/framework completion.
  */
 CIV5CORE_API const char* civ5core_art_data(civ5core_handle handle);
+/* Exact supplied engine mod registry, including versions/names/input order.
+ * It is not the nine-mod UI activation/VFS registry: entry points and include
+ * winners are null until that session provider exists (CL6-03).
+ */
+CIV5CORE_API const char* civ5core_mod_registry(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

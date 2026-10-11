@@ -4,10 +4,13 @@
 #include <stdexcept>
 #include <fstream>
 #include <climits>
+#include <vector>
 
 struct ModRegistry {
     bool supplied;
     std::set<std::string> mods, dlc;
+    struct Mod { std::string id, name; int version; Mod() : version(0) {} };
+    std::vector<Mod> ordered;
     ModRegistry() : supplied(false) {}
 
     static std::string guid(std::string id) {
@@ -93,15 +96,15 @@ struct ModRegistry {
                 j.need('[');
                 if (!j.take(']')) {
                     do {
-                        std::string id;
+                        std::string id; Mod mod;
                         if (key=="dlc") id=guid(j.str());
                         else {
                             j.need('{'); std::set<std::string> fields;
                             do {
                                 std::string field=j.str(); if (!fields.insert(field).second) throw std::runtime_error("duplicate mod field"); j.need(':');
                                 if (field=="id") id=guid(j.str());
-                                else if (field=="version") { if (j.integer()<1) throw std::runtime_error("mod version must be positive"); }
-                                else if (field=="name") { std::string name=j.str(); if (name.empty() || name.size()>4096 || name.find('\0')!=std::string::npos) throw std::runtime_error("invalid mod name"); }
+                                else if (field=="version") { mod.version=j.integer(); if (mod.version<1) throw std::runtime_error("mod version must be positive"); }
+                                else if (field=="name") { mod.name=j.str(); if (mod.name.empty() || mod.name.size()>4096 || mod.name.find('\0')!=std::string::npos) throw std::runtime_error("invalid mod name"); }
                                 else throw std::runtime_error("unknown mod field");
                             } while (j.take(','));
                             j.need('}'); if (fields.size()!=3) throw std::runtime_error("mod requires id, version and name");
@@ -109,6 +112,7 @@ struct ModRegistry {
                         std::set<std::string>& ids=key=="mods" ? parsed.mods : parsed.dlc;
                         if (!ids.insert(id).second) throw std::runtime_error("duplicate registry GUID");
                         if (ids.size()>256) throw std::runtime_error("registry exceeds 256 entries");
+                        if (key=="mods") { mod.id=id; parsed.ordered.push_back(mod); }
                     } while (j.take(','));
                     j.need(']');
                 }
