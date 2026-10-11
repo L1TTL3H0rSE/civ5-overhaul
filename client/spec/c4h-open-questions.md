@@ -9,3 +9,5 @@ This is IMPLEMENTER evidence, not an amendment to the analyst contracts. Final m
 Owner pixel conformance remains NOT VERIFIED pending the independent Astra M2 reference and qualified phase/compositing evidence.
 
 - **CL-C4G-UI-SELECTION**: CL5 supplies copied timer/UI state and actual selection objects, but its published header has no game semaphore mutation, city-screen blocking/refresh operation, or owner art-override read bridge. These routes fail explicitly; unit wrappers retain native type/owner and are never converted to unit zero. `m2_nativeui.cpp` implements the qualified supplied-state rules; current core snapshots are retained separately.
+
+- **CL-C4G-LOCALIZATION**: literal UTF-8 adapters are implemented, including native truncation cutoffs. Number/currency/roman/spellout/ordinal wrappers retain their value and pattern but require the qualified transform provider. No public CL5 formatting export is present. Existing `textkey` substitutions and core `Game.GetTurnString` number-pattern path are not replaced with client-made dates or a host-locale formatter.

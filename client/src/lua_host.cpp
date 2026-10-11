@@ -769,6 +769,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (loaded >= 0) return loaded;
     int environmental = environmentCall(L, name);
     if (environmental >= 0) return environmental;
+    int unicode = unicodeCall(L, name);
+    if (unicode >= 0) return unicode;
     int localized = localeCall(L, name);
     if (localized >= 0) return localized;
     int audio = audioCall(L, name);

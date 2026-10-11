@@ -97,6 +97,7 @@ class LuaHost : public Hooks {
     int environmentCall(lua_State *L, const std::string &name);
     static bool localeProvider(const std::string &name);
     int localeCall(lua_State *L, const std::string &name);
+    int unicodeCall(lua_State *L, const std::string &name);
     int audioCall(lua_State *L, const std::string &name);
     int tooltipCall(lua_State *L, Node *node, const std::string &name);
     int options(lua_State *L, const std::string &name);
