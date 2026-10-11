@@ -13,7 +13,9 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
             water[name == "Water_SetSpeed" ? "speed" : "scale"] = (float)((float)lua_tointeger(L, 1) * (name == "Water_SetSpeed" ? 0.01f : 0.001f)); return 0;
         }
         if (name == "Water_SetSpec") {
-            water["spec"] = J::array(); for (int i = 1; i <= 2; ++i) water["spec"].add((float)pow(2., (int)lua_tointeger(L, i) / 4.)); return 0;
+            // The pinned VC90 runtime has pow, but not clang's constant-base exp2 replacement.
+            volatile double base = 2.;
+            water["spec"] = J::array(); for (int i = 1; i <= 2; ++i) water["spec"].add((float)pow(base, (int)lua_tointeger(L, i) / 4.)); return 0;
         }
         if (name == "Water_SetFlowParameters") {
             water["flow"] = J::array(); for (int i = 1; i <= 3; ++i) water["flow"].add((float)((float)lua_tointeger(L, i) * (i == 3 ? 1.f : 0.01f)));

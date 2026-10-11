@@ -80,7 +80,7 @@ J c4gSignalsVector(MenuProbe &p, const std::string &id, const J &in) {
         out["delivery_argument_count"] = (int)payload.a.size(); out["Priority"] = payload[0]["Priority"]; out["Option1"] = payload[0]["Option1"];
     } else if (event == "SerialEventFeatureDestroyed") out["stored_signed16"] = payload;
     else if (event == "SerialEventHexHighlight") {
-        out["native_hex"] = J::array(); for (const char *key : {"x", "y", "z"}) out["native_hex"].add(payload[0][key]);
+        out["native_hex"] = J::array(); const char *keys[] = {"x", "y", "z"}; for (int i = 0; i < 3; ++i) out["native_hex"].add(payload[0][keys[i]]);
         out["native_style"] = pending.request["style"]; out["lua_delivery_argument_count"] = (int)payload.a.size();
     } else if (event == "SerialEventCameraIn") out["number"] = payload[1];
     else if (event == "GameplayFX") { out["native_coordinate_pair"] = pending.request["grid"]; out["native_effect"] = pending.request["effect"]; out["lua_delivery_argument_count"] = (int)payload.a.size(); }

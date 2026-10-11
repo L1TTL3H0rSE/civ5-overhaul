@@ -36,8 +36,8 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
         bool hiding = name == "UIManager.PopModal";
         if (!hiding) ui.modals.push_back(target); else if (found) ui.pendingModalRemoval.push_back(target);
         target->modal = !hiding; target->consume = !hiding;
-        if (target->handlers.count("SetShowHideHandler")) {
-            J args = J::array(); args.add(hiding); args.add(false); invoke(target, target->handlers["SetShowHideHandler"], args);
+        if (target->handlers.count("show")) {
+            J args = J::array(); args.add(hiding); args.add(false); invoke(target, target->handlers["show"], args);
         }
         if (hiding) ui.issue(name, "MEASURE-C4G-UI-PHASE: removal queued; native drain phase not qualified", target);
         return 0;

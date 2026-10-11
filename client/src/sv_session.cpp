@@ -33,7 +33,7 @@ void SvSession::drain() {
 }
 void SvSession::answerPending() {
     J legal = copied(legalCommands(handle));
-    require(choice < choicea.size(), "unrecorded diplomacy interruption; no automatic answer");
+    require(choice < choices.a.size(), "unrecorded diplomacy interruption; no automatic answer");
     const J &record = choices[choice];
     J expected = record["diplomacy"];
     const std::string obsolete = "\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).";

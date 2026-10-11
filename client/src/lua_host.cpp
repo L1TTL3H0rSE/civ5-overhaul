@@ -170,7 +170,8 @@ void LuaHost::proxy(lua_State *L, const char *lib) {
         for (auto i = entries.o.begin(); i != entries.o.end(); ++i) if (i->second["receiver_or_namespace"].str() == lib) {
             std::string key = i->second["name"].str(); lua_getfield(L, -2, key.c_str()); lua_setfield(L, -2, key.c_str());
         }
-        if (std::string(lib) == "math") for (const char *key : {"pi", "huge"}) { lua_getfield(L, -2, key); lua_setfield(L, -2, key); }
+        const char *constants[] = {"pi", "huge"};
+        if (std::string(lib) == "math") for (int i = 0; i < 2; ++i) { lua_getfield(L, -2, constants[i]); lua_setfield(L, -2, constants[i]); }
         lua_remove(L, -2);
     } else if (std::string(lib) == "os") {
         lua_newtable(L);

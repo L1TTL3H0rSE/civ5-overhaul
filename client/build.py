@@ -16,6 +16,7 @@ def main():
     parser.add_argument('--toolchain', type=Path, default=here.parents[1] / 'civ5/toolchain')
     parser.add_argument('--lua-dir', type=Path, default=here.parents[1] / 'civ5-r10/host/out/x64')
     parser.add_argument('--lua-include', type=Path, default=here.parents[1] / 'civ5/vp-src/ThirdPartyLibs/Lua51/include')
+    parser.add_argument('--incremental', action='store_true', help='reuse only identity-checked objects from the preceding build')
     args = parser.parse_args()
     tc = args.toolchain.resolve()
     sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
@@ -30,9 +31,12 @@ def main():
 <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.VC90.CRT" version="9.0.30729.9635" processorArchitecture="amd64" publicKeyToken="1fc8b3b9a1e18e3b"/></dependentAssembly></dependency>
 <application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware></windowsSettings></application>
 </assembly>''', encoding='utf-8')
-    report = dict(started=time.time(), completed=False, commands=[], inputs={}, memory_gates=[])
+    previous = json.loads((out / 'build.json').read_text()) if args.incremental and (out / 'build.json').exists() else {}
+    report = dict(started=time.time(), completed=False, commands=[], inputs={}, memory_gates=[], objects={})
     def sha(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()
+    headers = {str(p.relative_to(here)): sha(p) for p in (here / 'src').glob('*.h')}
+    same_headers = all(previous.get('inputs', {}).get(k) == v for k, v in headers.items())
     def call(name, argv):
         argv = list(map(str, argv))
         disk_gate(name)
@@ -59,11 +63,20 @@ def main():
         for source in sorted((here / 'src').glob('*.cpp')):
             obj = out / (source.stem + '.obj')
             report['inputs'][str(source.relative_to(here))] = sha(source)
-            call(source.stem, [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O2',
+            command = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O2',
                 '/Zc:wchar_t', '/Zc:sizedDealloc-', '/Zc:threadSafeInit-', '/D_SECURE_SCL=0',
                 '/D_HAS_ITERATOR_DEBUGGING=0', '/D_CRT_SECURE_NO_WARNINGS', '/DNOMINMAX',
                 '/DWINVER=0x0601', '/D_WIN32_WINNT=0x0601', '-Wno-deprecated-declarations',
-                source, '/Fo' + str(obj)])
+                source, '/Fo' + str(obj)]
+            old = previous.get('objects', {}).get(source.stem, {})
+            reusable = (same_headers and old.get('argv') == list(map(str, command)) and obj.exists() and
+                old.get('sha256') == sha(obj) and old.get('source_sha256') == report['inputs'][str(source.relative_to(here))] and
+                old.get('include') == env['INCLUDE'])
+            if reusable:
+                report['commands'].append(dict(name=source.stem, argv=list(map(str, command)), exit=0, reused_object_sha256=old['sha256']))
+            else:
+                call(source.stem, command)
+            report['objects'][source.stem] = dict(sha256=sha(obj), source_sha256=sha(source), argv=list(map(str, command)), include=env['INCLUDE'])
             objects.append(obj)
         libs = ['msvcrt', 'msvcprt', 'kernel32', 'user32', 'gdi32', 'advapi32', 'ole32', 'd3d11', 'dxgi']
         lua_sources = any('lua.h' in p.read_text(encoding='utf-8') for p in (here / 'src').glob('*'))
