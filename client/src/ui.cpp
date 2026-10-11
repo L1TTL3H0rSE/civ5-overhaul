@@ -235,6 +235,10 @@ Node::Node(const std::string &tag)
     flipColumns = 1; flipLast = flipFrame = 0; flipSpeed = 30; flipRate = 0;
     hasShadow = explicitFlipFrame = false; shadowAlpha = .5;
     replay = J::object();
+    textureNormalized = false; normalizedExtent = Vec(1, 1);
+    animationProgress = 0;
+    animationPause = animationStartPause = 0; animationSpeed = 1; alphaStart = 0; alphaEnd = 1;
+    animationReady = false; animationStopped = true; animationReverse = false; animationCycle = "Once";
     if (tag == "GridButton")
         size = Vec(256, 38);
     needsMouse = button();
@@ -259,6 +263,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
       tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
       tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
+    animationEvents = J::array();
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -389,6 +394,13 @@ void UI::apply(Node *n, const Xml &source) {
     n->consumeWheel = n->consume || flag(x.get("ConsumeMouseWheel"));
     n->noStateChange = flag(x.get("NoStateChange"));
     n->alpha = atof(x.get("BranchAlpha", "1").c_str());
+    if (n->animated()) {
+        n->animationStartPause = (float)atof(x.get("Pause", "0").c_str());
+        n->animationSpeed = (float)atof(x.get("Speed", "1").c_str());
+        n->animationCycle = x.get("Cycle", "Once");
+        n->alphaStart = (float)atof(x.get("AlphaStart", "0").c_str());
+        n->alphaEnd = (float)atof(x.get("AlphaEnd", "1").c_str());
+    }
     if (n->type == "AlphaAnim")
         n->alpha *= atof(x.get("AlphaEnd", "1").c_str()); // M1 explicitly uses the static final state.
     n->texture = x.get("Texture");
@@ -555,7 +567,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
                                   "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
                                   "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter",
-                                  "FlipAnim", "RadioButton", "ReplayMap"};
+                                  "FlipAnim", "RadioButton", "ReplayMap", "ColorBox"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])
@@ -858,6 +870,7 @@ Node *UI::lookup(Node *n, const std::string &path) const {
 void UI::tick(Node *n, double delta) {
     if (!n->visible())
         return;
+    if (n->animated() && n->animationReady) stepAnimation(n, (float)delta);
     if (!n->luaFailed && hooks && n->handlers.count("update")) {
         J a = J::array();
         a.add(delta);
@@ -1050,7 +1063,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                 continue;
             }
             if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
-            if (n->type == "Box" && !flag(n->xml.get("HideBox")))
+            if ((n->type == "Box" || n->type == "ColorBox") && !flag(n->xml.get("HideBox")))
                 r.box(n->rect, c, clip);
             std::string texture =
                 n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
@@ -1076,6 +1089,8 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                     }
                 } else {
                     ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch);
+                    if (n->textureNormalized) p.source = Rect(n->normalizedOrigin.x*t.w, n->normalizedOrigin.y*t.h,
+                                                             n->normalizedExtent.x*t.w, n->normalizedExtent.y*t.h);
                     p.dest.x += n->rect.x;
                     p.dest.y += n->rect.y;
                     n->renderObservation["image_source"] = p.source.json();
@@ -1106,6 +1121,10 @@ J UI::dump(Node *n) const {
     r["stack_padding"] = n->padding;
     r["text_offset"] = n->textOffset.json();
     r["texture_offset"] = n->textureOffset.json();
+    if (n->textureNormalized) {
+        r["texture_source_extent"] = n->textureExtent.json();
+        r["normalized_extent"] = n->normalizedExtent.json(); r["normalized_origin"] = n->normalizedOrigin.json();
+    }
     r["stretch"] = n->stretch;
     if (n->visible()) r["render_observation"] = n->renderObservation;
     r["hidden"] = n->hidden;
@@ -1115,6 +1134,12 @@ J UI::dump(Node *n) const {
     r["deferred"] = n->defer;
     r["initialized"] = n->initialized;
     r["lua_failed"] = n->luaFailed;
+    if (n->animated()) {
+        r["animation"]["ready"] = n->animationReady; r["animation"]["progress"] = n->animationProgress;
+        r["animation"]["pause"] = n->animationPause; r["animation"]["reverse"] = n->animationReverse;
+        r["animation"]["stopped"] = n->animationStopped; r["animation"]["alpha"] = n->alpha;
+        r["animation"]["phase"] = n->animationReady ? "explicit state; supplied driver delta" : "UNKNOWN native initial phase; retained M1 static state";
+    }
     std::string texture =
         n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
     r["texture"] = texture.empty() ? J() : J(texture);

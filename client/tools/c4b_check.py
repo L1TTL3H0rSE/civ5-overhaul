@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--no-build', action='store_true')
     parser.add_argument('--core-only', action='store_true')
     parser.add_argument('--no-core', action='store_true')
+    parser.add_argument('--resume', action='store_true', help='resume the qualified T128 remainder, then capture M2 HUD at T129')
     parser.add_argument('--reuse-m1', help='reuse a completed M1 checkpoint for this exact executable; requires --no-build')
     args = parser.parse_args()
     assert args.step.replace('-', '').isalnum(), 'simple unique checkpoint name required'
@@ -73,6 +74,8 @@ def main():
                '--save', before['path'], '--core-output', core_out]
     if args.core_only:
         command.append('--core-only')
+    if args.resume:
+        command.append('--m2-resume')
     core_started = time.time()
     try:
         run('core', command, (0, 2), root)
@@ -81,7 +84,7 @@ def main():
         after = identity(Path(before['path']))
         write(directory / 'save-identity.json', dict(before=before, after=after, unchanged=before == after))
         write(directory / 'core-artifacts.json', [identity(p) for p in core_out.iterdir() if p.is_file()])
-        for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'memory-gates.jsonl', 'disk-gates.jsonl'):
+        for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'sv-*.json', 'sv-*.jsonl', 'memory-gates.jsonl', 'disk-gates.jsonl'):
             for path in runtime_out.glob(pattern):
                 if path.stat().st_mtime >= core_started:
                     copy_file(path, directory / path.name)

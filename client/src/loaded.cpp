@@ -2,7 +2,8 @@
 namespace c3 {
 bool LuaHost::loadedProvider(const std::string &name) {
     const char *names[] = {"Modding.GetActivatedModEntryPoints", "Modding.GetEvaluatedFilePath", "Modding.GetActivatedMods",
-        "Network.GetSynchRandSeed", "Network.GetMapRandSeed",
+        "Network.GetSynchRandSeed", "Network.GetMapRandSeed", "Modding.GetModProperty", "Steam.GetMaxCloudSaves",
+        "UI.WaitingForRemotePlayers", "UI.GetMouseOverHex", "PreGame.GetSlotClaim", "Matchmaking.GetPlayerList", "Network.SendResearch",
         "UI.GetHeadSelectedUnit", "UI.GetSelectedUnitID", "UI.GetHeadSelectedCity", "UI.GetScratchDeal",
         "UI.IsLoadedGame", "UI.GetCurrentGameState", "UI.GetInterfaceMode", "UI.IsCityScreenUp",
         "UI.GetUnitPortraitIcon", "UI.GetUnitFlagIcon", "UI.RequestMinimapBroadcast", "UI.RebroadcastNotifications"};
@@ -13,6 +14,37 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     if (!ui.vfs.profile["m2"].boolean() && !providerState.has("loaded_state")) return -1;
     const J &state = providerState["loaded_state"];
     int at = lua_istable(L, 1) ? 2 : 1;
+    if (name == "Modding.GetModProperty") {
+        J args = J::array(); args.add(luaL_checkstring(L, 1)); args.add((int)luaL_checkinteger(L, 2)); args.add(luaL_checkstring(L, 3));
+        std::string path = providerState["mods_database"].str();
+        require(!path.empty(), "UNKNOWN selected ModProperties registry"); requireOutputPath(path);
+        Database db(path); Statement *query = NULL;
+        try { query = new Statement(db, "SELECT Value FROM ModProperties WHERE ModID=? AND Version=? AND Name=? LIMIT 1"); }
+        catch (const std::exception &) { return 0; }
+        J row; bool found;
+        try { query->bind(args); found = query->next(row); } catch (...) { delete query; throw; }
+        delete query;
+        if (!found) return 0;
+        require(row["Value"].type == J::String, "UNKNOWN NULL/non-text ModProperties Value");
+        push(L, row["Value"]); return 1;
+    }
+    if (name == "Steam.GetMaxCloudSaves") { lua_pushinteger(L, 10); return 1; }
+    if (name == "UI.WaitingForRemotePlayers") {
+        require(state["waiting_for_remote_players"].type == J::Bool, "UNKNOWN SESSION-REMOTE-WAIT producer");
+        push(L, state["waiting_for_remote_players"]); return 1;
+    }
+    if (name == "UI.GetMouseOverHex") {
+        const J &hex = state["mouse_over_hex"];
+        require(hex.a.size() == 2 && hex[0].type == J::Number && hex[1].type == J::Number, "UNKNOWN C6 mouse-over coordinate provider");
+        lua_pushinteger(L, (int)hex[0].num()); lua_pushinteger(L, (int)hex[1].num()); return 2;
+    }
+    if (name == "PreGame.GetSlotClaim" || name == "Matchmaking.GetPlayerList")
+        throw std::runtime_error("UNKNOWN CL4-PREGAME: qualified ABI has no shared slot-claim/name interface");
+    if (name == "Network.SendResearch") {
+        J tuple = J::array(); for (int i = 1; i <= 3; ++i) tuple.add((int)lua_tointeger(L, i));
+        tuple.add(lua_toboolean(L, 4) != 0); effects["research_requested_tuples"].add(tuple);
+        sendResearch(tuple); return 0;
+    }
     if (name == "Modding.GetActivatedMods") {
         std::string path = providerState["mods_database"].str();
         require(!path.empty(), "UNKNOWN activated-mod database"); requireOutputPath(path);

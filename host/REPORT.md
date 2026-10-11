@@ -25,6 +25,72 @@ inspection, original game, x86, Computer Use, downloads or protected-input
 changes; local commits only, no push/merge. Full hashes, gate receipts,
 failures and limits are in the evidence and owner-authorized impl-status.
 
+---
+
+# C4f
+
+**STATUS: PARTIAL — third M2 IMPLEMENTER pass under decision 14a.**
+The C4e bounded rules are implemented in the UI/framework slice. Capture-clean
+in-game contexts improve from **65/125 to 78/125**; full lifecycle accounting
+is **77/125** because UnitFlagManager's shutdown reaches the uncontracted
+Context-parent ChangeParent route. The owner HUD remains incomplete and all
+**22 addins are NOT RUN**: InGame now advances from PointerUp to
+`InGame.lua:570`, `Events.ClearHexHighlightStyle`, before its addin loop.
+
+| Check | Result |
+|---|---|
+| C4 baseline on launch HEAD | 181 PASS / 3 FAIL / 285 NOT RUN of 469, including 253 new C4e cases |
+| C4 final | **407 PASS / 3 FAIL / 59 NOT RUN of 469**; C4e adds 226 PASS / 0 FAIL / 27 NOT RUN |
+| C6 baseline/final on this branch | **345 PASS / 0 FAIL / 723 NOT RUN of 1,068**; concurrent C6f changes are not imported |
+| Final M1 | **707/707**, self-test PASS, three P2 frames `8f206612…` |
+| T128/T129 | Three 3834×2120 frames each; independent core values, native notifications and visible-control manifests |
+| Owner M2 conformance | **NOT VERIFIED** until independent Astra reference and accepted frame phase |
+
+Exports/current option reads, typed control operations, SQL identifier
+resolution, explicit AlphaAnim state/steps and bounded overlay/world providers
+advance the original frontier. Ordinary research is mapped to the current
+exact CL3 legal command; free/theft/queued tuples remain the named R12 gap.
+Mapping and refusals are tested; real research submission is NOT RUN.
+`--m2-resume` uses the recorded CL3 T128 remainder choices to capture T129.
+
+Independent core reads return T128/T129 science **16/16**, culture **481/590**
+(+12), faith **725/741** (+16), gold **62/76** (+14), happiness **96/96**,
+years **−800/−775**. They are audit values, never substituted into TopPanel.
+The actual panel still has default labels and stops at `GetTextButton` during
+init and `UI.IsPopupUp` during update. NotificationPanel stops at global
+`LookUpControl`; T129's native cache contains four real notifications, while
+its SlideAnim reset and height-local callback paths remain incomplete.
+UnitPanel, MiniMapPanel and CityBannerManager retain qualified-provider gaps.
+Own-frame inspection confirms overlapping/clipped text and an empty minimap.
+
+The fresh T128 repeat has the same core state and full context ledger. Its
+three frames are identical. In the initial T128 set, frame two differs by
+289 pixels in the top-right clock region; all RGBA pixels are retained in the
+comparison. T129's three frames are identical. Stability of a partial frame
+is not conformance. Ignored 1917×1060 owner previews and original captures:
+`host/work/astra/20261011-c4f/`.
+
+All intermediate attempts remain in evidence: one compile typo, an M1
+703/707 regression fixed before further core execution, a baseline SV camera
+schema failure, and native exit 78 from `Game.GetTurnString` on unsupported
+localization transform `number #`. The final audit uses direct core year and
+marks date formatting NOT RUN. No original game, x86 engine, Computer Use,
+private analysis, Firaxis binary inspection, downloads, protected-input
+modification, push or merge. Exact CL4 hashes and one Lua per process were
+verified. Gates and any waits are recorded; large runs use private D: paths.
+
+For Fable: **no shared-file edits** to `main.cpp`, `build.py`, `render.h` or
+`common.*`; no `sv_*`, host implementation or client-bevy changes. Local commits
+are per slice. The required external pipeline status carries the final commit
+list, full T128/T129 context/control ledgers and limits.
+
+Receipts: [evidence](../stand/evidence/c4f-m2.json),
+[open questions and exact frontiers](../client/spec/c4f-open-questions.md),
+[client instructions](../client/README.md). Execution is PARTIAL;
+repeatability and coverage are reported separately from NOT VERIFIED pixels.
+
+---
+
 # C6e
 
 **STATUS: DONE for requested bounded ANALYST deliverables under decision 14a.**

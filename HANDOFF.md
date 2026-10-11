@@ -15,6 +15,21 @@ open: [questions](client/spec/c6f-open-questions.md),
 [evidence](stand/evidence/c6f-strategic-layers.json). Native conformance:
 **NOT VERIFIED until A6**; inherited HUD failures are unchanged.
 
+**C4f — PARTIAL, third M2 IMPLEMENTER pass under 14a, `codex/C4f`, 11 October.**
+C4e exports/options/session, typed controls/data, explicit animation and bounded
+HUD provider rules advance capture-clean in-game contexts from 65/125 to 78/125;
+including shutdown the final result is 77/125. All 22 addins remain NOT RUN at
+`InGame.lua:570`; TopPanel real-number update and notification initialization
+retain new named contract/provider frontiers. C4 **407 PASS / 3 FAIL / 59 NOT RUN
+of 469**, C6 **345 / 0 / 723 of 1,068**; final M1 **707/707**, self-test and P2
+`8f206612…` restored (intermediate failed build/checkpoint retained). T128 and
+resumed T129 each have three P2 frames, native values/notifications and control
+manifests; raw frame stability is reported separately. No `sv_*`, host
+implementation, `main.cpp`, `build.py`, `render.h` or `common.*` edits. Exact CL4
+bundle and role boundary retained; no push/merge. Evidence:
+[c4f-m2.json](stand/evidence/c4f-m2.json); [next frontier](client/spec/c4f-open-questions.md).
+Owner M2 conformance remains **NOT VERIFIED** pending Astra.
+
 **C6e — DONE for bounded ANALYST deliverables under 14a, `codex/C6e`, 11 October.**
 C6f receives `client/spec` only. Forty resolved rules and nine explicit
 UNKNOWNs cover unit/city draw consumers, river atlas topology and anchors,

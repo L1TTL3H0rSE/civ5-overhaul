@@ -1,4 +1,4 @@
-"""Execute 84 original plus 132 C4c vectors; expectations never enter client input."""
+"""Execute every C4 family; expectations never enter client input."""
 import json
 from pathlib import Path
 import subprocess
@@ -7,6 +7,7 @@ import hashlib
 import sqlite3
 import time
 import argparse
+import struct
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
@@ -22,6 +23,39 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    size = value.get('texture_logical_size') or value.get('resource_logical_size')
+    if size:
+        width, height = size
+        payload = bytes(((width + 3)//4) * ((height + 3)//4) * 8)
+        header = [124, 0x81007, height, width, len(payload), 0, 0] + [0]*11
+        header += [32, 4, 0x31545844, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0]
+        assert len(header) == 31
+        target = out / (serial + '.dds')
+        target.write_bytes(b'DDS ' + struct.pack('<31I', *header) + payload)
+        value['texture_name'] = target.name
+        value['prepared_texture'] = dict(root=str(out), path='user/' + target.name,
+                                         sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+    if 'filter' in value and 'columns' in value:
+        with closing(sqlite3.connect(':memory:')) as db:
+            assert value['table'] in ('Units', 'Buildings')
+            assert value['columns'] == ['ID', 'Type', 'PrereqTech']
+            db.execute(f'CREATE TABLE {value["table"]}(ID INTEGER, Type TEXT, PrereqTech TEXT)')
+            db.executemany(f'INSERT INTO {value["table"]} VALUES(?,?,?)',
+                           [tuple(row[k] for k in value['columns']) for row in value['rows']])
+            data = db.serialize()
+        target = out / (serial + '.db'); target.write_bytes(data)
+        value['prepared_database'] = dict(file=str(target), sha256=hashlib.sha256(data).hexdigest())
+    if 'registry_rows' in value:
+        target = out / f'fixture-mods-{serial}.db'
+        with closing(sqlite3.connect(':memory:')) as db:
+            if value['query_prepared']:
+                db.execute('CREATE TABLE ModProperties(ModID TEXT, Version INTEGER, Name TEXT, Value TEXT)')
+                db.executemany('INSERT INTO ModProperties VALUES(?,?,?,?)',
+                               [tuple(row[k] for k in ('ModID', 'Version', 'Name', 'Value')) for row in value['registry_rows']])
+            else:
+                db.execute('CREATE TABLE Unrelated(ID INTEGER)')
+            target.write_bytes(db.serialize())
+        value['prepared_mods'] = str(target)
     if 'paired_lua' in value or 'independently_selected_lua' in value:
         directory = out / ('source-fixture-' + serial)
         stem = value.get('context_stem', 'CompanionProbe')
@@ -38,7 +72,7 @@ def prepare(value, out, serial):
             path.write_text(contents, encoding='utf-8')
         value['prepared_sources'] = dict(root=str(directory), stem=stem, companion=selected,
             identities={p: hashlib.sha256(text.encode()).hexdigest() for p,text in files.items()})
-    if 'query_prepared' in value:
+    if 'query_prepared' in value and 'registry_rows' not in value:
         target = out / f'fixture-mods-{serial}.db'
         with closing(sqlite3.connect(':memory:')) as db:
             if value['query_prepared']:
@@ -94,7 +128,7 @@ def main():
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
                    started=time.time(), executable_sha256=executable, inputs={})
     for path in sorted((REPO / 'client/spec/contract-vectors').glob('C4-*.json')):
-        if args.baseline and path.stem in ('C4-PROVIDERS', 'C4-SOURCES', 'C4-AUTOSIZE', 'C4-GLYPHS', 'C4-WIDGETS', 'C4-ENV'):
+        if args.baseline and path.stem not in ('C4-CORE', 'C4-EVENT', 'C4-LOAD', 'C4-MINIMAP', 'C4-PROGRESS', 'C4-STATE', 'C4-TEXTBUTTON'):
             continue
         doc = json.loads(path.read_text(encoding='utf-8'))
         target = out / path.name
@@ -129,7 +163,8 @@ def main():
             summary[status] += counts[status]
         (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
         print(path.stem, counts, flush=True)
-    total = 84 if args.baseline else 216
+    total = sum(len(json.loads((REPO / 'client/spec/contract-vectors' / name).read_text())['vectors'])
+                for name in summary['inputs'])
     assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()

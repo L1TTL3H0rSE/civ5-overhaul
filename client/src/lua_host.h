@@ -9,6 +9,7 @@ extern "C" {
 namespace c3 {
 Node *luaControl(lua_State *L, int index);
 J menuConstants();
+J ordinaryResearchFields(const J &legal, const J &tuple);
 J decodeMapHeader(const Bytes &bytes);
 J mapPreviewFromHeader(const J &header, const J &info);
 int modEnableStatus(const J &state, const J &candidate);
@@ -62,6 +63,7 @@ class LuaHost : public Hooks {
     J providerState, effects;
     std::set<std::string> coreGlobals;
     unsigned long long coreHandle;
+    std::string coreFailure;
     bool frameworkReady;
     J pregame;
     std::vector<Database *> stores;
@@ -89,6 +91,7 @@ class LuaHost : public Hooks {
     void svEnvironment(lua_State *L, Node *node);
     bool svEvent(lua_State *L, Node *node, const std::string &event, const std::string &method);
     int loadedCall(lua_State *L, Node *node, const std::string &name);
+    int hudProviderCall(lua_State *L, const std::string &name);
     int environmentCall(lua_State *L, const std::string &name);
     static bool localeProvider(const std::string &name);
     int localeCall(lua_State *L, const std::string &name);
@@ -103,6 +106,7 @@ class LuaHost : public Hooks {
     void syncCoreInput();
     void pumpCoreCallbacks(bool update);
     void checkCoreBridges();
+    void sendResearch(const J &tuple);
     void loadPreGameSettings(const std::string &phase);
     void resetSlots();
     void setMapScript(const std::string &path);

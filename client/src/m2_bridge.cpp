@@ -12,6 +12,46 @@ static void accepted(int result) {
     if (!result) throw std::runtime_error(bridge<decltype(&civ5core_last_error)>("civ5core_last_error")());
 }
 static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
+J ordinaryResearchFields(const J &legal, const J &tuple) {
+    require(tuple["discover"].num(-1) == 0 && tuple["stealFrom"].num() == -1 &&
+        tuple["shift"].type == J::Bool && !tuple["shift"].boolean(), "R12-RESEARCH-TUPLE required for free/theft/queued research");
+    require(legal["phase"].str() == "human_active", "ordinary research requires current human-active legal boundary");
+    const char *keys[] = {"next_sequence", "turn", "player"};
+    for (int i = 0; i < 3; ++i) require(legal[keys[i]].type == J::Number && legal[keys[i]].num() >= (i == 0 ? 1 : 0) &&
+        legal[keys[i]].num() == floor(legal[keys[i]].num()), "ordinary research legal envelope integer required");
+    std::string symbol = tuple["tech_symbol"].str();
+    require(symbol.substr(0, 5) == "TECH_" && symbol.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789") == std::string::npos,
+        "qualified technology symbol required");
+    J fields = J::array(); fields.add("1"); fields.add(legal["next_sequence"].dump()); fields.add(legal["turn"].dump());
+    fields.add(legal["phase"]); fields.add(legal["player"].dump()); fields.add("-1"); fields.add("research");
+    fields.add("-1"); fields.add("-1"); fields.add(symbol); return fields;
+}
+void LuaHost::sendResearch(const J &tuple) {
+    require(tuple.a.size() == 4 && tuple[1].num() == 0 && tuple[2].num() == -1 && !tuple[3].boolean(),
+        "R12-RESEARCH-TUPLE required for free/theft/queued research; no reduced command sent");
+    require(coreHandle != 0, "NOT RUN: live CL3 research provider absent");
+    require(coreFailure.empty(), coreFailure);
+    J technology = dataRow("Technologies", tuple[0]), input = J::object();
+    input["tech_symbol"] = technology["Type"]; input["discover"] = tuple[1]; input["stealFrom"] = tuple[2]; input["shift"] = tuple[3];
+    const char *raw = bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle);
+    if (!raw) { coreFailure = bridge<decltype(&civ5core_last_error)>("civ5core_last_error")(); throw std::runtime_error(coreFailure); }
+    J legal = parseJson(raw), fields = ordinaryResearchFields(legal, input); std::string request;
+    for (size_t i = 0; i < fields.a.size(); ++i) request += (i ? " " : "") + fields[i].str();
+    int matches = 0;
+    for (size_t i = 0; i < legal["commands"].a.size(); ++i) if (legal["commands"][i]["request"].str() == request) ++matches;
+    require(matches == 1, "research intent absent/ambiguous in current exact CL3 legal commands");
+    svDiskGate("C4f ordinary research native audit snapshots");
+    raw = bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str());
+    J reply = raw ? parseJson(raw) : J();
+    J record = J::object(); record["tuple"] = tuple; record["request"] = request; record["reply"] = reply;
+    effects["research_commands"].add(record);
+    if (!raw || reply["status"].str() == "error")
+        coreFailure = raw ? reply["error"].str("CL3 research failed") : bridge<decltype(&civ5core_last_error)>("civ5core_last_error")();
+    if (!coreFailure.empty()) effects["core_failure"] = coreFailure;
+    writeText("client/out/m2-research.json", effects.dump() + "\n");
+    require(coreFailure.empty(), coreFailure);
+    require(reply["status"].str() == "ok", "CL3 research refused: " + reply.dump());
+}
 J notificationArgs(const J &row) {
     const char *keys[] = {"id", "type", "text", "summary", "data", "extra", "player"};
     J fields = J::object(), args = J::array();
@@ -123,6 +163,7 @@ void LuaHost::registerCoreContext(Node *n) {
 }
 void LuaHost::syncCoreInput() {
     if (!coreHandle) return;
+    require(coreFailure.empty(), coreFailure);
     J current = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
     civ5core_ui_input input = {sizeof(input)};
     input.interface_mode = (int)current["interface_mode"].num();

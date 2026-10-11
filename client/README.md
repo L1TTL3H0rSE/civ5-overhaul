@@ -17,6 +17,26 @@ and [provider limits](spec/c6f-open-questions.md). Reproduce with
 `python client/tools/sv_profile.py`, a fresh `c4b_check.py <step> --no-core`,
 then `python client/tools/sv_check.py <fresh-run> --already-checked --camera client/out/sv-camera.json --read-check --click-test`.
 
+---
+
+## C4f third M2 pass — PARTIAL
+
+C4e exports, current option reads, typed controls, SQL identifiers, explicit
+AlphaAnim state/steps and bounded HUD providers are implemented. The unchanged
+corpus reaches **78/125 clean in-game contexts through capture; 77/125 including
+shutdown**. InGame now stops at `ClearHexHighlightStyle` before all 22 addins;
+TopPanel, notifications and unit/minimap providers retain the exact
+[next frontiers](spec/c4f-open-questions.md). **C4: 407 PASS / 3 FAIL / 59 NOT RUN
+of 469; C6: 345 / 0 / 723 of 1,068** on this launch branch. Final M1 is
+**707/707**, self-test PASS, three `8f206612…` P2 frames; the intermediate M1
+regression and its fix are retained. `c4b_check.py <fresh-step> --resume`
+captures the qualified T128 remainder at T129 without enabling strategic view.
+T128/T129 core numbers and native notifications are recorded separately from
+the incomplete visible HUD. Three frames per turn, full pixel comparisons,
+control values, source/build hashes and gate logs are in
+[c4f-m2.json](../stand/evidence/c4f-m2.json); ignored owner previews are under
+`host/work/astra/20261011-c4f/`. M2 conformance remains **NOT VERIFIED**.
+
 ## C4d second M2 pass — PARTIAL
 
 The M2/SV deployment now uses the qualified **CL4** bundle, including its

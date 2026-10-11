@@ -28,7 +28,7 @@ J m2DrawManifest(UI &ui) {
     for (size_t i = 0; i < items.size(); ++i) {
         Node *n = items[i].node;
         std::string texture = n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
-        bool primitive = items[i].caption || !texture.empty() || (n->type == "Box" && !flag(n->xml.get("HideBox"))) ||
+        bool primitive = items[i].caption || !texture.empty() || ((n->type == "Box" || n->type == "ColorBox") && !flag(n->xml.get("HideBox"))) ||
                          n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter";
         if (!primitive) continue;
         J row = J::object(); row["ordinal"] = (int)i; row["context"] = n->instance;

@@ -2,6 +2,11 @@
 namespace c3 {
 J menuConstants() {
     J all = constants();
+    const char *pointer[] = {"PointerUpdate", "PointerDown", "PointerUp", "MouseFirst", "MouseLast", "XButtonDown", "XButtonUp", "XButtonDoubleClick"};
+    int messages[] = {581, 582, 583, 512, 526, 523, 524, 525};
+    for (int i = 0; i < 8; ++i) all["MouseEvents"][pointer[i]] = messages[i];
+    all["YieldDisplayTypes"] = parseJson("{\"USER_ALL_ON\":0,\"USER_ALL_OFF\":1,\"USER_ALL_RESOURCE_ON\":2,\"USER_ALL_RESOURCE_OFF\":3,\"EMPIRE\":4,\"CITY_OWNED\":5,\"CITY_WORKED\":6,\"CITY_PURCHASABLE\":7,\"AREA\":8}");
+    all["InfoCornerID"] = parseJson("{\"None\":0,\"Tech\":1,\"Units\":2,\"Cities\":3,\"Diplo\":4}");
     all["GameTypes"] = parseJson("{\"GAME_TYPE_NONE\":-1,\"GAME_SINGLE_PLAYER\":0,\"GAME_NETWORK_MULTIPLAYER\":1,\"GAME_HOTSEAT_MULTIPLAYER\":2,\"GAME_EMAIL_MULTIPLAYER\":3}");
     all["KeyEvents"]["WM_KEYDOWN"] = all["KeyEvents"]["KeyDown"];
     all["KeyEvents"]["WM_KEYUP"] = all["KeyEvents"]["KeyUp"];

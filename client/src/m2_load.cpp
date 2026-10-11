@@ -15,6 +15,15 @@ Node *UI::loadM2Context(const std::string &instance, Node *parent, const Xml *de
     for (size_t i = 0; i < declared.a.size(); ++i)
         if (basename(declared[i]["request"].str()) == key) { record = &declared[i]; break; }
     try {
+        if (key == "vpui_loader" && parent && parent->instance == "ToolTips") {
+            Xml xml; xml.tag = "LuaContext"; xml.attr["ID"] = "VPUI_loader";
+            Node *n = create(xml, parent, parent, instance);
+            contextLoads[index]["status"] = "CONSTRUCTED";
+            contextLoads[index]["source_absent_support"] = true;
+            contextLoads[index]["error"] = "missing VPUI_loader.lua; context/environment retained (C4-PROFILE-06)";
+            issue("M2 paired Lua", contextLoads[index]["error"].str(), n);
+            return n;
+        }
         require(record != NULL, "M2 context outside declared source envelope: " + request);
         contextLoads[index]["xml_candidates"] = (*record)["xml"];
         contextLoads[index]["lua_candidates"] = (*record)["lua"];
