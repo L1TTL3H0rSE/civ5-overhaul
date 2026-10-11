@@ -1,5 +1,21 @@
 # Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; первый HUD на настоящем ядре (C4b: 24/125 контекстов, рубеж — мосты ядра); контракты M3 (C5a) и стратегического вида (C6a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), местность разрешена статически на объявленной камере (C6c); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; идут C4b (HUD на ядре), R12 (полный словарь хода человека в движке), C4d (HUD на мостах CL4), C6d (местность стратегического вида), A5 (эталон M2 на настоящей игре), C5a (контракт M3), C6a (стратегический вид — первая 2D-карта); следом A6 (захват кадра RenderDoc для пиксельного PASS M1))
 
+**C6d — DONE for bounded IMPLEMENTER deliverables under 14a, `codex/C6d`, 11 October.**
+The CL3 T129 strategic frame now draws 73 qualified visible terrain plots,
+9 features, 20 relief sprites and 12 inherited resource icons at the
+**declared test camera** `C6c-declared-C6b-camera-v1`; 71 other visible plots
+are offscreen, 2,860 hidden-revealed and 16,584 unexplored plots are omitted.
+River supplied-cell UV, grid inset and conditional wonder suppression are
+implemented; real river topology stays unresolved. C6: **345 PASS / 0 FAIL /
+90 NOT RUN of 435**; M1 **707/707**, self-test and `8f206612…` kept after every
+build. Native conformance remains **NOT VERIFIED until A6**. The only shared
+renderer edit is one `SvPipeline` friend declaration in `render.h`;
+`m2.cpp`, `lua_host.*`, `main.cpp` and `build.py` are unchanged. Fable should
+retain C6d's CL3 bundle and named camera input when reconciling C4d's CL4 HUD.
+Receipts: `stand/evidence/c6d-strategic-terrain.json`; questions:
+`client/spec/c6d-open-questions.md`; ignored owner preview:
+`host/work/astra/20261011-c6d/preview.png` (1917x1060).
+
 **C6c — DONE for ANALYST deliverables under 14a, `codex/C6c`, 11 October.**
 Normal strategic terrain is now drawable at an explicitly declared camera
 on qualified visible plots: six-vertex/four-triangle hex, 222x256 dimensions,

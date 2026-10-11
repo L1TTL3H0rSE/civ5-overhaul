@@ -1,3 +1,64 @@
+# C6d
+
+**STATUS: DONE for the requested bounded IMPLEMENTER work under 14a.**
+Native conformance is **NOT VERIFIED until A6**. This is the declared test
+camera `C6c-declared-C6b-camera-v1`, not a restored native view: pan
+(14669,16448), zoom 1, phaseU 0, HD, normal overlay, grid off, physical
+3834x2120, RGBA8 UNORM, one sample.
+
+**Execution and coverage.** Real CL3 human-active T129 draws 73 terrain
+plots, 9 ordinary features, 20 relief sprites and 12 inherited resource
+icons plus the unchanged C4b HUD. Of 144 visible plots, 71 terrain plots
+are offscreen and none lacks qualified terrain art. Features: 22 eligible,
+13 offscreen; wonder: one qualified Fuji, offscreen; relief: 37 eligible,
+17 offscreen. This T129 wonder has no relief; conditional suppression is
+covered by vectors. The 2,860 hidden-revealed and 16,584 unexplored plots
+stay omitted. Twenty visible river plots have 27 edge facts, but no
+qualified edge-to-atlas/anchor/join mapping, so no real river is drawn.
+
+**Implementation.** Same-profile runtime Type/ArtDefineTag joins precede
+asset selection. Terrain uses the six-vertex/four-triangle primitive,
+global row parity and H-y lattice, continuous map-space UV, opaque sampled
+RGB, every selected DDS mip, linear repeat sampling and contracted
+blend/depth/raster states. Features/wonders/relief use RGBA quads in the
+known CPU subsequence. Grid-on uses the contracted inset; river UV is
+computed only for supplied atlas cells. The C6b resource and command
+barriers remain intact. CL4 selection/minimap and C4d HUD changes are
+separate work.
+
+**Checks.** C6 executes **345 PASS / 0 FAIL / 90 NOT RUN of 435**; all 210
+new C6c computational cases run, with expectations only in Python.
+Additional tests pass 61 knowledge cases and eight actual hardware-D3D11
+readback cases (25 sampled pixels): opaque terrain including transparent
+source alpha, both hex caps, grid inset, sprite/additive-alpha blending,
+linear repeat, all mip levels, continuous UV and both wrap directions.
+Every build keeps M1 **707/707**, self-test PASS and P2 frame `8f206612…`.
+Schema/self-tests remain 435/10 SV, 1079/48 default and 303/8 3D; these
+schema checks are not renderer or native acceptance.
+
+**Repeatability.** Two fresh processes produce six identical full-size PNGs:
+`a11e70f5b8235f3ade46e2d4ea5f03819141dc0c3e3db10c647fe75fe8356dcf`.
+Snapshots, observations and legal commands match byte for byte; draw ownership
+matches after normalizing private run paths. Each live process has exactly
+one Lua module, CL3 `b40e1ed6…`. The final executable is `4539de9a…`.
+All 232 memory and 200 disk checks pass without waits; observed minima are
+15,060.3 MB free commit and 42.0 GB free on C:. The inherited HUD's contexts,
+895 diagnostics and draw-status counts match C6b exactly.
+
+**Receipts and boundaries.** Final/repeat run identities, three frames per
+process, stability, layer ownership, shader/build hashes, active Lua-module
+enumeration and all gate receipts are in
+`stand/evidence/c6d-strategic-terrain.json`. The 1917x1060 owner preview is
+ignored at `host/work/astra/20261011-c6d/preview.png`. Public gaps are in
+`client/spec/c6d-open-questions.md`. No analyst artifacts, Firaxis binaries
+or compiled game shaders were inspected; no original game, x86 engine or
+Computer Use was run. No installed inputs, fixtures, pins or other
+worktrees were changed except the expressly requested C6d pipeline status.
+Code stays in `sv_*`, plus one friend declaration in `render.h`; the C6
+runner's suite total is now 435. `m2.cpp`, `lua_host.*`, `main.cpp` and
+`build.py` are untouched. Local commits only; no push/merge. Final review
+is an IMPLEMENTER/Ponytail self-review, not independent acceptance.
+
 # C6c
 
 **STATUS: DONE for the requested ANALYST deliverables under decision 14a.**
