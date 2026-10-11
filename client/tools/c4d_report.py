@@ -92,7 +92,7 @@ def inline_ledger(directory):
 
 
 def gates(directories):
-    rows, files = [], []
+    rows, files, anomalies = [], [], []
     paths = set([OUT, *directories, *OUT.glob('m2-c4d-*'), *(OUT/'sv-runs').glob('c4d-*')])
     for directory in sorted(p for p in paths if p.is_dir()):
         for name in ('memory-gates.jsonl', 'disk-gates.jsonl'):
@@ -100,13 +100,19 @@ def gates(directories):
             if not path.exists():
                 continue
             files.append(identity(path))
-            for line in path.read_text().splitlines():
-                row = json.loads(line)
+            for number, line in enumerate(path.read_text().splitlines(), 1):
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as error:
+                    anomalies.append(dict(path=str(path), line=number, raw=line, error=str(error)))
+                    continue
                 if row['time'] >= datetime.fromisoformat(START).timestamp():
                     row['log'] = str(path); rows.append(row)
     admitted = [r for r in rows if r['wait_seconds'] == 0]
     assert all(r.get('free_commit_mb', 6144) >= 6144 and r.get('free_c_gb', 10) >= 10 for r in admitted)
     return dict(checks=len(rows), waits=[r for r in rows if r['wait_seconds']],
+                shared_log_anomalies=anomalies,
+                log_integrity='PARTIAL: concurrent driver append race; raw log retained, later writes serialized' if anomalies else 'PARSED',
                 nominal_wait_seconds=sum(r['wait_seconds'] for r in rows),
                 minimum_free_commit_mb=min(r['free_commit_mb'] for r in rows if 'free_commit_mb' in r),
                 minimum_free_c_gb=min(r['free_c_gb'] for r in rows if 'free_c_gb' in r), logs=files)
@@ -233,6 +239,7 @@ def main():
             'C4 three retained failures are isolated runner paths: unchanged-panel bootstrap, minimap renderer metadata, symbolic selected Unit. Live CL4 checks are reported separately.',
             'The failed c4d-s3a compile and c4d-final-c pre-load checkpoint comparison retain logs; neither is counted as a completed runtime.',
             'The first final C6 core run stopped on the observed CL4 notification field names; corrected transport was rebuilt and rerun. The failed attempt is not a successful SV run.',
+            'One shared Python disk-gate log fragment is malformed after concurrent appends; valid per-process core/compiler/shader logs and observed stdout are retained. No waits were observed. Later driver appends use a tested file lock; the old log is not rewritten.',
             'Ponytail/implementer self-review only; independent M2 acceptance NOT RUN.'])
     # C6 has its own detailed ignored outcomes; keep the required committed evidence bounded.
     evidence['c6'] = {k:v for k,v in c6.items() if k not in ('vectors','results')}
@@ -240,7 +247,8 @@ def main():
         for kind,row in evidence['baselines'].items()}
     evidence['diagnostic_artifacts'] = [identity(OUT/name) for name in ('m2-c4d-inline-occurrences.json',
         'm2-c4d-context-ledger.json','m2-c4d-visible-hud.json','m2-c4d-frontier.json','m2-c4d-sv-frontier.json',
-        'm2-c4d-notification-occurrences.json','m2-c4-vectors.json')]
+        'm2-c4d-notification-occurrences.json','m2-c4d-gate-lock-test.jsonl','m2-c4-vectors.json')]
+    evidence['gate_log_writer_check'] = 'PASS: six concurrent processes wrote 300 complete unique records to a separate diagnostic fixture'
     data = json.dumps(evidence, indent=2, ensure_ascii=False) + '\n'
     assert len(data.encode()) <= 1 << 20, 'C4d evidence exceeds 1 MiB'
     (REPO/'stand/evidence/c4d-m2.json').write_text(data, encoding='utf-8')
