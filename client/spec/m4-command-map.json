@@ -1,0 +1,1523 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "base_commit": "3ec24bcc644c94d83df7c92092d07238511f47c4",
+  "r12_commit": "dc2bfbef9f0ec5eb53c65967e44f63c45f5bd9de",
+  "r12_provisional_until_merged_and_requalified": true,
+  "count_unit": "One bounded entrypoint/action group per row. Mapped means a semantic engine route exists, not integrated UI, full native coverage or M4 PASS. Variants do not inflate row counts.",
+  "counts": {
+    "mapped": 20,
+    "ABI_gap": 18,
+    "client_provider": 7,
+    "world_provider": 4,
+    "3D_line": 2
+  },
+  "rows_total": 51,
+  "provisional_mapped_rows": 8,
+  "wire": {
+    "format": "1 ID TURN PHASE PLAYER UNIT TYPE X Y SYMBOL",
+    "id": "fresh legal.next_sequence",
+    "turn": "legal.turn",
+    "player": "legal.player",
+    "phase": "current legal.phase; diplomacy only for pending answers/edits",
+    "refusal": "accepted envelope consumes ID even when rejected; re-query afterward",
+    "borrowed": "Copy JSON before next JSON-returning call; last_error before any other ABI call",
+    "failure": "NULL/error/partial mutation is terminal under current core contract; preserve diagnostics and recover from confirmed checkpoint",
+    "boundary": "Intercept all UI-originating mutators, including native Game/Player/City/Unit/Deal libraries; never bypass submit because a function exists"
+  },
+  "rows": [
+    {
+      "id": "M4-C01",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Network.SendResearch(tech,0,-1,false)"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "research",
+          "unit": -1,
+          "x": -1,
+          "y": -1,
+          "symbol": "TECH_*"
+        }
+      ],
+      "guards": "Only ordinary current research with no free count, stealing target or Shift queue; fresh native CanResearch and offered command.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:195-217",
+        "CL3.Actions:167,358-372"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [],
+      "event_ids": [
+        "M4-TECH"
+      ]
+    },
+    {
+      "id": "M4-C02",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Network.SendUpdatePolicies(id,isPolicy,true)"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "policy",
+          "unit": -1,
+          "x": -1,
+          "y": -1,
+          "symbol": "POLICY_*"
+        },
+        {
+          "type": "policy_branch",
+          "unit": -1,
+          "x": -1,
+          "y": -1,
+          "symbol": "POLICY_BRANCH_*"
+        }
+      ],
+      "guards": "Exact native tuple. A tenet with (id,true,true) may map policy if currently offered/native CanAdoptPolicy passes; this does not map SendIdeologyChoice or SendChangeIdeology.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Policy:1081,1149",
+        "CL3.Actions:163-177,317-334"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [],
+      "event_ids": [
+        "M4-POLICY",
+        "M4-IDEOLOGY"
+      ]
+    },
+    {
+      "id": "M4-C03",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Network.SendPushOrder(city,order,item,false,true,true)"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "production",
+          "unit": "owned city ID",
+          "x": "city X",
+          "y": "city Y",
+          "symbol": "BUILDING_*"
+        },
+        {
+          "type": "train",
+          "unit": "owned city ID",
+          "x": "city X",
+          "y": "city Y",
+          "symbol": "UNIT_*"
+        },
+        {
+          "type": "project",
+          "unit": "owned city ID",
+          "x": "city X",
+          "y": "city Y",
+          "symbol": "PROJECT_*"
+        },
+        {
+          "type": "process",
+          "unit": "owned city ID",
+          "x": "city X",
+          "y": "city Y",
+          "symbol": "PROCESS_*"
+        }
+      ],
+      "guards": "Only fixed native flags false,true,true; source production UI often supplies other queue/modifier flags. Ordinary batch uses UNIT=-1 coordinate selector; embedded uses exact city ID. Do not normalize flags to fit.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City",
+        "CL3.Actions:358-372",
+        "CL3.Commands"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-PRODUCTION"
+      ]
+    },
+    {
+      "id": "M4-C04",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Player.DoEventChoice(choiceID,parentID)"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "event_choice",
+          "unit": -1,
+          "x": "parent event ID",
+          "y": "choice ID",
+          "symbol": "-"
+        }
+      ],
+      "guards": "Native active player event and exact parent-choice relation. City.DoCityEventChoice is a separate gap.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.PlayerEvent:170-228",
+        "CL3.Actions:345-357"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [],
+      "event_ids": [
+        "M4-PLAYER-EVENT"
+      ]
+    },
+    {
+      "id": "M4-C05",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Network.SendLeagueProposeEnact",
+        "Network.SendLeagueProposeRepeal"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "league_enact",
+          "unit": -1,
+          "x": "resolution type ID",
+          "y": "choice ID or native -1",
+          "symbol": "-"
+        },
+        {
+          "type": "league_repeal",
+          "unit": -1,
+          "x": "active proposal ID",
+          "y": -1,
+          "symbol": "-"
+        }
+      ],
+      "guards": "Active native league, member, proposal budget and current offered target; consume exactly one proposal. No voting substitution.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.League:1679-1681",
+        "CL3.Actions:333-344",
+        "CL3.Commands:congress"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [],
+      "event_ids": [
+        "M4-CONGRESS-PROPOSAL"
+      ]
+    },
+    {
+      "id": "M4-C06",
+      "status": "mapped",
+      "source_entrypoints": [
+        "UnitPanel promotion action"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "promotion",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "PROMOTION_*"
+        }
+      ],
+      "guards": "Loaded native CanAcquirePromotion; instant-heal verifies native level effect rather than permanent ownership.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "CL3.Actions:promotionAction"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [],
+      "event_ids": [
+        "M4-PROMOTION"
+      ]
+    },
+    {
+      "id": "M4-C07",
+      "status": "mapped",
+      "source_entrypoints": [
+        "AI offer state4 Accept/Refuse/Equalize"
+      ],
+      "engine_route": "civ5core_submit in pending callback",
+      "variants": [
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 0,
+          "symbol": "-",
+          "meaning": "Refuse"
+        },
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 1,
+          "symbol": "-",
+          "meaning": "Accept"
+        },
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 2,
+          "symbol": "-",
+          "meaning": "Equalize/counteroffer"
+        }
+      ],
+      "guards": "Offered state4 only; accepted request can return native_result.status=ai_refused and remain pending. Baseline main supports only Refuse; added choices need R12 qualification.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Trade",
+        "R12.Contract:44-64",
+        "R12.Commands:89-125"
+      ],
+      "dependency": "R12 provisional + CL4 requalification",
+      "provisional": true,
+      "open_questions": [
+        "Q-DIPLO",
+        "Q-HUMAN-WAIT"
+      ],
+      "event_ids": [
+        "M4-AI-OFFER"
+      ]
+    },
+    {
+      "id": "M4-C08",
+      "status": "mapped",
+      "source_entrypoints": [
+        "AI offer state4 deal editor"
+      ],
+      "engine_route": "civ5core_submit in pending callback",
+      "variants": [
+        {
+          "type": "deal_remove",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": "zero-based unique type/giver index",
+          "symbol": "-"
+        },
+        {
+          "type": "deal_gold/deal_gpt",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": "positive integer amount",
+          "symbol": "giver player ID"
+        },
+        {
+          "type": "deal_embassy/deal_open_borders",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 0,
+          "symbol": "giver player ID"
+        }
+      ],
+      "guards": "Only state4; scratch index must be current and unique, giver is human or speaker. Amount1/2 examples are not complete enumeration: metadata allows1..2147483647 with native validation. No duplicate type/giver or general Deal mutator bypass.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Trade",
+        "R12.Contract:44-64",
+        "R12.Commands:104-125"
+      ],
+      "dependency": "R12 provisional + CL4 requalification",
+      "provisional": true,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-OFFER"
+      ]
+    },
+    {
+      "id": "M4-C09",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Generous offer state41 Accept/Refuse"
+      ],
+      "engine_route": "civ5core_submit in pending callback",
+      "variants": [
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 0,
+          "symbol": "-",
+          "meaning": "Refuse"
+        },
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 1,
+          "symbol": "-",
+          "meaning": "Accept"
+        }
+      ],
+      "guards": "No edits; Refuse can enter state13, requiring a second explicit answer.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Trade",
+        "R12.Contract:66-71"
+      ],
+      "dependency": "R12 provisional + CL4 requalification",
+      "provisional": true,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-GENEROUS"
+      ]
+    },
+    {
+      "id": "M4-C10",
+      "status": "mapped",
+      "source_entrypoints": [
+        "State13 Sorry/hostile response"
+      ],
+      "engine_route": "civ5core_submit in pending callback",
+      "variants": [
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 1,
+          "symbol": "-",
+          "meaning": "Sorry; no native diplo event"
+        },
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 2,
+          "symbol": "-",
+          "meaning": "MEAN_RESPONSE; possible war"
+        }
+      ],
+      "guards": "Exact state13 only. Baseline supports Sorry; R12 adds hostile button. Other warning states are not covered. State12 BLANK_DISCUSSION is Back, not the state13 hostile choice.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discuss",
+        "R12.Contract:73-78"
+      ],
+      "dependency": "R12 provisional extension + merged Sorry",
+      "provisional": true,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-WARNING"
+      ]
+    },
+    {
+      "id": "M4-C11",
+      "status": "mapped",
+      "source_entrypoints": [
+        "INTRO/default root and BLANK_DISCUSSION Back"
+      ],
+      "engine_route": "civ5core_submit in pending callback",
+      "variants": [
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": 0,
+          "symbol": "-"
+        }
+      ],
+      "guards": "R12 state0 DEFAULT_ROOT/INTRO and baseline state12 BLANK_DISCUSSION only if listed. UI root flag/leave is separate client provider, never an implicit answer.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:358-378",
+        "R12.Contract:73-78"
+      ],
+      "dependency": "R12 provisional state0 + merged state12",
+      "provisional": true,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-INTRO"
+      ]
+    },
+    {
+      "id": "M4-C12",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Friendship DISCUSS_WORK_WITH_US",
+        "Cooperative-war state30"
+      ],
+      "engine_route": "civ5core_submit in pending callback",
+      "variants": [
+        {
+          "type": "diplomacy_choice",
+          "phase": "diplomacy",
+          "unit": -1,
+          "x": "pending speaker",
+          "y": "exact listed button",
+          "symbol": "-"
+        }
+      ],
+      "guards": "Friendship buttons1/2 accept/decline are baseline; cooperative-war buttons1..4 decline/warn/prepare/declare are R12. Retain engine-supplied target in legal.diplomacy.target and audit; no invented default Back.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discuss",
+        "R12.Contract:80-85",
+        "R12.README:166-176"
+      ],
+      "dependency": "R12 provisional coop-war + merged friendship",
+      "provisional": true,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-COOP"
+      ]
+    },
+    {
+      "id": "M4-C13",
+      "status": "mapped",
+      "source_entrypoints": [
+        "End Turn after original preliminary helpers",
+        "AI progress"
+      ],
+      "engine_route": "civ5core_end_turn(handle,timeout_ms,callback,user)",
+      "variants": [
+        {
+          "type": "end_turn",
+          "unit": -1,
+          "x": -1,
+          "y": -1,
+          "symbol": "-",
+          "submission": "exactly once through end_turn API"
+        }
+      ],
+      "guards": "No nested/direct duplicate submit; healthy current human and cleared native blockers. Timeout1..90000 includes callbacks; final reply authoritative. Renderer callback scheduling and human wait remain open.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:118,145-176",
+        "Base.Progress"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-HUMAN-WAIT",
+        "Q-NATIVE-REF"
+      ],
+      "event_ids": [
+        "M4-AI-PROGRESS"
+      ]
+    },
+    {
+      "id": "M4-C14",
+      "status": "mapped",
+      "source_entrypoints": [
+        "UnitPanel Fortify/Sleep/Alert/Wake/Heal"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "fortify",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        },
+        {
+          "type": "sleep",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        },
+        {
+          "type": "alert",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        },
+        {
+          "type": "wake",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        },
+        {
+          "type": "heal",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        }
+      ],
+      "guards": "Fresh offered native predicate. Wake accepts nonautomated HOLD/SLEEP/HEAL/SENTRY, not generic stop-automation. Preserve activity across rounds; no skip alias.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "R12.Contract:9-13"
+      ],
+      "dependency": "R12 provisional + CL4 requalification",
+      "provisional": true,
+      "open_questions": [
+        "Q-UNIT"
+      ],
+      "event_ids": [
+        "M4-SLEEP-FORTIFY"
+      ]
+    },
+    {
+      "id": "M4-C15",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Saved MOVE_TO continuation"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "continue_mission",
+          "unit": "owned unit ID",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        }
+      ],
+      "guards": "Current can_continue_mission, owned nonbusy unit with movement and saved MOVE_TO. Do not decompose into artificial adjacent commands.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Actions:157-162,307-317",
+        "CL3.Commands",
+        "VP.Mission"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-OBSERVE"
+      ],
+      "event_ids": [
+        "M4-UNIT-CONTINUE"
+      ]
+    },
+    {
+      "id": "M4-C16",
+      "status": "mapped",
+      "source_entrypoints": [
+        "UnitPanel/WorldView movement, builds and city combat"
+      ],
+      "engine_route": "civ5core_submit",
+      "variants": [
+        {
+          "type": "build",
+          "unit": "builder",
+          "x": "current plot X",
+          "y": "current plot Y",
+          "symbol": "BUILD_*"
+        },
+        {
+          "type": "move_to/embark/disembark",
+          "unit": "owned unit",
+          "x": "target X",
+          "y": "target Y",
+          "symbol": "-"
+        },
+        {
+          "type": "upgrade/pillage",
+          "unit": "owned unit",
+          "x": -1,
+          "y": -1,
+          "symbol": "-"
+        },
+        {
+          "type": "attack_city/ranged_attack_city",
+          "unit": "owned attacker",
+          "x": "city X",
+          "y": "city Y",
+          "symbol": "enemy player:city ID"
+        },
+        {
+          "type": "city_ranged_attack",
+          "unit": "owned city ID",
+          "x": "unit X",
+          "y": "unit Y",
+          "symbol": "enemy player:unit ID"
+        }
+      ],
+      "guards": "R12 native legal intents; currently visible path only, no fog exploration, hidden blockers may change ordinary execution. World target/rendering remains C6. Baseline build is Farm only; loaded Builds extension provisional.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.Contract:9-42",
+        "R12.Commands:147-210"
+      ],
+      "dependency": "R12 provisional + CL4 requalification",
+      "provisional": true,
+      "open_questions": [
+        "Q-UNIT"
+      ],
+      "event_ids": [
+        "M4-UNIT-ACTION-TARGET"
+      ]
+    },
+    {
+      "id": "M4-C17",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "UI.ActivateNotification",
+        "UI.RemoveNotification"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "CL4 cache/getters/rebroadcast/update/permission are present. Activation/dismissal still raise missing shared notification_activate/notification_dismiss. Neither direct native mutation nor guessed popup is allowed.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:367-380",
+        "EUI.Notify",
+        "VP.Notifications"
+      ],
+      "dependency": "merged CL4 explicitly refuses; R12 snapshot does not close",
+      "provisional": true,
+      "open_questions": [
+        "Q-NOTIFY"
+      ],
+      "event_ids": [
+        "M4-CITY-GROWTH",
+        "M4-BORDER-NOTICE",
+        "M4-GREAT-PERSON-NOTICE",
+        "M4-NOTIFICATIONS"
+      ]
+    },
+    {
+      "id": "M4-C18",
+      "status": "mapped",
+      "source_entrypoints": [
+        "UI.SaveGame",
+        "UI.QuickSave"
+      ],
+      "engine_route": "civ5core_save(handle,new_private_path)",
+      "variants": [],
+      "guards": "Healthy idle human; never existing path. UI original zero Lua return kept separate from explicit ABI success and private publication. Quick and autos are v2 in private directories, not owner files.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save",
+        "Base.GameMenu:48-60",
+        "CL3.README:120",
+        "CL3.Core:civ5core_save"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-SAVE-UI"
+      ],
+      "event_ids": [
+        "M4-MANUAL-SAVE",
+        "M4-QUICKSAVE"
+      ]
+    },
+    {
+      "id": "M4-C19",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Engine.AutoSave(initial,postTurn)"
+      ],
+      "engine_route": "civ5core_ui_drain_callbacks",
+      "variants": [],
+      "guards": "Capture only when CL4 UI enabled; flags/order preserved, no adapter file writes. Native cadence unknown; M4 private cadence is separately declared DATA policy.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4.Engine:38-45",
+        "CL3.README:394-398"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-AUTO"
+      ],
+      "event_ids": [
+        "M4-AUTOSAVE"
+      ]
+    },
+    {
+      "id": "M4-C20",
+      "status": "mapped",
+      "source_entrypoints": [
+        "PlayerChoseToLoadGame",
+        "UI.LoadSaveFile"
+      ],
+      "engine_route": "civ5core_load_save on newly opened core",
+      "variants": [],
+      "guards": "Content-validated copied original uses CL2 route; v2 uses strict producer/database/DLL identity. One load per core, fresh DB copies, dispose Lua before old core; same/fresh client forms must be qualified.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load",
+        "CL3.Save",
+        "CL3.README:13,173-176"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-LOAD"
+      ],
+      "event_ids": [
+        "M4-LOAD"
+      ]
+    },
+    {
+      "id": "M4-C21",
+      "status": "mapped",
+      "source_entrypoints": [
+        "Qualified explicit selection/input and callback getters"
+      ],
+      "engine_route": "merged CL4 ui_* and lua_push_* exports",
+      "variants": [],
+      "guards": "Idle healthy core; refresh borrowed entities after mutations. ui_select_unit requires its qualified explicit clear/group/toggle flags. Omitted clear=false source calls and general grouping/cycle still refuse; pending use not implied.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:297-378"
+      ],
+      "dependency": "merged CL3/CL4",
+      "provisional": false,
+      "open_questions": [
+        "Q-DIPLO",
+        "Q-UNIT"
+      ],
+      "event_ids": []
+    },
+    {
+      "id": "M4-G01",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Network.SendResearch other tuples"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Missing free-count/stolen-target/Shift-queue variants. Ordinary research request is not equivalent.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:195-217",
+        "CL3.Actions:167,366"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-FREE-TECH"
+      ]
+    },
+    {
+      "id": "M4-G02",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Network.SendIdeologyChoice",
+        "Network.SendChangeIdeology"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Missing distinct ideology selection/change messages. Ordinary tenet (id,true,true) may map policy if offered, but source chooser and free counters still require qualification.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "XP2.Ideology:260-271",
+        "EUI.Policy:1149,1185",
+        "CL3.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-IDEOLOGY"
+      ]
+    },
+    {
+      "id": "M4-G03",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "SendFoundPantheon",
+        "SendFoundReligion",
+        "SendEnhanceReligion"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Belief/reformation/founding/enhancement not in shared vocabulary. Preserve exact available belief domains and coordinates; never call attached mutators as fallback.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:80-99,169-177",
+        "CP.Religion:406-437",
+        "CL3.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-PANTHEON",
+        "M4-RELIGION",
+        "M4-REFORMATION"
+      ]
+    },
+    {
+      "id": "M4-G04",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "City production queue/edit/purchase modifiers"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Only C03 fixed push flags map. Missing other push flags, pop/swap, purchase and queue semantics. Native support and legality must match original controls.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City",
+        "CL3.Actions:358-372"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-PRODUCTION"
+      ]
+    },
+    {
+      "id": "M4-G05",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "City border/tile selection or purchase"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "City/tile action boundary for these UI tuples is absent; map picker alone does not apply it.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City",
+        "VP.Notifications",
+        "CL3.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-BORDER-TARGET"
+      ]
+    },
+    {
+      "id": "M4-G06",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Network.SendGreatPersonChoice",
+        "Network.SendFaithGreatPersonChoice"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Free/faith reward commands and complete legality not exposed; do not spawn from the client.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "XP2.FreeItem:98-100",
+        "XP2.FaithGP:126-128",
+        "CL3.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-GREAT-PERSON-CHOICE"
+      ]
+    },
+    {
+      "id": "M4-G07",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "City.DoCityEventChoice"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Player event_choice lacks city identity and cannot encode this mutation.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.CityEvent:174-184",
+        "CL3.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-CITY-EVENT"
+      ]
+    },
+    {
+      "id": "M4-G08",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Network.SendLeagueVoteEnact/Repeal/Abstain"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Proposal commands do not implement vote budget/count/choice or league rename operations.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.League:1151-1175",
+        "CL3.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-CONGRESS-VOTE"
+      ]
+    },
+    {
+      "id": "M4-G09",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Live getters used by DiploTrade/TradeLogic/DiscussionDialog in AI callback"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "A safe coherent read bridge for pending 2D dialog is not qualified. CL4 general getters are idle-only; legal scratch metadata is bounded and does not cover all original Lua reads.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:297-301",
+        "EUI.Trade",
+        "VP.Discuss",
+        "R12.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-OFFER",
+        "M4-AI-GENEROUS",
+        "M4-AI-DEMAND",
+        "M4-AI-WARNING",
+        "M4-AI-DENOUNCE",
+        "M4-AI-INTRO",
+        "M4-AI-COOP"
+      ]
+    },
+    {
+      "id": "M4-G10",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Other AI demands/requests/warnings/denouncements",
+        "human initiated diplomacy"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "States outside bounded C07-C12 and their target/button tuples remain absent. No state-independent Back/Refuse; no direct DoFromUIDiploEvent/DoProposeDeal bypass.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discuss",
+        "EUI.Trade",
+        "R12.Contract:44-85"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-DEMAND",
+        "M4-AI-WARNING",
+        "M4-AI-DENOUNCE",
+        "M4-AI-COOP"
+      ]
+    },
+    {
+      "id": "M4-G11",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Game.CycleUnits",
+        "group/omitted-clear selection"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Native cycle/group ordering and original SelectUnit(unit) with omitted clear=false not qualified in merged CL4/R12 snapshot.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:1544-1553",
+        "CL3.README:338-346",
+        "R12.README:365-372"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-UNIT"
+      ],
+      "event_ids": [
+        "M4-UNIT-CYCLE"
+      ]
+    },
+    {
+      "id": "M4-G12",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Game.HandleAction AUTOMATE_BUILD/AUTOMATE_EXPLORE",
+        "stop automation"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "No qualified shared automation/stop vocabulary in this R12 snapshot; CanAutomate exposure and an icon do not execute an order.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Unit:5788-5840",
+        "EUI.Unit:973-1003",
+        "R12.Commands"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-UNIT"
+      ],
+      "event_ids": [
+        "M4-WORKER-AUTO",
+        "M4-EXPLORE-AUTO"
+      ]
+    },
+    {
+      "id": "M4-G13",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "UI.inc/decTurnTimerSemaphore",
+        "UI.interruptTurnTimer",
+        "timer length/state"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Static semantics resolved in C7-TIMER, but game timer mutation/reads need native bridge with proper phase/thread/acknowledgements. Client-local count alone does not pause the game timer.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel",
+        "VP.Game:11769-11789",
+        "CL3.README"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-TIMER"
+      ],
+      "event_ids": [
+        "M4-TURN-TIMER"
+      ]
+    },
+    {
+      "id": "M4-G14",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Human response waiting during end_turn"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Synchronous callback plus 90s wall deadline is insufficient for unrestricted human thinking time. Engine must qualify suspension/pumping without reentrant native Update or arbitrary thread moves.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:145-176",
+        "R12.README:153-184"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-HUMAN-WAIT"
+      ],
+      "event_ids": []
+    },
+    {
+      "id": "M4-G15",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Native popup/lifecycle acknowledgements"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Callbacks exist, but converting each payload to original Lua context and feeding any required native acknowledgement remains unqualified. PopupProcessed is not automatically equivalent to core choice completion.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:394-398",
+        "CP.PlayerEvent",
+        "EUI.Tech"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-POPUP"
+      ],
+      "event_ids": []
+    },
+    {
+      "id": "M4-G16",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Complete persistence/round-boundary readback"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Nine existing projections and legal/observation readback do not expose every mission queue, automation detail, pending choice, production flag and transient selection distinction. Return exact unavailable fields before claiming equality.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Save",
+        "CL3.README",
+        "R12.Evidence"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-OBSERVE"
+      ],
+      "event_ids": []
+    },
+    {
+      "id": "M4-G17",
+      "status": "ABI_gap",
+      "source_entrypoints": [
+        "Trade-route establish/relocate when cargo unit becomes ready"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "R12 native move filter fixes invalid cargo movement, but trade-route creation remains outside vocabulary; M4-P1 may legally sleep/skip only if offered, never invent a route.",
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.Contract:88-94",
+        "R12.Evidence:R12-12"
+      ],
+      "dependency": "engine/analyst qualification required",
+      "provisional": false,
+      "open_questions": [
+        "Q-UNIT"
+      ],
+      "event_ids": []
+    },
+    {
+      "id": "M4-P01",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "Popup contexts, shown/processed and screen art"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Reuse unchanged scripts and C2/C4 lifecycle; no universal modal wrapper.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-POPUP",
+        "C7-CHOICE"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-POPUP",
+        "Q-SOURCE"
+      ],
+      "event_ids": [
+        "M4-WONDER",
+        "M4-GREAT-PERSON-NOTICE",
+        "M4-ERA",
+        "M4-TECH-AWARD",
+        "M4-NATURAL-NOTICE",
+        "M4-EVENT-NOTICE"
+      ]
+    },
+    {
+      "id": "M4-P02",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "Leader root flag/leave transport and 2D diplo controls"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Keep 2D dialogs responsive independently of animated leader scene; actual native queue acknowledgment remains open.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-DIPLO"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-AI-INTRO",
+        "M4-LEADER-2D"
+      ]
+    },
+    {
+      "id": "M4-P03",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "Notification delivery/bundles/cache generation"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Use merged CL4 producers/getters plus C5/C7 lifetimes; activation/dismissal gap C17 remains.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-NOTIFY"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-NOTIFY"
+      ],
+      "event_ids": [
+        "M4-CITY-GROWTH",
+        "M4-BORDER-NOTICE",
+        "M4-NOTIFICATIONS"
+      ]
+    },
+    {
+      "id": "M4-P04",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "AI progress title/icon/animation"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Use current met state, grouped minors and source fade; callback mapping and native wait remain unqualified.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-TURN"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-NATIVE-REF"
+      ],
+      "event_ids": [
+        "M4-AI-PROGRESS"
+      ]
+    },
+    {
+      "id": "M4-P05",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "Timer screen formatting and visibility"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Implement exact C7-TIMER screen math after qualified gameplay timer providers; do not confuse API wall timeout.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-TIMER"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-TIMER"
+      ],
+      "event_ids": [
+        "M4-TURN-TIMER"
+      ]
+    },
+    {
+      "id": "M4-P06",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "Private file/save publication/list/delete/quick/auto services"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Private root only; explicit failure UI, safe overwrite, content/hash metadata and separate project cadence.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-SAVE"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-SAVE-UI",
+        "Q-AUTO"
+      ],
+      "event_ids": [
+        "M4-MANUAL-SAVE",
+        "M4-QUICKSAVE",
+        "M4-AUTOSAVE"
+      ]
+    },
+    {
+      "id": "M4-P07",
+      "status": "client_provider",
+      "source_entrypoints": [
+        "Load header/list/event and new-generation orchestration"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Private v2 metadata; CL2 original import vs v2 identities; dispose/rebuild and persist view metadata by hash.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-RELOAD"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-LOAD"
+      ],
+      "event_ids": [
+        "M4-LOAD",
+        "M4-RELOAD-MAP"
+      ]
+    },
+    {
+      "id": "M4-W01",
+      "status": "world_provider",
+      "source_entrypoints": [
+        "City border plot target"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Reuse C6 picking/knowledge/camera; native city action still needs G05.",
+      "provenance": "DATA",
+      "evidence": [
+        "m4-turn-events.json",
+        "C7-CHOICE"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-CHOICE"
+      ],
+      "event_ids": [
+        "M4-BORDER-TARGET"
+      ]
+    },
+    {
+      "id": "M4-W02",
+      "status": "world_provider",
+      "source_entrypoints": [
+        "Optional camera focus for discovery/event/notification"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Map focus does not mutate choice and cannot reveal hidden data. Use qualified C6 world anchors/camera.",
+      "provenance": "DATA",
+      "evidence": [
+        "m4-turn-events.json",
+        "C7-POPUP"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-NATIVE-REF"
+      ],
+      "event_ids": [
+        "M4-NATURAL-FOCUS",
+        "M4-EVENT-FOCUS"
+      ]
+    },
+    {
+      "id": "M4-W03",
+      "status": "world_provider",
+      "source_entrypoints": [
+        "Unit paths/movement/automation outcomes"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Core owns outcomes; C6 owns visible rendering/selection/path display. R12 preview is visible-only and not execution certainty.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-UNIT",
+        "R12.Contract:28-42"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-UNIT"
+      ],
+      "event_ids": [
+        "M4-UNIT-CONTINUE",
+        "M4-UNIT-ACTION-TARGET"
+      ]
+    },
+    {
+      "id": "M4-W04",
+      "status": "world_provider",
+      "source_entrypoints": [
+        "Reload strategic camera/zoom/layers/selection"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Native selection plus hash-bound view metadata; existing C6 omissions retain NOT RUN.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-RELOAD"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-LOAD",
+        "Q-NATIVE-REF"
+      ],
+      "event_ids": [
+        "M4-RELOAD-MAP"
+      ]
+    },
+    {
+      "id": "M4-D01",
+      "status": "3D_line",
+      "source_entrypoints": [
+        "Animated leader scene"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Separate 3D line; speech/buttons/still fallback remain 2D. Required leave handshake must work without scene wait.",
+      "provenance": "DATA",
+      "evidence": [
+        "C7-DIPLO"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [
+        "Q-DIPLO"
+      ],
+      "event_ids": [
+        "M4-LEADER-SCENE"
+      ]
+    },
+    {
+      "id": "M4-D02",
+      "status": "3D_line",
+      "source_entrypoints": [
+        "Normal world/city/combat cinematics"
+      ],
+      "engine_route": null,
+      "variants": [],
+      "guards": "Strategic map is decision62 M4 map; native simulation and 2D info cards still required.",
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision62",
+        "C7-POPUP"
+      ],
+      "dependency": "C7b on C4f/C5b/C6f or separate 3D line",
+      "provisional": false,
+      "open_questions": [],
+      "event_ids": [
+        "M4-WORLD-SCENE"
+      ]
+    }
+  ]
+}

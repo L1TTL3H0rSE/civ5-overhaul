@@ -1,0 +1,124 @@
+{
+  "utc": "2026-10-11T08:15:59.374148+00:00",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "c2"
+      ],
+      "exit": 0,
+      "result": "PASS: 56 families, 1332 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "c2",
+        "--self-test"
+      ],
+      "exit": 0,
+      "result": "PASS: 56 synthetic family sets; 49 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "3d"
+      ],
+      "exit": 0,
+      "result": "PASS: 8 families, 303 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "3d",
+        "--self-test"
+      ],
+      "exit": 0,
+      "result": "PASS: 8 synthetic family sets; 27 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "sv"
+      ],
+      "exit": 0,
+      "result": "PASS: 18 families, 1068 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "sv",
+        "--self-test"
+      ],
+      "exit": 0,
+      "result": "PASS: 18 synthetic family sets; 34 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "m4"
+      ],
+      "exit": 0,
+      "result": "PASS: 9 families, 191 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "command": [
+        "python",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "m4",
+        "--self-test"
+      ],
+      "exit": 0,
+      "result": "PASS: 9 synthetic family sets; 28 rejection cases; rule-name parsing. Schema only."
+    }
+  ],
+  "schema": 1,
+  "role": "ANALYST",
+  "scope": "Schema/reference/provenance/group coverage only; UI and engine behavior NOT RUN",
+  "base_commit": "3ec24bcc644c94d83df7c92092d07238511f47c4",
+  "validator_sha256": "dc7740f8b5681507bf5895101aa879b4b6121dac47a0db3b8e1ce9150c1856f7",
+  "m4": {
+    "families": 9,
+    "rules": 64,
+    "resolved": 55,
+    "unknown": 9,
+    "vectors": 191,
+    "min_resolved_group": 3,
+    "min_computational_family": 10
+  },
+  "unchanged_suites": {
+    "default": 1332,
+    "three_d": 303,
+    "strategic_view": 1068
+  },
+  "additional_audit": {
+    "source_identities": 72,
+    "protected_input_hashes": 2,
+    "event_rows": 49,
+    "command_groups": 51,
+    "references": "PASS",
+    "size_limit_bytes": 1048576,
+    "private_address_code_leak_scan": "PASS"
+  },
+  "execution": {
+    "original_game": "NOT RUN; prohibited",
+    "core_or_standalone": "NOT RUN; prohibited",
+    "client": "NOT RUN; analyst role",
+    "original_reference": "NOT VERIFIED",
+    "m4_acceptance": "NOT RUN"
+  }
+}

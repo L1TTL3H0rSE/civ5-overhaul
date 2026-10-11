@@ -1,0 +1,648 @@
+{
+  "schema": 1,
+  "family": "C7-TURN",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-TURN.turn-first",
+      "rules": [
+        "C7-TURN-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:8n,8an,decisions72/74",
+        "m4-ten-turns-contract.md:Start and count (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "start": 130,
+          "completed_rounds": 1,
+          "human_turn": 131
+        }
+      },
+      "expected": {
+        "count_valid": true,
+        "remaining": 9
+      }
+    },
+    {
+      "id": "C7-TURN.turn-tenth",
+      "rules": [
+        "C7-TURN-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:8n,8an,decisions72/74",
+        "m4-ten-turns-contract.md:Start and count (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "start": 130,
+          "completed_rounds": 10,
+          "human_turn": 140
+        }
+      },
+      "expected": {
+        "count_valid": true,
+        "remaining": 0,
+        "save_required": true
+      }
+    },
+    {
+      "id": "C7-TURN.turn-preliminary-click",
+      "rules": [
+        "C7-TURN-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:8n,8an,decisions72/74",
+        "m4-ten-turns-contract.md:Start and count (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "start": 130,
+          "completed_rounds": 0,
+          "click": "select_unit",
+          "human_turn": 130
+        }
+      },
+      "expected": {
+        "completed_rounds": 0,
+        "remaining": 10
+      }
+    },
+    {
+      "id": "C7-TURN.production-priority",
+      "rules": [
+        "C7-TURN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Deterministic human test policy M4-P1 (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "queue": [],
+          "offered": [
+            {
+              "kind": "unit",
+              "type": "UNIT_A",
+              "id": 1
+            },
+            {
+              "kind": "building",
+              "type": "BUILDING_Z",
+              "id": 9
+            }
+          ]
+        }
+      },
+      "expected": {
+        "chosen_type": "BUILDING_Z"
+      }
+    },
+    {
+      "id": "C7-TURN.production-lexical",
+      "rules": [
+        "C7-TURN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Deterministic human test policy M4-P1 (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "queue": [],
+          "offered": [
+            {
+              "kind": "building",
+              "type": "BUILDING_Z",
+              "id": 1
+            },
+            {
+              "kind": "building",
+              "type": "BUILDING_A",
+              "id": 9
+            }
+          ]
+        }
+      },
+      "expected": {
+        "chosen_type": "BUILDING_A"
+      }
+    },
+    {
+      "id": "C7-TURN.keep-production",
+      "rules": [
+        "C7-TURN-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Deterministic human test policy M4-P1 (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "queue": [
+            "BUILDING_LIBRARY"
+          ],
+          "offered": [
+            {
+              "kind": "building",
+              "type": "BUILDING_A",
+              "id": 9
+            }
+          ]
+        }
+      },
+      "expected": {
+        "submit_production": false
+      }
+    },
+    {
+      "id": "C7-TURN.continue-saved-order",
+      "rules": [
+        "C7-TURN-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:M4-P1 unit policy (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "needs_order": true,
+          "can_continue_mission": true,
+          "offered": [
+            "continue_mission",
+            "fortify"
+          ]
+        }
+      },
+      "expected": {
+        "chosen": "continue_mission"
+      }
+    },
+    {
+      "id": "C7-TURN.fortify-before-sleep",
+      "rules": [
+        "C7-TURN-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:M4-P1 unit policy (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "needs_order": true,
+          "can_continue_mission": false,
+          "offered": [
+            "sleep",
+            "skip",
+            "fortify"
+          ]
+        }
+      },
+      "expected": {
+        "chosen": "fortify"
+      }
+    },
+    {
+      "id": "C7-TURN.preserve-automation",
+      "rules": [
+        "C7-TURN-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:M4-P1 unit policy (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "needs_order": false,
+          "automated": true,
+          "offered": [
+            "wake"
+          ]
+        }
+      },
+      "expected": {
+        "chosen": null,
+        "mutation": false
+      }
+    },
+    {
+      "id": "C7-TURN.unit-policy-gap",
+      "rules": [
+        "C7-TURN-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:M4-P1 unit policy (project policy)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "needs_order": true,
+          "can_continue_mission": false,
+          "offered": []
+        }
+      },
+      "expected": {
+        "stop": true,
+        "reason": "no qualified safe action"
+      }
+    },
+    {
+      "id": "C7-TURN.progress-unmet",
+      "rules": [
+        "C7-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-102"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "player": 6,
+          "active": true,
+          "minor": false,
+          "barbarian": false,
+          "met": false
+        }
+      },
+      "expected": {
+        "title_key": "TXT_KEY_PROCESSING_TURN_FOR_UNMET_PLAYER",
+        "title_arg": 7,
+        "icon": "generic",
+        "civilization_name_exposed": false
+      }
+    },
+    {
+      "id": "C7-TURN.progress-minor-group",
+      "rules": [
+        "C7-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-102"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "player": 48,
+          "active": true,
+          "minor": true,
+          "already_showing_minor": true
+        }
+      },
+      "expected": {
+        "update_title": false
+      }
+    },
+    {
+      "id": "C7-TURN.progress-barb-disabled",
+      "rules": [
+        "C7-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-102"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "player": 63,
+          "active": true,
+          "barbarian": true,
+          "no_barbarians": true
+        }
+      },
+      "expected": {
+        "update_title": false
+      }
+    },
+    {
+      "id": "C7-TURN.progress-multiplayer",
+      "rules": [
+        "C7-TURN-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-102"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "multiplayer": true,
+          "context_hidden": true
+        }
+      },
+      "expected": {
+        "return_before_context_show": true
+      }
+    },
+    {
+      "id": "C7-TURN.progress-human-fade",
+      "rules": [
+        "C7-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "context_hidden": false,
+          "event": "ActivePlayerTurnStart"
+        }
+      },
+      "expected": {
+        "animation_calls": [
+          "Reverse",
+          "Play"
+        ],
+        "immediate_hide": false
+      }
+    },
+    {
+      "id": "C7-TURN.progress-not-stopped",
+      "rules": [
+        "C7-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "OnAlphaAnim",
+          "stopped": false,
+          "alpha": 0
+        }
+      },
+      "expected": {
+        "hide": false
+      }
+    },
+    {
+      "id": "C7-TURN.progress-stopped-zero",
+      "rules": [
+        "C7-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "OnAlphaAnim",
+          "stopped": true,
+          "alpha": 0
+        }
+      },
+      "expected": {
+        "hide": true
+      }
+    },
+    {
+      "id": "C7-TURN.progress-stopped-nonzero",
+      "rules": [
+        "C7-TURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "OnAlphaAnim",
+          "stopped": true,
+          "alpha": 0.01
+        }
+      },
+      "expected": {
+        "hide": false
+      }
+    },
+    {
+      "id": "C7-TURN.streams-independent",
+      "rules": [
+        "C7-TURN-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:109-189,349-396"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "cl3_seq": 7,
+          "cl4_seq": 7
+        }
+      },
+      "expected": {
+        "same_event_by_sequence": false
+      }
+    },
+    {
+      "id": "C7-TURN.copy-json",
+      "rules": [
+        "C7-TURN-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:109-189,349-396"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "first_call": "observe",
+          "next_call": "legal_commands"
+        }
+      },
+      "expected": {
+        "copy_first_before_next": true
+      }
+    },
+    {
+      "id": "C7-TURN.progress-vs-reply",
+      "rules": [
+        "C7-TURN-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:109-189,349-396"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "progress": "completed",
+          "final_status": "error"
+        }
+      },
+      "expected": {
+        "completed_round": false,
+        "core_recovery_required": true
+      }
+    }
+  ]
+}

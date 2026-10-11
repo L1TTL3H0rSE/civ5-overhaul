@@ -1,0 +1,592 @@
+{
+  "schema": 1,
+  "family": "C7-RELOAD",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-RELOAD.load-start-local",
+      "rules": [
+        "C7-RELOAD-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load:30-44,91-113,210-228,545-563,601-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "control": "StartButton",
+          "singleplayer": true,
+          "cloud": false,
+          "selected_path": "PRIVATE_RUN/saves/manual/H140.c5rt",
+          "header_valid": true
+        }
+      },
+      "expected": {
+        "event": "PlayerChoseToLoadGame",
+        "source_args": [
+          "PRIVATE_RUN/saves/manual/H140.c5rt"
+        ],
+        "start_disabled": true,
+        "dequeue": true
+      }
+    },
+    {
+      "id": "C7-RELOAD.load-bad-header",
+      "rules": [
+        "C7-RELOAD-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load:30-44,91-113,210-228,545-563,601-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "header": null
+        }
+      },
+      "expected": {
+        "start_enabled": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.load-wrong-type",
+      "rules": [
+        "C7-RELOAD-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load:30-44,91-113,210-228,545-563,601-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "header_game_type": "MP",
+          "menu_game_type": "SP"
+        }
+      },
+      "expected": {
+        "start_enabled": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.load-event-default-cloud",
+      "rules": [
+        "C7-RELOAD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-LOAD/PlayerChoseToLoadGame",
+        "UI-C7-LOAD/Header"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_args": [
+            "Example.Civ5Save"
+          ]
+        }
+      },
+      "expected": {
+        "delivered_args": [
+          "Example.Civ5Save",
+          false
+        ],
+        "arity": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-RELOAD.load-event-cloud",
+      "rules": [
+        "C7-RELOAD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-LOAD/PlayerChoseToLoadGame",
+        "UI-C7-LOAD/Header"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_args": [
+            "Slot1",
+            true
+          ]
+        }
+      },
+      "expected": {
+        "delivered_args": [
+          "Slot1",
+          true
+        ],
+        "arity": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-RELOAD.load-header-failure",
+      "rules": [
+        "C7-RELOAD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-LOAD/PlayerChoseToLoadGame",
+        "UI-C7-LOAD/Header"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "PreGame.GetFileHeader",
+          "native_success": false
+        }
+      },
+      "expected": {
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-RELOAD.load-original-route",
+      "rules": [
+        "C7-RELOAD-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Save:format/identity validation",
+        "CL3.README:13,173-176"
+      ],
+      "assets": [
+        "repo/host/save_format.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "signature": "CIV5",
+          "extension": ".Civ5Save",
+          "copied": true
+        }
+      },
+      "expected": {
+        "route": "CL2 original loader",
+        "new_core": true
+      }
+    },
+    {
+      "id": "C7-RELOAD.load-v2-route",
+      "rules": [
+        "C7-RELOAD-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Save:format/identity validation",
+        "CL3.README:13,173-176"
+      ],
+      "assets": [
+        "repo/host/save_format.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "signature": "C5RTSAVE",
+          "layout": 2,
+          "identity_matches": true
+        }
+      },
+      "expected": {
+        "route": "runtime v2 validation",
+        "new_core": true
+      }
+    },
+    {
+      "id": "C7-RELOAD.load-cross-producer",
+      "rules": [
+        "C7-RELOAD-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Save:format/identity validation",
+        "CL3.README:13,173-176"
+      ],
+      "assets": [
+        "repo/host/save_format.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "signature": "C5RTSAVE",
+          "layout": 2,
+          "saved_producer": "civ5core64.dll",
+          "loader_producer": "civ5host64.exe"
+        }
+      },
+      "expected": {
+        "load_allowed": false,
+        "rewrite_identity": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.load-extension-not-authority",
+      "rules": [
+        "C7-RELOAD-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Save:format/identity validation",
+        "CL3.README:13,173-176"
+      ],
+      "assets": [
+        "repo/host/save_format.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "signature": "invalid",
+          "extension": ".c5rt"
+        }
+      },
+      "expected": {
+        "load_allowed": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-order",
+      "rules": [
+        "C7-RELOAD-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Reload in the same and a fresh process (project requirement)",
+        "CL3.README:lifecycle"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode": "same_process",
+          "old_generation": "A"
+        }
+      },
+      "expected": {
+        "close_order": [
+          "contexts/listeners",
+          "Lua",
+          "core"
+        ],
+        "new_generation_required": true,
+        "reuse_userdata": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-fresh-process",
+      "rules": [
+        "C7-RELOAD-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Reload in the same and a fresh process (project requirement)",
+        "CL3.README:lifecycle"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode": "fresh_process",
+          "old_selected_variable": null,
+          "private_file_exists": true
+        }
+      },
+      "expected": {
+        "load_from_persisted_list": true,
+        "old_variable_required": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-failure-after-close",
+      "rules": [
+        "C7-RELOAD-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Reload in the same and a fresh process (project requirement)",
+        "CL3.README:lifecycle"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old_core_closed": true,
+          "new_load_result": 0
+        }
+      },
+      "expected": {
+        "resume_old_core": false,
+        "show_recoverable_error": true
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-valid-selection",
+      "rules": [
+        "C7-RELOAD-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:restoration requirement",
+        "CL3.Save:selection history"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "saved_unit": 1002,
+          "native_unit_exists": true,
+          "metadata_hash_matches": true
+        }
+      },
+      "expected": {
+        "reacquire_unit": 1002,
+        "reuse_old_userdata": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-stale-view-metadata",
+      "rules": [
+        "C7-RELOAD-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:restoration requirement",
+        "CL3.Save:selection history"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "metadata_hash_matches": false
+        }
+      },
+      "expected": {
+        "apply_view_metadata": false,
+        "report_metadata_mismatch": true
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-transients",
+      "rules": [
+        "C7-RELOAD-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:restoration requirement",
+        "CL3.Save:selection history"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "saved_menu": "SaveMenu",
+          "saved_key_down": "Return",
+          "old_popup": "wonder"
+        }
+      },
+      "expected": {
+        "menu_open": false,
+        "key_down": null,
+        "replay_old_popup": false,
+        "semaphore": 0
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-observation-mismatch",
+      "rules": [
+        "C7-RELOAD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Per-turn equality and continuation (project acceptance)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pre_rng": 7,
+          "post_rng": 8
+        }
+      },
+      "expected": {
+        "reload_pass": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-missing-field",
+      "rules": [
+        "C7-RELOAD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Per-turn equality and continuation (project acceptance)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "field": "unit_automation",
+          "exposed": false
+        }
+      },
+      "expected": {
+        "result": "OBSERVABILITY GAP",
+        "equal": false
+      }
+    },
+    {
+      "id": "C7-RELOAD.reload-extra-round",
+      "rules": [
+        "C7-RELOAD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Per-turn equality and continuation (project acceptance)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pre_turn": 140,
+          "post_turn": 141,
+          "purpose": "continuation diagnostic"
+        }
+      },
+      "expected": {
+        "m4_counted_rounds": 10,
+        "diagnostic_rounds": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "meaning": "Contract expectations and schema coverage only; behavior NOT RUN",
+  "minima": {
+    "resolved_rule_group": 3,
+    "computational_family": 10
+  },
+  "families": [
+    {
+      "family": "C7-CHOICE",
+      "kind": "provider",
+      "rules": 9,
+      "resolved_by": {
+        "CORPUS": 8,
+        "UNKNOWN": 1
+      },
+      "vectors": 24,
+      "groups": [
+        {
+          "id": "C7-CHOICE-01",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-02",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-03",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-04",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-05",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-06",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-07",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-08",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-CHOICE-09",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-CHOICE; Q-SOURCE; Q-POPUP"
+        }
+      ]
+    },
+    {
+      "family": "C7-POPUP",
+      "kind": "computational",
+      "rules": 5,
+      "resolved_by": {
+        "CORPUS": 4,
+        "UNKNOWN": 1
+      },
+      "vectors": 13,
+      "groups": [
+        {
+          "id": "C7-POPUP-01",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-POPUP-02",
+          "provenance": "CORPUS",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-POPUP-03",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-POPUP-04",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-POPUP-05",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-POPUP; Q-NATIVE-REF"
+        }
+      ]
+    },
+    {
+      "family": "C7-DIPLO",
+      "kind": "provider",
+      "rules": 7,
+      "resolved_by": {
+        "BINARY": 2,
+        "CORPUS": 4,
+        "UNKNOWN": 1
+      },
+      "vectors": 18,
+      "groups": [
+        {
+          "id": "C7-DIPLO-01",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-DIPLO-02",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-DIPLO-03",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-DIPLO-04",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-DIPLO-05",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-DIPLO-06",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-DIPLO-07",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-DIPLO; Q-HUMAN-WAIT; Q-SOURCE"
+        }
+      ]
+    },
+    {
+      "family": "C7-TURN",
+      "kind": "computational",
+      "rules": 7,
+      "resolved_by": {
+        "DATA": 3,
+        "CORPUS": 3,
+        "UNKNOWN": 1
+      },
+      "vectors": 21,
+      "groups": [
+        {
+          "id": "C7-TURN-01",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TURN-02",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TURN-03",
+          "provenance": "DATA",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-TURN-04",
+          "provenance": "CORPUS",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-TURN-05",
+          "provenance": "CORPUS",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-TURN-06",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TURN-07",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-HUMAN-WAIT; Q-NATIVE-REF; Q-OBSERVE"
+        }
+      ]
+    },
+    {
+      "family": "C7-NOTIFY",
+      "kind": "computational",
+      "rules": 6,
+      "resolved_by": {
+        "CORPUS": 4,
+        "DATA": 1,
+        "UNKNOWN": 1
+      },
+      "vectors": 16,
+      "groups": [
+        {
+          "id": "C7-NOTIFY-01",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-NOTIFY-02",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-NOTIFY-03",
+          "provenance": "CORPUS",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-NOTIFY-04",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-NOTIFY-05",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-NOTIFY-06",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-NOTIFY; Q-POPUP"
+        }
+      ]
+    },
+    {
+      "family": "C7-UNIT",
+      "kind": "provider",
+      "rules": 5,
+      "resolved_by": {
+        "CORPUS": 4,
+        "UNKNOWN": 1
+      },
+      "vectors": 12,
+      "groups": [
+        {
+          "id": "C7-UNIT-01",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-UNIT-02",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-UNIT-03",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-UNIT-04",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-UNIT-05",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-UNIT; Q-OBSERVE; Q-SOURCE"
+        }
+      ]
+    },
+    {
+      "family": "C7-SAVE",
+      "kind": "computational",
+      "rules": 12,
+      "resolved_by": {
+        "CORPUS": 4,
+        "BINARY": 4,
+        "DATA": 3,
+        "UNKNOWN": 1
+      },
+      "vectors": 49,
+      "groups": [
+        {
+          "id": "C7-SAVE-01",
+          "provenance": "CORPUS",
+          "vectors": 8,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-02",
+          "provenance": "CORPUS",
+          "vectors": 6,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-03",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-04",
+          "provenance": "DATA",
+          "vectors": 6,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-05",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-06",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-07",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-08",
+          "provenance": "BINARY",
+          "vectors": 5,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-09",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-10",
+          "provenance": "DATA",
+          "vectors": 5,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-11",
+          "provenance": "BINARY",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-SAVE-12",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-AUTO; Q-SAVE-UI; Q-SOURCE"
+        }
+      ]
+    },
+    {
+      "family": "C7-RELOAD",
+      "kind": "provider",
+      "rules": 7,
+      "resolved_by": {
+        "CORPUS": 2,
+        "BINARY": 1,
+        "DATA": 3,
+        "UNKNOWN": 1
+      },
+      "vectors": 19,
+      "groups": [
+        {
+          "id": "C7-RELOAD-01",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-RELOAD-02",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-RELOAD-03",
+          "provenance": "CORPUS",
+          "vectors": 4,
+          "proposal": null
+        },
+        {
+          "id": "C7-RELOAD-04",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-RELOAD-05",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-RELOAD-06",
+          "provenance": "DATA",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-RELOAD-07",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-LOAD; Q-SAVE-UI; Q-OBSERVE; Q-NATIVE-REF"
+        }
+      ]
+    },
+    {
+      "family": "C7-TIMER",
+      "kind": "computational",
+      "rules": 6,
+      "resolved_by": {
+        "BINARY": 3,
+        "CORPUS": 2,
+        "UNKNOWN": 1
+      },
+      "vectors": 19,
+      "groups": [
+        {
+          "id": "C7-TIMER-01",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TIMER-02",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TIMER-03",
+          "provenance": "BINARY",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TIMER-04",
+          "provenance": "CORPUS",
+          "vectors": 7,
+          "proposal": null
+        },
+        {
+          "id": "C7-TIMER-05",
+          "provenance": "CORPUS",
+          "vectors": 3,
+          "proposal": null
+        },
+        {
+          "id": "C7-TIMER-06",
+          "provenance": "UNKNOWN",
+          "vectors": 0,
+          "proposal": "Q-TIMER; Q-HUMAN-WAIT; Q-NATIVE-REF"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "families": 9,
+    "rules": 64,
+    "vectors": 191
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "schema": 1,
+  "family": "C7-TIMER",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-TIMER.timer-inc",
+      "rules": [
+        "C7-TIMER-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/Semaphore",
+        "VP.Interfaces:990-991",
+        "VP.Game:11769-11789"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "vp/CvGame.cpp",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "inc",
+          "ui_count": 0,
+          "native_count": 0
+        }
+      },
+      "expected": {
+        "ui_count": 1,
+        "native_count": 1,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.timer-dec-nested",
+      "rules": [
+        "C7-TIMER-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/Semaphore",
+        "VP.Interfaces:990-991",
+        "VP.Game:11769-11789"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "vp/CvGame.cpp",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "dec",
+          "ui_count": 2,
+          "native_count": 2
+        }
+      },
+      "expected": {
+        "ui_count": 1,
+        "native_count": 1,
+        "restart_native_tick": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.timer-dec-floor",
+      "rules": [
+        "C7-TIMER-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/Semaphore",
+        "VP.Interfaces:990-991",
+        "VP.Game:11769-11789"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "vp/CvGame.cpp",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "dec",
+          "ui_count": 0,
+          "native_count": 0
+        }
+      },
+      "expected": {
+        "ui_count": 0,
+        "native_count": 0,
+        "restart_native_tick": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.interrupt-zero",
+      "rules": [
+        "C7-TIMER-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/Interrupt"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ui_count": 0,
+          "native_count": 0
+        }
+      },
+      "expected": {
+        "ui_count": 0,
+        "native_count": 1,
+        "end_turn": false,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.interrupt-nested",
+      "rules": [
+        "C7-TIMER-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/Interrupt"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ui_count": 2,
+          "native_count": 2
+        }
+      },
+      "expected": {
+        "ui_count": 2,
+        "native_count": 3,
+        "end_turn": false,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.interrupt-repeat",
+      "rules": [
+        "C7-TIMER-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/Interrupt"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ui_count": 0,
+          "native_count": 1
+        }
+      },
+      "expected": {
+        "ui_count": 0,
+        "native_count": 2,
+        "end_turn": false,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.timer-float-half",
+      "rules": [
+        "C7-TIMER-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/EndTurnTimerUpdate"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_value": 0.5
+        }
+      },
+      "expected": {
+        "delivered_value": 0.5,
+        "arity": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.timer-float-tenth",
+      "rules": [
+        "C7-TIMER-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/EndTurnTimerUpdate"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_value": 0.1
+        }
+      },
+      "expected": {
+        "delivered_value": 0.10000000149011612,
+        "arity": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.timer-no-transport-clamp",
+      "rules": [
+        "C7-TIMER-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-TIMER/EndTurnTimerUpdate"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "source_value": 1.25
+        }
+      },
+      "expected": {
+        "delivered_value": 1.25,
+        "arity": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TIMER.timer-round-up",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 60,
+          "fraction": 0.001,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "time_left": 60,
+        "text": "1m 0s",
+        "meter": "active"
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-zero",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 60,
+          "fraction": 1,
+          "turn_ended": true
+        }
+      },
+      "expected": {
+        "time_left": 0,
+        "text": "0s",
+        "meter": "ended"
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-over-one",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 60,
+          "fraction": 1.25,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "time_left": 0,
+        "text": "0s",
+        "meter_fraction": 1.25
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-hours",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 3661,
+          "fraction": 0,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "time_left": 3661,
+        "text": "1h 1m"
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-days",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 90061,
+          "fraction": 0,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "time_left": 90061,
+        "text": "1d 1h"
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-under-minute",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 59,
+          "fraction": 0,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "time_left": 59,
+        "text": "59s"
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-negative-fraction",
+      "rules": [
+        "C7-TIMER-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:271-310"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 60,
+          "fraction": -0.5,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "time_left": 90,
+        "text": "1m 30s",
+        "meter_fraction": -0.5
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-disabled",
+      "rules": [
+        "C7-TIMER-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,361-386",
+        "CL3.README:118,145-169"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "game_timer_enabled": false
+        }
+      },
+      "expected": {
+        "timer_panel_visible": false
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-human-start",
+      "rules": [
+        "C7-TIMER-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,361-386",
+        "CL3.README:118,145-169"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "ActivePlayerTurnStart",
+          "turn_ended": true
+        }
+      },
+      "expected": {
+        "turn_ended": false
+      }
+    },
+    {
+      "id": "C7-TIMER.timer-api-independent",
+      "rules": [
+        "C7-TIMER-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,361-386",
+        "CL3.README:118,145-169"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "game_timer_enabled": false,
+          "core_timeout_ms": 90000
+        }
+      },
+      "expected": {
+        "core_deadline_still_applies": true
+      }
+    }
+  ]
+}

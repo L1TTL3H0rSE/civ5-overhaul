@@ -1,0 +1,1216 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "scope": "M4 beyond M3; conditional inventory, not observed ten-turn trace",
+  "base_commit": "3ec24bcc644c94d83df7c92092d07238511f47c4",
+  "r12_commit": "dc2bfbef9f0ec5eb53c65967e44f63c45f5bd9de",
+  "r12_provisional": true,
+  "counts": {
+    "2D-complete": 41,
+    "world-dependent": 6,
+    "3D line": 2
+  },
+  "human_policy": {
+    "id": "M4-P1",
+    "provenance": "DATA",
+    "meaning": "Deterministic human test policy, not product autoanswer",
+    "start": "accepted M3 H130",
+    "rounds": 10,
+    "finish": "H140",
+    "max_requests_per_round": 256,
+    "max_diplomacy_presentations_per_round": 32,
+    "limits_result": "STALLED; never force end turn or choose unsupported action",
+    "models": false,
+    "choice_order": "Currently executable offered choices; production building/unit/project/process then ordinal UTF-8 Type then numeric IDs; other required domains Type then IDs",
+    "unit_order": "Owned needs_order IDs ascending; offered saved continue_mission, else fortify, sleep, skip; preserve all no-order units",
+    "pending_choices": [
+      {
+        "state": 0,
+        "button": 0,
+        "meaning": "Back"
+      },
+      {
+        "state": 12,
+        "button": 0,
+        "meaning": "Back"
+      },
+      {
+        "state": 4,
+        "button": 0,
+        "meaning": "Refuse"
+      },
+      {
+        "state": 41,
+        "button": 0,
+        "meaning": "Refuse"
+      },
+      {
+        "state": 28,
+        "button": 2,
+        "meaning": "Decline friendship"
+      },
+      {
+        "state": 30,
+        "button": 1,
+        "meaning": "Decline cooperative war"
+      },
+      {
+        "state": 13,
+        "button": 1,
+        "meaning": "Sorry"
+      }
+    ],
+    "pending_guards": "Exact current speaker/target/state, offered button, new sequence per command; unknown state stops; state41 refusal may create state13",
+    "state_profile_evidence": [
+      "VP.Enums:2704-2767",
+      "R12.Contract:44-85",
+      "R12.Commands:89-125"
+    ],
+    "save": "H140 private v2 through GameMenu/SaveMenu; same/fresh process reload",
+    "extra_round": "H140->H141 diagnostic outside the ten counted turns"
+  },
+  "rows": [
+    {
+      "id": "M4-TECH",
+      "classification": "2D-complete",
+      "trigger": "Required ordinary research",
+      "contexts": [
+        "TechTree",
+        "TechPanel"
+      ],
+      "controls": [
+        "TechButton",
+        "CloseButton"
+      ],
+      "lifecycle": "Keep queued research; close does not purchase research.",
+      "command_map": [
+        "M4-C01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-FREE-TECH",
+      "classification": "2D-complete",
+      "trigger": "Free or stolen technology choice",
+      "contexts": [
+        "TechTree"
+      ],
+      "controls": [
+        "TechButton",
+        "CloseButton"
+      ],
+      "lifecycle": "Preserve free-count/stolen-player/queue tuple.",
+      "command_map": [
+        "M4-G01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-POLICY",
+      "classification": "2D-complete",
+      "trigger": "Policy or branch available/required",
+      "contexts": [
+        "SocialPolicyPopup"
+      ],
+      "controls": [
+        "PolicyButton",
+        "BranchButton",
+        "ConfirmYes",
+        "ConfirmNo"
+      ],
+      "lifecycle": "Explicit confirm; native saving permission controls blocker.",
+      "command_map": [
+        "M4-C02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Policy",
+        "R12.Evidence"
+      ],
+      "encounter": "R12 provisional: policy at T143; not canonical M4 observation"
+    },
+    {
+      "id": "M4-IDEOLOGY",
+      "classification": "2D-complete",
+      "trigger": "Ideology/free-tenet/change ideology",
+      "contexts": [
+        "SocialPolicyPopup",
+        "ChooseIdeologyPopup"
+      ],
+      "controls": [
+        "Ideology choice",
+        "TenetButton",
+        "ConfirmYes",
+        "ConfirmNo"
+      ],
+      "lifecycle": "Tenet SendUpdatePolicies(id,true,true) can map policy only when exactly offered; ideology choice/change are distinct messages.",
+      "command_map": [
+        "M4-C02",
+        "M4-G02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Policy",
+        "XP2.Ideology"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-PANTHEON",
+      "classification": "2D-complete",
+      "trigger": "Pantheon founding decision",
+      "contexts": [
+        "ChoosePantheonPopup"
+      ],
+      "controls": [
+        "BeliefButton",
+        "Yes",
+        "No",
+        "CloseButton"
+      ],
+      "lifecycle": "Cancel sends no belief command; mandatory choice remains native state.",
+      "command_map": [
+        "M4-G03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-RELIGION",
+      "classification": "2D-complete",
+      "trigger": "Found/enhance religion",
+      "contexts": [
+        "ChooseReligionPopup"
+      ],
+      "controls": [
+        "Religion/Belief controls",
+        "Yes",
+        "No"
+      ],
+      "lifecycle": "Keep distinct founding/enhancement arguments and city coordinates.",
+      "command_map": [
+        "M4-G03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Religion"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-REFORMATION",
+      "classification": "2D-complete",
+      "trigger": "FOUND_PANTHEON with Data2 not positive",
+      "contexts": [
+        "ChoosePantheonPopup"
+      ],
+      "controls": [
+        "BeliefButton",
+        "Yes",
+        "No",
+        "CloseButton"
+      ],
+      "lifecycle": "Source chooses reformation beliefs for Data2<=0 but still sends SendFoundPantheon(player,belief); native handling must distinguish it.",
+      "command_map": [
+        "M4-G03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-PRODUCTION",
+      "classification": "2D-complete",
+      "trigger": "Empty city queue / completed item",
+      "contexts": [
+        "CityView",
+        "ProductionPopup"
+      ],
+      "controls": [
+        "Production buttons",
+        "Queue controls",
+        "Purchase controls"
+      ],
+      "lifecycle": "Only exact qualified push-order flags map; do not auto-fill a nonempty queue.",
+      "command_map": [
+        "M4-C03",
+        "M4-G04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-CITY-GROWTH",
+      "classification": "2D-complete",
+      "trigger": "Native population notification",
+      "contexts": [
+        "NotificationPanel",
+        "CityView"
+      ],
+      "controls": [
+        "Notification button",
+        "City return"
+      ],
+      "lifecycle": "Native Add/Remove, not an invented growth modal.",
+      "command_map": [
+        "M4-C17",
+        "M4-P03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notify",
+        "VP.Notifications"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-BORDER-NOTICE",
+      "classification": "2D-complete",
+      "trigger": "Native border expansion / CITY_TILE",
+      "contexts": [
+        "NotificationPanel"
+      ],
+      "controls": [
+        "Notification button"
+      ],
+      "lifecycle": "Expiration depends on native city-expansion option; ID remains native.",
+      "command_map": [
+        "M4-C17",
+        "M4-P03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications",
+        "EUI.Notify"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-BORDER-TARGET",
+      "classification": "world-dependent",
+      "trigger": "Border notification requires plot choice",
+      "contexts": [
+        "CityView",
+        "WorldView",
+        "StrategicView"
+      ],
+      "controls": [
+        "Plot picker",
+        "Buy/Select plot controls"
+      ],
+      "lifecycle": "Current team knowledge; exact city/tile action permission.",
+      "command_map": [
+        "M4-W01",
+        "M4-G05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City",
+        "VP.Notifications"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-WONDER",
+      "classification": "2D-complete",
+      "trigger": "WONDER_COMPLETED_ACTIVE_PLAYER after start turn",
+      "contexts": [
+        "WonderPopup"
+      ],
+      "controls": [
+        "CloseButton",
+        "Screen art"
+      ],
+      "lifecycle": "Source five-second 2D zoom and balanced shown/processed; no new core choice.",
+      "command_map": [
+        "M4-P01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-GREAT-PERSON-NOTICE",
+      "classification": "2D-complete",
+      "trigger": "GREAT_PERSON_REWARD / notification",
+      "contexts": [
+        "GreatPersonRewardPopup",
+        "NotificationPanel"
+      ],
+      "controls": [
+        "CloseButton",
+        "Notification button"
+      ],
+      "lifecycle": "Informational unit/city payload distinct from choosing free person.",
+      "command_map": [
+        "M4-P01",
+        "M4-C17"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.GPReward",
+        "VP.Notifications"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-GREAT-PERSON-CHOICE",
+      "classification": "2D-complete",
+      "trigger": "CHOOSE_FREE_GREAT_PERSON or faith reward",
+      "contexts": [
+        "ChooseFreeItem",
+        "ChooseFaithGreatPerson"
+      ],
+      "controls": [
+        "Unit choice",
+        "Confirm",
+        "CloseButton"
+      ],
+      "lifecycle": "Native legal unit subset; no spawn-by-client.",
+      "command_map": [
+        "M4-G06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "XP2.FreeItem",
+        "XP2.FaithGP"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-ERA",
+      "classification": "2D-complete",
+      "trigger": "NEW_ERA",
+      "contexts": [
+        "NewEraPopup"
+      ],
+      "controls": [
+        "CloseButton",
+        "Return",
+        "Escape"
+      ],
+      "lifecycle": "DB era description/art; show/hide lifecycle and unload.",
+      "command_map": [
+        "M4-P01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Era"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-TECH-AWARD",
+      "classification": "2D-complete",
+      "trigger": "Tech-award popup producer",
+      "contexts": [
+        "TechAwardPopup"
+      ],
+      "controls": [
+        "CloseButton"
+      ],
+      "lifecycle": "Information only; not a second research mutation.",
+      "command_map": [
+        "M4-P01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TechAward"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-NATURAL-NOTICE",
+      "classification": "2D-complete",
+      "trigger": "NATURAL_WONDER_REWARD",
+      "contexts": [
+        "NaturalWonderPopup"
+      ],
+      "controls": [
+        "CloseButton",
+        "Screen art/text"
+      ],
+      "lifecycle": "Data1/2 plot, Data3 finder reward; only native visible discovery.",
+      "command_map": [
+        "M4-P01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Natural"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-NATURAL-FOCUS",
+      "classification": "world-dependent",
+      "trigger": "Optional discovery map focus",
+      "contexts": [
+        "WorldView",
+        "StrategicView"
+      ],
+      "controls": [
+        "FindOnMap/LookAt producer where present"
+      ],
+      "lifecycle": "Qualified current/revealed plot and C6 camera; no hidden-world lookup.",
+      "command_map": [
+        "M4-W02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Natural",
+        "VP.Notifications"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-PLAYER-EVENT",
+      "classification": "2D-complete",
+      "trigger": "MODDER_10 mandatory player event",
+      "contexts": [
+        "EventChoicePopup"
+      ],
+      "controls": [
+        "Choice entries",
+        "Confirm",
+        "Close"
+      ],
+      "lifecycle": "Data1 player/Data2 parent; one valid choice; acknowledgement is not DoEventChoice.",
+      "command_map": [
+        "M4-C04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.PlayerEvent",
+        "R12.Evidence"
+      ],
+      "encounter": "R12 provisional: event18 choices60/61 at T178"
+    },
+    {
+      "id": "M4-CITY-EVENT",
+      "classification": "2D-complete",
+      "trigger": "MODDER_8 mandatory city event",
+      "contexts": [
+        "EventChoicePopupCity"
+      ],
+      "controls": [
+        "Choice entries",
+        "Confirm",
+        "Close"
+      ],
+      "lifecycle": "Data1 player/Data2 parent/Data3 city; city-specific choice predicate and command.",
+      "command_map": [
+        "M4-G07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.CityEvent"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-EVENT-NOTICE",
+      "classification": "2D-complete",
+      "trigger": "Non-choice player/city event display",
+      "contexts": [
+        "EventPopup",
+        "CityEventPopup"
+      ],
+      "controls": [
+        "CloseButton"
+      ],
+      "lifecycle": "Use the producer-specific informational context; no automatic choice.",
+      "command_map": [
+        "M4-P01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.EventNotice",
+        "CP.CityEventNotice"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-EVENT-FOCUS",
+      "classification": "world-dependent",
+      "trigger": "City event camera focus",
+      "contexts": [
+        "StrategicView",
+        "WorldView"
+      ],
+      "controls": [
+        "LookAt"
+      ],
+      "lifecycle": "Keep choice usable if optional camera provider unqualified; record omission.",
+      "command_map": [
+        "M4-W02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.CityEvent"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-CONGRESS-PROPOSAL",
+      "classification": "2D-complete",
+      "trigger": "LEAGUE_OVERVIEW proposing stage",
+      "contexts": [
+        "LeagueOverview"
+      ],
+      "controls": [
+        "Resolution selection",
+        "Propose",
+        "ConfirmYes",
+        "ConfirmNo"
+      ],
+      "lifecycle": "Native legal proposal/target for the active league.",
+      "command_map": [
+        "M4-C05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.League",
+        "CL3.README"
+      ],
+      "encounter": "Not encountered in pinned R12 organic evidence"
+    },
+    {
+      "id": "M4-CONGRESS-VOTE",
+      "classification": "2D-complete",
+      "trigger": "Congress voting stage",
+      "contexts": [
+        "LeagueOverview"
+      ],
+      "controls": [
+        "Vote add/remove",
+        "Reset",
+        "Commit",
+        "Confirm"
+      ],
+      "lifecycle": "Budget across enact/repeal/abstain; must preserve choice and vote count.",
+      "command_map": [
+        "M4-G08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.League"
+      ],
+      "encounter": "Not encountered in pinned R12 organic evidence"
+    },
+    {
+      "id": "M4-PROMOTION",
+      "classification": "2D-complete",
+      "trigger": "Unit promotion available",
+      "contexts": [
+        "UnitPanel",
+        "NotificationPanel"
+      ],
+      "controls": [
+        "PromotionButton",
+        "Notification button"
+      ],
+      "lifecycle": "Fresh CanAcquirePromotion and selected unit; normal native persistence.",
+      "command_map": [
+        "M4-C06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "CL3.README"
+      ],
+      "encounter": "Not encountered in pinned R12 organic evidence"
+    },
+    {
+      "id": "M4-AI-OFFER",
+      "classification": "2D-complete",
+      "trigger": "AILeaderMessage trade offer state4",
+      "contexts": [
+        "DiploTrade",
+        "TradeLogic"
+      ],
+      "controls": [
+        "Accept",
+        "Refuse",
+        "Equalize",
+        "Deal item controls"
+      ],
+      "lifecycle": "Pending AI callback; edits/counteroffer need explicit outcome and continued dialog.",
+      "command_map": [
+        "M4-C07",
+        "M4-C08",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.DiploTrade",
+        "EUI.Trade",
+        "R12.README"
+      ],
+      "encounter": "R12 provisional AI trade cases"
+    },
+    {
+      "id": "M4-AI-GENEROUS",
+      "classification": "2D-complete",
+      "trigger": "AILeaderMessage generous offer state41",
+      "contexts": [
+        "DiploTrade",
+        "TradeLogic"
+      ],
+      "controls": [
+        "Accept",
+        "Refuse"
+      ],
+      "lifecycle": "No editing in R12; refusal may create state13 rather than finish turn.",
+      "command_map": [
+        "M4-C09",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Trade",
+        "R12.README"
+      ],
+      "encounter": "R12 provisional generous-offer case"
+    },
+    {
+      "id": "M4-AI-DEMAND",
+      "classification": "2D-complete",
+      "trigger": "AI demand/request",
+      "contexts": [
+        "DiploTrade",
+        "DiscussionDialog"
+      ],
+      "controls": [
+        "State-specific Accept/Refuse"
+      ],
+      "lifecycle": "Use actual state and offer; no universal close=refuse.",
+      "command_map": [
+        "M4-G10",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Trade",
+        "VP.Discuss"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-AI-WARNING",
+      "classification": "2D-complete",
+      "trigger": "Expansion/plot purchase/aggression warning or rude-response follow-up",
+      "contexts": [
+        "DiscussionDialog",
+        "LeaderHeadRoot"
+      ],
+      "controls": [
+        "State-specific response buttons"
+      ],
+      "lifecycle": "Store speaker/target/state; promises and hostile answers differ.",
+      "command_map": [
+        "M4-C10",
+        "M4-G10",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discuss",
+        "R12.README"
+      ],
+      "encounter": "R12 provisional state13 response; expansion/aggression warning states conditional"
+    },
+    {
+      "id": "M4-AI-DENOUNCE",
+      "classification": "2D-complete",
+      "trigger": "Denouncement or request to denounce",
+      "contexts": [
+        "DiscussionDialog",
+        "LeaderHeadRoot"
+      ],
+      "controls": [
+        "Acknowledge/response controls of current state"
+      ],
+      "lifecycle": "Announcement and request are distinct; preserve target and consequences.",
+      "command_map": [
+        "M4-G10",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discuss",
+        "EUI.Root"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-AI-INTRO",
+      "classification": "2D-complete",
+      "trigger": "INTRO/default leader root or blank discussion",
+      "contexts": [
+        "LeaderHeadRoot",
+        "DiscussionDialog"
+      ],
+      "controls": [
+        "BackButton",
+        "Discuss/Trade if offered"
+      ],
+      "lifecycle": "RootUp false precedes RequestLeaveLeader; only qualified offered Back.",
+      "command_map": [
+        "M4-C11",
+        "M4-P02",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root",
+        "R12.README"
+      ],
+      "encounter": "R12 provisional state0 and blank-discussion state12"
+    },
+    {
+      "id": "M4-AI-COOP",
+      "classification": "2D-complete",
+      "trigger": "Friendship/cooperative war proposal",
+      "contexts": [
+        "DiscussionDialog"
+      ],
+      "controls": [
+        "Explicit state-specific answer"
+      ],
+      "lifecycle": "Use exact legal decline/accept; no generic Back for state30.",
+      "command_map": [
+        "M4-C12",
+        "M4-G10",
+        "M4-G09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discuss",
+        "R12.README"
+      ],
+      "encounter": "R12 provisional state30 plus organic states28/12"
+    },
+    {
+      "id": "M4-LEADER-2D",
+      "classification": "2D-complete",
+      "trigger": "Leader screen text/icon and fallback image",
+      "contexts": [
+        "LeaderHeadRoot",
+        "DiploTrade"
+      ],
+      "controls": [
+        "Title/speech/buttons",
+        "BackupTexture"
+      ],
+      "lifecycle": "These controls are 2D, including still leader fallback; must remain usable.",
+      "command_map": [
+        "M4-P02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root",
+        "EUI.DiploTrade"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-LEADER-SCENE",
+      "classification": "3D line",
+      "trigger": "Animated leader presentation",
+      "contexts": [
+        "Leader scene renderer"
+      ],
+      "controls": [
+        "Scene/animation/voice synchronization"
+      ],
+      "lifecycle": "Separate 3D line; qualify leave acknowledgement without blocking 2D answers.",
+      "command_map": [
+        "M4-D01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-AI-PROGRESS",
+      "classification": "2D-complete",
+      "trigger": "Active AI interval / human return",
+      "contexts": [
+        "TurnProcessing"
+      ],
+      "controls": [
+        "Processing title/icon",
+        "Screen animations"
+      ],
+      "lifecycle": "Met/unmet/minor/barbarian privacy and fade lifecycle; progress not a command.",
+      "command_map": [
+        "M4-C13",
+        "M4-P04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-NOTIFICATIONS",
+      "classification": "2D-complete",
+      "trigger": "Native add/remove/rebroadcast/update",
+      "contexts": [
+        "NotificationPanel"
+      ],
+      "controls": [
+        "Bundle click",
+        "Right click",
+        "Modifiers"
+      ],
+      "lifecycle": "No blanket turn clear; native expiration/permissions, generation-local IDs.",
+      "command_map": [
+        "M4-C17",
+        "M4-P03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notify",
+        "VP.Notifications",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-UNIT-CYCLE",
+      "classification": "2D-complete",
+      "trigger": "Manual cycle / auto-cycle after order",
+      "contexts": [
+        "UnitPanel",
+        "ActionInfoPanel"
+      ],
+      "controls": [
+        "CycleLeft",
+        "CycleRight"
+      ],
+      "lifecycle": "Preserve native order and AutoUnitCycle=0; selecting is not issuing an order.",
+      "command_map": [
+        "M4-G11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "CP.Action",
+        "Settings"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-WORKER-AUTO",
+      "classification": "2D-complete",
+      "trigger": "Automate worker action",
+      "contexts": [
+        "UnitPanel"
+      ],
+      "controls": [
+        "AutomateBuild action"
+      ],
+      "lifecycle": "Native CanAutomate and persistence; resulting improvements belong to core/map.",
+      "command_map": [
+        "M4-G12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "VP.Unit"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-EXPLORE-AUTO",
+      "classification": "2D-complete",
+      "trigger": "Explore action",
+      "contexts": [
+        "UnitPanel"
+      ],
+      "controls": [
+        "AutomateExplore action"
+      ],
+      "lifecycle": "Native domain/exploration availability; persists until native interruption.",
+      "command_map": [
+        "M4-G12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "VP.Unit"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-SLEEP-FORTIFY",
+      "classification": "2D-complete",
+      "trigger": "Ready unit persistent action",
+      "contexts": [
+        "UnitPanel"
+      ],
+      "controls": [
+        "Sleep",
+        "Fortify",
+        "Alert",
+        "Wake",
+        "Heal"
+      ],
+      "lifecycle": "R12 exact legal action and future needs_order; do not resend every turn.",
+      "command_map": [
+        "M4-C14"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit",
+        "R12.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-UNIT-CONTINUE",
+      "classification": "world-dependent",
+      "trigger": "Saved mission / next-turn movement",
+      "contexts": [
+        "WorldView",
+        "StrategicView",
+        "UnitPanel"
+      ],
+      "controls": [
+        "ContinueMission",
+        "Path display"
+      ],
+      "lifecycle": "Native legality and current visibility; no speculative hidden blockers in HUD.",
+      "command_map": [
+        "M4-C15",
+        "M4-W03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README",
+        "R12.README",
+        "VP.Mission"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-UNIT-ACTION-TARGET",
+      "classification": "world-dependent",
+      "trigger": "Build/move/combat/upgrade conditional controls",
+      "contexts": [
+        "WorldView",
+        "StrategicView",
+        "UnitPanel"
+      ],
+      "controls": [
+        "ActionButton",
+        "Plot target"
+      ],
+      "lifecycle": "Use bounded R12 command capabilities; changed world redraw via C6.",
+      "command_map": [
+        "M4-C16",
+        "M4-W03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README",
+        "VP.Unit"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-TURN-TIMER",
+      "classification": "2D-complete",
+      "trigger": "END_TURN_TIMER_ENABLED and timer updates",
+      "contexts": [
+        "MPTurnPanel"
+      ],
+      "controls": [
+        "Countdown",
+        "Meter",
+        "InterruptButton"
+      ],
+      "lifecycle": "Gameplay timer distinct from UI semaphore and CL3 wall timeout.",
+      "command_map": [
+        "M4-G13",
+        "M4-P05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel",
+        "VP.Game"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-MANUAL-SAVE",
+      "classification": "2D-complete",
+      "trigger": "GameMenu save action at idle human",
+      "contexts": [
+        "GameMenu",
+        "SaveMenu"
+      ],
+      "controls": [
+        "SaveGameButton",
+        "NameBox",
+        "SaveButton",
+        "ConfirmYes",
+        "ConfirmNo"
+      ],
+      "lifecycle": "Private v2 only; confirmed safe publication and explicit failure UI.",
+      "command_map": [
+        "M4-C18",
+        "M4-P06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.GameMenu",
+        "CP.Save",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-QUICKSAVE",
+      "classification": "2D-complete",
+      "trigger": "GameMenu quick save / qualified binding",
+      "contexts": [
+        "GameMenu"
+      ],
+      "controls": [
+        "QuickSaveButton"
+      ],
+      "lifecycle": "Private v2 at healthy human checkpoint, latest persists; no owner QuickSave.",
+      "command_map": [
+        "M4-C18",
+        "M4-P06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.GameMenu",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-AUTOSAVE",
+      "classification": "2D-complete",
+      "trigger": "CL4 native AutoSave request and project cadence",
+      "contexts": [
+        "UI update/save service"
+      ],
+      "controls": [
+        "No new fabricated modal"
+      ],
+      "lifecycle": "Record initial/postTurn flags; only private healthy-human v2 writes.",
+      "command_map": [
+        "M4-C19",
+        "M4-P06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4.Engine",
+        "Settings",
+        "Plan"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-LOAD",
+      "classification": "2D-complete",
+      "trigger": "Same-process or fresh-process LoadMenu",
+      "contexts": [
+        "LoadMenu"
+      ],
+      "controls": [
+        "Save list",
+        "AutoCheck",
+        "StartButton",
+        "Back",
+        "Sort controls"
+      ],
+      "lifecycle": "Private header metadata; content-validated original vs v2; new core generation.",
+      "command_map": [
+        "M4-C20",
+        "M4-P07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load",
+        "CL3.Save",
+        "CL3.README"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-RELOAD-MAP",
+      "classification": "world-dependent",
+      "trigger": "Restored core plus client view metadata",
+      "contexts": [
+        "StrategicView"
+      ],
+      "controls": [
+        "Camera",
+        "Zoom",
+        "Layer toggles",
+        "Selected unit"
+      ],
+      "lifecycle": "Core identity/selection plus hash-bound client view; no stale userdata.",
+      "command_map": [
+        "M4-W04",
+        "M4-P07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.Save",
+        "Plan"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    },
+    {
+      "id": "M4-WORLD-SCENE",
+      "classification": "3D line",
+      "trigger": "World/city/combat cinematics",
+      "contexts": [
+        "3D renderer"
+      ],
+      "controls": [
+        "Scene controls"
+      ],
+      "lifecycle": "Outside 2D strategic M4 map contract; retain native simulation outcomes.",
+      "command_map": [
+        "M4-D02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Plan"
+      ],
+      "encounter": "conditional; NOT RUN in C7a"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "family": "C7-POPUP",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-POPUP.wonder-current",
+      "rules": [
+        "C7-POPUP-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:21-39,86-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "WONDER_COMPLETED_ACTIVE_PLAYER",
+          "turn": 139,
+          "start": 0,
+          "building_exists": true
+        }
+      },
+      "expected": {
+        "queue": true
+      }
+    },
+    {
+      "id": "C7-POPUP.wonder-start",
+      "rules": [
+        "C7-POPUP-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:21-39,86-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "WONDER_COMPLETED_ACTIVE_PLAYER",
+          "turn": 0,
+          "start": 0,
+          "building_exists": true
+        }
+      },
+      "expected": {
+        "queue": false
+      }
+    },
+    {
+      "id": "C7-POPUP.wonder-missing",
+      "rules": [
+        "C7-POPUP-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:21-39,86-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "WONDER_COMPLETED_ACTIVE_PLAYER",
+          "turn": 139,
+          "start": 0,
+          "building_exists": false
+        }
+      },
+      "expected": {
+        "queue": false
+      }
+    },
+    {
+      "id": "C7-POPUP.wonder-animation-start",
+      "rules": [
+        "C7-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:88-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pct": 0,
+          "dt": 0,
+          "size": [
+            100,
+            80
+          ]
+        }
+      },
+      "expected": {
+        "pct": 0,
+        "size": [
+          150,
+          120
+        ],
+        "update_installed": true
+      }
+    },
+    {
+      "id": "C7-POPUP.wonder-animation-mid",
+      "rules": [
+        "C7-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:88-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pct": 0,
+          "dt": 2.5,
+          "size": [
+            100,
+            80
+          ]
+        }
+      },
+      "expected": {
+        "pct": 0.5,
+        "size": [
+          112.5,
+          90
+        ],
+        "update_installed": true
+      }
+    },
+    {
+      "id": "C7-POPUP.wonder-animation-exact-end",
+      "rules": [
+        "C7-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:88-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pct": 0.5,
+          "dt": 2.5,
+          "size": [
+            100,
+            80
+          ]
+        }
+      },
+      "expected": {
+        "pct": 1,
+        "size": [
+          100,
+          80
+        ],
+        "update_installed": true
+      }
+    },
+    {
+      "id": "C7-POPUP.wonder-animation-after-end",
+      "rules": [
+        "C7-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:88-110"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pct": 1,
+          "dt": 0.05,
+          "size": [
+            100,
+            80
+          ]
+        }
+      },
+      "expected": {
+        "pct": 1.01,
+        "size": [
+          100,
+          80
+        ],
+        "update_installed": false
+      }
+    },
+    {
+      "id": "C7-POPUP.popup-init",
+      "rules": [
+        "C7-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:115-149",
+        "CP.Era:34-69"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "context": "NewEraPopup",
+          "initial": true,
+          "hide": true
+        }
+      },
+      "expected": {
+        "timer_delta": 0,
+        "events": []
+      }
+    },
+    {
+      "id": "C7-POPUP.popup-show",
+      "rules": [
+        "C7-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:115-149",
+        "CP.Era:34-69"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "context": "WonderPopup",
+          "initial": false,
+          "hide": false,
+          "popup_type": "WONDER_COMPLETED_ACTIVE_PLAYER"
+        }
+      },
+      "expected": {
+        "timer_delta": 1,
+        "events": [
+          "Shown"
+        ]
+      }
+    },
+    {
+      "id": "C7-POPUP.popup-hide",
+      "rules": [
+        "C7-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Wonder:115-149",
+        "CP.Era:34-69"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "context": "NewEraPopup",
+          "initial": false,
+          "hide": true,
+          "popup_type": "NEW_ERA"
+        }
+      },
+      "expected": {
+        "timer_delta": -1,
+        "events": [
+          {
+            "name": "Processed",
+            "args": [
+              "NEW_ERA",
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "C7-POPUP.era-domain",
+      "rules": [
+        "C7-POPUP-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Era:11-24",
+        "VP.Natural:13-42",
+        "Base.GPReward:12-45"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "NEW_ERA",
+          "data": [
+            3,
+            0,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "era_id": 3,
+        "gameplay_mutations": 0
+      }
+    },
+    {
+      "id": "C7-POPUP.natural-domain",
+      "rules": [
+        "C7-POPUP-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Era:11-24",
+        "VP.Natural:13-42",
+        "Base.GPReward:12-45"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "NATURAL_WONDER_REWARD",
+          "data": [
+            21,
+            9,
+            50
+          ]
+        }
+      },
+      "expected": {
+        "plot": [
+          21,
+          9
+        ],
+        "finder_gold": 50,
+        "gameplay_mutations": 0
+      }
+    },
+    {
+      "id": "C7-POPUP.person-domain",
+      "rules": [
+        "C7-POPUP-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Era:11-24",
+        "VP.Natural:13-42",
+        "Base.GPReward:12-45"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "GREAT_PERSON_REWARD",
+          "data": [
+            25,
+            104,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "unit_type": 25,
+        "city_id": 104,
+        "gameplay_mutations": 0
+      }
+    }
+  ]
+}
