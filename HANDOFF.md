@@ -1,5 +1,20 @@
 # Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c, C6d, C4d, C6e, C4e слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; HUD на настоящем ядре с мостами CL4 (C4d: 65/125 контекстов, рубеж — методы контролов и провайдеры exe); контракты M3 (C5a) и стратегического вида (C6a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), местность, рельеф, особенности и ресурсы видимых клеток рисуются на объявленной камере (C6c/C6d); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; идут C4b (HUD на ядре), R12 (словарь хода человека; слияние с CL4 и переквалификация), C4f (третий проход HUD), C6f (юниты, города, реки, границы, туман и клики на стратегической карте), A5 (эталон M2 на настоящей игре), C5a (контракт M3), C6a (стратегический вид — первая 2D-карта); следом A6 (захват кадра RenderDoc для пиксельного PASS M1))
 
+**C4f — PARTIAL, third M2 IMPLEMENTER pass under 14a, `codex/C4f`, 11 October.**
+C4e exports/options/session, typed controls/data, explicit animation and bounded
+HUD provider rules advance capture-clean in-game contexts from 65/125 to 78/125;
+including shutdown the final result is 77/125. All 22 addins remain NOT RUN at
+`InGame.lua:570`; TopPanel real-number update and notification initialization
+retain new named contract/provider frontiers. C4 **407 PASS / 3 FAIL / 59 NOT RUN
+of 469**, C6 **345 / 0 / 723 of 1,068**; final M1 **707/707**, self-test and P2
+`8f206612…` restored (intermediate failed build/checkpoint retained). T128 and
+resumed T129 each have three P2 frames, native values/notifications and control
+manifests; raw frame stability is reported separately. No `sv_*`, host
+implementation, `main.cpp`, `build.py`, `render.h` or `common.*` edits. Exact CL4
+bundle and role boundary retained; no push/merge. Evidence:
+[c4f-m2.json](stand/evidence/c4f-m2.json); [next frontier](client/spec/c4f-open-questions.md).
+Owner M2 conformance remains **NOT VERIFIED** pending Astra.
+
 **C6e — DONE for bounded ANALYST deliverables under 14a, `codex/C6e`, 11 October.**
 C6f receives `client/spec` only. Forty resolved rules and nine explicit
 UNKNOWNs cover unit/city draw consumers, river atlas topology and anchors,
