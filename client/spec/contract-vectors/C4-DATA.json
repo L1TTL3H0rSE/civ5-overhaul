@@ -1,0 +1,820 @@
+{
+  "schema": 1,
+  "family": "C4-DATA",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-DATA.Units-PreReqTech-TECH_A",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Units",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PreReqTech": "TECH_A"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [
+          0,
+          7
+        ],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Units-PreReqTech-TECH_MISSING",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Units",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PreReqTech": "TECH_MISSING"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Units-PrereqTech-TECH_A",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Units",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PrereqTech": "TECH_A"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [
+          0,
+          7
+        ],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Units-PrereqTech-TECH_MISSING",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Units",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PrereqTech": "TECH_MISSING"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Units-prereqtech-TECH_A",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Units",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "prereqtech": "TECH_A"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [
+          0,
+          7
+        ],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Units-prereqtech-TECH_MISSING",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Units",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "prereqtech": "TECH_MISSING"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Buildings-PreReqTech-TECH_A",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Buildings",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PreReqTech": "TECH_A"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [
+          0,
+          7
+        ],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Buildings-PreReqTech-TECH_MISSING",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Buildings",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PreReqTech": "TECH_MISSING"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Buildings-PrereqTech-TECH_A",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Buildings",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PrereqTech": "TECH_A"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [
+          0,
+          7
+        ],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Buildings-PrereqTech-TECH_MISSING",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Buildings",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "PrereqTech": "TECH_MISSING"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Buildings-prereqtech-TECH_A",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Buildings",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "prereqtech": "TECH_A"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [
+          0,
+          7
+        ],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.Buildings-prereqtech-TECH_MISSING",
+      "rules": [
+        "C4-DATA-02",
+        "C4-DATA-03",
+        "C4-DATA-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "user/cache/Civ5DebugDatabase.db; user/cache/Civ5CoreDatabase.db; c4e-data-profile.json",
+        "UI-C4E-GAMEINFO-FILTER",
+        "C2-DB-09–11; TechButtonInclude.lua:380-387; c4e-data-profile.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "table": "Buildings",
+        "columns": [
+          "ID",
+          "Type",
+          "PrereqTech"
+        ],
+        "rows": [
+          {
+            "ID": 0,
+            "Type": "UNIT_A",
+            "PrereqTech": "TECH_A"
+          },
+          {
+            "ID": 3,
+            "Type": "UNIT_B",
+            "PrereqTech": "TECH_B"
+          },
+          {
+            "ID": 7,
+            "Type": "UNIT_C",
+            "PrereqTech": "TECH_A"
+          }
+        ],
+        "filter": {
+          "prereqtech": "TECH_MISSING"
+        }
+      },
+      "expected": {
+        "matched_ID_set": [],
+        "unknown_column_error": false,
+        "iterator_exhaustion_returns": [
+          null
+        ],
+        "row_order_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.row-key-PrereqTech",
+      "rules": [
+        "C4-DATA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-GAMEINFO-FILTER; C2-DB-05/06/09"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "row": {
+          "PrereqTech": "TECH_A"
+        },
+        "lookup": "PrereqTech"
+      },
+      "expected": {
+        "value": "TECH_A",
+        "case_insensitive_row_alias": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.row-key-PreReqTech",
+      "rules": [
+        "C4-DATA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-GAMEINFO-FILTER; C2-DB-05/06/09"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "row": {
+          "PrereqTech": "TECH_A"
+        },
+        "lookup": "PreReqTech"
+      },
+      "expected": {
+        "value": null,
+        "case_insensitive_row_alias": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-DATA.row-key-prereqtech",
+      "rules": [
+        "C4-DATA-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-GAMEINFO-FILTER; C2-DB-05/06/09"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "row": {
+          "PrereqTech": "TECH_A"
+        },
+        "lookup": "prereqtech"
+      },
+      "expected": {
+        "value": null,
+        "case_insensitive_row_alias": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

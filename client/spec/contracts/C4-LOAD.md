@@ -28,3 +28,10 @@ existing C2 rule; failure inside a matched chunk is a separate diagnostic.
 C4-SOURCES refines C4b's 12 XML/source failures and seven unselected Lua companions. Declaration-only XML succeeds; source collisions still require the native query order. The Shared Common-index construction route is distinct from UI skin selection. See c4c-frontier.json for every retained collision/missing path and c4d-handoff.md for ordered integration.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-EXPORTS-01/02 supply the exact InGame.lua:197 nil key, MouseEvents.PointerUp=583, before the unchanged 22-entry addin loop. C4-PROFILE-04–07 distinguish that loop from the native ToolTips/VPUI_loader support-context request. Successful early statements do not certify the rest of initialization.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

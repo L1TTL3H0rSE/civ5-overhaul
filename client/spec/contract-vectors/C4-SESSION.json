@@ -1,0 +1,1178 @@
+{
+  "schema": 1,
+  "family": "C4-SESSION",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-SESSION.mod-property-name",
+      "rules": [
+        "C4-SESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOD-PROPERTY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetModProperty(a,3,Name)",
+        "args": [
+          "a",
+          3,
+          "Name"
+        ],
+        "registry_rows": [
+          {
+            "ModID": "a",
+            "Version": 3,
+            "Name": "Name",
+            "Value": "Example"
+          }
+        ],
+        "query_prepared": true,
+        "Activated": 0,
+        "Enabled": 0
+      },
+      "expected": {
+        "returns": [
+          "Example"
+        ],
+        "activation_changes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mod-property-empty-text",
+      "rules": [
+        "C4-SESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOD-PROPERTY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetModProperty(a,3,Name)",
+        "args": [
+          "a",
+          3,
+          "Name"
+        ],
+        "registry_rows": [
+          {
+            "ModID": "a",
+            "Version": 3,
+            "Name": "Name",
+            "Value": ""
+          }
+        ],
+        "query_prepared": true,
+        "Activated": 0,
+        "Enabled": 0
+      },
+      "expected": {
+        "returns": [
+          ""
+        ],
+        "activation_changes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mod-property-no-row",
+      "rules": [
+        "C4-SESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOD-PROPERTY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetModProperty(a,3,Name)",
+        "args": [
+          "a",
+          3,
+          "Name"
+        ],
+        "registry_rows": [],
+        "query_prepared": true,
+        "Activated": 0,
+        "Enabled": 0
+      },
+      "expected": {
+        "returns": [],
+        "activation_changes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mod-property-other-version",
+      "rules": [
+        "C4-SESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOD-PROPERTY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetModProperty(a,3,Name)",
+        "args": [
+          "a",
+          3,
+          "Name"
+        ],
+        "registry_rows": [
+          {
+            "ModID": "a",
+            "Version": 4,
+            "Name": "Name",
+            "Value": "Other"
+          }
+        ],
+        "query_prepared": true,
+        "Activated": 0,
+        "Enabled": 0
+      },
+      "expected": {
+        "returns": [],
+        "activation_changes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mod-property-prepare-failed",
+      "rules": [
+        "C4-SESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOD-PROPERTY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Modding.GetModProperty(a,3,Name)",
+        "args": [
+          "a",
+          3,
+          "Name"
+        ],
+        "registry_rows": [],
+        "query_prepared": false,
+        "Activated": 0,
+        "Enabled": 0
+      },
+      "expected": {
+        "returns": [],
+        "activation_changes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.remote-wait-false",
+      "rules": [
+        "C4-SESSION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-REMOTE-WAIT"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.WaitingForRemotePlayers()",
+        "session_provider_valid": true,
+        "provider_waiting": false,
+        "loaded": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.remote-wait-true",
+      "rules": [
+        "C4-SESSION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-REMOTE-WAIT"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.WaitingForRemotePlayers()",
+        "session_provider_valid": true,
+        "provider_waiting": true,
+        "loaded": true
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.remote-wait-preload-valid-provider",
+      "rules": [
+        "C4-SESSION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-REMOTE-WAIT"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.WaitingForRemotePlayers()",
+        "session_provider_valid": true,
+        "provider_waiting": true,
+        "loaded": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.slot-0",
+      "rules": [
+        "C4-SESSION-04",
+        "C4-SESSION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-SLOT-CLAIM; CORPUS-public vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h:1609",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h:2235-2243"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "PreGame.GetSlotClaim(player)",
+        "player": 0,
+        "valid_pregame": true,
+        "provider_slot_claim": 0
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "temporary_interface_released": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.slot-1",
+      "rules": [
+        "C4-SESSION-04",
+        "C4-SESSION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-SLOT-CLAIM; CORPUS-public vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h:1609",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h:2235-2243"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "PreGame.GetSlotClaim(player)",
+        "player": 4,
+        "valid_pregame": true,
+        "provider_slot_claim": 1
+      },
+      "expected": {
+        "returns": [
+          1
+        ],
+        "temporary_interface_released": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.slot-2",
+      "rules": [
+        "C4-SESSION-04",
+        "C4-SESSION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-SLOT-CLAIM; CORPUS-public vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h:1609",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h:2235-2243"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "PreGame.GetSlotClaim(player)",
+        "player": 12,
+        "valid_pregame": true,
+        "provider_slot_claim": 2
+      },
+      "expected": {
+        "returns": [
+          2
+        ],
+        "temporary_interface_released": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.cloud-limit-offline",
+      "rules": [
+        "C4-SESSION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CLOUD-LIMIT"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Steam.GetMaxCloudSaves()",
+        "steam_mode": "offline"
+      },
+      "expected": {
+        "returns": [
+          10
+        ],
+        "service_requests": 0,
+        "save_writes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.cloud-limit-online",
+      "rules": [
+        "C4-SESSION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CLOUD-LIMIT"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Steam.GetMaxCloudSaves()",
+        "steam_mode": "online"
+      },
+      "expected": {
+        "returns": [
+          10
+        ],
+        "service_requests": 0,
+        "save_writes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.cloud-limit-no-cloud-entries",
+      "rules": [
+        "C4-SESSION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CLOUD-LIMIT"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Steam.GetMaxCloudSaves()",
+        "steam_mode": "no-cloud-entries"
+      },
+      "expected": {
+        "returns": [
+          10
+        ],
+        "service_requests": 0,
+        "save_writes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.research-forward-ordinary",
+      "rules": [
+        "C4-SESSION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-RESEARCH; CORPUS-public vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:108"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.SendResearch(tech,discover,stealFrom,shift)",
+        "args": [
+          17,
+          0,
+          -1,
+          false
+        ],
+        "valid_send_provider": true
+      },
+      "expected": {
+        "outbound_sendResearch": [
+          17,
+          0,
+          -1,
+          false
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.research-forward-free",
+      "rules": [
+        "C4-SESSION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-RESEARCH; CORPUS-public vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:108"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.SendResearch(tech,discover,stealFrom,shift)",
+        "args": [
+          17,
+          1,
+          -1,
+          false
+        ],
+        "valid_send_provider": true
+      },
+      "expected": {
+        "outbound_sendResearch": [
+          17,
+          1,
+          -1,
+          false
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.research-forward-theft",
+      "rules": [
+        "C4-SESSION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-RESEARCH; CORPUS-public vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:108"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.SendResearch(tech,discover,stealFrom,shift)",
+        "args": [
+          17,
+          0,
+          3,
+          false
+        ],
+        "valid_send_provider": true
+      },
+      "expected": {
+        "outbound_sendResearch": [
+          17,
+          0,
+          3,
+          false
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.research-forward-queue",
+      "rules": [
+        "C4-SESSION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-RESEARCH; CORPUS-public vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:108"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Network.SendResearch(tech,discover,stealFrom,shift)",
+        "args": [
+          17,
+          0,
+          -1,
+          true
+        ],
+        "valid_send_provider": true
+      },
+      "expected": {
+        "outbound_sendResearch": [
+          17,
+          0,
+          -1,
+          true
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.cl3-research-pottery",
+      "rules": [
+        "C4-SESSION-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h:1198,1227; repo/host/actions.h:359-369; repo/host/core/commands.h; m3-command-map.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "tuple": {
+          "tech_symbol": "TECH_POTTERY",
+          "discover": 0,
+          "stealFrom": -1,
+          "shift": false
+        },
+        "legal": {
+          "next_sequence": 7,
+          "turn": 129,
+          "phase": "human_active",
+          "player": 0
+        },
+        "host_preflight_accepts": true
+      },
+      "expected": {
+        "command_fields": [
+          "1",
+          "7",
+          "129",
+          "human_active",
+          "0",
+          "-1",
+          "research",
+          "-1",
+          "-1",
+          "TECH_POTTERY"
+        ],
+        "command_sent_in_analyst": false
+      }
+    },
+    {
+      "id": "C4-SESSION.cl3-research-mining",
+      "rules": [
+        "C4-SESSION-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h:1198,1227; repo/host/actions.h:359-369; repo/host/core/commands.h; m3-command-map.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "tuple": {
+          "tech_symbol": "TECH_MINING",
+          "discover": 0,
+          "stealFrom": -1,
+          "shift": false
+        },
+        "legal": {
+          "next_sequence": 7,
+          "turn": 129,
+          "phase": "human_active",
+          "player": 0
+        },
+        "host_preflight_accepts": true
+      },
+      "expected": {
+        "command_fields": [
+          "1",
+          "7",
+          "129",
+          "human_active",
+          "0",
+          "-1",
+          "research",
+          "-1",
+          "-1",
+          "TECH_MINING"
+        ],
+        "command_sent_in_analyst": false
+      }
+    },
+    {
+      "id": "C4-SESSION.cl3-research-wheel",
+      "rules": [
+        "C4-SESSION-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h:1198,1227; repo/host/actions.h:359-369; repo/host/core/commands.h; m3-command-map.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "tuple": {
+          "tech_symbol": "TECH_THE_WHEEL",
+          "discover": 0,
+          "stealFrom": -1,
+          "shift": false
+        },
+        "legal": {
+          "next_sequence": 7,
+          "turn": 129,
+          "phase": "human_active",
+          "player": 0
+        },
+        "host_preflight_accepts": true
+      },
+      "expected": {
+        "command_fields": [
+          "1",
+          "7",
+          "129",
+          "human_active",
+          "0",
+          "-1",
+          "research",
+          "-1",
+          "-1",
+          "TECH_THE_WHEEL"
+        ],
+        "command_sent_in_analyst": false
+      }
+    },
+    {
+      "id": "C4-SESSION.players-none",
+      "rules": [
+        "C4-SESSION-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PLAYER-LIST; UI-C4E-SLOT-CLAIM"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Matchmaking.GetPlayerList()",
+        "valid_pregame": true,
+        "all_other_slots_unassigned": true,
+        "slots": []
+      },
+      "expected": {
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.players-one",
+      "rules": [
+        "C4-SESSION-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PLAYER-LIST; UI-C4E-SLOT-CLAIM"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Matchmaking.GetPlayerList()",
+        "valid_pregame": true,
+        "all_other_slots_unassigned": true,
+        "slots": [
+          {
+            "id": 2,
+            "claim": 2,
+            "nickname": "Ada"
+          }
+        ]
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "playerID": 2,
+              "playerName": "Ada"
+            }
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.players-reserved-and-assigned",
+      "rules": [
+        "C4-SESSION-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PLAYER-LIST; UI-C4E-SLOT-CLAIM"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Matchmaking.GetPlayerList()",
+        "valid_pregame": true,
+        "all_other_slots_unassigned": true,
+        "slots": [
+          {
+            "id": 5,
+            "claim": 2,
+            "nickname": "B"
+          },
+          {
+            "id": 1,
+            "claim": 1,
+            "nickname": "A"
+          },
+          {
+            "id": 3,
+            "claim": 0,
+            "nickname": "Skip"
+          }
+        ]
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "playerID": 1,
+              "playerName": "A"
+            },
+            {
+              "playerID": 5,
+              "playerName": "B"
+            }
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mouse-hex--1",
+      "rules": [
+        "C4-SESSION-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOUSE-HEX"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetMouseOverHex()",
+        "session_provider_valid": true,
+        "stored_coordinates": [
+          -1,
+          -1
+        ]
+      },
+      "expected": {
+        "returns": [
+          -1,
+          -1
+        ],
+        "picking_recomputed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mouse-hex-0",
+      "rules": [
+        "C4-SESSION-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOUSE-HEX"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetMouseOverHex()",
+        "session_provider_valid": true,
+        "stored_coordinates": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "returns": [
+          0,
+          0
+        ],
+        "picking_recomputed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.mouse-hex-14",
+      "rules": [
+        "C4-SESSION-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-MOUSE-HEX"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "UI.GetMouseOverHex()",
+        "session_provider_valid": true,
+        "stored_coordinates": [
+          14,
+          27
+        ]
+      },
+      "expected": {
+        "returns": [
+          14,
+          27
+        ],
+        "picking_recomputed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.players-human-default",
+      "rules": [
+        "C4-SESSION-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PLAYER-LIST; UI-C4E-SLOT-CLAIM"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Matchmaking.GetPlayerList()",
+        "valid_pregame": true,
+        "all_other_slots_unassigned": true,
+        "slots": [
+          {
+            "id": 0,
+            "claim": 2,
+            "nickname": "",
+            "status": 3
+          }
+        ],
+        "localization": {
+          "key": "TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME",
+          "args": [
+            1
+          ],
+          "supplied_result": "Player 1"
+        }
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "playerID": 0,
+              "playerName": "Player 1"
+            }
+          ]
+        ],
+        "localization_calls": [
+          {
+            "key": "TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.players-ai-default",
+      "rules": [
+        "C4-SESSION-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PLAYER-LIST; UI-C4E-SLOT-CLAIM"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Matchmaking.GetPlayerList()",
+        "valid_pregame": true,
+        "all_other_slots_unassigned": true,
+        "slots": [
+          {
+            "id": 5,
+            "claim": 2,
+            "nickname": "",
+            "status": 1
+          }
+        ],
+        "localization": {
+          "key": "TXT_KEY_AI_NICKNAME",
+          "args": [],
+          "supplied_result": "AI"
+        }
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "playerID": 5,
+              "playerName": "AI"
+            }
+          ]
+        ],
+        "localization_calls": [
+          {
+            "key": "TXT_KEY_AI_NICKNAME",
+            "args": []
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SESSION.players-last-slot",
+      "rules": [
+        "C4-SESSION-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PLAYER-LIST; UI-C4E-SLOT-CLAIM"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Matchmaking.GetPlayerList()",
+        "valid_pregame": true,
+        "all_other_slots_unassigned": true,
+        "slots": [
+          {
+            "id": 62,
+            "claim": 2,
+            "nickname": "",
+            "status": 3
+          }
+        ],
+        "localization": {
+          "key": "TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME",
+          "args": [
+            63
+          ],
+          "supplied_result": "Player 63"
+        }
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "playerID": 62,
+              "playerName": "Player 63"
+            }
+          ]
+        ],
+        "localization_calls": [
+          {
+            "key": "TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME",
+            "args": [
+              63
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

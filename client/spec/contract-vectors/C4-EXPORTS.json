@@ -1,0 +1,847 @@
+{
+  "schema": 1,
+  "family": "C4-EXPORTS",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-EXPORTS.mouse-PointerUpdate",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.PointerUpdate"
+      },
+      "expected": {
+        "value": 581,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-PointerDown",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.PointerDown"
+      },
+      "expected": {
+        "value": 582,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-PointerUp",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.PointerUp"
+      },
+      "expected": {
+        "value": 583,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-MouseFirst",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.MouseFirst"
+      },
+      "expected": {
+        "value": 512,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-MouseLast",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.MouseLast"
+      },
+      "expected": {
+        "value": 526,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-XButtonDown",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.XButtonDown"
+      },
+      "expected": {
+        "value": 523,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-XButtonUp",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.XButtonUp"
+      },
+      "expected": {
+        "value": 524,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.mouse-XButtonDoubleClick",
+      "rules": [
+        "C4-EXPORTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "MouseEvents.XButtonDoubleClick"
+      },
+      "expected": {
+        "value": 525,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-USER_ALL_ON",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.USER_ALL_ON",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 0,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-USER_ALL_OFF",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.USER_ALL_OFF",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 1,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-USER_ALL_RESOURCE_ON",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.USER_ALL_RESOURCE_ON",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 2,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-USER_ALL_RESOURCE_OFF",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.USER_ALL_RESOURCE_OFF",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 3,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-EMPIRE",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.EMPIRE",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 4,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-CITY_OWNED",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.CITY_OWNED",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 5,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-CITY_WORKED",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.CITY_WORKED",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 6,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-CITY_PURCHASABLE",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.CITY_PURCHASABLE",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 7,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.yield-AREA",
+      "rules": [
+        "C4-EXPORTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "YieldDisplayTypes.AREA",
+        "phase": "before context capture"
+      },
+      "expected": {
+        "value": 8,
+        "lua_type": "number",
+        "events": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.corner-None",
+      "rules": [
+        "C4-EXPORTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "InfoCornerID.None",
+        "native_contribution_only": true
+      },
+      "expected": {
+        "value": 0,
+        "Resources": null,
+        "GP": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.corner-Tech",
+      "rules": [
+        "C4-EXPORTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "InfoCornerID.Tech",
+        "native_contribution_only": true
+      },
+      "expected": {
+        "value": 1,
+        "Resources": null,
+        "GP": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.corner-Diplo",
+      "rules": [
+        "C4-EXPORTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-CONSTANTS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "read": "InfoCornerID.Diplo",
+        "native_contribution_only": true
+      },
+      "expected": {
+        "value": 4,
+        "Resources": null,
+        "GP": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-EXPORTS.corner-source-native-five",
+      "rules": [
+        "C4-EXPORTS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/InfoCorner.lua:4-14,19-47"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": {
+          "None": 0,
+          "Tech": 1,
+          "Units": 2,
+          "Cities": 3,
+          "Diplo": 4
+        },
+        "execute": "InfoCorner.lua:4-14"
+      },
+      "expected": {
+        "table": {
+          "None": 0,
+          "Tech": 1,
+          "Units": 2,
+          "Cities": 3,
+          "Diplo": 4,
+          "Resources": 5,
+          "GP": 6
+        }
+      }
+    },
+    {
+      "id": "C4-EXPORTS.corner-source-existing-extension",
+      "rules": [
+        "C4-EXPORTS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/InfoCorner.lua:4-14,19-47"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": {
+          "None": 0,
+          "Tech": 1,
+          "Units": 2,
+          "Cities": 3,
+          "Diplo": 4,
+          "Resources": 8,
+          "GP": 9
+        },
+        "execute": "InfoCorner.lua:4-14"
+      },
+      "expected": {
+        "table": {
+          "None": 0,
+          "Tech": 1,
+          "Units": 2,
+          "Cities": 3,
+          "Diplo": 4,
+          "Resources": 8,
+          "GP": 9
+        }
+      }
+    },
+    {
+      "id": "C4-EXPORTS.corner-source-extra-source-member",
+      "rules": [
+        "C4-EXPORTS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/InfoCorner.lua:4-14,19-47"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": {
+          "None": 0,
+          "Tech": 1,
+          "Units": 2,
+          "Cities": 3,
+          "Diplo": 4,
+          "Extra": 11
+        },
+        "execute": "InfoCorner.lua:4-14"
+      },
+      "expected": {
+        "table": {
+          "None": 0,
+          "Tech": 1,
+          "Units": 2,
+          "Cities": 3,
+          "Diplo": 4,
+          "Extra": 11,
+          "Resources": 6,
+          "GP": 7
+        }
+      }
+    },
+    {
+      "id": "C4-EXPORTS.pointer-statement-empty",
+      "rules": [
+        "C4-EXPORTS-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua:195-197,1325-1349; C4-LOAD-03–06"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mouse_events": {
+          "PointerUpdate": 581,
+          "PointerDown": 582,
+          "PointerUp": 583,
+          "MouseFirst": 512,
+          "MouseLast": 526,
+          "XButtonDown": 523,
+          "XButtonUp": 524,
+          "XButtonDoubleClick": 525
+        },
+        "handler_identity": "shared-release-handler",
+        "active_entrypoints": [],
+        "all_other_required_providers_valid": true
+      },
+      "expected": {
+        "interface_mode_pointer_up_key": 583,
+        "handler_identity": "shared-release-handler",
+        "early_nil_key_failure": false,
+        "later_addin_load_requests": []
+      }
+    },
+    {
+      "id": "C4-EXPORTS.pointer-statement-one",
+      "rules": [
+        "C4-EXPORTS-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua:195-197,1325-1349; C4-LOAD-03–06"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mouse_events": {
+          "PointerUpdate": 581,
+          "PointerDown": 582,
+          "PointerUp": 583,
+          "MouseFirst": 512,
+          "MouseLast": 526,
+          "XButtonDown": 523,
+          "XButtonUp": 524,
+          "XButtonDoubleClick": 525
+        },
+        "handler_identity": "shared-release-handler",
+        "active_entrypoints": [
+          "addin-a"
+        ],
+        "all_other_required_providers_valid": true
+      },
+      "expected": {
+        "interface_mode_pointer_up_key": 583,
+        "handler_identity": "shared-release-handler",
+        "early_nil_key_failure": false,
+        "later_addin_load_requests": [
+          "addin-a"
+        ]
+      }
+    },
+    {
+      "id": "C4-EXPORTS.pointer-statement-twenty-two",
+      "rules": [
+        "C4-EXPORTS-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua:195-197,1325-1349; C4-LOAD-03–06"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mouse_events": {
+          "PointerUpdate": 581,
+          "PointerDown": 582,
+          "PointerUp": 583,
+          "MouseFirst": 512,
+          "MouseLast": 526,
+          "XButtonDown": 523,
+          "XButtonUp": 524,
+          "XButtonDoubleClick": 525
+        },
+        "handler_identity": "shared-release-handler",
+        "active_entrypoints": [
+          "addin-0",
+          "addin-1",
+          "addin-2",
+          "addin-3",
+          "addin-4",
+          "addin-5",
+          "addin-6",
+          "addin-7",
+          "addin-8",
+          "addin-9",
+          "addin-10",
+          "addin-11",
+          "addin-12",
+          "addin-13",
+          "addin-14",
+          "addin-15",
+          "addin-16",
+          "addin-17",
+          "addin-18",
+          "addin-19",
+          "addin-20",
+          "addin-21"
+        ],
+        "all_other_required_providers_valid": true
+      },
+      "expected": {
+        "interface_mode_pointer_up_key": 583,
+        "handler_identity": "shared-release-handler",
+        "early_nil_key_failure": false,
+        "later_addin_load_requests": [
+          "addin-0",
+          "addin-1",
+          "addin-2",
+          "addin-3",
+          "addin-4",
+          "addin-5",
+          "addin-6",
+          "addin-7",
+          "addin-8",
+          "addin-9",
+          "addin-10",
+          "addin-11",
+          "addin-12",
+          "addin-13",
+          "addin-14",
+          "addin-15",
+          "addin-16",
+          "addin-17",
+          "addin-18",
+          "addin-19",
+          "addin-20",
+          "addin-21"
+        ]
+      }
+    }
+  ]
+}

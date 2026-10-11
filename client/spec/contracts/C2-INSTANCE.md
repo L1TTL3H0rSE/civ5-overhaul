@@ -43,3 +43,10 @@ BuildInstanceForControl without changing template or output-table ownership.
 C4-SOURCES-06 narrows rule 11 for NotificationPanel.xml:329: a present empty Name with one Container child is a registered empty-name template, not a missing-name or multiple-root error. This is a declaration rule; it does not replace existing instance ownership/build/destruction rules or generalize malformed templates.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-CONTROL-03 exposes the existing PullDown grid. C4-CONTROL-01/02 move an existing subtree with identity preserved, rather than rebuilding an instance. C4-CONTROL-15 exports declared ScrollPanel chrome IDs through the normal context/output-table route.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

@@ -1,0 +1,2930 @@
+{
+  "schema": 1,
+  "source_ids": "c4e-source-index.json",
+  "read_members": 83,
+  "all_members": 156,
+  "new_current_getters": 19,
+  "limits": "Lexical conditional/callback closure, not executed calls. SMTP source names only, never credentials.",
+  "members": [
+    {
+      "member": "CommitGameOptions",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          289,
+          26
+        ],
+        [
+          300,
+          153
+        ],
+        [
+          300,
+          1674
+        ],
+        [
+          300,
+          1690
+        ],
+        [
+          645,
+          26
+        ],
+        [
+          713,
+          211
+        ],
+        [
+          713,
+          525
+        ],
+        [
+          713,
+          574
+        ],
+        [
+          713,
+          586
+        ],
+        [
+          713,
+          599
+        ],
+        [
+          713,
+          640
+        ],
+        [
+          1098,
+          762
+        ]
+      ]
+    },
+    {
+      "member": "CommitGraphicsOptions",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          154
+        ]
+      ]
+    },
+    {
+      "member": "CommitResolutionOptions",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          246
+        ],
+        [
+          300,
+          325
+        ]
+      ]
+    },
+    {
+      "member": "GetAASamples_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          234
+        ],
+        [
+          300,
+          812
+        ]
+      ]
+    },
+    {
+      "member": "GetAutoUIAssets_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          772
+        ]
+      ]
+    },
+    {
+      "member": "GetAutoUnitCycle",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          675,
+          614
+        ]
+      ]
+    },
+    {
+      "member": "GetAutoUnitCycle_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          740
+        ]
+      ]
+    },
+    {
+      "member": "GetBindMouseMode_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          746
+        ],
+        [
+          300,
+          1077
+        ]
+      ]
+    },
+    {
+      "member": "GetDragSpeed",
+      "kind": "read",
+      "disposition": "current number",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          1678
+        ],
+        [
+          300,
+          1679
+        ]
+      ]
+    },
+    {
+      "member": "GetDragSpeed_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          767
+        ],
+        [
+          300,
+          768
+        ]
+      ]
+    },
+    {
+      "member": "GetEnableMapInertia_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          784
+        ]
+      ]
+    },
+    {
+      "member": "GetFOWLevel_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          829
+        ]
+      ]
+    },
+    {
+      "member": "GetFadeShadows_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          824
+        ]
+      ]
+    },
+    {
+      "member": "GetFullscreen",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          698,
+          1277
+        ]
+      ]
+    },
+    {
+      "member": "GetFullscreen_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          235
+        ],
+        [
+          300,
+          800
+        ]
+      ]
+    },
+    {
+      "member": "GetGPUTextureDecode_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          817
+        ]
+      ]
+    },
+    {
+      "member": "GetGridOn",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          698,
+          388
+        ],
+        [
+          698,
+          437
+        ],
+        [
+          713,
+          118
+        ],
+        [
+          713,
+          157
+        ],
+        [
+          713,
+          189
+        ]
+      ]
+    },
+    {
+      "member": "GetHDStrategicView_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          816
+        ]
+      ]
+    },
+    {
+      "member": "GetHideTouchHelp",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          645,
+          30
+        ]
+      ]
+    },
+    {
+      "member": "GetLANNickName_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          852
+        ],
+        [
+          300,
+          853
+        ]
+      ]
+    },
+    {
+      "member": "GetLeaderQuality_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          826
+        ]
+      ]
+    },
+    {
+      "member": "GetMPScoreList",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          711,
+          548
+        ]
+      ]
+    },
+    {
+      "member": "GetMPScoreList_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          742
+        ]
+      ]
+    },
+    {
+      "member": "GetMaxResolution",
+      "kind": "read",
+      "disposition": "existing bounded desktop/capability provider",
+      "rules": [
+        "C2-OPTIONS-menu-02",
+        "C2-OPTIONS-menu-05"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          48
+        ],
+        [
+          300,
+          1552
+        ]
+      ]
+    },
+    {
+      "member": "GetMinimizeGrayTiles_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          823
+        ]
+      ]
+    },
+    {
+      "member": "GetMultiplayerAutoEndTurnEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          713
+        ]
+      ]
+    },
+    {
+      "member": "GetMultiplayerQuickCombatEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          725
+        ],
+        [
+          300,
+          731
+        ]
+      ]
+    },
+    {
+      "member": "GetMultiplayerQuickMovementEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          726
+        ],
+        [
+          300,
+          732
+        ]
+      ]
+    },
+    {
+      "member": "GetNumAutosavesKept_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          745
+        ]
+      ]
+    },
+    {
+      "member": "GetOverlayLevel_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          827
+        ]
+      ]
+    },
+    {
+      "member": "GetPinchSpeed",
+      "kind": "read",
+      "disposition": "current number",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          1694
+        ],
+        [
+          300,
+          1695
+        ]
+      ]
+    },
+    {
+      "member": "GetPinchSpeed_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          769
+        ],
+        [
+          300,
+          770
+        ]
+      ]
+    },
+    {
+      "member": "GetPolicyInfo",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          1098,
+          283
+        ],
+        [
+          1098,
+          757
+        ],
+        [
+          1098,
+          1209
+        ]
+      ]
+    },
+    {
+      "member": "GetPolicyInfo_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          739
+        ]
+      ]
+    },
+    {
+      "member": "GetQuickSelectionAdvanceEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          714
+        ]
+      ]
+    },
+    {
+      "member": "GetResolution_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          232
+        ],
+        [
+          300,
+          805
+        ]
+      ]
+    },
+    {
+      "member": "GetResourceOn",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          573,
+          14
+        ],
+        [
+          713,
+          159
+        ],
+        [
+          713,
+          201
+        ]
+      ]
+    },
+    {
+      "member": "GetScoreList",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          711,
+          549
+        ]
+      ]
+    },
+    {
+      "member": "GetScoreList_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          741
+        ]
+      ]
+    },
+    {
+      "member": "GetShadowLevel_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          828
+        ]
+      ]
+    },
+    {
+      "member": "GetShowTradeOn",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          713,
+          156
+        ],
+        [
+          713,
+          193
+        ],
+        [
+          924,
+          100
+        ]
+      ]
+    },
+    {
+      "member": "GetSinglePlayerAutoEndTurnEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          712
+        ]
+      ]
+    },
+    {
+      "member": "GetSinglePlayerQuickCombatEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          718
+        ],
+        [
+          300,
+          729
+        ]
+      ]
+    },
+    {
+      "member": "GetSinglePlayerQuickMovementEnabled_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          719
+        ],
+        [
+          300,
+          730
+        ]
+      ]
+    },
+    {
+      "member": "GetSkipIntroVideo_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          785
+        ]
+      ]
+    },
+    {
+      "member": "GetSmallUIAssets",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          732,
+          114
+        ],
+        [
+          1103,
+          934
+        ],
+        [
+          1103,
+          2346
+        ]
+      ]
+    },
+    {
+      "member": "GetSmallUIAssets_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          781
+        ],
+        [
+          300,
+          1059
+        ]
+      ]
+    },
+    {
+      "member": "GetStraightZoom_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          738
+        ]
+      ]
+    },
+    {
+      "member": "GetTerrainDetailLevel_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          830
+        ]
+      ]
+    },
+    {
+      "member": "GetTerrainShadowQuality_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          832
+        ]
+      ]
+    },
+    {
+      "member": "GetTerrainTessLevel_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          831
+        ]
+      ]
+    },
+    {
+      "member": "GetTextureQuality_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          834
+        ]
+      ]
+    },
+    {
+      "member": "GetTooltip1Seconds",
+      "kind": "read",
+      "disposition": "current number",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          537
+        ],
+        [
+          1096,
+          1177
+        ]
+      ]
+    },
+    {
+      "member": "GetTooltip1Seconds_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          735
+        ],
+        [
+          300,
+          787
+        ]
+      ]
+    },
+    {
+      "member": "GetTooltip2Seconds",
+      "kind": "read",
+      "disposition": "current number",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          549
+        ],
+        [
+          1096,
+          1178
+        ]
+      ]
+    },
+    {
+      "member": "GetTooltip2Seconds_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          736
+        ],
+        [
+          300,
+          788
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifyEmailAddress_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          844
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifyEmail_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          843
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySmtpEmailAddress_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          845
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySmtpHost_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          846
+        ],
+        [
+          729,
+          1392
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySmtpPassword_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          289,
+          55
+        ],
+        [
+          289,
+          56
+        ],
+        [
+          300,
+          849
+        ],
+        [
+          300,
+          850
+        ],
+        [
+          729,
+          1393
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySmtpPort_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          847
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySmtpTLS_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          851
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySmtpUsername_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          848
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnNotifySteamInvite_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          842
+        ]
+      ]
+    },
+    {
+      "member": "GetTurnsBetweenAutosave_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          744
+        ]
+      ]
+    },
+    {
+      "member": "GetTutorialLevel_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          748
+        ]
+      ]
+    },
+    {
+      "member": "GetVSync_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          815
+        ]
+      ]
+    },
+    {
+      "member": "GetWaterQuality_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          833
+        ]
+      ]
+    },
+    {
+      "member": "GetWindowResolution_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          233
+        ],
+        [
+          300,
+          810
+        ]
+      ]
+    },
+    {
+      "member": "GetYieldOn",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          713,
+          158
+        ],
+        [
+          713,
+          197
+        ]
+      ]
+    },
+    {
+      "member": "HasUserChangedGraphicsOptions",
+      "kind": "read",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          187
+        ]
+      ]
+    },
+    {
+      "member": "HasUserChangedResolution",
+      "kind": "read",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          186
+        ],
+        [
+          300,
+          245
+        ],
+        [
+          300,
+          323
+        ]
+      ]
+    },
+    {
+      "member": "IsAALevelSupported",
+      "kind": "read",
+      "disposition": "existing bounded desktop/capability provider",
+      "rules": [
+        "C2-OPTIONS-menu-02",
+        "C2-OPTIONS-menu-05"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          1473
+        ]
+      ]
+    },
+    {
+      "member": "IsAutoWorkersDontRemoveFeatures_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          707
+        ]
+      ]
+    },
+    {
+      "member": "IsAutoWorkersDontReplace_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          706
+        ]
+      ]
+    },
+    {
+      "member": "IsCivilianYields",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          698,
+          1169
+        ],
+        [
+          698,
+          1184
+        ],
+        [
+          1073,
+          914
+        ],
+        [
+          1096,
+          1179
+        ]
+      ]
+    },
+    {
+      "member": "IsCivilianYields_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          711
+        ]
+      ]
+    },
+    {
+      "member": "IsGPUTextureDecodeSupported",
+      "kind": "read",
+      "disposition": "existing bounded desktop/capability provider",
+      "rules": [
+        "C2-OPTIONS-menu-02",
+        "C2-OPTIONS-menu-05"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          818
+        ]
+      ]
+    },
+    {
+      "member": "IsNoBasicHelp",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          675,
+          349
+        ],
+        [
+          676,
+          126
+        ],
+        [
+          678,
+          204
+        ],
+        [
+          693,
+          383
+        ],
+        [
+          693,
+          415
+        ],
+        [
+          693,
+          531
+        ],
+        [
+          693,
+          586
+        ],
+        [
+          693,
+          1248
+        ],
+        [
+          702,
+          2413
+        ],
+        [
+          702,
+          4321
+        ],
+        [
+          702,
+          4344
+        ],
+        [
+          702,
+          4357
+        ],
+        [
+          702,
+          4374
+        ],
+        [
+          702,
+          4389
+        ],
+        [
+          702,
+          4402
+        ],
+        [
+          702,
+          4428
+        ],
+        [
+          702,
+          4444
+        ],
+        [
+          962,
+          26
+        ],
+        [
+          962,
+          39
+        ],
+        [
+          962,
+          52
+        ],
+        [
+          962,
+          84
+        ],
+        [
+          962,
+          93
+        ],
+        [
+          1071,
+          3115
+        ],
+        [
+          1073,
+          240
+        ],
+        [
+          1073,
+          281
+        ],
+        [
+          1073,
+          295
+        ],
+        [
+          1073,
+          359
+        ],
+        [
+          1078,
+          533
+        ],
+        [
+          1096,
+          1185
+        ],
+        [
+          1201,
+          396
+        ],
+        [
+          1201,
+          418
+        ],
+        [
+          1201,
+          439
+        ],
+        [
+          1201,
+          461
+        ],
+        [
+          1201,
+          477
+        ]
+      ]
+    },
+    {
+      "member": "IsNoBasicHelp_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          709
+        ]
+      ]
+    },
+    {
+      "member": "IsNoCitizenWarning",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          1078,
+          136
+        ],
+        [
+          1078,
+          2485
+        ]
+      ]
+    },
+    {
+      "member": "IsNoCitizenWarning_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          705
+        ]
+      ]
+    },
+    {
+      "member": "IsNoRewardPopups_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          708
+        ]
+      ]
+    },
+    {
+      "member": "IsNoTileRecommendations",
+      "kind": "read",
+      "disposition": "current boolean",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          698,
+          345
+        ],
+        [
+          698,
+          413
+        ],
+        [
+          698,
+          1000
+        ],
+        [
+          698,
+          1019
+        ],
+        [
+          713,
+          160
+        ],
+        [
+          713,
+          205
+        ]
+      ]
+    },
+    {
+      "member": "IsNoTileRecommendations_Cached",
+      "kind": "read",
+      "disposition": "existing bounded cached getter",
+      "rules": [
+        "C2-OPTIONS-menu-03",
+        "C2-OPTIONS-menu-19"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          300,
+          710
+        ]
+      ]
+    },
+    {
+      "member": "ResetDefaultGameOptions",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          217
+        ]
+      ]
+    },
+    {
+      "member": "ResetDefaultGraphicsOptions",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          218
+        ]
+      ]
+    },
+    {
+      "member": "ResetTutorial",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          334
+        ]
+      ]
+    },
+    {
+      "member": "SetAASamples_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          243
+        ],
+        [
+          300,
+          1318
+        ]
+      ]
+    },
+    {
+      "member": "SetAutoUIAssets_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1050
+        ]
+      ]
+    },
+    {
+      "member": "SetAutoUnitCycle_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1108
+        ]
+      ]
+    },
+    {
+      "member": "SetAutoWorkersDontRemoveFeatures_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          889
+        ]
+      ]
+    },
+    {
+      "member": "SetAutoWorkersDontReplace_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          882
+        ]
+      ]
+    },
+    {
+      "member": "SetBindMouseMode_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1076
+        ]
+      ]
+    },
+    {
+      "member": "SetCivilianYields_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          910
+        ]
+      ]
+    },
+    {
+      "member": "SetDragSpeed_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1673
+        ]
+      ]
+    },
+    {
+      "member": "SetEnableMapInertia_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1130
+        ]
+      ]
+    },
+    {
+      "member": "SetFOWLevel_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1242
+        ]
+      ]
+    },
+    {
+      "member": "SetFadeShadows_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1194
+        ]
+      ]
+    },
+    {
+      "member": "SetFullscreen_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          244
+        ],
+        [
+          300,
+          1201
+        ]
+      ]
+    },
+    {
+      "member": "SetGPUTextureDecode_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1180
+        ]
+      ]
+    },
+    {
+      "member": "SetGridOn_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          955
+        ],
+        [
+          713,
+          190
+        ],
+        [
+          713,
+          524
+        ]
+      ]
+    },
+    {
+      "member": "SetHDStrategicView_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1173
+        ]
+      ]
+    },
+    {
+      "member": "SetHideTouchHelp_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          645,
+          25
+        ]
+      ]
+    },
+    {
+      "member": "SetLANNickName_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1384
+        ]
+      ]
+    },
+    {
+      "member": "SetLeaderQuality_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1219
+        ]
+      ]
+    },
+    {
+      "member": "SetMPScoreList_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1123
+        ]
+      ]
+    },
+    {
+      "member": "SetMinimizeGrayTiles_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1187
+        ]
+      ]
+    },
+    {
+      "member": "SetMultiplayerAutoEndTurnEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          969
+        ]
+      ]
+    },
+    {
+      "member": "SetMultiplayerQuickCombatEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1008
+        ]
+      ]
+    },
+    {
+      "member": "SetMultiplayerQuickMovementEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1021
+        ]
+      ]
+    },
+    {
+      "member": "SetNoBasicHelp_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          917
+        ]
+      ]
+    },
+    {
+      "member": "SetNoCitizenWarning_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          875
+        ]
+      ]
+    },
+    {
+      "member": "SetNoRewardPopups_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          896
+        ]
+      ]
+    },
+    {
+      "member": "SetNoTileRecommendations_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          903
+        ],
+        [
+          713,
+          206
+        ],
+        [
+          713,
+          639
+        ]
+      ]
+    },
+    {
+      "member": "SetNumAutosavesKept_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          939
+        ]
+      ]
+    },
+    {
+      "member": "SetOverlayLevel_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1226
+        ]
+      ]
+    },
+    {
+      "member": "SetPinchSpeed_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1689
+        ]
+      ]
+    },
+    {
+      "member": "SetPolicyInfo_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1100
+        ],
+        [
+          1098,
+          761
+        ]
+      ]
+    },
+    {
+      "member": "SetQuickSelectionAdvanceEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          924
+        ]
+      ]
+    },
+    {
+      "member": "SetResolution_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          241
+        ],
+        [
+          300,
+          1306
+        ]
+      ]
+    },
+    {
+      "member": "SetResourceOn_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          713,
+          202
+        ],
+        [
+          713,
+          598
+        ]
+      ]
+    },
+    {
+      "member": "SetScoreList_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1116
+        ]
+      ]
+    },
+    {
+      "member": "SetShadowLevel_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1234
+        ]
+      ]
+    },
+    {
+      "member": "SetShowTradeOn_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          713,
+          194
+        ],
+        [
+          713,
+          573
+        ]
+      ]
+    },
+    {
+      "member": "SetSinglePlayerAutoEndTurnEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          962
+        ]
+      ]
+    },
+    {
+      "member": "SetSinglePlayerQuickCombatEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          982
+        ]
+      ]
+    },
+    {
+      "member": "SetSinglePlayerQuickMovementEnabled_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          995
+        ]
+      ]
+    },
+    {
+      "member": "SetSkipIntroVideo_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1137
+        ]
+      ]
+    },
+    {
+      "member": "SetSmallUIAssets_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1068
+        ]
+      ]
+    },
+    {
+      "member": "SetStraightZoom_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          947
+        ]
+      ]
+    },
+    {
+      "member": "SetTerrainDetailLevel_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1250
+        ]
+      ]
+    },
+    {
+      "member": "SetTerrainShadowQuality_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1266
+        ]
+      ]
+    },
+    {
+      "member": "SetTerrainTessLevel_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1258
+        ]
+      ]
+    },
+    {
+      "member": "SetTextureQuality_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1282
+        ]
+      ]
+    },
+    {
+      "member": "SetTooltip1Seconds_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          534
+        ]
+      ]
+    },
+    {
+      "member": "SetTooltip2Seconds_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          546
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifyEmailAddress_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1346
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifyEmail_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1338
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySmtpEmailAddress_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1353
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySmtpHost_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1360
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySmtpPassword_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "existing isolated cache setter; no secret captured",
+      "rules": [
+        "C2-OPTIONS-menu-16"
+      ],
+      "proposal": null,
+      "callsites": [
+        [
+          289,
+          89
+        ],
+        [
+          300,
+          1394
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySmtpPort_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1368
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySmtpTLS_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1411
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySmtpUsername_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1376
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnNotifySteamInvite_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1330
+        ]
+      ]
+    },
+    {
+      "member": "SetTurnsBetweenAutosave_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          931
+        ]
+      ]
+    },
+    {
+      "member": "SetTutorialLevel_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1161
+        ]
+      ]
+    },
+    {
+      "member": "SetVSync_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1212
+        ]
+      ]
+    },
+    {
+      "member": "SetWaterQuality_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          1274
+        ]
+      ]
+    },
+    {
+      "member": "SetWindowResolution_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          242
+        ],
+        [
+          300,
+          1293
+        ],
+        [
+          300,
+          1309
+        ]
+      ]
+    },
+    {
+      "member": "SetYieldOn_Cached",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          713,
+          198
+        ],
+        [
+          713,
+          585
+        ]
+      ]
+    },
+    {
+      "member": "SyncGameOptionsCache",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          206
+        ],
+        [
+          300,
+          359
+        ]
+      ]
+    },
+    {
+      "member": "SyncGraphicsOptionsCache",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          207
+        ],
+        [
+          300,
+          360
+        ]
+      ]
+    },
+    {
+      "member": "SyncResolutionOptionsCache",
+      "kind": "mutation_or_sync",
+      "disposition": "UNKNOWN callback/application semantics; retain diagnostic",
+      "rules": [
+        "C2-OPTIONS-menu-11",
+        "C4-OPTIONS-05"
+      ],
+      "proposal": "MEASURE-C4E-OPTIONS",
+      "callsites": [
+        [
+          300,
+          208
+        ],
+        [
+          300,
+          361
+        ]
+      ]
+    }
+  ]
+}

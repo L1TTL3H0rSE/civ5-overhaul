@@ -42,3 +42,10 @@ Vector changelog, C2f: **A outcome = unchanged expectations**. C2-DB-15 is the
 recorded binary provenance correcting the old contract, not permission to
 relax comparison until a float32 implementation passes. New real-number
 vectors distinguish the two representations on each access route.
+
+
+## C4e addendum
+
+C4-DATA-01–05 distinguish SQL filter identifier resolution from Lua row-field lookup. PreReqTech in Units/Buildings filters resolves the real PrereqTech column; no schema alias or case-insensitive row table is authorized. Existing result caching, scalar conversion and iterator rules remain, including the C2f real-number correction.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

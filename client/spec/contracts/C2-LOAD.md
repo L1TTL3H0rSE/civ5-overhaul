@@ -86,3 +86,10 @@ M1 landmark profile. It does not assert the active set of the A4b session.
 C4-SOURCES-01–03 resolves within-Modding replacement and missing-file handling given native query order. The last successfully registered existing evaluated file wins; a missing row is skipped without erasing an earlier entry. Rule 19 remains open for concrete native query/mount/include order. C4-SOURCES-10–12 identifies package Common indexing as the Shared/UI route, while keeping actual activation and precedence as a named measurement.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-PROFILE-02/03 retain separate import and IncludeFileList order. C4-PROFILE-04–07 contract the qualified VPUI_loader context without a physical companion: a missing paired-Lua diagnostic does not by itself discard the constructed context. This corrects the earlier broad interpretation of two CL0 bootstrap messages; it does not establish complete framework registration or arbitrary script-error recovery.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

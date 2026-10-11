@@ -1,0 +1,1353 @@
+{
+  "schema": 1,
+  "family": "C4-ANIMATION",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-ANIMATION.callback-register-None-a",
+      "rules": [
+        "C4-ANIMATION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:RegisterAnimCallback(fn)",
+        "previous_callback": null,
+        "new_callback": "a"
+      },
+      "expected": {
+        "callback": "a",
+        "invocations": [],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.callback-register-a-b",
+      "rules": [
+        "C4-ANIMATION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:RegisterAnimCallback(fn)",
+        "previous_callback": "a",
+        "new_callback": "b"
+      },
+      "expected": {
+        "callback": "b",
+        "invocations": [],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.callback-register-a-a",
+      "rules": [
+        "C4-ANIMATION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:RegisterAnimCallback(fn)",
+        "previous_callback": "a",
+        "new_callback": "a"
+      },
+      "expected": {
+        "callback": "a",
+        "invocations": [],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reset-tree-all-visible",
+      "rules": [
+        "C4-ANIMATION-02",
+        "C4-ANIMATION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "root:BranchResetAnimation()",
+        "root_type": "Container",
+        "children": [
+          {
+            "id": "a",
+            "type": "AlphaAnim",
+            "hidden": false,
+            "hover_suppressed": false
+          },
+          {
+            "id": "b",
+            "type": "AlphaAnim",
+            "hidden": false
+          }
+        ],
+        "initial_progress": 0.75,
+        "initial_reverse": true,
+        "start_pause": 0.5
+      },
+      "expected": {
+        "reset_order": [
+          "a",
+          "b"
+        ],
+        "reset_progress": 0,
+        "reset_reverse": false,
+        "reset_stopped": false,
+        "reset_pause": 0.5,
+        "callbacks": [],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reset-tree-hidden-child",
+      "rules": [
+        "C4-ANIMATION-02",
+        "C4-ANIMATION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "root:BranchResetAnimation()",
+        "root_type": "Container",
+        "children": [
+          {
+            "id": "a",
+            "type": "AlphaAnim",
+            "hidden": true,
+            "hover_suppressed": false
+          },
+          {
+            "id": "b",
+            "type": "AlphaAnim",
+            "hidden": false
+          }
+        ],
+        "initial_progress": 0.75,
+        "initial_reverse": true,
+        "start_pause": 0.5
+      },
+      "expected": {
+        "reset_order": [
+          "b"
+        ],
+        "reset_progress": 0,
+        "reset_reverse": false,
+        "reset_stopped": false,
+        "reset_pause": 0.5,
+        "callbacks": [],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reset-tree-hover-child",
+      "rules": [
+        "C4-ANIMATION-02",
+        "C4-ANIMATION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "root:BranchResetAnimation()",
+        "root_type": "Container",
+        "children": [
+          {
+            "id": "a",
+            "type": "AlphaAnim",
+            "hidden": false,
+            "hover_suppressed": true
+          },
+          {
+            "id": "b",
+            "type": "AlphaAnim",
+            "hidden": false
+          }
+        ],
+        "initial_progress": 0.75,
+        "initial_reverse": true,
+        "start_pause": 0.5
+      },
+      "expected": {
+        "reset_order": [
+          "b"
+        ],
+        "reset_progress": 0,
+        "reset_reverse": false,
+        "reset_stopped": false,
+        "reset_pause": 0.5,
+        "callbacks": [],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reset-alpha-0",
+      "rules": [
+        "C4-ANIMATION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:BranchResetAnimation()",
+        "control_type": "AlphaAnim",
+        "receiver_hidden": true,
+        "alpha_start": 0,
+        "alpha_end": 0,
+        "progress": 0.75,
+        "stopped": true,
+        "reverse": true,
+        "start_pause": 0.5
+      },
+      "expected": {
+        "alpha": 0,
+        "progress": 0,
+        "stopped": false,
+        "reverse": false,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reset-alpha-0.25",
+      "rules": [
+        "C4-ANIMATION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:BranchResetAnimation()",
+        "control_type": "AlphaAnim",
+        "receiver_hidden": true,
+        "alpha_start": 0.25,
+        "alpha_end": 0,
+        "progress": 0.75,
+        "stopped": true,
+        "reverse": true,
+        "start_pause": 0.5
+      },
+      "expected": {
+        "alpha": 0.25,
+        "progress": 0,
+        "stopped": false,
+        "reverse": false,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reset-alpha-1.5",
+      "rules": [
+        "C4-ANIMATION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:BranchResetAnimation()",
+        "control_type": "AlphaAnim",
+        "receiver_hidden": true,
+        "alpha_start": 1.5,
+        "alpha_end": 0,
+        "progress": 0.75,
+        "stopped": true,
+        "reverse": true,
+        "start_pause": 0.5
+      },
+      "expected": {
+        "alpha": 1.5,
+        "progress": 0,
+        "stopped": false,
+        "reverse": false,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.beginning-0",
+      "rules": [
+        "C4-ANIMATION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:SetToBeginning()",
+        "control_type": "AlphaAnim",
+        "progress": 0,
+        "alpha_start": 0.25,
+        "start_pause": 0.5,
+        "child_progress": 0.75
+      },
+      "expected": {
+        "progress": 0,
+        "alpha": 0.25,
+        "pause": 0.5,
+        "reverse": false,
+        "stopped": true,
+        "child_progress": 0.75,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.play-0",
+      "rules": [
+        "C4-ANIMATION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:Play()",
+        "progress": 0,
+        "stopped": true,
+        "reverse": true,
+        "pause": 0.5
+      },
+      "expected": {
+        "progress": 0,
+        "stopped": false,
+        "reverse": true,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.beginning-0.5",
+      "rules": [
+        "C4-ANIMATION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:SetToBeginning()",
+        "control_type": "AlphaAnim",
+        "progress": 0.5,
+        "alpha_start": 0.25,
+        "start_pause": 0.5,
+        "child_progress": 0.75
+      },
+      "expected": {
+        "progress": 0,
+        "alpha": 0.25,
+        "pause": 0.5,
+        "reverse": false,
+        "stopped": true,
+        "child_progress": 0.75,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.play-0.5",
+      "rules": [
+        "C4-ANIMATION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:Play()",
+        "progress": 0.5,
+        "stopped": true,
+        "reverse": true,
+        "pause": 0.5
+      },
+      "expected": {
+        "progress": 0.5,
+        "stopped": false,
+        "reverse": true,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.beginning-1",
+      "rules": [
+        "C4-ANIMATION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:SetToBeginning()",
+        "control_type": "AlphaAnim",
+        "progress": 1,
+        "alpha_start": 0.25,
+        "start_pause": 0.5,
+        "child_progress": 0.75
+      },
+      "expected": {
+        "progress": 0,
+        "alpha": 0.25,
+        "pause": 0.5,
+        "reverse": false,
+        "stopped": true,
+        "child_progress": 0.75,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.play-1",
+      "rules": [
+        "C4-ANIMATION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:Play()",
+        "progress": 1,
+        "stopped": true,
+        "reverse": true,
+        "pause": 0.5
+      },
+      "expected": {
+        "progress": 1,
+        "stopped": false,
+        "reverse": true,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reverse-0",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:Reverse()",
+        "progress": 0,
+        "reverse": false,
+        "stopped": true,
+        "pause": 0.25
+      },
+      "expected": {
+        "progress": 1,
+        "reverse": true,
+        "stopped": false,
+        "pause": 0.25,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reverse-0.25",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:Reverse()",
+        "progress": 0.25,
+        "reverse": true,
+        "stopped": true,
+        "pause": 0.25
+      },
+      "expected": {
+        "progress": 0.75,
+        "reverse": false,
+        "stopped": false,
+        "pause": 0.25,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.reverse-1",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:Reverse()",
+        "progress": 1,
+        "reverse": false,
+        "stopped": true,
+        "pause": 0.25
+      },
+      "expected": {
+        "progress": 0,
+        "reverse": true,
+        "stopped": false,
+        "pause": 0.25,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.read-zero",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calls": [
+          "anim:GetProgress()",
+          "anim:IsStopped()"
+        ],
+        "progress": 0,
+        "stopped": true
+      },
+      "expected": {
+        "returns": [
+          [
+            0
+          ],
+          [
+            true
+          ]
+        ],
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.read-middle",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calls": [
+          "anim:GetProgress()",
+          "anim:IsStopped()"
+        ],
+        "progress": 0.5,
+        "stopped": false
+      },
+      "expected": {
+        "returns": [
+          [
+            0.5
+          ],
+          [
+            false
+          ]
+        ],
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.read-end",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calls": [
+          "anim:GetProgress()",
+          "anim:IsStopped()"
+        ],
+        "progress": 1,
+        "stopped": true
+      },
+      "expected": {
+        "returns": [
+          [
+            1
+          ],
+          [
+            true
+          ]
+        ],
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.read-reverse-initial",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:IsReversing()",
+        "reverse": false,
+        "progress": 0.25,
+        "stopped": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "progress": 0.25,
+        "stopped": false,
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.read-reverse-reversed",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:IsReversing()",
+        "reverse": true,
+        "progress": 0.25,
+        "stopped": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "progress": 0.25,
+        "stopped": false,
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.read-reverse-restored",
+      "rules": [
+        "C4-ANIMATION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:IsReversing()",
+        "reverse": false,
+        "progress": 0.25,
+        "stopped": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "progress": 0.25,
+        "stopped": false,
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.set-progress--0.5",
+      "rules": [
+        "C4-ANIMATION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:SetProgress(p)",
+        "p": -0.5,
+        "alpha": 0.75,
+        "stopped": true,
+        "reverse": false,
+        "pause": 0.5
+      },
+      "expected": {
+        "progress": -0.5,
+        "alpha": 0.75,
+        "stopped": true,
+        "reverse": false,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.set-progress-0.25",
+      "rules": [
+        "C4-ANIMATION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:SetProgress(p)",
+        "p": 0.25,
+        "alpha": 0.75,
+        "stopped": true,
+        "reverse": false,
+        "pause": 0.5
+      },
+      "expected": {
+        "progress": 0.25,
+        "alpha": 0.75,
+        "stopped": true,
+        "reverse": false,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.set-progress-1.5",
+      "rules": [
+        "C4-ANIMATION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "anim:SetProgress(p)",
+        "p": 1.5,
+        "alpha": 0.75,
+        "stopped": true,
+        "reverse": false,
+        "pause": 0.5
+      },
+      "expected": {
+        "progress": 1.5,
+        "alpha": 0.75,
+        "stopped": true,
+        "reverse": false,
+        "pause": 0.5,
+        "returns": [],
+        "callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.step-linear",
+      "rules": [
+        "C4-ANIMATION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Once",
+        "linear": true,
+        "progress": 0,
+        "pause": 0,
+        "delta": 0.25,
+        "speed": 1,
+        "reverse": false,
+        "stopped": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "previous_alpha": 0.25
+      },
+      "expected": {
+        "progress": 0.25,
+        "alpha": 0.25,
+        "pause": 0,
+        "callbacks": [],
+        "child_delta": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.step-reverse",
+      "rules": [
+        "C4-ANIMATION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Once",
+        "linear": true,
+        "progress": 0,
+        "pause": 0,
+        "delta": 0.25,
+        "speed": 1,
+        "reverse": true,
+        "stopped": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "previous_alpha": 0.25
+      },
+      "expected": {
+        "progress": 0.25,
+        "alpha": 0.75,
+        "pause": 0,
+        "callbacks": [],
+        "child_delta": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.step-pause-cross",
+      "rules": [
+        "C4-ANIMATION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Once",
+        "linear": true,
+        "progress": 0.25,
+        "pause": 0.125,
+        "delta": 0.25,
+        "speed": 1,
+        "reverse": false,
+        "stopped": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "previous_alpha": 0.25
+      },
+      "expected": {
+        "progress": 0.25,
+        "alpha": 0.25,
+        "pause": -0.125,
+        "callbacks": [],
+        "child_delta": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.step-pause-exact",
+      "rules": [
+        "C4-ANIMATION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Once",
+        "linear": true,
+        "progress": 0.25,
+        "pause": 0.25,
+        "delta": 0.25,
+        "speed": 1,
+        "reverse": false,
+        "stopped": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "previous_alpha": 0.25
+      },
+      "expected": {
+        "progress": 0.25,
+        "alpha": 0.25,
+        "pause": 0,
+        "callbacks": [],
+        "child_delta": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.boundary-once",
+      "rules": [
+        "C4-ANIMATION-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP; UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Once",
+        "linear": true,
+        "progress": 0.75,
+        "speed": 1,
+        "delta": 0.5,
+        "pause": 0,
+        "start_pause": 0,
+        "end_pause": 0,
+        "reverse": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "callback": "cb"
+      },
+      "expected": {
+        "progress": 1,
+        "reverse": false,
+        "stopped": true,
+        "callback_calls": [
+          {
+            "function": "cb",
+            "args": [
+              "handle-to:anim",
+              1
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.boundary-once-reverse",
+      "rules": [
+        "C4-ANIMATION-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP; UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Once",
+        "linear": true,
+        "progress": 0.75,
+        "speed": 1,
+        "delta": 0.5,
+        "pause": 0,
+        "start_pause": 0,
+        "end_pause": 0,
+        "reverse": true,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "callback": "cb"
+      },
+      "expected": {
+        "progress": 1,
+        "reverse": false,
+        "stopped": true,
+        "callback_calls": [
+          {
+            "function": "cb",
+            "args": [
+              "handle-to:anim",
+              1
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.boundary-loop",
+      "rules": [
+        "C4-ANIMATION-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP; UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Loop",
+        "linear": true,
+        "progress": 0.75,
+        "speed": 1,
+        "delta": 0.5,
+        "pause": 0,
+        "start_pause": 0,
+        "end_pause": 0,
+        "reverse": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "callback": "cb"
+      },
+      "expected": {
+        "progress": 0,
+        "reverse": false,
+        "stopped": false,
+        "callback_calls": [
+          {
+            "function": "cb",
+            "args": [
+              "handle-to:anim",
+              0
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ANIMATION.boundary-bounce",
+      "rules": [
+        "C4-ANIMATION-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ANIM-STEP; UI-C4E-ANIM-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "cycle": "Bounce",
+        "linear": true,
+        "progress": 0.75,
+        "speed": 1,
+        "delta": 0.5,
+        "pause": 0,
+        "start_pause": 0,
+        "end_pause": 0,
+        "reverse": false,
+        "alpha_start": 0,
+        "alpha_end": 1,
+        "callback": "cb"
+      },
+      "expected": {
+        "progress": 0,
+        "reverse": true,
+        "stopped": false,
+        "callback_calls": [
+          {
+            "function": "cb",
+            "args": [
+              "handle-to:anim",
+              0
+            ]
+          }
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

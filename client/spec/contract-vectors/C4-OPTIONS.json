@@ -1,0 +1,1831 @@
+{
+  "schema": 1,
+  "family": "C4-OPTIONS",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-OPTIONS.GetResourceOn-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetResourceOn()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetResourceOn-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetResourceOn()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetResourceOn-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetResourceOn()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetShowTradeOn-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetShowTradeOn()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetShowTradeOn-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetShowTradeOn()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetShowTradeOn-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetShowTradeOn()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetGridOn-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetGridOn()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetGridOn-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetGridOn()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetGridOn-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetGridOn()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetYieldOn-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetYieldOn()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetYieldOn-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetYieldOn()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetYieldOn-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetYieldOn()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetHideTouchHelp-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetHideTouchHelp()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetHideTouchHelp-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetHideTouchHelp()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetHideTouchHelp-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetHideTouchHelp()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetPolicyInfo-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetPolicyInfo()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetPolicyInfo-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetPolicyInfo()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetPolicyInfo-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetPolicyInfo()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetScoreList-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetScoreList()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetScoreList-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetScoreList()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetScoreList-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetScoreList()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetMPScoreList-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetMPScoreList()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetMPScoreList-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetMPScoreList()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetMPScoreList-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetMPScoreList()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetSmallUIAssets-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetSmallUIAssets()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetSmallUIAssets-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetSmallUIAssets()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetSmallUIAssets-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetSmallUIAssets()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetAutoUnitCycle-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetAutoUnitCycle()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetAutoUnitCycle-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetAutoUnitCycle()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetAutoUnitCycle-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetAutoUnitCycle()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoBasicHelp-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoBasicHelp()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoBasicHelp-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoBasicHelp()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoBasicHelp-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoBasicHelp()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoCitizenWarning-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoCitizenWarning()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoCitizenWarning-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoCitizenWarning()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoCitizenWarning-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoCitizenWarning()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoTileRecommendations-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoTileRecommendations()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoTileRecommendations-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoTileRecommendations()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsNoTileRecommendations-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsNoTileRecommendations()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsCivilianYields-false",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsCivilianYields()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsCivilianYields-true",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsCivilianYields()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.IsCivilianYields-current-again",
+      "rules": [
+        "C4-OPTIONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.IsCivilianYields()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetFullscreen-false",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetFullscreen()",
+        "current_value": false,
+        "cached_value": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetFullscreen-true",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetFullscreen()",
+        "current_value": true,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetFullscreen-current-again",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetFullscreen()",
+        "current_value": false,
+        "cached_value": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetTooltip1Seconds-0",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetTooltip1Seconds()",
+        "current_value": 0,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetTooltip1Seconds-150",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetTooltip1Seconds()",
+        "current_value": 150,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          150
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetTooltip1Seconds-500",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetTooltip1Seconds()",
+        "current_value": 500,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          500
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetTooltip2Seconds-0",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetTooltip2Seconds()",
+        "current_value": 0,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetTooltip2Seconds-500",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetTooltip2Seconds()",
+        "current_value": 500,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          500
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetTooltip2Seconds-1500",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetTooltip2Seconds()",
+        "current_value": 1500,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          1500
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetDragSpeed-0",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetDragSpeed()",
+        "current_value": 0,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetDragSpeed-0.5",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetDragSpeed()",
+        "current_value": 0.5,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          0.5
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetDragSpeed-1",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetDragSpeed()",
+        "current_value": 1,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          1
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetPinchSpeed-0.25",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetPinchSpeed()",
+        "current_value": 0.25,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          0.25
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetPinchSpeed-1",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetPinchSpeed()",
+        "current_value": 1,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          1
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-OPTIONS.GetPinchSpeed-2",
+      "rules": [
+        "C4-OPTIONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OPTIONS"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "OptionsManager.GetPinchSpeed()",
+        "current_value": 2,
+        "cached_value": 7
+      },
+      "expected": {
+        "returns": [
+          2
+        ],
+        "cache_syncs": 0,
+        "commits": 0,
+        "events": []
+      },
+      "confidence": "high"
+    }
+  ]
+}

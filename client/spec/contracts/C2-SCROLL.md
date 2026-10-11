@@ -21,3 +21,10 @@ and calculates its scroll controls. It does not receive simulated user input.
 The geometry vectors are bounded arithmetic expectations. They do not claim
 that the original client was run, or that interactive scrolling and animated
 advisor pixels have been validated.
+
+
+## C4e addendum
+
+C4-CONTROL-15 closes declared ScrollBar/UpButton/DownButton ID export, including Civilopedia ScrollBar and LeftScrollBar. These are existing chrome controls, not clones or content children. This does not alter scrolling, clipping or duplicate-ID limits.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

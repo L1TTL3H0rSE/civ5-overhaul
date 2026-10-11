@@ -87,3 +87,10 @@ placement, not the owner-session source or GPU output gates.
 C4-AUTOSIZE-01–03 resolves the Grid.DoAutoSize slice of rule 09 at TaskList.lua:44/50. C4-GLYPHS-01–05 resolves missing named-style lookup and the common inline-icon baseline/quad slice of rules 09/22/26. The icon draw adds the main baseline to an icon quad that already includes its own baseline adjustment. Mixed markup wrap/truncate, ReduceOnTruncate and native pixel/state acceptance remain explicit UNKNOWN probes.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-CONTROL-06 specifies Label SetWrapWidth storage, truncation disabling and text rebuild. C4-CONTROL-08 specifies explicit palette-index SetColor. These do not replace font metrics, shaping or measured raster boundaries.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

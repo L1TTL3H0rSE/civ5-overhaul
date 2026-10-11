@@ -19,3 +19,10 @@ examined transports. The engine schedule is recorded separately in
 | C4-EVENT-11 | BINARY | UI-C4A-LOADSCREEN-EVENT | The examined LoadScreenClose delivery has zero payload arguments. Its ordinary Call queues and CallImmediate dispatches synchronously. This does not establish the engine's emission time relative to SequenceGameInitComplete or the first HUD frame. |
 | C4-EVENT-12 | BINARY | UI-C4A-NOTIFICATION-EVENT | Lua-origin NotificationAdded.Call and CallImmediate enter a payload-reader path that raises a Lua error directing the caller to UI.AddNotification, before posting/dispatching the event. The method's presence is not evidence that a generic Events replay may emit it successfully. Engine-origin delivery has its own payload-push path. |
 | C4-EVENT-13 | BINARY | UI-C4A-NOTIFICATION-EVENT; CORPUS EUI NotificationPanel.lua:613-615 | Engine-origin NotificationAdded delivery pushes exactly seven arguments: number, number, string, string, number, number, number. The numeric fields are signed native integers converted through the number push route. Lua consumes these as ID, type, tooltip, summary, game value, extra game data and player ID. Native C strings are pushed as strings; X/Y are not additional Lua arguments on this route. Producer population/truncation of those strings, loaded values and scheduling remain UNKNOWN. |
+
+
+## C4e addendum
+
+C4-CALLBACKS-01/02 explain NotificationPanel init failure before its local height assignment; use a fresh successful context generation before judging real notification callbacks. Do not replace the existing CL4 notification producer. Rule 09 closes the separately reached GameplaySetActivePlayer.Add(nil) adapter.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

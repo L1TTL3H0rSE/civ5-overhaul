@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "rule": "C4-DATA-02/03",
+  "read_only_copy": true,
+  "databases": {
+    "Civ5DebugDatabase.db": {
+      "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c",
+      "bytes": 8223744,
+      "schema_columns": {
+        "Units": [
+          {
+            "cid": 44,
+            "name": "PrereqTech",
+            "type": "TEXT",
+            "notnull": 0,
+            "dflt_value": "NULL",
+            "pk": 0
+          }
+        ],
+        "Buildings": [
+          {
+            "cid": 132,
+            "name": "PrereqTech",
+            "type": "TEXT",
+            "notnull": 0,
+            "dflt_value": "NULL",
+            "pk": 0
+          }
+        ]
+      },
+      "case_queries": {
+        "Units": {
+          "PreReqTech": [
+            [
+              103,
+              "UNIT_MAYAN_ATLATLIST",
+              "TECH_AGRICULTURE"
+            ]
+          ],
+          "PrereqTech": [
+            [
+              103,
+              "UNIT_MAYAN_ATLATLIST",
+              "TECH_AGRICULTURE"
+            ]
+          ],
+          "prereqtech": [
+            [
+              103,
+              "UNIT_MAYAN_ATLATLIST",
+              "TECH_AGRICULTURE"
+            ]
+          ]
+        },
+        "Buildings": {
+          "PreReqTech": [],
+          "PrereqTech": [],
+          "prereqtech": []
+        }
+      }
+    },
+    "Civ5CoreDatabase.db": {
+      "sha256": "df9bfb353796c678e6287eb0858420732cebec1f9a991900f2cc9426a31fd01e",
+      "bytes": 2304000,
+      "schema_columns": {
+        "Units": [
+          {
+            "cid": 44,
+            "name": "PrereqTech",
+            "type": "TEXT",
+            "notnull": 0,
+            "dflt_value": "NULL",
+            "pk": 0
+          }
+        ],
+        "Buildings": [
+          {
+            "cid": 132,
+            "name": "PrereqTech",
+            "type": "TEXT",
+            "notnull": 0,
+            "dflt_value": "NULL",
+            "pk": 0
+          }
+        ]
+      },
+      "case_queries": {
+        "Units": {
+          "PreReqTech": [],
+          "PrereqTech": [],
+          "prereqtech": []
+        },
+        "Buildings": {
+          "PreReqTech": [],
+          "PrereqTech": [],
+          "prereqtech": []
+        }
+      }
+    }
+  },
+  "limits": "Python SQLite corroborates identifier resolution on copied data; original DLL wrapper was examined statically, not executed."
+}

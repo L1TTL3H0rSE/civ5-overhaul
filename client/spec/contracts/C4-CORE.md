@@ -21,3 +21,10 @@ ownership, not replacement implementations of gamecore Lua methods.
 C4-PROVIDERS and C4-ENV specify only EXE-visible query/guard semantics. C4d depends on CL4-SCRATCH-DEAL, CL4-SELECTION, CL4-MINIMAP, CL4-NOTIFICATIONS and CL4-LUA-FRAMEWORK as named in c4d-handoff.md. These labels are requirements, not a newly invented core ABI. RegisterScriptData does not substitute for InitLuaFramework, and historical failures are not emissions to replay.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-PROFILE-04–07 require InitLuaFramework on the same Lua runtime and preserve the created source-absent support context. C4-SESSION names CL4-PREGAME, SESSION-REMOTE-WAIT and R12-RESEARCH-TUPLE integration gaps. C4-CALLBACKS preserves real notification producers and C6 map/world ownership; no substitute core state is introduced.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

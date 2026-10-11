@@ -26,3 +26,10 @@ subsystems are a different condition. These rules do not authorize C4d to
 choose a new C ABI, retain raw interfaces beyond their owner's lifetime, or
 cache Lua userdata across a load. That ownership contract is a named CL4
 dependency, not a passing C4c vector.
+
+
+## C4e addendum
+
+C4-SESSION extends GetModProperty, current waiting, slot claim, cloud limit, research tuple, player list and mouse-over reads. Existing seed and scratch/selection contracts still require CL4 providers. C4-PROFILE-05/06 correct only the historical-log inference in rule 10: missing VPUI_loader Lua followed by context-created output is not two proven context-creation failures.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

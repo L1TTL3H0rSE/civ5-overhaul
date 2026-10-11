@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "provenance": "BINARY",
+  "area": "UI-C4E-OVERLAY-LEGEND",
+  "rules": [
+    "C4-CALLBACKS-03",
+    "C4-CALLBACKS-04"
+  ],
+  "mode_basis": "native overlay mode, not Lua dropdown index",
+  "fixed_rows": {
+    "4": [
+      {
+        "Name": "TXT_KEY_CIVILIAN_UNIT",
+        "Color": {
+          "R": 0.20999999344348907,
+          "G": 0.3199999928474426,
+          "B": 0.7900000214576721
+        }
+      },
+      {
+        "Name": "TXT_KEY_MILITARY_UNIT",
+        "Color": {
+          "R": 0.699999988079071,
+          "G": 0.0,
+          "B": 0.0
+        }
+      }
+    ],
+    "5": [
+      {
+        "Name": "TXT_KEY_DOMAIN_LAND",
+        "Color": {
+          "R": 0.17000000178813934,
+          "G": 0.6800000071525574,
+          "B": 0.07999999821186066
+        }
+      },
+      {
+        "Name": "TXT_KEY_DOMAIN_SEA",
+        "Color": {
+          "R": 0.0,
+          "G": 0.10000000149011612,
+          "B": 0.800000011920929
+        }
+      },
+      {
+        "Name": "TXT_KEY_DOMAIN_AIR",
+        "Color": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 0.0
+        }
+      },
+      {
+        "Name": "TXT_KEY_DOMAIN_IMMOBILE",
+        "Color": {
+          "R": 0.800000011920929,
+          "G": 0.800000011920929,
+          "B": 0.800000011920929
+        }
+      }
+    ],
+    "7": [
+      {
+        "Name": "TXT_KEY_RESOURCES_SECTION_0",
+        "Color": {
+          "R": 0.0,
+          "G": 1.0,
+          "B": 0.0
+        }
+      },
+      {
+        "Name": "TXT_KEY_RESOURCES_SECTION_1",
+        "Color": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 1.0
+        }
+      },
+      {
+        "Name": "TXT_KEY_RESOURCES_SECTION_2",
+        "Color": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 0.0
+        }
+      }
+    ],
+    "9": [
+      {
+        "Name": "TXT_KEY_SV_OVERLAY_PASSABLE_TERRAIN",
+        "Color": {
+          "R": 0.17000000178813934,
+          "G": 0.6800000071525574,
+          "B": 0.07999999821186066
+        }
+      },
+      {
+        "Name": "TXT_KEY_PEDIA_IMPASSABLE",
+        "Color": {
+          "R": 0.10000000149011612,
+          "G": 0.10000000149011612,
+          "B": 0.10000000149011612
+        }
+      }
+    ]
+  },
+  "dynamic_mode": 6,
+  "dynamic_infos": "ICvGameContext1.GetNumUnitCombatClassInfos/GetUnitCombatClassInfo; ICvUnitCombatClassInfo1.GetDescription",
+  "palette_rgb_bytes": [
+    [
+      255,
+      255,
+      51
+    ],
+    [
+      255,
+      0,
+      51
+    ],
+    [
+      255,
+      102,
+      0
+    ],
+    [
+      102,
+      0,
+      0
+    ],
+    [
+      255,
+      153,
+      102
+    ],
+    [
+      153,
+      102,
+      0
+    ],
+    [
+      153,
+      153,
+      102
+    ],
+    [
+      102,
+      153,
+      51
+    ],
+    [
+      102,
+      255,
+      204
+    ],
+    [
+      153,
+      255,
+      51
+    ],
+    [
+      0,
+      204,
+      51
+    ],
+    [
+      51,
+      51,
+      0
+    ],
+    [
+      153,
+      255,
+      255
+    ],
+    [
+      204,
+      255,
+      204
+    ],
+    [
+      255,
+      102,
+      102
+    ],
+    [
+      102,
+      51,
+      255
+    ],
+    [
+      204,
+      51,
+      204
+    ],
+    [
+      204,
+      204,
+      51
+    ],
+    [
+      204,
+      0,
+      102
+    ],
+    [
+      204,
+      51,
+      255
+    ]
+  ],
+  "palette_reciprocal": 0.003921568859368563,
+  "conversion": "float32(byte * float32(1/255)), then widen to Lua number",
+  "default_result_count": 0
+}

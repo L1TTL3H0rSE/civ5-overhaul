@@ -38,3 +38,10 @@ For the first InstalledPanel refresh with no subscribers, the observable
 result is simply no callback. A subsequent Add does not retroactively receive
 that false,false pair. Later refresh/selection notifications carry the exact
 two or three arguments supplied by Lua, including its optional text label.
+
+
+## C4e addendum
+
+C4-CALLBACKS-09 narrows GameplaySetActivePlayer.Add for one explicit nil and a dense subscriber list: return one nil, append no subscriber and invoke nothing. It is not a universal nonfunction acceptance rule for every event. Other established event-family dispatch rules remain separate.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

@@ -20,3 +20,10 @@ callback. No timing was measured by launching anything in C2.
 C4-WIDGETS-01/02 specifies FlipAnim initialization rate and explicit SetFrame crop for C4b's two reached definitions. It does not supply the UI driver's wall-time units, first phase, pause/loop ordering or focus cadence; rule 05 remains open and MEASURE-C4C-FLIP names the original controls.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-ANIMATION contracts callback registration, explicit state operations and bounded supplied-delta AlphaAnim steps. It does not establish the native frame phase, delta cadence or reentrant behavior. Existing A6/Astra timing proposals remain required.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

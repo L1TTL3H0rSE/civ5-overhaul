@@ -16,3 +16,10 @@ generalizations below concern that same simple flow; they do not define CSS.
 The native flow routines were read; none of these results was obtained from
 running the game. Alternating row styles and instance pooling are not needed
 by the static main menu and are not silently included in the resolved surface.
+
+
+## C4e addendum
+
+C4-CONTROL-05 closes Stack:SetWrapWidth for bounded nonnegative widths as storage without immediate CalculateSize/reanchor. C4-CONTROL-01/02 close ordinary ChangeParent tree order, including same-parent append. Other wrapping/comparator and cross-context cases retain their explicit UNKNOWN limits.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

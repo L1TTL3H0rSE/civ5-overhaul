@@ -1,0 +1,2285 @@
+{
+  "schema": 1,
+  "source_ids": "c4e-source-index.json",
+  "scope": "Conservative corpus occurrences outside the 435 M2 source identities",
+  "members": [
+    {
+      "member": "CommitGameOptions",
+      "callsites": [
+        [
+          238,
+          847
+        ],
+        [
+          275,
+          151
+        ],
+        [
+          275,
+          342
+        ],
+        [
+          275,
+          390
+        ],
+        [
+          275,
+          402
+        ],
+        [
+          275,
+          415
+        ],
+        [
+          275,
+          456
+        ],
+        [
+          542,
+          563
+        ],
+        [
+          617,
+          144
+        ],
+        [
+          617,
+          334
+        ],
+        [
+          617,
+          372
+        ],
+        [
+          617,
+          385
+        ],
+        [
+          617,
+          426
+        ],
+        [
+          640,
+          95
+        ],
+        [
+          640,
+          1586
+        ],
+        [
+          640,
+          1602
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "CommitGraphicsOptions",
+      "callsites": [
+        [
+          640,
+          96
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "CommitResolutionOptions",
+      "callsites": [
+        [
+          640,
+          189
+        ],
+        [
+          640,
+          269
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetAASamples_Cached",
+      "callsites": [
+        [
+          640,
+          177
+        ],
+        [
+          640,
+          746
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetAutoUIAssets_Cached",
+      "callsites": [
+        [
+          640,
+          706
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetAutoUnitCycle",
+      "callsites": [
+        [
+          118,
+          462
+        ],
+        [
+          268,
+          525
+        ],
+        [
+          604,
+          438
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetAutoUnitCycle_Cached",
+      "callsites": [
+        [
+          640,
+          674
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetBindMouseMode_Cached",
+      "callsites": [
+        [
+          640,
+          680
+        ],
+        [
+          640,
+          990
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetDragSpeed",
+      "callsites": [
+        [
+          640,
+          1590
+        ],
+        [
+          640,
+          1591
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetDragSpeed_Cached",
+      "callsites": [
+        [
+          640,
+          701
+        ],
+        [
+          640,
+          702
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetEnableMapInertia_Cached",
+      "callsites": [
+        [
+          640,
+          718
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetFOWLevel_Cached",
+      "callsites": [
+        [
+          640,
+          763
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetFadeShadows_Cached",
+      "callsites": [
+        [
+          640,
+          758
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetFullscreen",
+      "callsites": [
+        [
+          39,
+          1175
+        ],
+        [
+          153,
+          1217
+        ],
+        [
+          445,
+          1094
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetFullscreen_Cached",
+      "callsites": [
+        [
+          640,
+          178
+        ],
+        [
+          640,
+          734
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetGPUTextureDecode_Cached",
+      "callsites": [
+        [
+          640,
+          751
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetGridOn",
+      "callsites": [
+        [
+          39,
+          375
+        ],
+        [
+          39,
+          424
+        ],
+        [
+          153,
+          364
+        ],
+        [
+          153,
+          413
+        ],
+        [
+          275,
+          57
+        ],
+        [
+          275,
+          96
+        ],
+        [
+          275,
+          129
+        ],
+        [
+          445,
+          337
+        ],
+        [
+          445,
+          386
+        ],
+        [
+          617,
+          57
+        ],
+        [
+          617,
+          95
+        ],
+        [
+          617,
+          126
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetHDStrategicView_Cached",
+      "callsites": [
+        [
+          640,
+          750
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetLANNickName_Cached",
+      "callsites": [
+        [
+          640,
+          786
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetLeaderQuality_Cached",
+      "callsites": [
+        [
+          640,
+          760
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMPScoreList",
+      "callsites": [
+        [
+          613,
+          546
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMPScoreList_Cached",
+      "callsites": [
+        [
+          640,
+          676
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMaxResolution",
+      "callsites": [
+        [
+          640,
+          6
+        ],
+        [
+          640,
+          1465
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMinimizeGrayTiles_Cached",
+      "callsites": [
+        [
+          640,
+          757
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMultiplayerAutoEndTurnEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          647
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMultiplayerQuickCombatEnabled",
+      "callsites": [
+        [
+          388,
+          165
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMultiplayerQuickCombatEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          659
+        ],
+        [
+          640,
+          665
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMultiplayerQuickMovementEnabled",
+      "callsites": [
+        [
+          388,
+          166
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetMultiplayerQuickMovementEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          660
+        ],
+        [
+          640,
+          666
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetNumAutosavesKept_Cached",
+      "callsites": [
+        [
+          640,
+          679
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetOverlayLevel_Cached",
+      "callsites": [
+        [
+          640,
+          761
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetPinchSpeed",
+      "callsites": [
+        [
+          640,
+          1606
+        ],
+        [
+          640,
+          1607
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetPinchSpeed_Cached",
+      "callsites": [
+        [
+          640,
+          703
+        ],
+        [
+          640,
+          704
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetPolicyInfo",
+      "callsites": [
+        [
+          9,
+          77
+        ],
+        [
+          238,
+          236
+        ],
+        [
+          238,
+          842
+        ],
+        [
+          238,
+          1278
+        ],
+        [
+          542,
+          228
+        ],
+        [
+          542,
+          558
+        ],
+        [
+          542,
+          935
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetPolicyInfo_Cached",
+      "callsites": [
+        [
+          640,
+          673
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetQuickSelectionAdvanceEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          648
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetResolution_Cached",
+      "callsites": [
+        [
+          640,
+          175
+        ],
+        [
+          640,
+          739
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetResourceOn",
+      "callsites": [
+        [
+          275,
+          98
+        ],
+        [
+          275,
+          141
+        ],
+        [
+          617,
+          97
+        ],
+        [
+          617,
+          134
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetScoreList",
+      "callsites": [
+        [
+          613,
+          547
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetScoreList_Cached",
+      "callsites": [
+        [
+          640,
+          675
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetShadowLevel_Cached",
+      "callsites": [
+        [
+          640,
+          762
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetShowTradeOn",
+      "callsites": [
+        [
+          178,
+          99
+        ],
+        [
+          275,
+          95
+        ],
+        [
+          275,
+          133
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetSinglePlayerAutoEndTurnEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          646
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetSinglePlayerQuickCombatEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          652
+        ],
+        [
+          640,
+          663
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetSinglePlayerQuickMovementEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          653
+        ],
+        [
+          640,
+          664
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetSkipIntroVideo_Cached",
+      "callsites": [
+        [
+          640,
+          719
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetSmallUIAssets",
+      "callsites": [
+        [
+          31,
+          2402
+        ],
+        [
+          108,
+          110
+        ],
+        [
+          110,
+          153
+        ],
+        [
+          130,
+          27
+        ],
+        [
+          130,
+          173
+        ],
+        [
+          130,
+          301
+        ],
+        [
+          130,
+          341
+        ],
+        [
+          145,
+          2644
+        ],
+        [
+          256,
+          109
+        ],
+        [
+          258,
+          153
+        ],
+        [
+          282,
+          27
+        ],
+        [
+          282,
+          190
+        ],
+        [
+          282,
+          320
+        ],
+        [
+          282,
+          360
+        ],
+        [
+          424,
+          2353
+        ],
+        [
+          580,
+          110
+        ],
+        [
+          583,
+          109
+        ],
+        [
+          628,
+          27
+        ],
+        [
+          628,
+          173
+        ],
+        [
+          628,
+          300
+        ],
+        [
+          628,
+          340
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetSmallUIAssets_Cached",
+      "callsites": [
+        [
+          640,
+          715
+        ],
+        [
+          640,
+          972
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetStraightZoom_Cached",
+      "callsites": [
+        [
+          640,
+          672
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTerrainDetailLevel_Cached",
+      "callsites": [
+        [
+          640,
+          764
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTerrainShadowQuality_Cached",
+      "callsites": [
+        [
+          640,
+          766
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTerrainTessLevel_Cached",
+      "callsites": [
+        [
+          640,
+          765
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTextureQuality_Cached",
+      "callsites": [
+        [
+          640,
+          768
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTooltip1Seconds",
+      "callsites": [
+        [
+          162,
+          76
+        ],
+        [
+          470,
+          76
+        ],
+        [
+          640,
+          488
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTooltip1Seconds_Cached",
+      "callsites": [
+        [
+          640,
+          669
+        ],
+        [
+          640,
+          721
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTooltip2Seconds",
+      "callsites": [
+        [
+          162,
+          94
+        ],
+        [
+          470,
+          94
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifyEmailAddress_Cached",
+      "callsites": [
+        [
+          640,
+          778
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifyEmail_Cached",
+      "callsites": [
+        [
+          640,
+          777
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySmtpEmailAddress_Cached",
+      "callsites": [
+        [
+          640,
+          779
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySmtpHost_Cached",
+      "callsites": [
+        [
+          396,
+          1346
+        ],
+        [
+          640,
+          780
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySmtpPassword_Cached",
+      "callsites": [
+        [
+          396,
+          1347
+        ],
+        [
+          640,
+          783
+        ],
+        [
+          640,
+          784
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySmtpPort_Cached",
+      "callsites": [
+        [
+          640,
+          781
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySmtpTLS_Cached",
+      "callsites": [
+        [
+          640,
+          785
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySmtpUsername_Cached",
+      "callsites": [
+        [
+          640,
+          782
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnNotifySteamInvite_Cached",
+      "callsites": [
+        [
+          640,
+          776
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTurnsBetweenAutosave_Cached",
+      "callsites": [
+        [
+          640,
+          678
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetTutorialLevel_Cached",
+      "callsites": [
+        [
+          640,
+          682
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetVSync_Cached",
+      "callsites": [
+        [
+          640,
+          749
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetWaterQuality_Cached",
+      "callsites": [
+        [
+          640,
+          767
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetWindowResolution_Cached",
+      "callsites": [
+        [
+          640,
+          176
+        ],
+        [
+          640,
+          744
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "GetYieldOn",
+      "callsites": [
+        [
+          275,
+          97
+        ],
+        [
+          275,
+          137
+        ],
+        [
+          617,
+          96
+        ],
+        [
+          617,
+          130
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "HasUserChangedGraphicsOptions",
+      "callsites": [
+        [
+          640,
+          130
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "HasUserChangedResolution",
+      "callsites": [
+        [
+          640,
+          129
+        ],
+        [
+          640,
+          188
+        ],
+        [
+          640,
+          267
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsAALevelSupported",
+      "callsites": [
+        [
+          640,
+          1386
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsAutoWorkersDontRemoveFeatures_Cached",
+      "callsites": [
+        [
+          640,
+          641
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsAutoWorkersDontReplace_Cached",
+      "callsites": [
+        [
+          640,
+          640
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsCivilianYields",
+      "callsites": [
+        [
+          39,
+          1065
+        ],
+        [
+          39,
+          1080
+        ],
+        [
+          153,
+          1109
+        ],
+        [
+          153,
+          1124
+        ],
+        [
+          445,
+          985
+        ],
+        [
+          445,
+          1000
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsCivilianYields_Cached",
+      "callsites": [
+        [
+          640,
+          645
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsGPUTextureDecodeSupported",
+      "callsites": [
+        [
+          640,
+          752
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsNoBasicHelp",
+      "callsites": [
+        [
+          11,
+          402
+        ],
+        [
+          11,
+          496
+        ],
+        [
+          11,
+          542
+        ],
+        [
+          11,
+          594
+        ],
+        [
+          11,
+          796
+        ],
+        [
+          11,
+          890
+        ],
+        [
+          11,
+          1023
+        ],
+        [
+          41,
+          365
+        ],
+        [
+          41,
+          387
+        ],
+        [
+          41,
+          408
+        ],
+        [
+          41,
+          430
+        ],
+        [
+          41,
+          446
+        ],
+        [
+          41,
+          597
+        ],
+        [
+          115,
+          348
+        ],
+        [
+          115,
+          462
+        ],
+        [
+          115,
+          510
+        ],
+        [
+          115,
+          703
+        ],
+        [
+          115,
+          787
+        ],
+        [
+          115,
+          884
+        ],
+        [
+          118,
+          433
+        ],
+        [
+          155,
+          438
+        ],
+        [
+          155,
+          460
+        ],
+        [
+          155,
+          481
+        ],
+        [
+          155,
+          503
+        ],
+        [
+          155,
+          521
+        ],
+        [
+          155,
+          702
+        ],
+        [
+          264,
+          402
+        ],
+        [
+          264,
+          496
+        ],
+        [
+          264,
+          542
+        ],
+        [
+          264,
+          594
+        ],
+        [
+          264,
+          796
+        ],
+        [
+          264,
+          890
+        ],
+        [
+          264,
+          1023
+        ],
+        [
+          268,
+          496
+        ],
+        [
+          449,
+          404
+        ],
+        [
+          449,
+          426
+        ],
+        [
+          449,
+          447
+        ],
+        [
+          449,
+          469
+        ],
+        [
+          449,
+          485
+        ],
+        [
+          577,
+          25
+        ],
+        [
+          577,
+          38
+        ],
+        [
+          577,
+          46
+        ],
+        [
+          577,
+          78
+        ],
+        [
+          577,
+          87
+        ],
+        [
+          592,
+          317
+        ],
+        [
+          592,
+          429
+        ],
+        [
+          592,
+          474
+        ],
+        [
+          592,
+          677
+        ],
+        [
+          592,
+          757
+        ],
+        [
+          592,
+          826
+        ],
+        [
+          604,
+          410
+        ],
+        [
+          1092,
+          138
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsNoBasicHelp_Cached",
+      "callsites": [
+        [
+          640,
+          643
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsNoCitizenWarning",
+      "callsites": [
+        [
+          31,
+          228
+        ],
+        [
+          145,
+          228
+        ],
+        [
+          424,
+          225
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsNoRewardPopups_Cached",
+      "callsites": [
+        [
+          640,
+          642
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsNoTileRecommendations",
+      "callsites": [
+        [
+          39,
+          332
+        ],
+        [
+          39,
+          400
+        ],
+        [
+          39,
+          896
+        ],
+        [
+          39,
+          915
+        ],
+        [
+          153,
+          321
+        ],
+        [
+          153,
+          389
+        ],
+        [
+          153,
+          940
+        ],
+        [
+          153,
+          959
+        ],
+        [
+          275,
+          99
+        ],
+        [
+          275,
+          145
+        ],
+        [
+          445,
+          294
+        ],
+        [
+          445,
+          362
+        ],
+        [
+          445,
+          816
+        ],
+        [
+          445,
+          835
+        ],
+        [
+          617,
+          98
+        ],
+        [
+          617,
+          138
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "IsNoTileRecommendations_Cached",
+      "callsites": [
+        [
+          640,
+          644
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "ResetDefaultGameOptions",
+      "callsites": [
+        [
+          640,
+          160
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "ResetDefaultGraphicsOptions",
+      "callsites": [
+        [
+          640,
+          161
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "ResetTutorial",
+      "callsites": [
+        [
+          640,
+          278
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetAASamples_Cached",
+      "callsites": [
+        [
+          640,
+          186
+        ],
+        [
+          640,
+          1231
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetAutoUIAssets_Cached",
+      "callsites": [
+        [
+          640,
+          963
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetAutoUnitCycle_Cached",
+      "callsites": [
+        [
+          640,
+          1021
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetAutoWorkersDontRemoveFeatures_Cached",
+      "callsites": [
+        [
+          640,
+          820
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetAutoWorkersDontReplace_Cached",
+      "callsites": [
+        [
+          640,
+          813
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetBindMouseMode_Cached",
+      "callsites": [
+        [
+          640,
+          989
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetCivilianYields_Cached",
+      "callsites": [
+        [
+          640,
+          841
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetDragSpeed_Cached",
+      "callsites": [
+        [
+          640,
+          1585
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetEnableMapInertia_Cached",
+      "callsites": [
+        [
+          640,
+          1043
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetFOWLevel_Cached",
+      "callsites": [
+        [
+          640,
+          1155
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetFadeShadows_Cached",
+      "callsites": [
+        [
+          640,
+          1107
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetFullscreen_Cached",
+      "callsites": [
+        [
+          640,
+          187
+        ],
+        [
+          640,
+          1114
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetGPUTextureDecode_Cached",
+      "callsites": [
+        [
+          640,
+          1093
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetGridOn_Cached",
+      "callsites": [
+        [
+          275,
+          130
+        ],
+        [
+          275,
+          341
+        ],
+        [
+          617,
+          127
+        ],
+        [
+          617,
+          333
+        ],
+        [
+          640,
+          886
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetHDStrategicView_Cached",
+      "callsites": [
+        [
+          640,
+          1086
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetLANNickName_Cached",
+      "callsites": [
+        [
+          640,
+          1297
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetLeaderQuality_Cached",
+      "callsites": [
+        [
+          640,
+          1132
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetMPScoreList_Cached",
+      "callsites": [
+        [
+          640,
+          1036
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetMinimizeGrayTiles_Cached",
+      "callsites": [
+        [
+          640,
+          1100
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetMultiplayerAutoEndTurnEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          900
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetMultiplayerQuickCombatEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          942
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetMultiplayerQuickMovementEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          956
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetNoBasicHelp_Cached",
+      "callsites": [
+        [
+          640,
+          848
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetNoCitizenWarning_Cached",
+      "callsites": [
+        [
+          640,
+          806
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetNoRewardPopups_Cached",
+      "callsites": [
+        [
+          640,
+          827
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetNoTileRecommendations_Cached",
+      "callsites": [
+        [
+          275,
+          146
+        ],
+        [
+          275,
+          455
+        ],
+        [
+          617,
+          139
+        ],
+        [
+          617,
+          425
+        ],
+        [
+          640,
+          834
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetNumAutosavesKept_Cached",
+      "callsites": [
+        [
+          640,
+          870
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetOverlayLevel_Cached",
+      "callsites": [
+        [
+          640,
+          1139
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetPinchSpeed_Cached",
+      "callsites": [
+        [
+          640,
+          1601
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetPolicyInfo_Cached",
+      "callsites": [
+        [
+          238,
+          846
+        ],
+        [
+          542,
+          562
+        ],
+        [
+          640,
+          1013
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetQuickSelectionAdvanceEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          855
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetResolution_Cached",
+      "callsites": [
+        [
+          640,
+          184
+        ],
+        [
+          640,
+          1219
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetResourceOn_Cached",
+      "callsites": [
+        [
+          275,
+          142
+        ],
+        [
+          275,
+          414
+        ],
+        [
+          617,
+          135
+        ],
+        [
+          617,
+          384
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetScoreList_Cached",
+      "callsites": [
+        [
+          640,
+          1029
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetShadowLevel_Cached",
+      "callsites": [
+        [
+          640,
+          1147
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetShowTradeOn_Cached",
+      "callsites": [
+        [
+          275,
+          134
+        ],
+        [
+          275,
+          389
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetSinglePlayerAutoEndTurnEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          893
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetSinglePlayerQuickCombatEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          914
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetSinglePlayerQuickMovementEnabled_Cached",
+      "callsites": [
+        [
+          640,
+          928
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetSkipIntroVideo_Cached",
+      "callsites": [
+        [
+          640,
+          1050
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetSmallUIAssets_Cached",
+      "callsites": [
+        [
+          640,
+          981
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetStraightZoom_Cached",
+      "callsites": [
+        [
+          640,
+          878
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTerrainDetailLevel_Cached",
+      "callsites": [
+        [
+          640,
+          1163
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTerrainShadowQuality_Cached",
+      "callsites": [
+        [
+          640,
+          1179
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTerrainTessLevel_Cached",
+      "callsites": [
+        [
+          640,
+          1171
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTextureQuality_Cached",
+      "callsites": [
+        [
+          640,
+          1195
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTooltip1Seconds_Cached",
+      "callsites": [
+        [
+          640,
+          485
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifyEmailAddress_Cached",
+      "callsites": [
+        [
+          640,
+          1259
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifyEmail_Cached",
+      "callsites": [
+        [
+          640,
+          1251
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySmtpEmailAddress_Cached",
+      "callsites": [
+        [
+          640,
+          1266
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySmtpHost_Cached",
+      "callsites": [
+        [
+          640,
+          1273
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySmtpPassword_Cached",
+      "callsites": [
+        [
+          640,
+          1307
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySmtpPort_Cached",
+      "callsites": [
+        [
+          640,
+          1281
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySmtpTLS_Cached",
+      "callsites": [
+        [
+          640,
+          1324
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySmtpUsername_Cached",
+      "callsites": [
+        [
+          640,
+          1289
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnNotifySteamInvite_Cached",
+      "callsites": [
+        [
+          640,
+          1243
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTurnsBetweenAutosave_Cached",
+      "callsites": [
+        [
+          640,
+          862
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetTutorialLevel_Cached",
+      "callsites": [
+        [
+          640,
+          1074
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetVSync_Cached",
+      "callsites": [
+        [
+          640,
+          1125
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetWaterQuality_Cached",
+      "callsites": [
+        [
+          640,
+          1187
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetWindowResolution_Cached",
+      "callsites": [
+        [
+          640,
+          185
+        ],
+        [
+          640,
+          1206
+        ],
+        [
+          640,
+          1222
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SetYieldOn_Cached",
+      "callsites": [
+        [
+          275,
+          138
+        ],
+        [
+          275,
+          401
+        ],
+        [
+          617,
+          131
+        ],
+        [
+          617,
+          371
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SyncGameOptionsCache",
+      "callsites": [
+        [
+          640,
+          149
+        ],
+        [
+          640,
+          300
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SyncGraphicsOptionsCache",
+      "callsites": [
+        [
+          640,
+          150
+        ],
+        [
+          640,
+          301
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    },
+    {
+      "member": "SyncResolutionOptionsCache",
+      "callsites": [
+        [
+          640,
+          151
+        ],
+        [
+          640,
+          302
+        ]
+      ],
+      "disposition": "Outside the M2 closure; retain source-qualified scope, not an extra reached HUD provider"
+    }
+  ]
+}

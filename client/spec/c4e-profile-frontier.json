@@ -1,0 +1,1178 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "owner_profile": "Declared historical nine-mod M2 profile; not inferred from current Activated flags",
+  "current_registry": {
+    "sha256": "2c955b0c34cb65d3fe8c3f16091d935697d4c2df37eec05c6429cb323dd71d44",
+    "enabled": 9,
+    "activated": 0,
+    "frontier_rows": [
+      {
+        "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+        "Version": 151,
+        "Path": "Core Files/Overrides/CultureOverview.xml",
+        "md5": "23B05ACDA5EEE055EACDD2FC103757DF",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/Overrides/CultureOverview.xml",
+        "Import": 1
+      },
+      {
+        "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+        "Version": 151,
+        "Path": "Core Files/Overrides/EspionageOverview.xml",
+        "md5": "5965201A71E00881AB8639C5D6A79A04",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/Overrides/EspionageOverview.xml",
+        "Import": 1
+      },
+      {
+        "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+        "Version": 151,
+        "Path": "Core Files/Overrides/LeagueOverview.lua",
+        "md5": "7DF4AF6E9D5F16CD06D0CD576615869F",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/Overrides/LeagueOverview.lua",
+        "Import": 1
+      },
+      {
+        "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+        "Version": 151,
+        "Path": "Core Files/Overrides/Includes/TradeLogic.lua",
+        "md5": "5ADF9FC8A47C84B9A2D3A80A3B7002B1",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/Overrides/Includes/TradeLogic.lua",
+        "Import": 1
+      },
+      {
+        "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+        "Version": 17,
+        "Path": "Core Files/Overrides/CultureOverview.xml",
+        "md5": "4C4B2BE722402BEAEC13E8262DE8F54D",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/Overrides/CultureOverview.xml",
+        "Import": 1
+      },
+      {
+        "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+        "Version": 17,
+        "Path": "Core Files/Overrides/EspionageOverview.xml",
+        "md5": "40E602CD054FCEC15E0D9ECB716B6F13",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/Overrides/EspionageOverview.xml",
+        "Import": 1
+      },
+      {
+        "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+        "Version": 17,
+        "Path": "Core Files/Overrides/LeagueOverview.lua",
+        "md5": "6D5F67979B18C4C6B38CA4B305C30F4E",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/Overrides/LeagueOverview.lua",
+        "Import": 1
+      },
+      {
+        "ModID": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+        "Version": 1,
+        "Path": "LUA/TradeLogic.lua",
+        "md5": "0FB1B222735AD9E10ECF49A22882AF45",
+        "EvaluatedPath": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\LUA/TradeLogic.lua",
+        "Import": 1
+      }
+    ]
+  },
+  "requested_winners": [
+    {
+      "request": "EspionageOverview.xml",
+      "candidates": [
+        {
+          "source": "game/Assets/DLC/Expansion/UI/InGame/Popups/EspionageOverview.xml",
+          "sha256": "772d9948c756d9e28cf8dca1b95aac1ecc942a8fe1d11582f93935a6f37dd4a9",
+          "in_m2_closure": false
+        },
+        {
+          "source": "game/Assets/DLC/Expansion2/UI/InGame/Popups/EspionageOverview.xml",
+          "sha256": "fab88eac9625988dfe9656cdd7c3cbeeefaea67d02d0fecfc4dd1a20bef9f128",
+          "in_m2_closure": false
+        },
+        {
+          "source": "mods/(1) Community Patch/Core Files/Overrides/EspionageOverview.xml",
+          "sha256": "0e54b8b31caff7c8f648caae6e1bb1b494d42307c5e48d50439782c2600d262b",
+          "in_m2_closure": true
+        },
+        {
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+          "sha256": "22af2b7da66e735ebe98fe0f1d6f607d9d99992fc691ab89fe04108e25a0dee8",
+          "in_m2_closure": true
+        }
+      ],
+      "owner_winner": "UNKNOWN",
+      "rule": "C4-PROFILE-01/02",
+      "proposal": "MEASURE-C4E-SOURCES"
+    },
+    {
+      "request": "LeagueOverview.lua",
+      "candidates": [
+        {
+          "source": "game/Assets/DLC/Expansion2/UI/InGame/Popups/LeagueOverview.lua",
+          "sha256": "23da7038f104bb7499bbe9382c92e30149daf64ba9ebf867b275a970c1787199",
+          "in_m2_closure": false
+        },
+        {
+          "source": "mods/(1) Community Patch/Core Files/Overrides/LeagueOverview.lua",
+          "sha256": "4947a048adf0dfbf19a54fcc8d1da5ee8ff2b4579434aa0f124376632b4cee33",
+          "in_m2_closure": true
+        },
+        {
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+          "sha256": "d280fe83cf5d3e9ff027a1ee390432779fd2a9a84aa2db0e3842f8cc8450dc89",
+          "in_m2_closure": true
+        }
+      ],
+      "owner_winner": "UNKNOWN",
+      "rule": "C4-PROFILE-01/02",
+      "proposal": "MEASURE-C4E-SOURCES"
+    },
+    {
+      "request": "CultureOverview.xml",
+      "candidates": [
+        {
+          "source": "game/Assets/DLC/Expansion2/UI/InGame/Popups/CultureOverview.xml",
+          "sha256": "186d4b3461f8bb38573149f066c740936b2ac62a4b98716100ce78cd502ef6a2",
+          "in_m2_closure": false
+        },
+        {
+          "source": "mods/(1) Community Patch/Core Files/Overrides/CultureOverview.xml",
+          "sha256": "a85b083a80cbcd1aa87e425d525a39b1cda0e0fd517d22bed9343dc364e3d663",
+          "in_m2_closure": true
+        },
+        {
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.xml",
+          "sha256": "297c2e94fc58b3079edd9074f00aff6c66166ab1d84f3da303ca45d8405d829b",
+          "in_m2_closure": true
+        }
+      ],
+      "owner_winner": "UNKNOWN",
+      "rule": "C4-PROFILE-01/02",
+      "proposal": "MEASURE-C4E-SOURCES"
+    },
+    {
+      "request": "TradeLogic.lua",
+      "candidates": [
+        {
+          "source": "game/Assets/DLC/Expansion/UI/InGame/WorldView/TradeLogic.lua",
+          "sha256": "ba3026bbde3dc0e07b881e9d3f11b83b3248064bdc048c3506789f89610ebe8d",
+          "in_m2_closure": false
+        },
+        {
+          "source": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/TradeLogic.lua",
+          "sha256": "9da85b8a4ee3b71e2d2f007cd92ff6e0c43a5f455ced7da12573009bca48cf84",
+          "in_m2_closure": false
+        },
+        {
+          "source": "game/Assets/UI/InGame/WorldView/TradeLogic.lua",
+          "sha256": "944e9291c78405abf9c38fcb2cbd1af6039147e5b7fb1b32f387002e38782304",
+          "in_m2_closure": false
+        },
+        {
+          "source": "mods/(1) Community Patch/Core Files/Overrides/Includes/TradeLogic.lua",
+          "sha256": "16bd23b8cdbda8055e68a60aba2696f2f6ad9f283880482b9dcf6fc75961553c",
+          "in_m2_closure": true
+        },
+        {
+          "source": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+          "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28",
+          "in_m2_closure": true
+        }
+      ],
+      "owner_winner": "UNKNOWN",
+      "rule": "C4-PROFILE-03",
+      "proposal": "MEASURE-C4E-SOURCES"
+    },
+    {
+      "request": "TradeRouteHelpers.lua",
+      "candidates": [
+        {
+          "source": "game/Assets/DLC/Expansion2/UI/InGame/Popups/TradeRouteHelpers.lua",
+          "sha256": "ab741a40fbdb1413d5d31afa9cf37afd977777d030b2e6d852e93a91c866327f",
+          "in_m2_closure": false
+        },
+        {
+          "source": "mods/(1) Community Patch/Core Files/Overrides/Includes/TradeRouteHelpers.lua",
+          "sha256": "3d44ec461f7a1e06303b9663ddc4fb20ba26afefec9a233f4829e0aefd4bfd6a",
+          "in_m2_closure": true
+        },
+        {
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/TradeRouteHelpers.lua",
+          "sha256": "eb249d5b6e818258cc6156a926d384af4f75ab21035329aaa70f207067c0e228",
+          "in_m2_closure": true
+        }
+      ],
+      "owner_winner": "UNKNOWN",
+      "rule": "C4-PROFILE-03",
+      "proposal": "MEASURE-C4E-SOURCES"
+    }
+  ],
+  "other_collisions": [
+    {
+      "key": "cultureoverview.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/CultureOverview.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua"
+      ],
+      "hashes": [
+        "f118943a8aca01e8a878240bf2c81f2fc759ca74da57d1240109292ac09503b3",
+        "24cf1fc1ce3aab395413d4261d00247f294c5e7f4315ad2b45287c8686e482f8"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "cultureoverview.xml",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/CultureOverview.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.xml"
+      ],
+      "hashes": [
+        "a85b083a80cbcd1aa87e425d525a39b1cda0e0fd517d22bed9343dc364e3d663",
+        "297c2e94fc58b3079edd9074f00aff6c66166ab1d84f3da303ca45d8405d829b"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "declarewarpopup.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/DeclareWarPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DeclareWarPopup.lua"
+      ],
+      "hashes": [
+        "b4e9ac407bc8c82b5b62f709fe176a0fdeb35a77a2354149c603a28c05610b35",
+        "e11deb54064e31a68bf78c999735c0af276e85eb8df8b9c0ab80002d52c9eb22"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "declarewarpopup.xml",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/DeclareWarPopup.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/DeclareWarPopup.xml"
+      ],
+      "hashes": [
+        "7bfbacd295f9c4839ad4e5f469027cb2ea36588c64c9d04c2fb7e8bd4a411b92",
+        "01fe2b2651417025c29b3692b2a1bf78db725d6079a514d452237fd56f2a6d2a"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "demographics.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "hashes": [
+        "d8e0287257c738f4a6d4cc80a89c4603af77cf2dd2b476f943294ef5787d9cc0",
+        "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "diploglobalrelationships.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/DiploGlobalRelationships.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiploGlobalRelationships.lua"
+      ],
+      "hashes": [
+        "a920bbc95c80424d641c9d31be7c5e3f029201e4bcf3a35037488be174a68525",
+        "57e4c621ca1d8978b6c545f3671f7874e1b2941fa485e8288e4118ac21193008"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "discussiondialog.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua"
+      ],
+      "hashes": [
+        "dae14c1cf93b14672da63accbe9ec4644b371c7fdf7e75736f6f4c5f7ecf0bde",
+        "56179766d60d0bad08edbfa79e41cc1acf98db32edd04ced03608b963368bc54"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "economicgeneralinfo.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/EconomicGeneralInfo.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua"
+      ],
+      "hashes": [
+        "7cb54e3bd001ae399fef7a97b765b0880e3a37f2d80d6708282d599902077ba5",
+        "a8bda280791e8720e8b369fcc67b38a6885b56d0ba8cc86eef839ae8831bc3bc"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "espionageoverview.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/EspionageOverview.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.lua"
+      ],
+      "hashes": [
+        "70a096c81f239cf76b38dba049b79711655155017c20574165c5a2ee88f95643",
+        "9c16b8d809d3bb0439fc60990cb13d2d8dd2e160a4394bbd9de79112734336cc"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "espionageoverview.xml",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/EspionageOverview.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml"
+      ],
+      "hashes": [
+        "0e54b8b31caff7c8f648caae6e1bb1b494d42307c5e48d50439782c2600d262b",
+        "22af2b7da66e735ebe98fe0f1d6f607d9d99992fc691ab89fe04108e25a0dee8"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "gplist.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/GPList.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/GPList.lua"
+      ],
+      "hashes": [
+        "ff9528be9a6c13a6c68be09e3c4ad1a568970d2e61a03b3d9437dc4b8c2cee2d",
+        "352be1ead0b81ec05b490b6300b915f13741991e9e80fa8505c7f7af23e6845b"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "happinessinfo.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/HappinessInfo.lua"
+      ],
+      "hashes": [
+        "3c56839fa80e0894f70c845245754950f73fa1b424aafb3c587c2ba9800398f6",
+        "ffc2085c21fbd9c91b9aa5e2322b82a9ce2882154e25c3c0767d3a659b70e5a5"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "happinessinfo.xml",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/HappinessInfo.xml"
+      ],
+      "hashes": [
+        "89a7958e8a73bbd8aa199245356248bc6c009a6a7e31e66b6477b639da47307c",
+        "7f8c8f393db6df294514f4a2034ce406e122a115d9a8512f530d41ab2ad7d948"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "leagueoverview.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/LeagueOverview.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua"
+      ],
+      "hashes": [
+        "4947a048adf0dfbf19a54fcc8d1da5ee8ff2b4579434aa0f124376632b4cee33",
+        "d280fe83cf5d3e9ff027a1ee390432779fd2a9a84aa2db0e3842f8cc8450dc89"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "puppetcitypopup.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/PuppetCityPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua"
+      ],
+      "hashes": [
+        "32391bbe7aad403058b3b055ad563136f156e1ee74c01c890f463064ab12c99a",
+        "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "worldview.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "hashes": [
+        "6cb53b3e659c329dc3355955bd1d3b673baf6e955727bc7a1e521a636b988d92",
+        "50f79d0f54445499a531c541ae992ee614aedbfd209ef06f47c99e92209ae7f2"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "assignstartingplots.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/AssignStartingPlots.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/AssignStartingPlots.lua"
+      ],
+      "hashes": [
+        "0dcd9a484bff2c8c24cb51f96f77352bf0d225eefa324ca5aeb520d7952bf6ef",
+        "1dde66859d35a909ee30367a6990f67700482f19f6840fcf7ca5d4c4e5cbd4fa"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "mapgenerator.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/MapGenerator.lua",
+        "mods/Gedemon's YnAEMP v25/Override/MapGenerator.lua"
+      ],
+      "hashes": [
+        "7eadd3e7e78082386fe466957c695cb144245ce5108449b801f54679ef214bcf",
+        "9dd75253f66160fb92839e5f032a0d3696c381de62acfad994c2a30e95b34a3c"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "tradelogic.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TradeLogic.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "hashes": [
+        "16bd23b8cdbda8055e68a60aba2696f2f6ad9f283880482b9dcf6fc75961553c",
+        "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "traderoutehelpers.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Core Files/Overrides/Includes/TradeRouteHelpers.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/TradeRouteHelpers.lua"
+      ],
+      "hashes": [
+        "3d44ec461f7a1e06303b9663ddc4fb20ba26afefec9a233f4829e0aefd4bfd6a",
+        "eb249d5b6e818258cc6156a926d384af4f75ab21035329aaa70f207067c0e228"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "boreal.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Mapscripts/Boreal.lua",
+        "mods/(2) Vox Populi/Mapscripts/Boreal.lua"
+      ],
+      "hashes": [
+        "884c71cec6ce500cf2e027234378554663fbc0a17183ceebcc5e3554fba2c97c",
+        "3b1cb3a5ed1722d906e23442dc0f16444137b6d61fde4bf51aa23a6d5474c81e"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "highlands.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Mapscripts/Highlands.lua",
+        "mods/(2) Vox Populi/Mapscripts/Highlands.lua"
+      ],
+      "hashes": [
+        "14df62e6ae53806254944cba7961821b2dae504712193798d931a12dc6d754c7",
+        "f24d2a0cc8d3044e0f41381dc5ed31b80d96aae8145df7190372dd69f6a4c194"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "terra.lua",
+      "candidates": [
+        "mods/(1) Community Patch/Mapscripts/Terra.lua",
+        "mods/(2) Vox Populi/Mapscripts/Terra.lua"
+      ],
+      "hashes": [
+        "4803724ca9a6ee285f9b11c7a4066299645820fdcf44a349dfacae1bc94eb16a",
+        "99ec46bfb64388009e54d94ea31f7110fcef4e7fee0f337855d05c8f35f059e1"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    },
+    {
+      "key": "plotiterators.lua",
+      "candidates": [
+        "mods/(4a) Squads for VP/ThirdParty/PlotIterators.lua",
+        "mods/Gedemon's YnAEMP v25/LUA/Utils/PlotIterators.lua"
+      ],
+      "hashes": [
+        "599997881d1660c611d9a51e4f8e35469463ff8418851fde07337e52935eb753",
+        "264bf4513ec3cced16be2883ac6fc313db8cc0f97b259f4920b85209db8dbcba"
+      ],
+      "rule": "C4-SOURCES-02",
+      "native_winner": "UNKNOWN: MEASURE-C4A-SOURCES; supplied native query order is required"
+    }
+  ],
+  "missing_declared_imports": [
+    {
+      "path": "mods/(1) Community Patch/LUA/CityBannerManager.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/CityBannerManager.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/CityStateDiploPopup.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/CityView_small.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/CityView.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/CityView.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/DiploCorner.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/DiploCorner.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/DiploList.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/LeaderHeadRoot.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/LeaderHeadRoot.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/NotificationPanel.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/NotificationPanel.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/PlotHelpManager.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/ProductionPopup.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/ProductionPopup.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/TechPopup.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/TechPopup.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/TechPopup_small.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/TechTree.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/TechTree.xml",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/TopPanel.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/UnitPanel.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(1) Community Patch/LUA/Includes/CityStateStatusHelper.lua",
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityBannerManager.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityBannerManager.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityStateDiploPopup.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityStateDiploPopup.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityStateGreetingPopup.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityStateGreetingPopup.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/CityStateStatusHelper.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/DiploList.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/HappinessInfo.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/HappinessInfo.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/LeaderHeadRoot.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/LeaderHeadRoot.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/LoadScreen.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/LoadScreen.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/NotificationPanel.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/NotificationPanel.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/SocialPolicyPopup.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/SocialPolicyPopup.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/TopPanel.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/TopPanel.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/UnitFlagManager.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/UnitFlagManager.xml",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    },
+    {
+      "path": "mods/(2) Vox Populi/LUA/UnitPanel.lua",
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "status": "MISSING declared import",
+      "exists_at_c4c_review": false,
+      "rule": "C4-SOURCES-03",
+      "native_effect": "Skip if this is the actual evaluated path in the native import query; continue subsequent rows",
+      "native_evaluated_path": "UNKNOWN: descriptor path alone is not a captured ModFiles row"
+    }
+  ],
+  "addins": [
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New Lua/Destination.lua",
+      "source": "mods/(1) Community Patch/Core Files/New Lua/Destination.lua",
+      "sha256": "d1db0ba4838b81f39f56071c388c20e143626801c25a813779030c3763bc13a0",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New Lua/GlobalCityBombardRange.lua",
+      "source": "mods/(1) Community Patch/Core Files/New Lua/GlobalCityBombardRange.lua",
+      "sha256": "652c8d54918ef8e4916d832eb7cf7a4d0433dc93e6f769f22080a1be58b710b8",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/EventChoicePopup.lua",
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+      "sha256": "4c72154729dff7afe086fe8bc9e66c0b46a37b399c36f47990fd189c08d0e4bb",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/EventPopup.lua",
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "sha256": "9ee0cd45dfff8e82d0db684791e6eb88de0c0da0cd7227c6ac48642dd34b255f",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/EventChoicePopupCity.lua",
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+      "sha256": "32e7b63b6143f70edadd7d6e330ce34c69cbba14a2948d1996f476b5dfc42c01",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/CityEventPopup.lua",
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "sha256": "6707d032935fa5246114e477feeeb80faee3433830effa04ae2df7973f067790",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/EventOverview.xml",
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventOverview.xml",
+      "sha256": "413e9fe21768b7b3eb9efacda0b67bb41e605553def8f4d370c886290c59014e",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/EspionageChoicePopup.lua",
+      "source": "mods/(1) Community Patch/Core Files/New UI/EspionageChoicePopup.lua",
+      "sha256": "4eb3b51b52ac7138a96ce86dcf2a28a7ba1aee99694eef48521e5e7127d32e20",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "descriptor": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "entry": "Core Files/New UI/CameraView.xml",
+      "source": "mods/(1) Community Patch/Core Files/New UI/CameraView.xml",
+      "sha256": "c5b9e488c882a9c3a96590ef2edea28e65ed69fb8878be13d02b72ffcf83a119",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New Lua/CBP_IncaFunctions.lua",
+      "source": "mods/(2) Vox Populi/Core Files/New Lua/CBP_IncaFunctions.lua",
+      "sha256": "77153e804b24361e6d47d665b868a7112e111dcc93febb3ae9ef3e126d330c41",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New Lua/GlobalArchaeologistDigSites.lua",
+      "source": "mods/(2) Vox Populi/Core Files/New Lua/GlobalArchaeologistDigSites.lua",
+      "sha256": "e907ac0e47137cfe77ea89882f2fb702cf20130ee385b84adf51447bd49e914a",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New UI/CorporationsOverview.xml",
+      "source": "mods/(2) Vox Populi/Core Files/New UI/CorporationsOverview.xml",
+      "sha256": "3748e1f0e2f90745d27259f798c91976171b53e94a18d209a923e67f3128742a",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New UI/OverlayAntiquities.xml",
+      "source": "mods/(2) Vox Populi/Core Files/New UI/OverlayAntiquities.xml",
+      "sha256": "b4f0e206793f2e3cc3c114b980cf12dcfde1def628bd2e3ad8c6edbe60450692",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New UI/OverlayAntiquities_MiniMapOverlayHook.lua",
+      "source": "mods/(2) Vox Populi/Core Files/New UI/OverlayAntiquities_MiniMapOverlayHook.lua",
+      "sha256": "fcfa6eadb8922f1b367ca1d6aff6a946b114a54fd7ec7a9e46f3bf29bec3bd17",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New UI/RandomVCPopup.xml",
+      "source": "mods/(2) Vox Populi/Core Files/New UI/RandomVCPopup.xml",
+      "sha256": "0ed23984302cadf7118c983ce35d59c2c31aa710a12e06e3b3a43b11e0907de8",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "descriptor": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "entry": "Core Files/New UI/VassalageOverview.xml",
+      "source": "mods/(2) Vox Populi/Core Files/New UI/VassalageOverview.xml",
+      "sha256": "b72f85bf182078485b7be3f9117e8e8dfeb9398bc5038b407e5842c261428321",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+      "version": 1,
+      "descriptor": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+      "entry": "UI/Squads.xml",
+      "source": "mods/(4a) Squads for VP/UI/Squads.xml",
+      "sha256": "5667a4c8427b3a1bd7b10bbfef3296762ece3f80635ef5f37e6d52a34e47b572",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+      "version": 1,
+      "descriptor": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+      "entry": "ModpackMaker.lua",
+      "source": "mods/(5) Modpack Maker for VP/ModpackMaker.lua",
+      "sha256": "2db5cc393153ca6af9d6b9c9276f603906d5f032d22e894874f49d136bf3d337",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25,
+      "descriptor": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "entry": "LUA/YnaemInGame.lua",
+      "source": "mods/Gedemon's YnAEMP v25/LUA/YnaemInGame.lua",
+      "sha256": "0c754d9f358adfafbea0ff5370b1e91a5b243451f050be37e5cb8588cfbf850b",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25,
+      "descriptor": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "entry": "LUA/ShareData.lua",
+      "source": "mods/Gedemon's YnAEMP v25/LUA/ShareData.lua",
+      "sha256": "054e8b2dce660a3b3f2f68aefff5e09e128765448c09e2a5d0a713f2a98ec2a4",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+      "version": 22,
+      "descriptor": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+      "entry": "Lua/InfoAddictInit.lua",
+      "source": "mods/InfoAddict (v 22)/Lua/InfoAddictInit.lua",
+      "sha256": "1d59f0e2578aa6b3cd61e9eefe129971d99cca2c18408e6425d28d2389861576",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    },
+    {
+      "mod_id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "version": 39,
+      "descriptor": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+      "entry": "IGE_Loader.lua",
+      "source": "mods/Ingame Editor (v 39)/IGE_Loader.lua",
+      "sha256": "7b4d65c11f9ebefc282c2dbcf6c29c5529f391ff97ade3a3c1c7416390a7a105",
+      "rule": "C4-LOAD-03/04/05; C4-EXPORTS-02",
+      "selected_evaluated_path": "UNKNOWN until ordered active session query is supplied"
+    }
+  ],
+  "addin_count": 22,
+  "vpui_loader": {
+    "kind": "engine-requested support context",
+    "requester": "ToolTips via InitLuaFramework",
+    "physical_companions": [],
+    "native_log": "repo-main/host/work/pipeline/CL0/game-session/Lua.log:42-44,79-81",
+    "outcome": "missing Lua diagnostic followed by created context; not proof of complete framework",
+    "rule": "C4-PROFILE-04/05/06/07"
+  }
+}
