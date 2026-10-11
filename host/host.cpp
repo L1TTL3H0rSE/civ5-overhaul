@@ -39,6 +39,10 @@ static bool readOnlyScalar(lua_State* L, const std::string& expression, int& val
 // ---- run state and result.json -------------------------------------------------------------------------------
 static const char* const kStages[] = { "init", "create", "load", "validate", "command", "turn", "snapshot", "teardown" };
 static const char* const kInputs[] = { "dll", "db", "text", "save", "map", "actions", "mods" };
+struct QueuedIntroduction {
+    int from, to;
+    std::string message, provenance;
+};
 
 static struct Run {
     std::map<std::string, std::string> args;            // --key value
@@ -59,12 +63,16 @@ static struct Run {
     std::vector<int> observePlayers;
     int diplomacyFrom, diplomacyTo, diplomacyState, diplomacyTarget;
     bool diplomacyResponding;
+    bool diplomacyIntroduction, insideNativeUpdate;
+    unsigned nativeUpdateSerial, introductionUpdate;
+    std::vector<QueuedIntroduction> introductions;
     std::string diplomacyMessage, diplomacyReply, diplomacyRawMessage, diplomacyTextProvenance, tradeItems, tradeResult;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), commandSequence(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
-        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyState(-1), diplomacyTarget(-1), diplomacyResponding(false), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
+        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyState(-1), diplomacyTarget(-1), diplomacyResponding(false),
+        diplomacyIntroduction(false), insideNativeUpdate(false), nativeUpdateSerial(0), introductionUpdate(0), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
 
@@ -1190,6 +1198,29 @@ struct Engine : EngineStubs {
         R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : ""); fflush(stdout);
 #ifdef CIV5_HOST_X64
+        if (message && g.insideNativeUpdate && g.diplomacyIntroduction && !g.diplomacyResponding
+            && g.introductionUpdate == g.nativeUpdateSerial && g.diplomacyTo == active()
+            && state == DIPLO_UI_STATE_DEFAULT_ROOT && animation == LEADERHEAD_ANIM_INTRO && data == -1
+            && player >= 0 && player < MAX_MAJOR_CIVS && player != g.diplomacyFrom) {
+            bool duplicate = false;
+            for (size_t i = 0; i < g.introductions.size(); ++i) if (g.introductions[i].from == player) duplicate = true;
+            if (duplicate || g.introductions.size() >= MAX_MAJOR_CIVS - 1) {
+                engineUnsupported("CL6.duplicate_or_excess_introduction"); return;
+            }
+            typedef const char* (*TextProvenance)(const char*);
+            TextProvenance provenance=(TextProvenance)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5TextProvenance");
+            QueuedIntroduction next; next.from = player; next.to = active(); next.message = message;
+            next.provenance = provenance ? provenance(message) : "null";
+            g.introductions.push_back(next);
+            // Publish this queued modal at the frame boundary, after native sequential-player handoff.
+            ui.diploActive = false;
+            FILE* log = fopen((std::string(g.arg("out"))+"\\simultaneous_diplomacy.jsonl").c_str(),"a");
+            if (!log) { fail("cannot journal simultaneous introductions"); return; }
+            int wrote = fprintf(log,"{\"native_update\":%u,\"head\":%d,\"queued\":%d,\"count\":%u}\n",
+                g.nativeUpdateSerial,g.diplomacyFrom,player,(unsigned)g.introductions.size());
+            if (fclose(log) || wrote < 0) { fail("simultaneous introduction journal failed"); return; }
+            ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
+        }
         if(message && (g.diplomacyFrom==-1 || (g.diplomacyResponding && player==g.diplomacyFrom))) {
             typedef const char* (*TextProvenance)(const char*);
             TextProvenance provenance=(TextProvenance)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5TextProvenance");
@@ -1197,6 +1228,8 @@ struct Engine : EngineStubs {
         }
         if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state == DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER || (state==DIPLO_UI_STATE_DEFAULT_ROOT && animation==LEADERHEAD_ANIM_INTRO) || state==DIPLO_UI_STATE_DISCUSS_COOP_WAR) && (state==DIPLO_UI_STATE_DISCUSS_COOP_WAR ? data>=0 && data<MAX_MAJOR_CIVS && data!=player && data!=active() : data==-1) && g.diplomacyFrom == -1 && message) {
             g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyTarget=data; g.diplomacyMessage = message;
+            g.diplomacyIntroduction = state == DIPLO_UI_STATE_DEFAULT_ROOT && animation == LEADERHEAD_ANIM_INTRO;
+            g.introductionUpdate = g.nativeUpdateSerial;
             if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER) {
                 std::string items;
                 if (!scratchCall("local rows={}; deal:ResetIterator(); assert(deal:GetNumItems()>0); for i=1,deal:GetNumItems() do local t,d,f,a,b,c,flag,p=deal:GetNextItem(); rows[#rows+1]=string.format('{\"type\":%d,\"duration\":%d,\"final_turn\":%d,\"data1\":%d,\"data2\":%d,\"data3\":%d,\"flag\":%s,\"from\":%d}',t,d,f,a,b,c,tostring(flag),p); end; return '['..table.concat(rows,',')..']'",&items)) return;
@@ -1226,7 +1259,10 @@ struct Engine : EngineStubs {
         greetingPlayer = player; ui.diploActive = true;
     }
     void update(ICvGame1* game) {
+        ++g.nativeUpdateSerial; g.insideNativeUpdate = true;
         game->Update();
+        g.insideNativeUpdate = false;
+        if (!g.introductions.empty()) ui.diploActive = true;
         if (greetingPlayer < 0 || !g.errMsg.empty()) return;
         // Send() sets m_bRequestActive AFTER its callback: complete only when the frame has returned.
         // LeaderHeadRoot.OnReturn -> RequestLeaveLeader; no deal, policy or response is selected.

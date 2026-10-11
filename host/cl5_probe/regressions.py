@@ -1,4 +1,4 @@
-"""Run the unchanged R12 integration matrix with two independently gated x64 processes."""
+"""Run the unchanged R12 integration matrix with explicitly bounded native slots."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
@@ -20,13 +20,14 @@ def main():
     parser.add_argument('--tasks',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--bundle',type=Path,required=True)
+    parser.add_argument('--workers',type=int,choices=(1,2),default=2)
     args=parser.parse_args(); out=args.out.resolve()
     require((ROOT/'host/work/r12').resolve() in out.parents and not out.exists(),'new private R12 integration output required')
     out.mkdir(parents=True); tasks=read(args.tasks)
     require(len({t['name'] for t in tasks})==len(tasks),'duplicate regression names')
     bundle=args.bundle.resolve()
     binaries=[info(bundle/name) for name in ('civ5host64.exe','civ5core64.dll','CvGameCore_Expansion2.dll','r1_lua.dll')]
-    report=dict(status='RUNNING',tasks_source=info(args.tasks),binaries=binaries,jobs=2,results=[])
+    report=dict(status='RUNNING',tasks_source=info(args.tasks),binaries=binaries,jobs=args.workers,results=[])
     write(out/'summary.json',report)
     def execute(task):
         argv=list(task['argv']); name=task['name']
@@ -49,7 +50,7 @@ def main():
         write(out/(name+'-receipt.json'),result)
         print(name,result['status'],round(result['seconds'],1),result['error'],flush=True)
         return result
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures=[pool.submit(execute,t) for t in tasks]
         for future in futures:
             report['results'].append(future.result()); write(out/'summary.json',report)

@@ -141,6 +141,38 @@ CIV5CORE_API const char* civ5core_end_turn_interactive(civ5core_handle handle, u
  * decision. Runtime clocks are separate and are not persistence equality fields. */
 CIV5CORE_API const char* civ5core_ui_state(civ5core_handle handle);
 CIV5CORE_API const char* civ5core_turn_timer(civ5core_handle handle);
+/* CL6 opt-in loaded-session PreGame reads. Install on the attached idle root.
+ * Existing PreGame table identity/unrelated fields are retained. Option misses
+ * return zero Lua results; missing base interfaces are errors. JSON is copied
+ * native state in slot/provider order, not a reconstructed client lobby.
+ */
+CIV5CORE_API int civ5core_lua_install_pregame(civ5core_handle handle, lua_State* root);
+CIV5CORE_API const char* civ5core_pregame(civ5core_handle handle);
+/* Provider-index order, skipping NULL infos without renumbering their IDs.
+ * Push adds one dense 1-based array; native index/ID are explicit row fields.
+ */
+CIV5CORE_API const char* civ5core_unit_combat_infos(civ5core_handle handle);
+CIV5CORE_API int civ5core_lua_push_unit_combat_infos(civ5core_handle handle, lua_State* state);
+/* Actual loaded ArtDefine rows with SQL rowid provenance. Native renderer
+ * registry indices/order are unavailable in the open DLL, explicitly null;
+ * this diagnostic MUST NOT be installed as ArtInfo/framework completion.
+ */
+CIV5CORE_API const char* civ5core_art_data(civ5core_handle handle);
+/* Exact supplied engine mod registry, including versions/names/input order.
+ * It is not the nine-mod UI activation/VFS registry: entry points and include
+ * winners are null until that session provider exists (CL6-03).
+ */
+CIV5CORE_API const char* civ5core_mod_registry(civ5core_handle handle);
+/* CL6 opt-in HUD state: city-screen native blocking/timer semaphore and a
+ * separate popup semaphore. Install after CL4 UI, before contexts/input.
+ * Existing CL4 set_input remains a raw adapter snapshot; do not mix its city/
+ * popup flags with these transitions. City result: 1 accepted (also unchanged),
+ * 2 native-blocked, 0 error. Unblocked calls always queue ui.updateCityScreen;
+ * transitions additionally queue CL6.CityScreenChanged. No rendering is implied.
+ */
+CIV5CORE_API int civ5core_lua_install_hud_ui(civ5core_handle handle, lua_State* root);
+CIV5CORE_API int civ5core_ui_set_city_screen(civ5core_handle handle, int up);
+CIV5CORE_API const char* civ5core_hud_ui(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

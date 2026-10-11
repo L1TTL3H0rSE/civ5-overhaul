@@ -199,11 +199,13 @@ bool corePendingDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err
     pending.erase(pending.size() - 1);
     pending += ",\"legal\":" + coreLegalCommands(ctx, engine, core->sequence + 1) + "}";
     core->pendingDiplomacy = true;
+    const int speaker = g.diplomacyFrom;
     try { coreTurnControl->progress(coreTurnControl->user, pending.c_str()); }
     catch (...) { core->pendingDiplomacy = false; throw; }
     core->pendingDiplomacy = false;
     if (core->failed) { error = "pending diplomacy response failed; close the core"; return false; }
     if (g.diplomacyFrom >= 0) {
+        if (g.diplomacyIntroduction && g.diplomacyFrom != speaker) return corePendingDiplomacy(ctx, engine, error);
         error = "unsupported: pending diplomacy callback returned without an accepted player response";
         return false;
     }

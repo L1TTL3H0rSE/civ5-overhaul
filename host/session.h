@@ -143,7 +143,16 @@ static bool applyDiplomacyChoice(ICvGameContext1* ctx, Engine& engine, const Dip
     row+="}\n";
     bool wrote=fwrite(row.data(),1,row.size(),log)==row.size(); int closed=fclose(log);
     if (!wrote || closed) { err="diplomacy acknowledgment write failed"; return false; }
+    if (!g.introductions.empty()) {
+        // Native Send stores only the last speaker; complete its active request after the whole copied cohort.
+        const QueuedIntroduction next = g.introductions.front(); g.introductions.erase(g.introductions.begin());
+        g.diplomacyFrom = next.from; g.diplomacyTo = next.to; g.diplomacyState = DIPLO_UI_STATE_DEFAULT_ROOT;
+        g.diplomacyTarget = -1; g.diplomacyMessage = g.diplomacyRawMessage = next.message;
+        g.diplomacyTextProvenance = next.provenance; g.diplomacyReply.clear();
+        return true;
+    }
     ICvPlayer1* human=CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)player); human->ActiveDiplomacyRequestComplete(); human->Destroy();
+    g.diplomacyIntroduction = false;
     g.diplomacyFrom=-1; g.diplomacyTo=-1; g.diplomacyState=-1; g.diplomacyMessage.clear(); engine.ui.diploActive=false;
     return true;
 }
@@ -169,7 +178,7 @@ static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& 
         if (!parseDiplomacyChoice(version, actionLine, sessionTurn, answer, reason) || !checkTradeChoice(engine,answer,reason)) { disposition = "rejected"; continue; }
         if(!applyDiplomacyChoice(ctx, engine, answer, sessionTurn, err)) return false;
         if(g.diplomacyFrom<0) return true;
-        disposition="ok"; reason.clear();
+        disposition=g.diplomacyFrom != answer.from ? "pending" : "ok"; reason.clear();
     }
 }
 

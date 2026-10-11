@@ -1,3 +1,35 @@
+# CL6 HUD providers
+
+The additive C ABI and Lua names are specified in the
+[CL6 core contract](core/README.md#cl6), with measured results in
+[cl6-hud-providers.json](../stand/evidence/cl6-hud-providers.json).
+Existing command tuples, sequence/refusal rules and synchronous callers retain
+their contracts. The private `host/out/cl6` bundle must remain separate from
+the immutable C4h/CL5 deployment.
+
+PreGame supplies actual loaded ICvPreGame1 reads and explicit optional-interface
+availability. Found zero options and missing options have distinct Lua arity.
+Combat rows preserve native provider index/order. ArtDefine diagnostics are not
+native ArtInfo indices; their missing provider is CL6-02. Engine registry data
+contains the caller's three save mods; all-nine UI activation/include order is
+CL6-03, not reconstructed from SQL or filenames. Unsupported localization forms
+remain CL6-01; the real date path now supports integer `number #`.
+
+Opt-in HUD UI owns city-screen transitions and its separate popup counter.
+Blocked city requests return 2 without state/event changes; unblocked requests
+return 1 and queue refresh, with a transition event only when the flag changes.
+Both transition and popup paths use the native end-turn timer semaphore.
+CL4 raw input semantics, delayed-death selection filtering, ordered callback
+delivery and CL5 notification commands remain in place.
+
+Same-update native introductions are copied into a bounded FIFO and answered
+one at a time through existing `diplomacy_choice` requests. Legal descriptions
+refer only to its head. Stdio sends the next `pending` reply after an accepted
+answer promotes a new speaker; the interactive caller submits then resumes.
+The native active request is completed after the cohort, and no native Update
+runs between its decisions. Other simultaneous diplomacy states are unsupported.
+Full measured scope and the unchanged turn/AI guards are documented in CL6.
+
 # CL5 interactive human-command boundary
 
 The CL5 additions use the existing request envelope:

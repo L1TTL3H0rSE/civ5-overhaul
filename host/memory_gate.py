@@ -9,6 +9,9 @@ import time
 _log_lock = threading.Lock()
 
 def disk_wait(name, log):
+    if os.environ.get('CIV5_CL6_ROOT'):
+        from host import disk_gate
+        return disk_gate.wait(name, log)
     log = Path(log)
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',

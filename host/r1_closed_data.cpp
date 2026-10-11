@@ -178,7 +178,7 @@ static std::string argumentText(const Localization::ParameterArgument& arg, cons
         return plurality == 1 ? transform.substr(9, split - 9) : transform.substr(split + 8, last - split - 8);
     }
     if (arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform == "textkey")) return arg.m_str->toUTF8();
-    if (arg.m_type == Localization::ParameterArgument::ARGTYPE_INT && (transform.empty() || transform == "number")) {
+    if (arg.m_type == Localization::ParameterArgument::ARGTYPE_INT && (transform.empty() || transform == "number" || transform == "number #")) {
         char number[48]; sprintf(number, "%d", arg.m_value.i);
         std::string value(number);
         if (transform == "number") for (int i = (int)value.size() - 3; i > (value[0] == '-' ? 1 : 0); i -= 3) value.insert(i, ",");
