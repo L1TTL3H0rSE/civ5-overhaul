@@ -1,0 +1,975 @@
+{
+  "schema": 1,
+  "family": "C4-CALLBACKS",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-CALLBACKS.notification-height-closed",
+      "rules": [
+        "C4-CALLBACKS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:124,354,1740-1746,1834,1844-1849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "NotificationPanel.OnChatToggle",
+        "screen_height": 1060,
+        "OuterStack_offset_y": 80,
+        "diplo_buttons_height": 56,
+        "chat_panel_height": 220,
+        "chat_open": false
+      },
+      "expected": {
+        "civ_panel_offset_y": 56,
+        "max_total_stack_height": 924,
+        "global_provider_added": false
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.notification-height-open",
+      "rules": [
+        "C4-CALLBACKS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:124,354,1740-1746,1834,1844-1849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "NotificationPanel.OnChatToggle",
+        "screen_height": 1060,
+        "OuterStack_offset_y": 80,
+        "diplo_buttons_height": 56,
+        "chat_panel_height": 220,
+        "chat_open": true
+      },
+      "expected": {
+        "civ_panel_offset_y": 276,
+        "max_total_stack_height": 704,
+        "global_provider_added": false
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.notification-height-short",
+      "rules": [
+        "C4-CALLBACKS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:124,354,1740-1746,1834,1844-1849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "NotificationPanel.OnChatToggle",
+        "screen_height": 600,
+        "OuterStack_offset_y": 70,
+        "diplo_buttons_height": 42,
+        "chat_panel_height": 180,
+        "chat_open": true
+      },
+      "expected": {
+        "civ_panel_offset_y": 222,
+        "max_total_stack_height": 308,
+        "global_provider_added": false
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.notification-height-zero-chat",
+      "rules": [
+        "C4-CALLBACKS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:124,354,1740-1746,1834,1844-1849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "NotificationPanel.OnChatToggle",
+        "screen_height": 800,
+        "OuterStack_offset_y": 20,
+        "diplo_buttons_height": 28,
+        "chat_panel_height": 0,
+        "chat_open": true
+      },
+      "expected": {
+        "civ_panel_offset_y": 28,
+        "max_total_stack_height": 752,
+        "global_provider_added": false
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.notification-height-negative-result",
+      "rules": [
+        "C4-CALLBACKS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:124,354,1740-1746,1834,1844-1849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "NotificationPanel.OnChatToggle",
+        "screen_height": 200,
+        "OuterStack_offset_y": 80,
+        "diplo_buttons_height": 60,
+        "chat_panel_height": 180,
+        "chat_open": true
+      },
+      "expected": {
+        "civ_panel_offset_y": 240,
+        "max_total_stack_height": -120,
+        "global_provider_added": false
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.legend-none-0",
+      "rules": [
+        "C4-CALLBACKS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 0
+      },
+      "expected": {
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-none-1",
+      "rules": [
+        "C4-CALLBACKS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 1
+      },
+      "expected": {
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-none-8",
+      "rules": [
+        "C4-CALLBACKS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 8
+      },
+      "expected": {
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-fixed-4",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 4
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "Name": "TXT_KEY_CIVILIAN_UNIT",
+              "Color": {
+                "R": 0.20999999344348907,
+                "G": 0.3199999928474426,
+                "B": 0.7900000214576721
+              }
+            },
+            {
+              "Name": "TXT_KEY_MILITARY_UNIT",
+              "Color": {
+                "R": 0.699999988079071,
+                "G": 0.0,
+                "B": 0.0
+              }
+            }
+          ]
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-fixed-5",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 5
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "Name": "TXT_KEY_DOMAIN_LAND",
+              "Color": {
+                "R": 0.17000000178813934,
+                "G": 0.6800000071525574,
+                "B": 0.07999999821186066
+              }
+            },
+            {
+              "Name": "TXT_KEY_DOMAIN_SEA",
+              "Color": {
+                "R": 0.0,
+                "G": 0.10000000149011612,
+                "B": 0.800000011920929
+              }
+            },
+            {
+              "Name": "TXT_KEY_DOMAIN_AIR",
+              "Color": {
+                "R": 1.0,
+                "G": 1.0,
+                "B": 0.0
+              }
+            },
+            {
+              "Name": "TXT_KEY_DOMAIN_IMMOBILE",
+              "Color": {
+                "R": 0.800000011920929,
+                "G": 0.800000011920929,
+                "B": 0.800000011920929
+              }
+            }
+          ]
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-fixed-7",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 7
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "Name": "TXT_KEY_RESOURCES_SECTION_0",
+              "Color": {
+                "R": 0.0,
+                "G": 1.0,
+                "B": 0.0
+              }
+            },
+            {
+              "Name": "TXT_KEY_RESOURCES_SECTION_1",
+              "Color": {
+                "R": 0.0,
+                "G": 0.0,
+                "B": 1.0
+              }
+            },
+            {
+              "Name": "TXT_KEY_RESOURCES_SECTION_2",
+              "Color": {
+                "R": 1.0,
+                "G": 1.0,
+                "B": 0.0
+              }
+            }
+          ]
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-fixed-9",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 9
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "Name": "TXT_KEY_SV_OVERLAY_PASSABLE_TERRAIN",
+              "Color": {
+                "R": 0.17000000178813934,
+                "G": 0.6800000071525574,
+                "B": 0.07999999821186066
+              }
+            },
+            {
+              "Name": "TXT_KEY_PEDIA_IMPASSABLE",
+              "Color": {
+                "R": 0.10000000149011612,
+                "G": 0.10000000149011612,
+                "B": 0.10000000149011612
+              }
+            }
+          ]
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-combat-empty",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 6,
+        "valid_core_info_provider": true,
+        "num_unit_combat_class_infos": 0,
+        "unit_combat_class_infos": [],
+        "all_unlisted_indices_null": true
+      },
+      "expected": {
+        "returns": [
+          []
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-combat-first",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 6,
+        "valid_core_info_provider": true,
+        "num_unit_combat_class_infos": 1,
+        "unit_combat_class_infos": [
+          {
+            "index": 0,
+            "present": true,
+            "description": "CLASS_A"
+          }
+        ],
+        "all_unlisted_indices_null": true
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "Name": "CLASS_A",
+              "Color": {
+                "R": 1.0,
+                "G": 1.0,
+                "B": 0.20000001788139343
+              }
+            }
+          ]
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.legend-combat-skip-and-wrap",
+      "rules": [
+        "C4-CALLBACKS-03",
+        "C4-CALLBACKS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OVERLAY-LEGEND",
+        "UI-C4E-OVERLAY-LEGEND; c4e-overlay-legend.json"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GetOverlayLegend()",
+        "native_overlay_mode": 6,
+        "valid_core_info_provider": true,
+        "num_unit_combat_class_infos": 21,
+        "unit_combat_class_infos": [
+          {
+            "index": 0,
+            "present": false
+          },
+          {
+            "index": 1,
+            "present": true,
+            "description": "CLASS_B"
+          },
+          {
+            "index": 20,
+            "present": true,
+            "description": "CLASS_U"
+          }
+        ],
+        "all_unlisted_indices_null": true
+      },
+      "expected": {
+        "returns": [
+          [
+            {
+              "Name": "CLASS_B",
+              "Color": {
+                "R": 1.0,
+                "G": 0.0,
+                "B": 0.20000001788139343
+              }
+            },
+            {
+              "Name": "CLASS_U",
+              "Color": {
+                "R": 1.0,
+                "G": 1.0,
+                "B": 0.20000001788139343
+              }
+            }
+          ]
+        ],
+        "localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.grid-world-no-map",
+      "rules": [
+        "C4-CALLBACKS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-GRID-WORLD"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GridToWorld(x,y)",
+        "args": [
+          0,
+          0
+        ],
+        "native_map_provider_present": false,
+        "supplied_world_conversion": null
+      },
+      "expected": {
+        "returns": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "world_basis_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.grid-world-origin",
+      "rules": [
+        "C4-CALLBACKS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-GRID-WORLD"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GridToWorld(x,y)",
+        "args": [
+          0,
+          0
+        ],
+        "native_map_provider_present": true,
+        "supplied_world_conversion": [
+          0,
+          0,
+          3.5,
+          1
+        ]
+      },
+      "expected": {
+        "returns": [
+          0,
+          0,
+          3.5,
+          1
+        ],
+        "world_basis_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.grid-world-nonzero",
+      "rules": [
+        "C4-CALLBACKS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-GRID-WORLD"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "GridToWorld(x,y)",
+        "args": [
+          12,
+          7
+        ],
+        "native_map_provider_present": true,
+        "supplied_world_conversion": [
+          125,
+          -50,
+          7,
+          1
+        ]
+      },
+      "expected": {
+        "returns": [
+          125,
+          -50,
+          7,
+          1
+        ],
+        "world_basis_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.minimap-legend-normal",
+      "rules": [
+        "C4-CALLBACKS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua:249-291"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "PopulateLegend",
+        "strategic_view": false,
+        "info": [
+          {
+            "Name": "TXT_KEY_RESOURCES_SECTION_0",
+            "Color": {
+              "R": 0.0,
+              "G": 1.0,
+              "B": 0.0
+            }
+          },
+          {
+            "Name": "TXT_KEY_RESOURCES_SECTION_1",
+            "Color": {
+              "R": 0.0,
+              "G": 0.0,
+              "B": 1.0
+            }
+          },
+          {
+            "Name": "TXT_KEY_RESOURCES_SECTION_2",
+            "Color": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 0.0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "legend_frame_visible": false,
+        "new_row_count": 0
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.minimap-legend-strategic-empty",
+      "rules": [
+        "C4-CALLBACKS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua:249-291"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "PopulateLegend",
+        "strategic_view": true,
+        "info": null
+      },
+      "expected": {
+        "legend_frame_visible": false,
+        "new_row_count": 0
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.minimap-legend-strategic-legend",
+      "rules": [
+        "C4-CALLBACKS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua:249-291"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "execute": "PopulateLegend",
+        "strategic_view": true,
+        "info": [
+          {
+            "Name": "TXT_KEY_RESOURCES_SECTION_0",
+            "Color": {
+              "R": 0.0,
+              "G": 1.0,
+              "B": 0.0
+            }
+          },
+          {
+            "Name": "TXT_KEY_RESOURCES_SECTION_1",
+            "Color": {
+              "R": 0.0,
+              "G": 0.0,
+              "B": 1.0
+            }
+          },
+          {
+            "Name": "TXT_KEY_RESOURCES_SECTION_2",
+            "Color": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 0.0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "legend_frame_visible": true,
+        "new_row_count": 3
+      }
+    },
+    {
+      "id": "C4-CALLBACKS.active-player-add-nil-empty",
+      "rules": [
+        "C4-CALLBACKS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-EVENT-ADD; mods/(1) Community Patch/Core Files/Overrides/NaturalWonderPopup.lua:140"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NaturalWonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Events.GameplaySetActivePlayer.Add(nil)",
+        "explicit_args": [
+          null
+        ],
+        "local_dense_subscribers": []
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "local_subscribers": [],
+        "count": 0,
+        "invocations": [],
+        "function_argument_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.active-player-add-nil-one",
+      "rules": [
+        "C4-CALLBACKS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-EVENT-ADD; mods/(1) Community Patch/Core Files/Overrides/NaturalWonderPopup.lua:140"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NaturalWonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Events.GameplaySetActivePlayer.Add(nil)",
+        "explicit_args": [
+          null
+        ],
+        "local_dense_subscribers": [
+          "cb-a"
+        ]
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "local_subscribers": [
+          "cb-a"
+        ],
+        "count": 1,
+        "invocations": [],
+        "function_argument_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CALLBACKS.active-player-add-nil-duplicates",
+      "rules": [
+        "C4-CALLBACKS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-EVENT-ADD; mods/(1) Community Patch/Core Files/Overrides/NaturalWonderPopup.lua:140"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NaturalWonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "Events.GameplaySetActivePlayer.Add(nil)",
+        "explicit_args": [
+          null
+        ],
+        "local_dense_subscribers": [
+          "cb-a",
+          "cb-a"
+        ]
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "local_subscribers": [
+          "cb-a",
+          "cb-a"
+        ],
+        "count": 2,
+        "invocations": [],
+        "function_argument_error": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

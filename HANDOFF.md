@@ -18,6 +18,18 @@ admin. Contracts: [c6e-contract](client/spec/c6e-contract.md); ordered
 `7087bfa`; the third delivery hash is in the C6e pipeline status.
 
 
+
+**C4e — ANALYST, third M2 contract pass under 14a, `codex/C4e`, 11 October.**
+[Contract](client/spec/c4e-contract.md) and [ordered C4f handoff](client/spec/c4f-handoff.md)
+cover all 149 C4d cold/T129 frontier rows with bounded rules or explicit UNKNOWN proposals.
+Eight new families add 75 rules (9 UNKNOWN) and 253 vectors: default 1332,
+3d 303 and sv 435 plus all self-tests pass; original vectors are unchanged.
+PointerUp=583 closes the early addin statement; typed control/animation methods,
+SQL PreReqTech resolution, VPUI support-context creation and callback causes are
+contracted. Source winners, session/R12/C6 inputs and A6 owner pixels retain named
+gates. C4d's 65/125 context result is inherited, not rerun. C4f receives client/spec
+only; no game, engine, client or core was launched. See [limits/provenance](client/spec/c4e-provenance.md).
+
 **C6d — DONE for bounded IMPLEMENTER deliverables under 14a, `codex/C6d`, 11 October.**
 The CL3 T129 strategic frame now draws 73 qualified visible terrain plots,
 9 features, 20 relief sprites and 12 inherited resource icons at the

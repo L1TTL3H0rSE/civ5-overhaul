@@ -20,3 +20,10 @@
 The constant table above names the exported spellings checked in the binary;
 the vector set is the authoritative spelling check. Non-menu input APIs are
 not resolved merely by their presence in C0's catalog.
+
+
+## C4e addendum
+
+C4-CONTROL-16 contracts Button:RegisterCallback with an explicit nil slot and a function: Lua numeric conversion selects slot zero, registration is silent. This closes CommonBehaviors without adding Mouse.eLclick. Other malformed inputs remain outside the rule. C4-EXPORTS extends message constants without changing callback-slot indices.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

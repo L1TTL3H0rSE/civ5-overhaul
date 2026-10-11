@@ -28,3 +28,10 @@ owner's first frame already had that state. CORPUS aliases/hashes are in
 C4-PROVIDERS-05–07 restates the selection/deal wrappers with an explicit pre/post-load boundary: query the real current provider, use core push bridges, preserve one-result nil routes, and do not turn missing bridges or Loaded=false into a fake null deal. C4-PROVIDERS-01–04 adds GetActivatedMods and the two separate PreGame seed reads. Phase values and bridge lifetime remain CL4/measurement dependencies.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-SESSION-03/10 retain a real WaitingForRemotePlayers producer; C4-SESSION-11 reads the real stored mouse-over pair. C4-CALLBACKS-06/07 export GridToWorld before capture, with four-result shape and C6-owned loaded conversion. Missing bridges are not valid zero/no-map states.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

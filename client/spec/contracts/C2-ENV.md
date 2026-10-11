@@ -119,3 +119,10 @@ environment surface; it does not require a new provider family.
 C4-ENV-01/02 narrows rules 06/10 for in-game contexts shallow-copied from one cached GameCore environment: MapModData and nested guard tables share identity until explicit rebinding. A local global-name rebind is separate from shared table mutation. FrontEnd, cross-load reset, LuaTypes, _G, userdata and GC remain under the original measurement boundary; CL4 still owns framework/root attachment.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-EXPORTS supplies PointerUp/Down/Update, YieldDisplayTypes and native InfoCornerID before Lua capture. Resources/GP remain source extensions. C4-CONTROL-09 retains the Civ5 vector-color branch; C4-CALLBACKS requires GetOverlayLegend and GridToWorld before local capture.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

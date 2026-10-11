@@ -36,3 +36,10 @@ remain valid for an explicitly selected Expansion1 fixture.
 C4-GLYPHS-01 resolves a loaded nonempty font style table missing an exact requested name: select index zero. Inline icons use the dedicated glyph path in C4-GLYPHS-02, not a lookup of the surrounding named style in FontIcons. State precedence and GPU compositing are not resolved by this fallback.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4e addendum
+
+C4-CONTROL-07/08/13 provide typed API color setters rather than XML byte-color parsing. C4-CONTROL-17 reads the receiver BranchAlpha without multiplying ancestors or drawable alpha. C4-ANIMATION specifies when AlphaAnim updates that value; blending/gamma remain unmeasured.
+
+The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.

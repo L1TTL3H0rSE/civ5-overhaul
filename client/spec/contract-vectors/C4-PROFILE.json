@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "family": "C4-PROFILE",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-PROFILE.EspionageOverview.xml-a-then-b",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "a/EspionageOverview.xml",
+            "exists": true
+          },
+          {
+            "path": "b/EspionageOverview.xml",
+            "exists": true
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "b/EspionageOverview.xml",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.EspionageOverview.xml-b-then-a",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "b/EspionageOverview.xml",
+            "exists": true
+          },
+          {
+            "path": "a/EspionageOverview.xml",
+            "exists": true
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "a/EspionageOverview.xml",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.EspionageOverview.xml-later-missing",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "a/EspionageOverview.xml",
+            "exists": true
+          },
+          {
+            "path": "b/EspionageOverview.xml",
+            "exists": false
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "a/EspionageOverview.xml",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.LeagueOverview.lua-a-then-b",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "a/LeagueOverview.lua",
+            "exists": true
+          },
+          {
+            "path": "b/LeagueOverview.lua",
+            "exists": true
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "b/LeagueOverview.lua",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.LeagueOverview.lua-b-then-a",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "b/LeagueOverview.lua",
+            "exists": true
+          },
+          {
+            "path": "a/LeagueOverview.lua",
+            "exists": true
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "a/LeagueOverview.lua",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.LeagueOverview.lua-later-missing",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "a/LeagueOverview.lua",
+            "exists": true
+          },
+          {
+            "path": "b/LeagueOverview.lua",
+            "exists": false
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "a/LeagueOverview.lua",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.CultureOverview.xml-a-then-b",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "a/CultureOverview.xml",
+            "exists": true
+          },
+          {
+            "path": "b/CultureOverview.xml",
+            "exists": true
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "b/CultureOverview.xml",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.CultureOverview.xml-b-then-a",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "b/CultureOverview.xml",
+            "exists": true
+          },
+          {
+            "path": "a/CultureOverview.xml",
+            "exists": true
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "a/CultureOverview.xml",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.CultureOverview.xml-later-missing",
+      "rules": [
+        "C4-PROFILE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4C-IMPORT-ORDER; C4-SOURCES-01–03"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "query_sequence_is_stipulated": true,
+        "native_evaluated_rows": [
+          {
+            "path": "a/CultureOverview.xml",
+            "exists": true
+          },
+          {
+            "path": "b/CultureOverview.xml",
+            "exists": false
+          }
+        ],
+        "all_rows_activated_and_imported": true
+      },
+      "expected": {
+        "import_mount_winner": "a/CultureOverview.xml",
+        "owner_winner_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.include-first",
+      "rules": [
+        "C4-PROFILE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua:6; game/Assets/UI/InGame/Popups/DiploCurrentDeals.lua:5; mods/(2) Vox Populi/Core Files/Overrides/ChooseInternationalTradeRoutePopup.lua:10; mods/(2) Vox Populi/Core Files/Overrides/TradeRouteOverview.lua:9"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "captured_include_list": [
+          "mount-a/TradeLogic.lua",
+          "mount-b/TradeLogic.lua"
+        ],
+        "pattern": "TradeLogic",
+        "all": false,
+        "successful_chunks": true
+      },
+      "expected": {
+        "executed_paths": [
+          "mount-a/TradeLogic.lua"
+        ],
+        "returned_matches": [
+          "mount-a/TradeLogic.lua"
+        ],
+        "owner_winner_asserted": false
+      }
+    },
+    {
+      "id": "C4-PROFILE.include-reverse",
+      "rules": [
+        "C4-PROFILE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua:6; game/Assets/UI/InGame/Popups/DiploCurrentDeals.lua:5; mods/(2) Vox Populi/Core Files/Overrides/ChooseInternationalTradeRoutePopup.lua:10; mods/(2) Vox Populi/Core Files/Overrides/TradeRouteOverview.lua:9"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "captured_include_list": [
+          "mount-b/TradeLogic.lua",
+          "mount-a/TradeLogic.lua"
+        ],
+        "pattern": "TradeLogic",
+        "all": false,
+        "successful_chunks": true
+      },
+      "expected": {
+        "executed_paths": [
+          "mount-b/TradeLogic.lua"
+        ],
+        "returned_matches": [
+          "mount-b/TradeLogic.lua"
+        ],
+        "owner_winner_asserted": false
+      }
+    },
+    {
+      "id": "C4-PROFILE.include-all",
+      "rules": [
+        "C4-PROFILE-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua:6; game/Assets/UI/InGame/Popups/DiploCurrentDeals.lua:5; mods/(2) Vox Populi/Core Files/Overrides/ChooseInternationalTradeRoutePopup.lua:10; mods/(2) Vox Populi/Core Files/Overrides/TradeRouteOverview.lua:9"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "captured_include_list": [
+          "mount-a/TradeLogic.lua",
+          "mount-b/TradeLogic.lua"
+        ],
+        "pattern": "TradeLogic",
+        "all": true,
+        "successful_chunks": true
+      },
+      "expected": {
+        "executed_paths": [
+          "mount-a/TradeLogic.lua",
+          "mount-b/TradeLogic.lua"
+        ],
+        "returned_matches": [
+          "mount-a/TradeLogic.lua",
+          "mount-b/TradeLogic.lua"
+        ],
+        "owner_winner_asserted": false
+      }
+    },
+    {
+      "id": "C4-PROFILE.vpui-first-framework",
+      "rules": [
+        "C4-PROFILE-04",
+        "C4-PROFILE-05",
+        "C4-PROFILE-06",
+        "C4-PROFILE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp:183-196,203-213,253-272",
+        "repo-main/host/work/pipeline/CL0/game-session/Lua.log:42-44,79-81; installed Lua/XML name scan in c4e-profile-frontier.json",
+        "UI-C4E-VPUI-CONTEXT",
+        "C4-LOAD-03–08; mods/(1) Community Patch/Core Files/Overrides/InGame.lua:1325-1349; c4e-profile-frontier.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "ToolTips:LoadNewContext(VPUI_loader)",
+        "context_allocation_succeeds": true,
+        "companions_absent": true,
+        "core_registration_listener_attached": true
+      },
+      "expected": {
+        "context_created": true,
+        "environment_available": true,
+        "missing_lua_diagnostic_retained": true,
+        "addin_enumeration_used": false,
+        "source_file_fabricated": false,
+        "complete_framework_success_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.vpui-second-framework",
+      "rules": [
+        "C4-PROFILE-04",
+        "C4-PROFILE-05",
+        "C4-PROFILE-06",
+        "C4-PROFILE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp:183-196,203-213,253-272",
+        "repo-main/host/work/pipeline/CL0/game-session/Lua.log:42-44,79-81; installed Lua/XML name scan in c4e-profile-frontier.json",
+        "UI-C4E-VPUI-CONTEXT",
+        "C4-LOAD-03–08; mods/(1) Community Patch/Core Files/Overrides/InGame.lua:1325-1349; c4e-profile-frontier.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "ToolTips:LoadNewContext(VPUI_loader)",
+        "context_allocation_succeeds": true,
+        "companions_absent": true,
+        "core_registration_listener_attached": true
+      },
+      "expected": {
+        "context_created": true,
+        "environment_available": true,
+        "missing_lua_diagnostic_retained": true,
+        "addin_enumeration_used": false,
+        "source_file_fabricated": false,
+        "complete_framework_success_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-PROFILE.vpui-qualified-support-request",
+      "rules": [
+        "C4-PROFILE-04",
+        "C4-PROFILE-05",
+        "C4-PROFILE-06",
+        "C4-PROFILE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp:183-196,203-213,253-272",
+        "repo-main/host/work/pipeline/CL0/game-session/Lua.log:42-44,79-81; installed Lua/XML name scan in c4e-profile-frontier.json",
+        "UI-C4E-VPUI-CONTEXT",
+        "C4-LOAD-03–08; mods/(1) Community Patch/Core Files/Overrides/InGame.lua:1325-1349; c4e-profile-frontier.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "ToolTips:LoadNewContext(VPUI_loader)",
+        "context_allocation_succeeds": true,
+        "companions_absent": true,
+        "core_registration_listener_attached": true
+      },
+      "expected": {
+        "context_created": true,
+        "environment_available": true,
+        "missing_lua_diagnostic_retained": true,
+        "addin_enumeration_used": false,
+        "source_file_fabricated": false,
+        "complete_framework_success_asserted": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

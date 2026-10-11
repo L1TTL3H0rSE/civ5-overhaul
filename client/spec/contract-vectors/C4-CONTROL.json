@@ -1,0 +1,2432 @@
+{
+  "schema": 1,
+  "family": "C4-CONTROL",
+  "profile": "C4e M2-P2 stipulated inputs; ANALYST; schema/arithmetic expectations, not native execution or owner pixel acceptance",
+  "vectors": [
+    {
+      "id": "C4-CONTROL.reparent-different-parent",
+      "rules": [
+        "C4-CONTROL-01",
+        "C4-CONTROL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-REPARENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "m:ChangeParent(target)",
+        "old_children": [
+          "a",
+          "m",
+          "b"
+        ],
+        "target_children": [
+          "c"
+        ],
+        "same_parent": false,
+        "old_context": "A",
+        "target_context": "B",
+        "subtree": [
+          "m",
+          "leaf"
+        ],
+        "offset": [
+          3,
+          7
+        ],
+        "size": [
+          20,
+          30
+        ]
+      },
+      "expected": {
+        "old_children": [
+          "a",
+          "b"
+        ],
+        "target_children": [
+          "c",
+          "m"
+        ],
+        "root_context": "B",
+        "leaf_context": "A",
+        "control_identities_preserved": true,
+        "offset": [
+          3,
+          7
+        ],
+        "size": [
+          20,
+          30
+        ],
+        "returns": [],
+        "callbacks": 0,
+        "reanchor_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.reparent-same-parent",
+      "rules": [
+        "C4-CONTROL-01",
+        "C4-CONTROL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-REPARENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "m:ChangeParent(target)",
+        "old_children": [
+          "a",
+          "m",
+          "b"
+        ],
+        "target_children": [
+          "a",
+          "m",
+          "b"
+        ],
+        "same_parent": true,
+        "old_context": "B",
+        "target_context": "B",
+        "subtree": [
+          "m",
+          "leaf"
+        ],
+        "offset": [
+          3,
+          7
+        ],
+        "size": [
+          20,
+          30
+        ]
+      },
+      "expected": {
+        "old_children": [
+          "a",
+          "b",
+          "m"
+        ],
+        "target_children": [
+          "a",
+          "b",
+          "m"
+        ],
+        "root_context": "B",
+        "leaf_context": "B",
+        "control_identities_preserved": true,
+        "offset": [
+          3,
+          7
+        ],
+        "size": [
+          20,
+          30
+        ],
+        "returns": [],
+        "callbacks": 0,
+        "reanchor_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.reparent-detached",
+      "rules": [
+        "C4-CONTROL-01",
+        "C4-CONTROL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-REPARENT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "m:ChangeParent(target)",
+        "old_children": [],
+        "target_children": [],
+        "same_parent": false,
+        "old_context": "A",
+        "target_context": "B",
+        "subtree": [
+          "m",
+          "leaf"
+        ],
+        "offset": [
+          3,
+          7
+        ],
+        "size": [
+          20,
+          30
+        ]
+      },
+      "expected": {
+        "old_children": [],
+        "target_children": [
+          "m"
+        ],
+        "root_context": "B",
+        "leaf_context": "A",
+        "control_identities_preserved": true,
+        "offset": [
+          3,
+          7
+        ],
+        "size": [
+          20,
+          30
+        ],
+        "returns": [],
+        "callbacks": 0,
+        "reanchor_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.grid-initial",
+      "rules": [
+        "C4-CONTROL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PULLDOWN"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "pull:GetGrid()",
+        "phase": "initial",
+        "embedded_grid": "grid-7",
+        "entry": "entry-9"
+      },
+      "expected": {
+        "returns": [
+          "handle-to:grid-7"
+        ],
+        "allocations": 0,
+        "grid_identity": "grid-7",
+        "lua_rawequal_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.grid-after-clear",
+      "rules": [
+        "C4-CONTROL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PULLDOWN"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "pull:GetGrid()",
+        "phase": "after-clear",
+        "embedded_grid": "grid-7",
+        "entry": "entry-9"
+      },
+      "expected": {
+        "returns": [
+          "handle-to:grid-7"
+        ],
+        "allocations": 0,
+        "grid_identity": "grid-7",
+        "lua_rawequal_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.grid-after-new-entry",
+      "rules": [
+        "C4-CONTROL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-PULLDOWN"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "pull:GetGrid()",
+        "phase": "after-new-entry",
+        "embedded_grid": "grid-7",
+        "entry": "entry-9"
+      },
+      "expected": {
+        "returns": [
+          "handle-to:grid-7"
+        ],
+        "allocations": 0,
+        "grid_identity": "grid-7",
+        "lua_rawequal_asserted": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.offset-y-0",
+      "rules": [
+        "C4-CONTROL-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OFFSET"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "control:GetOffsetY()",
+        "stored_offset_y": 0,
+        "anchor": "T",
+        "absolute_y": 90
+      },
+      "expected": {
+        "returns": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.offset-y--12",
+      "rules": [
+        "C4-CONTROL-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OFFSET"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "control:GetOffsetY()",
+        "stored_offset_y": -12,
+        "anchor": "B",
+        "absolute_y": 900
+      },
+      "expected": {
+        "returns": [
+          -12
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.offset-y-18",
+      "rules": [
+        "C4-CONTROL-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-OFFSET"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "control:GetOffsetY()",
+        "stored_offset_y": 18,
+        "anchor": "C",
+        "absolute_y": 555
+      },
+      "expected": {
+        "returns": [
+          18
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.stack-wrap-0",
+      "rules": [
+        "C4-CONTROL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-STACK"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Stack",
+        "call": "self:SetWrapWidth(width)",
+        "width": 0,
+        "previous_size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "wrap_width": 0,
+        "size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "calculate_calls": 0,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.stack-wrap-400",
+      "rules": [
+        "C4-CONTROL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-STACK"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Stack",
+        "call": "self:SetWrapWidth(width)",
+        "width": 400,
+        "previous_size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "wrap_width": 400,
+        "size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "calculate_calls": 0,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.stack-wrap-867",
+      "rules": [
+        "C4-CONTROL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-STACK"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Stack",
+        "call": "self:SetWrapWidth(width)",
+        "width": 867,
+        "previous_size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "wrap_width": 867,
+        "size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "calculate_calls": 0,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.stack-wrap-1440",
+      "rules": [
+        "C4-CONTROL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-STACK"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Stack",
+        "call": "self:SetWrapWidth(width)",
+        "width": 1440,
+        "previous_size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "wrap_width": 1440,
+        "size": [
+          120,
+          50
+        ],
+        "child_positions": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ]
+        ],
+        "calculate_calls": 0,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.text-wrap-0",
+      "rules": [
+        "C4-CONTROL-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-TEXT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Label",
+        "call": "self:SetWrapWidth(width)",
+        "width": 0,
+        "truncate_width": 77
+      },
+      "expected": {
+        "wrap_width": 0,
+        "truncate_disabled": true,
+        "text_rebuilds": 1,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.text-wrap-120",
+      "rules": [
+        "C4-CONTROL-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-TEXT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Label",
+        "call": "self:SetWrapWidth(width)",
+        "width": 120,
+        "truncate_width": 77
+      },
+      "expected": {
+        "wrap_width": 120,
+        "truncate_disabled": true,
+        "text_rebuilds": 1,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.text-wrap-32767",
+      "rules": [
+        "C4-CONTROL-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-WRAP-TEXT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Label",
+        "call": "self:SetWrapWidth(width)",
+        "width": 32767,
+        "truncate_width": 77
+      },
+      "expected": {
+        "wrap_width": 32767,
+        "truncate_disabled": true,
+        "text_rebuilds": 1,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.image-color-0",
+      "rules": [
+        "C4-CONTROL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "call": "self:SetColor(vector)",
+        "vector": {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "w": 1
+        },
+        "branch_alpha": 0.75
+      },
+      "expected": {
+        "drawable_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "branch_alpha": 0.75,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.image-color-1",
+      "rules": [
+        "C4-CONTROL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "call": "self:SetColor(vector)",
+        "vector": {
+          "x": 0.25,
+          "y": 0.5,
+          "z": 0.75,
+          "w": 0
+        },
+        "branch_alpha": 0.75
+      },
+      "expected": {
+        "drawable_rgba": [
+          0.25,
+          0.5,
+          0.75,
+          0
+        ],
+        "branch_alpha": 0.75,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.image-color-2",
+      "rules": [
+        "C4-CONTROL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "call": "self:SetColor(vector)",
+        "vector": {
+          "x": -0.5,
+          "y": 1.5,
+          "z": 2,
+          "w": 0.5
+        },
+        "branch_alpha": 0.75
+      },
+      "expected": {
+        "drawable_rgba": [
+          -0.5,
+          1.5,
+          2,
+          0.5
+        ],
+        "branch_alpha": 0.75,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.colorbox-color-0",
+      "rules": [
+        "C4-CONTROL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColor(vector)",
+        "vector": {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "w": 1
+        },
+        "branch_alpha": 0.75
+      },
+      "expected": {
+        "drawable_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "branch_alpha": 0.75,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.colorbox-color-1",
+      "rules": [
+        "C4-CONTROL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColor(vector)",
+        "vector": {
+          "x": 0.25,
+          "y": 0.5,
+          "z": 0.75,
+          "w": 0
+        },
+        "branch_alpha": 0.75
+      },
+      "expected": {
+        "drawable_rgba": [
+          0.25,
+          0.5,
+          0.75,
+          0
+        ],
+        "branch_alpha": 0.75,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.colorbox-color-2",
+      "rules": [
+        "C4-CONTROL-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColor(vector)",
+        "vector": {
+          "x": -0.5,
+          "y": 1.5,
+          "z": 2,
+          "w": 0.5
+        },
+        "branch_alpha": 0.75
+      },
+      "expected": {
+        "drawable_rgba": [
+          -0.5,
+          1.5,
+          2,
+          0.5
+        ],
+        "branch_alpha": 0.75,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.text-palette-0",
+      "rules": [
+        "C4-CONTROL-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-TEXT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Label",
+        "call": "self:SetColor(vector,index)",
+        "vector": {
+          "x": 0.25,
+          "y": 0.5,
+          "z": 0.75,
+          "w": 0
+        },
+        "index": 0,
+        "previous_palette": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "palette": [
+          [
+            0.25,
+            0.5,
+            0.75,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "text_rebuilds": 1,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.text-palette-1",
+      "rules": [
+        "C4-CONTROL-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-TEXT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Label",
+        "call": "self:SetColor(vector,index)",
+        "vector": {
+          "x": 0.25,
+          "y": 0.5,
+          "z": 0.75,
+          "w": 0
+        },
+        "index": 1,
+        "previous_palette": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "palette": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0.25,
+            0.5,
+            0.75,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "text_rebuilds": 1,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.text-palette-3",
+      "rules": [
+        "C4-CONTROL-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-TEXT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Label",
+        "call": "self:SetColor(vector,index)",
+        "vector": {
+          "x": 0.25,
+          "y": 0.5,
+          "z": 0.75,
+          "w": 0
+        },
+        "index": 3,
+        "previous_palette": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "palette": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0.25,
+            0.5,
+            0.75,
+            0
+          ]
+        ],
+        "text_rebuilds": 1,
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-window-top-panel",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "source_extent": [
+          45,
+          45
+        ],
+        "source_origin": [
+          90,
+          135
+        ],
+        "texture_logical_size": [
+          512,
+          512
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "operations": [
+          {
+            "call": "SetTextureSizeVal",
+            "args": [
+              45,
+              45
+            ]
+          },
+          {
+            "call": "NormalizeTexture",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "normalized_extent": [
+          0.087890625,
+          0.087890625
+        ],
+        "normalized_origin": [
+          0.17578125,
+          0.263671875
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "returns": [
+          [],
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-window-rectangular",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "source_extent": [
+          32,
+          16
+        ],
+        "source_origin": [
+          64,
+          8
+        ],
+        "texture_logical_size": [
+          256,
+          128
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "operations": [
+          {
+            "call": "SetTextureSizeVal",
+            "args": [
+              32,
+              16
+            ]
+          },
+          {
+            "call": "NormalizeTexture",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "normalized_extent": [
+          0.125,
+          0.125
+        ],
+        "normalized_origin": [
+          0.25,
+          0.0625
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "returns": [
+          [],
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-window-zero-window",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "source_extent": [
+          0,
+          0
+        ],
+        "source_origin": [
+          8,
+          8
+        ],
+        "texture_logical_size": [
+          64,
+          64
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "operations": [
+          {
+            "call": "SetTextureSizeVal",
+            "args": [
+              0,
+              0
+            ]
+          },
+          {
+            "call": "NormalizeTexture",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "normalized_extent": [
+          0.0,
+          0.0
+        ],
+        "normalized_origin": [
+          0.125,
+          0.125
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "returns": [
+          [],
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-window-oversized",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Image",
+        "source_extent": [
+          128,
+          64
+        ],
+        "source_origin": [
+          0,
+          0
+        ],
+        "texture_logical_size": [
+          64,
+          32
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "operations": [
+          {
+            "call": "SetTextureSizeVal",
+            "args": [
+              128,
+              64
+            ]
+          },
+          {
+            "call": "NormalizeTexture",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "normalized_extent": [
+          2.0,
+          2.0
+        ],
+        "normalized_origin": [
+          0.0,
+          0.0
+        ],
+        "destination_size": [
+          48,
+          48
+        ],
+        "returns": [
+          [],
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-size-only-changed",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:SetTextureSizeVal(w,h)",
+        "source_extent_input": [
+          45,
+          45
+        ],
+        "destination_size": [
+          60,
+          70
+        ],
+        "normalized_extent": [
+          0.5,
+          0.25
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          45,
+          45
+        ],
+        "destination_size": [
+          60,
+          70
+        ],
+        "normalized_extent": [
+          0.5,
+          0.25
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-size-only-empty",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:SetTextureSizeVal(w,h)",
+        "source_extent_input": [
+          0,
+          0
+        ],
+        "destination_size": [
+          60,
+          70
+        ],
+        "normalized_extent": [
+          0.5,
+          0.25
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          0,
+          0
+        ],
+        "destination_size": [
+          60,
+          70
+        ],
+        "normalized_extent": [
+          0.5,
+          0.25
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-size-only-fraction",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:SetTextureSizeVal(w,h)",
+        "source_extent_input": [
+          8.5,
+          4.25
+        ],
+        "destination_size": [
+          60,
+          70
+        ],
+        "normalized_extent": [
+          0.5,
+          0.25
+        ]
+      },
+      "expected": {
+        "source_extent": [
+          8.5,
+          4.25
+        ],
+        "destination_size": [
+          60,
+          70
+        ],
+        "normalized_extent": [
+          0.5,
+          0.25
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.normalize-unbound",
+      "rules": [
+        "C4-CONTROL-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-UV"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:NormalizeTexture()",
+        "texture_bound": false,
+        "normalized_extent": [
+          0.25,
+          0.75
+        ],
+        "normalized_origin": [
+          0.5,
+          0.5
+        ]
+      },
+      "expected": {
+        "normalized_extent": [
+          0.25,
+          0.75
+        ],
+        "normalized_origin": [
+          0.5,
+          0.5
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-resize-found",
+      "rules": [
+        "C4-CONTROL-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-RESIZE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:SetTextureAndResize(name)",
+        "lookup_found": true,
+        "resource_logical_size": [
+          256,
+          128
+        ],
+        "previous_control_size": [
+          60,
+          70
+        ],
+        "previous_source_extent": [
+          30,
+          35
+        ],
+        "source_origin": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "source_origin": [
+          0,
+          0
+        ],
+        "control_size": [
+          256,
+          128
+        ],
+        "source_extent": [
+          256,
+          128
+        ],
+        "normalized_extent": [
+          1,
+          1
+        ],
+        "normalized_origin": [
+          0.0,
+          0.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-resize-preserve-origin",
+      "rules": [
+        "C4-CONTROL-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-RESIZE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:SetTextureAndResize(name)",
+        "lookup_found": true,
+        "resource_logical_size": [
+          64,
+          32
+        ],
+        "previous_control_size": [
+          60,
+          70
+        ],
+        "previous_source_extent": [
+          30,
+          35
+        ],
+        "source_origin": [
+          8,
+          4
+        ]
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "source_origin": [
+          8,
+          4
+        ],
+        "control_size": [
+          64,
+          32
+        ],
+        "source_extent": [
+          64,
+          32
+        ],
+        "normalized_extent": [
+          1,
+          1
+        ],
+        "normalized_origin": [
+          0.125,
+          0.125
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.texture-resize-missing",
+      "rules": [
+        "C4-CONTROL-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-IMAGE-RESIZE"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "call": "self:SetTextureAndResize(name)",
+        "lookup_found": false,
+        "resource_logical_size": null,
+        "previous_control_size": [
+          60,
+          70
+        ],
+        "previous_source_extent": [
+          30,
+          35
+        ],
+        "source_origin": [
+          8,
+          4
+        ]
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "source_origin": [
+          8,
+          4
+        ],
+        "control_size": [
+          60,
+          70
+        ],
+        "source_extent": [
+          30,
+          35
+        ],
+        "previous_binding_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.box-color-values-0",
+      "rules": [
+        "C4-CONTROL-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-BOX"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColorVal(r,g,b,a)",
+        "args": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.box-color-values-1",
+      "rules": [
+        "C4-CONTROL-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-BOX"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColorVal(r,g,b,a)",
+        "args": [
+          0.25,
+          0.5,
+          0.75,
+          0
+        ]
+      },
+      "expected": {
+        "rgba": [
+          0.25,
+          0.5,
+          0.75,
+          0
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.box-color-values-2",
+      "rules": [
+        "C4-CONTROL-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-BOX"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColorVal(r,g,b,a)",
+        "args": [
+          -0.5,
+          1.5,
+          2,
+          0.5
+        ]
+      },
+      "expected": {
+        "rgba": [
+          -0.5,
+          1.5,
+          2,
+          0.5
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.box-channel-0",
+      "rules": [
+        "C4-CONTROL-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-BOX"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColorChannel(i,v)",
+        "index": 0,
+        "value": 0.5,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "rgba": [
+          0.5,
+          1,
+          1,
+          1
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.box-channel-1",
+      "rules": [
+        "C4-CONTROL-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-BOX"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColorChannel(i,v)",
+        "index": 1,
+        "value": 0.5,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "rgba": [
+          1,
+          0.5,
+          1,
+          1
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.box-channel-3",
+      "rules": [
+        "C4-CONTROL-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-COLOR-BOX"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ColorBox",
+        "call": "self:SetColorChannel(i,v)",
+        "index": 3,
+        "value": 0.5,
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.scroll-ids-all",
+      "rules": [
+        "C4-CONTROL-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-SCROLL-IDS; mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml:678-681,1418-1420"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ScrollPanel",
+        "declared_chrome_ids": [
+          "ScrollBar",
+          "UpButton",
+          "DownButton"
+        ],
+        "ordinary_content_ids": [
+          "Content"
+        ],
+        "operation": "export context Controls"
+      },
+      "expected": {
+        "exported_chrome_ids": [
+          "ScrollBar",
+          "UpButton",
+          "DownButton"
+        ],
+        "exported_content_ids": [
+          "Content"
+        ],
+        "chrome_cloned": false,
+        "chrome_added_to_content_list": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.scroll-ids-bar-only",
+      "rules": [
+        "C4-CONTROL-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-SCROLL-IDS; mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml:678-681,1418-1420"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ScrollPanel",
+        "declared_chrome_ids": [
+          "ScrollBar"
+        ],
+        "ordinary_content_ids": [
+          "Content"
+        ],
+        "operation": "export context Controls"
+      },
+      "expected": {
+        "exported_chrome_ids": [
+          "ScrollBar"
+        ],
+        "exported_content_ids": [
+          "Content"
+        ],
+        "chrome_cloned": false,
+        "chrome_added_to_content_list": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.scroll-ids-left",
+      "rules": [
+        "C4-CONTROL-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-SCROLL-IDS; mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml:678-681,1418-1420"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "ScrollPanel",
+        "declared_chrome_ids": [
+          "LeftScrollBar",
+          "LeftUpButton",
+          "LeftDownButton"
+        ],
+        "ordinary_content_ids": [
+          "Content"
+        ],
+        "operation": "export context Controls"
+      },
+      "expected": {
+        "exported_chrome_ids": [
+          "LeftScrollBar",
+          "LeftUpButton",
+          "LeftDownButton"
+        ],
+        "exported_content_ids": [
+          "Content"
+        ],
+        "chrome_cloned": false,
+        "chrome_added_to_content_list": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.button-slot-nil",
+      "rules": [
+        "C4-CONTROL-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BUTTON-CALLBACK; game/Assets/UI/CommonBehaviors.lua:78"
+      ],
+      "assets": [
+        "game/Assets/UI/CommonBehaviors.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Button",
+        "call": "self:RegisterCallback(slot,fn)",
+        "explicit_args": [
+          null,
+          "function:cb"
+        ],
+        "previous_callback": "old"
+      },
+      "expected": {
+        "slot": 0,
+        "callback": "cb",
+        "returns": [],
+        "callback_calls": 0,
+        "Mouse_eLclick_alias_added": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.button-slot-left",
+      "rules": [
+        "C4-CONTROL-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BUTTON-CALLBACK; game/Assets/UI/CommonBehaviors.lua:78"
+      ],
+      "assets": [
+        "game/Assets/UI/CommonBehaviors.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Button",
+        "call": "self:RegisterCallback(slot,fn)",
+        "explicit_args": [
+          0,
+          "function:cb"
+        ],
+        "previous_callback": "old"
+      },
+      "expected": {
+        "slot": 0,
+        "callback": "cb",
+        "returns": [],
+        "callback_calls": 0,
+        "Mouse_eLclick_alias_added": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.button-slot-right",
+      "rules": [
+        "C4-CONTROL-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-BUTTON-CALLBACK; game/Assets/UI/CommonBehaviors.lua:78"
+      ],
+      "assets": [
+        "game/Assets/UI/CommonBehaviors.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "Button",
+        "call": "self:RegisterCallback(slot,fn)",
+        "explicit_args": [
+          2,
+          "function:cb"
+        ],
+        "previous_callback": "old"
+      },
+      "expected": {
+        "slot": 2,
+        "callback": "cb",
+        "returns": [],
+        "callback_calls": 0,
+        "Mouse_eLclick_alias_added": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.alpha-read-0",
+      "rules": [
+        "C4-CONTROL-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ALPHA-READ; C2-STYLE-06"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "call": "self:GetAlpha()",
+        "branch_alpha": 0,
+        "parent_branch_alpha": 0.25,
+        "drawable_color_alpha": 0.75,
+        "progress": 0.5
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "progress": 0.5,
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.alpha-read-0.5",
+      "rules": [
+        "C4-CONTROL-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ALPHA-READ; C2-STYLE-06"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "call": "self:GetAlpha()",
+        "branch_alpha": 0.5,
+        "parent_branch_alpha": 0.25,
+        "drawable_color_alpha": 0.75,
+        "progress": 0.5
+      },
+      "expected": {
+        "returns": [
+          0.5
+        ],
+        "progress": 0.5,
+        "state_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-CONTROL.alpha-read-1.5",
+      "rules": [
+        "C4-CONTROL-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4E-ALPHA-READ; C2-STYLE-06"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control_type": "AlphaAnim",
+        "call": "self:GetAlpha()",
+        "branch_alpha": 1.5,
+        "parent_branch_alpha": 0.25,
+        "drawable_color_alpha": 0.75,
+        "progress": 0.5
+      },
+      "expected": {
+        "returns": [
+          1.5
+        ],
+        "progress": 0.5,
+        "state_changed": false
+      },
+      "confidence": "high"
+    }
+  ]
+}
