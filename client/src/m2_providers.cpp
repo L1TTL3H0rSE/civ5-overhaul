@@ -1,6 +1,7 @@
 #include "lua_host.h"
 namespace c3 {
 int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
+    if (name != "GridToWorld" && name != "GetOverlayLegend") return -1;
     const J &loaded = providerState["loaded_state"];
     if (name == "GridToWorld") {
         int x = (int)lua_tointeger(L, 1), y = (int)lua_tointeger(L, 2);
@@ -12,7 +13,6 @@ int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
         for (int i = 0; i < 4; ++i) { require(result[i].type == J::Number, "GridToWorld numeric component required"); push(L, result[i]); }
         return 4;
     }
-    if (name != "GetOverlayLegend") return -1;
     require(loaded["native_overlay_mode"].type == J::Number, "UNKNOWN native strategic-overlay mode; dropdown index is not native mode");
     int mode = (int)loaded["native_overlay_mode"].num();
     if (mode != 4 && mode != 5 && mode != 6 && mode != 7 && mode != 9) return 0;
