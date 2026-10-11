@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "utc": "2026-10-11T00:31:19.528173+00:00",
+  "role": "ANALYST",
+  "protected_inputs": {
+    "checked": 302,
+    "unchanged": 302,
+    "drifts": [],
+    "scope": "identities from sv-assets and sv-source-profile; packed payloads covered by unchanged container hashes"
+  },
+  "original_save_hashes": {
+    "CL0/AutoSave_Post_0128 BC-0800.Civ5Save": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "CL0/astra-cl0-20261010.Civ5Save": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+  },
+  "memory_gate": {
+    "checks": 9,
+    "waits": 0,
+    "minimum_free_commit_mib": 21612.609375,
+    "threshold_mib": 6144,
+    "maxmem": "3G"
+  },
+  "a6": {
+    "path": "C:/Dev/_Personal/_Mods/civ5-a6/host/work/analysis",
+    "directory_exists": false,
+    "file_count": 0,
+    "records_used": 0
+  },
+  "renderdoc_receipt": {
+    "bytes": 1225,
+    "sha256": "fbb5e1e48e3b2724cb46e00b418387df1b19dbb53c8a7169271f0bae0c75cd91",
+    "tool_executed": false,
+    "tool_downloaded": false
+  },
+  "execution": {
+    "game": false,
+    "engine": false,
+    "live_process_memory": false,
+    "monitors_started": false,
+    "downloads": false
+  }
+}

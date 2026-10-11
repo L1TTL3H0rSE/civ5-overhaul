@@ -1,4 +1,4 @@
-"""Validate C2/C4/C5 vector documents, not UI behavior. Stdlib only; no game access.
+"""Validate contract vector documents, not UI behavior. Stdlib only; no game access.
 
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
@@ -197,25 +197,33 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
         COMPUTATION = FAMILIES.copy()
         RULE_ROW = RULE_ROW.replace("C[245]-", "(?:C[245]|S1)-")
+    elif args.suite == "sv":
+        FAMILIES = {"C6-" + x for x in ("VIEW", "PLOT", "HEX", "ART", "LAYERS", "INPUT", "PATH")}
+        COMPUTATION = {"C6-PLOT", "C6-HEX", "C6-ART", "C6-LAYERS"}
+        RULE_ROW = RULE_ROW.replace("C[245]-", "C[2456]-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = "S1" if args.suite == "3d" else "C[245]"
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = "assets.json" if args.suite == "3d" else "m1-main-menu-assets.json"
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
+    if args.suite == "sv":
+        assets |= {row["path"] for row in manifest["inputs"]}
+        source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        assets |= {row["path"] for row in source_profile["source_files"]}
     m2_assets = set()
     if args.suite == "c2":
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)

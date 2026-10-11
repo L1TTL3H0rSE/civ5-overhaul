@@ -1,0 +1,989 @@
+{
+  "schema": 1,
+  "family": "C6-INPUT",
+  "profile": "C6 strategic-view first pass; explicit synthetic stimuli; P2 is separately declared in sv-contract.md",
+  "vectors": [
+    {
+      "id": "C6-INPUT.sv-consumed",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:134-163"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": true,
+        "sv_consumed": true,
+        "hover_plot": [
+          4,
+          5
+        ],
+        "modifiers": {
+          "ctrl": false,
+          "alt": false,
+          "shift": true
+        },
+        "own_city_fallback": false
+      },
+      "expected": {
+        "calls": [
+          "ProcessStrategicViewMouseClick"
+        ]
+      }
+    },
+    {
+      "id": "C6-INPUT.sv-fallthrough",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:134-163"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": true,
+        "sv_consumed": false,
+        "hover_plot": [
+          4,
+          5
+        ],
+        "modifiers": {
+          "ctrl": false,
+          "alt": false,
+          "shift": true
+        },
+        "own_city_fallback": false
+      },
+      "expected": {
+        "calls": [
+          "ProcessStrategicViewMouseClick",
+          "LocationSelect"
+        ]
+      }
+    },
+    {
+      "id": "C6-INPUT.normal",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:134-163"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": false,
+        "sv_consumed": false,
+        "hover_plot": [
+          4,
+          5
+        ],
+        "modifiers": {
+          "ctrl": false,
+          "alt": false,
+          "shift": true
+        },
+        "own_city_fallback": false
+      },
+      "expected": {
+        "calls": [
+          "LocationSelect"
+        ]
+      }
+    },
+    {
+      "id": "C6-INPUT.missing-plot",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:134-163"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "strategic": true,
+        "sv_consumed": false,
+        "hover_plot": null,
+        "modifiers": {
+          "ctrl": false,
+          "alt": false,
+          "shift": true
+        },
+        "own_city_fallback": false
+      },
+      "expected": {
+        "calls": [
+          "ProcessStrategicViewMouseClick"
+        ]
+      }
+    },
+    {
+      "id": "C6-INPUT.mouse-grid",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-INPUT-QUERY"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "UI.GetMouseOverHex",
+        "stored_grid": [
+          4,
+          5
+        ]
+      },
+      "expected": {
+        "results": [
+          4,
+          5
+        ],
+        "lua_types": [
+          "number",
+          "number"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.resource-hit-False-False-False",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-INPUT-QUERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "MouseOverStrategicViewResource",
+        "args": [],
+        "view_present": false,
+        "strategic": false,
+        "native_hit": false
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.resource-hit-True-False-True",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-INPUT-QUERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "MouseOverStrategicViewResource",
+        "args": [],
+        "view_present": true,
+        "strategic": false,
+        "native_hit": true
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.resource-hit-True-True-True",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-INPUT-QUERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "MouseOverStrategicViewResource",
+        "args": [],
+        "view_present": true,
+        "strategic": true,
+        "native_hit": true
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.resource-hit-True-True-False",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-INPUT-QUERY"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "call": "MouseOverStrategicViewResource",
+        "args": [],
+        "view_present": true,
+        "strategic": true,
+        "native_hit": false
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.city-rect-minimum",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-CITY-HIT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "recorded_rectangles": [
+          {
+            "id": "first",
+            "rect": [
+              10,
+              20,
+              30,
+              40
+            ]
+          },
+          {
+            "id": "second",
+            "rect": [
+              30,
+              40,
+              30,
+              40
+            ]
+          }
+        ],
+        "point": [
+          10,
+          20
+        ]
+      },
+      "expected": {
+        "first_match": "first"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.city-rect-maximum",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-CITY-HIT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "recorded_rectangles": [
+          {
+            "id": "first",
+            "rect": [
+              10,
+              20,
+              30,
+              40
+            ]
+          },
+          {
+            "id": "second",
+            "rect": [
+              30,
+              40,
+              30,
+              40
+            ]
+          }
+        ],
+        "point": [
+          40,
+          60
+        ]
+      },
+      "expected": {
+        "first_match": "first"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.city-rect-overlap",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-CITY-HIT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "recorded_rectangles": [
+          {
+            "id": "first",
+            "rect": [
+              10,
+              20,
+              30,
+              40
+            ]
+          },
+          {
+            "id": "second",
+            "rect": [
+              30,
+              40,
+              30,
+              40
+            ]
+          }
+        ],
+        "point": [
+          35,
+          45
+        ]
+      },
+      "expected": {
+        "first_match": "first"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.city-rect-second",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-CITY-HIT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "recorded_rectangles": [
+          {
+            "id": "first",
+            "rect": [
+              10,
+              20,
+              30,
+              40
+            ]
+          },
+          {
+            "id": "second",
+            "rect": [
+              30,
+              40,
+              30,
+              40
+            ]
+          }
+        ],
+        "point": [
+          50,
+          70
+        ]
+      },
+      "expected": {
+        "first_match": "second"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.city-rect-outside",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6-CITY-HIT"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "recorded_rectangles": [
+          {
+            "id": "first",
+            "rect": [
+              10,
+              20,
+              30,
+              40
+            ]
+          },
+          {
+            "id": "second",
+            "rect": [
+              30,
+              40,
+              30,
+              40
+            ]
+          }
+        ],
+        "point": [
+          9,
+          20
+        ]
+      },
+      "expected": {
+        "first_match": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-1.49",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI PlotHelpManager.lua:1175-1246"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "option1": 150,
+        "option2": 500,
+        "elapsed_seconds": 1.49
+      },
+      "expected": {
+        "level": 0
+      }
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-1.5",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI PlotHelpManager.lua:1175-1246"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "option1": 150,
+        "option2": 500,
+        "elapsed_seconds": 1.5
+      },
+      "expected": {
+        "level": 1
+      }
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-6.49",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI PlotHelpManager.lua:1175-1246"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "option1": 150,
+        "option2": 500,
+        "elapsed_seconds": 6.49
+      },
+      "expected": {
+        "level": 1
+      }
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-6.5",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI PlotHelpManager.lua:1175-1246"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "option1": 150,
+        "option2": 500,
+        "elapsed_seconds": 6.5
+      },
+      "expected": {
+        "level": 2
+      }
+    },
+    {
+      "id": "C6-INPUT.resource-help-False",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI PlotHelpManager.lua:1175-1246"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "resource_hover": true,
+        "plot_present": true,
+        "revealed_to_active_team": false
+      },
+      "expected": {
+        "generate_resource_help": false
+      }
+    },
+    {
+      "id": "C6-INPUT.resource-help-True",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI PlotHelpManager.lua:1175-1246"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "resource_hover": true,
+        "plot_present": true,
+        "revealed_to_active_team": true
+      },
+      "expected": {
+        "generate_resource_help": true
+      }
+    },
+    {
+      "id": "C6-INPUT.generic-mission-False",
+      "rules": [
+        "C6-INPUT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:459-499",
+        "DATA InterfaceModes.Mission"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "VP",
+        "interface_mode": "INTERFACEMODE_ROUTE_TO",
+        "mission": "MISSION_ROUTE_TO",
+        "selected_unit": true,
+        "plot": [
+          4,
+          5
+        ],
+        "can_do_mode": false,
+        "shift": true
+      },
+      "expected": {
+        "emission": null,
+        "next_mode": "SELECTION"
+      }
+    },
+    {
+      "id": "C6-INPUT.generic-mission-True",
+      "rules": [
+        "C6-INPUT-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:459-499",
+        "DATA InterfaceModes.Mission"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "VP",
+        "interface_mode": "INTERFACEMODE_ROUTE_TO",
+        "mission": "MISSION_ROUTE_TO",
+        "selected_unit": true,
+        "plot": [
+          4,
+          5
+        ],
+        "can_do_mode": true,
+        "shift": true
+      },
+      "expected": {
+        "emission": {
+          "message": "PUSH_MISSION",
+          "mission": "MISSION_ROUTE_TO",
+          "x": 4,
+          "y": 5,
+          "flags": 0,
+          "alt": false,
+          "shift": true
+        },
+        "next_mode": "SELECTION"
+      }
+    },
+    {
+      "id": "C6-INPUT.city-bombard-intent",
+      "rules": [
+        "C6-INPUT-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:501-676"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "VP",
+        "handler": "CityBombard",
+        "selected_city": true,
+        "target": [
+          4,
+          5
+        ],
+        "can_range_strike_now": true,
+        "target_fighting": false,
+        "requires_war": false
+      },
+      "expected": {
+        "intent": {
+          "provider": "Game.SelectedCitiesGameNetMessage",
+          "message": "DO_TASK",
+          "task": "TASK_RANGED_ATTACK",
+          "x": 4,
+          "y": 5
+        },
+        "cl3_mapping": "ABI_GAP"
+      }
+    },
+    {
+      "id": "C6-INPUT.shift-queued-intent",
+      "rules": [
+        "C6-INPUT-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP WorldView.lua:780-1027"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "companion": "VP",
+        "branch": "normal-move",
+        "shift": true,
+        "target": [
+          4,
+          5
+        ]
+      },
+      "expected": {
+        "intent": "queued MOVE_TO",
+        "cl3_mapping": "ABI_GAP",
+        "split_into_adjacent_commands": false
+      }
+    },
+    {
+      "id": "C6-INPUT.edge-top",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1215-1248"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "edge": "top",
+        "action": "enter",
+        "city_screen": false
+      },
+      "expected": {
+        "camera_event": "SerialEventCameraStartMovingForward"
+      }
+    },
+    {
+      "id": "C6-INPUT.edge-bottom",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1215-1248"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "edge": "bottom",
+        "action": "enter",
+        "city_screen": false
+      },
+      "expected": {
+        "camera_event": "SerialEventCameraStartMovingBack"
+      }
+    },
+    {
+      "id": "C6-INPUT.edge-left",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1215-1248"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "edge": "left",
+        "action": "enter",
+        "city_screen": false
+      },
+      "expected": {
+        "camera_event": "SerialEventCameraStartMovingLeft"
+      }
+    },
+    {
+      "id": "C6-INPUT.edge-right",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1215-1248"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "edge": "right",
+        "action": "enter",
+        "city_screen": false
+      },
+      "expected": {
+        "camera_event": "SerialEventCameraStartMovingRight"
+      }
+    },
+    {
+      "id": "C6-INPUT.edge-city-screen",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP InGame.lua:1215-1248"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          3840,
+          2160
+        ],
+        "scale": 2,
+        "edge": "top",
+        "action": "exit",
+        "city_screen": true
+      },
+      "expected": {
+        "camera_event": null
+      }
+    }
+  ]
+}
