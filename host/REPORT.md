@@ -1,3 +1,94 @@
+# C4d
+
+**STATUS: PARTIAL.** The owner HUD is not complete. This IMPLEMENTER pass
+consumes the supplied CL4 ABI and C4c rules; it does not infer additional
+EXE behavior to bypass the next failures.
+
+| Result | Measured outcome |
+|---|---|
+| Execution | 65 clean in-game contexts of 125 attempted; 81/109 paired chunks complete; 569/569 selected include chunks complete. Four include lookups still lack qualified winners. All three main panel files complete, but their init callbacks fail. The 22 addins are NOT RUN behind InGame.lua:197. |
+| Repeatability | Two fresh M2 processes, identical context ledgers, all six P2 frames byte-identical; eight native snapshot/observation file pairs match. |
+| Conformance | **NOT VERIFIED**: independent Astra M2 reference, native ordering, source selection and raster gates remain open. |
+| Coverage | C4 **181 PASS / 3 FAIL / 32 NOT RUN of 216**; C6 **135 PASS / 0 FAIL / 90 NOT RUN of 225**; M1 **707/707**, self-test PASS, original P2 hash retained after every successful build. |
+
+The ordered slice commits are listed in [evidence](../stand/evidence/c4d-m2.json):
+
+1. Qualified/copy-hashed CL4 bundle and one Lua per process. Baseline C4
+   68/3/13 and C6 135/0/90 were rerun before further implementation.
+2. Native Deal/selection, input state, root InitLuaFramework and independent
+   callback stream installed before draining load history. Real Unit1002,
+   City1174 and Plot(68,32) selection checks restore the unselected state.
+   Delayed-death selection is NOT RUN. Minimap metadata stays pending_renderer
+   with null texture fields. Actual VPUI_loader requests remain errors.
+3. C4-AUTOSIZE/PROVIDERS/SOURCES/WIDGETS/GLYPHS/ENV bounded rules: Grid sizing,
+   activated-mod query, XML recovery and independent Lua companions, qualified
+   import/Common inputs, style fallback, icon quads, shared MapModData and
+   bounded widget state. New C4c families: 113/0/19 of 132. Missing seed ABI,
+   native source order and unknown raster/input rules remain explicit.
+4. Eager context/lifecycle execution, exact source positions, draw ownership
+   and visible control values. At P2, 54 draws succeed and two Meter draws
+   fail; the six render diagnostics count those two failures across three frames.
+5. Full C4/C6/M1 runners. Actual T129 callbacks exposed a CL4 field-name mismatch;
+   it was corrected from the runtime journal and rebuilt/retested. Eight Add
+   occurrences for four real notifications are transported to two listeners:
+   four initial deliveries fail in panel callbacks, four rebroadcast deliveries
+   complete. No natural Remove or delayed-death fixture was exercised.
+6. Per-context/frontier evidence, all 256 prior inline occurrence dispositions,
+   own previews and this handoff. Of the inline occurrences, 152 map uniquely
+   (150 currently hidden); 104 remain ambiguous because the old diagnostic
+   lacks a source position. Native pixels are not accepted for any occurrence.
+
+Final executable SHA256:
+`f32806de45c2fafc52a835c6ff96b3a4d7524e16d851782107ff899ff4274dee`.
+M1 P2 SHA256:
+`8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`.
+M2 P2 SHA256, all six frames:
+`09cb2cdf51ad164dcfef68dffda895efb03b4bdad63b6575f296e5299469fc06`.
+Owner 1917x1060 preview SHA256:
+`f306ceb8e16a1a711b63571ae724950731be9c578edd0fc0e57a578e0ba0d20f`.
+Full/half-size PNGs remain ignored under `host/work/astra/20261011-c4d/`.
+
+`--sv` reaches human-active T129, player/team 0, year -775; the read-only
+snapshot check passes. Its resource layer retains 12 drawn / 17 outside the
+viewport / 0 refused of 29 eligible visible plots. Three SV frames are stable,
+SHA256 `a8a00b4f8b91ff4bc3c3c75802530ad50ec217b39479530cfd86b42e7798576c`.
+Only disk-admission calls were added to `sv_session.cpp`; strategic behavior
+and the diagnostic camera were retained. This is not terrain/native-map acceptance.
+
+The next frontier is [c4d-open-questions.md](../client/spec/c4d-open-questions.md):
+InGame `MouseEvents.PointerUp` at :197; TopPanel init `SetTextureSizeVal` at
+:3081; NotificationPanel init `SetColor` at :633 and real NotificationAdded
+`BranchResetAnimation` at :651; UnitPanel init `GetOffsetY` at :916.
+The 24 different-byte import groups, 47 missing declared paths, Shared mount
+eligibility, missing PreGame seed ABI and absent VPUI_loader remain unresolved.
+The three original C4 runner failures remain failures; live bridge observations
+are separate evidence, not a replacement PASS for those isolated probes.
+
+Own-preview inspection confirms visible border/buttons, overlapping initial
+TopPanel text, `UnknownTime`, and the empty map area under the current HUD
+ownership filter. TopPanel still contains initial values such as `Science: OFF`
+and `000 (+000)`; its real-core update body has not completed. A stable partial
+frame is not a completed HUD. This was one combined implementer/Ponytail
+self-review, not independent visual or native acceptance.
+
+Memory/disk admissions observed no waits; minimum recorded free commit
+7739.25 MB and C: 41.7 GB. Runtime/compiler/shader gate logs are retained.
+The shared Python disk log contains one malformed `0}` fragment at line 614
+from concurrent appends; it is preserved and disclosed, so shared-log integrity
+is PARTIAL. Subsequent appends use a file lock; six concurrent processes wrote
+300 complete unique test records. This does not reconstruct lost log content.
+Large run directories/previews use private D: junctions; nothing was killed
+or deleted. Failed compile/driver/SV attempts are retained and excluded from
+successful-run counts.
+
+**14a role boundary complied:** no host/work/analysis, Firaxis executable
+inspection, original game, x86, Computer Use, downloads or .env. DATA was read
+through own loaders; protected inputs and other worktrees were not modified.
+The sole external write is the explicitly requested
+`C:\Dev\_Personal\_Mods\civ5\host\work\pipeline\C4d\impl-status.md`.
+Local commits on `codex/C4d` only; no push/merge. Evidence is below 1 MiB and
+contains hashes/telemetry; no game files or screenshots enter git.
+
 # C4c
 
 **STATUS: DONE for the requested ANALYST deliverables under 14a.** The second

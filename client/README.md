@@ -1,5 +1,54 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## C4d second M2 pass — PARTIAL
+
+The M2/SV deployment now uses the qualified **CL4** bundle, including its
+single `r1_lua.dll` (`71bec276…`). Native UI installation precedes callback
+drains. The client attaches `InitLuaFramework` to its root and forwards the
+DLL's scratch Deal, real selection objects, input state, ordered notification
+occurrences and pending-renderer minimap requests. Missing `VPUI_loader` and
+PreGame seed access remain errors. No texture handle or notification history
+is manufactured.
+
+C4c's bounded XML/import/Common indexing, Grid auto-size, activated mods,
+font fallback, inline-icon geometry, shared MapModData and widget rules are
+implemented. The eager corpus reaches **65/125 clean in-game contexts**;
+all **569 selected include chunks** execute, with **81/109 paired chunks**
+completed. Four include lookups still fail on unqualified source winners.
+The 22 addins remain NOT RUN because InGame initialization stops at
+`InGame.lua:197` (`MouseEvents.PointerUp`). The paired Lua files for all three
+main panels complete, but their init callbacks stop: TopPanel at
+`TopPanel.lua:3081` (`SetTextureSizeVal`), NotificationPanel at
+`:633` (`SetColor`), UnitPanel at `:916` (`GetOffsetY`). Their remaining
+contracts are in [c4d-open-questions.md](spec/c4d-open-questions.md).
+
+**C4: 181 PASS / 3 FAIL / 32 NOT RUN of 216.** New C4c families contribute
+113 PASS / 0 FAIL / 19 NOT RUN; the original 68/3/13 result is retained.
+The three failures belong to isolated panel-bootstrap, minimap-resource and
+symbolic selected-unit probes; real CL4 bridge checks are reported separately.
+**M1: 707/707**, self-test PASS and all three P2 hashes remain `8f206612…`.
+**C6: 135 PASS / 0 FAIL / 90 NOT RUN of 225**; SV logic is retained, with
+additional disk gates before native audit snapshots and large journal batches.
+Execution and repeatability are separate from **M2 conformance: NOT VERIFIED**
+without the independent Astra reference.
+
+The first-frame HUD is still incomplete: TopPanel's update body has not
+supplied its real-core numbers, and both Meter draws retain UNKNOWN raster
+behavior. The visible text/value list, context failures, source identities,
+frame comparisons, bridge observations and build/gate hashes are retained in
+[c4d-m2.json](../stand/evidence/c4d-m2.json). Full diagnostics are ignored
+`client/out/m2-*`; own-frame previews, including `m2-owner-1917x1060.png`,
+are under ignored `host/work/astra/20261011-c4d/`.
+
+Reproduce with `python client/tools/c4d_profile.py`, then
+`python client/tools/c4b_check.py <fresh-step>` (build, all M1 checks, M2).
+For a second fresh core process on that exact checked executable use
+`python client/tools/c4b_check.py <fresh-repeat> --no-build --reuse-m1 <fresh-step>`.
+Run `python client/tools/run_c4_vectors.py` and
+`python client/tools/sv_check.py <fresh-sv> --already-checked --camera client/out/sv-camera.json --read-check`.
+Memory/disk gates wait without deleting artifacts; large runs use private D:
+junctions. These commands require the already qualified local inputs.
+
 ## C6b strategic-view checkpoint — PARTIAL
 
 `--sv` borrows the existing M2 core/Lua owner, resumes the copied Post T128
@@ -27,7 +76,7 @@ six identical P2 frames, SHA256
 Native conformance is **NOT VERIFIED**. The 90 unexecuted vector cases and
 13 UNKNOWN rules are not passes.
 
-The current `--m2` profile explicitly selects the **CL3 bundle** (same public
+The original C6b `--m2` profile selected the **CL3 bundle** (same public
 CL2 entry points and Lua hash `b40e1ed6…`); it keeps the original T128 HUD
 behavior. `--sv-command-check --core-only` is a separate disposable experiment:
 an exact current CL3 request moves Warrior1002 `(68,32) → (69,32)`; stale turn
