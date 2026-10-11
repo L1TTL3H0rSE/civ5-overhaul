@@ -687,7 +687,15 @@ void LuaHost::pump() {
     std::vector<PendingEvent> batch;
     batch.swap(pending);
     for (size_t i = 0; i < batch.size(); ++i) {
-        if (batch[i].request.type != J::Null) consumeNativeEvent(batch[i]);
+        if (batch[i].request.type != J::Null) {
+            try { consumeNativeEvent(batch[i]); }
+            catch (const std::exception &e) {
+                if (!nativeEnabled()) throw;
+                Node *source = NULL;
+                for (auto c = contexts.begin(); c != contexts.end(); ++c) if (c->first->instance == batch[i].request["context"].str()) { source = c->first; break; }
+                ui.issue(batch[i].name, e.what(), source); continue;
+            }
+        }
         if (batch[i].name == "Events.AudioPlay2DSound" && batch[i].request.type != J::Null) {
             ui.issue(batch[i].name, "native-to-Lua AudioPlay2DSound delivery is rejected"); continue;
         }
@@ -767,6 +775,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (session >= 0) return session;
     int render = nativeRenderCall(L, n, name);
     if (render >= 0) return render;
+    int yield = nativeYieldCall(L, n, name);
+    if (yield >= 0) return yield;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);

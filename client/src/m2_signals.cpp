@@ -122,6 +122,16 @@ static J convertedPayload(LuaHost &host, lua_State *L, const std::string &event,
 }
 void LuaHost::consumeNativeEvent(const PendingEvent &event) {
     J record = event.request; record["phase"] = "consume"; record["sequence"] = sequence++;
+    if (event.name == "Events.RequestYieldDisplay") {
+        J request = event.request; request["consumer_phase"] = "C6 queue drain";
+        request["status"] = "CL-C4G-WORLD-C6: yield render/coordinate delivery pending";
+        if (!providerState.has("yield_requests")) providerState["yield_requests"] = J::array();
+        providerState["yield_requests"].add(request);
+    }
+    if (event.name == "Events.HexGridOn" || event.name == "Events.HexGridOff") {
+        providerState["grid_requested"] = event.name == "Events.HexGridOn";
+        record["consumer"] = "C6 grid request retained; render application phase separately qualified";
+    }
     if (event.request["coordinate_delivery_pending"].boolean()) {
         record["consumer"] = "CL-C4G-WORLD-C6: native coordinate delivery unavailable; radius outside mode 8 unspecified";
         effects["native_event_requests"].add(record); throw std::runtime_error(record["consumer"].str());

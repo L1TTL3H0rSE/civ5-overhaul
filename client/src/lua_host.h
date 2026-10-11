@@ -112,6 +112,7 @@ class LuaHost : public Hooks {
     int nativeSettingsCall(lua_State *L, const std::string &name);
     int nativeSessionCall(lua_State *L, const std::string &name);
     int nativeRenderCall(lua_State *L, Node *node, const std::string &name);
+    int nativeYieldCall(lua_State *L, Node *node, const std::string &name);
     void initializeArtInfo();
     void refreshArtInfo();
     void refreshCoreUI();

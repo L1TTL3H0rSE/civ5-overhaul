@@ -13,6 +13,21 @@ J c4gNativeUIVector(MenuProbe &p, const std::string &id, const J &in) {
         local = in; loaded["application_state"] = in["application_state"];
         out["result"] = p.run("UI.IsDiploOrPopupWaiting()")[0]["value"]; return out;
     }
+    if (rule == 6 || rule == 7) {
+        std::string call = in["call"].str(), option = call.find("Resource") != std::string::npos ? "ResourceOn" : call.find("Grid") != std::string::npos ? "GridOn" : "YieldOn";
+        p.lua.providerState["current_options"] = J::object(); p.lua.providerState["cached_options"] = J::object();
+        p.lua.providerState["current_options"]["Get" + option] = rule == 6 ? in["value"] : in["current"];
+        p.lua.providerState["options_apply_provider"] = true;
+        p.call("UI." + call, rule == 6 && call != "RefreshYieldVisibleMode" ? arg(in["value"]) : J::array());
+        const J &request = p.lua.effects["native_event_requests"].a.back();
+        if (rule == 6) {
+            out["queued_event"] = request["event"].str().substr(7); out["args"] = arg(request["mode"]);
+            out["options_written"] = p.lua.effects.has("game_option_commit"); out["result_count"] = p.arities.a.back();
+        } else {
+            out["cached"] = p.lua.providerState["cached_options"]["Get" + option]; out["commit_flag"] = p.lua.effects["game_option_commit"]["skip_preference_write"];
+            out["queued_mode"] = option == "GridOn" ? J(request["event"].str().substr(7)) : request["mode"];
+        } return out;
+    }
     if (rule == 12) {
         local["can_end_turn"] = in["old"]; p.call("UI.SetCanEndTurn", arg(in["new"]));
         out["end_turn_dirty"] = !p.lua.pending.empty(); return out;

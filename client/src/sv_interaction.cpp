@@ -83,6 +83,14 @@ class Input {
     }
     void message(const MSG &msg) {
         if(msg.hwnd!=renderer.window) return;Vec point((short)LOWORD(msg.lParam),(short)HIWORD(msg.lParam));
+        J &input = lua.providerState["native_ui"];
+        input["ctrl"] = (GetKeyState(VK_CONTROL) & 0x8000) != 0; input["alt"] = (GetKeyState(VK_MENU) & 0x8000) != 0;
+        input["shift"] = (GetKeyState(VK_SHIFT) & 0x8000) != 0; input["focused"] = GetForegroundWindow() == renderer.window;
+        if (msg.message >= WM_MOUSEFIRST && msg.message <= WM_MOUSELAST) {
+            Vec logical = mousePoint(point, ui.scale); const J old = input["mouse_pos"];
+            input["mouse_pos"] = numbers((float)logical.x, (float)logical.y);
+            input["mouse_delta"] = numbers((float)(logical.x - old[0].num()), (float)(logical.y - old[1].num())); input["num_pointers"] = 1;
+        }
         if(msg.message==WM_LBUTTONDOWN) { down=point;pressed=owner(point)=="map"; }
         else if(msg.message==WM_LBUTTONUP) {
             bool modifiers=(msg.wParam&(MK_CONTROL|MK_SHIFT))!=0 || (GetKeyState(VK_MENU)&0x8000)!=0;
@@ -92,6 +100,8 @@ class Input {
             pressed=false;report["clicks"].add(row);writeText("client/out/sv-clicks.json",report.dump()+"\n");
         } else if(msg.message==WM_MOUSEMOVE) {
             J hit=pick(point);if(hit["accepted"].boolean()) lua.providerState["sv"]["mouse_grid"]=hit["plot"];else lua.providerState["sv"].o.erase("mouse_grid");
+            PendingEvent over; over.name = "Events.WorldMouseOver"; over.args = J::array(); over.args.add(owner(point) == "map"); lua.pending.push_back(over);
+            report["world_mouse_over_producer"] = "own Win32 mouse stream and C6 ownership; native timing NOT VERIFIED";
         }
     }
     void pump() {
@@ -99,7 +109,7 @@ class Input {
             if(msg.message==WM_QUIT) { running=false;break; }
             viewport();message(msg);TranslateMessage(&msg);DispatchMessageW(&msg);
         }
-        if(running && IsWindow(renderer.window)) viewport();
+        if(running && IsWindow(renderer.window)) { viewport(); lua.pump(); lua.syncCoreInput(); }
     }
     Vec screen(int x,int y) { return svScreen(svCenter(x,y,(int)session.plots["height"].num()),Vec(renderer.width,renderer.height),svPair(camera["pan"]),camera["zoom"].num()); }
     void click(Vec point) {
