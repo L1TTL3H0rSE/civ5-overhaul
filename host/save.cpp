@@ -191,15 +191,27 @@ public:
 // (host/save_format.md: tools to symbolize it). Flushed by an exception handler, since a failed assert traps.
 static FILE* g_trace;
 static LONG CALLBACK flushTrace(EXCEPTION_POINTERS*) { if (g_trace) fflush(g_trace); return EXCEPTION_CONTINUE_SEARCH; }
-static void startTrace(SaveStream& s) {
+static PVOID startTrace(SaveStream& s) {
     const char* t = getenv("CIV5_SAVE_TRACE");
-    if (!t || sscanf(t, "%u-%u", &s.traceFrom, &s.traceTo) != 2) return;
+    if (!t || sscanf(t, "%u-%u", &s.traceFrom, &s.traceTo) != 2) return NULL;
     s.dllBase = (size_t)GetModuleHandleA("CvGameCore_Expansion2.dll");
-    if (!s.dllBase) return;
+    if (!s.dllBase) return NULL;
     s.dllSize = ((IMAGE_NT_HEADERS*)(s.dllBase + ((IMAGE_DOS_HEADER*)s.dllBase)->e_lfanew))->OptionalHeader.SizeOfImage;
     g_trace = s.trace = fopen((g_logDir + "\\save_trace.txt").c_str(), "w");
-    if (s.trace) AddVectoredExceptionHandler(1, flushTrace);
+    return s.trace ? AddVectoredExceptionHandler(1, flushTrace) : NULL;
 }
+
+// Both normal returns and failed loads must release the process-wide exception hook.
+struct SaveReadTrace {
+    SaveStream& stream;
+    PVOID handler;
+    explicit SaveReadTrace(SaveStream& s) : stream(s), handler(startTrace(s)) {}
+    ~SaveReadTrace() {
+        if (g_trace == stream.trace) g_trace = NULL;
+        if (handler) RemoveVectoredExceptionHandler(handler);
+        if (stream.trace) { fclose(stream.trace); stream.trace = NULL; }
+    }
+};
 
 static bool block(SaveStream& s, unsigned from, const char* what, std::string& error) {
     printf("  %-24s %10u .. %10u (%u bytes)\n", what, from, s.GetPosition(), s.GetPosition() - from);
@@ -220,7 +232,7 @@ static bool readSaveStreams(ICvGameContext1* ctx, std::vector<unsigned char>& pr
     }
 
     SaveStream s(game);
-    startTrace(s);
+    SaveReadTrace trace(s);
     unsigned at = 0;
     CvInterfacePtr<ICvGame1>(ctx->GetGame())->Read(s);
     if (!block(s, at, "game", error)) return false;
@@ -238,7 +250,6 @@ static bool readSaveStreams(ICvGameContext1* ctx, std::vector<unsigned char>& pr
     }
     at = s.GetPosition(); CvInterfacePtr<ICvGame1>(ctx->GetGame())->ReadSupportingClassData(s);
     if (!block(s, at, "supporting class data", error)) return false;
-    if (s.trace) fclose(s.trace);
     if (s.GetPosition() != game.size()) {
         char b[128]; sprintf(b, "game data: %u bytes left unread after the last block", (unsigned)game.size() - s.GetPosition());
         error = b;

@@ -28,6 +28,39 @@ CIV5CORE_API int civ5core_load_save(civ5core_handle handle, const char* save_cop
 CIV5CORE_API int civ5core_lua_attach(civ5core_handle handle, lua_State* caller_state);
 CIV5CORE_API const char* civ5core_last_error(void);
 CIV5CORE_API int civ5core_close(civ5core_handle handle);
+/* CL3 additive API. JSON pointers are borrowed until the next JSON-returning call.
+ * NULL means an ABI failure (last_error); a command refusal is status:"rejected".
+ * Requests use the existing host wire: 1 ID TURN human_active PLAYER UNIT TYPE X Y SYMBOL.
+ * IDs start at 1 and advance after each accepted envelope, including a refusal.
+ * Snapshot/audit files remain private diagnostics, never player-visible input.
+ */
+CIV5CORE_API const char* civ5core_observe(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_legal_commands(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_submit(civ5core_handle handle, const char* request);
+/* A cooperative timeout, checked between native frames (one Update is not preempted).
+ * The callback runs synchronously on the opening thread; drain_events may reenter.
+ * status:"pending" includes the normal reply envelope plus legal command choices.
+ * During that callback only, observe, legal_commands and submit may also reenter;
+ * submit accepts only an observed diplomacy_choice, using the next request ID.
+ * The callback must obtain an explicit player choice and submit it before returning.
+ * A missing callback/choice fails closed as status:"error"; no answer is invented.
+ * A final turn reply uses the latest ID, including any nested diplomacy requests.
+ * It receives borrowed JSON valid only for that callback. NULL callback is allowed.
+ * Timeout range is 1..90000 ms, including callback time once the callback returns.
+ * Callbacks and native frames cannot be preempted; the caller must bound its own waits.
+ * Incomplete turns fail closed; close the core. Do not throw across the callback ABI.
+ */
+typedef void (*civ5core_progress_callback)(void* user, const char* progress_json);
+CIV5CORE_API const char* civ5core_end_turn(civ5core_handle handle, uint32_t timeout_ms,
+    civ5core_progress_callback progress, void* user);
+/* Writes save v2 at a healthy human checkpoint, never overwrites an existing file.
+ * Keep the matching bundle, original DB copies and mods registry for a fresh-core load.
+ */
+CIV5CORE_API int civ5core_save(civ5core_handle handle, const char* new_save_path);
+/* At most 4096 ordered native records per pull; [] means empty. Safe in progress callbacks.
+ * Copy immediately; close discards undrained events. No caller Lua code runs during capture.
+ */
+CIV5CORE_API const char* civ5core_drain_events(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif
