@@ -7,6 +7,43 @@ static void identityProbe(MenuProbe &p) {
     lua_State *L = p.lua.contexts[p.context].thread;
     lua_getglobal(p.lua.state, "rawequal"); lua_xmove(p.lua.state, L, 1); lua_setglobal(L, "__same");
 }
+static J companionProbe(Vfs &base, const J &in) {
+    const J &fixture = in["prepared_sources"];
+    requireOutputPath(fixture["root"].str());
+    std::string stem = fixture["stem"].str(), label = fixture["companion"].str();
+    std::string xml = "user/xml/" + stem + ".xml", lua = "user/" + label + "/" + stem + ".lua";
+    J profile = J::object(); profile["m2"] = true;
+    J record = J::object(); record["request"] = stem;
+    record["xml"] = J::array(); record["xml"].add(xml); record["lua"] = J::array(); record["lua"].add(lua);
+    profile["context_manifest"]["contexts"] = J::array(); profile["context_manifest"]["contexts"].add(record);
+    profile["root_entries"] = J::array(); profile["root_entries"].add("user/lower/" + stem + ".xml");
+    profile["mounts_in_registration_order"] = J::array();
+    const char *names[] = {"xml", "independent lua"};
+    for (int i = 0; i < 2; ++i) {
+        J mount = J::object(); mount["name"] = names[i]; mount["active"] = mount["override"] = true;
+        mount["entries"] = J::array(); mount["entries"].add(i ? lua : xml);
+        profile["mounts_in_registration_order"].add(mount);
+    }
+    for (auto i = fixture["identities"].o.begin(); i != fixture["identities"].o.end(); ++i)
+        profile["source_hashes"]["user/" + i->first] = i->second;
+    Vfs v(base.install, base.mods, "client/spec", profile); v.user = fixture["root"].str();
+    UI ui(v, 3834, 2120, 2, false); LuaHost host(ui);
+    Node *n = ui.loadContext(stem, NULL); ui.initialize(n);
+    require(n->initialized && !n->luaFailed && host.executed.a.size() == 1 &&
+        host.evaluate(n, "return __paired_executions").num() == 1, "selected companion execution not observed");
+    J out = J::object();
+    std::string executed = host.executed[0]["path"].str();
+    size_t begin = executed.find('/') + 1, end = executed.find('/', begin);
+    out["paired_lua_step"] = "execute " + executed.substr(begin, end-begin);
+    int xmlSelections = 0;
+    for (size_t i = 0; i < v.selections.a.size(); ++i)
+        if (basename(v.selections[i]["request"].str()) == lower(stem) + ".xml") ++xmlSelections;
+    if (in.has("xml")) {
+        out["xml_definition_success"] = !n->source.empty(); out["xml_child_controls"] = (int)n->children.size();
+        out["xml_templates"] = (int)n->templates.size(); out["lower_xml_retry"] = n->source != xml || xmlSelections != 1;
+    } else out["xml_source_reselected"] = n->source != xml || xmlSelections != 1;
+    return out;
+}
 J c4cVector(Vfs &v, const std::string &family, const J &in) {
     UI ui(v, 3834, 2120, 2, false); MenuProbe p(ui);
     p.context = ui.create(parseXml("<Context ID='C4cProbe'/>"), NULL, NULL, "C4c-vector-fixture");
@@ -44,6 +81,7 @@ J c4cVector(Vfs &v, const std::string &family, const J &in) {
         return out;
     }
     if (family == "C4-SOURCES") {
+        if (in.has("prepared_sources")) return companionProbe(v, in);
         if (kind == "parse_size_only") {
             out["parsed_pair"] = pair(in["attribute"].str(), ui.screen).json();
             out["parser_exception"] = false; out["final_control_size_asserted"] = false; return out;

@@ -1,4 +1,4 @@
-"""Execute the 84 C4 vectors; expectations stay here, never in client input."""
+"""Execute 84 original plus 132 C4c vectors; expectations never enter client input."""
 import json
 from pathlib import Path
 import subprocess
@@ -22,6 +22,22 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if 'paired_lua' in value or 'independently_selected_lua' in value:
+        directory = out / ('source-fixture-' + serial)
+        stem = value.get('context_stem', 'CompanionProbe')
+        selected = value.get('paired_lua', value.get('independently_selected_lua'))
+        xml = value.get('xml', value.get('selected_xml_definition'))
+        if xml == 'selected.xml':
+            xml = '<Context/>'
+        files = {'xml/' + stem + '.xml': xml,
+                 'lower/' + stem + '.xml': '<Context><UnqualifiedFallback/></Context>',
+                 selected + '/' + stem + '.lua': '__paired_executions=(__paired_executions or 0)+1'}
+        for relative, contents in files.items():
+            path = directory / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(contents, encoding='utf-8')
+        value['prepared_sources'] = dict(root=str(directory), stem=stem, companion=selected,
+            identities={p: hashlib.sha256(text.encode()).hexdigest() for p,text in files.items()})
     if 'query_prepared' in value:
         target = out / f'fixture-mods-{serial}.db'
         with closing(sqlite3.connect(':memory:')) as db:
