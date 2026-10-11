@@ -1,6 +1,6 @@
 #include "sv_draw.h"
 namespace c3 {
-static int appendTerrain(J &draws,const J &plot,const J &entry,const J &snapshot,const J &camera,Vec viewport,Vec pan,double zoom) {
+static int appendPlot(J &draws,const std::string &layer,const J &plot,const J &entry,const J &snapshot,const J &camera,Vec viewport,Vec pan,double zoom) {
     Vec center=svCenter((int)plot["x"].num(),(int)plot["y"].num(),(int)snapshot["height"].num());
     int width=(int)snapshot["width"].num();double period=222.*width;
     Vec left=svArt(Vec(0,0),viewport,pan,zoom),right=svArt(viewport,viewport,pan,zoom);
@@ -8,11 +8,12 @@ static int appendTerrain(J &draws,const J &plot,const J &entry,const J &snapshot
     int last=snapshot["wrap_x"].boolean() ? (int)ceil((right.x-center.x+128)/period) : 0;
     require(last-first<1000,"diagnostic wrap strip limit");int count=0;
     for(int strip=first;strip<=last;++strip) {
-        SvPrimitive p=svTerrain(center,width,strip,camera["grid"].boolean(),camera["phaseU"].num());
+        SvPrimitive p=layer=="terrain" ? svTerrain(center,width,strip,camera["grid"].boolean(),camera["phaseU"].num()) : svSprite(center,width,strip);
         Vec pos=svScreen(p.origin,viewport,pan,zoom);Rect screen(pos.x,pos.y,p.size.x*zoom,p.size.y*zoom);
         if(screen.x+screen.w<=0 || screen.y+screen.h<=0 || screen.x>=viewport.x || screen.y>=viewport.y) continue;
-        J row=J::object();row["layer"]="terrain";row["plot_index"]=plot["index"];row["grid"]=numbers(plot["x"].num(),plot["y"].num());
+        J row=J::object();row["layer"]=layer;row["plot_index"]=plot["index"];row["grid"]=numbers(plot["x"].num(),plot["y"].num());
         row["core_terrain_id"]=plot["terrain"];row["type"]=entry["Type"];row["art_tag"]=entry["tag"];row["asset"]=entry["Asset"];
+        if(layer!="terrain") { row["core_feature_id"]=plot["feature"];row["core_plot_type"]=plot["plot_type"]; }
         row["strip"]=strip;row["primitive"]=p.json();row["physical_rect"]=screen.json();
         row["knowledge"]="active-team currently visible and revealed; runtime Type/ArtDefineTag checked against CL3 database";
         draws.add(row);++count;
@@ -35,10 +36,10 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
         "selection","units","city-labels","borders","fog","routes","grid","yields","overlays","path","minimap","world-anchors"};
     for (int i=0;i<sizeof(layers)/sizeof(*layers);++i) report["layers"][layers[i]]=0;
     const char *gaps[]={"native restored camera/phase/target remain UNKNOWN; terrain uses C6c declared test camera",
-        "river: supplied-cell UV resolved; edge-to-cell/anchor/join mapping UNKNOWN","feature/natural-wonder/relief: layer implementation pending",
+        "river: supplied-cell UV resolved; edge-to-cell/anchor/join mapping UNKNOWN","feature/wonder: unique same-profile tag chosen; native restored variants/list/fallback UNKNOWN",
         "improvement: revealed facts and art available, primitive placement UNKNOWN","city-base/units/labels: placement/stack/override UNKNOWN",
         "borders/fog/routes: materials and geometry UNKNOWN; no reveal-all, guessed tint or native fog conversion",
-        "selection/path/range/grid/yields/overlays: core/consumer/pipeline gates remain",
+        "selection/path/range/yields/overlays: core/consumer/pipeline gates remain; grid inset only, native gap composition UNKNOWN",
         "minimap/world anchors: CL4 and A6 bridges absent","restored native camera, GPU order/MSAA/color space: NOT VERIFIED"};
     for (int i=0;i<sizeof(gaps)/sizeof(*gaps);++i) report["gaps"].add(gaps[i]);
     Database db(ui.vfs.profile["core"]["database"]["path"].str());
@@ -66,7 +67,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
             require(p["terrain"].type==J::Number,"visible terrain fact unavailable");
             int id=(int)p["terrain"].num();require(terrains.count(id)!=0,"core terrain ID/type/art join missing or ambiguous");
             const J &entry=terrains[id];art->qualify(entry,"Terrain");art->mips(entry["Asset"].str(),hd);
-            int count=appendTerrain(draws,p,entry,snapshot,camera,viewport,pan,zoom);terrainDraws+=count;
+            int count=appendPlot(draws,"terrain",p,entry,snapshot,camera,viewport,pan,zoom);terrainDraws+=count;
             if(count) ++terrainPlots;else ++outsideTerrain;
         } catch(const std::exception &e) { J failure=J::object();failure["plot"]=p["index"];failure["terrain"]=p["terrain"];failure["reason"]=e.what();report["terrain_failures"].add(failure); }
     }
@@ -74,6 +75,72 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     coverage["missing_art"]=(int)report["terrain_failures"].a.size();report["layers"]["terrain"]=terrainDraws;
     report["layers"]["grid"]=camera["grid"].boolean() ? terrainDraws : 0;
     require(visibleTerrain==terrainPlots+outsideTerrain+report["terrain_failures"].a.size(),"terrain coverage accounting");
+    const J &sv=((LuaHost *)ui.hooks)->providerState["sv"];
+    report["view_options"]=sv;report["layer_coverage"]=J::object();report["layer_failures"]=J::array();
+    J featureRows=db.query("SELECT ID,Type,NaturalWonder,PseudoNaturalWonder FROM Features ORDER BY ID");
+    std::map<int,J> features;std::set<int> validWonders;
+    for(size_t i=0;i<featureRows.a.size();++i) {
+        const J &row=featureRows[i];
+        if(snapshot["type_ids"][row["Type"].str()].type!=J::Number || snapshot["type_ids"][row["Type"].str()].num()!=row["ID"].num()) continue;
+        J entry=row,candidates=svArtLookup(db,"Feature",row["ID"]);
+        if(candidates.a.size()==1 && candidates[0]["Asset"].type==J::String) {
+            entry["Asset"]=candidates[0]["Asset"];entry["tag"]=candidates[0]["tag"];
+        }
+        features[(int)row["ID"].num()]=entry;
+    }
+    report["feature_selection"]="unique same-profile Feature ArtDefineTag; NaturalWonder from that DB; no native restored cache/list/variant claim";
+    const char *spriteLayers[]={"ordinary-feature","natural-wonder","relief"};
+    for(int stage=0;stage<3;++stage) {
+        std::string layer=spriteLayers[stage];J &c=report["layer_coverage"][layer];
+        c["eligible_visible_plots"]=c["drawn_plots"]=c["draws"]=c["outside_viewport"]=c["missing_art"]=c["disabled"]=c["suppressed_by_wonder"]=c["unresolved_wonder"]=0;
+        c["knowledge_unavailable"]=coverage["knowledge_unavailable"];
+        for(size_t i=0;i<snapshot["plots"].a.size();++i) {
+            const J &p=snapshot["plots"][i];if(!p["visible"].boolean() || !p["revealed"].boolean()) continue;
+            int feature=(int)p["feature"].num(-1);bool known=features.count(feature)!=0;
+            bool wonder=known && features[feature]["NaturalWonder"].num()!=0;
+            std::string relief=svRelief((int)p["plot_type"].num(-1));
+            if(stage<2 && (feature<0 || (known && wonder!=(stage==1)) || (!known && stage==1))) continue;
+            if(stage==2 && relief.empty()) continue;
+            if(!sv["features"].boolean()) { c["disabled"]=c["disabled"].num()+1;continue; }
+            if(stage==2 && !svReliefEligible(relief,true,validWonders.count((int)p["index"].num())!=0)) {
+                c["suppressed_by_wonder"]=c["suppressed_by_wonder"].num()+1;continue;
+            }
+            if(stage==2 && (wonder || (feature>=0 && !known))) { c["unresolved_wonder"]=c["unresolved_wonder"].num()+1;continue; }
+            c["eligible_visible_plots"]=c["eligible_visible_plots"].num()+1;
+            try {
+                J entry;
+                if(stage<2) {
+                    require(known,"core feature ID/type missing or ambiguous");entry=features[feature];
+                    require(entry["PseudoNaturalWonder"].num()==0,"pseudo-wonder list classification UNKNOWN");
+                    require(entry["Asset"].type==J::String,"core feature art join missing or ambiguous");art->qualify(entry,"Feature");
+                } else {
+                    int terrain=(int)p["terrain"].num(-1);require(terrains.count(terrain)!=0,"relief terrain type unavailable");
+                    entry=J::object();entry["Type"]=relief;entry["tag"]="C6-ART-04";entry["Asset"]=svReliefArt(relief,terrains[terrain]["Type"].str());
+                }
+                art->mips(entry["Asset"].str(),hd);
+                if(stage==1) validWonders.insert((int)p["index"].num());
+                int count=appendPlot(draws,layer,p,entry,snapshot,camera,viewport,pan,zoom);
+                c[count ? "drawn_plots" : "outside_viewport"]=c[count ? "drawn_plots" : "outside_viewport"].num()+1;
+                c["draws"]=c["draws"].num()+count;
+            } catch(const std::exception &e) {
+                c["missing_art"]=c["missing_art"].num()+1;J fail=J::object();fail["layer"]=layer;fail["plot"]=p["index"];fail["reason"]=e.what();report["layer_failures"].add(fail);
+            }
+        }
+        require(c["eligible_visible_plots"].num()==c["drawn_plots"].num()+c["outside_viewport"].num()+c["missing_art"].num(),"sprite coverage accounting");
+        report["layers"][layer]=c["draws"];
+    }
+    J &river=report["layer_coverage"]["river"];
+    river["eligible_visible_plots"]=river["drawn_plots"]=river["outside_viewport"]=river["missing_art"]=0;
+    river["knowledge_unavailable"]=coverage["knowledge_unavailable"];river["supplied_cells"]=0;river["visible_edges"]=snapshot["counts"]["river_edges"];
+    for(size_t i=0;i<snapshot["plots"].a.size();++i) {
+        const J &p=snapshot["plots"][i],&r=p["river"];
+        if(p["visible"].boolean() && p["revealed"].boolean() && (r["ne"].boolean() || r["w"].boolean() || r["nw"].boolean()))
+            river["eligible_visible_plots"]=river["eligible_visible_plots"].num()+1;
+    }
+    river["unresolved_topology"]=river["eligible_visible_plots"];river["reason"]="C6-TERRAIN-08 supplied-cell UV implemented; real edge-to-cell/anchor/join mapping UNKNOWN, omitted";
+    report["layer_coverage"]["grid"]["enabled"]=camera["grid"];report["layer_coverage"]["grid"]["inset_plots"]=report["layers"]["grid"];
+    report["layer_coverage"]["grid"]["separate_draws"]=0;report["layer_coverage"]["grid"]["reason"]="C6-TERRAIN-03 terrain inset; native gap composition UNKNOWN";
+    size_t beforeResources=draws.a.size();
     J resourceRows=db.query("SELECT ID,Type,ArtDefineTag FROM Resources ORDER BY ID");
     report["core_art_counts"]=db.query("SELECT TileType,COUNT(*) AS count FROM ArtDefine_StrategicView GROUP BY TileType");
     report["database"]=ui.vfs.profile["core"]["database"];
@@ -91,8 +158,6 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     report["core_resource_art_joins"]=(int)resources.size();
     report["resource_failures"]=J::array();
     int eligible=0,outside=0,noPrimitive=0;
-    const J &sv=((LuaHost *)ui.hooks)->providerState["sv"];
-    report["view_options"]=sv;
     for (size_t i=0;i<snapshot["plots"].a.size();++i) {
         const J &p=snapshot["plots"][i];
         if (!p["visible"].boolean() || !p["revealed"].boolean() || !p.has("resource") || p["resource"].num()<0 || !sv["icons"]["resources"].boolean()) continue;
@@ -127,7 +192,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
             if (draws.a.size()==before) ++outside;
         } catch (const std::exception &e) { J fail=J::object();fail["plot"]=p["index"];fail["reason"]=e.what();report["resource_failures"].add(fail); }
     }
-    report["layers"]["resource"]=(int)draws.a.size()-terrainDraws;report["draws"]=draws;report["art_reads"]=art->reads;
+    report["layers"]["resource"]=(int)(draws.a.size()-beforeResources);report["draws"]=draws;report["art_reads"]=art->reads;
     report["data_requalification"]=art->qualifications;
     std::set<int> drawnPlots;
     for (size_t i=0;i<draws.a.size();++i) if(draws[i]["layer"].str()=="resource") drawnPlots.insert((int)draws[i]["plot_index"].num());
@@ -137,7 +202,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     report["resource_coverage"]["no_primitive"]=noPrimitive;
     report["resource_coverage"]["refused"]=(int)report["resource_failures"].a.size();
     require(eligible==drawnPlots.size()+outside+noPrimitive+report["resource_failures"].a.size(),"resource coverage accounting");
-    report["composition"]="C6 terrain then resources then unchanged C4b screen HUD; C6-LAYERS-04 subsequence; complete native GPU order UNKNOWN";
+    report["composition"]="terrain, river gap, ordinary feature, natural wonder, relief, inherited resources, C4b screen HUD; C6-LAYERS-04 subsequence; complete native GPU order UNKNOWN";
     writeText("client/out/sv-draw-ownership.json",report.dump()+"\n");
 }
 void SvScene::draw(Renderer &renderer) {

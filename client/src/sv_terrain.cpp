@@ -1,4 +1,5 @@
 #include "sv_terrain.h"
+#include "sv_art.h"
 namespace c3 {
 const Vec svHexVertices[6] = {Vec(1,.75),Vec(0,.75),Vec(1,.25),Vec(0,.25),Vec(.5,1),Vec(.5,0)};
 const Vec svQuadVertices[4] = {Vec(1,1),Vec(0,1),Vec(1,0),Vec(0,0)};
@@ -34,6 +35,18 @@ SvPrimitive svTerrain(Vec center,int width,int copy,bool grid,double phase) {
 bool svTerrainEligible(int index,int count,bool knowledge) {
     return knowledge && index>=0 && index<std::min(count,32);
 }
+SvPrimitive svSprite(Vec center,int width,int copy) {
+    require(width>0,"SV sprite map width");SvPrimitive p;
+    p.origin=Vec(center.x+222.*width*copy-128,center.y-128);p.size=Vec(256,256);p.uvScale=Vec(1,1);return p;
+}
+SvPrimitive svRiver(Vec origin,int column,int row) {
+    require(column>=0 && column<4 && row>=0 && row<5,"supplied river atlas cell out of range");
+    SvPrimitive p;p.origin=origin;p.size=Vec(111,192);
+    p.uvScale=Vec(.25*.8671875,(double)(.2f*.9375f));p.uvOrigin=Vec(column*p.uvScale.x,row*p.uvScale.y);return p;
+}
+bool svReliefEligible(const std::string &relief,bool enabled,bool validEnabledWonder) {
+    return enabled && !relief.empty() && !validEnabledWonder;
+}
 Vec svWrapPan(Vec pan,int width) {
     require(width>0,"SV wrap map width");double period=222.*width;
     if (pan.x<0) pan.x-=floor(pan.x/period)*period;
@@ -52,7 +65,29 @@ J svTerrainVector(const J &in) {
     } else if (group=="eligibility") {
         bool draw=svTerrainEligible((int)in["qualified_cache_index"].num(),(int)in["loaded_count"].num(),in["player_knowledge_qualified"].boolean());
         out["draw"]=draw;out["triangles"]=draw ? 4 : 0;
-    } else out["not_run"]="C6d layer geometry pending";
+    } else if(group=="sprite") {
+        require(in["eligible"].boolean(),"sprite needs qualified eligibility");Vec grid=pair(in["grid"]),map=pair(in["map_size"]);
+        SvPrimitive p=svSprite(svCenter((int)grid.x,(int)grid.y,(int)map.y),(int)map.x,(int)in["copy"].num());
+        out=p.json();out["uv"]=out["vertex_uv"];
+    } else if(group=="relief") {
+        std::string kind=in["relief"].str();std::string relief=kind=="hill" ? "hills" : kind=="mountain" ? "mountains" : "";
+        int index=(int)in["wonder_cache_index"].num(),count=(int)in["selected_wonder_list_count"].num();
+        bool valid=in["wonder_enabled"].boolean() && index>=0 && index!=255 && index<count;
+        bool draw=svReliefEligible(relief,in["relief_enabled"].boolean(),valid);
+        out["draw"]=draw;out["triangles"]=draw ? 2 : 0;out["texture"]=J();
+        if(draw) {
+            std::string terrain=in["terrain_type"].str();
+            out["texture"]=lower(svReliefArt(relief,terrain=="snow" ? "TERRAIN_SNOW" : terrain=="tundra" ? "TERRAIN_TUNDRA" : "TERRAIN_GRASS"));
+        }
+    } else if(group=="river-uv") {
+        require(in["atlas_selection_supplied"].boolean(),"river edge-to-cell mapping UNKNOWN; supplied cell required");
+        int col=(int)in["atlas_cell"][0].num(),row=(int)in["atlas_cell"][1].num();SvPrimitive p=svRiver(Vec(),col,row);
+        out=p.json();out["uv"]=J::array();
+        for(size_t i=0;i<in["quad_uv"].a.size();++i) {
+            Vec q=pair(in["quad_uv"][i]);out["uv"].add(numbers(p.uvOrigin.x+q.x*p.uvScale.x,p.uvOrigin.y+q.y*p.uvScale.y));
+        }
+        out["nominal_atlas_rect"]=numbers(col*111,row*192,111,192);
+    } else out["not_run"]="No contracted terrain operation";
     return out;
 }
 J svCameraVector(const J &in) {

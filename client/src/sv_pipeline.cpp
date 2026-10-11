@@ -113,6 +113,7 @@ void SvPipeline::draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,
         float factors[]={1,1,1,1};r.context->OMSetBlendState(r.blend,factors,0xffffffff);r.context->OMSetDepthStencilState(oldDepth,oldStencil);
         release(oldBuffer);release(oldConstant);release(oldDepth);
     };
+    int submitted=0;
     try {
         r.context->IASetInputLayout(layout);UINT stride=2*sizeof(float),offset=0;
         r.context->IASetVertexBuffers(0,1,&vertices,&stride,&offset);r.context->VSSetShader(vs,NULL,0);
@@ -133,10 +134,11 @@ void SvPipeline::draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,
             hr(r.context->Map(vertices,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"primitive map");
             memcpy(mapped.pData,points,p.triangles()*3*2*sizeof(float));r.context->Unmap(vertices,0);
             ID3D11ShaderResourceView *view=texture(r,art.mips(row["asset"].str(),hd));r.context->PSSetShaderResources(0,1,&view);
-            r.context->PSSetShader(p.hex ? terrain : sprite,NULL,0);r.context->Draw(p.triangles()*3,0);
+            r.context->PSSetShader(p.hex ? terrain : sprite,NULL,0);r.context->Draw(p.triangles()*3,0);++submitted;
         }
     } catch(...) { restore();throw; }
-    restore();report["draws_per_frame"]=(int)draws.a.size();writeText("client/out/sv-pipeline.json",report.dump()+"\n");
+    restore();report["normal_pass_draws_per_frame"]=submitted;report["inherited_resource_draws_per_frame"]=(int)draws.a.size()-submitted;
+    writeText("client/out/sv-pipeline.json",report.dump()+"\n");
 }
 static J blendColor(const J &s,const J &d) {
     require(s.a.size()==4 && d.a.size()==4,"blend RGBA inputs");J out=J::array();double a=s[3].num();

@@ -122,7 +122,7 @@
   },
   "conformance": "NOT VERIFIED until A6",
   "role_boundary": "IMPLEMENTER: public contracts, vectors and allowed sources only; no analyst artifacts, native binaries or game shaders inspected",
-  "execution": "Terrain milestone executed on real T129; remaining layers pending",
+  "execution": "Terrain and qualified feature/wonder/relief implementation executed on T129; boundary checks and final repeat pending",
   "terrain_checkpoint": {
     "layers": {
       "borders": 0,
@@ -256,5 +256,156 @@
       "matches_c3f": true
     },
     "visual_check": "Complete hex caps and global row stagger, continuous terrain tiling inspected in 1917x1060 preview; native pixels NOT VERIFIED"
+  },
+  "layers_checkpoint": {
+    "layers": {
+      "borders": 0,
+      "city-base": 0,
+      "city-labels": 0,
+      "fog": 0,
+      "grid": 0,
+      "improvement": 0,
+      "minimap": 0,
+      "natural-wonder": 0,
+      "ordinary-feature": 9,
+      "overlays": 0,
+      "path": 0,
+      "relief": 20,
+      "resource": 12,
+      "river": 0,
+      "routes": 0,
+      "selection": 0,
+      "terrain": 73,
+      "units": 0,
+      "world-anchors": 0,
+      "yields": 0
+    },
+    "coverage": {
+      "grid": {
+        "enabled": false,
+        "inset_plots": 0,
+        "reason": "C6-TERRAIN-03 terrain inset; native gap composition UNKNOWN",
+        "separate_draws": 0
+      },
+      "natural-wonder": {
+        "disabled": 0,
+        "drawn_plots": 0,
+        "draws": 0,
+        "eligible_visible_plots": 1,
+        "knowledge_unavailable": 19444,
+        "missing_art": 0,
+        "outside_viewport": 1,
+        "suppressed_by_wonder": 0,
+        "unresolved_wonder": 0
+      },
+      "ordinary-feature": {
+        "disabled": 0,
+        "drawn_plots": 9,
+        "draws": 9,
+        "eligible_visible_plots": 22,
+        "knowledge_unavailable": 19444,
+        "missing_art": 0,
+        "outside_viewport": 13,
+        "suppressed_by_wonder": 0,
+        "unresolved_wonder": 0
+      },
+      "relief": {
+        "disabled": 0,
+        "drawn_plots": 20,
+        "draws": 20,
+        "eligible_visible_plots": 37,
+        "knowledge_unavailable": 19444,
+        "missing_art": 0,
+        "outside_viewport": 17,
+        "suppressed_by_wonder": 0,
+        "unresolved_wonder": 0
+      },
+      "river": {
+        "drawn_plots": 0,
+        "eligible_visible_plots": 20,
+        "knowledge_unavailable": 19444,
+        "missing_art": 0,
+        "outside_viewport": 0,
+        "reason": "C6-TERRAIN-08 supplied-cell UV implemented; real edge-to-cell/anchor/join mapping UNKNOWN, omitted",
+        "supplied_cells": 0,
+        "unresolved_topology": 20,
+        "visible_edges": 27
+      }
+    },
+    "frames": [
+      {
+        "path": "client/out/sv-frame-1.png",
+        "qpc_seconds": 21955.1947599,
+        "sha256": "a11e70f5b8235f3ade46e2d4ea5f03819141dc0c3e3db10c647fe75fe8356dcf"
+      },
+      {
+        "path": "client/out/sv-frame-2.png",
+        "qpc_seconds": 21965.6335555,
+        "sha256": "a11e70f5b8235f3ade46e2d4ea5f03819141dc0c3e3db10c647fe75fe8356dcf"
+      },
+      {
+        "path": "client/out/sv-frame-3.png",
+        "qpc_seconds": 21973.4414194,
+        "sha256": "a11e70f5b8235f3ade46e2d4ea5f03819141dc0c3e3db10c647fe75fe8356dcf"
+      }
+    ],
+    "c6": {
+      "PASS": 345,
+      "FAIL": 0,
+      "NOT RUN": 90
+    },
+    "m1": {
+      "step": "c4b-c6d-layers",
+      "executable": {
+        "bytes": 4927488,
+        "sha256": "1926c7055ad6e4cb09716b320499944299f05ba33986511e3a001d2e020f3372"
+      },
+      "profile": {
+        "bytes": 570845,
+        "sha256": "f460bd0a8901b22915abee40da358b5022080595ebd6ac893978d84e94184cd0"
+      },
+      "self_test_exit": 0,
+      "vectors": {
+        "total": 707,
+        "actual_outcomes": 707,
+        "PASS": 707,
+        "FAIL": 0
+      },
+      "contexts": {
+        "attempted": 45,
+        "completed": 45,
+        "failed": 0,
+        "include_attempts": 96,
+        "diagnostic_free": 41,
+        "include_completed": 96,
+        "include_failed": 0,
+        "top_level_completed": 45,
+        "callback_attempts": 47,
+        "callback_completed": 47,
+        "contexts_with_callbacks": 42,
+        "contexts_with_failed_callbacks": 0
+      },
+      "frames": [
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-layers\\menu.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 218215291490,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-layers\\menu-2.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 218235519017,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-layers\\menu-3.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 218251794375,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        }
+      ],
+      "matches_c3f": true
+    }
   }
 }
