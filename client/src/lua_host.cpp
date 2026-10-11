@@ -408,6 +408,7 @@ bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name
     std::string stage = rc ? "Lua compile" : "Lua top-level execution";
     if (!rc)
         rc = lua_pcall(L, 0, 0, 0);
+    require(coreFailure.empty(), coreFailure);
     if (rc) {
         std::string message = lua_tostring(L, -1) ? lua_tostring(L, -1) : "nonstring Lua error";
         lastFailure = J::object(); lastFailure["stage"] = stage; lastFailure["error"] = message;
@@ -428,6 +429,7 @@ J LuaHost::evaluate(Node *n, const std::string &source) {
     int rc = luaL_loadbuffer(L, source.data(), source.size(), "C3 synthetic test fixture");
     if (!rc)
         rc = lua_pcall(L, 0, 1, 0);
+    require(coreFailure.empty(), coreFailure);
     if (rc) {
         std::string error = lua_tostring(L, -1);
         lua_settop(L, base);
@@ -477,7 +479,9 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         else
             push(L, args[i]);
     }
-    if (lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0)) {
+    int callbackResult = lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
+    require(coreFailure.empty(), coreFailure);
+    if (callbackResult) {
         std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";
         calls[index]["diagnostic"] = error; calls[index]["completed"] = false; calls[index]["exit_sequence"] = sequence++;
         ui.issue("Lua.callback", error, n);

@@ -240,6 +240,10 @@ J c4eVector(Vfs &v, const std::string &family, const J &in) {
         out["cache_syncs"] = out["commits"] = 0; out["events"] = p.lua.effects["events"]; return out;
     }
     if (family == "C4-SESSION") {
+        if (in.has("tuple")) {
+            out["command_fields"] = ordinaryResearchFields(in["legal"], in["tuple"]);
+            out["command_sent_in_analyst"] = false; return out;
+        }
         std::string call = in["call"].str();
         if (in.has("prepared_mods")) p.lua.providerState["mods_database"] = in["prepared_mods"];
         if (in.has("provider_waiting")) p.lua.providerState["loaded_state"]["waiting_for_remote_players"] = in["provider_waiting"];

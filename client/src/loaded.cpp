@@ -43,7 +43,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     if (name == "Network.SendResearch") {
         J tuple = J::array(); for (int i = 1; i <= 3; ++i) tuple.add((int)lua_tointeger(L, i));
         tuple.add(lua_toboolean(L, 4) != 0); effects["research_requested_tuples"].add(tuple);
-        throw std::runtime_error("UNKNOWN research dispatch: ordinary CL3 legal-command wiring pending; free/theft/shift require R12-RESEARCH-TUPLE");
+        sendResearch(tuple); return 0;
     }
     if (name == "Modding.GetActivatedMods") {
         std::string path = providerState["mods_database"].str();
