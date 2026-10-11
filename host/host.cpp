@@ -745,9 +745,17 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
     saveUI->selectedPlayer = history.selectedPlayer; saveUI->selectedUnit = history.selectedUnit;
 }
 #endif
+#ifdef CIV5_CORE_LIBRARY
+#include "core/lua_bridge_adapters.h"
+#endif
+
 struct Engine : EngineStubs {
     ScriptSystem script;
+#ifdef CIV5_CORE_LIBRARY
+    Cl4UserInterface ui;
+#else
     UserInterface ui;
+#endif
     Database::Connection* db;
     ICvGameContext1* ctx;
     std::string cache;                                  // the DLL keeps its saved-game database here; ends with a backslash
@@ -1655,6 +1663,9 @@ typedef ICvGameContext1* (*GetContext)();
 #ifdef CIV5_CL2_REFERENCE
 #include "cl2_probe/readback.h"
 #endif
+#ifdef CIV5_CL4_REFERENCE
+#include "cl4_probe/reference.h"
+#endif
 
 static int usage(const char* why) { printf("%s\nusage: civ5host.exe --mode init|new|load --out <dir> --db <copy> --text <copy> [--game <dir>] [--dll <file>] [--save <file>] [--map <lua>] [--mods <registry.json>] [--seed N] [--turns N] [--command move|none] [--inject assert|dllassert|unsupported|hang|crash|stuckturn]\n", why); return 3; }
 
@@ -1906,6 +1917,9 @@ static int runHost(int argc, char** argv) {
     if (go && mode != "init") { stageBegin("validate"); go = stageEnd(validate(ctx, err) && snapshot(ctx, "initial"), err.empty() ? "snapshot failed" : err); }
 #ifdef CIV5_CL2_REFERENCE
     if (go && mode == "load") go = cl2Readback(engine.script.state(), out);
+#endif
+#ifdef CIV5_CL4_REFERENCE
+    if (go && mode == "load") go = cl4Readback(ctx, engine, out);
 #endif
     if (go && *g.arg("session")) {
         go = runSession(ctx, engine, err);

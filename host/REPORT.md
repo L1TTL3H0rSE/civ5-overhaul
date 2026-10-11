@@ -211,6 +211,124 @@ changes. No fixtures, pins, reference bundle or other worktree changed;
 the only main-worktree write is the explicitly requested C6b status. Local
 commits on `codex/C6b`, no push/merge.
 
+---
+
+# CL4
+
+**STATUS: DONE for the requested engine deliverables.** Object/callback/framework
+bridges, two final CL4 processes, CL2 compatibility and both paired CL3 T129/T130
+regressions are **PASS**. No client implementation or original-game acceptance
+is claimed. Final deployment:
+`host/work/cl4/qualified-bin-4/`; fresh run directories are behind
+`host/work/cl4/resume` → `D:\civ5-cl4-resume-20261011`.
+
+CL4 adds opt-in C ABI/Lua routes to the existing in-process core. The original
+CL2/CL3 entry points retain their meanings; the original callers, command
+parser, legal-command/submit/end-turn implementation and diplomacy/deal-choice
+paths are unchanged. [ABI and C4d integration table](core/README.md#cl4).
+
+| Delivery | Measured result and boundary |
+|---|---|
+| Scratch Deal | `UI.GetScratchDeal()` is the DLL's actual scratch workspace, pushed by `ICvScriptSystemUtility1`. VP itself represents it as a table with lightuserdata and its native `LuaTypes.Deal` metatable; CL4 does not construct a replacement. T128: from/to −1, start/duration/end 0, items 0. This resolves the provider route behind C4b observed frontier 1 / C4-STATE-04, not a rerun of C4b's 67 failed client calls. |
+| Selection/input | Native Unit1002 at (68,32), City1174 at (65,33), population 6, and native Plot identity agree with DLL getters and standalone host. Empty selections return one nil. Mode/focus/modifier/popup/city-screen inputs reach the actual core adapter; `CanDoControl` changes with focus. All 543 visible action predicates are exercised with UnitPanel's real argument shape, six offered. Pure selection/input leaves player observation bytes unchanged. |
+| Notifications | Native rebroadcast schedules without immediate Adds; native Update broadcasts/expires and refreshes the audit boundary. T128 cache is empty. T129 has four native IDs; three are dismissible, mandatory production ID324 is not. Forge production through `player_v1` removes ID324, leaving three. Native getters, seven copied Lua Added arguments, duplicate-Add replacement and real Remove callback agree. |
+| Callback/minimap services | Independent streams contain 40,515 total core events and 6,197 UI/engine callbacks, with ordered matching UI/engine payloads. Measured: 12 native Adds, one Remove and one autosave request. Minimap requests expose 166×118 map cells and `pending_renderer`; texture handle, pixel dimensions and padding are null. No successful texture event is invented. |
+| Client-root framework | The DLL's unmodified `InitLuaFramework` registers its listener on the attached root's `Threads`; repeat success preserves identity. The native listener actually requests `VPUI_loader` once. The supplied nine-mod inventory lacks that context; the resolver fails and native VP records `ToolTips.VPUI_loader=false`. Framework registration passes; full VPUI loading remains NOT RUN. |
+| Probe | Own Lua state from the bundle's `r1_lua.dll`, actual UI-shaped calls, standalone interface-getter reference and ordinary-host command replay. Twelve ABI refusals, missing-object cases, owner-thread checks, stack preservation, live-Lua close refusal and stale-handle refusal pass. No unsupported entries occur in the final CL4 runs. |
+
+Scratch allocation is retained from publication until core teardown, including
+the real trade-screen close. EUI's cached object remains identical. After the
+measured T128→T129 close it is empty with from/to 16/0 and native unsigned
+start/duration/end values 4294967295; Lua and interface getters agree. Unit,
+city and plot objects borrow native storage and must be reacquired after
+gameplay mutations. JSON and callback records have copied values; copy borrowed
+JSON before the next JSON-returning call. Close caller Lua before the core.
+All access stays on the opening OS thread; the two Lua states share one Lua DLL.
+
+## Qualification and preserved failures
+
+The final CL4 processes both pass native getter comparison and five standalone
+replay boundaries. Their **44 snapshot/observation files**, both full callback
+journals and all selected bridge values match exactly. Loaded state is this
+adapter's T128 state; it is not a claim about the original executable's first
+frame or automatic selection.
+
+The unchanged CL2 caller passes **42/42 HUD values**, both lifecycle cycles and
+the existing memory/handle limits. All **8** ordinary-host initial/final
+snapshot/observation files at T128/T139 are byte-identical to the preserved,
+hash-verified CL2 baseline. The CL3 T129 caller, its save/reload and standalone
+replay pass on both the committed baseline bundle and the final candidate;
+**52** snapshot/observation files are byte-identical across those processes.
+The additional complete T129→T130 round, save/reload and standalone replay pass
+on both bundles, with **56** snapshot/observation files byte-identical. CL3's
+native deadline controls were not rerun by CL4; their original evidence and
+code remain unchanged.
+
+An earlier resumed candidate failed CL2's unchanged 16 MiB retained-growth
+guard: **21.18 MiB** between closed cycles. The final core allocates the second
+callback queue only when CL4 is enabled, seeding still-undrained load callbacks
+from CL3's existing queue. Old callers do not allocate that queue. The final
+measurement is **8.39 MiB**, with closed handles **130→130**, and all assertions
+kept. The failure is retained; this two-cycle measurement is not an unlimited
+leak-free claim. Already drained CL3 history cannot be reconstructed when CL4
+is enabled later, so C4d should install UI before draining load callbacks.
+
+The resume audit parsed 797 old JSON/JSONL files and 2,839,523 complete JSONL
+records, and found five empty JSON artifacts from the disk-full period. Old
+in-flight work is NOT RUN for qualification. Those files were preserved and
+replacement runs used fresh D: directories; no old result was relabelled PASS.
+The final run audit parses **863 JSON/JSONL files and 2,376,317 JSONL records**
+without errors. During resumed qualification the minimum sampled free commit
+is **17,429.6 MiB** and C: free space is **42.8 GiB**; both gates record **zero
+waits**. Every 43-civ gamecore link uses the 8192 MiB threshold.
+Every uncommitted source was reviewed, and Python syntax/native Lua execution
+were checked. The complete offline build compiled all 173 VP translation units
+with `--jobs 2`; only the final core translation unit needed rebuilding after
+the memory correction. The standalone reference executable was built separately.
+
+Patch order: **17 x64 PASS; 11 x86 source-only PASS**. All 43 patched VP files
+match the fresh apply-check tree byte for byte. No VP source or patch changed.
+**33 pure tests PASS**. Build, probe, input and binary identities, gate samples
+and retained failures are collected in the [CL4 evidence artifact](../stand/evidence/cl4-core-bridges.json). The saved
+T128 input remains `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`.
+
+## Remaining owners and merge notes
+
+C4d must install the UI bridges before EUI includes, bootstrap on the root
+before creating contexts, schedule native notification Update and drain copied
+callbacks. The renderer owns minimap resources and delivery; the client owns
+dirty mapping/coalescing, popup conversion/acknowledgement, contexts, animation
+and lifecycle scheduling, and visibility filtering of full-world callbacks.
+Original event timing and complete unchanged VP/EUI HUD acceptance are
+**NOT VERIFIED / NOT RUN**. C4b observed items 3–6 remain outside this engine
+delivery. No source/mount, control, font, XML or raster gap was disguised.
+
+R12 dependencies stay explicit: grouping/toggling/cycling, command-implied
+selection and HandleAction/mode-target missions; in particular UnitPanel's
+`UI.SelectUnit(unit)` decodes omitted clear as false and refuses rather than
+silently changing it to true. Notification activation/dismissal must use shared
+`player_v1 notification_activate/notification_dismiss` entry points. Synchronous
+gameplay listener ownership remains a separate G12 integration question.
+
+Shared edits for Fable: `host.cpp` has the core-only adapter include/member
+switch and guarded reference hooks; `civ5core64.cpp` selects the derived engine
+and includes the new bridges; `civ5core64.h` only gains the headed CL4 tail block;
+`events.h` gains an optional UI mirror; `build_x64.py` gains offline mode, the
+8192 MiB gamecore-link gate and host-owned native thunks; `memory_gate.py` gains
+an optional minimum and the opt-in C: disk gate. New bridge code is under
+`host/core/lua_bridge*`; README additions are in its separate CL4 section.
+
+This is implementer contract/Ponytail self-review, not independent acceptance.
+No original game or x86 engine was run, no original executable was opened or
+inspected, and no analysis dump was read. No installed game/mod/save, client,
+client-bevy, fixture, pin or reference bundle was changed. The pre-relaunch
+builder's attempted Lua download failed DNS and downloaded no bytes; resumed
+builds use the verified local archive with `--offline`. No process was killed,
+no artifact was deleted to make space, and no push or merge was performed.
+The requested pipeline status is the sole authorized write outside this
+worktree and its D: run junction.
+
+---
 # CL3
 
 **STATUS: DONE for the requested engine deliverables.** The resumed build,
