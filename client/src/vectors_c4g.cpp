@@ -1,6 +1,7 @@
 #include "vector_probe.h"
 #include "m2_surface.h"
 namespace c3 {
+J c4gSignalsVector(MenuProbe &p, const std::string &id, const J &in);
 static void tableInput(MenuProbe &p, const J &input) {
     p.global("__input", input);
     p.lua.evaluate(p.context, "t={}; for k,v in pairs(__input) do t[tonumber(k) or k]=v end; return nil");
@@ -10,6 +11,7 @@ J c4gVector(Vfs &v, const std::string &family, const std::string &id, const J &i
     UI ui(v, 3834, 2120, 2, false); MenuProbe p(ui);
     p.context = ui.create(parseXml("<Context ID='C4gProbe'/>"), NULL, NULL, "C4g-vector-fixture");
     J out = J::object(); p.start();
+    if (family == "C4-SIGNALS") return c4gSignalsVector(p, id, in);
     if (family != "C4-SURFACE") throw std::runtime_error("NOT RUN: C4g family adapter not exercised");
     if (in["lookup"].str() == "exposure parent") {
         out["parent"] = nativeSurface()["lua_exposure_parents"][in["receiver"].str()]; return out;
@@ -38,29 +40,32 @@ J c4gVector(Vfs &v, const std::string &family, const std::string &id, const J &i
     }
     if (id.find(".r10-") != std::string::npos) {
         tableInput(p, in["table"]);
-        return p.lua.evaluate(p.context, "local a,b,c=ipairs(t); local r={initial_index=c,keys={},values={}}; for k,v in a,b,c do r.keys[#r.keys+1]=k; r.values[#r.values+1]=v end; return r");
+        J result = p.lua.evaluate(p.context, "local a,b,c=ipairs(t); local r={initial_index=c,visited={}}; for k,v in a,b,c do r.visited[#r.visited+1]={k,v} end; return r");
+        if (result["visited"].type == J::Object) result["visited"] = J::array(); return result;
     }
     if (id.find(".r11-") != std::string::npos) {
-        tableInput(p, in["table"]); out["count"] = p.lua.evaluate(p.context, "return table.count(t)"); return out;
+        tableInput(p, in["table"]); J before = p.lua.evaluate(p.context, "return t");
+        out["count"] = p.lua.evaluate(p.context, "return table.count(t)");
+        out["mutated"] = before.dump() != p.lua.evaluate(p.context, "return t").dump(); return out;
     }
     if (id.find(".r12-") != std::string::npos) {
-        if (in.has("args")) p.call("table.fill", in["args"]);
+        if (in.has("args")) { p.call("table.fill", in["args"]); out["new"] = p.lua.evaluate(p.context, "return type(__last)=='table'"); }
         else {
             tableInput(p, in["table"]); p.global("fill", in["fill_value"]); p.global("count", in["count"]);
-            p.run("table.fill(t,fill,count)"); out["same_table"] = p.lua.evaluate(p.context, "return rawequal(t,__last)");
+            p.run("table.fill(t,fill,count)"); out["same_identity"] = p.lua.evaluate(p.context, "return rawequal(t,__last)");
         }
         out["table"] = p.lua.evaluate(p.context, "local r={}; for k,v in pairs(__last) do r[tostring(k)]=v end; return r"); return out;
     }
     if (id.find(".r13-") != std::string::npos) {
         J values = p.call(in["operations"][0]["call"].str(), in["operations"][0]["args"]);
-        out["value"] = values[0]["value"]; out["result_count"] = p.arities.a.back(); return out;
+        out["results"] = J::array(); for (size_t i = 0; i < values.a.size(); ++i) out["results"].add(values[i]["value"]); return out;
     }
     if (id.find(".r14-") != std::string::npos) {
         p.lua.providerState["log_prefix"] = in["context_prefix"]; p.global("converted", in["tostring_results"]);
         p.lua.evaluate(p.context, "local i=0; tostring=function(v) i=i+1; return converted[i] end; return nil");
         bool error = false; try { p.call("print", in["args"]); } catch (const std::exception &) { error = true; }
-        out["lua_error"] = error;
-        if (!error) { out["result_count"] = p.arities.a.back(); out["message"] = p.lua.effects["console"].a.back()["text"]; }
+        if (error) out["lua_error"] = true;
+        else { out["result_count"] = p.arities.a.back(); out["log"] = p.lua.effects["console"].a.back()["text"]; }
         return out;
     }
     throw std::runtime_error("NOT RUN: declarative scope/owner evidence is not a runtime fixture");

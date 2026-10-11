@@ -64,6 +64,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     if (name == "Modding.GetActivatedModEntryPoints") {
         J args = J::array(); args.add(luaL_checkstring(L, 1));
         J rows = modRows("SELECT e.* FROM ModEntryPoints e JOIN Mods m ON e.ModID=m.ModID AND e.Version=m.Version WHERE m.Activated=1 AND e.Type=?", args);
+        if (nativeEnabled()) effects["addin_declarations"][args[0].str()] = rows;
         int id = (int)iterators.size(); iterators.push_back(rows); iteratorPositions.push_back(0);
         closure(L, n, "ScenarioIterator." + J(id).dump()); return 1;
     }

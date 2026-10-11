@@ -24,6 +24,7 @@ struct Subscription {
 struct PendingEvent {
     std::string name;
     J args;
+    J request;
 };
 struct QueryCursor {
     Statement *statement;
@@ -104,6 +105,8 @@ class LuaHost : public Hooks {
     bool nativeEnabled() const;
     void nativeRuntime();
     int nativeRuntimeCall(lua_State *L, Node *node, const std::string &name);
+    int nativeEventCall(lua_State *L, Node *node, const std::string &name);
+    void consumeNativeEvent(const PendingEvent &event);
     void prepareCoreUI();
     void initializeCoreFramework();
     void registerCoreContext(Node *node);
@@ -137,7 +140,7 @@ class LuaHost : public Hooks {
     void initialize(Node *node);
     void cleanup(Node *node);
     void dispatchEvent(const std::string &name, const J &args);
-    void dispatchLuaEvent(lua_State *L, const std::string &name, int first);
+    void dispatchLuaEvent(lua_State *L, const std::string &name, int first, Node *local = NULL);
     void pump();
     J include(Node *node, const std::string &pattern, bool all);
 };
