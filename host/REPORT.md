@@ -1,3 +1,32 @@
+# C4h
+
+**STATUS: PARTIAL — IMPLEMENTER 14a, `codex/C4h`.** The 125/125 clean-context target is not achieved. All ten native areas were addressed, with separate area commits, before the first fresh M2 generation. The complete 1,458-entry / 63-area C4g manifest remains the registration and diagnosis envelope; missing providers and UNKNOWN domains are explicit failures, never successful empty replacements.
+
+| Measured run | Fixed clean lifecycles / 125 | Fixed contexts attempted | Addins executed / 22 | Addin top-level completed |
+|---|---:|---:|---:|---:|
+| Unedited main on CL5 | 76 | 124 | 0 | 0 |
+| Final T128 | 30 | 124 | 22 | 11 |
+| Fresh T128 repeat | 30 | 124 | 22 | 11 |
+| T129 resume | 30 | 124 | 22 | 11 |
+
+The historical C4f CL4 ledger and its CL5 remeasurement each report 77/125 attempted-context lifecycles. That denominator includes conditional `CivilopediaScreen/VPUI_common` and omits the unattempted fixed `EspionageOverview/EmptyPopup`. C4h also reports the fixed manifest IDs 0–124, without changing the target. The lower fresh count exposes missing loaded providers previously hidden by cold-menu behavior; it is not a successful HUD regression fix.
+
+Execution: all three final M2 processes loaded and closed the exact CL5 bundle, used its single `r1_lua.dll`, and left the owner save copy unchanged. Framework registration, top-level/include execution, init, native-event callback, update, shutdown and teardown are recorded separately. All 22 addin roots have actual source/hash execution records. Native notifications reach the T129 cache (IDs 321–324), but the failed NotificationPanel has no visible content or executed notification callback. Independent core values are T128 gold 62 (+14), culture 481, faith 725, science 16, year -800; T129 gold 76 (+14), culture 590, faith 741, science 16, year -775. These are not substituted into the broken TopPanel.
+
+Five actual Lua adapters submitted the exact CL5 legal tuples for unit cycling, research, production, notification activation and dismissal on a disposable T129 copy. Policy is NOT RUN: no legal candidate. The interactive continuation required its recorded canonical Library choice on that separate command copy. The static T129 capture uses the synchronous API on the same CL5; its full public observation and legal envelope exactly equal the independently measured interactive mandatory pause. Caller Lua remains unavailable during that pause, so live interactive HUD support is not qualified.
+
+Repeatability: all three P2 frames in each M2 run have SHA-256 `cb46666c89b56c6b93ce8d73b165240a9afb4807a45fe46479ac7a69e31f3b3e`. Every repeated T128 RGBA pair has zero changed pixels, without masking. T129 produces the same visibly incomplete image. Both 1917x1060 previews have SHA-256 `def20cb1763e9eee18b4ed4a60bf396212612c7bb228c8f52af665f0b1bff213`; they were visually inspected and show overlapping/clipped top labels, absent unit/notification content and an empty minimap.
+
+Bounded conformance: the final full runner has **1522 PASS / 5 FAIL / 238 NOT RUN of 1765**, across 65 families (unedited baseline 1113/4/648). Expected values remain in Python. Three inherited C4 failures and two strict float32 UV comparisons remain; no fixture, pin or tolerance was changed. SV preserves **915/22/131 of 1068**. Its read-only state check passes, and all three diagnostic-camera frames have SHA-256 `508d325e41acc0e758b49a76c397950809c40e2f60eb82bae64fe3709f3500b3`. All six successful implementation builds retained M1 **707/707**, self-test PASS and three P2 frames `8f206612…`.
+
+Coverage and remaining limits: PreGame acquisition, client GameEvents hooks, localization/date, native world/minimap/ArtInfo, SaveData, session and other providers remain under the existing 18 CL-C4G-* dependencies. The actual CL5 `Game.GetTurnString()` audit exited 78 at the `number #` transform; captures retain a named error boundary for that exact core/gamecore pair, with no replacement date. Source order still has 24 collisions and 47 missing declared imports. Registered names, stable frames, tuple acceptance and supplied-state vectors do not prove complete native UI behavior. **Owner M2 pixels are NOT VERIFIED until the Astra reference.**
+
+Build: `client.exe` SHA-256 `579c9f606c2a686dacdbbb3f65398830da9ecd883d2aaeac9b7007245b77ca6e`; CL5 core `1d3fc87d…`, gamecore `ef361f12…`, Lua `a97cb9f7…`. All full bundle hashes and the matching import-library hash are retained in evidence and were rechecked against the final bundle. D: usage is 10.974 GiB of the 40 GiB cap. Two SV shader-gate waits of 60 seconds occurred at 5762.5 and 6001.1 MB; compilation waited for admission. Every admitted compiler/linker, runtime shader and core-load gate met the required thresholds; nothing was killed or deleted to free space.
+
+14a COMPLIED: no `host/work/analysis/**`, Firaxis DLL/EXE inspection, original game, x86 engine, Computer Use, `.env`, downloads, protected input changes, host implementation/client-bevy/vp-src edits, push or merge. Local commits only in this worktree; the requested main-worktree `host/work/pipeline/C4h/impl-status.md` is the sole external write. This is a self-review, not independent review.
+
+Full [evidence](../stand/evidence/c4h-m2.json), [named gaps with source locations](../client/spec/c4h-open-questions.md), and ignored [T128](work/astra/20261011-c4h/t128-1917x1060.png) / [T129](work/astra/20261011-c4h/t129-1917x1060.png) previews accompany the requested implementation status.
+
 # CL5
 
 **STATUS: PARTIAL — ENGINE implementation and bounded interactive qualification.**

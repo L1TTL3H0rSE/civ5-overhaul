@@ -1,5 +1,7 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+**C4h — PARTIAL, pinned CL5.** All ten native areas were addressed before the first fresh M2 generation. The final T128 load and T129 resume each have 30/125 clean context lifecycles and 22/22 executed addins (11 top-level completions); PreGame, core hooks, localization and renderer/provider gaps remain explicit. C4 is 1522 PASS / 5 FAIL / 238 NOT RUN of 1765; SV preserves its measured baseline 915/22/131 of 1068; M1 remains 707/707, self-test PASS and `8f206612…`. Owner M2 pixels are **NOT VERIFIED**. See [C4h evidence](../stand/evidence/c4h-m2.json) and [named gaps](spec/c4h-open-questions.md).
+
 ## C6f strategic layers and clicks
 
 `--sv` shares C4d's qualified CL4 bundle and its single Lua. At the declared

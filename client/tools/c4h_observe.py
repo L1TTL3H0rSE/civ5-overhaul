@@ -77,6 +77,8 @@ def summarize(directory):
         addins.append(dict(id=source['id'], request=source['request'], route=source['route'],
             attempted=len(attempts), executed=len(executed), completed=sum(r.get('completed', False) for r in executed),
             records=[{k:r[k] for k in ('context', 'path', 'sha256', 'completed', 'failure') if k in r} for r in executed],
+            lifecycles=[dict(context=name, phases=dict(phases[name]))
+                        for name in sorted({r['context'] for r in executed})],
             status='EXECUTED' if executed else 'NOT RUN'))
     assert len(addins) == 22
     return dict(directory=run['directory'], legacy_c4f_counts={k:v for k,v in run['contexts'].items() if k != 'ledger'},
