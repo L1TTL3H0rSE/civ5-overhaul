@@ -18,7 +18,16 @@ STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
 def write(path, value):
     path = path.resolve()
     assert path.is_relative_to(STORAGE.resolve()), 'D: run evidence only'
-    path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    data = json.dumps(value, indent=2) + '\n'
+    if len(data.encode('utf-8')) >= 1 << 20:
+        disk_gate('write ' + path.name)
+    path.write_text(data, encoding='utf-8')
+
+
+def copy_file(source, target):
+    if Path(source).stat().st_size >= 1 << 20:
+        disk_gate('copy ' + Path(source).name)
+    return shutil.copy2(source, target)
 
 
 def large_directory(path):
@@ -71,7 +80,7 @@ def prepare_run(name, profile_name):
         else:
             before = identity(source)
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
+            copy_file(source, target)
             after = identity(target)
             assert before['sha256'] == after['sha256'] and identity(source) == before
             records.append(dict(source=before, copy=after))

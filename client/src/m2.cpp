@@ -71,6 +71,7 @@ class Core {
         const std::string working[] = {database, localization};
         report["working_data"] = J::object();
         for (int i = 0; i < 2; ++i) {
+            svDiskGate("M2 working DATA copy");
             require(CopyFileW(wide(config[data[i]]["path"].str()).c_str(), wide(working[i]).c_str(), TRUE) != 0,
                     "M2 core needs fresh writable DATA copies: " + working[i]);
             require(hash(readFile(working[i])) == report["data_before"][data[i]].str(), "M2 DATA copy mismatch");
@@ -149,17 +150,18 @@ class Core {
             lua_pop(lua.state, 1);
         }
         if (!attach(handle, lua.state)) throw std::runtime_error(error());
-        lua.prepareCoreUI();
-        auto install = (decltype(&civ5core_lua_install_ui))GetProcAddress(library, "civ5core_lua_install_ui");
-        require(install != NULL, "CL4 UI installer missing");
-        if (!install(handle, lua.state)) throw std::runtime_error(error());
-        report["cl4_ui_installed_before_drain"] = true;
         lua_pushnil(lua.state);
         while (lua_next(lua.state, LUA_GLOBALSINDEX)) {
             if (lua_type(lua.state, -2) == LUA_TSTRING && !existing.count(lua_tostring(lua.state, -2)))
                 lua.coreGlobals.insert(lua_tostring(lua.state, -2));
             lua_pop(lua.state, 1);
         }
+        lua.prepareCoreUI();
+        auto install = (decltype(&civ5core_lua_install_ui))GetProcAddress(library, "civ5core_lua_install_ui");
+        require(install != NULL, "CL4 UI installer missing");
+        if (!install(handle, lua.state)) throw std::runtime_error(error());
+        lua.coreHandle = handle;
+        report["cl4_ui_installed_before_drain"] = true;
         require(lua.coreGlobals.count("Game") && lua.coreGlobals.count("Players") &&
                 lua.coreGlobals.count("Map") && lua.coreGlobals.count("Teams"), "core namespaces absent after attachment");
         report["attached"] = true; report["root_before_contexts"] = true;
@@ -205,6 +207,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     UI ui(v, physical.x, physical.y);
     LuaHost lua(ui);
     core.bind(lua);
+    lua.initializeCoreFramework();
+    lua.checkCoreBridges();
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"game_view_present\":false,\"core_busy\":false,\"city_screen_up\":false}");
     SvSession strategic;
     if (args.count("--sv")) {
@@ -246,6 +250,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     diagnostics(ui, lua);
     lifecycle(lua, "Events.SequenceGameInitComplete");
     lifecycle(lua, "Events.LoadScreenClose");
+    lua.pumpCoreCallbacks(true);
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
     diagnostics(ui, lua);
@@ -270,6 +275,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         Sleep(600);
         double now = seconds();
         ui.tick(ui.root, now-previous); previous = now;
+        lua.pumpCoreCallbacks(true);
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);

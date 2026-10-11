@@ -21,6 +21,7 @@ Node *luaControl(lua_State *L, int i) {
 LuaHost::LuaHost(UI &u)
     : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
       data(NULL), closeRequested(false), sequence(0) {
+    coreHandle = 0; frameworkReady = false;
     require(state != NULL, "Lua allocation");
     luaL_openlibs(state);
     lua_newtable(state); lua_newtable(state); lua_pushliteral(state, "k");
@@ -389,6 +390,7 @@ void LuaHost::environment(Node *n) {
     c.environment = luaL_ref(L, LUA_REGISTRYINDEX);
     lua_replace(L, LUA_GLOBALSINDEX);
     contexts[n] = c;
+    if (frameworkReady) registerCoreContext(n);
 }
 bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name) {
     environment(n);
@@ -503,6 +505,11 @@ void LuaHost::cleanup(Node *n) {
                 e->second.erase(e->second.begin() + i - 1);
             }
     if (contexts.count(n)) {
+        if (frameworkReady) {
+            lua_getglobal(state, "Threads");
+            lua_rawgeti(state, LUA_REGISTRYINDEX, contexts[n].threadRef);
+            lua_pushnil(state); lua_rawset(state, -3); lua_pop(state, 1);
+        }
         luaL_unref(state, LUA_REGISTRYINDEX, contexts[n].environment);
         luaL_unref(state, LUA_REGISTRYINDEX, contexts[n].threadRef);
         contexts.erase(n);
@@ -648,6 +655,8 @@ int LuaHost::call(lua_State *L) {
     m2Trace(*h, "provider enter", record);
     try {
         int results = h->dispatch(L, n, name);
+        if (h->coreHandle && (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
+            h->syncCoreInput();
         J values = J::array();
         for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));
         h->calls[traceIndex]["results"] = values;

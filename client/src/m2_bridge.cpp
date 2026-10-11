@@ -1,0 +1,159 @@
+#include "m2.h"
+#include "../../host/core/civ5core64.h"
+namespace c3 {
+template<class T> static T bridge(const char *name) {
+    T result = (T)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name);
+    require(result != NULL, std::string("CL4 export missing: ") + name);
+    return result;
+}
+static void accepted(int result) {
+    if (!result) throw std::runtime_error(bridge<decltype(&civ5core_last_error)>("civ5core_last_error")());
+}
+static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
+static J rootRead(LuaHost &host, const char *code) {
+    lua_State *L = host.state; int top = lua_gettop(L);
+    int rc = luaL_loadstring(L, code);
+    if (!rc) rc = lua_pcall(L, 0, 1, 0);
+    std::string error = rc ? lua_tostring(L, -1) : "";
+    J result = rc ? J() : host.get(L, -1); lua_settop(L, top);
+    require(rc == 0, "CL4 client bridge check: " + error); return result;
+}
+void LuaHost::checkCoreBridges() {
+    J report = J::object();
+    report["before"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
+    require(report["before"]["unit"].type == J::Null && report["before"]["city"].type == J::Null,
+        "bridge check requires fresh unselected UI");
+    report["scratch"] = rootRead(*this, "local a=UI.GetScratchDeal(); local b=UI.GetScratchDeal(); return {same=rawequal(a,b), type=type(a), instance_type=a and type(rawget(a,'__instance'))}");
+    report["nil_selection"] = rootRead(*this, "return {unit=UI.GetHeadSelectedUnit()==nil, city=UI.GetHeadSelectedCity()==nil, raw_unit_id=UI.GetSelectedUnitID()}");
+    J objects = rootRead(*this, "local id=Game.GetActivePlayer(); local p=Players[id]; local r={player=id}; for u in p:Units() do r.unit=u:GetID(); r.x=u:GetX(); r.y=u:GetY(); break end; for c in p:Cities() do r.city=c:GetID(); break end; return r");
+    int player = (int)objects["player"].num();
+    try {
+        if (objects.has("unit")) {
+            accepted(bridge<decltype(&civ5core_ui_select_unit)>("civ5core_ui_select_unit")(coreHandle, player, (int)objects["unit"].num()));
+            report["live_unit"] = rootRead(*this, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID(), raw_id=UI.GetSelectedUnitID()}");
+            require(report["live_unit"]["id"].num(-1) == objects["unit"].num(), "CL4 selected unit identity");
+            accepted(bridge<decltype(&civ5core_ui_select_plot)>("civ5core_ui_select_plot")(coreHandle, (int)objects["x"].num(), (int)objects["y"].num()));
+            report["plot"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle))["plot"];
+        }
+        if (objects.has("city")) {
+            accepted(bridge<decltype(&civ5core_ui_select_city)>("civ5core_ui_select_city")(coreHandle, player, (int)objects["city"].num()));
+            report["live_city"] = rootRead(*this, "local c=UI.GetHeadSelectedCity(); return {id=c and c:GetID()}");
+            require(report["live_city"]["id"].num(-1) == objects["city"].num(), "CL4 selected city identity");
+        }
+    } catch (const std::exception &e) { report["failure"] = e.what(); }
+    accepted(bridge<decltype(&civ5core_ui_select_unit)>("civ5core_ui_select_unit")(coreHandle, -1, -1));
+    accepted(bridge<decltype(&civ5core_ui_select_city)>("civ5core_ui_select_city")(coreHandle, -1, -1));
+    accepted(bridge<decltype(&civ5core_ui_select_plot)>("civ5core_ui_select_plot")(coreHandle, -1, -1));
+    report["after"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
+    report["delayed_death"] = "NOT RUN: no qualified dying-unit fixture; no gameplay mutation";
+    effects["cl4_bridge_check"] = report;
+    writeText("client/out/m2-bridge-check.json", report.dump() + "\n");
+}
+void LuaHost::initializeCoreFramework() {
+    require(coreHandle && contexts.empty(), "CL4 framework requires attached root before contexts");
+    lua_newtable(state); lua_setglobal(state, "Threads");
+    J includes = J::array();
+    for (size_t i = 0; i < ui.vfs.includeList.size(); ++i) includes.add(ui.vfs.includeList[i]);
+    push(state, includes); lua_setglobal(state, "IncludeFileList");
+    lua_newtable(state); lua_pushvalue(state, -1);
+    services["MapModData"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "MapModData");
+    // The native framework captures this real EXE database provider at bootstrap.
+    lua_newtable(state); lua_newtable(state); closure(state, NULL, "GameInfo.lookup");
+    lua_setfield(state, -2, "__index"); lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1); services["GameInfo"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "GameInfo");
+    lua_newtable(state);
+    for (auto i = coreGlobals.begin(); i != coreGlobals.end(); ++i) {
+        lua_getglobal(state, i->c_str()); lua_setfield(state, -2, i->c_str());
+    }
+    lua_getglobal(state, "MapModData"); lua_setfield(state, -2, "MapModData");
+    lua_setglobal(state, "GameCore");
+    accepted(bridge<decltype(&civ5core_lua_init_framework)>("civ5core_lua_init_framework")(coreHandle, state));
+    frameworkReady = true;
+    effects["cl4_framework"] = "registered on client root; VPUI context loading recorded separately";
+    effects["cl4_callbacks"] = J::array();
+    effects["cl4_inputs"] = J::array();
+    effects["cl4_minimap"] = J::array();
+    syncCoreInput();
+}
+void LuaHost::registerCoreContext(Node *n) {
+    LuaContext &context = contexts[n];
+    lua_State *L = context.thread;
+    std::string name = n->id.empty() ? n->instance.substr(n->instance.find_last_of('/') + 1) : n->id;
+    lua_pushlstring(L, name.data(), name.size()); lua_setglobal(L, "StateName");
+    // VP observes registration before the client's already-built service values are published.
+    const char *registration =
+        "local threads,thread,env=...; local keys={'ContextPtr','Events','LuaEvents','UI','Matchmaking','PreGame','Controls'}; "
+        "local values={}; for i,k in ipairs(keys) do values[i]=rawget(env,k); rawset(env,k,nil) end; "
+        "threads[thread]=env; for i,k in ipairs(keys) do env[k]=values[i] end; "
+        "for i,k in ipairs(keys) do env[k]=values[i] end";
+    int top = lua_gettop(state);
+    require(luaL_loadstring(state, registration) == 0, "framework registration compile");
+    lua_getglobal(state, "Threads");
+    lua_rawgeti(state, LUA_REGISTRYINDEX, context.threadRef);
+    lua_rawgeti(state, LUA_REGISTRYINDEX, context.environment);
+    int rc = lua_pcall(state, 3, 0, 0);
+    std::string error = rc ? lua_tostring(state, -1) : "";
+    lua_settop(state, top);
+    require(rc == 0, "CL4 context registration: " + error);
+}
+void LuaHost::syncCoreInput() {
+    if (!coreHandle) return;
+    J current = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
+    civ5core_ui_input input = {sizeof(input)};
+    input.interface_mode = (int)current["interface_mode"].num();
+    input.interface_mode_value = (int)current["interface_mode_value"].num();
+    // Capture mode has no focused window/widget or keyboard modifiers.
+    input.popup_up = !ui.popups.empty();
+    input.city_screen_up = current["city_screen_up"].boolean();
+    accepted(bridge<decltype(&civ5core_ui_set_input)>("civ5core_ui_set_input")(coreHandle, &input));
+    J after = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
+    effects["cl4_inputs"].add(after);
+}
+void LuaHost::pumpCoreCallbacks(bool update) {
+    if (!coreHandle) return;
+    syncCoreInput();
+    if (update && !effects.has("cl4_initial_rebroadcast")) {
+        accepted(bridge<decltype(&civ5core_ui_rebroadcast_notifications)>("civ5core_ui_rebroadcast_notifications")(coreHandle));
+        effects["cl4_initial_rebroadcast"] = "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED";
+    }
+    if (update) accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
+    for (;;) {
+        J batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle));
+        require(batch.type == J::Array, "CL4 callback array required");
+        if (batch.a.empty()) break;
+        for (size_t i = 0; i < batch.a.size(); ++i) {
+            J row = batch[i];
+            row["client_sequence"] = sequence++;
+            row["disposition"] = "NOT RUN: callback-to-Lua mapping/visibility requires contract";
+            std::string name = row["name"].str();
+            if (name == "ui.AddNotification" || name == "ui.RemoveNotification") {
+                const char *keys[] = {"iID", "type", "cTooltip", "cSummary", "iGameData", "iExtraGameData", "ePlayer"};
+                J fields = J::object(), args = J::array();
+                for (size_t j = 0; j < row["payload"].a.size(); ++j) fields[row["payload"][j]["name"].str()] = row["payload"][j]["value"];
+                require(fields.has("iID") && fields.has("ePlayer"), "CL4 notification ID/player payload contract");
+                bool add = name == "ui.AddNotification";
+                if (add) for (int j = 0; j < 7; ++j) {
+                    require(fields.has(keys[j]), "CL4 notification field missing: " + std::string(keys[j])); args.add(fields[keys[j]]);
+                } else { args.add(fields["iID"]); args.add(fields["ePlayer"]); }
+                J current = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
+                if (fields["ePlayer"].num() != current["player"].num()) row["disposition"] = "filtered: another player's notification";
+                else {
+                    // Copy each occurrence: a later Add/Remove can already have changed the native cache.
+                    row["lua_event"] = add ? "Events.NotificationAdded" : "Events.NotificationRemoved";
+                    row["lua_args"] = args; row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
+                    try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
+                    catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
+                }
+            } else if (name == "CL4.RequestMinimapBroadcast") {
+                row["disposition"] = "pending renderer; no texture event";
+                effects["cl4_minimap"].add(row);
+            }
+            effects["cl4_callbacks"].add(row);
+        }
+    }
+    effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
+    writeText("client/out/m2-bridges.json", effects.dump() + "\n");
+}
+}

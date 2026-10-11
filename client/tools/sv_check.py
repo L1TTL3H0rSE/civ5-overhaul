@@ -11,7 +11,7 @@ import time
 from asset_inventory import GAME, MODS
 from c4b_profile import identity, OUT, REPO
 from sv_gate import disk_gate
-from sv_storage import large_directory, prepare_run, write
+from sv_storage import large_directory, prepare_run, write, copy_file
 
 
 def main():
@@ -87,7 +87,7 @@ def main():
         for pattern in ('sv-*.json', 'sv-*.jsonl', 'sv-frame-*.png', 'm2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'memory-gates.jsonl', 'disk-gates.jsonl'):
             for path in runtime_out.glob(pattern):
                 if path.stat().st_mtime >= start:
-                    shutil.copy2(path, directory / path.name)
+                    copy_file(path, directory / path.name)
         shutil.copy2(OUT / 'sv-vectors.json', directory / 'sv-vectors.json')
         write(directory / 'identity.json', dict(executable=identity(OUT / 'client.exe'),
             profile=identity(runtime_out / 'sv-profile.json'), source_profile=identity(OUT / 'sv-profile.json'),

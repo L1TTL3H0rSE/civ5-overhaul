@@ -61,6 +61,8 @@ class LuaHost : public Hooks {
     J lastFailure;
     J providerState, effects;
     std::set<std::string> coreGlobals;
+    unsigned long long coreHandle;
+    bool frameworkReady;
     J pregame;
     std::vector<Database *> stores;
     std::vector<J> iterators;
@@ -96,6 +98,11 @@ class LuaHost : public Hooks {
     int preGame(lua_State *L, Node *node, const std::string &name);
     void bootstrap();
     void prepareCoreUI();
+    void initializeCoreFramework();
+    void registerCoreContext(Node *node);
+    void syncCoreInput();
+    void pumpCoreCallbacks(bool update);
+    void checkCoreBridges();
     void loadPreGameSettings(const std::string &phase);
     void resetSlots();
     void setMapScript(const std::string &path);
