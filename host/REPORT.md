@@ -145,6 +145,179 @@ repeatability and coverage are reported separately from NOT VERIFIED pixels.
 
 ---
 
+# R12
+
+## Integration with main, 11 October morning
+
+**Integration PASS; overall R12 remains PARTIAL for organic continuation.**
+Merged main `62801c0604cdbc2d20d21854203d5f97f9a7e934` locally on `codex/R12`, merge `8c57592`.
+A fresh offline 43-civ build compiled all 173 VP translation units with two jobs;
+all 224 build operations and two CL4 reference operations have admission receipts.
+Minimum admitted free commit: 16624.41 MiB;
+43-civ links require 8192 MiB, other compiler/load operations 6144 MiB.
+C: stayed above 10 GiB; no memory wait occurred during the successful build.
+
+| Merged bundle qualification | Result |
+|---|---|
+| Unchanged CL2 caller | 42/42 HUD fields, all eight T128/T139 files byte-identical; retained growth 9,306,112 bytes under the unchanged 16,777,216-byte bound |
+| CL3 | T129 and T129→T130, producer save/reload and standalone replay PASS; 10/11 boundary comparisons, tolerance 0 |
+| Historical CL3 comparison | 50/52 and 54/56 exact files; only the two pending trade observations contain the accepted R12-1 message and Accept/counteroffer additions; every other field is equal |
+| CL4 enabled | Two fresh processes; bridges vs DLL getters and standalone PASS; 46 snapshot/observation files and four callback streams byte-identical |
+| R12 | All 34 legal/refusal unit/build pairs and all 12 original trade scenarios plus a short Edit check PASS through CL4-enabled core and ordinary standalone host; all nine R11 offer tuples accepted; producer reloads PASS |
+| Hostile warning | Native MEAN_RESPONSE button2 at T133/player14, assistance 0→−225, war 0→0 in both adapters |
+| Tests and patch order | host 66 tests (3 skipped), stand 148 (34 skipped), CL4 5 tests; original 17 x64/11 x86 and opt-in R12 20 x64/12 x86 patch application PASS |
+
+The initial merged compile exposed a concrete UI-type const_cast error in the
+accepted-deal callback; the fix casts through the owning Engine. Close now releases
+both CL3 and CL4 queues before native teardown. Disk-gate receipts are serialized
+for parallel compiler threads. CL4 reference builds preserve linker paths across
+the private output junction.
+
+The first CL4 replay correctly failed R12's all-journal guard: client-only selection
+inputs had no standalone equivalent. The probe now performs those checks in a
+separate fresh load, preserves their two callback streams, and reloads the original
+input for common gameplay. No journal exclusion or native guard was added.
+The failed build, missing-zlib deployment attempts and selection mismatch remain
+in the integration evidence. The unchanged verified local zlib was staged without
+downloads; original inputs and previous artifacts were preserved.
+
+To fit the launch budget, the two long embassy scenarios ran ahead in fresh processes. The original coordinator later refused their existing output directory before starting a duplicate native process. Its scheduling failure is retained; the resumed coordinator verifies the original successful commands, binary hashes and reports, followed by the full journal audit. All reported native cases have their own completed process receipts.
+
+Merged game DLL SHA256 `00d5df74a1fdadc3e9550eb2ac4e1240ced4a3e7613e4b91b628f28bd0781d45`;
+core `32396f4a11b4c57771b9ffec9a8bdf9f162b2b3784eed7fbd3a2d270f015b608`; host `331c17a7e978249573fa46fd2290b0102e6a8f45654949db84dd936d77d515c3`.
+[Evidence](../stand/evidence/r12-owner-game.json), key `integration`, contains
+per-case reports, exact refusals, timings, hashes and the retained failures.
+Raw artifacts and reproducible task receipts are under `host/work/r12/integration/`;
+current status is `host/work/pipeline/R12/impl-status.md`.
+
+Organic continuation was not re-qualified by this integration run: its recorded
+T178 Congress prerequisites and promotion XP absence remain absence, not coverage.
+Full client M3/M4, war-producing MEAN_RESPONSE and original-client conformance
+remain outside these probes. The prior R12 limits and evidence below stay in force.
+
+### Earlier R12 qualification
+
+**STATUS: PARTIAL.** The shared x64 player boundary now executes native trade
+acceptance/editing/counteroffers, the hostile warning response, the added human
+unit commands, first contact, cooperative-war requests and generous gifts.
+Original R11 v2 T149/T152 files refuse the existing DB identity guard in both
+adapters (R12-01). They were neither altered nor migrated. The continuation
+experiment reconstructs original T139 and compares its T152 boundary to R11;
+this does not satisfy literal loading of the latest R11 checkpoint.
+[Compact evidence and exact refusal reasons](../stand/evidence/r12-owner-game.json).
+
+All nine measured R11 AI-offer tuples were accepted through both adapters,
+including open borders, embassy and GPT combinations. Native editing removes
+and restores observed items, validates gold/GPT, rejects duplicates and invalid
+amounts, and distinguishes an AI refusal from an invalid request. Equalization
+produces a native counteroffer that can be accepted. Nothing is inserted into a
+deal by inference. The unchanged state 13 button 2 sends MEAN_RESPONSE: at T133,
+speaker 14 assistance changes 0 to -225 (native speed scale 150 and cap -225),
+without war in this measured sample. A war caused by this particular response
+remains NOT RUN; the cooperative-war declaration is a different native event.
+
+34 unit/build scenarios pass legal submission and structured refusal through
+host and core at tolerance 0. Fortify, sleep, alert and wake use the unchanged
+owner T139 save. Heal, upgrade, multi-plot movement, embark/disembark, founding,
+pillage, ranged combat, three city-combat variants and all 19 Rome Worker build
+types use explicitly labelled loaded copies. Worker refusals retain the same
+BUILD symbol and ask an awake warrior to perform it; native CanBuild refuses.
+City attacks also refuse an absent player before querying its team.
+The complete per-case commands, native reasons, setup hashes and comparison
+records are in the evidence; other civilizations' unique builders/workboats
+are not qualified.
+
+Path previews come from native A*, with native turns and plots. A controlled
+invisible-unit change alters ordinary native destination permission but leaves
+the preview and old adjacent-move legal query identical. An unrevealed-terrain
+change is also invisible to the query. The preview only traverses currently
+visible plots and ignores invisible stacking units; execution uses ordinary
+flags 0 and may refuse or differ. Movement through explored fog or unrevealed
+terrain is outside this implementation's coverage (R12-04). A separate hidden
+city control reproduced a ZOC leak (remaining moves 60 vs 0); selective native
+ZOC excluding invisible plots fixes it (60 in both cases). Final metadata
+reports flags 1048834, with execution still flags 0. This laboratory control
+sets CORE_DELAYED_VISIBILITY=0 only in its copied database (R12-13).
+
+The explicit native-filtered B1 profile keeps unit order, frontier ranking and
+Skip fallback while restricting movement to native legal_commands. Original
+geometric B1 stopped at T177 on CargoShip6028 (R12-12); both failures remain. The next full repeats9/10 both time out during native
+diplomacy at T178. Their healthy prefix and failure are preserved.
+Core-only checkpoint continuations cannot substitute for complete host parity.
+Trade-route creation/relocation is outside this command vocabulary.
+
+| Run | Adapter | Whole run | Last turn | Turn samples, excluding load | Mean s/turn | Max s/turn | Max private MiB |
+|---|---|---|---:|---:|---:|---:|---:|
+| organic-resume-9 | core | FAIL | 178 | 26 | 69.179 | 136.715 | 585.48 |
+| organic-resume-9 | host | NOT RUN | 178 | 0 | - | - | - |
+| organic-resume-10 | core | FAIL | 178 | 26 | 68.973 | 136.327 | 583.48 |
+| organic-resume-10 | host | NOT RUN | 178 | 0 | - | - | - |
+| organic-checkpoint-1 | core | NOT RUN | 189 | 23 | 89.137 | 178.619 | 644.92 |
+| organic-checkpoint-1 | host | NOT RUN | 189 | 0 | - | - | - |
+| organic-checkpoint-2 | core | NOT RUN | 189 | 23 | 88.464 | 177.275 | 645.73 |
+| organic-checkpoint-2 | host | NOT RUN | 189 | 0 | - | - | - |
+| organic-live-9 | host | PARTIAL prefix | 174 | 22 | 50.560 | 95.726 | 466.61 |
+| organic-live-10 | host | PARTIAL prefix | 174 | 22 | 50.823 | 98.488 | 463.46 |
+
+- organic-resume-9 prefix: policy=[143], promotions=[], events=[], congress=[]
+- organic-resume-9 extension: policy=[], promotions=[], events=[178], congress=[]
+- organic-resume-10 prefix: policy=[143], promotions=[], events=[], congress=[]
+- organic-resume-10 extension: policy=[], promotions=[], events=[178], congress=[]
+- organic-checkpoint-1 prefix: policy=[], promotions=[], events=[], congress=[]
+- organic-checkpoint-1 extension: policy=[], promotions=[], events=[178], congress=[]
+- organic-checkpoint-2 prefix: policy=[], promotions=[], events=[], congress=[]
+- organic-checkpoint-2 extension: policy=[], promotions=[], events=[178], congress=[]
+
+Complete host/core campaign repeatability: **NOT RUN**. Failed long-run
+traces and core-only checkpoint repeats are separate evidence axes. Core-only complete repeat: **NOT RUN**. The requested extension is T152 to
+T192 (40 turns). Incomplete runs do not count as completing it. Save identities
+and both producer reload comparisons are in the evidence.
+
+r12-regression-resume-8: PASS; unchanged CL2 caller, 42 HUD comparisons, eight T128/T139 snapshot/observation byte comparisons and unchanged 16,777,216-byte retained-growth bound.
+One faulty laboratory visibility loop remains reversibly suspended as own
+PID15144; no process was killed. It retains commit memory and is NOT RUN.
+Do not resume it without addressing the loop.
+
+The pure suite has 91 PASS and 0 SKIP. The fresh full build compiled 173 VP files
+with 2 jobs; 223 operations have complete memory receipts and 224 disk receipts.
+The malformed earlier receipt is preserved; a lock and a 160-receipt concurrency
+test cover threaded append. The long gameplay runs use immutable bundle8. Bundle9 verifies the receipt
+fix; bundle10 adds the hidden-city ZOC preview correction; bundle11 corrects its
+JSON flags metadata. Final-bundle CL2
+and movement/fog checks are listed separately; no full campaign on bundle11
+is claimed. Times include observations, audits and concurrent
+CPU load. Admission retains 6,144 MB load/compile, 8,192 MB link and 10 GB C: limits.
+
+
+The C ABI retains every existing function/signature and meaning. Shared legal
+queries and submit/end_turn reach the same parser and native execution. The
+standalone stdio `legal_commands` query does not consume a sequence number.
+Native gameplay/diplomacy/trade/mission journals are compared byte-for-byte;
+extra caller query journals (`calls.jsonl`, `core_requests.jsonl`) are excluded
+from cross-adapter equality, not silently normalized. Fresh-process
+repeatability is reported separately. Save-v2 identity includes the producer
+adapter, so core-to-standalone checkpoint interchange still refuses
+`host_sha256`; same-producer reloads compare nine PATHS and observation bytes.
+
+R12-02 first contact, R12-03 peace notification placeholders, R12-06 cooperative
+war, R12-07 mission completion and R12-09 generous gifts were discovered in real
+execution. R12-05 fixes measured close/reopen memory retention without changing
+the CL2 bound. R12-08 records deadline failures under concurrent CPU load;
+no deadline or historical guard was relaxed. All failed attempts remain on D:.
+The three VP changes are separate tracked patches and local PR texts. Baseline
+apply order remains 11 x86/17 x64; opt-in R12 adds one peace patch to both and the
+preview and ZOC patches only to x64, giving 12/20. Source apply checks pass; the private
+build tree matches all 44 patched files after line-ending normalization (five
+mixed-newline files are not byte-identical). Native x86 execution is NOT RUN.
+
+Only copied saves/databases were loaded. Large outputs are under the D:
+junctions. Disk/commit admission logs, immutable build bundles, input hashes,
+recovery audit and retained-failure identities are preserved. No game was
+launched; saved evidence and input directories were retained. Installed game,
+user saves and clients were not edited. No push or merge was performed.
+The full status is `host/work/pipeline/R12/impl-status.md`; disposable run
+folders are listed in `host/work/r12/cleanup.json`, with nothing deleted.
+
 # C6e
 
 **STATUS: DONE for requested bounded ANALYST deliverables under decision 14a.**

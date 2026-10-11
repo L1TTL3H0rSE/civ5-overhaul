@@ -41,7 +41,8 @@ CIV5CORE_API const char* civ5core_submit(civ5core_handle handle, const char* req
  * The callback runs synchronously on the opening thread; drain_events may reenter.
  * status:"pending" includes the normal reply envelope plus legal command choices.
  * During that callback only, observe, legal_commands and submit may also reenter;
- * submit accepts only an observed diplomacy_choice, using the next request ID.
+ * submit accepts an observed diplomacy_choice or native-validated pending deal edit,
+ * using the next request ID. Trade acceptance can leave a refused offer pending.
  * The callback must obtain an explicit player choice and submit it before returning.
  * A missing callback/choice fails closed as status:"error"; no answer is invented.
  * A final turn reply uses the latest ID, including any nested diplomacy requests.

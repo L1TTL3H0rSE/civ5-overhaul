@@ -1,0 +1,158 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvAStar.cpp b/CvGameCoreDLL_Expansion2/CvAStar.cpp
+index 30d7347d..9ceae8c1 100644
+--- a/CvGameCoreDLL_Expansion2/CvAStar.cpp
++++ b/CvGameCoreDLL_Expansion2/CvAStar.cpp
+@@ -982,7 +982,7 @@ void UpdateNodeCacheData(CvAStarNode* node, const CvUnit* pUnit, const CvAStar*
+ 		}
+ 
+ 		kToNodeCacheData.bIsVisibleNeutralCombatUnit = pPlot->isNeutralUnit(pUnit->getOwner(), true, true);
+-		kToNodeCacheData.bUnitStackingLimitReached = !pUnit->CanStackUnitAtPlot(pPlot);
++		kToNodeCacheData.bUnitStackingLimitReached = !pUnit->CanStackUnitAtPlot(pPlot, finder->HaveFlag(CvUnit::MOVEFLAG_PLAYER_PREVIEW));
+ 	}
+ 
+ 
+@@ -1545,6 +1545,9 @@ int PathValid(const CvAStarNode* parent, const CvAStarNode* node, const SPathFin
+ 	CvUnit* pUnit = pCacheData->pUnit;
+ 	TeamTypes eUnitTeam = pCacheData->getTeam();
+ 
++	if (finder->HaveFlag(CvUnit::MOVEFLAG_PLAYER_PREVIEW) && !kToNodeCacheData.bPlotVisibleToTeam)
++		return FALSE;
++
+ 		if (!kToNodeCacheData.bIsRevealedToTeam && !pUnit->isHuman(ISHUMAN_AI_UNITS) && !finder->HaveFlag(CvUnit::MOVEFLAG_PRETEND_ALL_REVEALED) && pUnit->AI_getUnitAIType()!=UNITAI_EXPLORE)
+ 			return FALSE;
+ 
+diff --git a/CvGameCoreDLL_Expansion2/CvUnit.cpp b/CvGameCoreDLL_Expansion2/CvUnit.cpp
+index 43dfccba..f48e39c1 100644
+--- a/CvGameCoreDLL_Expansion2/CvUnit.cpp
++++ b/CvGameCoreDLL_Expansion2/CvUnit.cpp
+@@ -5021,7 +5021,7 @@ bool CvUnit::canMoveInto(const CvPlot& plot, int iMoveFlags) const
+ 		if(!(iMoveFlags & CvUnit::MOVEFLAG_IGNORE_STACKING_SELF) && !(iMoveFlags & CvUnit::MOVEFLAG_ATTACK))
+ 		{
+ 			//this does not account for unit visibility!
+-			if (!CanStackUnitAtPlot(&plot))
++			if (!CanStackUnitAtPlot(&plot, (iMoveFlags & MOVEFLAG_PLAYER_PREVIEW) != 0))
+ 			{
+ 				return false;
+ 			}
+@@ -29140,7 +29140,7 @@ bool CvUnit::canRangeStrike() const
+ }
+ 
+ //	--------------------------------------------------------------------------------
+-int CvUnit::CountStackingUnitsAtPlot(const CvPlot* pPlot) const
++int CvUnit::CountStackingUnitsAtPlot(const CvPlot* pPlot, bool bVisibleOnly) const
+ {
+ 	if (!pPlot)
+ 		return 0;
+@@ -29164,6 +29164,8 @@ int CvUnit::CountStackingUnitsAtPlot(const CvPlot* pPlot) const
+ 
+ 		if (pLoopUnit != NULL && !pLoopUnit->isDelayedDeath())
+ 		{
++			if (bVisibleOnly && pLoopUnit->isInvisible(getTeam(), false))
++				continue;
+ 			// Ignore the unit itself if it's already in the plot
+ 			if (pLoopUnit == this)
+ 				continue;
+@@ -29206,10 +29208,10 @@ int CvUnit::CountStackingUnitsAtPlot(const CvPlot* pPlot) const
+ 	return iNumUnitsOfSameType;
+ }
+ 
+-bool CvUnit::CanStackUnitAtPlot(const CvPlot* pPlot) const
++bool CvUnit::CanStackUnitAtPlot(const CvPlot* pPlot, bool bVisibleOnly) const
+ {
+ 	if (pPlot)
+-		return CountStackingUnitsAtPlot(pPlot) < pPlot->getUnitLimit();
++		return CountStackingUnitsAtPlot(pPlot, bVisibleOnly) < pPlot->getUnitLimit();
+ 
+ 	return false;
+ }
+diff --git a/CvGameCoreDLL_Expansion2/CvUnit.h b/CvGameCoreDLL_Expansion2/CvUnit.h
+index c3acdb7a..e55e4b98 100644
+--- a/CvGameCoreDLL_Expansion2/CvUnit.h
++++ b/CvGameCoreDLL_Expansion2/CvUnit.h
+@@ -422,7 +422,7 @@ public:
+ 	{
+ 		//these values can be called via the dll external interface, don't modify them
+ 	    MOVEFLAG_ATTACK							= 0x0001, // flag for CvUnit missions to allow attacks (melee combat or ranged capturing civilian). pathfinder handles this automatically
+-	    MOVEFLAG_UNUSED1						= 0x0002, // 
++	    MOVEFLAG_PLAYER_PREVIEW                 = 0x0002, // visible plots and visible stacking units only; never pass to a mission
+ 	    MOVEFLAG_DESTINATION					= 0x0004, // we want to end the turn in the given plot. only relevant for canMoveInto(), pathfinder handles it automatically
+ 	    MOVEFLAG_UNUSED2						= 0x0008, // 
+ 	    MOVEFLAG_IGNORE_STACKING_SELF			= 0x0010, // stacking rules (with owned units) don't apply (on turn end plots)
+@@ -2109,8 +2109,8 @@ public:
+ 	CvUnit* GetPotentialUnitToPushOut(const CvPlot& pushPlot, CvPlot** ppToPlot=NULL) const;
+ 	bool PushBlockingUnitOutOfPlot(const CvPlot& atPlot);
+ 
+-	bool CanStackUnitAtPlot(const CvPlot* pPlot) const;
+-	int CountStackingUnitsAtPlot(const CvPlot* pPlot) const;
++	bool CanStackUnitAtPlot(const CvPlot* pPlot, bool bVisibleOnly = false) const;
++	int CountStackingUnitsAtPlot(const CvPlot* pPlot, bool bVisibleOnly = false) const;
+ 
+ 	template<typename Unit, typename Visitor>
+ 	static void Serialize(Unit& unit, Visitor& visitor);
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+index f4e9e334..8cb66ff2 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+@@ -49,6 +49,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
+ 	Method(GeneratePath);
+ #ifdef CIV5_HOST_X64
+ 	Method(GetMoveMissionFirstPlot);
++	Method(GetPlayerMovePaths);
+ #endif
+ 	Method(GetActivePath);
+ 	Method(GetWaypointPath);
+@@ -774,6 +775,42 @@ int CvLuaUnit::lGetPathEndTurnPlot(lua_State* L)
+ //------------------------------------------------------------------------------
+ //bool generatePath(CvPlot* pToPlot, int iMaxTurns);
+ #ifdef CIV5_HOST_X64
++// Native player preview uses visible information and does not change the unit's cached mission route.
++int CvLuaUnit::lGetPlayerMovePaths(lua_State* L)
++{
++    CvUnit* unit = GetInstance(L);
++    lua_newtable(L);
++    if (!unit->isHuman() || unit->IsAutomated() || !unit->canMove()) return 1;
++    vector<CvPlot*> targets;
++    const int flags = CvUnit::MOVEFLAG_PLAYER_PREVIEW | CvUnit::MOVEFLAG_IGNORE_DANGER;
++    for (int i=0; i<GC.getMap().numPlots(); ++i) {
++        CvPlot* plot=GC.getMap().plotByIndexUnchecked(i);
++        if (plot!=unit->plot() && plot->isVisible(unit->getTeam())
++            && unit->canMoveInto(*plot, flags | CvUnit::MOVEFLAG_DESTINATION)) targets.push_back(plot);
++    }
++    SPathFinderUserData data(unit, flags, INT_MAX);
++    map<int,SPath> paths=GC.GetPathFinder().GetMultiplePaths(unit->plot(),targets,data);
++    int index=0;
++    for (map<int,SPath>::const_iterator it=paths.begin(); it!=paths.end(); ++it) {
++        const SPath& path=it->second;
++        if (path.vPlots.size()<2) continue;
++        lua_newtable(L);
++        lua_pushinteger(L,path.iTotalTurns); lua_setfield(L,-2,"turns");
++        lua_newtable(L);
++        for (size_t j=0;j<path.vPlots.size();++j) {
++            const SPathNode& n=path.vPlots[j];
++            lua_newtable(L);
++            lua_pushinteger(L,n.x); lua_rawseti(L,-2,1);
++            lua_pushinteger(L,n.y); lua_rawseti(L,-2,2);
++            lua_pushinteger(L,n.turns); lua_rawseti(L,-2,3);
++            lua_pushinteger(L,n.moves); lua_rawseti(L,-2,4);
++            lua_rawseti(L,-2,(int)j+1);
++        }
++        lua_setfield(L,-2,"plots");
++        lua_rawseti(L,-2,++index);
++    }
++    return 1;
++}
+ // Match the ordinary flags=0 mission path without changing the unit's cached route.
+ int CvLuaUnit::lGetMoveMissionFirstPlot(lua_State* L)
+ {
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
+index 94011466..eeef35a6 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.h
+@@ -42,6 +42,7 @@ protected:
+ 	static int lGeneratePath(lua_State* L);
+ #ifdef CIV5_HOST_X64
+ 	static int lGetMoveMissionFirstPlot(lua_State* L);
++	static int lGetPlayerMovePaths(lua_State* L);
+ #endif
+ 	static int lGetActivePath(lua_State* L);
+ 	static int lGeneratePathToNextWaypoint(lua_State* L);

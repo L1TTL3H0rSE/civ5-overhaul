@@ -115,7 +115,7 @@ poisons the core: drain remaining events, close Lua, then close the core.
 | `civ5core_observe(handle)` | Existing fog-filtered player observation v2 for the loaded active human. Private full snapshots and observation audits stay on disk. |
 | `civ5core_legal_commands(handle)` | Current accepted command candidates, exact wire requests, next sequence number, unit `needs_order`/`can_continue_mission`, and explicit coverage limits. |
 | `civ5core_submit(handle, request)` | Existing `player_v1` wire command, shared host parser, native preflight, execution, journals and snapshot/audit. |
-| `civ5core_end_turn(handle, timeout_ms, progress, user)` | Submits the next `end_turn` command and runs the shared host turn loop; synchronous progress on the caller's thread. Timeout is 1–90000 ms. |
+| `civ5core_end_turn(handle, timeout_ms, progress, user)` | Submits the next `end_turn` command and runs the shared host turn loop; synchronous progress on the caller's thread. Timeout is 1вЂ“90000 ms. |
 | `civ5core_drain_events(handle)` | Pulls up to 4096 ordered copied records; repeat until `[]`. Safe inside a progress callback. |
 | `civ5core_save(handle, new_path)` | Returns 1/0. Writes runtime save v2 at a healthy human checkpoint; refuses an existing output path. |
 
@@ -133,15 +133,22 @@ Route player actions through `submit`/`end_turn`. The attached native Lua
 libraries retain their CL2 meaning and are not a security sandbox; directly
 calling mutating bindings bypasses this command audit and its guards.
 
-Legal candidates cover research, city production/train/project/process,
-policy/branch, promotion, player event choice, Congress proposals, movement,
-skip, found, Farm build, attack/ranged attack, saved MOVE_TO continuation and
-end turn. The list uses the host's native preflight for every candidate. It is
-bounded by the host command vocabulary: no fortify command, only Farm builds,
-visible adjacent movement destinations and visible non-city combat targets.
-Target enumeration filters visibility, but the inherited native movement check
-can be affected by invisible blockers. Candidate omissions are not a proven
-fog-safe preview of the map; hidden-unit identifiers are not listed.
+R12 extends legal candidates to fortify/sleep/alert/wake/heal, upgrade, pillage,
+every native-applicable build, multi-plot MOVE_TO with visible path data,
+embark/disembark, and city combat. Existing policy, promotion, event and Congress
+choices remain. The standalone `legal_commands` line returns the shared query
+without consuming an ID. See the [R12 command contract](../CONTRACT.md) for exact
+wire fields, native validation, trade editing and coverage limits.
+
+Path previews contain only currently visible plots and ignore invisible stacking
+units. They use a separate native preview flag; real missions keep flags 0.
+A visible-information intent can meet an actual hidden blocker at execution.
+Paths through fog are not covered. Attack targets require visibility and war.
+Pending AI trade offers now expose Accept and native equalization as well as
+Refuse; native-validated edits can be submitted while the callback is pending.
+An AI-refused offer remains pending and reports `native_result.status=ai_refused`.
+The hostile warning button sends the real MEAN_RESPONSE event, including its
+possible war effect. First-contact INTRO has an explicit Back choice.
 
 Turn progress reports the actual start/current turn, active players, frame
 count and elapsed milliseconds. The bound is cooperative between native
@@ -158,11 +165,16 @@ failure, never a successful timeout or a rollback. A direct `submit` of
 An AI diplomacy interruption produces a progress message with
 `status:"pending"`, the normal reply fields, and a `legal` command list.
 While handling that message the caller may observe, query, drain events and
-submit an offered `diplomacy_choice` with the next request ID. Ordinary commands,
+submit an offered `diplomacy_choice` or native-validated deal edit with the next
+request ID. Ordinary commands,
 save, close and nested turns remain unavailable. Obtain the player's explicit
 choice and submit it before returning from the callback; no answer is selected
 by the library. The shared host supports friendship accept/decline, Back,
-Sorry, and refusing an AI trade offer. Unsupported buttons stay unsupported.
+Sorry/hostile warning, and AI trade acceptance, refusal, editing and equalization.
+The observed cooperative-war request also exposes its four native buttons and
+engine-supplied target. Generous offers expose Accept/Refuse; refusing one
+retains the native follow-up state13 dialog for an explicit second answer.
+Other unsupported buttons stay unsupported.
 A rejected choice can be corrected inside that callback. Returning without an
 accepted choice fails the turn and closes further command access. The outer
 turn retains its native stack and finally replies with the latest ID, including
@@ -214,14 +226,14 @@ executable was inspected.
 The CL3 probe owns its own Lua state and compares the DLL and standalone host
 with identical requests. The owner's **Post T128** copy has zero movement for
 all four human units and is already ending its turn. Its honest script resumes
-T128→T129 first, then exercises legal movement/production and resolves unit
+T128в†’T129 first, then exercises legal movement/production and resolves unit
 orders at T129. It does not reset movement or invent a T128 unit command.
 Final results and limits are in `stand/evidence/cl3-turn-in-process.json`;
 earlier CL2 evidence remains `stand/evidence/cl2-core-in-process.json`.
 
 Run from this worktree. The measured owner-save recipe requires all three
 environment variables below. Before **each compiler/linker invocation and each
-core load**, require at least **6144 MB free system commit** using the exact
+core load**, require at least **6144 MB free system commit** (8192 MB before the 43-civ DLL link) using the exact
 PowerShell query. If lower, wait 60 seconds, record the wait, and recheck; never
 kill another process. The build/probe memory gate logs its samples and waits.
 The ABI also checks commit at open/load and refuses low commit; it does not wait.
@@ -233,8 +245,11 @@ $env:CIV5_R7_PERF='0'
 (Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })
 ```
 
-The core uses the same **17 unchanged x64 VP patches, in order** as the
-executable. The checker applies patches only to fresh private source copies; its
+The core and executable retain the **17 unchanged x64 VP patches, in order**,
+then R12 adds `vp_peace_notification.patch`, `vp_player_path_preview.patch`
+and `vp_player_path_zoc.patch` (12 x86 / 20 x64 in the opt-in check).
+The source checker keeps the original 11/17 defaults; `--r12` checks 12 x86 /
+20 x64 patches. The path-preview patches are x64-only. The checker applies patches only to fresh private source copies; its
 x86 branch is a source-only check, not an engine run. The build expects a full
 private source tree with that x64 sequence already applied. Use two build jobs;
 the existing `civ5host64.exe` is built alongside the added DLL.
@@ -257,6 +272,39 @@ must name a fresh child directory. The regression helper uses a private
 evidence. It runs the unchanged CL2 caller beside copies of the new DLLs, then
 compares both T128/T139 host load cases byte-for-byte. No original game process
 is needed by either probe.
+
+
+## R12
+
+R12's commands and native validation above share the same adapters with CL4.
+The merged core retains CL4's cached native scratch deal across trade closure;
+gameplay edits and acceptance still go through the shared `player_v1` boundary.
+Close disconnects both event streams and releases both queues before native
+teardown. Existing CL2/CL3 callers do not enable the second queue.
+
+The merged CL4 probe checks client-only selection in its own fresh load, then
+closes and reloads the original copy before replaying the common gameplay inputs.
+Both selection callback streams are preserved separately. Gameplay journal
+comparison still requires exact bytes, including any engine-driven selection;
+the standalone host is never credited with client inputs it did not receive.
+
+The R12 integration caller enables CL4 UI and caches the real scratch Deal before
+each owner load's command checks. It reuses the existing legal/refusal and host
+replay assertions, including producer-specific save/reload:
+
+```powershell
+python host/r12_cl4_probe.py host/r12_units.py --bundle host/out/x64-43 --out host/work/r12/new-fortify --case fortify --query-legal
+python host/r12_cl4_probe.py host/r12_probe.py --bundle host/out/x64-43 --out host/work/r12/new-trade --trade accept --hostile --turns 6 --query-legal
+```
+
+R12 relaunch admission additionally requires C: free space >=10 GB before builds,
+large runs and large evidence writes. Use
+`[math]::Round((Get-PSDrive C).Free/1GB,1)`; wait/recheck every 60 seconds if low,
+record the waits, and delete nothing. Private run/build folders use D: junctions.
+Build with `--jobs 2`. Closing a core discards queued notifications before game
+teardown and releases free CRT heap blocks after unloading VP. The CL2 caller and
+its retained-memory bound stay unchanged. Run identities and measured limits are
+in [R12 evidence](../../stand/evidence/r12-owner-game.json).
 
 ## CL4
 

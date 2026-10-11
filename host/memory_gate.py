@@ -3,7 +3,28 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import threading
 import time
+
+_log_lock = threading.Lock()
+
+def disk_wait(name, log):
+    log = Path(log)
+    while True:
+        result = subprocess.run(['powershell', '-NoProfile', '-Command',
+            '[math]::Round((Get-PSDrive C).Free/1GB,1)'],
+            capture_output=True, text=True, check=True)
+        free = float(result.stdout.strip().replace(',', '.'))
+        row = dict(command=name, time=time.time(), free_gb=free, minimum_gb=10,
+                   wait_seconds=0 if free >= 10 else 60)
+        # Gate receipts live on D: with the run, including while C: is full.
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with _log_lock, log.open('a', encoding='utf-8') as stream:
+            stream.write(json.dumps(row) + '\n')
+        print(f'DISK {name}: {free:.1f} GB; ' + ('PASS' if free >= 10 else 'WAIT 60 s'), flush=True)
+        if free >= 10:
+            return row
+        time.sleep(60)
 
 
 def wait(name, log, minimum_mb=6144):
@@ -23,7 +44,7 @@ def wait(name, log, minimum_mb=6144):
         free = float(result.stdout.strip().replace(',', '.'))
         row = dict(command=name, time=time.time(), free_commit_mb=free, minimum_mb=minimum_mb,
                    wait_seconds=0 if free >= minimum_mb else 60)
-        with log.open('a', encoding='utf-8') as stream:
+        with _log_lock, log.open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row) + '\n')
         print(f'MEMORY {name}: {free:.1f} MB; ' + ('PASS' if free >= minimum_mb else 'WAIT 60 s'), flush=True)
         if free >= minimum_mb:

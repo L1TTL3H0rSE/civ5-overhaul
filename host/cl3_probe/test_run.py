@@ -68,7 +68,7 @@ class ProbeControls(unittest.TestCase):
             illegal_target_request(dict(commands=[]))
 
     def test_pending_choices_require_observed_buttons_and_prefer_decline(self):
-        observation = dict(choices=dict(diplomacy=[dict(from_=8, options=[dict(id=1), dict(id=2)])]))
+        observation = dict(choices=dict(diplomacy=[dict(from_=8, state=28, options=[dict(id=1), dict(id=2)])]))
         observation['choices']['diplomacy'][0]['from'] = 8
         legal = dict(phase='diplomacy', commands=[dict(type='diplomacy_choice', x=8, y=i,
             request=f'1 3 128 diplomacy 0 -1 diplomacy_choice 8 {i} -') for i in (1, 2)])
@@ -76,6 +76,14 @@ class ProbeControls(unittest.TestCase):
         legal['commands'][1]['x'] = 9
         with self.assertRaisesRegex(ValueError, 'observed'):
             diplomacy_answer(legal, observation)
+
+    def test_trade_editor_and_hostile_button_do_not_change_historical_decline(self):
+        for state, buttons, expected in ((4, (0, 1, 2), 0), (13, (1, 2), 1)):
+            dialog = {'from': 8, 'state': state, 'options': [dict(id=i) for i in buttons]}
+            legal = dict(phase='diplomacy', commands=[dict(type='diplomacy_choice', x=8, y=i) for i in buttons])
+            if state == 4:
+                legal['commands'].append(dict(type='deal_gold', x=8, y=1))
+            self.assertEqual(diplomacy_answer(legal, dict(choices=dict(diplomacy=[dialog])))['y'], expected)
 
     def test_pending_reply_identity_and_final_consumed_id_are_exact(self):
         pending = dict(id=2, status='pending', turn=128, active_player=0, phase='diplomacy',

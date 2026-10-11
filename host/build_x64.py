@@ -59,6 +59,7 @@ def main(argv=None):
         prior = json.loads(previous.read_text()) if previous.exists() else {}
         if not prior or not prior.get('completed', True) or prior.get('optimization', 'O1') != args.opt:
             parser.error('reusing objects requires an existing build with the same optimization')
+    memory_gate.disk_wait('x64-build', out / 'disk-gates.jsonl')
     out.mkdir(parents=True, exist_ok=True)
     manifest = out / 'host-amd64.manifest'
     manifest.write_text((here / 'host.manifest').read_text().replace('processorArchitecture="x86"', 'processorArchitecture="amd64"'))
@@ -69,10 +70,11 @@ def main(argv=None):
     completed = False
 
     def call(name, command, required=True):
+        memory_gate.disk_wait(name, out / 'disk-gates.jsonl')
         command = [str(x) for x in command]
         response_files = {arg[1:]: Path(arg[1:]).read_text() for arg in command if arg.startswith('@')}
         memory_gate.wait(name, out / 'memory-gates.jsonl',
-                         8192 if name.startswith('CvGameCore_Expansion2-link') and args.major_civs != 22 else 6144)
+                         8192 if name.startswith('CvGameCore_Expansion2-link') else 6144)
         p = subprocess.run(command, env=env, capture_output=True, text=True)
         log = p.stdout + p.stderr
         (out / (name + '.log')).write_text(log, encoding='utf-8')

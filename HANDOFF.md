@@ -46,6 +46,8 @@ bundle and role boundary retained; no push/merge. Evidence:
 [c4f-m2.json](stand/evidence/c4f-m2.json); [next frontier](client/spec/c4f-open-questions.md).
 Owner M2 conformance remains **NOT VERIFIED** pending Astra.
 
+**R12 integration — PASS; overall R12 PARTIAL.** Local merge of main `62801c0` into `codex/R12` (`8c57592`), fresh offline 43-civ/two-job bundle. CL2 unchanged caller: 42/42 HUD, eight exact T128/T139 files and unchanged 16 MiB retained-growth bound PASS. CL3 T129/T130 with save/reload and standalone PASS. CL4 bridges, native getters and two-process callback repeat PASS. All 34 unit/build legal/refusal pairs and all 12 original trade cases plus a short Edit check pass with CL4 enabled in core and ordinary host replay; all nine R11 tuples accepted, native hostile assistance 0→−225/no war. Organic continuation stays PARTIAL as previously measured; no new Congress/promotion coverage. Failed integration attempts remain in [evidence](stand/evidence/r12-owner-game.json); [report](host/REPORT.md), [caller](host/r12_cl4_probe.py). Local commits only; no push, original game launch or x86-engine run. Status: `host/work/pipeline/R12/impl-status.md`.
+
 **C6e — DONE for bounded ANALYST deliverables under 14a, `codex/C6e`, 11 October.**
 C6f receives `client/spec` only. Forty resolved rules and nine explicit
 UNKNOWNs cover unit/city draw consumers, river atlas topology and anchors,

@@ -1,3 +1,115 @@
+# R12 shared human-command boundary
+
+R12 extends the existing `player_v1` request and observation-v2 boundary in both
+`civ5host64` and `civ5core64`. Existing C ABI functions, ownership and sequence
+rules remain in force. The standalone stdio session accepts a read-only line
+`legal_commands`; it returns the same JSON as `civ5core_legal_commands` and does
+not consume a request ID. Always refresh the list after submitting a command.
+
+The merged CL4 core retains the DLL's published scratch Deal allocation across trade closure; R12 edits/acceptance still use the shared command boundary. Existing selection/input bridges remain separate from gameplay commands. CL4 notification activation/dismissal and unsupported selection flag combinations retain their explicit refusals.
+
+| Request type | Parameters after TYPE | Native validation / execution |
+|---|---|---|
+| `fortify`, `sleep`, `alert`, `heal`, `pillage` | `-1 -1 -`; UNIT is the owned unit | `CanStartMission`, then the corresponding `ResponsePushMission`; heal is `MISSION_HEAL` until healed. |
+| `wake` | `-1 -1 -` | Nonautomated HOLD/SLEEP/HEAL/SENTRY activity, then native `SetActivityType(AWAKE)`. VP's `COMMAND_WAKE` is not applicable; no fictitious command acknowledgment. |
+| `upgrade` | `-1 -1 -` | Native `CanDoCommand(UPGRADE)` and `ResponseDoCommand`; verify replacement with the native upgrade type. |
+| `build` | `X Y BUILD_TYPE` | Enumerate the loaded Builds registry; native `CanBuild` on the owned builder and plot. Verify build progress or improvement/route/feature change. Includes route/removal/repair when applicable. |
+| `move_to` | `X Y -` | Native visible-information path and `CanStartMission`; ordinary `ResponsePushMission(MOVE_TO, flags=0)`. |
+| `embark`, `disembark` | `X Y -` | Adjacent native coastal transition plus movement validation; verify position and embarked state after ordinary MOVE_TO. |
+| `attack_city`, `ranged_attack_city` | `X Y ENEMY_PLAYER:CITY_ID` | Visible enemy city at war, native melee/range validation and mission. |
+| `city_ranged_attack` | `X Y ENEMY_PLAYER:UNIT_ID`; UNIT is the owned city ID | Native city `CanRangeStrikeAt` and `ResponseCityDoTask(TASK_RANGED_ATTACK)`. |
+
+Existing found-city, ranged-unit attack, promotion, policy, event and Congress
+commands retain their native validation. City combat verifies the participants
+and final damage against the engine combat callback. Invalid requests return
+`rejected` with a reason before execution. An execution failure that changes the
+observed state is terminal in core; standalone callers retain the existing
+supervisor's rejection-state guard. Such a failure is not a state-preserving
+refusal.
+
+Movement candidates include `path.turns` and `path.plots`, whose columns are
+`x,y,native_turn,moves_left`. These are native multi-target A* results, obtained
+without replacing the unit's cached mission path. Preview flags 1048834 mean
+PLAYER_PREVIEW, IGNORE_DANGER and SELECTIVE_ZOC; execution flags remain 0. Preview nodes and destinations must be currently visible. Invisible stacking units are excluded
+from preview checks; the ordinary destination/mission checks retain their real
+engine behavior. Adjacent `move` queries use the same visible information; the
+existing `move` submission keeps its original validation. Thus the list offers
+player-visible intents, and execution may refuse or follow a different route
+when actual blockers differ. Fog exploration and paths through nonvisible plots
+are outside this preview's coverage. Invisible plots are also excluded from
+native ZOC cost checks, because the
+ordinary city ZOC path consults cities before checking visibility. The paired
+city control uses a declared copied-database change (CORE_DELAYED_VISIBILITY=0)
+to isolate hidden-city information; it is not an organic occurrence.
+No hidden identity or plot data is returned by these measured controls.
+
+Pending state4 AI offers list Refuse(0), Accept(1) and native equalize/counteroffer(2).
+The phase is `diplomacy`, UNIT is -1, X is the pending speaker. `legal_commands`
+adds the native scratch `trade.items` tuples, their zero-based indices, the last
+native result and amount-input metadata. No inferred item is inserted.
+
+| Pending trade request | Y | SYMBOL |
+|---|---|---|
+| `deal_remove` | Native scratch index, uniquely identifying type/giver | `-` |
+| `deal_gold`, `deal_gpt` | Positive amount | Giving player ID (human or pending speaker) |
+| `deal_embassy`, `deal_open_borders` | 0 | Giving player ID |
+| `diplomacy_choice` | 0, 1 or 2 | `-` |
+
+Listed gold/GPT amounts 1 and 2 are native-validated examples, not every possible
+amount. Other positive integers are validated with `IsPossibleToTradeItem` on
+submit; failures include `GetReasonsItemUntradeable` text. Existing item/giver
+pairs cannot be duplicated. Accept uses `DoHumanOfferDealToThisAI` and the real
+`DoAcceptedDeal` callback; equalization uses `DoEqualizeDealWithHuman`. Reply
+`native_result` distinguishes edited, accepted, ai_refused, counteroffer,
+cannot_match and declined. A submitted offer that the AI refuses is an `ok`
+request with `native_result.status=ai_refused`; the dialog remains pending.
+Refusals of invalid commands are `rejected`. Neither means an accepted deal.
+
+State41 generous offers expose the original Accept(1)/Refuse(0) pair and exact
+scratch items, without editing. Accept follows the same native proposal path.
+Refuse follows TradeLogic's clear-deal, evaluate, REQUEST_HUMAN_REFUSAL sequence;
+the native response becomes a pending state13 dialog. The caller must then choose
+Sorry or the hostile response explicitly. Assistance before/after and the native
+event are recorded in `trade_actions.jsonl`.
+
+State13 explicitly offers Sorry(1) and the hostile original button2. Button2
+sends `FROM_UI_DIPLO_EVENT_MEAN_RESPONSE`, never Back. The journal records
+friendship, recent assistance, the game-speed scale and cap, and war before/after.
+The native branch may start a war; a no-war sample does not establish otherwise.
+Sorry retains its original no-event behavior. Observed first-contact INTRO in
+state0 offers explicit Back(0); other unimplemented states still fail closed.
+
+State30 cooperative-war requests use the four native buttons: decline, warn the
+target, prepare, and declare now. The engine-supplied target is retained in
+`legal_commands.diplomacy.target` and sent as the second argument to
+`FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE`. The diplomacy journal records both
+cooperative-war states, assistance and each participant's war with the target.
+B1 selects the first observed button, the real refusal; other buttons' measured
+coverage is listed separately in the evidence.
+
+The R12 continuation uses the explicit `--native-b1-moves` probe profile. It
+keeps B1's unit order, frontier ranking and Skip fallback, but intersects move
+candidates with native `legal_commands`. Legacy geometric B1 can propose a land
+move for a cargo ship; the unfiltered runs stop at T177 (R12-12). The legacy
+agent CLI remains unchanged. Establishing or relocating trade routes is not
+implemented by the new human-command vocabulary.
+
+`GameplayUnitMissionEnd` publishes the actual completed unit identity to the CL3
+queue and `mission_ends.jsonl`, including its native coordinates and movement.
+VP owns and changes the mission timer before this void notification; the adapter
+does not synthesize completion or advance gameplay.
+
+`CIV5_R12_LAB_SCRIPT` is an explicit test-only loaded-copy setup hook, shared by
+host/core. Laboratory effects and organic occurrences are reported separately.
+Normal owner loads leave it unset. Runtime v2 identity guards are unchanged;
+an R11 save that binds a different DB/host/DLL is refused, never silently migrated.
+The producer adapter is part of this identity: a core-produced v2 checkpoint
+also refuses a standalone load with `host_sha256`. Reload equality is tested in
+the producing adapter; host/core parity starts each adapter from the same owner
+save. Cross-adapter v2 interchange remains unsupported.
+Exact evidence, refusal reasons and outstanding coverage are recorded in
+`stand/evidence/r12-owner-game.json` and the R12 section of `host/REPORT.md`.
+
 # R11 owner-game callbacks and mandatory diplomacy
 
 `ICvGameContext1::GetGame` returns a newly allocated reference-counted wrapper,

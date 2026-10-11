@@ -202,7 +202,7 @@ def validate_observation(obs):
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     dialogs = obs.get('choices',{}).get('diplomacy',[])
-    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state'] not in (4,12,13,28) or not d['message'] or [o['id'] for o in d['options']]!=([1,2] if d['state']==28 else [1] if d['state']==13 else [0]) or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
+    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state'] not in (0,4,12,13,28,30,41) or not d['message'] or [o['id'] for o in d['options']] not in ([[0,1]] if d['state']==41 else [[1,2,3,4]] if d['state']==30 else [[1,2]] if d['state']==28 else [[1],[1,2]] if d['state']==13 else [[0],[0,1,2]] if d['state']==4 else [[0]]) or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
         raise ValueError('invalid mandatory diplomacy dialog')
     for plot in obs['plots']:
         if plot['visible'] != (plot['current'] is not None) or plot['owner'] not in known:
@@ -248,7 +248,7 @@ def adjacent(a, b):
     return (abs(dx) + abs(dy) + abs(dx + dy)) == 2
 
 
-def decide(obs):
+def decide(obs, *, legal_moves=None):
     validate_observation(obs)
     def command(kind, unit=-1, **params):
         return dict(command=dict(type=kind, unit=unit, params=params), reason=None)
@@ -313,6 +313,8 @@ def decide(obs):
         if unit['moves'] <= 0:
             continue
         candidates = [p for p in plots if adjacent(unit, p) and (p['x'], p['y']) not in occupied]
+        if legal_moves is not None:
+            candidates = [p for p in candidates if (unit['id'], p['x'], p['y']) in legal_moves]
         if candidates:
             # Prefer the edge of revealed territory, then stable coordinates. No route prediction.
             def rank(p):

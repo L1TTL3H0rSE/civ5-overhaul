@@ -18,7 +18,7 @@ from stand.bench.run_episode import is_x64
 from stand.cl2_compare import FIELDS, cell, host_values
 from stand.save_registry import registry
 
-WORK = ROOT / 'host/work/cl3'
+WORK = (ROOT / 'host/work/cl3').resolve()
 ENVIRONMENT = dict(CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0')
 
 
@@ -55,6 +55,7 @@ def compare_hud(probe, reference):
 
 def launch(command, directory, gate_log):
     record = dict(command=list(map(str, command)), status='RUNNING')
+    memory_gate.disk_wait('cl3-regression-' + directory.name, directory / 'disk-gates.jsonl')
     memory_gate.wait('cl3-regression-' + directory.name, gate_log)
     started = time.perf_counter()
     with (directory / 'process.log').open('wb') as log:
@@ -98,7 +99,7 @@ def main():
     args = parser.parse_args()
     bundle, baseline, out = args.bundle.resolve(), args.baseline.resolve(), args.out.resolve()
     require(os.name == 'nt', 'Windows native regression required')
-    require(ROOT in bundle.parents and WORK in baseline.parents, 'bundles must be private to this worktree')
+    require((ROOT/'host/out').resolve() in bundle.parents and WORK in baseline.parents, 'bundles must be private to this worktree')
     require(WORK in out.parents and not out.exists(), 'output must be new under host/work/cl3')
     evidence_path = ROOT / 'stand/evidence/cl2-core-in-process.json'
     evidence = json.loads(evidence_path.read_text(encoding='utf-8'))

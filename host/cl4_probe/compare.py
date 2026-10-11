@@ -43,7 +43,8 @@ def main():
         require(command(runs[2])==command(runs[3]), 'CL4 repeats took different commands')
         result['cl3_byte_comparisons'] = snapshots(args.baseline, args.current)
         result['cl4_byte_comparisons'] = snapshots(args.first, args.second)
-        result['cl4_callback_comparisons'] = [identical(args.first/name,args.second/name) for name in ('drain_events.jsonl','ui_drain_callbacks.jsonl')]
+        result['cl4_callback_comparisons'] = [identical(args.first/name,args.second/name) for name in
+            ('drain_events.jsonl','ui_drain_callbacks.jsonl','selection-drain_events.jsonl','selection-ui_drain_callbacks.jsonl')]
         fields = ('loaded_state','scratch','selection','framework','notifications_t128','notifications_t129','minimap')
         require(all(runs[2]['core'][key]==runs[3]['core'][key] for key in fields), 'CL4 copied bridge values differ')
         result.update(status='PASS', bridge_fields_equal=list(fields), reports=[info(path/'run.json') for path in (args.baseline,args.current,args.first,args.second)])

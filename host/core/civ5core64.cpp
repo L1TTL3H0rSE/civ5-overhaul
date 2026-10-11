@@ -6,6 +6,7 @@
 #include "commands.h"
 #include "lua_bridge_engine.h"
 #include <psapi.h>
+#include <malloc.h>
 extern void r1_close_logs();
 
 namespace {
@@ -76,7 +77,8 @@ std::string commandReply(const char* status, const std::string& name, const std:
         + ",\"pid\":" + num(GetCurrentProcessId())
         + ",\"turn\":" + num(game->GetGameTurn()) + ",\"active_player\":" + num(game->GetActivePlayer())
         + ",\"phase\":" + jstr(g.diplomacyFrom >= 0 ? "diplomacy" : core->humanPhase ? "human_active" : "initial")
-        + ",\"snapshot\":" + jstr("snap_" + name + ".json") + ",\"error\":" + (error.empty() ? "null" : jstr(error)) + "}";
+        + ",\"snapshot\":" + jstr("snap_" + name + ".json") + ",\"error\":" + (error.empty() ? "null" : jstr(error))
+        + (g.tradeResult.empty()?"":",\"native_result\":"+g.tradeResult) + "}";
 }
 void requestAudit(const std::string& request, const std::string& reply) {
     FILE* file = fopen((std::string(g.arg("out")) + "\\core_requests.jsonl").c_str(), "ab");
@@ -99,11 +101,13 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
                 "invalid request id: expected next positive integer");
     std::getline(input, actionLine);
     core->sequence = id;
+    g.tradeResult.clear();
     Action action;
     DiplomacyChoice answer;
     CvInterfacePtr<ICvGame1> game(core->context->GetGame());
     bool valid = version == "1";
-    if (diplomacy) valid = parseDiplomacyChoice(version, actionLine, game->GetGameTurn(), answer, error);
+    if (diplomacy) valid = parseDiplomacyChoice(version, actionLine, game->GetGameTurn(), answer, error)
+        && checkTradeChoice(core->engine, answer, error);
     else if (!valid) error = "unsupported protocol version";
     else valid = parseAction(num(id) + actionLine, id, core->humanPhase, core->history, action, error)
         && checkAction(core->context, core->engine, action, error, true);
@@ -184,6 +188,8 @@ void destroyCore() {
     Core* closing = core;
     if (!closing) return;
     cl3events::install(NULL);
+    std::deque<std::string>().swap(closing->events.records); // Discard queued notifications before freeing the game heap.
+    delete closing->engine.ui.callbacks; closing->engine.ui.callbacks = NULL;
     closing->loaded = false;
     if (closing->initialized) closing->context->Uninit();
     // The internal state can own gamecore finalizers, so close it before unloading VP.
@@ -209,9 +215,14 @@ void destroyCore() {
     SetEnvironmentVariableA("CIV5_R1_JOURNAL", hadJournal ? previousJournal.c_str() : NULL);
     activatedMods = ModRegistry();
     g = Run(); g_logDir.clear();
+    _heapmin(); // Release CRT free blocks after unloading VP; repeated caller loads otherwise retain fragmented segments.
 }
 
 void initializeCore() {
+        // Match the host's explicit empty callback history, including a zero-turn load.
+        FILE* cityDamageLog=fopen((std::string(g.arg("out"))+"\\city_damage.jsonl").c_str(),"wb");
+        requireCore(cityDamageLog!=NULL,"cannot create city damage journal");
+        requireCore(fclose(cityDamageLog)==0,"cannot close city damage journal");
         Engine& engine = core->engine; ICvGameContext1* ctx = core->context;
         engine.db = &core->db; engine.ctx = ctx; engine.ui.ctx = ctx;
         engine.ui.script = &engine.script; engine.ui.db = &core->db; engine.cache = std::string(g.arg("out")) + "\\"; saveUI = &engine.ui;
@@ -320,6 +331,7 @@ extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
         if (!loadSave(core->context, save.c_str(), coreError)) throw std::runtime_error(coreError);
         CvInterfacePtr<ICvGame1>(core->context->GetGame())->DoGameStarted();
         CvInterfacePtr<ICvMap1> map(core->context->GetMap()); map->RecalculateLandmasses();
+        if(!r12LoadedCopySetup(core->engine,coreError)) throw std::runtime_error(coreError);
         CvInterfacePtr<ICvGame1>(core->context->GetGame())->UpdateTestEndTurn();
         if (!validate(core->context, coreError)) throw std::runtime_error(coreError);
         r1_call("core.loaded.lock_depth", num(core->engine.depth).c_str());
