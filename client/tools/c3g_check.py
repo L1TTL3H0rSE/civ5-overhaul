@@ -10,6 +10,8 @@ import time
 from asset_inventory import GAME, MODS
 from c3e_report import identity, ledger, vector_accounting
 from c3c_report import load, write
+from sv_gate import disk_gate
+from sv_storage import large_directory
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / 'client/out'
@@ -17,12 +19,14 @@ BASELINE = '8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d'
 
 
 def check(step, build=True):
+    disk_gate('M1 checkpoint ' + step)
     directory = OUT / 'c3g' / step
-    directory.mkdir(parents=True, exist_ok=False)
+    large_directory(directory)
     commands = []
     profile = identity(OUT / 'c3c-profile.json')
 
     def run(name, argv, allowed=(0,)):
+        disk_gate(name)
         assert identity(OUT / 'c3c-profile.json') == profile, 'profile changed during checkpoint'
         started = time.time()
         with (directory / (name + '.log')).open('w', encoding='utf-8') as log:

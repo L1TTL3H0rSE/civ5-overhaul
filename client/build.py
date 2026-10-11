@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+from tools.sv_gate import disk_gate
 
 
 def main():
@@ -21,6 +22,7 @@ def main():
     vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
     out = here / 'out'
     out.mkdir(exist_ok=True)
+    disk_gate('client build')
     env = dict(os.environ, INCLUDE=f'{sdk / "Include"};{vc / "include"};{args.lua_include}')
     manifest = out / 'client.manifest'
     manifest.write_text('''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

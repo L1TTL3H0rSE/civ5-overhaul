@@ -223,7 +223,8 @@ int LuaHost::providerIndex(lua_State *L) {
                  name == "TTManager.RegisterBasicControls" || name == "TTManager.GetTypeControlTable" ||
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
-                 ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name));
+                 ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
+                 (h->providerState.has("sv") && svProvider(name));
     if (!known) {
         J record = J::object(); record["api"] = name; record["context"] = n ? n->instance : "";
         record["stage"] = "member lookup"; record["diagnostic"] = "UNKNOWN provider member: contract has no default";
@@ -367,6 +368,7 @@ void LuaHost::environment(Node *n) {
         const char *globals[] = {"GetGameViewRenderType", "IsGameCoreBusy", "GetStrategicViewOverlays", "GetStrategicViewIconSettings"};
         for (int i = 0; i < 4; ++i) { closure(L, n, globals[i]); lua_setfield(L, -2, globals[i]); }
     }
+    svEnvironment(L, n);
     for (std::set<std::string>::const_iterator i = coreGlobals.begin(); i != coreGlobals.end(); ++i) {
         lua_getglobal(state, i->c_str()); lua_xmove(state, L, 1); lua_setfield(L, -2, i->c_str());
     }
@@ -658,6 +660,8 @@ static Node *argumentControl(lua_State *L, int at) {
     return n;
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    int strategic = svCall(L, n, name);
+    if (strategic >= 0) return strategic;
     int loaded = loadedCall(L, n, name);
     if (loaded >= 0) return loaded;
     int environmental = environmentCall(L, name);
@@ -1010,6 +1014,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 0;
         }
         if (luaEvent) { dispatchLuaEvent(L, event, method == "__call" ? 2 : 1); return 0; }
+        if (svEvent(L, n, event, method)) return 0;
         require(event != "Events.NotificationAdded", "Use UI.AddNotification to produce NotificationAdded");
         bool emptyPayload = event == "Events.SequenceGameInitComplete" || event == "Events.LoadScreenClose";
         require(emptyPayload || event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);

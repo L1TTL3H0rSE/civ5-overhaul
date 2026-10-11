@@ -1,0 +1,5099 @@
+{
+  "schema": "C6b-strategic-view-1",
+  "status": "PARTIAL",
+  "recorded_utc": "2026-10-11T02:37:36.434034+00:00",
+  "relaunch_started_utc": "2026-10-11T01:50:38Z",
+  "relaunch_budget_hours": 4,
+  "branch": "codex/C6b",
+  "implementation_commit": "7ba7825eb3f812ca0a807b62d95b725952e7edf1",
+  "execution": "PARTIAL: real CL3 human-active T129, bounded resource drawing and inherited HUD",
+  "repeatability": {
+    "sv-plots.json": true,
+    "sv-observation.json": true,
+    "sv-legal.json": true,
+    "frames": true,
+    "context_counts": true,
+    "both_triplets_stable": true
+  },
+  "conformance": "NOT VERIFIED: A6 strategic capture, restored camera, native sources/pipeline and active layers remain absent",
+  "executable": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\client.exe",
+    "bytes": 4474368,
+    "sha256": "39bedbb2de7304b033e0e396c42107131461e17bf559230ba02dff9de5192f03"
+  },
+  "build": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\build.json",
+    "bytes": 48841,
+    "sha256": "2263ec1d7a63fdcb30a2c4b4f74028d19e9c89f04e9fed0049e5e83158aa16ee"
+  },
+  "report_tool": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\tools\\sv_report.py",
+    "bytes": 11254,
+    "sha256": "5b263ce6f48ab287d7055a218745ae0c60d1b0a7be7486a5f4f5a428f9c83703"
+  },
+  "public_abi": [
+    {
+      "current": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\host\\core\\civ5core64.h",
+        "bytes": 3797,
+        "sha256": "333326de69ddb86cafaf87eef84f55a43d04fcd55139aa95fe7a1c7359bc5ef6"
+      },
+      "lf_sha256": "93f3b25728b7cd026de4d441a88d3b0dae8ab9295456a156c774a4d89a1ae01a",
+      "pinned_sha256": "93f3b25728b7cd026de4d441a88d3b0dae8ab9295456a156c774a4d89a1ae01a"
+    },
+    {
+      "current": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\host\\core\\README.md",
+        "bytes": 16857,
+        "sha256": "7bd0c57cc8e750398d2eb43ae9fe9eb1e0a20069b1797fa8a72ef4016aea3836"
+      },
+      "lf_sha256": "1bb2fb885821eff168d367092addbb099e605f2cdd0a65691e8298f2f27af902",
+      "pinned_sha256": "1bb2fb885821eff168d367092addbb099e605f2cdd0a65691e8298f2f27af902"
+    }
+  ],
+  "deployment": [
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\civ5core64.dll",
+        "bytes": 1195008,
+        "sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\civ5core64.dll",
+        "bytes": 1195008,
+        "sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\civ5core64.lib",
+        "bytes": 3920,
+        "sha256": "47ebe6e1fa728306956d77d479cb27e03bb8006dae155f78791b6489dbbe6d92"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\civ5core64.lib",
+        "bytes": 3920,
+        "sha256": "47ebe6e1fa728306956d77d479cb27e03bb8006dae155f78791b6489dbbe6d92"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\CvGameCore_Expansion2.dll",
+        "bytes": 17271808,
+        "sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\CvGameCore_Expansion2.dll",
+        "bytes": 17271808,
+        "sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "0db7e77f076972817811b6c9fba958ec18fd6e618c7522b31703aea6e68d2157"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "0db7e77f076972817811b6c9fba958ec18fd6e618c7522b31703aea6e68d2157"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\zlib1.dll",
+        "bytes": 120814,
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\zlib1.dll",
+        "bytes": 120814,
+        "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\out\\x64-43\\host-amd64.manifest",
+        "bytes": 509,
+        "sha256": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\host-amd64.manifest",
+        "bytes": 509,
+        "sha256": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl3\\host\\work\\cl3\\probe-4-resume\\mods.json",
+        "bytes": 1010,
+        "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\probe-mods.json",
+        "bytes": 1010,
+        "sha256": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      }
+    },
+    {
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      },
+      "copy": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "bytes": 1842543,
+        "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+      }
+    }
+  ],
+  "final": {
+    "core": {
+      "attached": true,
+      "close_success": true,
+      "core_namespaces": [
+        "AccomplishmentTypes",
+        "ActionSubTypes",
+        "ActivityTypes",
+        "AdvisorTypes",
+        "AggressivePostureTypes",
+        "BeliefTypes",
+        "ButtonPopupTypes",
+        "ChatTargetTypes",
+        "CityAIFocusTypes",
+        "CityUpdateTypes",
+        "CivApproachTypes",
+        "CivOpinionTypes",
+        "CombatPredictionTypes",
+        "CommandTypes",
+        "ContractTypes",
+        "ControlTypes",
+        "CoopWarStates",
+        "CorporationTypes",
+        "DiploUIStateTypes",
+        "DirectionTypes",
+        "DisputeLevelTypes",
+        "DomainTypes",
+        "EndTurnBlockingTypes",
+        "FaithPurchaseTypes",
+        "FeatureTypes",
+        "FlowDirectionTypes",
+        "FogOfWarModeTypes",
+        "Fractal",
+        "FromUIDiploEventTypes",
+        "Game",
+        "GameInfoActions",
+        "GameInfoTypes",
+        "GameMessageTypes",
+        "GameOptionTypes",
+        "GameStates",
+        "GameplayGameStateTypes",
+        "GenericWorldAnchorTypes",
+        "InfluenceLevelTrend",
+        "InfluenceLevelTypes",
+        "InstantYieldType",
+        "InterfaceDirtyBits",
+        "InterfaceModeTypes",
+        "LeaderheadAnimationTypes",
+        "LuaTypes",
+        "MajorCivApproachTypes",
+        "Map",
+        "MinorCivPersonalityTypes",
+        "MinorCivQuestTypes",
+        "MinorCivTraitTypes",
+        "MissionTypes",
+        "NotificationTypes",
+        "OrderTypes",
+        "PeaceTreatyTypes",
+        "Player",
+        "Players",
+        "PlotTypes",
+        "PolicyBranchTypes",
+        "PublicOpinionTypes",
+        "ReligionTypes",
+        "ResolutionDecisionTypes",
+        "ResourceUsageTypes",
+        "RoutePlanTypes",
+        "StrengthTypes",
+        "TaskTypes",
+        "Team",
+        "Teams",
+        "TerraformingEventTypes",
+        "TerrainTypes",
+        "ThreatTypes",
+        "TradeConnectionTypes",
+        "TradeableItems",
+        "YieldTypes"
+      ],
+      "core_sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e",
+      "data_after": {
+        "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "data_before": {
+        "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "gamecore_sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625",
+      "library_load_error": 0,
+      "library_path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\civ5core64.dll",
+      "load_seconds": 16.354737999999998,
+      "load_started": true,
+      "load_success": true,
+      "loaded_modules": [
+        {
+          "name": "civ5core64.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\civ5core64.dll",
+          "sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e"
+        },
+        {
+          "name": "CvGameCore_Expansion2.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\CvGameCore_Expansion2.dll",
+          "sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625"
+        },
+        {
+          "name": "r1_lua.dll",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\r1_lua.dll",
+          "sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f"
+        },
+        {
+          "name": "r1_sqlite.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\r1_sqlite.dll",
+          "sha256": "0db7e77f076972817811b6c9fba958ec18fd6e618c7522b31703aea6e68d2157"
+        },
+        {
+          "name": "zlib1.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\zlib1.dll",
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        {
+          "name": "msvcr90.dll",
+          "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCR90.dll",
+          "sha256": "9660860d3513934eab21de84462edbaac8e846e4273d07cdd371ed6e471ee2b8"
+        },
+        {
+          "name": "msvcp90.dll",
+          "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCP90.dll",
+          "sha256": "352e0fc7ffd8a1cd7f4ffc6863675a650a398f52239ab978d4f1d4e1f8d940bd"
+        }
+      ],
+      "lua_module": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\r1_lua.dll",
+      "lua_sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f",
+      "memory_after_load": {
+        "private_bytes": 208261120,
+        "working_set_bytes": 218046464
+      },
+      "memory_before_load": {
+        "private_bytes": 26193920,
+        "working_set_bytes": 34656256
+      },
+      "memory_before_open": {
+        "private_bytes": 18370560,
+        "working_set_bytes": 25726976
+      },
+      "open_seconds": 0.41340500000114844,
+      "pid": 24124,
+      "root_before_contexts": true,
+      "save_after": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "save_before": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "state": {
+        "active_player": 0,
+        "height": 118,
+        "turn": 129,
+        "width": 166
+      },
+      "thread": 27268,
+      "ui_state_basis": "C6b human-active T129; C4b HUD and explicit diagnostic strategic view; native restoration NOT VERIFIED",
+      "working_data": {
+        "database": {
+          "after": "94e99e593ee51e718f00f93ccc216c9ec6148a046003d7270ea2911bf8a430c9",
+          "before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\run/modded.db"
+        },
+        "localization": {
+          "after": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+          "before": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\run/localization.db"
+        }
+      }
+    },
+    "chunks": {
+      "total": 498,
+      "completed": 221,
+      "paired": 105,
+      "paired_completed": 29,
+      "includes": 393,
+      "includes_completed": 192
+    },
+    "calls": 2277,
+    "unsupported_calls": 274,
+    "diagnostics": {
+      "total": 895,
+      "labels": {
+        "LuaContext.load": 12,
+        "Instance.template": 1,
+        "Text.inline_icon_alignment": 256,
+        "FlipAnim": 2,
+        "XML.attributes": 2,
+        "M2 paired Lua": 7,
+        "RadioButton": 35,
+        "HideOnMouseOver": 18,
+        "ReplayMap": 1,
+        "Locale/XML.String": 1,
+        "UI.GetScratchDeal": 67,
+        "Lua.execute": 277,
+        "include": 202,
+        "UI.RequestMinimapBroadcast": 1,
+        "Control.DoAutoSize": 1,
+        "Modding.GetActivatedMods": 1,
+        "Network.GetSynchRandSeed": 1,
+        "Lua.callback": 1,
+        "render": 9
+      }
+    },
+    "frames": [
+      {
+        "path": "client/out/sv-frame-1.png",
+        "qpc_seconds": 15047.0283726,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "client/out/sv-frame-2.png",
+        "qpc_seconds": 15056.3466608,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "client/out/sv-frame-3.png",
+        "qpc_seconds": 15065.0151343,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      }
+    ],
+    "frame_intervals": [
+      9.318288200000097,
+      8.668473499999891
+    ],
+    "frame_stability": "STABLE",
+    "draw_statuses": {
+      "DRAWN": 35,
+      "FAILED": 3
+    },
+    "commands": [
+      {
+        "name": "regressions",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/c4b_check.py",
+          "sv-relaunch-final",
+          "--no-core"
+        ],
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b",
+        "start": 1791684898.2399895,
+        "seconds": 295.05562949180603,
+        "exit": 0
+      },
+      {
+        "name": "c6-vectors",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/run_sv_vectors.py"
+        ],
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b",
+        "start": 1791685193.7757413,
+        "seconds": 2.1363327503204346,
+        "exit": 0
+      },
+      {
+        "name": "core",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\client.exe",
+          "--sv",
+          "--profile",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\sv-profile.json",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--physical",
+          "3834x2120",
+          "--save",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "--core-output",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\run",
+          "--sv-read-check",
+          "--sv-camera",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-camera.json"
+        ],
+        "cwd": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final",
+        "start": 1791685198.3872144,
+        "seconds": 166.08141016960144,
+        "exit": 2
+      }
+    ],
+    "contexts": {
+      "attempted": 126,
+      "complete": 25,
+      "in_game_attempted": 125,
+      "in_game_complete": 24,
+      "support_attempted": 1,
+      "chunk_completed": 29
+    },
+    "artifacts": [
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\c6-vectors.log",
+        "bytes": 334,
+        "sha256": "a21e522ebb445ec75e60c64c7daa66de2d9c0d550a001467ce959b992000af41"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\commands.json",
+        "bytes": 1658,
+        "sha256": "6ee510400b7a048849bbe8b52d82b3b59db2e8faa0735d0aabcb58ba5568e0bc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\core.log",
+        "bytes": 194520,
+        "sha256": "d108da42ceed6233788f7b2a65f258346091838e717d53043de1dca6e1787798"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\disk-gates.jsonl",
+        "bytes": 1998,
+        "sha256": "0ce7ddcd19385bba539d5c63258de89bcc59fc53bd0f3a17941d90796edec14e"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\identity.json",
+        "bytes": 8825,
+        "sha256": "57c066f0a23689fb3286dab8273b31ee2e952516658a8caa860ca1d89ad320e7"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-assets.json",
+        "bytes": 76054,
+        "sha256": "a21407cda788cbe514f3501da1a322fb9d6474f848fc4cdbe692452f6a8a6168"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-calls.json",
+        "bytes": 4558339,
+        "sha256": "81fa054a0ec4f3919f4f50b0b1e90556adcbb83837c4ec152c7775e022a27b21"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-context-loads.json",
+        "bytes": 107743,
+        "sha256": "180fb80ad137e836b127aa21c6d6e66fe6e754693df9056ba7cdb0153475acd8"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-core-calls.jsonl",
+        "bytes": 41407803,
+        "sha256": "4e7e539f517a88664d6c475a5b37b7e3bd05367d07f11996cdf11c90f1e0f2d8"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-core.json",
+        "bytes": 5135,
+        "sha256": "3b10dcf00d44f919e1d4558277000df265f1ab298ec48068e651bfe8eff8d3d1"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-draw-ownership.json",
+        "bytes": 14467,
+        "sha256": "ebd11270b73511327f167ec423ad527dd34cb11eeaf28b7e6081db0a9a226467"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-effects.json",
+        "bytes": 941,
+        "sha256": "4799f2bc247a7f9e6d9f43e2a23c343219c96e881e6ef1d4b36503e01a48c57c"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-events.json",
+        "bytes": 668,
+        "sha256": "1240503b1d1a7ca1afeb4c394d5790ba2ede763ab026abd806dc978d07b34d2d"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-execution.jsonl",
+        "bytes": 7326650,
+        "sha256": "36ad350721c1fd829e6cc1f128205f253ce9a0eb1bc0c57647aae86e22c4e8cf"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-lua.json",
+        "bytes": 198149,
+        "sha256": "13a35c095a1afb0b585bf40670fad79400b9e3d935ac8904e91210a39bb0a0b3"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-missing.json",
+        "bytes": 223813,
+        "sha256": "1eff4fa125d1aaacc2901406c14db96ee2d48652f1282fdb760afa0866dad438"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-mounts.json",
+        "bytes": 2184891,
+        "sha256": "c8d2b4b278f794ab24b140994300e90e03c59f28cace5faf7439d90519c29166"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-render.json",
+        "bytes": 21116,
+        "sha256": "0c0bdfde78df9d378b8e0b94fcd7bc402c2bc815f139f7abf640191423faa707"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-tooltip-tree.json",
+        "bytes": 15245,
+        "sha256": "58c40523ae058ce43b363113514ac412f348110d6896482da42c6e9138fe1ea0"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\m2-tree.json",
+        "bytes": 6047127,
+        "sha256": "4a6a6233e9bb42df34146fb6dd90fcafcc5ac1862d0715704333657e0c1c79dd"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\memory-gates.jsonl",
+        "bytes": 492,
+        "sha256": "aa5ffcb9c51758a811b1394cba735fa7d4200745f39a90964fdf29361440a3d9"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\protected-inputs.json",
+        "bytes": 6247,
+        "sha256": "699ae50610102baf0ae4ef17affb76718f600d7c3631dea7abb0a7d3905ae8b8"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\regressions.log",
+        "bytes": 196,
+        "sha256": "7c395ece3101fb75bd18c773d6c86ebab167bf3b23147acc5b106cf9df1cf937"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\save-identity.json",
+        "bytes": 558,
+        "sha256": "f139371c31946e482eed2aab2c1146ada3e8549b1521903553d99ca8f2bcb957"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-core-events.jsonl",
+        "bytes": 7252456,
+        "sha256": "871087ca4e36bb92ddcde999173260822a06449fbe75dc98d23c9062352f86cc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-draw-ownership.json",
+        "bytes": 20353,
+        "sha256": "8ceee4283cb27779e802077da3c20b1363fb335247719fd770771069ec1e0f3e"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-frame-1.png",
+        "bytes": 32516988,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-frame-2.png",
+        "bytes": 32516988,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-legal.json",
+        "bytes": 9840,
+        "sha256": "d98d7638446e89f26f13a3298af53be05e676223633e3ef5757103405f76d453"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-observation.json",
+        "bytes": 399155,
+        "sha256": "a8235d07eb9e9164321435a119ca89ea8f67bae7e20e4a9163c356b5ad2b03d5"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-path.json",
+        "bytes": 709,
+        "sha256": "6ba5c15ab67937edc9e32211287206f0d4a25d39305f357f22faf10cea23fd6c"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-plots.json",
+        "bytes": 1531208,
+        "sha256": "16d055256ec19847bef9d4f90fb9e42a550c20a7602aaedff44e9f6f2ee5430b"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-profile.json",
+        "bytes": 1887979,
+        "sha256": "ea7c94660095a49ae76cd8e771667dea67beabd51591edc44ec03bfd3aceea94"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-render.json",
+        "bytes": 21116,
+        "sha256": "0c0bdfde78df9d378b8e0b94fcd7bc402c2bc815f139f7abf640191423faa707"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-session.json",
+        "bytes": 19418,
+        "sha256": "a265f7d7eec8abf3452c487aa2de4df5dd46a05b50f4d75a79437bc62a7f111c"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-storage.json",
+        "bytes": 12319,
+        "sha256": "6743559faaf5762ff9db1c904197890f27b1ba2d3c6b61b2e90eb4c280f8f3cb"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-final\\sv-vectors.json",
+        "bytes": 109624,
+        "sha256": "744a2f410ffd66c2edee705e6878605eba22de4a005861259feb69b9bb37a784"
+      }
+    ]
+  },
+  "repeat": {
+    "core": {
+      "attached": true,
+      "close_success": true,
+      "core_namespaces": [
+        "AccomplishmentTypes",
+        "ActionSubTypes",
+        "ActivityTypes",
+        "AdvisorTypes",
+        "AggressivePostureTypes",
+        "BeliefTypes",
+        "ButtonPopupTypes",
+        "ChatTargetTypes",
+        "CityAIFocusTypes",
+        "CityUpdateTypes",
+        "CivApproachTypes",
+        "CivOpinionTypes",
+        "CombatPredictionTypes",
+        "CommandTypes",
+        "ContractTypes",
+        "ControlTypes",
+        "CoopWarStates",
+        "CorporationTypes",
+        "DiploUIStateTypes",
+        "DirectionTypes",
+        "DisputeLevelTypes",
+        "DomainTypes",
+        "EndTurnBlockingTypes",
+        "FaithPurchaseTypes",
+        "FeatureTypes",
+        "FlowDirectionTypes",
+        "FogOfWarModeTypes",
+        "Fractal",
+        "FromUIDiploEventTypes",
+        "Game",
+        "GameInfoActions",
+        "GameInfoTypes",
+        "GameMessageTypes",
+        "GameOptionTypes",
+        "GameStates",
+        "GameplayGameStateTypes",
+        "GenericWorldAnchorTypes",
+        "InfluenceLevelTrend",
+        "InfluenceLevelTypes",
+        "InstantYieldType",
+        "InterfaceDirtyBits",
+        "InterfaceModeTypes",
+        "LeaderheadAnimationTypes",
+        "LuaTypes",
+        "MajorCivApproachTypes",
+        "Map",
+        "MinorCivPersonalityTypes",
+        "MinorCivQuestTypes",
+        "MinorCivTraitTypes",
+        "MissionTypes",
+        "NotificationTypes",
+        "OrderTypes",
+        "PeaceTreatyTypes",
+        "Player",
+        "Players",
+        "PlotTypes",
+        "PolicyBranchTypes",
+        "PublicOpinionTypes",
+        "ReligionTypes",
+        "ResolutionDecisionTypes",
+        "ResourceUsageTypes",
+        "RoutePlanTypes",
+        "StrengthTypes",
+        "TaskTypes",
+        "Team",
+        "Teams",
+        "TerraformingEventTypes",
+        "TerrainTypes",
+        "ThreatTypes",
+        "TradeConnectionTypes",
+        "TradeableItems",
+        "YieldTypes"
+      ],
+      "core_sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e",
+      "data_after": {
+        "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "data_before": {
+        "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "gamecore_sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625",
+      "library_load_error": 0,
+      "library_path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\core\\civ5core64.dll",
+      "load_seconds": 20.585462499999267,
+      "load_started": true,
+      "load_success": true,
+      "loaded_modules": [
+        {
+          "name": "civ5core64.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\core\\civ5core64.dll",
+          "sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e"
+        },
+        {
+          "name": "CvGameCore_Expansion2.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\core\\CvGameCore_Expansion2.dll",
+          "sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625"
+        },
+        {
+          "name": "r1_lua.dll",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\r1_lua.dll",
+          "sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f"
+        },
+        {
+          "name": "r1_sqlite.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\core\\r1_sqlite.dll",
+          "sha256": "0db7e77f076972817811b6c9fba958ec18fd6e618c7522b31703aea6e68d2157"
+        },
+        {
+          "name": "zlib1.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\core\\zlib1.dll",
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        {
+          "name": "msvcr90.dll",
+          "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCR90.dll",
+          "sha256": "9660860d3513934eab21de84462edbaac8e846e4273d07cdd371ed6e471ee2b8"
+        },
+        {
+          "name": "msvcp90.dll",
+          "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCP90.dll",
+          "sha256": "352e0fc7ffd8a1cd7f4ffc6863675a650a398f52239ab978d4f1d4e1f8d940bd"
+        }
+      ],
+      "lua_module": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\r1_lua.dll",
+      "lua_sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f",
+      "memory_after_load": {
+        "private_bytes": 208146432,
+        "working_set_bytes": 217804800
+      },
+      "memory_before_load": {
+        "private_bytes": 26185728,
+        "working_set_bytes": 34631680
+      },
+      "memory_before_open": {
+        "private_bytes": 18337792,
+        "working_set_bytes": 25698304
+      },
+      "open_seconds": 0.15823640000053274,
+      "pid": 26072,
+      "root_before_contexts": true,
+      "save_after": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "save_before": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "state": {
+        "active_player": 0,
+        "height": 118,
+        "turn": 129,
+        "width": 166
+      },
+      "thread": 25500,
+      "ui_state_basis": "C6b human-active T129; C4b HUD and explicit diagnostic strategic view; native restoration NOT VERIFIED",
+      "working_data": {
+        "database": {
+          "after": "94e99e593ee51e718f00f93ccc216c9ec6148a046003d7270ea2911bf8a430c9",
+          "before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\run/modded.db"
+        },
+        "localization": {
+          "after": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+          "before": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\run/localization.db"
+        }
+      }
+    },
+    "chunks": {
+      "total": 498,
+      "completed": 221,
+      "paired": 105,
+      "paired_completed": 29,
+      "includes": 393,
+      "includes_completed": 192
+    },
+    "calls": 2277,
+    "unsupported_calls": 274,
+    "diagnostics": {
+      "total": 895,
+      "labels": {
+        "LuaContext.load": 12,
+        "Instance.template": 1,
+        "Text.inline_icon_alignment": 256,
+        "FlipAnim": 2,
+        "XML.attributes": 2,
+        "M2 paired Lua": 7,
+        "RadioButton": 35,
+        "HideOnMouseOver": 18,
+        "ReplayMap": 1,
+        "Locale/XML.String": 1,
+        "UI.GetScratchDeal": 67,
+        "Lua.execute": 277,
+        "include": 202,
+        "UI.RequestMinimapBroadcast": 1,
+        "Control.DoAutoSize": 1,
+        "Modding.GetActivatedMods": 1,
+        "Network.GetSynchRandSeed": 1,
+        "Lua.callback": 1,
+        "render": 9
+      }
+    },
+    "frames": [
+      {
+        "path": "client/out/sv-frame-1.png",
+        "qpc_seconds": 15235.2389644,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "client/out/sv-frame-2.png",
+        "qpc_seconds": 15244.3332084,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "client/out/sv-frame-3.png",
+        "qpc_seconds": 15254.1435224,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      }
+    ],
+    "frame_intervals": [
+      9.09424399999989,
+      9.81031400000029
+    ],
+    "frame_stability": "STABLE",
+    "draw_statuses": {
+      "DRAWN": 35,
+      "FAILED": 3
+    },
+    "commands": [
+      {
+        "name": "c6-vectors",
+        "argv": [
+          "C:\\Python313\\python.exe",
+          "client/tools/run_sv_vectors.py"
+        ],
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b",
+        "start": 1791685379.804366,
+        "seconds": 2.310699701309204,
+        "exit": 0
+      },
+      {
+        "name": "core",
+        "argv": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\client.exe",
+          "--sv",
+          "--profile",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\sv-profile.json",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--physical",
+          "3834x2120",
+          "--save",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "--core-output",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\run",
+          "--sv-read-check",
+          "--sv-camera",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-camera.json"
+        ],
+        "cwd": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat",
+        "start": 1791685384.1288147,
+        "seconds": 172.05401468276978,
+        "exit": 2
+      }
+    ],
+    "contexts": {
+      "attempted": 126,
+      "complete": 25,
+      "in_game_attempted": 125,
+      "in_game_complete": 24,
+      "support_attempted": 1,
+      "chunk_completed": 29
+    },
+    "artifacts": [
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\c6-vectors.log",
+        "bytes": 334,
+        "sha256": "a21e522ebb445ec75e60c64c7daa66de2d9c0d550a001467ce959b992000af41"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\commands.json",
+        "bytes": 1343,
+        "sha256": "86326f8a75b2d4a3d2e681cc2c2945dd99538dfada0a8f82f483cf0df85e681f"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\core.log",
+        "bytes": 194520,
+        "sha256": "f968944cd87747ba56e25fa50e93a41246b7a5bf10bef65c8d56d6175098948a"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\disk-gates.jsonl",
+        "bytes": 1998,
+        "sha256": "372287b0b7da5222ad43f2cc3a846735e7f5793c1c15cb4786fb1edb81480140"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\identity.json",
+        "bytes": 8645,
+        "sha256": "2cfd71ea47cb5124c9494c7a2fdff796d9aa54800fae5b3b6a190e3bd0f849f3"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-assets.json",
+        "bytes": 76054,
+        "sha256": "a21407cda788cbe514f3501da1a322fb9d6474f848fc4cdbe692452f6a8a6168"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-calls.json",
+        "bytes": 4558317,
+        "sha256": "b2f40a78a86c84507aea367fd0b48fd04690eaaae34e74384af3155c6bbe0a28"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-context-loads.json",
+        "bytes": 107743,
+        "sha256": "180fb80ad137e836b127aa21c6d6e66fe6e754693df9056ba7cdb0153475acd8"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-core-calls.jsonl",
+        "bytes": 41407803,
+        "sha256": "4e7e539f517a88664d6c475a5b37b7e3bd05367d07f11996cdf11c90f1e0f2d8"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-core.json",
+        "bytes": 5142,
+        "sha256": "c207fdc549b75e1ea010a7fa71965fe26fe2bbd3ada0c7ffb90a47b9a370583a"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-draw-ownership.json",
+        "bytes": 14467,
+        "sha256": "ebd11270b73511327f167ec423ad527dd34cb11eeaf28b7e6081db0a9a226467"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-effects.json",
+        "bytes": 941,
+        "sha256": "4799f2bc247a7f9e6d9f43e2a23c343219c96e881e6ef1d4b36503e01a48c57c"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-events.json",
+        "bytes": 668,
+        "sha256": "1240503b1d1a7ca1afeb4c394d5790ba2ede763ab026abd806dc978d07b34d2d"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-execution.jsonl",
+        "bytes": 7326617,
+        "sha256": "3d11b580aaaab5f744b808f2498b75475a5ca362e387d75ff92d4df621d8f48b"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-lua.json",
+        "bytes": 198149,
+        "sha256": "13a35c095a1afb0b585bf40670fad79400b9e3d935ac8904e91210a39bb0a0b3"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-missing.json",
+        "bytes": 223813,
+        "sha256": "1eff4fa125d1aaacc2901406c14db96ee2d48652f1282fdb760afa0866dad438"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-mounts.json",
+        "bytes": 2184919,
+        "sha256": "876382f6151878250c7014e6f616a0b7b632925f2cf236861549a1fd463a3cbc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-render.json",
+        "bytes": 21129,
+        "sha256": "f5af3fe178bbb8ce575d9ac7f2707a3bcd58f0c0da2e8db043162789fcc01353"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-tooltip-tree.json",
+        "bytes": 15245,
+        "sha256": "58c40523ae058ce43b363113514ac412f348110d6896482da42c6e9138fe1ea0"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\m2-tree.json",
+        "bytes": 6047116,
+        "sha256": "72faf7611dc59b093b1e133f955ef303efcb96bba2f2d2407bdf4456814696ab"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\memory-gates.jsonl",
+        "bytes": 490,
+        "sha256": "41ccd8a28df572c7c965921a9a8cfdf5fa7d2a67af80bfc66545cddbc91c1873"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\protected-inputs.json",
+        "bytes": 6271,
+        "sha256": "974ee09db0a5de343aae68e6ed7153f53bd81b0750dac357616b4d6d4fa7dc61"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\save-identity.json",
+        "bytes": 560,
+        "sha256": "666f1abf145403128830e59c01f25d9e3dfd4bbfbe3fc9f389d4cd15702d33f0"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-core-events.jsonl",
+        "bytes": 7252456,
+        "sha256": "871087ca4e36bb92ddcde999173260822a06449fbe75dc98d23c9062352f86cc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-draw-ownership.json",
+        "bytes": 20361,
+        "sha256": "d72dac203c4c41fca3eb4d7afd680dba79a5bf64305c9038b24633b243d022ff"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-frame-1.png",
+        "bytes": 32516988,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-frame-2.png",
+        "bytes": 32516988,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-legal.json",
+        "bytes": 9840,
+        "sha256": "d98d7638446e89f26f13a3298af53be05e676223633e3ef5757103405f76d453"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-observation.json",
+        "bytes": 399155,
+        "sha256": "a8235d07eb9e9164321435a119ca89ea8f67bae7e20e4a9163c356b5ad2b03d5"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-path.json",
+        "bytes": 709,
+        "sha256": "6ba5c15ab67937edc9e32211287206f0d4a25d39305f357f22faf10cea23fd6c"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-plots.json",
+        "bytes": 1531208,
+        "sha256": "16d055256ec19847bef9d4f90fb9e42a550c20a7602aaedff44e9f6f2ee5430b"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-profile.json",
+        "bytes": 1888007,
+        "sha256": "e320659efff357424ad7a642a458058952fac235a4beb7a54807e795619cd0fe"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-render.json",
+        "bytes": 21129,
+        "sha256": "f5af3fe178bbb8ce575d9ac7f2707a3bcd58f0c0da2e8db043162789fcc01353"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-session.json",
+        "bytes": 19418,
+        "sha256": "284b962a345921db8f5fca4fa56a0cd1ed36837d362d810197145b3a57320572"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-storage.json",
+        "bytes": 12342,
+        "sha256": "4268f010941102e62356f6b4cb3301cb29ef7771d7195a2f5e585d35f8d77c29"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-repeat\\sv-vectors.json",
+        "bytes": 109625,
+        "sha256": "16965a5bb8f26efef4655bbf44942b7de1bbbf157db7a99b1d35c4f863373ca6"
+      }
+    ]
+  },
+  "m2": {
+    "core": {
+      "attached": true,
+      "close_success": true,
+      "core_namespaces": [
+        "AccomplishmentTypes",
+        "ActionSubTypes",
+        "ActivityTypes",
+        "AdvisorTypes",
+        "AggressivePostureTypes",
+        "BeliefTypes",
+        "ButtonPopupTypes",
+        "ChatTargetTypes",
+        "CityAIFocusTypes",
+        "CityUpdateTypes",
+        "CivApproachTypes",
+        "CivOpinionTypes",
+        "CombatPredictionTypes",
+        "CommandTypes",
+        "ContractTypes",
+        "ControlTypes",
+        "CoopWarStates",
+        "CorporationTypes",
+        "DiploUIStateTypes",
+        "DirectionTypes",
+        "DisputeLevelTypes",
+        "DomainTypes",
+        "EndTurnBlockingTypes",
+        "FaithPurchaseTypes",
+        "FeatureTypes",
+        "FlowDirectionTypes",
+        "FogOfWarModeTypes",
+        "Fractal",
+        "FromUIDiploEventTypes",
+        "Game",
+        "GameInfoActions",
+        "GameInfoTypes",
+        "GameMessageTypes",
+        "GameOptionTypes",
+        "GameStates",
+        "GameplayGameStateTypes",
+        "GenericWorldAnchorTypes",
+        "InfluenceLevelTrend",
+        "InfluenceLevelTypes",
+        "InstantYieldType",
+        "InterfaceDirtyBits",
+        "InterfaceModeTypes",
+        "LeaderheadAnimationTypes",
+        "LuaTypes",
+        "MajorCivApproachTypes",
+        "Map",
+        "MinorCivPersonalityTypes",
+        "MinorCivQuestTypes",
+        "MinorCivTraitTypes",
+        "MissionTypes",
+        "NotificationTypes",
+        "OrderTypes",
+        "PeaceTreatyTypes",
+        "Player",
+        "Players",
+        "PlotTypes",
+        "PolicyBranchTypes",
+        "PublicOpinionTypes",
+        "ReligionTypes",
+        "ResolutionDecisionTypes",
+        "ResourceUsageTypes",
+        "RoutePlanTypes",
+        "StrengthTypes",
+        "TaskTypes",
+        "Team",
+        "Teams",
+        "TerraformingEventTypes",
+        "TerrainTypes",
+        "ThreatTypes",
+        "TradeConnectionTypes",
+        "TradeableItems",
+        "YieldTypes"
+      ],
+      "core_sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e",
+      "data_after": {
+        "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "data_before": {
+        "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+        "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+      },
+      "gamecore_sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625",
+      "library_load_error": 0,
+      "library_path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\core\\civ5core64.dll",
+      "load_seconds": 14.344367599998805,
+      "load_started": true,
+      "load_success": true,
+      "loaded_modules": [
+        {
+          "name": "civ5core64.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\core\\civ5core64.dll",
+          "sha256": "f7ef31beb6c2985f1ba4ef0a55d8be93051a4d72948333de4f3f3c3a858d905e"
+        },
+        {
+          "name": "CvGameCore_Expansion2.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\core\\CvGameCore_Expansion2.dll",
+          "sha256": "4758c05ae7ec42e8ccdbf96bc26371097c390230e468fb0c1e44caa74e32a625"
+        },
+        {
+          "name": "r1_lua.dll",
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\r1_lua.dll",
+          "sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f"
+        },
+        {
+          "name": "r1_sqlite.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\core\\r1_sqlite.dll",
+          "sha256": "0db7e77f076972817811b6c9fba958ec18fd6e618c7522b31703aea6e68d2157"
+        },
+        {
+          "name": "zlib1.dll",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\core\\zlib1.dll",
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        {
+          "name": "msvcr90.dll",
+          "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCR90.dll",
+          "sha256": "9660860d3513934eab21de84462edbaac8e846e4273d07cdd371ed6e471ee2b8"
+        },
+        {
+          "name": "msvcp90.dll",
+          "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCP90.dll",
+          "sha256": "352e0fc7ffd8a1cd7f4ffc6863675a650a398f52239ab978d4f1d4e1f8d940bd"
+        }
+      ],
+      "lua_module": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\r1_lua.dll",
+      "lua_sha256": "b40e1ed6b8f03a4e461dfd27cb33439341620ec6b6e1bbd3aa89c73b78b6a11f",
+      "memory_after_load": {
+        "private_bytes": 203505664,
+        "working_set_bytes": 213393408
+      },
+      "memory_before_load": {
+        "private_bytes": 21647360,
+        "working_set_bytes": 30150656
+      },
+      "memory_before_open": {
+        "private_bytes": 14446592,
+        "working_set_bytes": 20979712
+      },
+      "open_seconds": 0.16861160000007658,
+      "pid": 25080,
+      "root_before_contexts": true,
+      "save_after": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "save_before": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+      "state": {
+        "active_player": 0,
+        "height": 118,
+        "turn": 128,
+        "width": 166
+      },
+      "thread": 2636,
+      "ui_state_basis": "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED",
+      "working_data": {
+        "database": {
+          "after": "94e99e593ee51e718f00f93ccc216c9ec6148a046003d7270ea2911bf8a430c9",
+          "before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\run/modded.db"
+        },
+        "localization": {
+          "after": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+          "before": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+          "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\run/localization.db"
+        }
+      }
+    },
+    "chunks": {
+      "total": 498,
+      "completed": 221,
+      "paired": 105,
+      "paired_completed": 29,
+      "includes": 393,
+      "includes_completed": 192
+    },
+    "calls": 2276,
+    "unsupported_calls": 274,
+    "diagnostics": {
+      "total": 895,
+      "labels": {
+        "LuaContext.load": 12,
+        "Instance.template": 1,
+        "Text.inline_icon_alignment": 256,
+        "FlipAnim": 2,
+        "XML.attributes": 2,
+        "M2 paired Lua": 7,
+        "RadioButton": 35,
+        "HideOnMouseOver": 18,
+        "ReplayMap": 1,
+        "Locale/XML.String": 1,
+        "UI.GetScratchDeal": 67,
+        "Lua.execute": 277,
+        "include": 202,
+        "UI.RequestMinimapBroadcast": 1,
+        "Control.DoAutoSize": 1,
+        "Modding.GetActivatedMods": 1,
+        "Network.GetSynchRandSeed": 1,
+        "Lua.callback": 1,
+        "render": 9
+      }
+    },
+    "frames": [
+      {
+        "path": "client/out/m2-frame-1.png",
+        "qpc_seconds": 15624.7534205,
+        "sha256": "f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6"
+      },
+      {
+        "path": "client/out/m2-frame-2.png",
+        "qpc_seconds": 15631.5712047,
+        "sha256": "f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6"
+      },
+      {
+        "path": "client/out/m2-frame-3.png",
+        "qpc_seconds": 15638.0358958,
+        "sha256": "f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6"
+      }
+    ],
+    "frame_intervals": [
+      6.81778420000046,
+      6.464691099999982
+    ],
+    "frame_stability": "STABLE",
+    "draw_statuses": {
+      "DRAWN": 35,
+      "FAILED": 3
+    },
+    "commands": [
+      {
+        "name": "m1",
+        "command": [
+          "C:\\Python313\\python.exe",
+          "client/tools/c3g_check.py",
+          "c4b-c6b-cl3-hud",
+          "--no-build"
+        ],
+        "cwd": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b",
+        "started": 1791685638.5999086,
+        "seconds": 235.3144383430481,
+        "exit": 0
+      },
+      {
+        "name": "core",
+        "command": [
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\client.exe",
+          "--m2",
+          "--profile",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\m2-profile.json",
+          "--install",
+          "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+          "--mods",
+          "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+          "--physical",
+          "3834x2120",
+          "--save",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "--core-output",
+          "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\run"
+        ],
+        "cwd": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud",
+        "started": 1791685875.6183944,
+        "seconds": 51.9426383972168,
+        "exit": 2
+      }
+    ],
+    "contexts": {
+      "attempted": 126,
+      "complete": 25,
+      "in_game_attempted": 125,
+      "in_game_complete": 24,
+      "support_attempted": 1,
+      "chunk_completed": 29
+    },
+    "artifacts": [
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\commands.json",
+        "bytes": 1235,
+        "sha256": "2cf1ab01e656a4e3cccea71dfbde2a5c32776cbd772fc0e00d67b0572c007fba"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\core-artifacts.json",
+        "bytes": 1587,
+        "sha256": "311a7367eb2f6038842daef5d460fe0aa6eb964a6f55f5fbf355c7080027111d"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\core.log",
+        "bytes": 114813,
+        "sha256": "6ae0e048761ea28b7f834bfbed904dfd37e1fc361cdf7b3de00b4718aeb4e906"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\disk-gates.jsonl",
+        "bytes": 1893,
+        "sha256": "d2e3a75730070b83278ad776d4c258fd1685fe4389cbed6431cc65e94e3b08dc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m1.json",
+        "bytes": 1632,
+        "sha256": "07ab9ddc773fb11c14cfe96ae03b11bb27289f13d78f3b490a8310853424e90f"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m1.log",
+        "bytes": 1617,
+        "sha256": "d1f54f5a9e044a11220983958005d14e0989db0b248451858cee58872409f2e1"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-assets.json",
+        "bytes": 71944,
+        "sha256": "fadb83e4a001d9378657286a83295dedd01cfb53411475501ba7bc4d417ef70a"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-calls.json",
+        "bytes": 4558158,
+        "sha256": "07f78861e87785c730780847d2b8ada770dc69c6cc0bc209b962143c9397a1b2"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-context-loads.json",
+        "bytes": 107743,
+        "sha256": "180fb80ad137e836b127aa21c6d6e66fe6e754693df9056ba7cdb0153475acd8"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-core-calls.jsonl",
+        "bytes": 7565,
+        "sha256": "bfec7b7b775bb49e93d1eeb4fe55d361b01cb22a9dc7cf94e7416a29936007a5"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-core.json",
+        "bytes": 5099,
+        "sha256": "4cd570100248d28ad0e17b5e9c50321c82b3e95a65fcf7edab286cebcbeccc38"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-deployment.json",
+        "bytes": 5489,
+        "sha256": "b0c33ea14a292220f624abee24aa0d757bc4c4e3eabd8ecafa37139332c19aa6"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-draw-ownership.json",
+        "bytes": 14467,
+        "sha256": "ebd11270b73511327f167ec423ad527dd34cb11eeaf28b7e6081db0a9a226467"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-effects.json",
+        "bytes": 634,
+        "sha256": "c23c0118517a4db6fabb002b5b1d9b6f2b3981bd9bd3ee769c8ddb7752f43568"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-events.json",
+        "bytes": 361,
+        "sha256": "7ddbc19c1da9965405d67dcc3ab2c971029da7e98fd05c8fc6503cec9c837f15"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-execution.jsonl",
+        "bytes": 7325901,
+        "sha256": "5a927c7506780d82f0deb6783c198df6bf7ecb835b34c9c40f7287da97092947"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-frame-1.png",
+        "bytes": 32516988,
+        "sha256": "f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-frame-2.png",
+        "bytes": 32516988,
+        "sha256": "f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "f4ecd397273a86e4e67460bd112505063ff1f66947be954f5e147d9c2598e2c6"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-lua.json",
+        "bytes": 198149,
+        "sha256": "13a35c095a1afb0b585bf40670fad79400b9e3d935ac8904e91210a39bb0a0b3"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-missing.json",
+        "bytes": 223813,
+        "sha256": "1eff4fa125d1aaacc2901406c14db96ee2d48652f1282fdb760afa0866dad438"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-mounts.json",
+        "bytes": 1824112,
+        "sha256": "1cb6b11e5cc9c03a90d202697c242b294d4ee36872ac4fe186fd51ca5d7d7077"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-profile.json",
+        "bytes": 1349729,
+        "sha256": "bf67176eacc3157644a96398c93e4b38fade1cd0263babb42bce29f201fc27cc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-render.json",
+        "bytes": 831,
+        "sha256": "dd759f6e8913947361a035c2ad6e261c068c33a2216f2c2b81502a7f84fdc4cb"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-source-freeze.json",
+        "bytes": 673231,
+        "sha256": "106644cfcadfef00a8574f22d2605808f9bb6a075f3be068f8443e7c9717e715"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-tooltip-tree.json",
+        "bytes": 15245,
+        "sha256": "58c40523ae058ce43b363113514ac412f348110d6896482da42c6e9138fe1ea0"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\m2-tree.json",
+        "bytes": 6047105,
+        "sha256": "5d22c2760aa93a8de6c99e1f0acc969115439e593bbc098dff3cd90ca7e607aa"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\memory-gates.jsonl",
+        "bytes": 486,
+        "sha256": "94f4acac5b150898739c3821de39241598afa3c826ac98a0e5883df0e1016281"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\save-identity.json",
+        "bytes": 546,
+        "sha256": "a413ae28cd6dc49388f62dba5b3bf18b8476070a04720f7c24550d0effc3421a"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\m2-c6b-cl3-hud\\sv-storage.json",
+        "bytes": 12181,
+        "sha256": "c5cfd573d786cb8fe886ad7e23f7df861af6e28347b3219029ad7981ed6182bb"
+      }
+    ]
+  },
+  "m1": {
+    "step": "c4b-sv-relaunch-final",
+    "executable": {
+      "bytes": 4474368,
+      "sha256": "39bedbb2de7304b033e0e396c42107131461e17bf559230ba02dff9de5192f03"
+    },
+    "profile": {
+      "bytes": 570845,
+      "sha256": "11c36e45d546f21711ba64cc3eae72bd936709bae6f7a5a2b500032d17b6314a"
+    },
+    "self_test_exit": 0,
+    "vectors": {
+      "total": 707,
+      "actual_outcomes": 707,
+      "PASS": 707,
+      "FAIL": 0
+    },
+    "contexts": {
+      "attempted": 45,
+      "completed": 45,
+      "failed": 0,
+      "include_attempts": 96,
+      "diagnostic_free": 41,
+      "include_completed": 96,
+      "include_failed": 0,
+      "top_level_completed": 45,
+      "callback_attempts": 47,
+      "callback_completed": 47,
+      "contexts_with_callbacks": 42,
+      "contexts_with_failed_callbacks": 0
+    },
+    "frames": [
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\c3g\\c4b-sv-relaunch-final\\menu.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 148975432413,
+        "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+      },
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\c3g\\c4b-sv-relaunch-final\\menu-2.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 148995707112,
+        "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+      },
+      {
+        "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\c3g\\c4b-sv-relaunch-final\\menu-3.png",
+        "qpc_frequency": 10000000,
+        "qpc_ticks": 149021211585,
+        "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+      }
+    ],
+    "matches_c3f": true
+  },
+  "c6": {
+    "PASS": 135,
+    "FAIL": 0,
+    "NOT RUN": 90,
+    "families": {
+      "C6-ART": {
+        "PASS": 53,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "C6-HEX": {
+        "PASS": 24,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "C6-INPUT": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT RUN": 19
+      },
+      "C6-LAYERS": {
+        "PASS": 24,
+        "FAIL": 0,
+        "NOT RUN": 20
+      },
+      "C6-PATH": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 12
+      },
+      "C6-PLOT": {
+        "PASS": 14,
+        "FAIL": 0,
+        "NOT RUN": 28
+      },
+      "C6-VIEW": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT RUN": 11
+      }
+    },
+    "inputs": {
+      "C6-ART.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-ART.json",
+          "bytes": 34536,
+          "sha256": "38cfa2b655c68e71198eae4ccabc6a4bdc65714e662b3bdb80a508e78e48bee2"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-ART.json",
+          "bytes": 13778,
+          "sha256": "46528383692fb66131a8fd0c94e57984f8a6cdcf3951996667da0c31c23f0a1e"
+        }
+      },
+      "C6-HEX.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-HEX.json",
+          "bytes": 16647,
+          "sha256": "4c96be2bdf60306a2b0df4582d9e41a720c92ca7bfbf6d64efcc84a05725200d"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-HEX.json",
+          "bytes": 6845,
+          "sha256": "935fc024d8fac2cdc3526f5f99375d9f3840e3cff3b29219912dd6ccdb06e3a0"
+        }
+      },
+      "C6-INPUT.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-INPUT.json",
+          "bytes": 21484,
+          "sha256": "a711868909ca2b7cf500c202ef5550fe36894758249b7ba8f02dd04657c4cfdb"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-INPUT.json",
+          "bytes": 10981,
+          "sha256": "fdae221e7a08536ccd21c595907b655818ee8973f28041e8cbca4bc6df9e389c"
+        }
+      },
+      "C6-LAYERS.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-LAYERS.json",
+          "bytes": 36012,
+          "sha256": "8b0863fa760f218b6290f9951e26772a70030da32b76756ec8dbbf75c7777506"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-LAYERS.json",
+          "bytes": 15696,
+          "sha256": "6e2020b4aa59ed6eba4bbb9348e89ee1560c45ca563f4ce50bb9ccbba4fd8098"
+        }
+      },
+      "C6-PATH.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-PATH.json",
+          "bytes": 9327,
+          "sha256": "5b1746ab4dc89a6ebe04d8d81b1d4b8ce07a9c1b7f9b2f67e74ad1cf5d4a9ff1"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-PATH.json",
+          "bytes": 4206,
+          "sha256": "6726f14230d192db5745c0a1d251fd8043448eeab722c09faa80e2a82618be19"
+        }
+      },
+      "C6-PLOT.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-PLOT.json",
+          "bytes": 28721,
+          "sha256": "743bed8505c52b62fe1a8e922c733b576f15fbf09954c5cc95d0f4676bfe13af"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-PLOT.json",
+          "bytes": 13792,
+          "sha256": "802b6d2850aac59e0237b28aa5ca5ced5498bc1c63c4c0f3c9bc934f6f9e309f"
+        }
+      },
+      "C6-VIEW.json": {
+        "contract": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\spec\\contract-vectors\\C6-VIEW.json",
+          "bytes": 14479,
+          "sha256": "d13a8a45849f646bb66f5549cb2ef9e200dda276f89339e1c80449947eb49e30"
+        },
+        "stimulus": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-vectors\\C6-VIEW.json",
+          "bytes": 5621,
+          "sha256": "17df7621bc48d479267a42ce69991ce0d7eb27f87fc7d1fa783a86e6a3323d6d"
+        }
+      }
+    }
+  },
+  "c6_rules": {
+    "C6-ART-01": {
+      "PASS": 9
+    },
+    "C6-ART-02": {
+      "PASS": 18
+    },
+    "C6-ART-03": {
+      "PASS": 9
+    },
+    "C6-ART-04": {
+      "PASS": 6
+    },
+    "C6-ART-05": {
+      "PASS": 1
+    },
+    "C6-ART-06": {
+      "PASS": 1
+    },
+    "C6-ART-07": {
+      "PASS": 5
+    },
+    "C6-ART-08": {
+      "PASS": 3
+    },
+    "C6-ART-09": {
+      "PASS": 1
+    },
+    "C6-HEX-01": {
+      "PASS": 6
+    },
+    "C6-HEX-02": {
+      "PASS": 5
+    },
+    "C6-HEX-03": {
+      "PASS": 1
+    },
+    "C6-HEX-04": {
+      "PASS": 3
+    },
+    "C6-HEX-05": {
+      "PASS": 3
+    },
+    "C6-HEX-06": {
+      "PASS": 2
+    },
+    "C6-HEX-07": {
+      "PASS": 4
+    },
+    "C6-INPUT-01": {
+      "NOT RUN": 4
+    },
+    "C6-INPUT-02": {
+      "PASS": 5
+    },
+    "C6-INPUT-03": {
+      "PASS": 5
+    },
+    "C6-INPUT-04": {
+      "NOT RUN": 6
+    },
+    "C6-INPUT-05": {
+      "NOT RUN": 2
+    },
+    "C6-INPUT-06": {
+      "NOT RUN": 1
+    },
+    "C6-INPUT-07": {
+      "NOT RUN": 1
+    },
+    "C6-INPUT-08": {
+      "NOT RUN": 5
+    },
+    "C6-LAYERS-01": {
+      "PASS": 9
+    },
+    "C6-LAYERS-02": {
+      "PASS": 6
+    },
+    "C6-LAYERS-03": {
+      "PASS": 4
+    },
+    "C6-LAYERS-04": {
+      "NOT RUN": 1
+    },
+    "C6-LAYERS-05": {
+      "PASS": 5
+    },
+    "C6-LAYERS-06": {
+      "NOT RUN": 4
+    },
+    "C6-LAYERS-07": {
+      "NOT RUN": 2
+    },
+    "C6-LAYERS-08": {
+      "NOT RUN": 1
+    },
+    "C6-LAYERS-09": {
+      "NOT RUN": 4
+    },
+    "C6-LAYERS-12": {
+      "NOT RUN": 4
+    },
+    "C6-LAYERS-13": {
+      "NOT RUN": 4
+    },
+    "C6-PATH-01": {
+      "NOT RUN": 2
+    },
+    "C6-PATH-02": {
+      "NOT RUN": 2
+    },
+    "C6-PATH-03": {
+      "NOT RUN": 2
+    },
+    "C6-PATH-04": {
+      "NOT RUN": 5
+    },
+    "C6-PATH-05": {
+      "NOT RUN": 1
+    },
+    "C6-PLOT-01": {
+      "PASS": 3
+    },
+    "C6-PLOT-02": {
+      "NOT RUN": 6
+    },
+    "C6-PLOT-03": {
+      "NOT RUN": 10
+    },
+    "C6-PLOT-04": {
+      "NOT RUN": 9
+    },
+    "C6-PLOT-05": {
+      "PASS": 7
+    },
+    "C6-PLOT-06": {
+      "PASS": 4
+    },
+    "C6-PLOT-07": {
+      "NOT RUN": 3
+    },
+    "C6-VIEW-01": {
+      "PASS": 5
+    },
+    "C6-VIEW-02": {
+      "PASS": 1
+    },
+    "C6-VIEW-03": {
+      "PASS": 4
+    },
+    "C6-VIEW-04": {
+      "NOT RUN": 2
+    },
+    "C6-VIEW-05": {
+      "NOT RUN": 1
+    },
+    "C6-VIEW-06": {
+      "NOT RUN": 6
+    },
+    "C6-VIEW-07": {
+      "NOT RUN": 2
+    }
+  },
+  "c6_outcomes": [
+    {
+      "id": "C6-ART.rows-terrain",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-feature",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-resource",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-improvement",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-unit",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-route",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-city",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-border",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.rows-fog",
+      "rules": [
+        "C6-ART-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_grass",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_plains",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_desert",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_tundra",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_snow",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_coast",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_ocean",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_mountain",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-terrain_hill",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-feature_ice",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-feature_jungle",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-feature_marsh",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-resource_iron",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-resource_horse",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-resource_coal",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-improvement_city_ruins",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-improvement_barbarian_camp",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.join-improvement_goody_hut",
+      "rules": [
+        "C6-ART-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_grass",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_plains",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_desert",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_tundra",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_snow",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_coast",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_ocean",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_mountain",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.terrain_hill",
+      "rules": [
+        "C6-ART-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.hills-terrain_snow",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.hills-terrain_tundra",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.hills-terrain_grass",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mountains-terrain_snow",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mountains-terrain_tundra",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mountains-terrain_desert",
+      "rules": [
+        "C6-ART-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.city-base",
+      "rules": [
+        "C6-ART-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.movement-list",
+      "rules": [
+        "C6-ART-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mips-True-256-256-9",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mips-False-256-256-9",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mips-False-256-256-1",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mips-False-1-8-4",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.mips-True-1-1-1",
+      "rules": [
+        "C6-ART-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.identity-dxt1",
+      "rules": [
+        "C6-ART-08"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.identity-dxt5",
+      "rules": [
+        "C6-ART-08"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.identity-bgra8",
+      "rules": [
+        "C6-ART-08"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-ART.unit-distinct-art-inputs",
+      "rules": [
+        "C6-ART-09"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.axial-origin",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.axial-odd",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.axial-even",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.axial-negative-odd",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.axial-negative-three",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.axial-negative-even",
+      "rules": [
+        "C6-HEX-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.center-origin",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.center-odd",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.center-even",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.center-last-row",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.center-crop-global-parity",
+      "rules": [
+        "C6-HEX-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.ortho",
+      "rules": [
+        "C6-HEX-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.center",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.half-zoom",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.top-left",
+      "rules": [
+        "C6-HEX-04"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.resize-grow",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.resize-shrink",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.resize-same",
+      "rules": [
+        "C6-HEX-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.wrap-10",
+      "rules": [
+        "C6-HEX-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.wrap-128",
+      "rules": [
+        "C6-HEX-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.configured-zoom-3834-True",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.configured-zoom-3834-False",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.configured-zoom-100-False",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-HEX.configured-zoom-1920-True",
+      "rules": [
+        "C6-HEX-07"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.sv-consumed",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.sv-fallthrough",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.normal",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.missing-plot",
+      "rules": [
+        "C6-INPUT-01"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.mouse-grid",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.resource-hit-False-False-False",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.resource-hit-True-False-True",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.resource-hit-True-True-True",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.resource-hit-True-True-False",
+      "rules": [
+        "C6-INPUT-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.city-rect-minimum",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.city-rect-maximum",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.city-rect-overlap",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.city-rect-second",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.city-rect-outside",
+      "rules": [
+        "C6-INPUT-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-1.49",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-1.5",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-6.49",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.tooltip-time-6.5",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.resource-help-False",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.resource-help-True",
+      "rules": [
+        "C6-INPUT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.generic-mission-False",
+      "rules": [
+        "C6-INPUT-05"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.generic-mission-True",
+      "rules": [
+        "C6-INPUT-05"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.city-bombard-intent",
+      "rules": [
+        "C6-INPUT-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.shift-queued-intent",
+      "rules": [
+        "C6-INPUT-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.edge-top",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.edge-bottom",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.edge-left",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.edge-right",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-INPUT.edge-city-screen",
+      "rules": [
+        "C6-INPUT-08"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.icons-1",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-2",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-3",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-4",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-5",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-0",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-6",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons--1",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.icons-bad-arity",
+      "rules": [
+        "C6-LAYERS-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.features-false",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.features-nil",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.features-zero",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.features-empty-string",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.features-true",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.fog-independent",
+      "rules": [
+        "C6-LAYERS-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.overlay-1",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.overlay-9",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.overlay-0",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.overlay-10",
+      "rules": [
+        "C6-LAYERS-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.relative-enqueue-order",
+      "rules": [
+        "C6-LAYERS-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.resource-ALL-2-43",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.resource-RESOURCES-2-43",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.resource-ALL-43-43",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.resource-RESOURCES-64-70",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.resource-RESOURCES-63-70",
+      "rules": [
+        "C6-LAYERS-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-LAYERS.containers-False-False",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.containers-False-True",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.containers-True-False",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.containers-True-True",
+      "rules": [
+        "C6-LAYERS-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.city-mode-selection",
+      "rules": [
+        "C6-LAYERS-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.city-mode-move_to",
+      "rules": [
+        "C6-LAYERS-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.addin-native-reset",
+      "rules": [
+        "C6-LAYERS-08"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.yields-work",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.yields-found",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.yields-dont-show",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.yields-city",
+      "rules": [
+        "C6-LAYERS-09"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-interior",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-corner",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-wrap-x",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ui-culling-small-wrap",
+      "rules": [
+        "C6-LAYERS-12"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-True-False",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-True-True",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-False-False",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-LAYERS.ordinary-resource-container-False-True",
+      "rules": [
+        "C6-LAYERS-13"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.empty-generated-path",
+      "rules": [
+        "C6-PATH-01"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.generated-node-fields",
+      "rules": [
+        "C6-PATH-01"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.active-none",
+      "rules": [
+        "C6-PATH-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.active-empty",
+      "rules": [
+        "C6-PATH-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.waypoint-junction-retained",
+      "rules": [
+        "C6-PATH-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.next-waypoint-missing-destination",
+      "rules": [
+        "C6-PATH-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.path-refresh-False",
+      "rules": [
+        "C6-PATH-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.path-refresh-True",
+      "rules": [
+        "C6-PATH-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.range-style-False-True",
+      "rules": [
+        "C6-PATH-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.range-style-True-False",
+      "rules": [
+        "C6-PATH-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.range-style-True-True",
+      "rules": [
+        "C6-PATH-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PATH.clear-owned-styles",
+      "rules": [
+        "C6-PATH-05"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.fog-1",
+      "rules": [
+        "C6-PLOT-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.fog-2",
+      "rules": [
+        "C6-PLOT-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.fog-0",
+      "rules": [
+        "C6-PLOT-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.visible-zero",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.visible-positive",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.visible-no-team",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.visible-debug-arg-only",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.visible-debug-both",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.visible-debug-no-team",
+      "rules": [
+        "C6-PLOT-02"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-hidden-tech",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-tech",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-force-team",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-force-plot",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-debug",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-observer",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-ignore-tech",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-camp-debug",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-raw-no-team",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.resource-no-resource",
+      "rules": [
+        "C6-PLOT-03"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-owner-False-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-owner-True-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-owner-True-True",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-improvement-False-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-improvement-True-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-improvement-True-True",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-route-False-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-route-True-False",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.memory-route-True-True",
+      "rules": [
+        "C6-PLOT-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.index",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.outside",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.wrap-right",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.wrap-left",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.negative-multiple",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.wrap-y",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.no-wrap-y",
+      "rules": [
+        "C6-PLOT-05"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.plot_mountain",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.plot_hills",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.plot_land",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.plot_ocean",
+      "rules": [
+        "C6-PLOT-06"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-PLOT.event-fow-False-0",
+      "rules": [
+        "C6-PLOT-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.event-fow-True-0",
+      "rules": [
+        "C6-PLOT-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-PLOT.event-fow-False-1",
+      "rules": [
+        "C6-PLOT-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.enter",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.leave",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.other-mode",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.no-view",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.bad-arity",
+      "rules": [
+        "C6-VIEW-01"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.f10-data",
+      "rules": [
+        "C6-VIEW-02"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.event-False-False",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.event-True-False",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.event-True-True",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.lua-zero-truth",
+      "rules": [
+        "C6-VIEW-03"
+      ],
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "C6-VIEW.button-False",
+      "rules": [
+        "C6-VIEW-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.button-True",
+      "rules": [
+        "C6-VIEW-04"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.new-player-options",
+      "rules": [
+        "C6-VIEW-05"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.player-None-True",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.player-None-False",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.player-True-False",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.player-True-True",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.player-False-True",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.no-active-player",
+      "rules": [
+        "C6-VIEW-06"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.gameview_none",
+      "rules": [
+        "C6-VIEW-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    },
+    {
+      "id": "C6-VIEW.gameview_strategic",
+      "rules": [
+        "C6-VIEW-07"
+      ],
+      "status": "NOT RUN",
+      "errors": [
+        "No qualified implementation/consumer for this stimulus; native acceptance also NOT RUN"
+      ]
+    }
+  ],
+  "c4": {
+    "PASS": 68,
+    "FAIL": 3,
+    "NOT RUN": 13,
+    "families": {
+      "C4-CORE": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 6
+      },
+      "C4-EVENT": {
+        "PASS": 10,
+        "FAIL": 1,
+        "NOT RUN": 2
+      },
+      "C4-LOAD": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT RUN": 1
+      },
+      "C4-MINIMAP": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT RUN": 4
+      },
+      "C4-PROGRESS": {
+        "PASS": 23,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "C4-STATE": {
+        "PASS": 15,
+        "FAIL": 1,
+        "NOT RUN": 0
+      },
+      "C4-TEXTBUTTON": {
+        "PASS": 10,
+        "FAIL": 0,
+        "NOT RUN": 0
+      }
+    },
+    "inputs": {
+      "C4-CORE.json": {
+        "contract_sha256": "064fcbc955e2d2226fd57a79e3919cc0bb82965ae7ed5761f200f556b7e06667",
+        "stimulus_sha256": "bcc934e34fc8655c7fa13189c29d7fc78c8474ff153fd8bcc58d5561010571e2"
+      },
+      "C4-EVENT.json": {
+        "contract_sha256": "07ecd5ecc164288bb39ef2328479bedd4a819725738058eea2466548b6e3b405",
+        "stimulus_sha256": "e6f86e57883ddf208a99d2ed1ceedf0bb56402612f18cf9cf435ba3c0d7c16ef"
+      },
+      "C4-LOAD.json": {
+        "contract_sha256": "0ae625b435a64850c1fe4a72378461145729b587b382a3af3c65cbcf5f60bea5",
+        "stimulus_sha256": "564ff0847610c1921f9375121a9a9227d449186d26a5ee5867ad76b0b022d54b"
+      },
+      "C4-MINIMAP.json": {
+        "contract_sha256": "83fccf74686e50804e1d127e89318d77082b4c661a514640871c4f5b548aff06",
+        "stimulus_sha256": "49ceb4504ce551eca625aadc9939b4877498dfed841dabd3a5b3acbd2bf84501"
+      },
+      "C4-PROGRESS.json": {
+        "contract_sha256": "28600d0c86b478e62436d036a0e6680b398afaa20c18bba586e4dc72eee2a291",
+        "stimulus_sha256": "fe40d6b423a1031278559934729181db19b436cbb7820a859403541ec68a3afe"
+      },
+      "C4-STATE.json": {
+        "contract_sha256": "49d5b1c4c842453cd4427e2d33c3daf3ecc849701d81c3d80aef6ce2e64dfc75",
+        "stimulus_sha256": "c2984ca568e894fa1090d1bbd44359b3ae3f188d5e36fb662369a6363c999e51"
+      },
+      "C4-TEXTBUTTON.json": {
+        "contract_sha256": "092adfdf0d538cab1854e3b4923bd252660c4f108f896a480959296fa45f3cbb",
+        "stimulus_sha256": "06f99916516b97c3f356e7ea0fe3748fd9f2c5c79d0a42dec3d1884406ff34fb"
+      }
+    }
+  },
+  "c4_unpassed": [
+    {
+      "id": "C4-CORE.null-city",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-CORE.null-unit",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-CORE.null-plot",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-CORE.null-deal",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-CORE.registered-owners",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-CORE.cl1-not-hud-proof",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-EVENT.init-body-waits",
+      "status": "FAIL",
+      "errors": [
+        "unchanged panel paired chunk failed: {\"error\":\"include execution failed game/Assets/DLC/UI_bc1/Core/EUI_tooltips.lua\",\"stage\":\"Lua top-level execution\"}"
+      ]
+    },
+    {
+      "id": "C4-EVENT.rebroadcast-marks",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-EVENT.consumer-before-request",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-LOAD.hidden-infoaddict",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-MINIMAP.request-return",
+      "status": "FAIL",
+      "errors": [
+        "UNKNOWN minimap resource/metadata provider; no texture handle created"
+      ]
+    },
+    {
+      "id": "C4-MINIMAP.consumer-size",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-MINIMAP.payload-normal",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-MINIMAP.payload-unsigned",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-MINIMAP.payload-padding",
+      "status": "NOT RUN",
+      "errors": [
+        "NOT RUN: required core/source/native producer path not yet available to this probe"
+      ]
+    },
+    {
+      "id": "C4-STATE.valid-unit",
+      "status": "FAIL",
+      "errors": [
+        "UNKNOWN CL2 selected-object push bridge (non-null selection)"
+      ]
+    }
+  ],
+  "command_experiment": {
+    "executable": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\client.exe",
+      "bytes": 4474368,
+      "sha256": "39bedbb2de7304b033e0e396c42107131461e17bf559230ba02dff9de5192f03"
+    },
+    "results": {
+      "attack": {
+        "reason": "no naturally available bounded legal target at this human checkpoint",
+        "status": "NOT RUN"
+      },
+      "move": {
+        "candidate": {
+          "request": "1 4 129 human_active 0 1002 move 69 32 -",
+          "symbol": "-",
+          "type": "move",
+          "unit": 1002,
+          "x": 69,
+          "y": 32
+        },
+        "effect": [
+          69,
+          32
+        ],
+        "reply": {
+          "active_player": 0,
+          "error": null,
+          "id": 4,
+          "phase": "human_active",
+          "pid": 21712,
+          "snapshot": "snap_step_4.json",
+          "status": "ok",
+          "turn": 129,
+          "version": 1
+        },
+        "status": "PASS"
+      },
+      "native_input_equivalence": "NOT VERIFIED: C4 selection and WorldView interception await CL4/C4c",
+      "ranged_attack": {
+        "reason": "no naturally available bounded legal target at this human checkpoint",
+        "status": "NOT RUN"
+      },
+      "scope": "separate disposable command experiment; no base-frame capture; explicit owned identity, native C4 selection bridge NOT RUN",
+      "stale_turn_refusal": "PASS: client preflight refusal; no submit or request ID consumed"
+    },
+    "receipt": {
+      "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\sv-runs\\relaunch-commands\\sv-commands.json",
+      "bytes": 859,
+      "sha256": "059811131bec0a8227873ec03f29532220f17ca243ec0563248fc9598112119d"
+    }
+  },
+  "path_read": {
+    "path": {
+      "active": {
+        "count": 1,
+        "values": [
+          [
+            {
+              "AdjInvisible": false,
+              "Flags": 0,
+              "Invisible": false,
+              "RemainingMovement": 120,
+              "Turn": 0,
+              "X": 68,
+              "Y": 32
+            }
+          ]
+        ]
+      },
+      "generated": {
+        "count": 1,
+        "values": [
+          [
+            {
+              "AdjInvisible": false,
+              "Flags": 0,
+              "Invisible": false,
+              "RemainingMovement": 120,
+              "Turn": 0,
+              "X": 68,
+              "Y": 32
+            },
+            {
+              "AdjInvisible": false,
+              "Flags": 0,
+              "Invisible": false,
+              "RemainingMovement": 60,
+              "Turn": 0,
+              "X": 69,
+              "Y": 32
+            }
+          ]
+        ]
+      },
+      "presentation": "private read receipt; native preview scheduling, hidden-blocker disclosure and movement texture mapping NOT VERIFIED"
+    },
+    "path_status": "EXECUTED: native core read, no order",
+    "plot_snapshot_unchanged": true,
+    "query": {
+      "request": "1 4 129 human_active 0 1002 move 69 32 -",
+      "symbol": "-",
+      "type": "move",
+      "unit": 1002,
+      "x": 69,
+      "y": 32
+    }
+  },
+  "plot_counts": {
+    "cities": 4,
+    "improvements": 95,
+    "resources": 29,
+    "revealed": 3004,
+    "river_edges": 27,
+    "routes": 40,
+    "unexplored": 16584,
+    "units": 12,
+    "visible": 144
+  },
+  "canonical_plots": 19588,
+  "layer_counts": {
+    "borders": 0,
+    "city-base": 0,
+    "city-labels": 0,
+    "fog": 0,
+    "grid": 0,
+    "improvement": 0,
+    "minimap": 0,
+    "natural-wonder": 0,
+    "ordinary-feature": 0,
+    "overlays": 0,
+    "path": 0,
+    "relief": 0,
+    "resource": 12,
+    "river": 0,
+    "routes": 0,
+    "selection": 0,
+    "terrain": 0,
+    "units": 0,
+    "world-anchors": 0,
+    "yields": 0
+  },
+  "resource_coverage": {
+    "drawn_plots": 12,
+    "eligible_visible_plots": 29,
+    "no_primitive": 0,
+    "outside_viewport": 17,
+    "refused": 0
+  },
+  "art_reads": [
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_whale.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Whale.dds",
+      "sha256": "59041e8969494a290f7228523d9cb3ac10a4b3aa9fb2eebfd731f1784162d08d",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_WHALE",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_gold.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Gold.dds",
+      "sha256": "aaa9a9e3012fb58d5755c32e46cb30656c57201738707f45a71d77ef639cb99a",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_GOLD",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_ivory.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Ivory.dds",
+      "sha256": "e0a10a1d30a6b95ef1135d416d49f700e3bb02ed27e8b218599bfc2096b933d7",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_IVORY",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_deer.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Deer.dds",
+      "sha256": "70efaf28f3097896e4d95541a53ec49384bb58f9f6a6eb3f9dc2b6f5da06e29d",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_DEER",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    },
+    {
+      "bytes": 65664,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 0,
+        "width": 256
+      },
+      "decoded_levels": 1,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 1,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_lapis.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_lapis.dds",
+      "sha256": "0946e4a75fb57a9fa6df77f770be4cd57fad463cf6790c5582dff18da1e103fe"
+    },
+    {
+      "bytes": 65664,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 0,
+        "width": 256
+      },
+      "decoded_levels": 1,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 1,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_amber.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_amber.dds",
+      "sha256": "07456f9ec76b51cb7916f643f79685e072d1cd324e2fa887f62ad3ce45b2d691"
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_horse.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Horse.dds",
+      "sha256": "002171c4c937f7d91646f3cdf96cb92fee9cfdeb9e9a899f59ae096ada725149",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_HORSE",
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_SUPERHORSE",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    },
+    {
+      "bytes": 65664,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 0,
+        "width": 256
+      },
+      "decoded_levels": 1,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 1,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_jade.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_jade.dds",
+      "sha256": "f4a4dfcdbe363b576a1baf8bc9d2a74ce16c0ad9c25a2e3253af0911fbca30f2"
+    },
+    {
+      "bytes": 65664,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 1,
+        "width": 256
+      },
+      "decoded_levels": 1,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 1,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_maize.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_maize.dds",
+      "sha256": "3cee092951abbca3995f0edf35099d073335ca39ab7a84c3bb0aacff7573bb89"
+    },
+    {
+      "bytes": 87536,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_rice.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_rice.dds",
+      "sha256": "a12e931691edec9259affc0a6d8d1b3296d1f7befd1c7493b184cf9d441175e6"
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_wine.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Wine.dds",
+      "sha256": "d7aee4103bff24986670a9347e28ce76b8606804d8117a86c272b376ddda462a",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_WINE",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    },
+    {
+      "bytes": 65664,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 0,
+        "width": 256
+      },
+      "decoded_levels": 1,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 1,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_coffee.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_coffee.dds",
+      "sha256": "92dba2cf1b422af41210d0d3e9846898d83bdf9aad8bcf543165350566e085d7"
+    },
+    {
+      "bytes": 65664,
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 0,
+        "width": 256
+      },
+      "decoded_levels": 1,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 1,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_olive.dds",
+      "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "sv_olive.dds",
+      "sha256": "f10930f7f376cf356361d145a65cad89a70c686d2939aec59c11f810e7df7264"
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/Expansion1UITextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/Expansion1UITextures.fpk::sv_crabs.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Crabs.dds",
+      "sha256": "732126e2aeb080f59b433f19453944943beab9c9bf97a2b71f0c74ac54218ad9",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_CRAB"
+      ]
+    },
+    {
+      "bytes": 87536,
+      "container": "game/Resource/DX9/StrategicViewTextures.fpk",
+      "dds": {
+        "format": "DXT5",
+        "height": 256,
+        "mip_count": 9,
+        "width": 256
+      },
+      "decoded_levels": 9,
+      "kind": "texture",
+      "mip_plan": {
+        "first_original_mip": 0,
+        "upload_mips": 9,
+        "upload_size": [
+          256,
+          256
+        ]
+      },
+      "path": "game/Resource/DX9/StrategicViewTextures.fpk::sv_fish.dds",
+      "renderer_limit": "inherited C2 sprite renderer uploads first selected mip only; native strategic sampler/pipeline NOT VERIFIED",
+      "requested_name": "SV_Fish.dds",
+      "sha256": "7be7aa80dd4c5ef0184621fa23427a2fd984d20cd55ed358b4fdc274da163d19",
+      "uses": [
+        "ArtDefine_StrategicView:Resource:ART_DEF_RESOURCE_FISH",
+        "DATA:StrategicViewTextures package envelope"
+      ]
+    }
+  ],
+  "data_requalification": [
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_lapis.dds",
+        "ID": 50,
+        "Type": "RESOURCE_LAPIS",
+        "tag": "ART_DEF_RESOURCE_LAPIS"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 65664,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 0,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_lapis.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "0946e4a75fb57a9fa6df77f770be4cd57fad463cf6790c5582dff18da1e103fe"
+        }
+      ]
+    },
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_amber.dds",
+        "ID": 45,
+        "Type": "RESOURCE_AMBER",
+        "tag": "ART_DEF_RESOURCE_AMBER"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 65664,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 0,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_amber.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "07456f9ec76b51cb7916f643f79685e072d1cd324e2fa887f62ad3ce45b2d691"
+        }
+      ]
+    },
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_jade.dds",
+        "ID": 46,
+        "Type": "RESOURCE_JADE",
+        "tag": "ART_DEF_RESOURCE_JADE"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 65664,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 0,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_jade.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "f4a4dfcdbe363b576a1baf8bc9d2a74ce16c0ad9c25a2e3253af0911fbca30f2"
+        }
+      ]
+    },
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_maize.dds",
+        "ID": 53,
+        "Type": "RESOURCE_MAIZE",
+        "tag": "ART_DEF_RESOURCE_MAIZE"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 65664,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 1,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_maize.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "3cee092951abbca3995f0edf35099d073335ca39ab7a84c3bb0aacff7573bb89"
+        }
+      ]
+    },
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_rice.dds",
+        "ID": 54,
+        "Type": "RESOURCE_RICE",
+        "tag": "ART_DEF_RESOURCE_RICE"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 87536,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 9,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_rice.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "a12e931691edec9259affc0a6d8d1b3296d1f7befd1c7493b184cf9d441175e6"
+        }
+      ]
+    },
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_coffee.dds",
+        "ID": 42,
+        "Type": "RESOURCE_COFFEE",
+        "tag": "ART_DEF_RESOURCE_COFFEE"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 65664,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 0,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_coffee.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "92dba2cf1b422af41210d0d3e9846898d83bdf9aad8bcf543165350566e085d7"
+        }
+      ]
+    },
+    {
+      "containers": [],
+      "core_resource": {
+        "Asset": "sv_olive.dds",
+        "ID": 47,
+        "Type": "RESOURCE_OLIVE",
+        "tag": "ART_DEF_RESOURCE_OLIVE"
+      },
+      "database": {
+        "bytes": 7582720,
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\core\\modded.db",
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "files": [
+        {
+          "bytes": 65664,
+          "dds": {
+            "format": "DXT5",
+            "height": 256,
+            "mip_count": 0,
+            "width": 256
+          },
+          "kind": "texture",
+          "path": "mods/(2) Vox Populi/Assets/StrategicView/Resources/sv_olive.dds",
+          "qualification": "CL3 DATA extension; installed bytes through own VFS/DDS loader; native capture profile NOT VERIFIED",
+          "sha256": "f10930f7f376cf356361d145a65cad89a70c686d2939aec59c11f810e7df7264"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "HD": true,
+    "center_basis": "core capital grid, own diagnostic choice; MEASURE-C6-CAMERA remains open",
+    "pan": [
+      14669,
+      16448
+    ],
+    "provenance": "explicit diagnostic stimulus; restored native camera UNKNOWN",
+    "renderer_viewport": [
+      3834,
+      2120
+    ],
+    "show_city_banners": false,
+    "zoom": 1
+  },
+  "gaps": [
+    "terrain: intrinsic lattice known, primitive topology/UV/coverage UNKNOWN C6-HEX-10",
+    "river: core edges captured, atlas/flow geometry UNKNOWN",
+    "feature/natural-wonder/relief: eligibility and placement UNKNOWN",
+    "improvement: revealed facts and art available, primitive placement UNKNOWN",
+    "city-base/units/labels: placement/stack/override UNKNOWN",
+    "borders/fog/routes: materials and geometry UNKNOWN; no reveal-all, guessed tint or native fog conversion",
+    "selection/path/range/grid/yields/overlays: core/consumer/pipeline gates remain",
+    "minimap/world anchors: CL4 and A6 bridges absent",
+    "restored native camera, GPU order/MSAA/color space: NOT VERIFIED"
+  ],
+  "command_map_counts": {
+    "total": 52,
+    "by_status": {
+      "LOCAL": 12,
+      "LOCAL_UNRESOLVED": 4,
+      "CORE_READ": 5,
+      "MAPPED": 3,
+      "ABI_GAP": 26,
+      "DELEGATED_C5": 2
+    },
+    "mapped": 3,
+    "abi_gaps": 26,
+    "engine_provider_requests": 4
+  },
+  "resume_choices": [
+    {
+      "dialogue": {
+        "from": 9,
+        "state": 12
+      },
+      "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "reply_status": "ok",
+      "provenance": "owner instruction: repeat recorded CL3 probe resume; request ID comes from live legal list"
+    },
+    {
+      "dialogue": {
+        "from": 16,
+        "state": 4
+      },
+      "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "reply_status": "ok",
+      "provenance": "owner instruction: repeat recorded CL3 probe resume; request ID comes from live legal list"
+    }
+  ],
+  "event_count": 37936,
+  "event_scope": "ordered stream drained during resume and refresh; not a completeness claim for later read-only callbacks",
+  "event_presentation": "NONE: ordered full-world stream kept private; native conversion UNKNOWN",
+  "previews": [
+    {
+      "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\previews\\20261011-c6b\\sv-frame-1.png",
+      "bytes": 32516988,
+      "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+    },
+    {
+      "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\previews\\20261011-c6b\\sv-frame-2.png",
+      "bytes": 32516988,
+      "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+    },
+    {
+      "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\previews\\20261011-c6b\\sv-frame-3.png",
+      "bytes": 32516988,
+      "sha256": "a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606"
+    }
+  ],
+  "memory_gate": {
+    "threshold": 6144,
+    "checks": 167,
+    "waits": 0,
+    "nominal_wait_seconds": 0,
+    "minimum": 18689.37109375,
+    "log": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-memory-gates.jsonl",
+      "bytes": 32321,
+      "sha256": "cacf52b46978eaa1c77e58dfb3ea4a491f8def7ecd9281598086ce29dcb9cc4a"
+    },
+    "sources": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\memory-gates.jsonl",
+        "bytes": 37986,
+        "sha256": "d59c2b9c487bf5ba9f9a4cf5d786c67f5317919b31d3c4b2f0b36eaf37dfe603"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\memory-gates.jsonl",
+        "bytes": 486,
+        "sha256": "94f4acac5b150898739c3821de39241598afa3c826ac98a0e5883df0e1016281"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-art\\client\\out\\memory-gates.jsonl",
+        "bytes": 481,
+        "sha256": "dc9bb0b45d44168ce81e6cdefc43bb393e695fccfb6eb20c554c6c7b73d20f09"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-commands\\client\\out\\memory-gates.jsonl",
+        "bytes": 289,
+        "sha256": "67082802470aab84e42b16b3a9d3d51fb9c356132252fa5c51133467912764f5"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\memory-gates.jsonl",
+        "bytes": 492,
+        "sha256": "aa5ffcb9c51758a811b1394cba735fa7d4200745f39a90964fdf29361440a3d9"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\memory-gates.jsonl",
+        "bytes": 490,
+        "sha256": "41ccd8a28df572c7c965921a9a8cfdf5fa7d2a67af80bfc66545cddbc91c1873"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-s7-run\\client\\out\\memory-gates.jsonl",
+        "bytes": 293,
+        "sha256": "14193fbbb298a8fe0fd006c6ceb6ee16e8981cabbbf16363474e6ef3e4da72eb"
+      }
+    ]
+  },
+  "disk_gate": {
+    "threshold": 10,
+    "checks": 167,
+    "waits": 0,
+    "nominal_wait_seconds": 0,
+    "minimum": 43.2,
+    "log": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-disk-gates.jsonl",
+      "bytes": 33075,
+      "sha256": "f4c6c8e99d91567f3a8fa33dea4dc5d6ee51803b43beecf5df5065ae5b927d11"
+    },
+    "sources": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\disk-gates.jsonl",
+        "bytes": 11567,
+        "sha256": "8cc586ab3526ef8b6093687e0142d7a5c342402fd3c4a689ee57eb8b9740c1f7"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\c6b-cl3-hud\\client\\out\\disk-gates.jsonl",
+        "bytes": 1893,
+        "sha256": "d2e3a75730070b83278ad776d4c258fd1685fe4389cbed6431cc65e94e3b08dc"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-commands\\client\\out\\disk-gates.jsonl",
+        "bytes": 210,
+        "sha256": "c4adba8970269eed5d1dedf1832f73fcaf5418a056aabe69727210cc5cb78a3f"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-final\\client\\out\\disk-gates.jsonl",
+        "bytes": 1998,
+        "sha256": "0ce7ddcd19385bba539d5c63258de89bcc59fc53bd0f3a17941d90796edec14e"
+      },
+      {
+        "path": "D:\\civ5-c6b-20261011-relaunch\\runs\\core\\runs\\sv-relaunch-repeat\\client\\out\\disk-gates.jsonl",
+        "bytes": 1998,
+        "sha256": "372287b0b7da5222ad43f2cc3a846735e7f5793c1c15cb4786fb1edb81480140"
+      }
+    ]
+  },
+  "schema_validation": [
+    {
+      "name": "default",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "client/tools/contract_vectors.py"
+      ],
+      "exit": 0,
+      "output": "C2-AUDIO-menu: 9 vectors\nC2-DB: 19 vectors\nC2-DEFAULTS: 14 vectors\nC2-EDIT: 23 vectors\nC2-ENV: 34 vectors\nC2-EVENT: 14 vectors\nC2-GAME-menu: 32 vectors\nC2-GAMECORE-exposure: 12 vectors\nC2-INPUT: 10 vectors\nC2-INSTANCE: 24 vectors\nC2-LAYOUT: 91 vectors\nC2-LIFETIME: 6 vectors\nC2-LOAD: 44 vectors\nC2-LOCALE: 50 vectors\nC2-MOD-menu: 28 vectors\nC2-NET-menu: 7 vectors\nC2-OPTIONS-menu: 17 vectors\nC2-POPUP: 12 vectors\nC2-PREGAME-menu: 18 vectors\nC2-SCALE: 38 vectors\nC2-SCROLL: 15 vectors\nC2-STACK: 14 vectors\nC2-STYLE: 27 vectors\nC2-TEXT: 84 vectors\nC2-TEXTURE: 43 vectors\nC2-TIME: 6 vectors\nC2-TOOLTIP: 16 vectors\nC4-CORE: 6 vectors\nC4-EVENT: 13 vectors\nC4-LOAD: 8 vectors\nC4-MINIMAP: 8 vectors\nC4-PROGRESS: 23 vectors\nC4-STATE: 16 vectors\nC4-TEXTBUTTON: 10 vectors\nC5-COMMAND: 28 vectors\nC5-DIRTY: 14 vectors\nC5-EVENT: 25 vectors\nC5-INPUT: 10 vectors\nC5-NOTIFY: 20 vectors\nC5-POPUP: 15 vectors\nC5-SELECT: 12 vectors\nC5-TURN: 32 vectors\nPASS: 42 families, 947 vectors. Schema/references only; UI behavior NOT RUN.\n"
+    },
+    {
+      "name": "default-self-test",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "client/tools/contract_vectors.py",
+        "--self-test"
+      ],
+      "exit": 0,
+      "output": "PASS: 42 synthetic family sets; 40 rejection cases; rule-name parsing. Schema only.\n"
+    },
+    {
+      "name": "3d",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "3d"
+      ],
+      "exit": 0,
+      "output": "S1-ANIMATION: 39 vectors\nS1-GRANNY: 66 vectors\nS1-HEX: 28 vectors\nS1-MATERIAL: 30 vectors\nS1-MESH: 31 vectors\nS1-PLOT: 30 vectors\nS1-SKELETON: 33 vectors\nS1-TERRAIN: 46 vectors\nPASS: 8 families, 303 vectors. Schema/references only; UI behavior NOT RUN.\n"
+    },
+    {
+      "name": "3d-self-test",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "3d",
+        "--self-test"
+      ],
+      "exit": 0,
+      "output": "PASS: 8 synthetic family sets; 27 rejection cases; rule-name parsing. Schema only.\n"
+    },
+    {
+      "name": "sv",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "sv"
+      ],
+      "exit": 0,
+      "output": "C6-ART: 53 vectors\nC6-HEX: 24 vectors\nC6-INPUT: 29 vectors\nC6-LAYERS: 44 vectors\nC6-PATH: 12 vectors\nC6-PLOT: 42 vectors\nC6-VIEW: 21 vectors\nPASS: 7 families, 225 vectors. Schema/references only; UI behavior NOT RUN.\n"
+    },
+    {
+      "name": "sv-self-test",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "client/tools/contract_vectors.py",
+        "--suite",
+        "sv",
+        "--self-test"
+      ],
+      "exit": 0,
+      "output": "PASS: 7 synthetic family sets; 23 rejection cases; rule-name parsing. Schema only.\n"
+    }
+  ],
+  "recovery": {
+    "initial_audit": {
+      "path": "D:\\civ5-c6b-20261011-relaunch\\recovery-audit.json",
+      "bytes": 86476,
+      "sha256": "95743a202220fa8eccc8f4fcad5510d17f2c5adc0676b73d2b24fc2b66fdb702"
+    },
+    "final_audit": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6b\\client\\out\\sv-recovery-final-audit.json",
+      "bytes": 74,
+      "sha256": "5039e11638e7a71621d0dafcdee4bf6082a917c458a8479449f951309db49aa8"
+    },
+    "final_json_counts": {
+      "valid": 2039,
+      "invalid": [],
+      "seconds": 38.82289528846741
+    },
+    "truncated_json": "client/out/vectors/C2-GAME-menu.result.json; regenerated by fresh full M1 runs",
+    "interrupted_0131": "NOT RUN; no interrupted outcome reused",
+    "storage": "private D: runtime cwd and copies; ignored worktree junctions; database path guards unchanged"
+  },
+  "role_boundary": "14a complied: no private analysis, Firaxis binaries, original game, x86 engine, Computer Use, .env or downloads; no host/core, vp-src, pins or reference changes; local commits only"
+}

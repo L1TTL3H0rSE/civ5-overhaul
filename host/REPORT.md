@@ -119,6 +119,98 @@ handoff `8b090c6`, then provenance/unresolved/HANDOFF/this REPORT. The final
 commit IDs, gate records and per-question limits are in the explicitly
 requested owner status `host/work/pipeline/C4c/impl-status.md`.
 
+---
+
+# C6b
+
+**STATUS: PARTIAL.** The resumed C++ client reaches the real CL3 human-active
+T129 checkpoint and draws the contracted resource primitives over the inherited
+C4b HUD at P2 (3834×2120). This is not a complete strategic map: terrain and
+the other active map layers are still missing. Native conformance is
+**NOT VERIFIED** without the supplied A6 camera/pipeline/pixel record.
+[Evidence](../stand/evidence/c6b-strategic-view.json),
+[questions](../client/spec/c6b-open-questions.md),
+[reproduction](../client/README.md).
+
+Two fresh loads produce byte-identical active-team plot snapshots, player
+observations and legal lists, plus six identical PNGs:
+`a73c6fede7615e5f9a7cb2d01c87d636934d01c0c7a31cbbd8d1591c3b876606`.
+The camera is explicitly diagnostic; no restored native transform is claimed.
+There are 19,588 canonical plots, 3,004 revealed and 144 currently visible.
+Of 29 visible resource plots, 12 draw and 17 fall outside the viewport;
+resource refusals and unaccounted plots are zero. Terrain, rivers, features,
+relief, improvements, city/unit layers, borders/fog/routes, minimap, anchors,
+grid/yields/overlays and path layers each have zero draws. HUD remains
+24/125 clean contexts, with 35 owned controls DRAWN and three FAILED.
+
+The actual CL3 database has 380 strategic art rows, versus C6a's cached 274.
+C6b joins its own frozen DB by Type/ArtDefineTag and validates IDs against
+runtime GameInfoTypes. Coffee, amber, jade, olive, lapis, maize and rice use
+seven additional, hashed VP DDS candidates through the existing VFS/DDS
+loaders. Differing candidate hashes are refused. Zero raw mip count retains
+the base level under C1. This qualifies the explicit CL3 DATA input, not a
+native source winner; C6a's asset/vector files and expectations are unchanged.
+
+| C6 actual runner | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|
+| ART | 53 | 0 | 0 |
+| HEX | 24 | 0 | 0 |
+| INPUT | 10 | 0 | 19 |
+| LAYERS | 24 | 0 | 20 |
+| PATH | 0 | 0 | 12 |
+| PLOT | 14 | 0 | 28 |
+| VIEW | 10 | 0 | 11 |
+| Total | 135 | 0 | 90 |
+
+These cases cover 28 of 54 resolved rule groups; the other 26 resolved groups
+and all 13 UNKNOWN gates remain separately unqualified. In particular the
+raw core-fixture and unchanged Lua-consumer cases are not replaced with a
+second game model or echoed expectations. Actual native GeneratePath and
+GetActivePath reads were exercised separately on T129, preserving return
+arity/node fields and unchanged observation/legal/plot state.
+
+The disposable command pass uses exact live CL3 legal requests and the core's
+shared sequence. Warrior1002 moves `(68,32)→(69,32)` with an observed effect;
+a stale turn refuses before submit. Non-city melee/ranged implementations
+have no naturally present target in this checkpoint, so their effect/refusal
+experiments are NOT RUN. The 26 command gaps and four provider requests stay
+listed. Authoritative C4 selection, native hover/pick, tooltip/preview routing
+and original gesture equivalence remain unimplemented/unverified. Static
+captures issue no T129 player command; the two recorded resume diplomacy
+choices are Back (player9/state12) and Refuse (player16/state4).
+
+M1 stays **707/707**, self-test PASS and three exact `8f206612…` frames after
+each resumed build. C4 stays **68 PASS / 3 FAIL / 13 NOT RUN**: unchanged
+init-body, minimap-resource and non-null-selection failures. `--m2` explicitly
+uses the CL3 bundle through its unchanged CL2 entry points and keeps the T128
+HUD route: three frames still hash to `f4ecd397…`, and the core closes cleanly.
+Schema/self-tests pass for 947 default (including the original
+791), 303 3D and 225 SV cases; these are not runtime/native passes.
+
+Recovery preserved every old artifact. The one empty C2-GAME result was
+regenerated; the interrupted 01:31 run is NOT RUN. Whole-output junctions
+were rejected by the existing writable-DB guards, so D: runs use isolated
+real working directories and private input copies, with ignored worktree
+junctions for access. No DB guard was relaxed. Disk ≥10 GB and free commit
+≥6144 MB gates record checks/waits; large own PNG/JSON writes also check C:.
+The relaunch records 167 memory checks and zero memory/disk waits; the final
+JSON/JSONL audit parsed 2,039 files with no invalid result remaining.
+The ignored preview is `host/work/astra/20261011-c6b/index.html`.
+
+For Fable's merge, the shared implementation edits are `client/src/common.cpp`
+(large-write gate; links new `sv_gate.cpp`), `lua_host.cpp/.h` (conditional SV
+providers/events), `main.cpp` (CLI modes), `m2.cpp` (borrowed session/scene and
+checks), `client/build.py`, and `client/tools/c3g_check.py`/`c4b_check.py`
+(disk gates and D: receipts). Remaining implementation files are new `sv_*`
+files. Documentation edits are this section, `client/README.md`, the paragraph
+below HANDOFF's retained H1, and the owned new questions file.
+
+14a complied: no private analyst artifacts, Firaxis binary inspection,
+original game, x86 engine, Computer Use, `.env`, downloads, host/core or VP
+changes. No fixtures, pins, reference bundle or other worktree changed;
+the only main-worktree write is the explicitly requested C6b status. Local
+commits on `codex/C6b`, no push/merge.
+
 # CL3
 
 **STATUS: DONE for the requested engine deliverables.** The resumed build,
