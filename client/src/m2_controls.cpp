@@ -2,6 +2,7 @@
 #include <float.h>
 namespace c3 {
 int animationControl(LuaHost &host, lua_State *L, Node *node, const std::string &method);
+int nativeControlCall(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 static float component(lua_State *L, int at) {
     double value = luaL_checknumber(L, at); require(_finite(value), "finite control component required"); return (float)value;
 }
@@ -20,6 +21,7 @@ void UI::normalizeTexture(Node *n) {
 }
 int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
     UI &ui = host.ui;
+    if (host.nativeEnabled()) { int result = nativeControlCall(host, L, n, method); if (result >= 0) return result; }
     int animation = animationControl(host, L, n, method);
     if (animation >= 0) return animation;
     if (method == "ChangeParent") {

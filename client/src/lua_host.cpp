@@ -201,6 +201,10 @@ void LuaHost::control(lua_State *L, Node *n) {
     lua_newtable(L);
     lua_pushlightuserdata(L, n);
     lua_setfield(L, -2, "__node");
+    if (nativeEnabled()) {
+        if (!services.count("ControlHandle.__eq")) { closure(L, NULL, "ControlHandle.__eq"); services["ControlHandle.__eq"] = luaL_ref(L, LUA_REGISTRYINDEX); }
+        lua_rawgeti(L, LUA_REGISTRYINDEX, services["ControlHandle.__eq"]); lua_setfield(L, -2, "__eq");
+    }
     closure(L, n, "control", controlIndex);
     lua_setfield(L, -2, "__index");
     lua_pushboolean(L, 0);
@@ -222,6 +226,9 @@ int LuaHost::controlIndex(lua_State *L) {
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     const char *key = luaL_checkstring(L, 2);
+    if (h->nativeEnabled() && strcmp(key, "CData") == 0) {
+        if (n && n->alive) lua_pushlightuserdata(L, n); else lua_pushnil(L); return 1;
+    }
     if (h->nativeEnabled() && nativeControlEntry(n, key).type == J::Null) { lua_pushnil(L); return 1; }
     h->closure(L, n, std::string("Control.") + key);
     return 1;
@@ -739,8 +746,10 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         const J &entry = nativeControlEntry(n, name.substr(8));
         require(entry.type != J::Null, "control receiver does not expose " + name);
         const J &count = entry["arity"]["actual_stack_exact"];
-        // Four text/tooltip descriptors say stack 0 while reading slot 2; retain their qualified area rules.
-        if (count.num() > 0 && (lua_gettop(L) != count.num() || luaControl(L, 1) != n)) {
+        int lastArgument = 0;
+        for (size_t i = 0; i < entry["arguments"].a.size(); ++i) lastArgument = std::max(lastArgument, (int)entry["arguments"][i]["stack_position"].num());
+        // Contradictory text/tooltip counts retain their qualified area rules, recorded in c4h-open-questions.
+        if (count.num() > 0 && lastArgument <= count.num() && (lua_gettop(L) != count.num() || luaControl(L, 1) != n)) {
             ui.issue(name, "native exact-stack/null receiver diagnostic; operation not invoked", n); return 0;
         }
     }
@@ -748,6 +757,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (runtime >= 0) return runtime;
     int signal = nativeEventCall(L, n, name);
     if (signal >= 0) return signal;
+    int handle = nativeHandleCall(L, n, name);
+    if (handle >= 0) return handle;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);
@@ -996,12 +1007,12 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             n->callbacks[slot] = luaL_ref(L, LUA_REGISTRYINDEX);
             return 0;
         }
-        if (method == "SetShowHideHandler" || method == "SetInputHandler" || method == "SetUpdate" ||
+        if (method == "SetShowHideHandler" || method == "SetInputHandler" || method == "SetUpdate" || method == "SetPostInit" ||
             method == "SetShutdown" || method == "SetShutdownHandler" || method == "ClearUpdate") {
             std::string slot = method == "SetShowHideHandler"                     ? "show"
                                : method == "SetInputHandler"                      ? "input"
                                : method == "SetUpdate" || method == "ClearUpdate" ? "update"
-                                                                                  : "shutdown";
+                               : method == "SetPostInit"                         ? "postinit" : "shutdown";
             if (n->handlers.count(slot)) {
                 luaL_unref(L, LUA_REGISTRYINDEX, n->handlers[slot]);
                 n->handlers.erase(slot);
@@ -1034,6 +1045,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             control(L, child);
             return 1;
         }
+        if (nativeEnabled()) throw std::runtime_error("MEASURE-C4G-HANDLES / " + nativeControlEntry(n, method)["rule_id"].str() + ": concrete receiver operation unavailable: " + nativeControlType(n) + "." + method);
         throw std::runtime_error("UNKNOWN/unsupported control method " + method);
     }
     if (name == "Locale.ConvertTextKey" || name == "Locale.Lookup") {

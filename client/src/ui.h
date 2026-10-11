@@ -51,6 +51,11 @@ struct Node {
     Xml xml, grid;
     Node *parent;
     Node *owner;
+    bool ownedByParent, modal, focused, trackingRight, trackingMiddle;
+    double externalTextureHandle;
+    std::string mask, editSnapshot;
+    Vec lineStart, lineEnd;
+    float lineWidth, scrollRatio;
     std::vector<Node *> children;
     std::vector<Node *> chrome;
     std::vector<Node *> hideOnHover;
@@ -132,6 +137,7 @@ class UI {
     Vec screen;
     double scale;
     Node *root;
+    Node *focus;
     Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget;
     std::map<std::string, Node *> tooltipTypes;
     J tooltipRefresh;
@@ -175,6 +181,9 @@ class UI {
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);
     void layout(Node *node);
     void setText(Node *node, const std::string &text, bool localized = false);
+    Node *textControl(Node *node);
+    void setControlSize(Node *node, Vec size);
+    void setControlOffset(Node *node, Vec offset);
     std::string localize(const std::string &text, const J &args, Node *node = NULL);
     J inlineIcon(const std::string &name);
     Color inlineColor(const std::string &name);

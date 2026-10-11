@@ -106,6 +106,7 @@ class LuaHost : public Hooks {
     void nativeRuntime();
     int nativeRuntimeCall(lua_State *L, Node *node, const std::string &name);
     int nativeEventCall(lua_State *L, Node *node, const std::string &name);
+    int nativeHandleCall(lua_State *L, Node *node, const std::string &name);
     void consumeNativeEvent(const PendingEvent &event);
     void prepareCoreUI();
     void initializeCoreFramework();
