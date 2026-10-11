@@ -26,8 +26,14 @@ struct Core {
     int sequence, player;
     std::vector<Action> history;
     std::string boundary;
+    void* turnFiber;
+    void* callerFiber;
+    bool convertedThread, cancelTurn, turnFinished;
+    uint32_t interactiveTimeout;
+    std::string interactiveReply;
     Core() : module(NULL), zlib(NULL), context(NULL), initialized(false), localized(false), loaded(false), attachmentReady(false),
-        busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1) {}
+        busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1),
+        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), interactiveTimeout(0) {}
 };
 Core* core = NULL;
 civ5core_handle generation = 0;
@@ -111,6 +117,9 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
     else if (!valid) error = "unsupported protocol version";
     else valid = parseAction(num(id) + actionLine, id, core->humanPhase, core->history, action, error)
         && checkAction(core->context, core->engine, action, error, true);
+    if (valid && !diplomacy && core->turnFiber && GetCurrentFiber() != core->turnFiber && action.type == "end_turn") {
+        valid = false; error = "resume the suspended interactive turn before starting another turn";
+    }
     requireCore(g.errMsg.empty(), g.errMsg.c_str());
     std::string before = readArtifact("snap_" + core->boundary + ".json");
     std::string beforeObservation = readArtifact("obs_" + core->boundary + "_p" + num(core->player) + ".json");
@@ -143,7 +152,40 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
     requestAudit(line, coreJson);
     return coreJson.c_str();
 }
+void holdInteractiveTimer(bool hold) {
+    typedef void (*Hold)(int);
+    Hold fn=(Hold)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5HoldTimer");
+    requireCore(fn!=NULL,"CL5 timer continuation export missing"); fn(hold?1:0);
+}
+std::string pendingDescription(const char* kind, int blocking = -1) {
+    std::string pending = commandReply("pending_decision", core->boundary, ""), observation, error;
+    requireCore(playerObservation(core->context, core->engine.script.state(), &core->db, core->player, observation, error), error.c_str());
+    pending.erase(pending.size() - 1);
+    return pending + ",\"decision_kind\":" + jstr(kind) + ",\"blocking_type\":" + num(blocking)
+        + ",\"observation\":" + observation + ",\"legal\":"
+        + coreLegalCommands(core->context, core->engine, core->sequence + 1)
+        + ",\"native_message\":"+(g.diplomacyFrom>=0?jstr(g.diplomacyRawMessage):"null")
+        + ",\"message_provenance\":"+(g.diplomacyFrom>=0 && !g.diplomacyTextProvenance.empty()?g.diplomacyTextProvenance:"null")+"}";
+}
 bool corePendingDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& error) {
+    if (core->turnFiber) {
+        while (g.diplomacyFrom >= 0) {
+            const std::string name = "step_" + num(core->sequence);
+            requireCore(snapshot(ctx, name.c_str()), "interactive diplomacy snapshot/audit failed");
+            requireCore(g.errMsg.empty(), g.errMsg.c_str());
+            core->boundary = name;
+            core->interactiveReply = pendingDescription("diplomacy");
+            core->pendingDiplomacy = true;
+            DWORD suspended = GetTickCount();
+            holdInteractiveTimer(true);
+            SwitchToFiber(core->callerFiber);
+            holdInteractiveTimer(false);
+            coreTurnControl->suspendedMilliseconds += GetTickCount() - suspended;
+            core->pendingDiplomacy = false;
+            if (core->cancelTurn || core->failed) { error = "interactive turn cancelled; close the core"; return false; }
+        }
+        return true;
+    }
     if (!coreTurnControl || !coreTurnControl->progress) {
         error = "unsupported: pending diplomacy requires a progress callback and an explicit player response";
         return false;
@@ -166,6 +208,45 @@ bool corePendingDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err
         return false;
     }
     return true;
+}
+
+void WINAPI interactiveTurnFiber(void*) {
+    try {
+        CoreOperation operation;
+        CoreTurnControl control(core->interactiveTimeout, NULL, NULL);
+        control.diplomacy = corePendingDiplomacy;
+        coreTurnControl = &control;
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        std::string request = "1 " + num(core->sequence + 1) + " " + num(game->GetGameTurn())
+            + " human_active " + num(core->player) + " -1 end_turn -1 -1 -";
+        core->interactiveReply = submitRequest(request.c_str());
+        if (!core->failed && core->interactiveReply.find("\"status\":\"ok\"") != std::string::npos) {
+            for (;;) {
+                int blocking = -1;
+                requireCore(readOnlyScalar(core->engine.script.state(), "Players[" + num(core->player)
+                    + "]:GetEndTurnBlockingType()", blocking), "cannot read mandatory human choice");
+                if (blocking < 0 || blocking == ENDTURN_BLOCKING_UNITS || blocking == ENDTURN_BLOCKING_STACKED_UNITS
+                    || blocking == ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS || blocking == ENDTURN_BLOCKING_CITY_RANGE_ATTACK) break;
+                core->interactiveReply = pendingDescription("mandatory_choice", blocking);
+                core->pendingDiplomacy = true;
+                holdInteractiveTimer(true);
+                SwitchToFiber(core->callerFiber);
+                holdInteractiveTimer(false);
+                core->pendingDiplomacy = false;
+                if (core->cancelTurn || core->failed) break;
+            }
+            core->interactiveReply = commandReply(core->failed ? "error" : "ok", core->boundary, "");
+        }
+    } catch (const std::exception& error) { core->failed = true; coreError = error.what(); core->interactiveReply.clear(); }
+    coreTurnControl = NULL;
+    core->turnFinished = true;
+    SwitchToFiber(core->callerFiber);
+}
+void releaseTurnFiber() {
+    if (!core->turnFiber) return;
+    DeleteFiber(core->turnFiber); core->turnFiber = NULL;
+    if (core->convertedThread) { ConvertFiberToThread(); core->convertedThread = false; }
+    core->callerFiber = NULL;
 }
 void commitGate() {
     PERFORMANCE_INFORMATION info = {}; info.cb = sizeof info;
@@ -390,9 +471,13 @@ extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) 
     bool entered = false;
     try {
         checkLoaded(id, true); entered = true;
-        bool diplomacy = core->pendingDiplomacy;
+        bool diplomacy = core->pendingDiplomacy && g.diplomacyFrom >= 0;
+        bool held=core->turnFiber && core->pendingDiplomacy;
         CoreOperation operation;
-        return submitRequest(request, diplomacy);
+        if(held) holdInteractiveTimer(false);
+        const char* result=submitRequest(request, diplomacy);
+        if(held) holdInteractiveTimer(true);
+        return result;
     }
     catch (const std::exception& error) { if (entered) core->failed = true; coreError = error.what(); return NULL; }
 }
@@ -443,8 +528,45 @@ extern "C" const char* civ5core_drain_events(civ5core_handle id) {
 }
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();
-    try { checkHandle(id); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core"); destroyCore(); return coreError.empty() ? 1 : 0; }
+    try {
+        checkHandle(id, true); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
+        if (core->turnFiber) {
+            requireCore(GetCurrentFiber() == core->callerFiber, "resume/close must use the original caller fiber");
+            core->cancelTurn = true;
+            SwitchToFiber(core->turnFiber); // Unwind the suspended host stack before releasing its storage.
+            releaseTurnFiber();
+        }
+        destroyCore(); return coreError.empty() ? 1 : 0;
+    }
     catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_t timeout) {
+    coreError.clear();
+    try {
+        checkLoaded(id, true);
+        requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms of engine execution");
+        if (core->turnFiber) {
+            requireCore(GetCurrentFiber() == core->callerFiber, "resume must use the original caller fiber");
+            requireCore(timeout == core->interactiveTimeout, "a suspended turn keeps its original engine timeout");
+        } else {
+            requireCore(!core->busy, "cannot start an interactive turn inside a callback");
+            bool wasFiber = IsThreadAFiber() != FALSE;
+            core->callerFiber = wasFiber ? GetCurrentFiber() : ConvertThreadToFiberEx(NULL, FIBER_FLAG_FLOAT_SWITCH);
+            requireCore(core->callerFiber != NULL, "cannot prepare the caller fiber");
+            core->convertedThread = !wasFiber;
+            core->cancelTurn = false; core->turnFinished = false; core->interactiveTimeout = timeout;
+            core->turnFiber = CreateFiberEx(65536, 2 * 1024 * 1024, FIBER_FLAG_FLOAT_SWITCH, interactiveTurnFiber, NULL);
+            if (!core->turnFiber) {
+                if (core->convertedThread) ConvertFiberToThread();
+                core->convertedThread = false; core->callerFiber = NULL;
+                throw std::runtime_error("cannot allocate interactive turn fiber");
+            }
+        }
+        SwitchToFiber(core->turnFiber);
+        coreJson = core->interactiveReply;
+        if (core->turnFinished) releaseTurnFiber();
+        return coreJson.empty() ? NULL : coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
 
 #include "lua_bridge.cpp"

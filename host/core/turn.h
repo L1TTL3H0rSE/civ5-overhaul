@@ -4,8 +4,9 @@ struct CoreTurnControl {
     void (*progress)(void*, const char*);
     void* user;
     bool (*diplomacy)(ICvGameContext1*, Engine&, std::string&);
+    DWORD suspendedMilliseconds;
     CoreTurnControl(unsigned milliseconds, void (*callback)(void*, const char*), void* context)
-        : timeout(milliseconds), progress(callback), user(context), diplomacy(NULL) {}
+        : timeout(milliseconds), progress(callback), user(context), diplomacy(NULL), suspendedMilliseconds(0) {}
 };
 static CoreTurnControl* coreTurnControl = NULL;
 

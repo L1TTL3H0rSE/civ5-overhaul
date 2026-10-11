@@ -59,7 +59,7 @@ static struct Run {
     std::vector<int> observePlayers;
     int diplomacyFrom, diplomacyTo, diplomacyState, diplomacyTarget;
     bool diplomacyResponding;
-    std::string diplomacyMessage, diplomacyReply, tradeItems, tradeResult;
+    std::string diplomacyMessage, diplomacyReply, diplomacyRawMessage, diplomacyTextProvenance, tradeItems, tradeResult;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), commandSequence(0),
@@ -1134,6 +1134,11 @@ struct Engine : EngineStubs {
         R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
         printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : ""); fflush(stdout);
 #ifdef CIV5_HOST_X64
+        if(message && (g.diplomacyFrom==-1 || (g.diplomacyResponding && player==g.diplomacyFrom))) {
+            typedef const char* (*TextProvenance)(const char*);
+            TextProvenance provenance=(TextProvenance)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5TextProvenance");
+            g.diplomacyRawMessage=message; g.diplomacyTextProvenance=provenance?provenance(message):"null";
+        }
         if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state == DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER || (state==DIPLO_UI_STATE_DEFAULT_ROOT && animation==LEADERHEAD_ANIM_INTRO) || state==DIPLO_UI_STATE_DISCUSS_COOP_WAR) && (state==DIPLO_UI_STATE_DISCUSS_COOP_WAR ? data>=0 && data<MAX_MAJOR_CIVS && data!=player && data!=active() : data==-1) && g.diplomacyFrom == -1 && message) {
             g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyTarget=data; g.diplomacyMessage = message;
             if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER) {
@@ -1614,6 +1619,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
         if (g.diplomacyFrom >= 0) {
             if (!sessionDiplomacy(ctx, engine, err)) return false;
             if (!coreTurnControl) t0 = GetTickCount(); // Preserve the stdio host's separate response wait.
+            else { t0 += coreTurnControl->suspendedMilliseconds; coreTurnControl->suspendedMilliseconds = 0; }
         }
         if (coreTurnControl && GetTickCount() - t0 >= timeout) {
             err = "turn deadline exceeded after a native frame or progress callback";

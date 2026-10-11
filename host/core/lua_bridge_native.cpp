@@ -2,6 +2,7 @@
 #include "CvGameCoreDLLPCH.h"
 #include "CvNotifications.h"
 #include "Lua/CvLuaSupport.h"
+#include "../cl5_turn_native.cpp"
 
 extern "C" __declspec(dllexport) void Civ5CL4UpdateNotifications(int player) {
     GET_PLAYER((PlayerTypes)player).GetNotifications()->Update();

@@ -127,6 +127,15 @@ CIV5CORE_API const char* civ5core_ui_request_minimap(civ5core_handle handle);
  * Internal synchronous GameEvents ownership is unchanged by this API.
  */
 CIV5CORE_API int civ5core_lua_init_framework(civ5core_handle handle, lua_State* root);
+/* CL5 opt-in turn continuation. Same owner OS thread throughout; no worker.
+ * Returns pending_decision with immutable copied legal/dialog/deal JSON, or the
+ * normal final command reply. Answer using submit, then call again to resume.
+ * timeout bounds engine execution (1..90000 ms), excluding time returned to UI.
+ * A suspended turn keeps its timeout. Observe/legal/events/submit remain usable;
+ * save and ordinary mutations are refused. Close cancels and unwinds the turn.
+ * The existing synchronous end_turn and scripted callback contract are unchanged.
+ */
+CIV5CORE_API const char* civ5core_end_turn_interactive(civ5core_handle handle, uint32_t timeout_ms);
 #ifdef __cplusplus
 }
 #endif
