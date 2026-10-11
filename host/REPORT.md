@@ -1,3 +1,54 @@
+# C6e
+
+**STATUS: DONE for requested bounded ANALYST deliverables under decision 14a.**
+The C6f IMPLEMENTER receives **client/spec only**. Native conformance is
+**NOT VERIFIED**; A6 remains blocked until the owner restarts Steam without
+administrator elevation. No game, engine, client, core or native shader ran.
+
+| Scope | Static result | Remaining boundary |
+|---|---|---|
+| Units | Exact art joins; five backdrops/highlights; supplied stationary slots, tint, stack marker, health | Culture/era/embark selection, full stack/selected/garrison/air priority and event history |
+| Cities | Fixed base, supplied-metric native label/hit/health layout, separate EUI banner/capital policy | Native font/switch and hidden city memory |
+| Rivers | Edge-to-atlas table, doubled-row anchors, joins/endpoints and X wrapping | Missing player knowledge; actual GPU coverage/filtering |
+| Routes | Supplied geometry-list consumption, road/rail/pillage color | Mesh generation, widths, joins and bridges remain UNKNOWN |
+| Borders | Six owner bits, strip/corner geometry, major/minor palette | Unknown neighbors; native palette/overlap/raster state |
+| Fog | Full unexplored/hidden masks; core remembered owner/improvement/route | No core remembered terrain/feature; native cache/Lua conversion/history UNKNOWN |
+| Grid | Terrain inset plus conditional uninset-layer composition | Actual clear destination and sample coverage |
+| Picking | Six candidates, float32 strict ties, seam normalization and off-map rejection | Actual input quantization, camera and final input ownership |
+| C6f | Ordered handoff with provider/implementation stops | No implementation acceptance claimed by analyst |
+
+**Contracts and checks.** Eight new families contain 29 BINARY, 10 CORPUS,
+1 DATA and 9 UNKNOWN rule rows. There are 633 new vectors in 42 groups
+(26 computational, 16 provider); old 435 SV vectors remain byte-identical.
+SV schema/reference validation passes 18 families / **1,068** vectors,
+self-test 34 rejection cases. Default **1,079** and 3d **303** plus their
+self-tests remain unchanged. Private analytical checks cover all 128 river
+atlas inputs, 64 owner masks, group minima and 1,296 independent ordinary
+picking oracle samples; exact two/three-center ties and seams have vectors.
+These are analytical/schema checks, not C6f execution or native pixel PASS.
+
+**Evidence and scope.** Corpus/DATA preceded bounded static analysis.
+All 300 original/copy source hashes and all 201 strategic DDS identities
+matched. Ghidra used only a copied project, 3 GiB heap and two workers;
+six export batches and two reference batches completed. Fifteen shader
+roles were checked across 45 registered alternatives, using only system
+D3DDisassemble. Candidate failures were excluded, not counted as closure.
+All ten gates admitted work; minimum free commit 13,237.53 MiB, disk
+41.4 GiB, waits zero. No monitor, deletion, killing, download, push or merge.
+Only allowed spec additions/appendices and six additive validator lines
+changed, plus this requested report, HANDOFF paragraph and pipeline status.
+R12 host code, C4d client code, installed data and other worktrees were not
+modified; main's explicit pipeline-status exception is the sole write there.
+
+Receipts: [contract](../client/spec/c6e-contract.md),
+[C6f handoff](../client/spec/c6f-handoff.md),
+[minimal A6 additions](../client/spec/c6e-unresolved.md),
+[provenance](../client/spec/c6e-provenance.md),
+[source identities](../client/spec/c6e-source-profile.json) and
+[vector coverage](../client/spec/c6e-vector-coverage.json).
+Local delivery commits: `8cc22f4` contract; `7087bfa` handoff; final
+provenance/report commit hash is recorded in the C6e pipeline status.
+
 # C6d
 
 **STATUS: DONE for the requested bounded IMPLEMENTER work under 14a.**

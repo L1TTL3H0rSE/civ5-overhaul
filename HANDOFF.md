@@ -1,5 +1,23 @@
 # Handoff, 11 октября (R1–R10, V1–V3, U1–U2, B2–B5, A1–A3, CL0–CL2, C0–C3, R11, BV1, C2b, C3b, C2c, A4b, A4c, C3c–C3g, C2d–C2f, C4a, S1a, CL3, S1b, C4b, C5a, C6a, C4c, S1c, C6b, CL4, C6c, C6d слиты; установлена DLL V1+V2+V3 `4e861bb0…`; сейв v2; 17 x64-патчей, 11 x86; клиент C++/D3D11: меню визуально как в игре, 45/45 контекстов, 707/707 векторов, пиксельный PASS M1 ждёт замера Astra; x64-ядро работает в процессе клиента и делает ход (CL3: команды, конец хода, события, сейв v2); BV1 Bevy измерен на 2D, стек карты решит 3D-замер S1; первый HUD на настоящем ядре (C4b: 24/125 контекстов, рубеж — мосты ядра); контракты M3 (C5a) и стратегического вида (C6a) готовы; стратегический вид в клиенте — снимок клеток и ресурсы, первый ход юнита из клиента (C6b), местность, рельеф, особенности и ресурсы видимых клеток рисуются на объявленной камере (C6c/C6d); 3D-сцена готова на C++ (S1b) и Bevy (S1c), парный замер S1d — на тихой машине; идут C4b (HUD на ядре), R12 (полный словарь хода человека в движке), C4d (HUD на мостах CL4), C6e (юниты/города/реки/дороги/границы/туман статически), A5 (эталон M2 на настоящей игре), C5a (контракт M3), C6a (стратегический вид — первая 2D-карта); следом A6 (захват кадра RenderDoc для пиксельного PASS M1))
 
+**C6e — DONE for bounded ANALYST deliverables under 14a, `codex/C6e`, 11 October.**
+C6f receives `client/spec` only. Forty resolved rules and nine explicit
+UNKNOWNs cover unit/city draw consumers, river atlas topology and anchors,
+owner borders/colors, full-hex fog masks, grid composition and float32
+screen-to-plot picking. Cold-load core memory is limited to per-team
+owner/improvement/route; hidden terrain/feature history is not supplied.
+Road/rail mesh generation, full unit representative/art-history selection,
+native city-label policy/metrics and GPU profile/coverage remain gated.
+SV schema: **1,068 = 435 unchanged + 633 new vectors**; default **1,079**
+and 3d **303**, all self-tests pass. No renderer/game/core was run; native
+conformance remains **NOT VERIFIED**, A6 still awaits Steam restart without
+admin. Contracts: [c6e-contract](client/spec/c6e-contract.md); ordered
+[C6f handoff](client/spec/c6f-handoff.md); minimal
+[A6 additions](client/spec/c6e-unresolved.md) and
+[provenance](client/spec/c6e-provenance.md). Local commits `8cc22f4` and
+`7087bfa`; the third delivery hash is in the C6e pipeline status.
+
+
 **C6d — DONE for bounded IMPLEMENTER deliverables under 14a, `codex/C6d`, 11 October.**
 The CL3 T129 strategic frame now draws 73 qualified visible terrain plots,
 9 features, 20 relief sprites and 12 inherited resource icons at the
