@@ -236,8 +236,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.tick(ui.root, now-previous); previous = now;
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
         ui.layout(ui.root);
-        writeText("client/out/m2-draw-ownership.json", m2DrawManifest(ui).dump() + "\n");
         renderer.begin(); ui.draw(renderer, ui.root);
+        writeText("client/out/m2-draw-ownership.json", m2DrawManifest(ui).dump() + "\n");
         std::string path = "client/out/m2-frame-" + J(i+1).dump() + ".png";
         renderer.screenshot(path); renderer.present();
         J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;

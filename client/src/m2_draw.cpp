@@ -23,7 +23,7 @@ std::string m2Ownership(Node *node) {
     return "unresolved";
 }
 J m2DrawManifest(UI &ui) {
-    std::vector<DrawItem> items; ui.collectDraw(ui.root, items);
+    std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
     J rows = J::array();
     for (size_t i = 0; i < items.size(); ++i) {
         Node *n = items[i].node;
@@ -34,6 +34,9 @@ J m2DrawManifest(UI &ui) {
         J row = J::object(); row["ordinal"] = (int)i; row["context"] = n->instance;
         row["id"] = n->id; row["type"] = n->type; row["caption"] = items[i].caption;
         row["ownership"] = m2Ownership(n); row["included"] = m2Ownership(n) == "screen-hud";
+        const char *part = items[i].caption ? "caption" : "geometry";
+        row["draw_status"] = row["included"].boolean() ? n->renderObservation["draw_status"][part] : J("EXCLUDED by ownership");
+        row["draw_error"] = n->renderObservation["draw_error"][part];
         row["rect"] = n->rect.json(); row["physical_rect"] = numbers(n->rect.x*ui.scale, n->rect.y*ui.scale, n->rect.w*ui.scale, n->rect.h*ui.scale);
         row["clip"] = items[i].clip.json(); row["text"] = n->assigned ? J(n->text) : J();
         row["texture"] = texture; row["state"] = "candidate controls; expected region geometry NOT SEALED";

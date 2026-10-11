@@ -277,6 +277,7 @@ void UI::issue(const std::string &api, const std::string &reason, Node *n) {
     e["api"] = api;
     e["reason"] = reason;
     e["context"] = n ? n->instance : "";
+    if (n) { e["control"] = n->id; e["control_type"] = n->type; }
     e["status"] = "UNIMPLEMENTED/UNKNOWN";
     missing.add(e);
     fprintf(stderr, "MISSING %s: %s\n", api.c_str(), reason.c_str());
@@ -914,13 +915,15 @@ void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opa
         }
     }
 }
-void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, double opacity, bool popupPass) {
+void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, double opacity, bool popupPass, bool recordObservation) {
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
     opacity *= n->alpha;
-    n->renderObservation = J::object();
-    n->renderObservation["incoming_clip"] = clip ? clip->json() : J();
-    n->renderObservation["branch_opacity"] = opacity;
+    if (recordObservation) {
+        n->renderObservation = J::object();
+        n->renderObservation["incoming_clip"] = clip ? clip->json() : J();
+        n->renderObservation["branch_opacity"] = opacity;
+    }
     Rect viewport(0, 0, screen.x, screen.y), primitiveClip = clip ? *clip : viewport;
     // C2-STYLE-12: grid/image first; GridButton caption follows ordinary children.
     items.push_back(DrawItem(n, primitiveClip, false, opacity));
@@ -934,7 +937,8 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
             else { panelClip.y = 0; panelClip.h = screen.y; }
         }
     }
-    n->renderObservation["children_clip"] = n->type == "ScrollPanel" ? panelClip.json() : clip ? clip->json() : J();
+    if (recordObservation)
+        n->renderObservation["children_clip"] = n->type == "ScrollPanel" ? panelClip.json() : clip ? clip->json() : J();
     for (size_t i = 0; i < n->children.size(); ++i) {
         Node *child = n->children[i];
         bool queued = false;
@@ -945,12 +949,12 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
         if (n->type == "ScrollPanel") {
             if (!child->outsideX && !child->outsideY) next = &panelClip;
         } else if (n->type != "Stack" && child->noClip) next = NULL;
-        collectDraw(child, items, next, opacity, popupPass);
+        collectDraw(child, items, next, opacity, popupPass, recordObservation);
     }
-    for (size_t i = 0; i < n->chrome.size(); ++i) collectDraw(n->chrome[i], items, clip, opacity, popupPass);
+    for (size_t i = 0; i < n->chrome.size(); ++i) collectDraw(n->chrome[i], items, clip, opacity, popupPass, recordObservation);
     if (text && n->type == "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
     if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
-        collectDraw(popups[0].first, items, NULL, 1, true);
+        collectDraw(popups[0].first, items, NULL, 1, true, recordObservation);
 }
 void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOpacity, bool popupPass) {
     std::vector<DrawItem> items;
@@ -959,7 +963,12 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
     for (size_t item = 0; item < items.size(); ++item) {
         Node *n = items[item].node;
         if (vfs.profile["m2"].boolean() && m2Ownership(n) != "screen-hud") continue;
-        if (items[item].caption && failed.count(n)) continue;
+        const char *part = items[item].caption ? "caption" : "geometry";
+        if (items[item].caption && failed.count(n)) {
+            n->renderObservation["draw_status"][part] = "SKIPPED after geometry failure"; continue;
+        }
+        n->renderObservation["draw_status"][part] = "ATTEMPTED";
+        n->renderObservation["draw_error"][part] = J();
         const Rect &clip = items[item].clip;
         double opacity = items[item].opacity;
         Color c = n->color;
@@ -981,6 +990,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                 n->renderObservation["text_size"] = n->run.size.json();
                 n->renderObservation["text_baseline"] = n->run.baseline;
                 drawText(r, n, at, clip, opacity);
+                n->renderObservation["draw_status"][part] = "DRAWN";
                 continue;
             }
             if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
@@ -1017,8 +1027,11 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                     r.sprite(t, p.dest, p.source, c, clip);
                 }
             }
+            n->renderObservation["draw_status"][part] = "DRAWN";
         } catch (const std::exception &e) {
             failed.insert(n);
+            n->renderObservation["draw_status"][part] = "FAILED";
+            n->renderObservation["draw_error"][part] = e.what();
             issue("render", e.what(), n);
         }
     }
@@ -1152,6 +1165,12 @@ void uiSelfTest() {
         clips.collectDraw(clips.root, items, &incoming);
         require(container->renderObservation["incoming_clip"].dump() == "[30,0,20,100]" &&
                 outside->renderObservation["incoming_clip"].dump() == incoming.json().dump(), "horizontal panel resets only unconstrained axis");
+        image->renderObservation["draw_status"]["geometry"] = "FAILED";
+        J saved = clips.dump(clips.root);
+        std::vector<DrawItem> manifest;
+        clips.collectDraw(clips.root, manifest, &incoming, 1, false, false);
+        require(manifest.size() == items.size() && clips.dump(clips.root).dump() == saved.dump(),
+                "draw manifest traversal preserves render observations");
     }
     UI ui(v, 100, 100, 1, false);
     ui.hooks = &hooks;

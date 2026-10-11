@@ -163,7 +163,8 @@ class UI {
     void tick(Node *node, double delta);
     bool input(Node *node, unsigned message, int wp, int lp);
     bool mouse(Node *node, unsigned message, Vec point, const Rect &clip);
-    void collectDraw(Node *node, std::vector<DrawItem> &items, const Rect *clip = NULL, double opacity = 1, bool popupPass = false);
+    void collectDraw(Node *node, std::vector<DrawItem> &items, const Rect *clip = NULL, double opacity = 1, bool popupPass = false,
+                     bool recordObservation = true);
     void draw(Renderer &renderer, Node *node, const Rect *clip = NULL, double opacity = 1, bool popupPass = false);
     void drawText(Renderer &renderer, Node *node, Vec origin, const Rect &clip, double alpha);
     J dump(Node *node) const;
