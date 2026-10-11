@@ -1,4 +1,4 @@
-"""Execute 84 original plus 132 C4c vectors; expectations never enter client input."""
+"""Execute every C4 family; expectations never enter client input."""
 import json
 from pathlib import Path
 import subprocess
@@ -38,7 +38,7 @@ def prepare(value, out, serial):
             path.write_text(contents, encoding='utf-8')
         value['prepared_sources'] = dict(root=str(directory), stem=stem, companion=selected,
             identities={p: hashlib.sha256(text.encode()).hexdigest() for p,text in files.items()})
-    if 'query_prepared' in value:
+    if 'query_prepared' in value and 'registry_rows' not in value:
         target = out / f'fixture-mods-{serial}.db'
         with closing(sqlite3.connect(':memory:')) as db:
             if value['query_prepared']:
@@ -129,7 +129,8 @@ def main():
             summary[status] += counts[status]
         (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
         print(path.stem, counts, flush=True)
-    total = 84 if args.baseline else 216
+    total = sum(len(json.loads((REPO / 'client/spec/contract-vectors' / name).read_text())['vectors'])
+                for name in summary['inputs'])
     assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()

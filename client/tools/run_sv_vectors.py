@@ -45,7 +45,9 @@ def main():
             summary[status] += counts[status]
         write(out / (path.stem + '.result.json'), rows)
         print(path.stem, counts, flush=True)
-    assert len(summary['vectors']) == 435 and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == 435
+    total = sum(len(json.loads(path.read_text())['vectors'])
+                for path in (REPO / 'client/spec/contract-vectors').glob('C6-*.json'))
+    assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     assert identity(OUT / 'client.exe') == executable
     summary['completed'] = time.time()
     write(OUT / 'sv-vectors.json', summary)
