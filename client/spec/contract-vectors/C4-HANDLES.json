@@ -1,0 +1,2609 @@
+{
+  "schema": 1,
+  "family": "C4-HANDLES",
+  "profile": "C4g stipulated finite inputs and provider state; ANALYST; schema validation is not native execution or owner-frame acceptance",
+  "vectors": [
+    {
+      "id": "C4-HANDLES.r01-01",
+      "rules": [
+        "C4-HANDLES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-IDENTITY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "left": "h1",
+        "right": "h1"
+      },
+      "expected": {
+        "equal": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r01-02",
+      "rules": [
+        "C4-HANDLES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-IDENTITY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "left": "h1",
+        "right": "h2"
+      },
+      "expected": {
+        "equal": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r01-03",
+      "rules": [
+        "C4-HANDLES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-IDENTITY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "handle_native_pointer": null
+      },
+      "expected": {
+        "IsNull": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r02-01",
+      "rules": [
+        "C4-HANDLES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CHROME"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent": "p0",
+        "query": "embedded text",
+        "repeat": 2
+      },
+      "expected": {
+        "receiver_type": "TextButtonControl",
+        "same_handle_both_reads": true,
+        "owner": "p0"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r02-02",
+      "rules": [
+        "C4-HANDLES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CHROME"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent": "p1",
+        "query": "embedded text",
+        "repeat": 2
+      },
+      "expected": {
+        "receiver_type": "TextButtonControl",
+        "same_handle_both_reads": true,
+        "owner": "p1"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r02-03",
+      "rules": [
+        "C4-HANDLES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CHROME"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent": "p2",
+        "query": "embedded text",
+        "repeat": 2
+      },
+      "expected": {
+        "receiver_type": "TextButtonControl",
+        "same_handle_both_reads": true,
+        "owner": "p2"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r03-01",
+      "rules": [
+        "C4-HANDLES-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CAPTION"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent": "p0",
+        "query": "embedded text",
+        "repeat": 2
+      },
+      "expected": {
+        "receiver_type": "TextControl",
+        "same_handle_both_reads": true,
+        "owner": "p0"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r03-02",
+      "rules": [
+        "C4-HANDLES-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CAPTION"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent": "p1",
+        "query": "embedded text",
+        "repeat": 2
+      },
+      "expected": {
+        "receiver_type": "TextControl",
+        "same_handle_both_reads": true,
+        "owner": "p1"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r03-03",
+      "rules": [
+        "C4-HANDLES-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CAPTION"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent": "p2",
+        "query": "embedded text",
+        "repeat": 2
+      },
+      "expected": {
+        "receiver_type": "TextControl",
+        "same_handle_both_reads": true,
+        "owner": "p2"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r04-01",
+      "rules": [
+        "C4-HANDLES-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-RELEASE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent_children": [
+          "a",
+          "b"
+        ],
+        "target": "a",
+        "owned": true
+      },
+      "expected": {
+        "children": [
+          "b"
+        ],
+        "destroyed": [
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r04-02",
+      "rules": [
+        "C4-HANDLES-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-RELEASE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent_children": [
+          "a",
+          "b"
+        ],
+        "target": "a",
+        "owned": false
+      },
+      "expected": {
+        "children": [
+          "b"
+        ],
+        "destroyed": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r04-03",
+      "rules": [
+        "C4-HANDLES-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-RELEASE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "parent_children": [
+          "b"
+        ],
+        "target": "a",
+        "owned": true
+      },
+      "expected": {
+        "children": [
+          "b"
+        ],
+        "destroyed": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r05-01",
+      "rules": [
+        "C4-HANDLES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPARENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "new_parent_kind": "Context",
+        "new_parent": "C"
+      },
+      "expected": {
+        "context": "C",
+        "new_parent": "C"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r05-02",
+      "rules": [
+        "C4-HANDLES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPARENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "new_parent_kind": "Control",
+        "new_parent": "p",
+        "parent_context": "C"
+      },
+      "expected": {
+        "context": "C",
+        "ordinary_parent": "p"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r05-03",
+      "rules": [
+        "C4-HANDLES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPARENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_parent": "p",
+        "new_parent": "p",
+        "children": [
+          "a",
+          "b"
+        ],
+        "child": "a"
+      },
+      "expected": {
+        "children": [
+          "b",
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r06-01",
+      "rules": [
+        "C4-HANDLES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-VECTORS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "set_vector": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "expected": {
+        "GetSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "GetSizeVal": [
+          0.0,
+          0.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r06-02",
+      "rules": [
+        "C4-HANDLES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-VECTORS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "set_vector": {
+          "x": 120,
+          "y": 40
+        }
+      },
+      "expected": {
+        "GetSize": {
+          "x": 120.0,
+          "y": 40.0
+        },
+        "GetSizeVal": [
+          120.0,
+          40.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r06-03",
+      "rules": [
+        "C4-HANDLES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-VECTORS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "set_vector": {
+          "x": 13,
+          "y": 27
+        }
+      },
+      "expected": {
+        "GetSize": {
+          "x": 13.0,
+          "y": 27.0
+        },
+        "GetSizeVal": [
+          13.0,
+          27.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r07-01",
+      "rules": [
+        "C4-HANDLES-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-OFFSET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset": [
+          4,
+          8
+        ],
+        "setter": "SetOffsetX",
+        "value": 9
+      },
+      "expected": {
+        "offset": [
+          9,
+          8
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r07-02",
+      "rules": [
+        "C4-HANDLES-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-OFFSET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset": [
+          4,
+          8
+        ],
+        "setter": "SetOffsetY",
+        "value": 3
+      },
+      "expected": {
+        "offset": [
+          4,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r07-03",
+      "rules": [
+        "C4-HANDLES-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-OFFSET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset": [
+          4,
+          8
+        ],
+        "setter": "SetOffsetVal",
+        "value": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "offset": [
+          1,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r08-01",
+      "rules": [
+        "C4-HANDLES-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FLAGS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_hidden": true,
+        "ancestor_hidden": false
+      },
+      "expected": {
+        "IsHidden": true,
+        "recursive_visibility_query": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r08-02",
+      "rules": [
+        "C4-HANDLES-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FLAGS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_hidden": false,
+        "ancestor_hidden": true
+      },
+      "expected": {
+        "IsHidden": false,
+        "recursive_visibility_query": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r08-03",
+      "rules": [
+        "C4-HANDLES-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FLAGS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "children": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": {
+        "GetNumChildren": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r09-01",
+      "rules": [
+        "C4-HANDLES-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FLAGS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetModal",
+        "value": true
+      },
+      "expected": {
+        "flag": true,
+        "manager_modal_collection_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r09-02",
+      "rules": [
+        "C4-HANDLES-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FLAGS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "EnableToolTip",
+        "value": true
+      },
+      "expected": {
+        "flag": true,
+        "manager_modal_collection_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r09-03",
+      "rules": [
+        "C4-HANDLES-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FLAGS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetConsumeMouseOver",
+        "value": true
+      },
+      "expected": {
+        "flag": true,
+        "manager_modal_collection_changed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r10-01",
+      "rules": [
+        "C4-HANDLES-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-DISABLED"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "ControlBase",
+        "disabled": false,
+        "previous_hover": false
+      },
+      "expected": {
+        "IsDisabled": false,
+        "hover_cleared": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r10-02",
+      "rules": [
+        "C4-HANDLES-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-DISABLED"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "ControlBase",
+        "disabled": true,
+        "previous_hover": true
+      },
+      "expected": {
+        "IsDisabled": true,
+        "hover_cleared": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r10-03",
+      "rules": [
+        "C4-HANDLES-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-DISABLED"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "ControlBase",
+        "disabled": false,
+        "previous_hover": true
+      },
+      "expected": {
+        "IsDisabled": false,
+        "hover_cleared": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r11-01",
+      "rules": [
+        "C4-HANDLES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "anchor": "L,T"
+      },
+      "expected": {
+        "horizontal": "L",
+        "vertical": "T"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r11-02",
+      "rules": [
+        "C4-HANDLES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "anchor": "C,C"
+      },
+      "expected": {
+        "horizontal": "C",
+        "vertical": "C"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r11-03",
+      "rules": [
+        "C4-HANDLES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-ANCHOR"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "anchor": "R,B"
+      },
+      "expected": {
+        "horizontal": "R",
+        "vertical": "B"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r12-01",
+      "rules": [
+        "C4-HANDLES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-VOID"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "set_voids": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "GetVoid1": 0,
+        "GetVoid2": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r12-02",
+      "rules": [
+        "C4-HANDLES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-VOID"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "set_voids": [
+          -1,
+          7
+        ]
+      },
+      "expected": {
+        "GetVoid1": -1,
+        "GetVoid2": 7
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r12-03",
+      "rules": [
+        "C4-HANDLES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-VOID"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "set_voids": [
+          19,
+          -4
+        ]
+      },
+      "expected": {
+        "GetVoid1": 19,
+        "GetVoid2": -4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r13-01",
+      "rules": [
+        "C4-HANDLES-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CALLBACKS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "slot": 0,
+        "callback": "f",
+        "operation": "ClearCallback"
+      },
+      "expected": {
+        "callback_removed": true,
+        "other_slots_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r13-02",
+      "rules": [
+        "C4-HANDLES-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CALLBACKS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "slot": 1,
+        "callback": "f",
+        "operation": "ClearCallback"
+      },
+      "expected": {
+        "callback_removed": true,
+        "other_slots_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r13-03",
+      "rules": [
+        "C4-HANDLES-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CALLBACKS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "slot": 6,
+        "callback": "f",
+        "operation": "ClearCallback"
+      },
+      "expected": {
+        "callback_removed": true,
+        "other_slots_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r14-01",
+      "rules": [
+        "C4-HANDLES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CALLBACKS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "PullDownControl",
+        "register": "f",
+        "previous_callback": null,
+        "invoke": false
+      },
+      "expected": {
+        "retained_callback": "f",
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r14-02",
+      "rules": [
+        "C4-HANDLES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CALLBACKS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "SliderControl",
+        "register": "f",
+        "previous_callback": "old",
+        "invoke": false
+      },
+      "expected": {
+        "retained_callback": "f",
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r14-03",
+      "rules": [
+        "C4-HANDLES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-CALLBACKS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "PullDownControl",
+        "register": "f",
+        "previous_callback": "old",
+        "invoke": false
+      },
+      "expected": {
+        "retained_callback": "f",
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r15-01",
+      "rules": [
+        "C4-HANDLES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-SORT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "children": [
+          "b",
+          "a"
+        ],
+        "comparison_results": [
+          true
+        ]
+      },
+      "expected": {
+        "comparator_receives_distinct_handles": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r15-02",
+      "rules": [
+        "C4-HANDLES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-SORT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "children": [
+          "a"
+        ],
+        "comparison_results": []
+      },
+      "expected": {
+        "comparator_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r15-03",
+      "rules": [
+        "C4-HANDLES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-SORT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "children": [
+          "b",
+          "a"
+        ],
+        "comparator_error": true
+      },
+      "expected": {
+        "protected": true,
+        "valid_order_guaranteed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r16-01",
+      "rules": [
+        "C4-HANDLES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTEXT-HANDLERS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "SetShutdown",
+        "callback": "f"
+      },
+      "expected": {
+        "retained": true,
+        "called_during_registration": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r16-02",
+      "rules": [
+        "C4-HANDLES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTEXT-HANDLERS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "CallParentShowHideHandler",
+        "parent_handler": "f",
+        "args": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "handler": "f",
+        "args": [
+          true,
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r16-03",
+      "rules": [
+        "C4-HANDLES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTEXT-HANDLERS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "CallParentShowHideHandler",
+        "parent_handler": null
+      },
+      "expected": {
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r17-01",
+      "rules": [
+        "C4-HANDLES-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-EDIT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "ClearString",
+        "old": "abc"
+      },
+      "expected": {
+        "text": ""
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r17-02",
+      "rules": [
+        "C4-HANDLES-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-EDIT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "SetString",
+        "value": "abc"
+      },
+      "expected": {
+        "text": "abc"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r17-03",
+      "rules": [
+        "C4-HANDLES-17"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-EDIT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "SetString",
+        "value": ""
+      },
+      "expected": {
+        "text": ""
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r18-01",
+      "rules": [
+        "C4-HANDLES-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FOCUS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "TakeFocus",
+        "control": "e1"
+      },
+      "expected": {
+        "focus": "e1"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r18-02",
+      "rules": [
+        "C4-HANDLES-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FOCUS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "TakeFocus",
+        "control": "e2"
+      },
+      "expected": {
+        "focus": "e2"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r18-03",
+      "rules": [
+        "C4-HANDLES-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-FOCUS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "action": "EditMode",
+        "text": "abc"
+      },
+      "expected": {
+        "snapshot": "abc",
+        "typed_characters_synthesized": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r19-01",
+      "rules": [
+        "C4-HANDLES-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetTruncateWidth",
+        "value": 0
+      },
+      "expected": {
+        "truncate_width": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r19-02",
+      "rules": [
+        "C4-HANDLES-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetTruncateWidth",
+        "value": 80
+      },
+      "expected": {
+        "truncate_width": 80
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r19-03",
+      "rules": [
+        "C4-HANDLES-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetTruncateWidth",
+        "value": 160
+      },
+      "expected": {
+        "truncate_width": 160
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r20-01",
+      "rules": [
+        "C4-HANDLES-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXTURE-OFFSET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset": [
+          0,
+          0
+        ],
+        "texture_size": [
+          100,
+          50
+        ]
+      },
+      "expected": {
+        "pixel_offset": [
+          0,
+          0
+        ],
+        "uv_offset": [
+          0.0,
+          0.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r20-02",
+      "rules": [
+        "C4-HANDLES-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXTURE-OFFSET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset": [
+          25,
+          10
+        ],
+        "texture_size": [
+          100,
+          50
+        ]
+      },
+      "expected": {
+        "pixel_offset": [
+          25,
+          10
+        ],
+        "uv_offset": [
+          0.25,
+          0.2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r20-03",
+      "rules": [
+        "C4-HANDLES-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXTURE-OFFSET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset": [
+          -5,
+          5
+        ],
+        "texture_size": [
+          100,
+          50
+        ]
+      },
+      "expected": {
+        "pixel_offset": [
+          -5,
+          5
+        ],
+        "uv_offset": [
+          -0.05,
+          0.1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r21-01",
+      "rules": [
+        "C4-HANDLES-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXTURE-HANDLE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "opaque_handle": 0
+      },
+      "expected": {
+        "retained_opaque_handle": 0,
+        "resolve_as_filename": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r21-02",
+      "rules": [
+        "C4-HANDLES-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXTURE-HANDLE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "opaque_handle": 17
+      },
+      "expected": {
+        "retained_opaque_handle": 17,
+        "resolve_as_filename": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r21-03",
+      "rules": [
+        "C4-HANDLES-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-TEXTURE-HANDLE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "opaque_handle": 4294967295
+      },
+      "expected": {
+        "retained_opaque_handle": 4294967295,
+        "resolve_as_filename": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r22-01",
+      "rules": [
+        "C4-HANDLES-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-MASK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mask": "a.dds",
+        "lookup_succeeded": true
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r22-02",
+      "rules": [
+        "C4-HANDLES-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-MASK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mask": "b.dds",
+        "lookup_succeeded": true
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r22-03",
+      "rules": [
+        "C4-HANDLES-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-MASK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mask": "missing.dds",
+        "lookup_succeeded": false
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r23-01",
+      "rules": [
+        "C4-HANDLES-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-RESIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resize_to": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r23-02",
+      "rules": [
+        "C4-HANDLES-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-RESIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resize_to": [
+          32,
+          64
+        ]
+      },
+      "expected": {
+        "size": [
+          32,
+          64
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r23-03",
+      "rules": [
+        "C4-HANDLES-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-RESIZE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resize_to": [
+          100,
+          50
+        ]
+      },
+      "expected": {
+        "size": [
+          100,
+          50
+        ],
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r24-01",
+      "rules": [
+        "C4-HANDLES-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-LINE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setter": "SetStartVal",
+        "value": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "changed_field": "StartVal",
+        "value": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r24-02",
+      "rules": [
+        "C4-HANDLES-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-LINE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setter": "SetEndVal",
+        "value": [
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "changed_field": "EndVal",
+        "value": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r24-03",
+      "rules": [
+        "C4-HANDLES-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-LINE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setter": "SetWidth",
+        "value": 4
+      },
+      "expected": {
+        "changed_field": "Width",
+        "value": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r25-01",
+      "rules": [
+        "C4-HANDLES-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setter": "SetFGColor",
+        "rgba": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "target_channel": "FG",
+        "rgba": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "other_channel_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r25-02",
+      "rules": [
+        "C4-HANDLES-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setter": "SetBGColor",
+        "rgba": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "target_channel": "BG",
+        "rgba": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "other_channel_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r25-03",
+      "rules": [
+        "C4-HANDLES-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-COLOR"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setter": "SetFGColor",
+        "rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "expected": {
+        "target_channel": "FG",
+        "rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ],
+        "other_channel_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r26-01",
+      "rules": [
+        "C4-HANDLES-26"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-SCROLL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "stored_ratio": 0
+      },
+      "expected": {
+        "GetRatio": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r26-02",
+      "rules": [
+        "C4-HANDLES-26"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-SCROLL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "stored_ratio": 0.5
+      },
+      "expected": {
+        "GetRatio": 0.5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r26-03",
+      "rules": [
+        "C4-HANDLES-26"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-SCROLL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "stored_ratio": 1
+      },
+      "expected": {
+        "GetRatio": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r27-01",
+      "rules": [
+        "C4-HANDLES-27"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-WORLD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetWorldPosition",
+        "position": [
+          1,
+          2,
+          3
+        ],
+        "qualified_projection": [
+          10,
+          20
+        ]
+      },
+      "expected": {
+        "stored": [
+          1,
+          2,
+          3
+        ],
+        "screen_position": [
+          10,
+          20
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r27-02",
+      "rules": [
+        "C4-HANDLES-27"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-WORLD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetWorldPositionVal",
+        "position": [
+          4,
+          5,
+          6
+        ],
+        "qualified_projection": [
+          30,
+          40
+        ]
+      },
+      "expected": {
+        "stored": [
+          4,
+          5,
+          6
+        ],
+        "screen_position": [
+          30,
+          40
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r27-03",
+      "rules": [
+        "C4-HANDLES-27"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-WORLD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetHexPosition",
+        "hex": [
+          2,
+          3
+        ],
+        "qualified_world": [
+          8,
+          9,
+          10
+        ]
+      },
+      "expected": {
+        "stored": [
+          8,
+          9,
+          10
+        ],
+        "immediate_projection": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r28-01",
+      "rules": [
+        "C4-HANDLES-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPLAY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "actual_args": [
+          1,
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "returned": [
+          0
+        ],
+        "result_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r28-02",
+      "rules": [
+        "C4-HANDLES-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPLAY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "actual_args": [
+          80,
+          52,
+          0,
+          -1
+        ]
+      },
+      "expected": {
+        "returned": [
+          -1
+        ],
+        "result_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r28-03",
+      "rules": [
+        "C4-HANDLES-28"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPLAY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "actual_args": [
+          3,
+          7,
+          0,
+          null
+        ]
+      },
+      "expected": {
+        "returned": [
+          null
+        ],
+        "result_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r29-01",
+      "rules": [
+        "C4-HANDLES-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPLAY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "in_bounds": true,
+        "last_actual_arg": 2
+      },
+      "expected": {
+        "returned": [
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r29-02",
+      "rules": [
+        "C4-HANDLES-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPLAY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "in_bounds": true,
+        "last_actual_arg": 0
+      },
+      "expected": {
+        "returned": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-HANDLES.r29-03",
+      "rules": [
+        "C4-HANDLES-29"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-CONTROL-REPLAY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "in_bounds": false,
+        "last_actual_arg": 3
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

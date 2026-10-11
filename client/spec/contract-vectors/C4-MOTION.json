@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "family": "C4-MOTION",
+  "profile": "C4g stipulated finite inputs and provider state; ANALYST; schema validation is not native execution or owner-frame acceptance",
+  "vectors": [
+    {
+      "id": "C4-MOTION.r01-01",
+      "rules": [
+        "C4-MOTION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SLIDE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_begin": [
+          1,
+          2
+        ],
+        "old_end": [
+          3,
+          4
+        ],
+        "setter": "SetBeginVal",
+        "value": [
+          5,
+          6
+        ]
+      },
+      "expected": {
+        "begin": [
+          5,
+          6
+        ],
+        "end": [
+          3,
+          4
+        ],
+        "frame_applied": false,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r01-02",
+      "rules": [
+        "C4-MOTION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SLIDE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_begin": [
+          1,
+          2
+        ],
+        "old_end": [
+          3,
+          4
+        ],
+        "setter": "SetEndVal",
+        "value": [
+          7,
+          8
+        ]
+      },
+      "expected": {
+        "begin": [
+          1,
+          2
+        ],
+        "end": [
+          7,
+          8
+        ],
+        "frame_applied": false,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r01-03",
+      "rules": [
+        "C4-MOTION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SLIDE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_begin": [
+          1,
+          2
+        ],
+        "old_end": [
+          3,
+          4
+        ],
+        "setter": "SetBeginVal",
+        "value": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "begin": [
+          0,
+          0
+        ],
+        "end": [
+          3,
+          4
+        ],
+        "frame_applied": false,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r02-01",
+      "rules": [
+        "C4-MOTION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SLIDE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "begin": [
+          10,
+          20
+        ],
+        "end": [
+          30,
+          40
+        ],
+        "t": 0
+      },
+      "expected": {
+        "offset": [
+          10,
+          20
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r02-02",
+      "rules": [
+        "C4-MOTION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SLIDE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "begin": [
+          10,
+          20
+        ],
+        "end": [
+          30,
+          40
+        ],
+        "t": 0.5
+      },
+      "expected": {
+        "offset": [
+          20,
+          30
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r02-03",
+      "rules": [
+        "C4-MOTION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SLIDE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "begin": [
+          10,
+          20
+        ],
+        "end": [
+          30,
+          40
+        ],
+        "t": 1
+      },
+      "expected": {
+        "offset": [
+          30,
+          40
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r03-01",
+      "rules": [
+        "C4-MOTION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SCROLL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "t": 0
+      },
+      "expected": {
+        "scroll_pair": [
+          0,
+          0
+        ],
+        "texture_offset": [
+          0,
+          0
+        ],
+        "uv_normalized": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r03-02",
+      "rules": [
+        "C4-MOTION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SCROLL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "t": 0.25
+      },
+      "expected": {
+        "scroll_pair": [
+          0,
+          0.25
+        ],
+        "texture_offset": [
+          0,
+          0.25
+        ],
+        "uv_normalized": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r03-03",
+      "rules": [
+        "C4-MOTION-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-SCROLL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "t": 1
+      },
+      "expected": {
+        "scroll_pair": [
+          0,
+          1
+        ],
+        "texture_offset": [
+          0,
+          1
+        ],
+        "uv_normalized": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r04-01",
+      "rules": [
+        "C4-MOTION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-FLIP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "frame_count": 5,
+        "columns": 3,
+        "step": [
+          16,
+          24
+        ],
+        "t": 0
+      },
+      "expected": {
+        "index": 0,
+        "texture_offset": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r04-02",
+      "rules": [
+        "C4-MOTION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-FLIP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "frame_count": 5,
+        "columns": 3,
+        "step": [
+          16,
+          24
+        ],
+        "t": 0.5
+      },
+      "expected": {
+        "index": 2,
+        "texture_offset": [
+          32,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r04-03",
+      "rules": [
+        "C4-MOTION-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-FLIP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "frame_count": 5,
+        "columns": 3,
+        "step": [
+          16,
+          24
+        ],
+        "t": 1
+      },
+      "expected": {
+        "index": 4,
+        "texture_offset": [
+          16,
+          24
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r05-01",
+      "rules": [
+        "C4-MOTION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-EASING"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 0.25,
+        "reverse": false,
+        "function": "Linear",
+        "power": 2
+      },
+      "expected": {
+        "interpolation": 0.25,
+        "stored_progress": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r05-02",
+      "rules": [
+        "C4-MOTION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-EASING"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 0.25,
+        "reverse": false,
+        "function": "Square",
+        "power": 2
+      },
+      "expected": {
+        "interpolation": 0.0625,
+        "stored_progress": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r05-03",
+      "rules": [
+        "C4-MOTION-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-EASING"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 0.25,
+        "reverse": false,
+        "function": "Root",
+        "power": 2
+      },
+      "expected": {
+        "interpolation": 0.5,
+        "stored_progress": 0.25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r06-01",
+      "rules": [
+        "C4-MOTION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-PAUSE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "configured_pause": 2,
+        "remaining_pause": 0.5,
+        "call": "SetPauseTime",
+        "value": 3
+      },
+      "expected": {
+        "configured_pause": 3,
+        "remaining_pause": 3,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r06-02",
+      "rules": [
+        "C4-MOTION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-PAUSE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "configured_pause": 2,
+        "remaining_pause": 0.5,
+        "call": "IncrementPause",
+        "value": 1
+      },
+      "expected": {
+        "configured_pause": 3,
+        "remaining_pause": 3,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r06-03",
+      "rules": [
+        "C4-MOTION-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-PAUSE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "configured_pause": 2,
+        "remaining_pause": 0.5,
+        "call": "IncrementPause",
+        "value": -1
+      },
+      "expected": {
+        "configured_pause": 1,
+        "remaining_pause": 1,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r07-01",
+      "rules": [
+        "C4-MOTION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-VIRTUALS; UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "SlideAnim",
+        "call": "SetToBeginning"
+      },
+      "expected": {
+        "applied_t": 0,
+        "stopped": true,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r07-02",
+      "rules": [
+        "C4-MOTION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-VIRTUALS; UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "ScrollAnim",
+        "call": "SetToBeginning"
+      },
+      "expected": {
+        "applied_t": 0,
+        "stopped": true,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MOTION.r07-03",
+      "rules": [
+        "C4-MOTION-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ANIMATION-VIRTUALS; UI-C4E-BRANCH-RESET"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "FlipAnim",
+        "call": "SetToBeginning"
+      },
+      "expected": {
+        "applied_t": 0,
+        "stopped": true,
+        "callback_calls": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "schema": 1,
+  "family": "C4-UNICODE",
+  "profile": "C4g stipulated finite inputs and provider state; ANALYST; schema validation is not native execution or owner-frame acceptance",
+  "vectors": [
+    {
+      "id": "C4-UNICODE.r01-01",
+      "rules": [
+        "C4-UNICODE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-LENGTH"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.Length",
+            "args": [
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r01-02",
+      "rules": [
+        "C4-UNICODE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-LENGTH"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.Length",
+            "args": [
+              "Я🙂"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r01-03",
+      "rules": [
+        "C4-UNICODE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-LENGTH"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.Length",
+            "args": [
+              "é\u0000"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r02-01",
+      "rules": [
+        "C4-UNICODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-PREFIX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.StartsWith",
+            "args": [
+              "ABC",
+              "AB"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r02-02",
+      "rules": [
+        "C4-UNICODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-PREFIX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.StartsWith",
+            "args": [
+              "ABC",
+              "ab"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r02-03",
+      "rules": [
+        "C4-UNICODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-PREFIX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.StartsWith",
+            "args": [
+              "",
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r03-01",
+      "rules": [
+        "C4-UNICODE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-SUFFIX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.EndsWith",
+            "args": [
+              "abc\r\n",
+              "bc"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r03-02",
+      "rules": [
+        "C4-UNICODE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-SUFFIX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.EndsWith",
+            "args": [
+              "abc ",
+              "bc"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r03-03",
+      "rules": [
+        "C4-UNICODE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-SUFFIX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.EndsWith",
+            "args": [
+              "abc",
+              ""
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r04-01",
+      "rules": [
+        "C4-UNICODE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-SUBSTRING"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.Substring",
+            "args": [
+              "АБВГ",
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          "БВ"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r04-02",
+      "rules": [
+        "C4-UNICODE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-SUBSTRING"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.Substring",
+            "args": [
+              "abc",
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          ""
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r04-03",
+      "rules": [
+        "C4-UNICODE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-SUBSTRING"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.Substring",
+            "args": [
+              "A🙂B",
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          "🙂"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r05-01",
+      "rules": [
+        "C4-UNICODE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.TruncateString",
+            "args": [
+              "abcdef",
+              4,
+              false
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          "abc"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r05-02",
+      "rules": [
+        "C4-UNICODE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.TruncateString",
+            "args": [
+              "abcdef",
+              5,
+              true
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          "a..."
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r05-03",
+      "rules": [
+        "C4-UNICODE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-TRUNCATE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operations": [
+          {
+            "call": "Locale.TruncateString",
+            "args": [
+              "abcdef",
+              3,
+              true
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "lua_error": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r06-01",
+      "rules": [
+        "C4-UNICODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-EMPTY; UI-C4G-LOCALE-ASCII"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.IsNilOrEmpty",
+        "value": null
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r06-02",
+      "rules": [
+        "C4-UNICODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-EMPTY; UI-C4G-LOCALE-ASCII"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.IsASCII",
+        "value": "abc\u0000Я"
+      },
+      "expected": {
+        "results": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r06-03",
+      "rules": [
+        "C4-UNICODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-EMPTY; UI-C4G-LOCALE-ASCII"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.IsASCII",
+        "value": "Я"
+      },
+      "expected": {
+        "results": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r07-01",
+      "rules": [
+        "C4-UNICODE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-FORMAT; UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "value": 12,
+        "pattern": "#",
+        "qualified_provider_result": "12"
+      },
+      "expected": {
+        "forward_value": 12,
+        "forward_pattern": "#",
+        "results": [
+          "12"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r07-02",
+      "rules": [
+        "C4-UNICODE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-FORMAT; UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "value": 1234,
+        "pattern": "#,###",
+        "qualified_provider_result": "1,234"
+      },
+      "expected": {
+        "forward_value": 1234,
+        "forward_pattern": "#,###",
+        "results": [
+          "1,234"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNICODE.r07-03",
+      "rules": [
+        "C4-UNICODE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-LOCALE-FORMAT; UI-C2D-LOCALE-PERCENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "value": 1.5,
+        "pattern": "0.0",
+        "qualified_provider_result": "1.5"
+      },
+      "expected": {
+        "forward_value": 1.5,
+        "forward_pattern": "0.0",
+        "results": [
+          "1.5"
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

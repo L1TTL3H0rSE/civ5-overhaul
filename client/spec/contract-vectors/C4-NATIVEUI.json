@@ -1,0 +1,2197 @@
+{
+  "schema": 1,
+  "family": "C4-NATIVEUI",
+  "profile": "C4g stipulated finite inputs and provider state; ANALYST; schema validation is not native execution or owner-frame acceptance",
+  "vectors": [
+    {
+      "id": "C4-NATIVEUI.r01-01",
+      "rules": [
+        "C4-NATIVEUI-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-GLOBAL-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "/InGame/Panel",
+        "root_context": "InGame",
+        "resolved_control": "P"
+      },
+      "expected": {
+        "results": [
+          "P"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r01-02",
+      "rules": [
+        "C4-NATIVEUI-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-GLOBAL-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "///ingame/Panel",
+        "root_context": "InGame",
+        "resolved_control": "P"
+      },
+      "expected": {
+        "results": [
+          "P"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r01-03",
+      "rules": [
+        "C4-NATIVEUI-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-GLOBAL-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "/Absent/Panel",
+        "root_context": "InGame",
+        "resolved_control": null
+      },
+      "expected": {
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r02-01",
+      "rules": [
+        "C4-NATIVEUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-GLOBAL-LOOKUP; UI-C4G-CONTEXT-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "A",
+        "path": "Panel",
+        "resolved_control": "A.Panel"
+      },
+      "expected": {
+        "results": [
+          "A.Panel"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r02-02",
+      "rules": [
+        "C4-NATIVEUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-GLOBAL-LOOKUP; UI-C4G-CONTEXT-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "B",
+        "path": "Panel",
+        "resolved_control": "B.Panel"
+      },
+      "expected": {
+        "results": [
+          "B.Panel"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r02-03",
+      "rules": [
+        "C4-NATIVEUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-GLOBAL-LOOKUP; UI-C4G-CONTEXT-LOOKUP"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "C",
+        "path": "Panel",
+        "resolved_control": null
+      },
+      "expected": {
+        "results": [
+          null
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r03-01",
+      "rules": [
+        "C4-NATIVEUI-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-NAMED-CONTEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matching_dfs_contexts": [
+          "a",
+          "b",
+          "c"
+        ],
+        "index": 0
+      },
+      "expected": {
+        "results": [
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r03-02",
+      "rules": [
+        "C4-NATIVEUI-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-NAMED-CONTEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matching_dfs_contexts": [
+          "a",
+          "b",
+          "c"
+        ],
+        "index": 2
+      },
+      "expected": {
+        "results": [
+          "c"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r03-03",
+      "rules": [
+        "C4-NATIVEUI-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-NAMED-CONTEXT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matching_dfs_contexts": [
+          "a",
+          "b",
+          "c"
+        ],
+        "index": 3
+      },
+      "expected": {
+        "results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r04-01",
+      "rules": [
+        "C4-NATIVEUI-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "popup_counter": 0
+      },
+      "expected": {
+        "IsPopupUp": false,
+        "IsPopupQueued": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r04-02",
+      "rules": [
+        "C4-NATIVEUI-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "popup_counter": 1
+      },
+      "expected": {
+        "IsPopupUp": true,
+        "IsPopupQueued": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r04-03",
+      "rules": [
+        "C4-NATIVEUI-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "popup_counter": 2
+      },
+      "expected": {
+        "IsPopupUp": true,
+        "IsPopupQueued": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r05-01",
+      "rules": [
+        "C4-NATIVEUI-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "active_player": -1,
+        "popup_counter": 3,
+        "application_state": 8,
+        "diplo_wait": true
+      },
+      "expected": {
+        "result": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r05-02",
+      "rules": [
+        "C4-NATIVEUI-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "active_player": 0,
+        "popup_counter": 0,
+        "application_state": 9,
+        "diplo_wait": false
+      },
+      "expected": {
+        "result": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r05-03",
+      "rules": [
+        "C4-NATIVEUI-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "active_player": 0,
+        "popup_counter": 0,
+        "application_state": 8,
+        "diplo_wait": false
+      },
+      "expected": {
+        "result": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r06-01",
+      "rules": [
+        "C4-NATIVEUI-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-YIELD-VISIBILITY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "RefreshYieldVisibleMode",
+        "value": true
+      },
+      "expected": {
+        "queued_event": "RequestYieldDisplay",
+        "args": [
+          0
+        ],
+        "options_written": false,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r06-02",
+      "rules": [
+        "C4-NATIVEUI-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-YIELD-VISIBILITY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetYieldVisibleMode",
+        "value": false
+      },
+      "expected": {
+        "queued_event": "RequestYieldDisplay",
+        "args": [
+          1
+        ],
+        "options_written": false,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r06-03",
+      "rules": [
+        "C4-NATIVEUI-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-YIELD-VISIBILITY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetResourceVisibleMode",
+        "value": true
+      },
+      "expected": {
+        "queued_event": "RequestYieldDisplay",
+        "args": [
+          2
+        ],
+        "options_written": false,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r07-01",
+      "rules": [
+        "C4-NATIVEUI-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-YIELD-VISIBILITY; UI-C4G-OPTIONS-APPLY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "ToggleYieldVisibleMode",
+        "current": true
+      },
+      "expected": {
+        "cached": false,
+        "commit_flag": false,
+        "queued_mode": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r07-02",
+      "rules": [
+        "C4-NATIVEUI-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-YIELD-VISIBILITY; UI-C4G-OPTIONS-APPLY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "ToggleResourceVisibleMode",
+        "current": true
+      },
+      "expected": {
+        "cached": false,
+        "commit_flag": false,
+        "queued_mode": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r07-03",
+      "rules": [
+        "C4-NATIVEUI-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-YIELD-VISIBILITY; UI-C4G-OPTIONS-APPLY"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "ToggleGridVisibleMode",
+        "current": true
+      },
+      "expected": {
+        "cached": false,
+        "commit_flag": false,
+        "queued_mode": "HexGridOff"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r08-01",
+      "rules": [
+        "C4-NATIVEUI-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UNIT-ICON"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver_route": "Unit userdata",
+        "unit_type": 3,
+        "owner": 1,
+        "override": [
+          9,
+          "OWNER"
+        ],
+        "database": [
+          2,
+          "BASE"
+        ]
+      },
+      "expected": {
+        "results": [
+          9,
+          "OWNER"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r08-02",
+      "rules": [
+        "C4-NATIVEUI-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UNIT-ICON"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver_route": "numeric",
+        "unit_type": 3,
+        "owner": -1,
+        "database": [
+          2,
+          "BASE"
+        ]
+      },
+      "expected": {
+        "results": [
+          2,
+          "BASE"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r08-03",
+      "rules": [
+        "C4-NATIVEUI-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UNIT-ICON"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver_route": "numeric",
+        "unit_type": 999,
+        "owner": -1,
+        "database": null
+      },
+      "expected": {
+        "results": [
+          -1,
+          ""
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r09-01",
+      "rules": [
+        "C4-NATIVEUI-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UNIT-ICON"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 3,
+        "owner": 1,
+        "flag_override": [
+          2,
+          "OWNER"
+        ],
+        "database": [
+          4,
+          "FLAGS"
+        ]
+      },
+      "expected": {
+        "results": [
+          2,
+          "OWNER"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r09-02",
+      "rules": [
+        "C4-NATIVEUI-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UNIT-ICON"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 3,
+        "owner": 1,
+        "flag_override": [
+          -1,
+          ""
+        ],
+        "database": [
+          4,
+          "FLAGS"
+        ]
+      },
+      "expected": {
+        "results": [
+          4,
+          "FLAGS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r09-03",
+      "rules": [
+        "C4-NATIVEUI-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UNIT-ICON"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 3,
+        "owner": 1,
+        "flag_override": [
+          0,
+          "FIRST"
+        ],
+        "database": [
+          4,
+          "FLAGS"
+        ]
+      },
+      "expected": {
+        "results": [
+          0,
+          "FIRST"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r10-01",
+      "rules": [
+        "C4-NATIVEUI-10"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUserInterface.h; vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h; C4-CORE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "provider_member": "GetHeadSelectedUnit",
+        "provider_available": false
+      },
+      "expected": {
+        "ready": false,
+        "fabricated_result": false,
+        "dependency": "CL-C4G-UI-SELECTION"
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r10-02",
+      "rules": [
+        "C4-NATIVEUI-10"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUserInterface.h; vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h; C4-CORE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "provider_member": "GetHeadSelectedCity",
+        "provider_available": false
+      },
+      "expected": {
+        "ready": false,
+        "fabricated_result": false,
+        "dependency": "CL-C4G-UI-SELECTION"
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r10-03",
+      "rules": [
+        "C4-NATIVEUI-10"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUserInterface.h; vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h; C4-CORE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "provider_member": "GetScratchDeal",
+        "provider_available": false
+      },
+      "expected": {
+        "ready": false,
+        "fabricated_result": false,
+        "dependency": "CL-C4G-UI-SELECTION"
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r11-01",
+      "rules": [
+        "C4-NATIVEUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selection": null
+      },
+      "expected": {
+        "GetHeadSelectedUnit": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r11-02",
+      "rules": [
+        "C4-NATIVEUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selection": "u",
+        "delayed_death": true
+      },
+      "expected": {
+        "GetHeadSelectedUnit": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r11-03",
+      "rules": [
+        "C4-NATIVEUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selection": "u",
+        "delayed_death": false
+      },
+      "expected": {
+        "GetHeadSelectedUnit": "u"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r12-01",
+      "rules": [
+        "C4-NATIVEUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetCanEndTurn",
+        "old": false,
+        "new": false
+      },
+      "expected": {
+        "end_turn_dirty": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r12-02",
+      "rules": [
+        "C4-NATIVEUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetCanEndTurn",
+        "old": false,
+        "new": true
+      },
+      "expected": {
+        "end_turn_dirty": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r12-03",
+      "rules": [
+        "C4-NATIVEUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetCanEndTurn",
+        "old": true,
+        "new": false
+      },
+      "expected": {
+        "end_turn_dirty": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r13-01",
+      "rules": [
+        "C4-NATIVEUI-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "concrete_member": "getPlotListColumn"
+      },
+      "expected": {
+        "result": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r13-02",
+      "rules": [
+        "C4-NATIVEUI-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "concrete_member": "isDiplomacyLocked"
+      },
+      "expected": {
+        "result": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r13-03",
+      "rules": [
+        "C4-NATIVEUI-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "concrete_member": "updateCursorType"
+      },
+      "expected": {
+        "result": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r14-01",
+      "rules": [
+        "C4-NATIVEUI-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-INPUT-MANAGER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mouse_position": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "results": [
+          0,
+          0
+        ],
+        "result_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r14-02",
+      "rules": [
+        "C4-NATIVEUI-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-INPUT-MANAGER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mouse_position": [
+          10.5,
+          20.25
+        ]
+      },
+      "expected": {
+        "results": [
+          10.5,
+          20.25
+        ],
+        "result_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r14-03",
+      "rules": [
+        "C4-NATIVEUI-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-INPUT-MANAGER"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mouse_position": [
+          -1,
+          5
+        ]
+      },
+      "expected": {
+        "results": [
+          -1,
+          5
+        ],
+        "result_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r15-01",
+      "rules": [
+        "C4-NATIVEUI-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-MODAL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "active_modals": [
+          "a",
+          "b"
+        ],
+        "context": "a"
+      },
+      "expected": {
+        "IsModal": true,
+        "IsTopModal": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r15-02",
+      "rules": [
+        "C4-NATIVEUI-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-MODAL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "active_modals": [
+          "a",
+          "b"
+        ],
+        "context": "b"
+      },
+      "expected": {
+        "IsModal": true,
+        "IsTopModal": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r15-03",
+      "rules": [
+        "C4-NATIVEUI-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-MODAL"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "active_modals": [
+          "a",
+          "b"
+        ],
+        "context": "c"
+      },
+      "expected": {
+        "IsModal": false,
+        "IsTopModal": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r16-01",
+      "rules": [
+        "C4-NATIVEUI-16"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C4-CALLBACKS-03–07; C6-CAMERA; C6-HEX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "GridToWorld",
+        "provider_available": false
+      },
+      "expected": {
+        "ready": false,
+        "fabricated_coordinates": false
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r16-02",
+      "rules": [
+        "C4-NATIVEUI-16"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C4-CALLBACKS-03–07; C6-CAMERA; C6-HEX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "GetOverlayLegend mode 6",
+        "provider_available": false
+      },
+      "expected": {
+        "ready": false,
+        "fabricated_coordinates": false
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r16-03",
+      "rules": [
+        "C4-NATIVEUI-16"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C4-CALLBACKS-03–07; C6-CAMERA; C6-HEX"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "WorldAnchor projection",
+        "provider_available": false
+      },
+      "expected": {
+        "ready": false,
+        "fabricated_coordinates": false
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r17-01",
+      "rules": [
+        "C4-NATIVEUI-17"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h; C2-GAME-menu; C2-AUDIO-menu; C4-SOURCES"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cloud save",
+        "phase": "capture function"
+      },
+      "expected": {
+        "external_action_count": 0
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r17-02",
+      "rules": [
+        "C4-NATIVEUI-17"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h; C2-GAME-menu; C2-AUDIO-menu; C4-SOURCES"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "session join",
+        "phase": "capture function"
+      },
+      "expected": {
+        "external_action_count": 0
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r17-03",
+      "rules": [
+        "C4-NATIVEUI-17"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h; C2-GAME-menu; C2-AUDIO-menu; C4-SOURCES"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "save metadata read",
+        "phase": "capture function"
+      },
+      "expected": {
+        "external_action_count": 0
+      }
+    },
+    {
+      "id": "C4-NATIVEUI.r19-01",
+      "rules": [
+        "C4-NATIVEUI-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-WORLD-ADAPTERS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "HexToWorld",
+        "no_map": true,
+        "input": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "results": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 0
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r19-02",
+      "rules": [
+        "C4-NATIVEUI-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-WORLD-ADAPTERS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "HexToWorld",
+        "no_map": true,
+        "input": {
+          "x": 2,
+          "y": -1,
+          "z": -1
+        }
+      },
+      "expected": {
+        "results": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 0
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r19-03",
+      "rules": [
+        "C4-NATIVEUI-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-WORLD-ADAPTERS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "HexToWorld",
+        "no_map": true,
+        "input": {
+          "x": -5,
+          "y": 3,
+          "z": 2
+        }
+      },
+      "expected": {
+        "results": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 0
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r20-01",
+      "rules": [
+        "C4-NATIVEUI-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public CvEnums.h InterfaceModeTypes"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_mode": 1,
+        "requested_mode": 3,
+        "old_value": 7
+      },
+      "expected": {
+        "mode": 3,
+        "mode_value": -1,
+        "transition": true,
+        "dirty_kinds": [
+          10,
+          14,
+          6,
+          17,
+          23,
+          24,
+          18
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r20-02",
+      "rules": [
+        "C4-NATIVEUI-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public CvEnums.h InterfaceModeTypes"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_mode": 3,
+        "requested_mode": 3,
+        "old_value": 7
+      },
+      "expected": {
+        "mode": 1,
+        "mode_value": -1,
+        "transition": true,
+        "dirty_kinds": [
+          10,
+          14,
+          6,
+          17,
+          23,
+          24,
+          18
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r20-03",
+      "rules": [
+        "C4-NATIVEUI-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public CvEnums.h InterfaceModeTypes"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_mode": 1,
+        "requested_mode": 1,
+        "old_value": 7
+      },
+      "expected": {
+        "mode": 1,
+        "mode_value": 7,
+        "transition": false,
+        "dirty_kinds": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r21-01",
+      "rules": [
+        "C4-NATIVEUI-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_up": false,
+        "requested_up": true,
+        "core_blocked": true
+      },
+      "expected": {
+        "up": false,
+        "semaphore_delta": 0,
+        "refresh_requested": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r21-02",
+      "rules": [
+        "C4-NATIVEUI-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_up": false,
+        "requested_up": true,
+        "core_blocked": false
+      },
+      "expected": {
+        "up": true,
+        "semaphore_delta": 1,
+        "refresh_requested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r21-03",
+      "rules": [
+        "C4-NATIVEUI-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_up": true,
+        "requested_up": false,
+        "core_blocked": false
+      },
+      "expected": {
+        "up": false,
+        "semaphore_delta": -1,
+        "refresh_requested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r22-01",
+      "rules": [
+        "C4-NATIVEUI-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public ICvGame1, ICvPlayer1, ICvPreGame1"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ChangeCycleSelectionCounter",
+        "old": 4,
+        "delta": 2,
+        "active_player_exists": false,
+        "turn_active": true,
+        "network_game": false
+      },
+      "expected": {
+        "counter": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r22-02",
+      "rules": [
+        "C4-NATIVEUI-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public ICvGame1, ICvPlayer1, ICvPreGame1"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ChangeCycleSelectionCounter",
+        "old": 4,
+        "delta": 2,
+        "active_player_exists": true,
+        "turn_active": false,
+        "network_game": true
+      },
+      "expected": {
+        "counter": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r22-03",
+      "rules": [
+        "C4-NATIVEUI-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public ICvGame1, ICvPlayer1, ICvPreGame1"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ChangeCycleSelectionCounter",
+        "old": 4,
+        "delta": 2,
+        "active_player_exists": true,
+        "turn_active": false,
+        "network_game": false
+      },
+      "expected": {
+        "counter": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r22-04",
+      "rules": [
+        "C4-NATIVEUI-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE; CORPUS-public ICvGame1, ICvPlayer1, ICvPreGame1"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ChangeCycleSelectionCounter",
+        "old": 4,
+        "delta": 2,
+        "active_player_exists": true,
+        "turn_active": true,
+        "network_game": true
+      },
+      "expected": {
+        "counter": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r23-01",
+      "rules": [
+        "C4-NATIVEUI-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_player": -1,
+        "new_player": 2,
+        "start_count": 3,
+        "offer_count": 5
+      },
+      "expected": {
+        "player": 2,
+        "start_count": 0,
+        "offer_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r23-02",
+      "rules": [
+        "C4-NATIVEUI-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_player": 2,
+        "new_player": 2,
+        "start_count": 3,
+        "offer_count": 5
+      },
+      "expected": {
+        "player": 2,
+        "start_count": 3,
+        "offer_count": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r23-03",
+      "rules": [
+        "C4-NATIVEUI-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "old_player": 2,
+        "new_player": 3,
+        "start_count": 3,
+        "offer_count": 5
+      },
+      "expected": {
+        "player": 3,
+        "start_count": 0,
+        "offer_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r24-01",
+      "rules": [
+        "C4-NATIVEUI-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_dont_show": false,
+        "core_paused": false
+      },
+      "expected": {
+        "GetDontShowPopups": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r24-02",
+      "rules": [
+        "C4-NATIVEUI-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_dont_show": false,
+        "core_paused": true
+      },
+      "expected": {
+        "GetDontShowPopups": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r24-03",
+      "rules": [
+        "C4-NATIVEUI-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_dont_show": true,
+        "core_paused": false
+      },
+      "expected": {
+        "GetDontShowPopups": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r25-01",
+      "rules": [
+        "C4-NATIVEUI-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "kind": 0,
+        "automatic": false,
+        "includeAdditional": false,
+        "output_before": {
+          "3": "keep"
+        },
+        "provider_ordered_groups": [
+          [],
+          []
+        ]
+      },
+      "expected": {
+        "result_count": 0,
+        "output_after": {
+          "3": "keep"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r25-02",
+      "rules": [
+        "C4-NATIVEUI-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "kind": 0,
+        "automatic": false,
+        "includeAdditional": false,
+        "output_before": {
+          "3": "keep"
+        },
+        "provider_ordered_groups": [
+          [
+            "b"
+          ],
+          [
+            "a"
+          ]
+        ]
+      },
+      "expected": {
+        "result_count": 2,
+        "output_after": {
+          "3": "keep",
+          "0": "b",
+          "1": "a"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NATIVEUI.r25-03",
+      "rules": [
+        "C4-NATIVEUI-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-UI-SERVICE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "kind": 0,
+        "automatic": false,
+        "includeAdditional": false,
+        "output_before": {
+          "3": "keep"
+        },
+        "provider_ordered_groups": [
+          [
+            "x"
+          ],
+          [
+            "x"
+          ]
+        ]
+      },
+      "expected": {
+        "result_count": 2,
+        "output_after": {
+          "3": "keep",
+          "0": "x",
+          "1": "x"
+        }
+      },
+      "confidence": "high"
+    }
+  ]
+}

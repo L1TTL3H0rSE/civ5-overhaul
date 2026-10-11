@@ -1,0 +1,2167 @@
+{
+  "schema": 1,
+  "family": "C4-SIGNALS",
+  "profile": "C4g stipulated finite inputs and provider state; ANALYST; schema validation is not native execution or owner-frame acceptance",
+  "vectors": [
+    {
+      "id": "C4-SIGNALS.r01-01",
+      "rules": [
+        "C4-SIGNALS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-REGISTRY-EVENTS; UI-C4G-EVENT-OPERATIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "ClearHexHighlightStyle"
+      },
+      "expected": {
+        "operations": [
+          "Add",
+          "Call",
+          "CallImmediate",
+          "Count",
+          "Dispatch",
+          "Remove",
+          "RemoveAll"
+        ],
+        "call_metamethod": "Call"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r01-02",
+      "rules": [
+        "C4-SIGNALS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-REGISTRY-EVENTS; UI-C4G-EVENT-OPERATIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "WorldMouseOver"
+      },
+      "expected": {
+        "operations": [
+          "Add",
+          "Call",
+          "CallImmediate",
+          "Count",
+          "Dispatch",
+          "Remove",
+          "RemoveAll"
+        ],
+        "call_metamethod": "Call"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r01-03",
+      "rules": [
+        "C4-SIGNALS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-REGISTRY-EVENTS; UI-C4G-EVENT-OPERATIONS"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SystemUpdateUI"
+      },
+      "expected": {
+        "operations": [
+          "Add",
+          "Call",
+          "CallImmediate",
+          "Count",
+          "Dispatch",
+          "Remove",
+          "RemoveAll"
+        ],
+        "call_metamethod": "Call"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r02-01",
+      "rules": [
+        "C4-SIGNALS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-LISTENERS; C4-CALLBACKS-09"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "existing_dense_list": [
+          "f"
+        ],
+        "add_value": "g"
+      },
+      "expected": {
+        "returned": [
+          "g"
+        ],
+        "new_length": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r02-02",
+      "rules": [
+        "C4-SIGNALS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-LISTENERS; C4-CALLBACKS-09"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "existing_dense_list": [
+          "f"
+        ],
+        "add_value": false
+      },
+      "expected": {
+        "returned": [
+          false
+        ],
+        "new_length": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r02-03",
+      "rules": [
+        "C4-SIGNALS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-LISTENERS; C4-CALLBACKS-09"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "existing_dense_list": [
+          "f"
+        ],
+        "add_value": null
+      },
+      "expected": {
+        "returned": [
+          null
+        ],
+        "new_length": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r03-01",
+      "rules": [
+        "C4-SIGNALS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-OPERATIONS; C2-EVENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "Call",
+        "payload": [
+          "A"
+        ]
+      },
+      "expected": {
+        "path": "queue",
+        "convert_native_payload": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r03-02",
+      "rules": [
+        "C4-SIGNALS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-OPERATIONS; C2-EVENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "CallImmediate",
+        "payload": [
+          "A"
+        ]
+      },
+      "expected": {
+        "path": "native immediate",
+        "convert_native_payload": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r03-03",
+      "rules": [
+        "C4-SIGNALS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-OPERATIONS; C2-EVENT"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "Dispatch",
+        "payload": [
+          "A"
+        ]
+      },
+      "expected": {
+        "path": "Lua subscribers",
+        "convert_native_payload": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r04-01",
+      "rules": [
+        "C4-SIGNALS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-DELIVERY; UI-C4G-PROTECTED-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_delivery": true,
+        "listener_error": false,
+        "context": "C0"
+      },
+      "expected": {
+        "protected": true,
+        "bridge_success": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r04-02",
+      "rules": [
+        "C4-SIGNALS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-DELIVERY; UI-C4G-PROTECTED-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_delivery": true,
+        "listener_error": true,
+        "context": "C1"
+      },
+      "expected": {
+        "protected": true,
+        "bridge_success": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r04-03",
+      "rules": [
+        "C4-SIGNALS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-DELIVERY; UI-C4G-PROTECTED-CALLBACK"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_delivery": true,
+        "listener_error": false,
+        "context": "C2"
+      },
+      "expected": {
+        "protected": true,
+        "bridge_success": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r05-01",
+      "rules": [
+        "C4-SIGNALS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "style": ""
+      },
+      "expected": {
+        "native_style": "",
+        "delivery": [
+          ""
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r05-02",
+      "rules": [
+        "C4-SIGNALS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "style": "Movement"
+      },
+      "expected": {
+        "native_style": "Movement",
+        "delivery": [
+          "Movement"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r05-03",
+      "rules": [
+        "C4-SIGNALS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "style": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "native_style": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "delivery": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r06-01",
+      "rules": [
+        "C4-SIGNALS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua:1325–1349; C4-SOURCES; C4-PROFILE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "before_addin_loop": "ClearHexHighlightStyle registered"
+      },
+      "expected": {
+        "addin_executions_proven": false
+      }
+    },
+    {
+      "id": "C4-SIGNALS.r06-02",
+      "rules": [
+        "C4-SIGNALS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua:1325–1349; C4-SOURCES; C4-PROFILE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "before_addin_loop": "earlier chunk failed"
+      },
+      "expected": {
+        "addin_executions_proven": false
+      }
+    },
+    {
+      "id": "C4-SIGNALS.r06-03",
+      "rules": [
+        "C4-SIGNALS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua:1325–1349; C4-SOURCES; C4-PROFILE"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "before_addin_loop": "22 entry points declared"
+      },
+      "expected": {
+        "addin_executions_proven": false
+      }
+    },
+    {
+      "id": "C4-SIGNALS.r07-01",
+      "rules": [
+        "C4-SIGNALS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_value": false
+      },
+      "expected": {
+        "native_payload": false,
+        "delivery": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r07-02",
+      "rules": [
+        "C4-SIGNALS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_value": 0
+      },
+      "expected": {
+        "native_payload": true,
+        "delivery": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r07-03",
+      "rules": [
+        "C4-SIGNALS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_value": ""
+      },
+      "expected": {
+        "native_payload": true,
+        "delivery": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r08-01",
+      "rules": [
+        "C4-SIGNALS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_args": [
+          5,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "mode": 5,
+        "grid": [
+          2,
+          3
+        ],
+        "delivery_argument_count": 3,
+        "radius_value_constrained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r08-02",
+      "rules": [
+        "C4-SIGNALS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_args": [
+          6,
+          4,
+          5
+        ]
+      },
+      "expected": {
+        "mode": 6,
+        "grid": [
+          4,
+          5
+        ],
+        "delivery_argument_count": 3,
+        "radius_value_constrained": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r08-03",
+      "rules": [
+        "C4-SIGNALS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_args": [
+          8,
+          2,
+          6,
+          7
+        ]
+      },
+      "expected": {
+        "mode": 8,
+        "grid": [
+          6,
+          7
+        ],
+        "delivery_argument_count": 3,
+        "radius": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r09-01",
+      "rules": [
+        "C4-SIGNALS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "popup_input": {
+          "Type": 1,
+          "Text": "a"
+        }
+      },
+      "expected": {
+        "delivery_argument_count": 1,
+        "Priority": 10000,
+        "Option1": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r09-02",
+      "rules": [
+        "C4-SIGNALS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "popup_input": {
+          "Type": 2,
+          "Text": "b",
+          "Priority": 4
+        }
+      },
+      "expected": {
+        "delivery_argument_count": 1,
+        "Priority": 4,
+        "Option1": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r09-03",
+      "rules": [
+        "C4-SIGNALS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "popup_input": {
+          "Type": 3,
+          "Text": "c",
+          "Option1": true
+        }
+      },
+      "expected": {
+        "delivery_argument_count": 1,
+        "Priority": 10000,
+        "Option1": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r10-01",
+      "rules": [
+        "C4-SIGNALS-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; UI-C4A-NOTIFICATION-EVENT; UI-C4A-MINIMAP-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_event": "NotificationAdded"
+      },
+      "expected": {
+        "delivery_shape": [
+          "number",
+          "number",
+          "string",
+          "string",
+          "number",
+          "number",
+          "number"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r10-02",
+      "rules": [
+        "C4-SIGNALS-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; UI-C4A-NOTIFICATION-EVENT; UI-C4A-MINIMAP-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_event": "MinimapTextureBroadcastEvent"
+      },
+      "expected": {
+        "delivery_shape": [
+          "uint32-number",
+          "uint32-number",
+          "uint32-number",
+          "integer"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r10-03",
+      "rules": [
+        "C4-SIGNALS-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; UI-C4A-NOTIFICATION-EVENT; UI-C4A-MINIMAP-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_event": "WorldMouseOver"
+      },
+      "expected": {
+        "delivery_shape": [
+          "boolean"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r11-01",
+      "rules": [
+        "C4-SIGNALS-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "NotificationAdded",
+        "operation": "Call"
+      },
+      "expected": {
+        "lua_error": true,
+        "native_delivery_still_registered": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r11-02",
+      "rules": [
+        "C4-SIGNALS-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "GameplaySetActivePlayer",
+        "operation": "Call"
+      },
+      "expected": {
+        "lua_error": true,
+        "native_delivery_still_registered": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r11-03",
+      "rules": [
+        "C4-SIGNALS-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "GameMessageChat",
+        "operation": "Call"
+      },
+      "expected": {
+        "lua_error": true,
+        "native_delivery_still_registered": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r12-01",
+      "rules": [
+        "C4-SIGNALS-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventFeatureDestroyed",
+        "args": [
+          3,
+          4
+        ]
+      },
+      "expected": {
+        "stored_signed16": [
+          3,
+          4
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r12-02",
+      "rules": [
+        "C4-SIGNALS-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventFeatureDestroyed",
+        "args": [
+          3
+        ]
+      },
+      "expected": {
+        "lua_error": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r12-03",
+      "rules": [
+        "C4-SIGNALS-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventFeatureDestroyed",
+        "args": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "lua_error": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r13-01",
+      "rules": [
+        "C4-SIGNALS-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-BRIDGES; C2-EVENT; C4-ENV"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespace": "LuaEvents",
+        "name": "MyName0"
+      },
+      "expected": {
+        "dynamic_name": true,
+        "has_CallImmediate": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r13-02",
+      "rules": [
+        "C4-SIGNALS-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-BRIDGES; C2-EVENT; C4-ENV"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespace": "GameEvents",
+        "name": "MyName1"
+      },
+      "expected": {
+        "dynamic_name": true,
+        "has_CallImmediate": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r13-03",
+      "rules": [
+        "C4-SIGNALS-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-BRIDGES; C2-EVENT; C4-ENV"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespace": "LuaEvents",
+        "name": "MyName2"
+      },
+      "expected": {
+        "dynamic_name": true,
+        "has_CallImmediate": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r14-01",
+      "rules": [
+        "C4-SIGNALS-14"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp; C4-ENV; C4-PROFILE-04–06"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "registration"
+      },
+      "expected": {
+        "keep_support_context_alive": true,
+        "shared_runtime": true
+      }
+    },
+    {
+      "id": "C4-SIGNALS.r14-02",
+      "rules": [
+        "C4-SIGNALS-14"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp; C4-ENV; C4-PROFILE-04–06"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "context initialization"
+      },
+      "expected": {
+        "keep_support_context_alive": true,
+        "shared_runtime": true
+      }
+    },
+    {
+      "id": "C4-SIGNALS.r14-03",
+      "rules": [
+        "C4-SIGNALS-14"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaSupport.cpp; C4-ENV; C4-PROFILE-04–06"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "native update callback"
+      },
+      "expected": {
+        "keep_support_context_alive": true,
+        "shared_runtime": true
+      }
+    },
+    {
+      "id": "C4-SIGNALS.r16-01",
+      "rules": [
+        "C4-SIGNALS-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "TaskListUpdate",
+        "input": {
+          "Text": "T",
+          "TaskStatus": 0,
+          "Index": 1
+        }
+      },
+      "expected": {
+        "lua_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r16-02",
+      "rules": [
+        "C4-SIGNALS-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "TaskListUpdate",
+        "input": {
+          "Text": "T",
+          "TaskStatus": 2,
+          "Index": 1
+        }
+      },
+      "expected": {
+        "lua_error": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r16-03",
+      "rules": [
+        "C4-SIGNALS-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "TaskListUpdate",
+        "input": {
+          "Text": "T",
+          "TaskStatus": 3,
+          "Index": 1
+        }
+      },
+      "expected": {
+        "lua_error": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r18-01",
+      "rules": [
+        "C4-SIGNALS-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "args": [
+          1,
+          "s",
+          true,
+          9,
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "delivery": [
+          1,
+          "s",
+          1,
+          9,
+          "a",
+          "b"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r18-02",
+      "rules": [
+        "C4-SIGNALS-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "args": [
+          1,
+          "s",
+          "a",
+          3,
+          "b",
+          false
+        ]
+      },
+      "expected": {
+        "delivery": [
+          1,
+          "s",
+          3,
+          0,
+          "a",
+          "b"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r18-03",
+      "rules": [
+        "C4-SIGNALS-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "args": [
+          1,
+          "s",
+          1,
+          2,
+          3,
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "expected": {
+        "delivery": [
+          1,
+          "s",
+          1,
+          2,
+          "x",
+          "y"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r19-01",
+      "rules": [
+        "C4-SIGNALS-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventGameMessagePopupProcessed",
+        "args": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "delivery": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r19-02",
+      "rules": [
+        "C4-SIGNALS-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventGameMessagePopupProcessed",
+        "args": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "delivery": [
+          1,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r19-03",
+      "rules": [
+        "C4-SIGNALS-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventGameMessagePopupProcessed",
+        "args": [
+          -1,
+          7
+        ]
+      },
+      "expected": {
+        "delivery": [
+          -1,
+          7
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r20-01",
+      "rules": [
+        "C4-SIGNALS-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventHexHighlight",
+        "xy": [
+          0,
+          0
+        ],
+        "show": true,
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "style": "S"
+      },
+      "expected": {
+        "native_hex": [
+          0,
+          0,
+          0
+        ],
+        "native_style": "S",
+        "lua_delivery_argument_count": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r20-02",
+      "rules": [
+        "C4-SIGNALS-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventHexHighlight",
+        "xy": [
+          2,
+          3
+        ],
+        "show": true,
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "style": "S"
+      },
+      "expected": {
+        "native_hex": [
+          2,
+          3,
+          -5
+        ],
+        "native_style": "S",
+        "lua_delivery_argument_count": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r20-03",
+      "rules": [
+        "C4-SIGNALS-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventHexHighlight",
+        "xy": [
+          -2.5,
+          1.5
+        ],
+        "show": true,
+        "color": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "style": "S"
+      },
+      "expected": {
+        "native_hex": [
+          -2,
+          1,
+          1
+        ],
+        "native_style": "S",
+        "lua_delivery_argument_count": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r21-01",
+      "rules": [
+        "C4-SIGNALS-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventCameraIn",
+        "xy": [
+          2,
+          3
+        ],
+        "optional_second": "absent"
+      },
+      "expected": {
+        "number": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r21-02",
+      "rules": [
+        "C4-SIGNALS-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventCameraIn",
+        "xy": [
+          2,
+          3
+        ],
+        "optional_second": "explicit nil"
+      },
+      "expected": {
+        "number": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r21-03",
+      "rules": [
+        "C4-SIGNALS-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventCameraIn",
+        "xy": [
+          2,
+          3
+        ],
+        "optional_second": 0.5
+      },
+      "expected": {
+        "number": 0.5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r22-01",
+      "rules": [
+        "C4-SIGNALS-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "GameplayFX",
+        "args": [
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "native_coordinate_pair": [
+          0,
+          0
+        ],
+        "native_effect": 1,
+        "lua_delivery_argument_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r22-02",
+      "rules": [
+        "C4-SIGNALS-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "GameplayFX",
+        "args": [
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": {
+        "native_coordinate_pair": [
+          2,
+          3
+        ],
+        "native_effect": 4,
+        "lua_delivery_argument_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r22-03",
+      "rules": [
+        "C4-SIGNALS-22"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "GameplayFX",
+        "args": [
+          -1,
+          7,
+          2
+        ]
+      },
+      "expected": {
+        "native_coordinate_pair": [
+          -1,
+          7
+        ],
+        "native_effect": 2,
+        "lua_delivery_argument_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r23-01",
+      "rules": [
+        "C4-SIGNALS-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-AUDIO"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "script": "S",
+        "resolved_identifier": -1
+      },
+      "expected": {
+        "lua_error": true,
+        "auxiliary_float": null,
+        "native_to_lua_delivery_allowed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r23-02",
+      "rules": [
+        "C4-SIGNALS-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-AUDIO"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "script": "S",
+        "resolved_identifier": 0
+      },
+      "expected": {
+        "lua_error": false,
+        "auxiliary_float": -1,
+        "native_to_lua_delivery_allowed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r23-03",
+      "rules": [
+        "C4-SIGNALS-23"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-AUDIO"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "script": "S",
+        "resolved_identifier": 5
+      },
+      "expected": {
+        "lua_error": false,
+        "auxiliary_float": -1,
+        "native_to_lua_delivery_allowed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r24-01",
+      "rules": [
+        "C4-SIGNALS-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "float_table": {},
+        "member_count": 2,
+        "member_index": 0,
+        "flag": false,
+        "specular": 1
+      },
+      "expected": {
+        "delivery": [
+          {},
+          2,
+          0,
+          false,
+          1,
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r24-02",
+      "rules": [
+        "C4-SIGNALS-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "float_table": {
+          "speed": 1.5
+        },
+        "member_count": 2,
+        "member_index": 0,
+        "flag": false,
+        "specular": 1
+      },
+      "expected": {
+        "delivery": [
+          {
+            "speed": 1.5
+          },
+          2,
+          0,
+          false,
+          1,
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r24-03",
+      "rules": [
+        "C4-SIGNALS-24"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "float_table": {
+          "x": 0,
+          "y": -2
+        },
+        "member_count": 2,
+        "member_index": 0,
+        "flag": false,
+        "specular": 1
+      },
+      "expected": {
+        "delivery": [
+          {
+            "x": 0,
+            "y": -2
+          },
+          2,
+          0,
+          false,
+          1,
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r25-01",
+      "rules": [
+        "C4-SIGNALS-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventCameraSetCenterAndZoom",
+        "input": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "delivery": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r25-02",
+      "rules": [
+        "C4-SIGNALS-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventCameraSetCenterAndZoom",
+        "input": {
+          "x": 1,
+          "y": 2,
+          "z": 3
+        }
+      },
+      "expected": {
+        "delivery": [
+          {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SIGNALS.r25-03",
+      "rules": [
+        "C4-SIGNALS-25"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-EVENT-PAYLOAD"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "SerialEventCameraSetCenterAndZoom",
+        "input": {
+          "x": -2,
+          "y": 0.5,
+          "z": 4
+        }
+      },
+      "expected": {
+        "delivery": [
+          {
+            "x": -2.0,
+            "y": 0.5,
+            "z": 4.0
+          }
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}
