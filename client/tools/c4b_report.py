@@ -120,6 +120,11 @@ def main():
     assert build.get('completed') and build['executable_sha256'] == executable['sha256']
     for name, digest in build['inputs'].items():
         source = REPO / 'client' / name if name.replace('\\', '/').startswith('src/') else OUT / name
+        if name == 'r1_lua.lib':
+            linked = [Path(arg) for cmd in build['commands'] if cmd['name'] == 'link'
+                      for arg in cmd['argv'] if Path(arg).name == name]
+            assert len(linked) == 1, 'one explicit Lua import library required'
+            source = linked[0]
         assert identity(source)['sha256'] == digest, 'compiled source changed: ' + name
     assert final['m1']['executable']['sha256'] == executable['sha256']
     assert c4.get('executable_sha256') == executable['sha256'], 'C4 outcomes must match the reported executable'
