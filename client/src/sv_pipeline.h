@@ -23,6 +23,7 @@ class SvPipeline {
     ~SvPipeline();
     void draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,bool hd);
     J probe(const J &input);
+    static void resize(Renderer &renderer,unsigned width,unsigned height);
 };
 J svConstants(const SvPrimitive &p,Vec pan,Vec viewport,double zoom);
 J svPipelineVector(const J &input);

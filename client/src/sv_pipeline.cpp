@@ -97,6 +97,15 @@ void SvPipeline::initialize(Renderer &r) {
     report["shader_source_sha256"]=hash(Bytes(shader,shader+strlen(shader)));report["compiler"]=utf8(path);
     report["native_conformance"]="NOT VERIFIED until A6";
 }
+void SvPipeline::resize(Renderer &r,unsigned w,unsigned h) {
+    require(w>0 && h>0 && w<=16384 && h<=16384,"SV actual viewport bounds");
+    if(r.width==w && r.height==h) return;
+    r.context->OMSetRenderTargets(0,NULL,NULL);release(r.target);
+    hr(r.swap->ResizeBuffers(0,w,h,DXGI_FORMAT_UNKNOWN,0),"SV resize swapchain");
+    ID3D11Texture2D *back=NULL;hr(r.swap->GetBuffer(0,__uuidof(ID3D11Texture2D),(void **)&back),"SV resized backbuffer");
+    HRESULT result=r.device->CreateRenderTargetView(back,NULL,&r.target);release(back);hr(result,"SV resized render target");
+    r.width=w;r.height=h;
+}
 ID3D11ShaderResourceView *SvPipeline::texture(Renderer &r,const std::vector<Texture> &levels) {
     require(!levels.empty(),"nonempty SV mip chain");ID3D11ShaderResourceView *&view=textures[&levels[0]];if(view) return view;
     D3D11_TEXTURE2D_DESC d={};d.Width=levels[0].w;d.Height=levels[0].h;d.MipLevels=(UINT)levels.size();d.ArraySize=1;
