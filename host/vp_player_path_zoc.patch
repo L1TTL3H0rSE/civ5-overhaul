@@ -1,0 +1,22 @@
+diff --git a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+index 8cb66ff2..e9d4317a 100644
+--- a/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
++++ b/CvGameCoreDLL_Expansion2/Lua/CvLuaUnit.cpp
+@@ -782,13 +782,15 @@ int CvLuaUnit::lGetPlayerMovePaths(lua_State* L)
+     lua_newtable(L);
+     if (!unit->isHuman() || unit->IsAutomated() || !unit->canMove()) return 1;
+     vector<CvPlot*> targets;
+-    const int flags = CvUnit::MOVEFLAG_PLAYER_PREVIEW | CvUnit::MOVEFLAG_IGNORE_DANGER;
++    const int flags = CvUnit::MOVEFLAG_PLAYER_PREVIEW | CvUnit::MOVEFLAG_IGNORE_DANGER | CvUnit::MOVEFLAG_SELECTIVE_ZOC;
++    SPathFinderUserData data(unit, flags, INT_MAX);
+     for (int i=0; i<GC.getMap().numPlots(); ++i) {
+         CvPlot* plot=GC.getMap().plotByIndexUnchecked(i);
++        // Ordinary city ZOC can consult an unrevealed city. Preview must ignore that plot.
++        if (!plot->isVisible(unit->getTeam())) data.plotsToIgnoreForZOC.push_back(i);
+         if (plot!=unit->plot() && plot->isVisible(unit->getTeam())
+             && unit->canMoveInto(*plot, flags | CvUnit::MOVEFLAG_DESTINATION)) targets.push_back(plot);
+     }
+-    SPathFinderUserData data(unit, flags, INT_MAX);
+     map<int,SPath> paths=GC.GetPathFinder().GetMultiplePaths(unit->plot(),targets,data);
+     int index=0;
+     for (map<int,SPath>::const_iterator it=paths.begin(); it!=paths.end(); ++it) {

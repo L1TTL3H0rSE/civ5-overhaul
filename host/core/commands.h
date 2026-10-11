@@ -33,7 +33,7 @@ struct CoreCommandList {
         json += std::string(json.size() == 1 ? "" : ",") + "{\"type\":" + jstr(type)
             + ",\"unit\":" + num(unit) + ",\"x\":" + num(x) + ",\"y\":" + num(y)
             + ",\"symbol\":" + jstr(symbol) + ",\"request\":" + jstr("1 " + line);
-        if(preview) json+=",\"path\":{\"turns\":"+num(preview->turns)+",\"plots\":"+preview->plots+",\"columns\":[\"x\",\"y\",\"native_turn\",\"moves_left\"],\"mode\":\"visible_information\",\"preview_flags\":258,\"execution_flags\":0}";
+        if(preview) json+=",\"path\":{\"turns\":"+num(preview->turns)+",\"plots\":"+preview->plots+",\"columns\":[\"x\",\"y\",\"native_turn\",\"moves_left\"],\"mode\":\"visible_information\",\"preview_flags\":1048834,\"execution_flags\":0}";
         json+="}";
     }
 

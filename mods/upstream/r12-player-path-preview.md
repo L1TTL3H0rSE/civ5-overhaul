@@ -20,3 +20,6 @@ Existing callers keep the default stacking checks. Apply the patch only after
 the unchanged 17-patch x64 baseline. Paired hidden-unit/unrevealed-terrain controls,
 host/core comparisons and their limits are in `stand/evidence/r12-owner-game.json`.
 This is local PR text; no upstream message was sent.
+
+The separately measured hidden-city ZOC defect is fixed by the subsequent
+`vp_player_path_zoc.patch`; see `r12-player-path-zoc.md`.

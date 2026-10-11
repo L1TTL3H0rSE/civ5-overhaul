@@ -14,7 +14,7 @@ R10 = ['vp_espionage_reader.patch', 'vp_trait_combat_improvement_init.patch', 'v
 R10_X64 = ['vp_x64_game_name_hashes.patch', 'vp_runtime_save_v2.patch']
 R11 = ['vp_great_diplomat_notification.patch', 'vp_world_estimate_restore.patch']
 R12 = ['vp_peace_notification.patch']
-R12_X64 = ['vp_player_path_preview.patch']
+R12_X64 = ['vp_player_path_preview.patch', 'vp_player_path_zoc.patch']
 
 
 def main():
