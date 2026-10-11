@@ -1,7 +1,8 @@
 #include "lua_host.h"
 namespace c3 {
 bool LuaHost::loadedProvider(const std::string &name) {
-    const char *names[] = {"Modding.GetActivatedModEntryPoints", "Modding.GetEvaluatedFilePath",
+    const char *names[] = {"Modding.GetActivatedModEntryPoints", "Modding.GetEvaluatedFilePath", "Modding.GetActivatedMods",
+        "Network.GetSynchRandSeed", "Network.GetMapRandSeed",
         "UI.GetHeadSelectedUnit", "UI.GetSelectedUnitID", "UI.GetHeadSelectedCity", "UI.GetScratchDeal",
         "UI.IsLoadedGame", "UI.GetCurrentGameState", "UI.GetInterfaceMode", "UI.IsCityScreenUp",
         "UI.GetUnitPortraitIcon", "UI.GetUnitFlagIcon", "UI.RequestMinimapBroadcast", "UI.RebroadcastNotifications"};
@@ -12,6 +13,22 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     if (!ui.vfs.profile["m2"].boolean() && !providerState.has("loaded_state")) return -1;
     const J &state = providerState["loaded_state"];
     int at = lua_istable(L, 1) ? 2 : 1;
+    if (name == "Modding.GetActivatedMods") {
+        std::string path = providerState["mods_database"].str();
+        require(!path.empty(), "UNKNOWN activated-mod database"); requireOutputPath(path);
+        Database db(path); Statement *query = NULL;
+        try { query = new Statement(db, "SELECT ModID, Version from Mods where Mods.Activated = 1"); }
+        catch (const std::exception &) { return 0; }
+        J rows = J::array(), row;
+        try {
+            while (query->next(row)) {
+                J mod = J::object(); mod["ID"] = row["ModID"]; mod["Version"] = row["Version"]; rows.add(mod);
+            }
+        } catch (...) { delete query; throw; }
+        delete query; push(L, rows); return 1;
+    }
+    if (name == "Network.GetSynchRandSeed" || name == "Network.GetMapRandSeed")
+        throw std::runtime_error("UNKNOWN CL4-PREGAME: supplied core ABI has no valid PreGame seed interface; no zero fallback");
     if (name == "Modding.GetActivatedModEntryPoints") {
         J args = J::array(); args.add(luaL_checkstring(L, 1));
         J rows = modRows("SELECT e.* FROM ModEntryPoints e JOIN Mods m ON e.ModID=m.ModID AND e.Version=m.Version WHERE m.Activated=1 AND e.Type=?", args);

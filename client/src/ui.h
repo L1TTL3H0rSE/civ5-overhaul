@@ -17,6 +17,7 @@ std::string textButtonFont(const Xml &xml, const std::string &inherited, bool re
 struct TextGlyph {
     const Glyph *glyph;
     const Font *font;
+    bool icon;
     Color primary;
     double x, y;
 };
@@ -52,6 +53,7 @@ struct Node {
     Node *owner;
     std::vector<Node *> children;
     std::vector<Node *> chrome;
+    std::vector<Node *> hideOnHover;
     std::map<std::string, Node *> controls;
     std::map<std::string, Xml> styles;
     std::map<std::string, Xml> templates;
@@ -68,6 +70,12 @@ struct Node {
     Color buttonPalettes[4][4];
     std::string progressDirection;
     double percent, nextPercent;
+    Vec gridPadding, flipStep;
+    std::string radioGroup;
+    int flipColumns, flipLast, flipFrame;
+    double flipSpeed, flipRate, shadowAlpha;
+    bool hasShadow, explicitFlipFrame;
+    J replay;
     bool percentAssigned, nextPercentAssigned;
     bool hidden, disabled, hoverOnly, hover, armed, defer, initialized, luaFailed, alive, popupActive, noClip,
         needsMouse, consume, consumeButton, consumeOver, consumeWheel, noStateChange, assigned;
@@ -146,6 +154,10 @@ class UI {
     void calculateScroll(Node *node);
     void calculatePullDown(Node *node);
     void setValue(Node *node, double value);
+    void autoSizeGrid(Node *node);
+    void setCheck(Node *node, bool checked);
+    void setFrame(Node *node, int frame);
+    void replayInput(Node *node, const std::string &method, const J &args);
     void setPercent(Node *node, double percent, bool next = false);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
@@ -170,5 +182,7 @@ class UI {
     J dump(Node *node) const;
 };
 J constants();
+J meterSubmission(const Node &node);
+Rect inlineGlyphQuad(const Glyph &glyph, int spacing, int mainBaseline, int iconBaseline, Vec pen);
 void uiSelfTest();
 } // namespace c3

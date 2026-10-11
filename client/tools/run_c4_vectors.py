@@ -22,6 +22,16 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if 'query_prepared' in value:
+        target = out / f'fixture-mods-{serial}.db'
+        with closing(sqlite3.connect(':memory:')) as db:
+            if value['query_prepared']:
+                db.execute('CREATE TABLE Mods(ModID TEXT, Version INTEGER, Activated INTEGER)')
+                db.executemany('INSERT INTO Mods VALUES(?,?,1)', value['query_rows'])
+            else:
+                db.execute('CREATE TABLE Unrelated(ID INTEGER)')
+            target.write_bytes(db.serialize())
+        value['prepared_mods'] = str(target)
     if value.get('selected_set') or value.get('profile') or value.get('stage'):
         value['runtime_profile_file'] = str(OUT / 'm2-profile.json')
     if value.get('profile'):

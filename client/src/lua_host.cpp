@@ -1,5 +1,6 @@
 #include "lua_host.h"
 namespace c3 {
+int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
@@ -713,6 +714,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (name.substr(0, 8) == "Control.") {
         require(n && n->alive, "control is destroyed");
         std::string method = name.substr(8);
+        int extended = m2Control(*this, L, n, method);
+        if (extended >= 0) return extended;
         int at = luaControl(L, 1) ? 2 : 1;
         if (method == "SetPercent" || method == "SetPercents") {
             int count = method == "SetPercent" ? 1 : 2;
@@ -756,7 +759,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         if (method == "GetButton") { require(n->displayButton != NULL, "no embedded button"); control(L, n->displayButton); return 1; }
         if (method == "CalculateInternals") { require(n->type == "PullDown", "not a PullDown"); ui.calculatePullDown(n); return 0; }
         if (method == "CalculateInternalSize") { require(n->type == "ScrollPanel", "not a ScrollPanel"); ui.calculateScroll(n); return 0; }
-        if (method == "SetCheck") { n->checked = lua_toboolean(L, at) != 0; if (n->checkImage) n->checkImage->hidden = !n->checked; return 0; }
+        if (method == "SetCheck") { ui.setCheck(n, lua_toboolean(L, at) != 0); return 0; }
         if (method == "IsChecked") { lua_pushboolean(L, n->checked); return 1; }
         if (method == "SetValue") { ui.setValue(n, luaL_checknumber(L, at)); return 0; }
         if (method == "SetScrollValue") { ui.setScroll(n, luaL_checknumber(L, at)); return 0; }

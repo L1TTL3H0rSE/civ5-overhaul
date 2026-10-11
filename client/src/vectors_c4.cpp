@@ -2,10 +2,14 @@
 #include "vector_probe.h"
 namespace c3 {
 std::string m2Ownership(Node *node);
+J c4cVector(Vfs &vfs, const std::string &family, const J &input);
+J notificationArgs(const J &row);
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
 static J c4Vector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C4-AUTOSIZE" || family == "C4-PROVIDERS" || family == "C4-SOURCES" ||
+        family == "C4-WIDGETS" || family == "C4-GLYPHS" || family == "C4-ENV") return c4cVector(v, family, in);
     if (in.has("prepared_database")) v.profile["database"] = in["prepared_database"];
     UI ui(v, 3834, 2120, 2, false); MenuProbe p(ui);
     p.context = ui.create(parseXml("<Context ID='C4Probe'/>"), NULL, NULL, "C4-vector-fixture");
@@ -97,7 +101,13 @@ static J c4Vector(Vfs &v, const std::string &family, const J &in) {
         p.lua.evaluate(p.context, "Events.NotificationAdded.Add(function(...) "
             "__received={...}; __types={}; __arity=select('#',...); "
             "for i=1,__arity do __types[i]=type(select(i,...)) end end); return nil");
-        p.lua.dispatchEvent("Events.NotificationAdded", in["native_event_fields_in_delivery_order"]);
+        const char *keys[] = {"iID", "type", "cTooltip", "cSummary", "iGameData", "iExtraGameData", "ePlayer"};
+        J record = J::object(); record["name"] = "ui.AddNotification"; record["payload"] = J::array();
+        for (int i = 6; i >= 0; --i) {
+            J field = J::object(); field["name"] = keys[i]; field["value"] = in["native_event_fields_in_delivery_order"][i];
+            record["payload"].add(field);
+        }
+        p.lua.dispatchEvent("Events.NotificationAdded", notificationArgs(record));
         out["delivered_argument_count"] = p.lua.evaluate(p.context, "return __arity");
         out["lua_types"] = p.lua.evaluate(p.context, "return __types");
         out["values"] = p.lua.evaluate(p.context, "return __received");

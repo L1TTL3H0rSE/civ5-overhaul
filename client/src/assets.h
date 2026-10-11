@@ -34,6 +34,7 @@ struct Font {
     std::map<unsigned, Glyph> glyphs;
     std::map<std::string, std::string> textures;
     std::map<std::string, std::vector<Xml>> layers;
+    std::vector<std::string> styleNames;
     explicit Font(const Bytes &bytes);
     const Glyph &glyph(unsigned ch) const;
     int baseline() const { return ascent - ascadj; }
@@ -66,6 +67,9 @@ class Vfs {
     const J *context(const std::string &instance) const;
 };
 J orderMounts(const J &registered);
+int namedStyleIndex(const std::vector<std::string> &names, const std::string &requested);
+J importIndex(const J &rows);
+J commonPackageIndex(const J &input);
 bool eligibleSkin(const J &attributes, const std::string &selectedSet, const std::string &platform,
                   const J &criteria = J());
 J eligibleMounts(const J &registered, const J &profile);
