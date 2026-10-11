@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "family": "C5-COMMAND",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-COMMAND.first-id",
+      "rules": [
+        "C5-COMMAND-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "next_sequence": 1,
+          "request_id": 1,
+          "command_applicable": false
+        }
+      },
+      "expected": {
+        "status": "rejected",
+        "next_sequence": 2
+      }
+    },
+    {
+      "id": "C5-COMMAND.refusal-consumes",
+      "rules": [
+        "C5-COMMAND-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "next_sequence": 8,
+          "request_id": 8,
+          "command_applicable": false
+        }
+      },
+      "expected": {
+        "status": "rejected",
+        "next_sequence": 9
+      }
+    },
+    {
+      "id": "C5-COMMAND.duplicate-id",
+      "rules": [
+        "C5-COMMAND-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "next_sequence": 8,
+          "request_id": 7
+        }
+      },
+      "expected": {
+        "result": null,
+        "error": "invalid next ID",
+        "close_failed_core": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.newline",
+      "rules": [
+        "C5-COMMAND-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "request": "1 1 129 human_active 0 7 skip -1 -1 -\n"
+        }
+      },
+      "expected": {
+        "result": null,
+        "error": "one-line framing",
+        "close_failed_core": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.non-ascii",
+      "rules": [
+        "C5-COMMAND-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "request": "1 1 129 human_active 0 7 skip -1 -1 Ж"
+        }
+      },
+      "expected": {
+        "result": null,
+        "error": "ASCII framing",
+        "close_failed_core": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.copy-json",
+      "rules": [
+        "C5-COMMAND-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "legal_commands",
+          "then": "drain_events"
+        }
+      },
+      "expected": {
+        "copy_legal_json_before_second_call": true,
+        "retain_borrowed_pointer": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.error-not-refusal",
+      "rules": [
+        "C5-COMMAND-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "reply_status": "error"
+        }
+      },
+      "expected": {
+        "continue_play": false,
+        "close_failed_core": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.refusal-not-retry",
+      "rules": [
+        "C5-COMMAND-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:submitRequest"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "reply_status": "rejected",
+          "id": 4
+        }
+      },
+      "expected": {
+        "requery_before_next_action": true,
+        "reuse_id": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.ordinary-research",
+      "rules": [
+        "C5-COMMAND-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "EUI CityView.lua:1088-1125",
+        "EUI TechTree.lua:210-214"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "discover": 0,
+          "stealPlayer": -1,
+          "shift": false,
+          "free_techs": 0
+        }
+      },
+      "expected": {
+        "eligible_mapping": "research",
+        "also_require_current_legal_offer": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.free-research",
+      "rules": [
+        "C5-COMMAND-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "EUI CityView.lua:1088-1125",
+        "EUI TechTree.lua:210-214"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "discover": 1,
+          "stealPlayer": -1,
+          "shift": false
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "ordinary_research": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.queued-research",
+      "rules": [
+        "C5-COMMAND-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "EUI CityView.lua:1088-1125",
+        "EUI TechTree.lua:210-214"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "discover": 0,
+          "stealPlayer": -1,
+          "shift": true
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap"
+      }
+    },
+    {
+      "id": "C5-COMMAND.matching-production",
+      "rules": [
+        "C5-COMMAND-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "EUI CityView.lua:1088-1125",
+        "EUI TechTree.lua:210-214"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "push_flags": [
+            false,
+            true,
+            true
+          ],
+          "order": "ORDER_CONSTRUCT"
+        }
+      },
+      "expected": {
+        "eligible_mapping": "production",
+        "also_require_current_legal_offer": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.plain-production",
+      "rules": [
+        "C5-COMMAND-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:executeAction/checkAction",
+        "EUI CityView.lua:1088-1125",
+        "EUI TechTree.lua:210-214"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "push_flags": [
+            false,
+            false,
+            true
+          ],
+          "queue_equivalence_proven": false
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "silently_change_flags": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.city-event-not-player",
+      "rules": [
+        "C5-COMMAND-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "entry": "City.DoCityEventChoice"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "send_event_choice": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.repeal-id-domain",
+      "rules": [
+        "C5-COMMAND-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_resolution_id": 81,
+          "resolution_type_id": 3
+        }
+      },
+      "expected": {
+        "league_repeal_x": 81,
+        "league_repeal_y": -1
+      }
+    },
+    {
+      "id": "C5-COMMAND.missing-fortify",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action": "fortify"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "alias_skip": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.missing-sleep",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action": "sleep"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "alias_skip": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.missing-wake",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action": "wake"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "alias_skip": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.missing-alert",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action": "alert"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "alias_skip": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.missing-delete",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action": "delete"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "alias_skip": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.missing-upgrade",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action": "upgrade"
+        }
+      },
+      "expected": {
+        "mapping": "ABI gap",
+        "alias_skip": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.pending-move-blocks-end",
+      "rules": [
+        "C5-COMMAND-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/commands.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/actions.h:canContinueMission"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "saved_MOVE_TO_can_continue": true
+        }
+      },
+      "expected": {
+        "end_turn": "rejected",
+        "offer_continue_mission_first": true
+      }
+    },
+    {
+      "id": "C5-COMMAND.network-research-shape",
+      "rules": [
+        "C5-COMMAND-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-NET"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lua_args": [
+            17,
+            0,
+            -1,
+            false
+          ]
+        }
+      },
+      "expected": {
+        "native_sender_args": [
+          17,
+          0,
+          -1,
+          false
+        ],
+        "lua_result_count": 0,
+        "insert_player_arg": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-COMMAND.network-policy-shape",
+      "rules": [
+        "C5-COMMAND-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-NET"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lua_args": [
+            11,
+            true,
+            true
+          ]
+        }
+      },
+      "expected": {
+        "native_sender_args": [
+          true,
+          11,
+          true
+        ],
+        "lua_result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-COMMAND.pending-no-answer",
+      "rules": [
+        "C5-COMMAND-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:corePendingDiplomacy"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "pending_callback_returned": true,
+          "accepted_explicit_choice": false
+        }
+      },
+      "expected": {
+        "turn_result": "error",
+        "close_failed_core": true,
+        "default_answer": false
+      }
+    },
+    {
+      "id": "C5-COMMAND.nested-id",
+      "rules": [
+        "C5-COMMAND-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.h",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/civ5core64.cpp:corePendingDiplomacy"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "outer_request_id": 5,
+          "nested_accepted_choice_id": 6
+        }
+      },
+      "expected": {
+        "final_reply_id": 6
+      }
+    }
+  ]
+}

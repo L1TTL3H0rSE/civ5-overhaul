@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "family": "C5-DIRTY",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-DIRTY.top-1",
+      "rules": [
+        "C5-DIRTY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TopPanel.lua:3105-3107,3141-3178,3202-3208,415"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_dirty_calls": 1,
+          "popup_state_changed": false,
+          "scheduled_updates": 1
+        }
+      },
+      "expected": {
+        "full_top_panel_refreshes": 1,
+        "request_flag_after": false
+      }
+    },
+    {
+      "id": "C5-DIRTY.top-2",
+      "rules": [
+        "C5-DIRTY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TopPanel.lua:3105-3107,3141-3178,3202-3208,415"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_dirty_calls": 2,
+          "popup_state_changed": false,
+          "scheduled_updates": 1
+        }
+      },
+      "expected": {
+        "full_top_panel_refreshes": 1,
+        "request_flag_after": false
+      }
+    },
+    {
+      "id": "C5-DIRTY.top-5",
+      "rules": [
+        "C5-DIRTY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TopPanel.lua:3105-3107,3141-3178,3202-3208,415"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_dirty_calls": 5,
+          "popup_state_changed": false,
+          "scheduled_updates": 1
+        }
+      },
+      "expected": {
+        "full_top_panel_refreshes": 1,
+        "request_flag_after": false
+      }
+    },
+    {
+      "id": "C5-DIRTY.top-idle",
+      "rules": [
+        "C5-DIRTY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TopPanel.lua:3105-3107,3141-3178,3202-3208,415"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "request_flag": false,
+          "popup_state_changed": false,
+          "scheduled_updates": 1
+        }
+      },
+      "expected": {
+        "full_top_panel_refreshes": 0
+      }
+    },
+    {
+      "id": "C5-DIRTY.top-popup-and-dirty",
+      "rules": [
+        "C5-DIRTY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TopPanel.lua:3105-3107,3141-3178,3202-3208,415"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "request_flag": true,
+          "popup_state_changed": true,
+          "scheduled_updates": 1
+        }
+      },
+      "expected": {
+        "full_top_panel_refreshes": 1,
+        "not_two_refreshes": true
+      }
+    },
+    {
+      "id": "C5-DIRTY.unit-request-twice",
+      "rules": [
+        "C5-DIRTY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-1999,2116-2141"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "UpdateUnits_calls_before_callback": 2
+        }
+      },
+      "expected": {
+        "SetUpdate_calls": 1,
+        "unit_request": true
+      }
+    },
+    {
+      "id": "C5-DIRTY.unit-then-city",
+      "rules": [
+        "C5-DIRTY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-1999,2116-2141"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "requests": [
+            "UpdateUnits",
+            "UpdateCities"
+          ]
+        }
+      },
+      "expected": {
+        "SetUpdate_calls": 1,
+        "unit_request": true,
+        "city_request": true
+      }
+    },
+    {
+      "id": "C5-DIRTY.same-specific-city",
+      "rules": [
+        "C5-DIRTY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-1999,2116-2141"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial_city_request": false,
+          "active_player": 0,
+          "requests": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "city_request": 3,
+        "SetUpdate_calls": 1
+      }
+    },
+    {
+      "id": "C5-DIRTY.different-specific-city",
+      "rules": [
+        "C5-DIRTY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-1999,2116-2141"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial_city_request": false,
+          "active_player": 0,
+          "requests": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "city_request": true,
+        "SetUpdate_calls": 1
+      }
+    },
+    {
+      "id": "C5-DIRTY.foreign-specific-city",
+      "rules": [
+        "C5-DIRTY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-1999,2116-2141"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial_city_request": false,
+          "active_player": 0,
+          "requests": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "city_request": false,
+        "SetUpdate_calls": 0
+      }
+    },
+    {
+      "id": "C5-DIRTY.reschedule-after-clear",
+      "rules": [
+        "C5-DIRTY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI UnitPanel.lua:1988-1999,2116-2141"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "requests": [
+            "UpdateUnits",
+            "run callback",
+            "UpdateUnits"
+          ]
+        }
+      },
+      "expected": {
+        "SetUpdate_calls": 2,
+        "second_callback_pending": true
+      }
+    },
+    {
+      "id": "C5-DIRTY.civ-list-deferred",
+      "rules": [
+        "C5-DIRTY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:1652-1661"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "shown": true,
+          "leader_mode": false,
+          "requests_before_callback": 3
+        }
+      },
+      "expected": {
+        "SetUpdate_calls": 1
+      }
+    },
+    {
+      "id": "C5-DIRTY.civ-list-leader",
+      "rules": [
+        "C5-DIRTY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI NotificationPanel.lua:1652-1661"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "shown": true,
+          "leader_mode": true,
+          "requests": 2
+        }
+      },
+      "expected": {
+        "immediate_refresh_calls": 2
+      }
+    },
+    {
+      "id": "C5-DIRTY.end-dirty-direct",
+      "rules": [
+        "C5-DIRTY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ActionInfoPanel.lua:637-666",
+        "EUI CityView.lua:1088-1095"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_EndTurnDirty": 2,
+          "include_initial_source_call": true
+        }
+      },
+      "expected": {
+        "SetEndTurnDirty_calls": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "schema": 1,
+  "family": "C5-POPUP",
+  "profile": "M3/P2: 3834x2120 physical, scale 2, en_US; isolated synthetic stimuli, not captured T129 values",
+  "vectors": [
+    {
+      "id": "C5-POPUP.shape-empty-arrays",
+      "rules": [
+        "C5-POPUP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-POPUP"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivery": "SerialEventGameMessagePopup",
+          "native_type": 3,
+          "native_priority": 8,
+          "native_text": "text",
+          "native_choices": [
+            "",
+            "",
+            ""
+          ],
+          "native_options": [],
+          "native_data": []
+        }
+      },
+      "expected": {
+        "lua_argument_count": 1,
+        "table": {
+          "Type": 3,
+          "Priority": 8,
+          "Text": "text",
+          "Choice1": "",
+          "Choice2": "",
+          "Choice3": "",
+          "Option1": false,
+          "Option2": false,
+          "Data1": 0,
+          "Data2": 0,
+          "Data3": 0,
+          "Data4": 0,
+          "Data5": 0
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUP.shape-partial-arrays",
+      "rules": [
+        "C5-POPUP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-POPUP"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_options": [
+            true
+          ],
+          "native_data": [
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "expected": {
+        "options": [
+          true,
+          false
+        ],
+        "data": [
+          7,
+          8,
+          9,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUP.shown-same-shape",
+      "rules": [
+        "C5-POPUP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-POPUP"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivery": "SerialEventGameMessagePopupShown",
+          "native_options": [
+            false,
+            true
+          ],
+          "native_data": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "expected": {
+        "lua_argument_count": 1,
+        "options": [
+          false,
+          true
+        ],
+        "data": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "field_count": 13
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUP.extra-array-values",
+      "rules": [
+        "C5-POPUP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5-POPUP"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_options": [
+            true,
+            false,
+            true
+          ],
+          "native_data": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "expected": {
+        "options": [
+          true,
+          false
+        ],
+        "data": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUP.tech-open-order",
+      "rules": [
+        "C5-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TechTree.lua:649-706"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "relevant_popup": true,
+          "already_open": false
+        }
+      },
+      "expected": {
+        "source_order": [
+          "PopupShown",
+          "QueuePopup(InGameUtmost)",
+          "incTurnTimerSemaphore"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUP.tech-close-order",
+      "rules": [
+        "C5-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TechTree.lua:649-706"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_popup_type": 10
+        }
+      },
+      "expected": {
+        "source_order": [
+          "PopupProcessed.CallImmediate(10,0)",
+          "clear_popup_type",
+          "decTurnTimerSemaphore",
+          "DequeuePopup"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUP.tech-unrelated",
+      "rules": [
+        "C5-POPUP-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI TechTree.lua:649-706"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "relevant_popup": false
+        }
+      },
+      "expected": {
+        "source_popup_events": [],
+        "queue_calls": 0
+      }
+    },
+    {
+      "id": "C5-POPUP.pantheon-init",
+      "rules": [
+        "C5-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ChoosePantheonPopup.lua:169-209"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "isInit": true,
+          "isHide": false
+        }
+      },
+      "expected": {
+        "source_lifecycle_calls": []
+      }
+    },
+    {
+      "id": "C5-POPUP.pantheon-show",
+      "rules": [
+        "C5-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ChoosePantheonPopup.lua:169-209"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "isInit": false,
+          "isHide": false,
+          "popup_info": true
+        }
+      },
+      "expected": {
+        "source_order": [
+          "incTurnTimerSemaphore",
+          "PopupShown",
+          "Refresh",
+          "hide panels"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUP.pantheon-hide",
+      "rules": [
+        "C5-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ChoosePantheonPopup.lua:169-209"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "isInit": false,
+          "isHide": true,
+          "popup_type": 5
+        }
+      },
+      "expected": {
+        "source_order": [
+          "restore panels",
+          "PopupProcessed.CallImmediate(5,0)",
+          "decTurnTimerSemaphore"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUP.pantheon-confirm",
+      "rules": [
+        "C5-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ChoosePantheonPopup.lua:169-209"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "button": "Yes",
+          "active_player": 0,
+          "belief_id": 12
+        }
+      },
+      "expected": {
+        "SendFoundPantheon_args": [
+          0,
+          12
+        ],
+        "then_close": true
+      }
+    },
+    {
+      "id": "C5-POPUP.pantheon-cancel",
+      "rules": [
+        "C5-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ChoosePantheonPopup.lua:169-209"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "button": "No"
+        }
+      },
+      "expected": {
+        "SendFoundPantheon_calls": 0
+      }
+    },
+    {
+      "id": "C5-POPUP.player-switch-closes",
+      "rules": [
+        "C5-POPUP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP ChoosePantheonPopup.lua:169-209"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "delivered_event": "GameplaySetActivePlayer"
+        }
+      },
+      "expected": {
+        "call": "Close"
+      }
+    },
+    {
+      "id": "C5-POPUP.avoid-duplicate-lifecycle",
+      "rules": [
+        "C5-POPUP-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP EventChoicePopup.lua:179,256-259",
+        "CP EventChoicePopupCity.lua:184,270-273",
+        "EUI SocialPolicyPopup.lua:1081,1149,1212-1215"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "Lua_show_handler_emitted_Shown": true
+        }
+      },
+      "expected": {
+        "extra_adapter_Shown": 0
+      }
+    },
+    {
+      "id": "C5-POPUP.retain-extended-capture",
+      "rules": [
+        "C5-POPUP-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/core/events.h:popup",
+        "CL3@b58199391329cc92c443bfeb6a0b5bdc1f7ae136:host/gen_stubs.py:event_value"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "AddPopup_integer_array": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      },
+      "expected": {
+        "raw_capture_array": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "infer_Data4_mapping": false
+      }
+    }
+  ]
+}
