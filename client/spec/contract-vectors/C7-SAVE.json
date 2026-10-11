@@ -1,0 +1,1535 @@
+{
+  "schema": 1,
+  "family": "C7-SAVE",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-SAVE.name-empty",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": ""
+        }
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVE.name-spaces",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": "   "
+        }
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVE.name-percent",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": "Round%10"
+        }
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVE.name-colon",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": "Round:10"
+        }
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVE.name-normal",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": "M4-P1-H140-01"
+        }
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVE.name-edge-spaces",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": " Round 10 "
+        }
+      },
+      "expected": {
+        "source_valid": true,
+        "trimmed_by_validate": false
+      }
+    },
+    {
+      "id": "C7-SAVE.name-control",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": "Round\t10"
+        }
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVE.name-device-source-only",
+      "rules": [
+        "C7-SAVE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "text": "CON"
+        }
+      },
+      "expected": {
+        "source_valid": true,
+        "filesystem_authorized": false
+      }
+    },
+    {
+      "id": "C7-SAVE.save-case-collision",
+      "rules": [
+        "C7-SAVE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-96,102-133,147-190"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "entered": "round",
+          "existing_names": [
+            "ROUND"
+          ],
+          "locale_upper": [
+            "ROUND",
+            "ROUND"
+          ]
+        }
+      },
+      "expected": {
+        "confirm_overwrite": true,
+        "immediate_save": false
+      }
+    },
+    {
+      "id": "C7-SAVE.save-new-name",
+      "rules": [
+        "C7-SAVE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-96,102-133,147-190"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "entered": "round2",
+          "existing_names": [
+            "ROUND"
+          ],
+          "locale_upper": [
+            "ROUND2",
+            "ROUND"
+          ]
+        }
+      },
+      "expected": {
+        "confirm_overwrite": false,
+        "save_name": "round2"
+      }
+    },
+    {
+      "id": "C7-SAVE.save-confirm-cancel",
+      "rules": [
+        "C7-SAVE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-96,102-133,147-190"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "confirm_visible": true,
+          "control": "No"
+        }
+      },
+      "expected": {
+        "save_calls": 0,
+        "confirm_visible": false
+      }
+    },
+    {
+      "id": "C7-SAVE.save-default-custom",
+      "rules": [
+        "C7-SAVE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-96,102-133,147-190"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "game_started": true,
+          "leader_name": "Owner",
+          "localized_leader": "Augustus",
+          "time_string": "800 BC"
+        }
+      },
+      "expected": {
+        "default_name": "Owner_800 BC"
+      }
+    },
+    {
+      "id": "C7-SAVE.save-default-leader",
+      "rules": [
+        "C7-SAVE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-96,102-133,147-190"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "game_started": true,
+          "leader_name": "",
+          "localized_leader": "Augustus",
+          "time_string": "800 BC"
+        }
+      },
+      "expected": {
+        "default_name": "Augustus_800 BC"
+      }
+    },
+    {
+      "id": "C7-SAVE.save-default-pregame",
+      "rules": [
+        "C7-SAVE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-96,102-133,147-190"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "game_started": false,
+          "localized_configuration": "Game Configuration"
+        }
+      },
+      "expected": {
+        "default_name": "Game Configuration"
+      }
+    },
+    {
+      "id": "C7-SAVE.native-save-return",
+      "rules": [
+        "C7-SAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/Bindings",
+        "UI-C7-LOAD/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.SaveGame",
+          "args": [
+            "Example"
+          ]
+        }
+      },
+      "expected": {
+        "lua_results": 0,
+        "success_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.native-quick-return",
+      "rules": [
+        "C7-SAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/Bindings",
+        "UI-C7-LOAD/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.QuickSave",
+          "args": []
+        }
+      },
+      "expected": {
+        "lua_results": 0,
+        "success_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.native-load-return",
+      "rules": [
+        "C7-SAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/Bindings",
+        "UI-C7-LOAD/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.LoadSaveFile",
+          "args": [
+            "Example.Civ5Save"
+          ]
+        }
+      },
+      "expected": {
+        "lua_results": 0,
+        "reload_completion_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.save-private-root",
+      "rules": [
+        "C7-SAVE-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision74",
+        "m4-ten-turns-contract.md:Save through the in-game UI (project requirement)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "root": "PRIVATE_RUN/saves",
+          "name": "M4-H140",
+          "kind": "manual",
+          "resolved_within_root": true,
+          "lossless": true
+        }
+      },
+      "expected": {
+        "allowed": true,
+        "extension": ".c5rt"
+      }
+    },
+    {
+      "id": "C7-SAVE.save-owner-folder",
+      "rules": [
+        "C7-SAVE-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision74",
+        "m4-ten-turns-contract.md:Save through the in-game UI (project requirement)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "target": "OWNER_SAVES/Single/Example.Civ5Save",
+          "owner_permission": false
+        }
+      },
+      "expected": {
+        "allowed": false,
+        "write_calls": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.save-traversal",
+      "rules": [
+        "C7-SAVE-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision74",
+        "m4-ten-turns-contract.md:Save through the in-game UI (project requirement)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "name": "../outside",
+          "resolved_within_root": false
+        }
+      },
+      "expected": {
+        "allowed": false,
+        "write_calls": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.save-device",
+      "rules": [
+        "C7-SAVE-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision74",
+        "m4-ten-turns-contract.md:Save through the in-game UI (project requirement)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "name": "CON",
+          "source_valid": true
+        }
+      },
+      "expected": {
+        "allowed": false,
+        "write_calls": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.save-reparse-escape",
+      "rules": [
+        "C7-SAVE-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision74",
+        "m4-ten-turns-contract.md:Save through the in-game UI (project requirement)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "name": "Example",
+          "resolved_within_root": false,
+          "reparse": true
+        }
+      },
+      "expected": {
+        "allowed": false,
+        "write_calls": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.save-lossy-name",
+      "rules": [
+        "C7-SAVE-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Plan:decision74",
+        "m4-ten-turns-contract.md:Save through the in-game UI (project requirement)"
+      ],
+      "assets": [
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "name": "Example",
+          "lossless": false
+        }
+      },
+      "expected": {
+        "allowed": false,
+        "transliterate": false
+      }
+    },
+    {
+      "id": "C7-SAVE.core-save-new",
+      "rules": [
+        "C7-SAVE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:120,173-176",
+        "CL3.Core:civ5core_save"
+      ],
+      "assets": [
+        "repo/host/core/README.md",
+        "repo/host/core/civ5core64.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "healthy": true,
+          "idle": true,
+          "human": true,
+          "output_exists": false,
+          "result": 1
+        }
+      },
+      "expected": {
+        "core_success": true,
+        "layout": 2
+      }
+    },
+    {
+      "id": "C7-SAVE.core-save-existing",
+      "rules": [
+        "C7-SAVE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:120,173-176",
+        "CL3.Core:civ5core_save"
+      ],
+      "assets": [
+        "repo/host/core/README.md",
+        "repo/host/core/civ5core64.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "healthy": true,
+          "idle": true,
+          "human": true,
+          "output_exists": true
+        }
+      },
+      "expected": {
+        "core_allowed": false
+      }
+    },
+    {
+      "id": "C7-SAVE.core-save-pending",
+      "rules": [
+        "C7-SAVE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:120,173-176",
+        "CL3.Core:civ5core_save"
+      ],
+      "assets": [
+        "repo/host/core/README.md",
+        "repo/host/core/civ5core64.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "healthy": true,
+          "idle": false,
+          "phase": "diplomacy"
+        }
+      },
+      "expected": {
+        "core_allowed": false
+      }
+    },
+    {
+      "id": "C7-SAVE.overwrite-cancel-safe",
+      "rules": [
+        "C7-SAVE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Save publication (project requirement)",
+        "CL3.README:120"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing": true,
+          "confirmed": false
+        }
+      },
+      "expected": {
+        "save_calls": 0,
+        "old_preserved": true
+      }
+    },
+    {
+      "id": "C7-SAVE.overwrite-core-failure",
+      "rules": [
+        "C7-SAVE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Save publication (project requirement)",
+        "CL3.README:120"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing": true,
+          "confirmed": true,
+          "new_sibling_result": 0
+        }
+      },
+      "expected": {
+        "replace": false,
+        "old_preserved": true,
+        "show_error": true
+      }
+    },
+    {
+      "id": "C7-SAVE.overwrite-success-safe",
+      "rules": [
+        "C7-SAVE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Save publication (project requirement)",
+        "CL3.README:120"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing": true,
+          "confirmed": true,
+          "new_sibling_result": 1,
+          "verified": true
+        }
+      },
+      "expected": {
+        "replace_after_verify": true,
+        "old_unlinked_before_save": false,
+        "metadata_hash_matches": true
+      }
+    },
+    {
+      "id": "C7-SAVE.list-normal-and-quick",
+      "rules": [
+        "C7-SAVE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/FileList",
+        "Base.Load:545-563",
+        "CP.Save:581-601"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "gameType": "SP",
+          "auto": false,
+          "includeMods": false
+        }
+      },
+      "expected": {
+        "classes": [
+          "normal",
+          "quick"
+        ],
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.list-modded-and-normal",
+      "rules": [
+        "C7-SAVE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/FileList",
+        "Base.Load:545-563",
+        "CP.Save:581-601"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "gameType": "SP",
+          "auto": false,
+          "includeMods": true
+        }
+      },
+      "expected": {
+        "classes": [
+          "normal",
+          "quick",
+          "modded-normal",
+          "modded-quick"
+        ],
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.list-autos",
+      "rules": [
+        "C7-SAVE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/FileList",
+        "Base.Load:545-563",
+        "CP.Save:581-601"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "gameType": "SP",
+          "auto": true,
+          "includeMods": true
+        }
+      },
+      "expected": {
+        "classes": [
+          "auto",
+          "modded-auto"
+        ],
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.filetime-low-order",
+      "rules": [
+        "C7-SAVE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-FILETIME/RawAndCompare",
+        "Base.Load:553-563,625-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "a": [
+            10,
+            2
+          ],
+          "b": [
+            10,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "compare": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.filetime-high-order",
+      "rules": [
+        "C7-SAVE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-FILETIME/RawAndCompare",
+        "Base.Load:553-563,625-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "a": [
+            11,
+            0
+          ],
+          "b": [
+            10,
+            4294967295
+          ]
+        }
+      },
+      "expected": {
+        "compare": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.filetime-equal",
+      "rules": [
+        "C7-SAVE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-FILETIME/RawAndCompare",
+        "Base.Load:553-563,625-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "a": [
+            10,
+            2
+          ],
+          "b": [
+            10,
+            2
+          ]
+        }
+      },
+      "expected": {
+        "compare": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.filetime-earlier",
+      "rules": [
+        "C7-SAVE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-FILETIME/RawAndCompare",
+        "Base.Load:553-563,625-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "a": [
+            0,
+            4294967295
+          ],
+          "b": [
+            1,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "compare": -1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.filetime-read-fails",
+      "rules": [
+        "C7-SAVE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-FILETIME/RawAndCompare",
+        "Base.Load:553-563,625-646"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "GetSavedGameModificationTimeRaw",
+          "native_read_success": false
+        }
+      },
+      "expected": {
+        "lua_results": 0,
+        "zero_timestamp_invented": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.auto-post-request",
+      "rules": [
+        "C7-SAVE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4.Engine:38-45",
+        "CL3.README:394-398"
+      ],
+      "assets": [
+        "repo/host/core/lua_bridge_engine.h",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "client_ui_enabled": true,
+          "initial": false,
+          "postTurn": true
+        }
+      },
+      "expected": {
+        "callback": "engine.AutoSave",
+        "payload": {
+          "initial": false,
+          "postTurn": true
+        },
+        "adapter_file_writes": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-initial-request",
+      "rules": [
+        "C7-SAVE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4.Engine:38-45",
+        "CL3.README:394-398"
+      ],
+      "assets": [
+        "repo/host/core/lua_bridge_engine.h",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "client_ui_enabled": true,
+          "initial": true,
+          "postTurn": false
+        }
+      },
+      "expected": {
+        "callback": "engine.AutoSave",
+        "payload": {
+          "initial": true,
+          "postTurn": false
+        },
+        "adapter_file_writes": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-bridge-disabled",
+      "rules": [
+        "C7-SAVE-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4.Engine:38-45",
+        "CL3.README:394-398"
+      ],
+      "assets": [
+        "repo/host/core/lua_bridge_engine.h",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "client_ui_enabled": false,
+          "initial": false,
+          "postTurn": true
+        }
+      },
+      "expected": {
+        "cl4_override_emits": false,
+        "adapter_file_writes": 0
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-round-one",
+      "rules": [
+        "C7-SAVE-10"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20",
+        "m4-ten-turns-contract.md:private checkpoint policy"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 1,
+          "healthy_human": true
+        }
+      },
+      "expected": {
+        "private_auto_due": false
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-round-two",
+      "rules": [
+        "C7-SAVE-10"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20",
+        "m4-ten-turns-contract.md:private checkpoint policy"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 2,
+          "healthy_human": true
+        }
+      },
+      "expected": {
+        "private_auto_due": true,
+        "target_turn": 132
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-round-ten",
+      "rules": [
+        "C7-SAVE-10"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20",
+        "m4-ten-turns-contract.md:private checkpoint policy"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 10,
+          "healthy_human": true
+        }
+      },
+      "expected": {
+        "private_auto_due": true,
+        "target_turn": 140
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-not-human",
+      "rules": [
+        "C7-SAVE-10"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20",
+        "m4-ten-turns-contract.md:private checkpoint policy"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 2,
+          "healthy_human": false
+        }
+      },
+      "expected": {
+        "private_auto_write": false
+      }
+    },
+    {
+      "id": "C7-SAVE.auto-failed-no-prune",
+      "rules": [
+        "C7-SAVE-10"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20",
+        "m4-ten-turns-contract.md:private checkpoint policy"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/civ5-plan.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing_private_autos": 20,
+          "publication_success": false
+        }
+      },
+      "expected": {
+        "prune_entries": 0,
+        "existing_preserved": 20
+      }
+    },
+    {
+      "id": "C7-SAVE.original-normal-dirs",
+      "rules": [
+        "C7-SAVE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/DirectoryClasses",
+        "UI-C7-SAVE/FileList",
+        "UI-C7-SAVE/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "gameType": "SP",
+          "auto": false,
+          "includeMods": false
+        }
+      },
+      "expected": {
+        "relative_directories": [
+          "Saves/single",
+          "Saves/single/quick"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.original-modded-dirs",
+      "rules": [
+        "C7-SAVE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/DirectoryClasses",
+        "UI-C7-SAVE/FileList",
+        "UI-C7-SAVE/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "gameType": "SP",
+          "auto": false,
+          "includeMods": true
+        }
+      },
+      "expected": {
+        "relative_directories": [
+          "Saves/single",
+          "Saves/single/quick",
+          "ModdedSaves/single",
+          "ModdedSaves/single/quick"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.original-auto-dirs",
+      "rules": [
+        "C7-SAVE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/DirectoryClasses",
+        "UI-C7-SAVE/FileList",
+        "UI-C7-SAVE/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "gameType": "SP",
+          "auto": true,
+          "includeMods": true
+        }
+      },
+      "expected": {
+        "relative_directories": [
+          "Saves/single/auto",
+          "Saves/single/auto/prev",
+          "ModdedSaves/single/auto",
+          "ModdedSaves/single/auto/prev"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVE.original-save-extension",
+      "rules": [
+        "C7-SAVE-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-SAVE/DirectoryClasses",
+        "UI-C7-SAVE/FileList",
+        "UI-C7-SAVE/Bindings"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "provider": "original UI.SaveGame",
+          "name": "Example"
+        }
+      },
+      "expected": {
+        "filename": "Example.Civ5Save",
+        "runtime_v2": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 python client/tools/contract_vectors.py --self-test
 python client/tools/contract_vectors.py
+python client/tools/contract_vectors.py --suite m4 --self-test
 """
 import argparse
 import copy
@@ -118,6 +119,13 @@ def validate_document(doc, known_rules, known_assets):
         serialized = json.dumps(vector, ensure_ascii=False)
         require(not re.search(r"host[/\\]+work[/\\]+analysis|(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}", serialized),
                 ident + ": private analysis reference/address")
+    if family.startswith("C7-"):
+        # C7a requires coverage per resolved rule group, not only per family.
+        for rule, provenance in known_rules.items():
+            if rule.startswith(family + "-") and provenance != "UNKNOWN":
+                covered = [v for v in vectors if rule in v["rules"]]
+                require(len(covered) >= 3, rule + ": fewer than three group vectors")
+                require(all(v["provenance"] == provenance for v in covered), rule + ": provenance mismatch")
     return len(vectors)
 
 
@@ -184,6 +192,32 @@ def self_test():
         extra_rejections += 1
     else:
         raise AssertionError("passing vector references UNKNOWN rule")
+    if documents[0]["family"].startswith("C7-"):
+        group = documents[0]["family"] + "-02"
+        group_rules = dict(rules, **{group: "BINARY"})
+        for count in (0, 1, 2):
+            bad = copy.deepcopy(documents[0])
+            for vector in bad["vectors"][:count]:
+                vector["rules"].append(group)
+            try:
+                validate_document(bad, group_rules, {asset})
+            except ValueError:
+                extra_rejections += 1
+            else:
+                raise AssertionError("C7 resolved group lacks three vectors")
+        good = copy.deepcopy(documents[0])
+        for vector in good["vectors"][:3]:
+            vector["rules"].append(group)
+        validate_document(good, group_rules, {asset})
+        bad = copy.deepcopy(good)
+        bad["vectors"][0].update(provenance="DATA")
+        bad["vectors"][0].pop("confidence")
+        try:
+            validate_document(bad, group_rules, {asset})
+        except ValueError:
+            extra_rejections += 1
+        else:
+            raise AssertionError("C7 vector provenance differs from its rule")
     rows = "\n".join(f"| {f}-01 | BINARY | UI-AREA | behavior |" for f in sorted(FAMILIES))
     assert dict(re.findall(RULE_ROW, rows, re.M)) == rules
     assert not re.findall(RULE_ROW, "| C2-GAME-menu-extra-01 | BINARY |", re.M)
@@ -192,7 +226,14 @@ def self_test():
     public["changelog"] = ["C2e: add independently sourced public reference vectors."]
     public["vectors"][0].update(provenance="CORPUS-public", evidence=["https://example.org/spec section 1"])
     public["vectors"][0].pop("confidence")
-    validate_document(public, rules, {asset})
+    public_rules = rules
+    if public["family"].startswith("C7-"):
+        # C7 groups use one evidence class consistently in all their vectors.
+        public_rules = dict(rules, **{public["family"] + "-01": "CORPUS-public"})
+        for vector in public["vectors"]:
+            vector.update(provenance="CORPUS-public")
+            vector.pop("confidence", None)
+    validate_document(public, public_rules, {asset})
     assert re.findall(RULE_ROW, "| C2-TEXTURE-13 | CORPUS-public |", re.M) == [("C2-TEXTURE-13", "CORPUS-public")]
     print(f"PASS: {len(documents)} synthetic family sets; {len(mutations) + 1 + extra_rejections} rejection cases; rule-name parsing. Schema only.")
 
@@ -201,7 +242,7 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -218,17 +259,21 @@ def main():
         FAMILIES |= c6e_families
         COMPUTATION |= c6e_families
         RULE_ROW = RULE_ROW.replace("C[245]-", "C[2456]-")
+    elif args.suite == "m4":
+        FAMILIES = {"C7-" + x for x in ("CHOICE", "POPUP", "DIPLO", "TURN", "NOTIFY", "UNIT", "SAVE", "RELOAD", "TIMER")}
+        COMPUTATION = {"C7-" + x for x in ("POPUP", "TURN", "NOTIFY", "SAVE", "TIMER")}
+        RULE_ROW = RULE_ROW.replace("C[245]-", "C[2457]-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]"}[args.suite]
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json"}[args.suite]
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
     if args.suite == "sv":

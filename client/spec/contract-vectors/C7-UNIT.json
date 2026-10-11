@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "family": "C7-UNIT",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-UNIT.cycle-left",
+      "rules": [
+        "C7-UNIT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:1544-1553",
+        "Settings:AutoUnitCycle,QuickSelectionAdvance"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+        "profile/UserSettings.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "control": "CycleLeft"
+        }
+      },
+      "expected": {
+        "call": "Game.CycleUnits",
+        "args": [
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "C7-UNIT.cycle-right",
+      "rules": [
+        "C7-UNIT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:1544-1553",
+        "Settings:AutoUnitCycle,QuickSelectionAdvance"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+        "profile/UserSettings.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "control": "CycleRight"
+        }
+      },
+      "expected": {
+        "call": "Game.CycleUnits",
+        "args": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "C7-UNIT.cycle-option-off",
+      "rules": [
+        "C7-UNIT-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:1544-1553",
+        "Settings:AutoUnitCycle,QuickSelectionAdvance"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+        "profile/UserSettings.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "AutoUnitCycle": 0,
+          "action_completed": true
+        }
+      },
+      "expected": {
+        "force_auto_cycle": false
+      }
+    },
+    {
+      "id": "C7-UNIT.worker-automation-disabled",
+      "rules": [
+        "C7-UNIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Unit:5788-5840"
+      ],
+      "assets": [
+        "vp/CvUnit.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "kind": "BUILD",
+          "ai": "WORKER",
+          "test_visibility": false,
+          "worker_automation_disabled": true
+        }
+      },
+      "expected": {
+        "can_automate": false
+      }
+    },
+    {
+      "id": "C7-UNIT.explore-air",
+      "rules": [
+        "C7-UNIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Unit:5788-5840"
+      ],
+      "assets": [
+        "vp/CvUnit.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "kind": "EXPLORE",
+          "domain": "AIR",
+          "base_combat": 10
+        }
+      },
+      "expected": {
+        "can_automate": false
+      }
+    },
+    {
+      "id": "C7-UNIT.explore-no-plots",
+      "rules": [
+        "C7-UNIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Unit:5788-5840"
+      ],
+      "assets": [
+        "vp/CvUnit.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "kind": "EXPLORE",
+          "domain": "LAND",
+          "base_combat": 8,
+          "test_visibility": false,
+          "exploration_plots": 0
+        }
+      },
+      "expected": {
+        "can_automate": false
+      }
+    },
+    {
+      "id": "C7-UNIT.automation-icon-only",
+      "rules": [
+        "C7-UNIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:463-474,709-720,973-1003"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "refresh automated worker badge"
+        }
+      },
+      "expected": {
+        "gameplay_mutations": 0
+      }
+    },
+    {
+      "id": "C7-UNIT.automation-action-click",
+      "rules": [
+        "C7-UNIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:463-474,709-720,973-1003"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "click action",
+          "action_id": 44,
+          "subtype": "AUTOMATE"
+        }
+      },
+      "expected": {
+        "source_call": "Game.HandleAction",
+        "args": [
+          44
+        ],
+        "audited_translation_required": true
+      }
+    },
+    {
+      "id": "C7-UNIT.automation-metadata-missing",
+      "rules": [
+        "C7-UNIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Unit:463-474,709-720,973-1003"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "translate action",
+          "subtype": "AUTOMATE",
+          "metadata_available": false
+        }
+      },
+      "expected": {
+        "invent_command": false,
+        "qualification_blocked": true
+      }
+    },
+    {
+      "id": "C7-UNIT.fortify-not-skip",
+      "rules": [
+        "C7-UNIT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README:unit command additions",
+        "R12.Commands:181-195",
+        "CL3.Save:selection history and native state"
+      ],
+      "assets": [
+        "R12/host/core/README.md",
+        "R12/host/core/commands.h",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "requested": "fortify",
+          "offered": [
+            "skip"
+          ]
+        }
+      },
+      "expected": {
+        "submit": false,
+        "substitute_skip": false
+      }
+    },
+    {
+      "id": "C7-UNIT.sleep-no-repeat",
+      "rules": [
+        "C7-UNIT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README:unit command additions",
+        "R12.Commands:181-195",
+        "CL3.Save:selection history and native state"
+      ],
+      "assets": [
+        "R12/host/core/README.md",
+        "R12/host/core/commands.h",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "activity": "SLEEP",
+          "needs_order": false,
+          "new_human_turn": true
+        }
+      },
+      "expected": {
+        "resend_sleep": false
+      }
+    },
+    {
+      "id": "C7-UNIT.wake-distinct",
+      "rules": [
+        "C7-UNIT-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README:unit command additions",
+        "R12.Commands:181-195",
+        "CL3.Save:selection history and native state"
+      ],
+      "assets": [
+        "R12/host/core/README.md",
+        "R12/host/core/commands.h",
+        "repo/host/save_format.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "activity": "SLEEP",
+          "requested": "wake",
+          "offered": [
+            "wake"
+          ]
+        }
+      },
+      "expected": {
+        "type": "wake",
+        "requery_after": true
+      }
+    }
+  ]
+}

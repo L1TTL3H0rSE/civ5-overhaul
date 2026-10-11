@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "family": "C7-DIPLO",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-DIPLO.leader-intro-payload",
+      "rules": [
+        "C7-DIPLO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-DIPLO/AILeaderMessage",
+        "EUI.Root:52-68"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_payload": [
+            2,
+            0,
+            "Greetings",
+            1,
+            -1
+          ]
+        }
+      },
+      "expected": {
+        "lua_args": [
+          2,
+          0,
+          "Greetings",
+          1,
+          -1
+        ],
+        "arity": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-DIPLO.leader-warning-payload",
+      "rules": [
+        "C7-DIPLO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-DIPLO/AILeaderMessage",
+        "EUI.Root:52-68"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_payload": [
+            6,
+            13,
+            "",
+            -1,
+            0
+          ]
+        }
+      },
+      "expected": {
+        "lua_args": [
+          6,
+          13,
+          "",
+          -1,
+          0
+        ],
+        "arity": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-DIPLO.leader-trade-payload",
+      "rules": [
+        "C7-DIPLO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-DIPLO/AILeaderMessage",
+        "EUI.Root:52-68"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_payload": [
+            3,
+            41,
+            "An offer",
+            2,
+            9
+          ]
+        }
+      },
+      "expected": {
+        "lua_args": [
+          3,
+          41,
+          "An offer",
+          2,
+          9
+        ],
+        "arity": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-DIPLO.leader-root-true",
+      "rules": [
+        "C7-DIPLO-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-DIPLO/RootLeave",
+        "EUI.Root:358-378"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lua_argument": true,
+          "request_leave": true
+        }
+      },
+      "expected": {
+        "root_up": true,
+        "leave_advance": false,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-DIPLO.leader-root-zero-truthy",
+      "rules": [
+        "C7-DIPLO-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-DIPLO/RootLeave",
+        "EUI.Root:358-378"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lua_argument": 0,
+          "request_leave": true
+        }
+      },
+      "expected": {
+        "root_up": true,
+        "leave_advance": false,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-DIPLO.leader-root-false",
+      "rules": [
+        "C7-DIPLO-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7-DIPLO/RootLeave",
+        "EUI.Root:358-378"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "lua_argument": false,
+          "request_leave": true
+        }
+      },
+      "expected": {
+        "root_up": false,
+        "leave_advance_requested": true,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-DIPLO.leader-backup-image",
+      "rules": [
+        "C7-DIPLO-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:121-156",
+        "EUI.DiploTrade:1-80",
+        "EUI.Trade:825-849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "player": 22,
+          "backup_texture_found": true
+        }
+      },
+      "expected": {
+        "backup_branch": true,
+        "classification": "2D-complete"
+      }
+    },
+    {
+      "id": "C7-DIPLO.trade-offer-labels",
+      "rules": [
+        "C7-DIPLO-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:121-156",
+        "EUI.DiploTrade:1-80",
+        "EUI.Trade:825-849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": "TRADE_AI_MAKES_OFFER"
+        }
+      },
+      "expected": {
+        "primary": "ACCEPT",
+        "secondary": "REFUSE"
+      }
+    },
+    {
+      "id": "C7-DIPLO.trade-negotiation-labels",
+      "rules": [
+        "C7-DIPLO-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:121-156",
+        "EUI.DiploTrade:1-80",
+        "EUI.Trade:825-849"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": "HUMAN_NEGOTIATION"
+        }
+      },
+      "expected": {
+        "primary": "PROPOSE",
+        "secondary": "CANCEL"
+      }
+    },
+    {
+      "id": "C7-DIPLO.generous-refusal-followup",
+      "rules": [
+        "C7-DIPLO-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README:136-176",
+        "R12.Contract:44-85",
+        "R12.Commands:89-125",
+        "EUI.Trade:517-608"
+      ],
+      "assets": [
+        "R12/host/core/README.md",
+        "R12/host/core/commands.h",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": 41,
+          "button": 0,
+          "result_state": 13
+        }
+      },
+      "expected": {
+        "answer": "Refuse",
+        "finished_diplomacy": false,
+        "next_required_state": 13
+      }
+    },
+    {
+      "id": "C7-DIPLO.warning-not-back",
+      "rules": [
+        "C7-DIPLO-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README:136-176",
+        "R12.Contract:44-85",
+        "R12.Commands:89-125",
+        "EUI.Trade:517-608"
+      ],
+      "assets": [
+        "R12/host/core/README.md",
+        "R12/host/core/commands.h",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": 13,
+          "offered_buttons": [
+            1,
+            2
+          ],
+          "requested": 0
+        }
+      },
+      "expected": {
+        "submit": false,
+        "reason": "unoffered Back"
+      }
+    },
+    {
+      "id": "C7-DIPLO.deal-ai-refusal",
+      "rules": [
+        "C7-DIPLO-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.README:136-176",
+        "R12.Contract:44-85",
+        "R12.Commands:89-125",
+        "EUI.Trade:517-608"
+      ],
+      "assets": [
+        "R12/host/core/README.md",
+        "R12/host/core/commands.h",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "status": "ok",
+          "native_result": {
+            "status": "ai_refused"
+          }
+        }
+      },
+      "expected": {
+        "command_accepted": true,
+        "deal_agreed": false
+      }
+    },
+    {
+      "id": "C7-DIPLO.deal-amount-input",
+      "rules": [
+        "C7-DIPLO-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.Commands:104-125",
+        "R12.Actions:deal command handlers"
+      ],
+      "assets": [
+        "R12/host/core/commands.h",
+        "R12/host/actions.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": 4,
+          "type": "deal_gold",
+          "amount": 25,
+          "giver": 0,
+          "metadata_min": 1,
+          "metadata_max": 2147483647
+        }
+      },
+      "expected": {
+        "candidate_input_allowed": true,
+        "native_validation_required": true,
+        "symbol": "0",
+        "y": 25
+      }
+    },
+    {
+      "id": "C7-DIPLO.deal-zero-amount",
+      "rules": [
+        "C7-DIPLO-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.Commands:104-125",
+        "R12.Actions:deal command handlers"
+      ],
+      "assets": [
+        "R12/host/core/commands.h",
+        "R12/host/actions.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": 4,
+          "type": "deal_gpt",
+          "amount": 0
+        }
+      },
+      "expected": {
+        "candidate_input_allowed": false
+      }
+    },
+    {
+      "id": "C7-DIPLO.generous-edit-block",
+      "rules": [
+        "C7-DIPLO-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "R12.Commands:104-125",
+        "R12.Actions:deal command handlers"
+      ],
+      "assets": [
+        "R12/host/core/commands.h",
+        "R12/host/actions.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "state": 41,
+          "type": "deal_gold",
+          "amount": 1
+        }
+      },
+      "expected": {
+        "candidate_input_allowed": false
+      }
+    },
+    {
+      "id": "C7-DIPLO.pending-save",
+      "rules": [
+        "C7-DIPLO-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:158-176,297-301",
+        "R12.README:pending diplomacy"
+      ],
+      "assets": [
+        "repo/host/core/README.md",
+        "R12/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "phase": "pending_diplomacy",
+          "operation": "civ5core_save"
+        }
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "id": "C7-DIPLO.pending-legal",
+      "rules": [
+        "C7-DIPLO-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:158-176,297-301",
+        "R12.README:pending diplomacy"
+      ],
+      "assets": [
+        "repo/host/core/README.md",
+        "R12/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "phase": "pending_diplomacy",
+          "operation": "civ5core_legal_commands"
+        }
+      },
+      "expected": {
+        "allowed": true,
+        "copy_borrowed_reply": true
+      }
+    },
+    {
+      "id": "C7-DIPLO.pending-deadline",
+      "rules": [
+        "C7-DIPLO-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL3.README:158-176,297-301",
+        "R12.README:pending diplomacy"
+      ],
+      "assets": [
+        "repo/host/core/README.md",
+        "R12/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "timeout_ms": 90000,
+          "callback_elapsed_ms": 91000,
+          "progress_status": "completed"
+        }
+      },
+      "expected": {
+        "turn_pass": false,
+        "final_reply_required": true
+      }
+    }
+  ]
+}

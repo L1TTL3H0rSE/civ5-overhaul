@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "family": "C7-NOTIFY",
+  "profile": "M4/P2: 3834x2120 physical, scale 2, en_US; synthetic isolated stimuli, not observed owner-game state",
+  "vectors": [
+    {
+      "id": "C7-NOTIFY.notify-extra-turn",
+      "rules": [
+        "C7-NOTIFY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:199-223"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "dismissed": false,
+          "end_turn_expired": true,
+          "wait_extra": true
+        }
+      },
+      "expected": {
+        "dismiss": false,
+        "wait_extra": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notify-normal-expire",
+      "rules": [
+        "C7-NOTIFY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:199-223"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "dismissed": false,
+          "end_turn_expired": true,
+          "wait_extra": false
+        }
+      },
+      "expected": {
+        "dismiss": true,
+        "user_invoked": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notify-persistent",
+      "rules": [
+        "C7-NOTIFY-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:199-223"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "dismissed": false,
+          "end_turn_expired": false,
+          "wait_extra": false
+        }
+      },
+      "expected": {
+        "dismiss": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.policy-not-end-expired",
+      "rules": [
+        "C7-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:2005-2029,2085-2090"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "POLICY"
+        }
+      },
+      "expected": {
+        "end_turn_expired": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.border-option-on",
+      "rules": [
+        "C7-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:2005-2029,2085-2090"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "CITY_TILE",
+          "MOD_UI_CITY_EXPANSION": true
+        }
+      },
+      "expected": {
+        "end_turn_expired": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.border-option-off",
+      "rules": [
+        "C7-NOTIFY-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:2005-2029,2085-2090"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "CITY_TILE",
+          "MOD_UI_CITY_EXPANSION": false
+        }
+      },
+      "expected": {
+        "end_turn_expired": true
+      }
+    },
+    {
+      "id": "C7-NOTIFY.rebroadcast-deferred",
+      "rules": [
+        "C7-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:152-197",
+        "CL3.README:367-373"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "ui_rebroadcast_notifications"
+        }
+      },
+      "expected": {
+        "immediate_added_events": 0,
+        "native_update_required": true
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notify-expired-before-broadcast",
+      "rules": [
+        "C7-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:152-197",
+        "CL3.README:367-373"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "expired": true,
+          "needs_broadcast": true,
+          "for_active": true
+        }
+      },
+      "expected": {
+        "action": "Dismiss",
+        "broadcast": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notify-singleplayer-ai-interval",
+      "rules": [
+        "C7-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:152-197",
+        "CL3.README:367-373"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "expired": false,
+          "needs_broadcast": true,
+          "for_active": true,
+          "hotseat": false,
+          "turn_active": false
+        }
+      },
+      "expected": {
+        "broadcast": true,
+        "needs_broadcast": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notify-hotseat-inactive",
+      "rules": [
+        "C7-NOTIFY-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Notifications:152-197",
+        "CL3.README:367-373"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "expired": false,
+          "needs_broadcast": true,
+          "for_active": true,
+          "hotseat": true,
+          "turn_active": false
+        }
+      },
+      "expected": {
+        "broadcast": false,
+        "needs_broadcast": true
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notification-active-player-reset",
+      "rules": [
+        "C7-NOTIFY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notify:1666-1678,1846-1848,1881-1882"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "GameplaySetActivePlayer",
+          "active_ids": [
+            7,
+            18
+          ]
+        }
+      },
+      "expected": {
+        "remove_ui_ids": [
+          7,
+          18
+        ],
+        "rebroadcast": true
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notification-next-turn",
+      "rules": [
+        "C7-NOTIFY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notify:1666-1678,1846-1848,1881-1882"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "ActivePlayerTurnStart",
+          "active_ids": [
+            7,
+            18
+          ]
+        }
+      },
+      "expected": {
+        "blanket_id_clear": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notification-initialization",
+      "rules": [
+        "C7-NOTIFY-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notify:1666-1678,1846-1848,1881-1882"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "initial OnSetActivePlayer",
+          "active_ids": []
+        }
+      },
+      "expected": {
+        "rebroadcast": true
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notification-id-reuse",
+      "rules": [
+        "C7-NOTIFY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Reload restoration (project requirement)",
+        "CL3.README:349-378"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old_generation": "A",
+          "old_id": 7,
+          "new_generation": "B",
+          "new_id": 7
+        }
+      },
+      "expected": {
+        "drop_as_duplicate": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notification-old-listener",
+      "rules": [
+        "C7-NOTIFY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Reload restoration (project requirement)",
+        "CL3.README:349-378"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "listener_generation": "A",
+          "callback_generation": "B"
+        }
+      },
+      "expected": {
+        "deliver_to_old_listener": false
+      }
+    },
+    {
+      "id": "C7-NOTIFY.notification-load-order",
+      "rules": [
+        "C7-NOTIFY-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "m4-ten-turns-contract.md:Reload restoration (project requirement)",
+        "CL3.README:349-378"
+      ],
+      "assets": [
+        "repo/civ5-plan.md",
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "reload"
+        }
+      },
+      "expected": {
+        "order": [
+          "new consumers installed",
+          "load callbacks drained",
+          "native rebroadcast requested",
+          "native update scheduled"
+        ],
+        "replay_old_popups": false
+      }
+    }
+  ]
+}
