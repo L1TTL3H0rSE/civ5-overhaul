@@ -141,6 +141,13 @@ CIV5CORE_API const char* civ5core_end_turn_interactive(civ5core_handle handle, u
  * decision. Runtime clocks are separate and are not persistence equality fields. */
 CIV5CORE_API const char* civ5core_ui_state(civ5core_handle handle);
 CIV5CORE_API const char* civ5core_turn_timer(civ5core_handle handle);
+/* CL6 opt-in loaded-session PreGame reads. Install on the attached idle root.
+ * Existing PreGame table identity/unrelated fields are retained. Option misses
+ * return zero Lua results; missing base interfaces are errors. JSON is copied
+ * native state in slot/provider order, not a reconstructed client lobby.
+ */
+CIV5CORE_API int civ5core_lua_install_pregame(civ5core_handle handle, lua_State* root);
+CIV5CORE_API const char* civ5core_pregame(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

@@ -1,0 +1,3826 @@
+{
+  "task": "CL-C4G-PREGAME",
+  "status": "PASS",
+  "abi": [
+    "civ5core_lua_install_pregame",
+    "civ5core_pregame"
+  ],
+  "t128": {
+    "native": {
+      "available": true,
+      "extension_available": true,
+      "pitboss_turn_time": 0,
+      "active_player": 0,
+      "game_turn": 128,
+      "map_seed": 386486090,
+      "sync_seed": 386486090,
+      "map_script": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+      "game_type": 0,
+      "multiplayer": false,
+      "hotseat": false,
+      "internet": false,
+      "game_started": true,
+      "turn_timer": 1,
+      "end_turn_timer_length": 0,
+      "game_options": [
+        {
+          "index": 0,
+          "name": "GAMEOPTION_QUICK_COMBAT",
+          "value": 1
+        },
+        {
+          "index": 1,
+          "name": "GAMEOPTION_QUICK_MOVEMENT",
+          "value": 1
+        },
+        {
+          "index": 2,
+          "name": "GAMEOPTION_NO_CITY_RAZING",
+          "value": 1
+        },
+        {
+          "index": 3,
+          "name": "GAMEOPTION_RAGING_BARBARIANS",
+          "value": 0
+        },
+        {
+          "index": 4,
+          "name": "GAMEOPTION_NO_GOODY_HUTS",
+          "value": 1
+        },
+        {
+          "index": 5,
+          "name": "GAMEOPTION_BAD_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 6,
+          "name": "GAMEOPTION_CIV_SPECIFIC_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 7,
+          "name": "GAMEOPTION_GOOD_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 8,
+          "name": "GAMEOPTION_NEUTRAL_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 9,
+          "name": "GAMEOPTION_TRADE_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 10,
+          "name": "GAMEOPTION_SIMULTANEOUS_TURNS",
+          "value": 0
+        },
+        {
+          "index": 11,
+          "name": "GAMEOPTION_DYNAMIC_TURNS",
+          "value": 0
+        },
+        {
+          "index": 12,
+          "name": "GAMEOPTION_PITBOSS",
+          "value": 0
+        },
+        {
+          "index": 13,
+          "name": "GAMEOPTION_DISABLE_AI_VICTORY_COMPETITION",
+          "value": 0
+        },
+        {
+          "index": 14,
+          "name": "GAMEOPTION_DISABLE_AI_ENDGAME_AGGRESSION",
+          "value": 0
+        },
+        {
+          "index": 15,
+          "name": "GAMEOPTION_NO_LEAGUES",
+          "value": 0
+        },
+        {
+          "index": 16,
+          "name": "GAMEOPTION_RANDOMIZED_VICTORIES",
+          "value": 0
+        },
+        {
+          "index": 17,
+          "name": "GAMEOPTION_DISABLE_RESEARCH_AGREEMENTS",
+          "value": 0
+        },
+        {
+          "index": 18,
+          "name": "GAMEOPTION_RANDOMIZE_CITY_NAMES",
+          "value": 0
+        },
+        {
+          "index": 19,
+          "name": "GAMEOPTION_NO_ESPIONAGE",
+          "value": 0
+        },
+        {
+          "index": 20,
+          "name": "GAMEOPTION_ENABLE_VASSALAGE",
+          "value": 1
+        },
+        {
+          "index": 21,
+          "name": "GAMEOPTION_KEEP_UNMET_PLAYERS_UNKNOWN",
+          "value": 0
+        },
+        {
+          "index": 22,
+          "name": "GAMEOPTION_CHILL_BARBARIANS",
+          "value": 0
+        },
+        {
+          "index": 23,
+          "name": "GAMEOPTION_NO_VOLUNTARY_VASSALAGE",
+          "value": 0
+        },
+        {
+          "index": 24,
+          "name": "GAMEOPTION_ENABLE_TECH_TRADING",
+          "value": 0
+        },
+        {
+          "index": 25,
+          "name": "GAMEOPTION_PASSIVE_ESPIONAGE",
+          "value": 0
+        },
+        {
+          "index": 26,
+          "name": "GAMEOPTION_BARB_GG_GA_POINTS",
+          "value": 0
+        },
+        {
+          "index": 27,
+          "name": "GAMEOPTION_TRANSPARENT_DIPLOMACY",
+          "value": 0
+        },
+        {
+          "index": 28,
+          "name": "GAMEOPTION_NO_TECH_BROKERING",
+          "value": 1
+        },
+        {
+          "index": 29,
+          "name": "GAMEOPTION_NO_BARBARIANS",
+          "value": 0
+        },
+        {
+          "index": 30,
+          "name": "GAMEOPTION_ALWAYS_WAR",
+          "value": 0
+        },
+        {
+          "index": 31,
+          "name": "GAMEOPTION_ALWAYS_PEACE",
+          "value": 0
+        },
+        {
+          "index": 32,
+          "name": "GAMEOPTION_ONE_CITY_CHALLENGE",
+          "value": 0
+        },
+        {
+          "index": 33,
+          "name": "GAMEOPTION_NO_CHANGING_WAR_PEACE",
+          "value": 0
+        },
+        {
+          "index": 34,
+          "name": "GAMEOPTION_NEW_RANDOM_SEED",
+          "value": 0
+        },
+        {
+          "index": 35,
+          "name": "GAMEOPTION_LOCK_MODS",
+          "value": 0
+        },
+        {
+          "index": 36,
+          "name": "GAMEOPTION_COMPLETE_KILLS",
+          "value": 0
+        },
+        {
+          "index": 37,
+          "name": "GAMEOPTION_RANDOM_PERSONALITIES",
+          "value": 0
+        },
+        {
+          "index": 38,
+          "name": "GAMEOPTION_POLICY_SAVING",
+          "value": 0
+        },
+        {
+          "index": 39,
+          "name": "GAMEOPTION_PROMOTION_SAVING",
+          "value": 0
+        },
+        {
+          "index": 40,
+          "name": "GAMEOPTION_END_TURN_TIMER_ENABLED",
+          "value": 0
+        },
+        {
+          "index": 41,
+          "name": "GAMEOPTION_DISABLE_START_BIAS",
+          "value": 0
+        },
+        {
+          "index": 42,
+          "name": "GAMEOPTION_NO_SCIENCE",
+          "value": 0
+        },
+        {
+          "index": 43,
+          "name": "GAMEOPTION_NO_POLICIES",
+          "value": 0
+        },
+        {
+          "index": 44,
+          "name": "GAMEOPTION_NO_HAPPINESS",
+          "value": 0
+        },
+        {
+          "index": 45,
+          "name": "GAMEOPTION_NO_TUTORIAL",
+          "value": 0
+        },
+        {
+          "index": 46,
+          "name": "GAMEOPTION_NO_RELIGION",
+          "value": 0
+        },
+        {
+          "index": 47,
+          "name": "GAMEOPTION_NO_CULTURE_OVERVIEW_UI",
+          "value": 0
+        },
+        {
+          "index": 48,
+          "name": "GAMEOPTION_CULTURE_JFD_ABORIGINAL",
+          "value": 1
+        },
+        {
+          "index": 49,
+          "name": "GAMEOPTION_CULTURE_JFD_ANDEAN",
+          "value": 1
+        },
+        {
+          "index": 50,
+          "name": "GAMEOPTION_CULTURE_JFD_BANTU",
+          "value": 1
+        },
+        {
+          "index": 51,
+          "name": "GAMEOPTION_CULTURE_JFD_BHARATA",
+          "value": 1
+        },
+        {
+          "index": 52,
+          "name": "GAMEOPTION_CULTURE_JFD_CENTRAL",
+          "value": 1
+        },
+        {
+          "index": 53,
+          "name": "GAMEOPTION_CULTURE_JFD_CLASSICAL",
+          "value": 1
+        },
+        {
+          "index": 54,
+          "name": "GAMEOPTION_CULTURE_JFD_COLONIAL",
+          "value": 1
+        },
+        {
+          "index": 55,
+          "name": "GAMEOPTION_CULTURE_JFD_EASTERN",
+          "value": 1
+        },
+        {
+          "index": 56,
+          "name": "GAMEOPTION_CULTURE_JFD_EAST_INDIES",
+          "value": 1
+        },
+        {
+          "index": 57,
+          "name": "GAMEOPTION_CULTURE_JFD_GREAT_PLAINS",
+          "value": 1
+        },
+        {
+          "index": 58,
+          "name": "GAMEOPTION_CULTURE_JFD_HIMALAYAN",
+          "value": 1
+        },
+        {
+          "index": 59,
+          "name": "GAMEOPTION_CULTURE_JFD_IRANIAN",
+          "value": 1
+        },
+        {
+          "index": 60,
+          "name": "GAMEOPTION_CULTURE_JFD_ISLAMIC",
+          "value": 1
+        },
+        {
+          "index": 61,
+          "name": "GAMEOPTION_CULTURE_JFD_KATUJE",
+          "value": 1
+        },
+        {
+          "index": 62,
+          "name": "GAMEOPTION_CULTURE_JFD_MANDALA",
+          "value": 1
+        },
+        {
+          "index": 63,
+          "name": "GAMEOPTION_CULTURE_JFD_MESOAMERICAN",
+          "value": 1
+        },
+        {
+          "index": 64,
+          "name": "GAMEOPTION_CULTURE_JFD_MESOPOTAMIC",
+          "value": 1
+        },
+        {
+          "index": 65,
+          "name": "GAMEOPTION_CULTURE_JFD_NORTHERN",
+          "value": 1
+        },
+        {
+          "index": 66,
+          "name": "GAMEOPTION_CULTURE_JFD_OCEANIC",
+          "value": 1
+        },
+        {
+          "index": 67,
+          "name": "GAMEOPTION_CULTURE_JFD_ORIENTAL",
+          "value": 1
+        },
+        {
+          "index": 68,
+          "name": "GAMEOPTION_CULTURE_JFD_PACIFIC",
+          "value": 1
+        },
+        {
+          "index": 69,
+          "name": "GAMEOPTION_CULTURE_JFD_POLAR",
+          "value": 1
+        },
+        {
+          "index": 70,
+          "name": "GAMEOPTION_CULTURE_JFD_SAHARAN",
+          "value": 1
+        },
+        {
+          "index": 71,
+          "name": "GAMEOPTION_CULTURE_JFD_SEMITIC",
+          "value": 1
+        },
+        {
+          "index": 72,
+          "name": "GAMEOPTION_CULTURE_JFD_SOUTHERN",
+          "value": 1
+        },
+        {
+          "index": 73,
+          "name": "GAMEOPTION_CULTURE_JFD_STEPPE",
+          "value": 1
+        },
+        {
+          "index": 74,
+          "name": "GAMEOPTION_CULTURE_JFD_TOTALITARIAN",
+          "value": 1
+        },
+        {
+          "index": 75,
+          "name": "GAMEOPTION_CULTURE_JFD_WEST_AFRICAN",
+          "value": 1
+        },
+        {
+          "index": 76,
+          "name": "GAMEOPTION_CULTURE_JFD_WESTERN",
+          "value": 1
+        },
+        {
+          "index": 77,
+          "name": "GAMEOPTION_CULTURE_JFD_WOODLANDS",
+          "value": 1
+        }
+      ],
+      "map_options": [
+        {
+          "index": 0,
+          "name": "1",
+          "value": 1
+        },
+        {
+          "index": 1,
+          "name": "2",
+          "value": 1
+        },
+        {
+          "index": 2,
+          "name": "4",
+          "value": 2
+        },
+        {
+          "index": 3,
+          "name": "8",
+          "value": 4
+        },
+        {
+          "index": 4,
+          "name": "3",
+          "value": 1
+        },
+        {
+          "index": 5,
+          "name": "6",
+          "value": 0
+        },
+        {
+          "index": 6,
+          "name": "9",
+          "value": 0
+        },
+        {
+          "index": 7,
+          "name": "10",
+          "value": 1
+        }
+      ],
+      "slots": [
+        {
+          "player": 0,
+          "claim": 2,
+          "status": 3,
+          "nickname": "Player 1",
+          "nickname_displayed": "Player 1",
+          "civilization": 14,
+          "leader": 2,
+          "team": 0,
+          "human": true,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 1,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 12,
+          "leader": 16,
+          "team": 1,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 2,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 8,
+          "leader": 0,
+          "team": 2,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 3,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 39,
+          "leader": 35,
+          "team": 3,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 4,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 7,
+          "leader": 4,
+          "team": 4,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 5,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 15,
+          "leader": 5,
+          "team": 5,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 6,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 41,
+          "leader": 40,
+          "team": 6,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 7,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 27,
+          "leader": 30,
+          "team": 7,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 8,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 34,
+          "leader": 34,
+          "team": 8,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 9,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 6,
+          "leader": 12,
+          "team": 9,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 10,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 32,
+          "leader": 26,
+          "team": 10,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 11,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 5,
+          "leader": 7,
+          "team": 11,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 12,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 24,
+          "leader": 23,
+          "team": 12,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 13,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 40,
+          "leader": 37,
+          "team": 13,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 14,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 22,
+          "leader": 20,
+          "team": 14,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 15,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 4,
+          "leader": 14,
+          "team": 15,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 16,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 43,
+          "leader": 38,
+          "team": 16,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 17,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 30,
+          "leader": 27,
+          "team": 17,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 18,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 29,
+          "leader": 28,
+          "team": 18,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 19,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 35,
+          "leader": 29,
+          "team": 19,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 20,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 0,
+          "leader": 17,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 21,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 1,
+          "leader": 9,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 22,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 2,
+          "leader": 11,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 23,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 3,
+          "leader": 18,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 24,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 9,
+          "leader": 8,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 25,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 10,
+          "leader": 10,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 26,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 11,
+          "leader": 13,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 27,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 13,
+          "leader": 6,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 28,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 16,
+          "leader": 15,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 29,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 17,
+          "leader": 1,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 30,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 20,
+          "leader": 19,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 31,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 21,
+          "leader": 21,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 32,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 23,
+          "leader": 22,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 33,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 25,
+          "leader": 24,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 34,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 26,
+          "leader": 25,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 35,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 28,
+          "leader": 32,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 36,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 31,
+          "leader": 33,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 37,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 33,
+          "leader": 31,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 38,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 36,
+          "leader": 36,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 39,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 37,
+          "leader": 41,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 40,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 38,
+          "leader": 39,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 41,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 42,
+          "leader": 42,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 42,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 44,
+          "leader": 43,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 43,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 43,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 44,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 44,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 45,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 45,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 46,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 46,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 47,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 47,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 48,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 48,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 49,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 49,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 50,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 50,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 51,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 51,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 52,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 52,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 53,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 53,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 54,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 54,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 55,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 55,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 56,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 56,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 57,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 57,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 58,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 58,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 59,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 59,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 60,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 60,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 61,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 61,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 62,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 62,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 63,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 19,
+          "leader": 3,
+          "team": 63,
+          "human": false,
+          "playable": false,
+          "ready": false
+        }
+      ]
+    },
+    "lua_slots": [
+      {
+        "player": 0.0,
+        "team": 0.0,
+        "civilization": 14.0,
+        "status": 3.0,
+        "claim": 2.0,
+        "nickname_displayed": "Player 1",
+        "leader": 2.0
+      },
+      {
+        "player": 1.0,
+        "team": 1.0,
+        "civilization": 12.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 16.0
+      },
+      {
+        "player": 2.0,
+        "team": 2.0,
+        "civilization": 8.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 0.0
+      },
+      {
+        "player": 3.0,
+        "team": 3.0,
+        "civilization": 39.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 35.0
+      },
+      {
+        "player": 4.0,
+        "team": 4.0,
+        "civilization": 7.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 4.0
+      },
+      {
+        "player": 5.0,
+        "team": 5.0,
+        "civilization": 15.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 5.0
+      },
+      {
+        "player": 6.0,
+        "team": 6.0,
+        "civilization": 41.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 40.0
+      },
+      {
+        "player": 7.0,
+        "team": 7.0,
+        "civilization": 27.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 30.0
+      },
+      {
+        "player": 8.0,
+        "team": 8.0,
+        "civilization": 34.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 34.0
+      },
+      {
+        "player": 9.0,
+        "team": 9.0,
+        "civilization": 6.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 12.0
+      },
+      {
+        "player": 10.0,
+        "team": 10.0,
+        "civilization": 32.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 26.0
+      },
+      {
+        "player": 11.0,
+        "team": 11.0,
+        "civilization": 5.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 7.0
+      },
+      {
+        "player": 12.0,
+        "team": 12.0,
+        "civilization": 24.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 23.0
+      },
+      {
+        "player": 13.0,
+        "team": 13.0,
+        "civilization": 40.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 37.0
+      },
+      {
+        "player": 14.0,
+        "team": 14.0,
+        "civilization": 22.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 20.0
+      },
+      {
+        "player": 15.0,
+        "team": 15.0,
+        "civilization": 4.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 14.0
+      },
+      {
+        "player": 16.0,
+        "team": 16.0,
+        "civilization": 43.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 38.0
+      },
+      {
+        "player": 17.0,
+        "team": 17.0,
+        "civilization": 30.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 27.0
+      },
+      {
+        "player": 18.0,
+        "team": 18.0,
+        "civilization": 29.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 28.0
+      },
+      {
+        "player": 19.0,
+        "team": 19.0,
+        "civilization": 35.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 29.0
+      },
+      {
+        "player": 20.0,
+        "team": 42.0,
+        "civilization": 0.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 17.0
+      },
+      {
+        "player": 21.0,
+        "team": 42.0,
+        "civilization": 1.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 9.0
+      },
+      {
+        "player": 22.0,
+        "team": 42.0,
+        "civilization": 2.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 11.0
+      },
+      {
+        "player": 23.0,
+        "team": 42.0,
+        "civilization": 3.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 18.0
+      },
+      {
+        "player": 24.0,
+        "team": 42.0,
+        "civilization": 9.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 8.0
+      },
+      {
+        "player": 25.0,
+        "team": 42.0,
+        "civilization": 10.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 10.0
+      },
+      {
+        "player": 26.0,
+        "team": 42.0,
+        "civilization": 11.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 13.0
+      },
+      {
+        "player": 27.0,
+        "team": 42.0,
+        "civilization": 13.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 6.0
+      },
+      {
+        "player": 28.0,
+        "team": 42.0,
+        "civilization": 16.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 15.0
+      },
+      {
+        "player": 29.0,
+        "team": 42.0,
+        "civilization": 17.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 1.0
+      },
+      {
+        "player": 30.0,
+        "team": 42.0,
+        "civilization": 20.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 19.0
+      },
+      {
+        "player": 31.0,
+        "team": 42.0,
+        "civilization": 21.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 21.0
+      },
+      {
+        "player": 32.0,
+        "team": 42.0,
+        "civilization": 23.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 22.0
+      },
+      {
+        "player": 33.0,
+        "team": 42.0,
+        "civilization": 25.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 24.0
+      },
+      {
+        "player": 34.0,
+        "team": 42.0,
+        "civilization": 26.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 25.0
+      },
+      {
+        "player": 35.0,
+        "team": 42.0,
+        "civilization": 28.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 32.0
+      },
+      {
+        "player": 36.0,
+        "team": 42.0,
+        "civilization": 31.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 33.0
+      },
+      {
+        "player": 37.0,
+        "team": 42.0,
+        "civilization": 33.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 31.0
+      },
+      {
+        "player": 38.0,
+        "team": 42.0,
+        "civilization": 36.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 36.0
+      },
+      {
+        "player": 39.0,
+        "team": 42.0,
+        "civilization": 37.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 41.0
+      },
+      {
+        "player": 40.0,
+        "team": 42.0,
+        "civilization": 38.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 39.0
+      },
+      {
+        "player": 41.0,
+        "team": 42.0,
+        "civilization": 42.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 42.0
+      },
+      {
+        "player": 42.0,
+        "team": 42.0,
+        "civilization": 44.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 43.0
+      },
+      {
+        "player": 43.0,
+        "team": 43.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 44.0,
+        "team": 44.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 45.0,
+        "team": 45.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 46.0,
+        "team": 46.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 47.0,
+        "team": 47.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 48.0,
+        "team": 48.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 49.0,
+        "team": 49.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 50.0,
+        "team": 50.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 51.0,
+        "team": 51.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 52.0,
+        "team": 52.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 53.0,
+        "team": 53.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 54.0,
+        "team": 54.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 55.0,
+        "team": 55.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 56.0,
+        "team": 56.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 57.0,
+        "team": 57.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 58.0,
+        "team": 58.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 59.0,
+        "team": 59.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 60.0,
+        "team": 60.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 61.0,
+        "team": 61.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 62.0,
+        "team": 62.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 63.0,
+        "team": 63.0,
+        "civilization": 19.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      }
+    ],
+    "missing_option_result_counts": [
+      0.0,
+      0.0
+    ],
+    "invalid_slot_refusals": [
+      false,
+      false
+    ],
+    "runtime": [
+      386486090.0,
+      386486090.0,
+      false,
+      false,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "t129": {
+    "native": {
+      "available": true,
+      "extension_available": true,
+      "pitboss_turn_time": 0,
+      "active_player": 0,
+      "game_turn": 129,
+      "map_seed": 386486090,
+      "sync_seed": 386486090,
+      "map_script": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+      "game_type": 0,
+      "multiplayer": false,
+      "hotseat": false,
+      "internet": false,
+      "game_started": true,
+      "turn_timer": 1,
+      "end_turn_timer_length": 0,
+      "game_options": [
+        {
+          "index": 0,
+          "name": "GAMEOPTION_QUICK_COMBAT",
+          "value": 1
+        },
+        {
+          "index": 1,
+          "name": "GAMEOPTION_QUICK_MOVEMENT",
+          "value": 1
+        },
+        {
+          "index": 2,
+          "name": "GAMEOPTION_NO_CITY_RAZING",
+          "value": 1
+        },
+        {
+          "index": 3,
+          "name": "GAMEOPTION_RAGING_BARBARIANS",
+          "value": 0
+        },
+        {
+          "index": 4,
+          "name": "GAMEOPTION_NO_GOODY_HUTS",
+          "value": 1
+        },
+        {
+          "index": 5,
+          "name": "GAMEOPTION_BAD_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 6,
+          "name": "GAMEOPTION_CIV_SPECIFIC_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 7,
+          "name": "GAMEOPTION_GOOD_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 8,
+          "name": "GAMEOPTION_NEUTRAL_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 9,
+          "name": "GAMEOPTION_TRADE_EVENTS",
+          "value": 1
+        },
+        {
+          "index": 10,
+          "name": "GAMEOPTION_SIMULTANEOUS_TURNS",
+          "value": 0
+        },
+        {
+          "index": 11,
+          "name": "GAMEOPTION_DYNAMIC_TURNS",
+          "value": 0
+        },
+        {
+          "index": 12,
+          "name": "GAMEOPTION_PITBOSS",
+          "value": 0
+        },
+        {
+          "index": 13,
+          "name": "GAMEOPTION_DISABLE_AI_VICTORY_COMPETITION",
+          "value": 0
+        },
+        {
+          "index": 14,
+          "name": "GAMEOPTION_DISABLE_AI_ENDGAME_AGGRESSION",
+          "value": 0
+        },
+        {
+          "index": 15,
+          "name": "GAMEOPTION_NO_LEAGUES",
+          "value": 0
+        },
+        {
+          "index": 16,
+          "name": "GAMEOPTION_RANDOMIZED_VICTORIES",
+          "value": 0
+        },
+        {
+          "index": 17,
+          "name": "GAMEOPTION_DISABLE_RESEARCH_AGREEMENTS",
+          "value": 0
+        },
+        {
+          "index": 18,
+          "name": "GAMEOPTION_RANDOMIZE_CITY_NAMES",
+          "value": 0
+        },
+        {
+          "index": 19,
+          "name": "GAMEOPTION_NO_ESPIONAGE",
+          "value": 0
+        },
+        {
+          "index": 20,
+          "name": "GAMEOPTION_ENABLE_VASSALAGE",
+          "value": 1
+        },
+        {
+          "index": 21,
+          "name": "GAMEOPTION_KEEP_UNMET_PLAYERS_UNKNOWN",
+          "value": 0
+        },
+        {
+          "index": 22,
+          "name": "GAMEOPTION_CHILL_BARBARIANS",
+          "value": 0
+        },
+        {
+          "index": 23,
+          "name": "GAMEOPTION_NO_VOLUNTARY_VASSALAGE",
+          "value": 0
+        },
+        {
+          "index": 24,
+          "name": "GAMEOPTION_ENABLE_TECH_TRADING",
+          "value": 0
+        },
+        {
+          "index": 25,
+          "name": "GAMEOPTION_PASSIVE_ESPIONAGE",
+          "value": 0
+        },
+        {
+          "index": 26,
+          "name": "GAMEOPTION_BARB_GG_GA_POINTS",
+          "value": 0
+        },
+        {
+          "index": 27,
+          "name": "GAMEOPTION_TRANSPARENT_DIPLOMACY",
+          "value": 0
+        },
+        {
+          "index": 28,
+          "name": "GAMEOPTION_NO_TECH_BROKERING",
+          "value": 1
+        },
+        {
+          "index": 29,
+          "name": "GAMEOPTION_NO_BARBARIANS",
+          "value": 0
+        },
+        {
+          "index": 30,
+          "name": "GAMEOPTION_ALWAYS_WAR",
+          "value": 0
+        },
+        {
+          "index": 31,
+          "name": "GAMEOPTION_ALWAYS_PEACE",
+          "value": 0
+        },
+        {
+          "index": 32,
+          "name": "GAMEOPTION_ONE_CITY_CHALLENGE",
+          "value": 0
+        },
+        {
+          "index": 33,
+          "name": "GAMEOPTION_NO_CHANGING_WAR_PEACE",
+          "value": 0
+        },
+        {
+          "index": 34,
+          "name": "GAMEOPTION_NEW_RANDOM_SEED",
+          "value": 0
+        },
+        {
+          "index": 35,
+          "name": "GAMEOPTION_LOCK_MODS",
+          "value": 0
+        },
+        {
+          "index": 36,
+          "name": "GAMEOPTION_COMPLETE_KILLS",
+          "value": 0
+        },
+        {
+          "index": 37,
+          "name": "GAMEOPTION_RANDOM_PERSONALITIES",
+          "value": 0
+        },
+        {
+          "index": 38,
+          "name": "GAMEOPTION_POLICY_SAVING",
+          "value": 0
+        },
+        {
+          "index": 39,
+          "name": "GAMEOPTION_PROMOTION_SAVING",
+          "value": 0
+        },
+        {
+          "index": 40,
+          "name": "GAMEOPTION_END_TURN_TIMER_ENABLED",
+          "value": 0
+        },
+        {
+          "index": 41,
+          "name": "GAMEOPTION_DISABLE_START_BIAS",
+          "value": 0
+        },
+        {
+          "index": 42,
+          "name": "GAMEOPTION_NO_SCIENCE",
+          "value": 0
+        },
+        {
+          "index": 43,
+          "name": "GAMEOPTION_NO_POLICIES",
+          "value": 0
+        },
+        {
+          "index": 44,
+          "name": "GAMEOPTION_NO_HAPPINESS",
+          "value": 0
+        },
+        {
+          "index": 45,
+          "name": "GAMEOPTION_NO_TUTORIAL",
+          "value": 0
+        },
+        {
+          "index": 46,
+          "name": "GAMEOPTION_NO_RELIGION",
+          "value": 0
+        },
+        {
+          "index": 47,
+          "name": "GAMEOPTION_NO_CULTURE_OVERVIEW_UI",
+          "value": 0
+        },
+        {
+          "index": 48,
+          "name": "GAMEOPTION_CULTURE_JFD_ABORIGINAL",
+          "value": 1
+        },
+        {
+          "index": 49,
+          "name": "GAMEOPTION_CULTURE_JFD_ANDEAN",
+          "value": 1
+        },
+        {
+          "index": 50,
+          "name": "GAMEOPTION_CULTURE_JFD_BANTU",
+          "value": 1
+        },
+        {
+          "index": 51,
+          "name": "GAMEOPTION_CULTURE_JFD_BHARATA",
+          "value": 1
+        },
+        {
+          "index": 52,
+          "name": "GAMEOPTION_CULTURE_JFD_CENTRAL",
+          "value": 1
+        },
+        {
+          "index": 53,
+          "name": "GAMEOPTION_CULTURE_JFD_CLASSICAL",
+          "value": 1
+        },
+        {
+          "index": 54,
+          "name": "GAMEOPTION_CULTURE_JFD_COLONIAL",
+          "value": 1
+        },
+        {
+          "index": 55,
+          "name": "GAMEOPTION_CULTURE_JFD_EASTERN",
+          "value": 1
+        },
+        {
+          "index": 56,
+          "name": "GAMEOPTION_CULTURE_JFD_EAST_INDIES",
+          "value": 1
+        },
+        {
+          "index": 57,
+          "name": "GAMEOPTION_CULTURE_JFD_GREAT_PLAINS",
+          "value": 1
+        },
+        {
+          "index": 58,
+          "name": "GAMEOPTION_CULTURE_JFD_HIMALAYAN",
+          "value": 1
+        },
+        {
+          "index": 59,
+          "name": "GAMEOPTION_CULTURE_JFD_IRANIAN",
+          "value": 1
+        },
+        {
+          "index": 60,
+          "name": "GAMEOPTION_CULTURE_JFD_ISLAMIC",
+          "value": 1
+        },
+        {
+          "index": 61,
+          "name": "GAMEOPTION_CULTURE_JFD_KATUJE",
+          "value": 1
+        },
+        {
+          "index": 62,
+          "name": "GAMEOPTION_CULTURE_JFD_MANDALA",
+          "value": 1
+        },
+        {
+          "index": 63,
+          "name": "GAMEOPTION_CULTURE_JFD_MESOAMERICAN",
+          "value": 1
+        },
+        {
+          "index": 64,
+          "name": "GAMEOPTION_CULTURE_JFD_MESOPOTAMIC",
+          "value": 1
+        },
+        {
+          "index": 65,
+          "name": "GAMEOPTION_CULTURE_JFD_NORTHERN",
+          "value": 1
+        },
+        {
+          "index": 66,
+          "name": "GAMEOPTION_CULTURE_JFD_OCEANIC",
+          "value": 1
+        },
+        {
+          "index": 67,
+          "name": "GAMEOPTION_CULTURE_JFD_ORIENTAL",
+          "value": 1
+        },
+        {
+          "index": 68,
+          "name": "GAMEOPTION_CULTURE_JFD_PACIFIC",
+          "value": 1
+        },
+        {
+          "index": 69,
+          "name": "GAMEOPTION_CULTURE_JFD_POLAR",
+          "value": 1
+        },
+        {
+          "index": 70,
+          "name": "GAMEOPTION_CULTURE_JFD_SAHARAN",
+          "value": 1
+        },
+        {
+          "index": 71,
+          "name": "GAMEOPTION_CULTURE_JFD_SEMITIC",
+          "value": 1
+        },
+        {
+          "index": 72,
+          "name": "GAMEOPTION_CULTURE_JFD_SOUTHERN",
+          "value": 1
+        },
+        {
+          "index": 73,
+          "name": "GAMEOPTION_CULTURE_JFD_STEPPE",
+          "value": 1
+        },
+        {
+          "index": 74,
+          "name": "GAMEOPTION_CULTURE_JFD_TOTALITARIAN",
+          "value": 1
+        },
+        {
+          "index": 75,
+          "name": "GAMEOPTION_CULTURE_JFD_WEST_AFRICAN",
+          "value": 1
+        },
+        {
+          "index": 76,
+          "name": "GAMEOPTION_CULTURE_JFD_WESTERN",
+          "value": 1
+        },
+        {
+          "index": 77,
+          "name": "GAMEOPTION_CULTURE_JFD_WOODLANDS",
+          "value": 1
+        }
+      ],
+      "map_options": [
+        {
+          "index": 0,
+          "name": "1",
+          "value": 1
+        },
+        {
+          "index": 1,
+          "name": "2",
+          "value": 1
+        },
+        {
+          "index": 2,
+          "name": "4",
+          "value": 2
+        },
+        {
+          "index": 3,
+          "name": "8",
+          "value": 4
+        },
+        {
+          "index": 4,
+          "name": "3",
+          "value": 1
+        },
+        {
+          "index": 5,
+          "name": "6",
+          "value": 0
+        },
+        {
+          "index": 6,
+          "name": "9",
+          "value": 0
+        },
+        {
+          "index": 7,
+          "name": "10",
+          "value": 1
+        }
+      ],
+      "slots": [
+        {
+          "player": 0,
+          "claim": 2,
+          "status": 3,
+          "nickname": "Player 1",
+          "nickname_displayed": "Player 1",
+          "civilization": 14,
+          "leader": 2,
+          "team": 0,
+          "human": true,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 1,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 12,
+          "leader": 16,
+          "team": 1,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 2,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 8,
+          "leader": 0,
+          "team": 2,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 3,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 39,
+          "leader": 35,
+          "team": 3,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 4,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 7,
+          "leader": 4,
+          "team": 4,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 5,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 15,
+          "leader": 5,
+          "team": 5,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 6,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 41,
+          "leader": 40,
+          "team": 6,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 7,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 27,
+          "leader": 30,
+          "team": 7,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 8,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 34,
+          "leader": 34,
+          "team": 8,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 9,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 6,
+          "leader": 12,
+          "team": 9,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 10,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 32,
+          "leader": 26,
+          "team": 10,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 11,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 5,
+          "leader": 7,
+          "team": 11,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 12,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 24,
+          "leader": 23,
+          "team": 12,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 13,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 40,
+          "leader": 37,
+          "team": 13,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 14,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 22,
+          "leader": 20,
+          "team": 14,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 15,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 4,
+          "leader": 14,
+          "team": 15,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 16,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 43,
+          "leader": 38,
+          "team": 16,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 17,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 30,
+          "leader": 27,
+          "team": 17,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 18,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 29,
+          "leader": 28,
+          "team": 18,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 19,
+          "claim": 2,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 35,
+          "leader": 29,
+          "team": 19,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 20,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 0,
+          "leader": 17,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 21,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 1,
+          "leader": 9,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 22,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 2,
+          "leader": 11,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 23,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 3,
+          "leader": 18,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 24,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 9,
+          "leader": 8,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 25,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 10,
+          "leader": 10,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 26,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 11,
+          "leader": 13,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 27,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 13,
+          "leader": 6,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 28,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 16,
+          "leader": 15,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 29,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 17,
+          "leader": 1,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 30,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 20,
+          "leader": 19,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 31,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 21,
+          "leader": 21,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 32,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 23,
+          "leader": 22,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 33,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 25,
+          "leader": 24,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 34,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 26,
+          "leader": 25,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 35,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 28,
+          "leader": 32,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 36,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 31,
+          "leader": 33,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 37,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 33,
+          "leader": 31,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 38,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 36,
+          "leader": 36,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 39,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 37,
+          "leader": 41,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 40,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 38,
+          "leader": 39,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 41,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 42,
+          "leader": 42,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 42,
+          "claim": 0,
+          "status": 4,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 44,
+          "leader": 43,
+          "team": 42,
+          "human": false,
+          "playable": true,
+          "ready": false
+        },
+        {
+          "player": 43,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 43,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 44,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 44,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 45,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 45,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 46,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 46,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 47,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 47,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 48,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 48,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 49,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 49,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 50,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 50,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 51,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 51,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 52,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 52,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 53,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 53,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 54,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 54,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 55,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 55,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 56,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 56,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 57,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 57,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 58,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 58,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 59,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 59,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 60,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 60,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 61,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 61,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 62,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 18,
+          "leader": 3,
+          "team": 62,
+          "human": false,
+          "playable": false,
+          "ready": false
+        },
+        {
+          "player": 63,
+          "claim": 0,
+          "status": 1,
+          "nickname": "",
+          "nickname_displayed": "",
+          "civilization": 19,
+          "leader": 3,
+          "team": 63,
+          "human": false,
+          "playable": false,
+          "ready": false
+        }
+      ]
+    },
+    "lua_slots": [
+      {
+        "player": 0.0,
+        "team": 0.0,
+        "civilization": 14.0,
+        "status": 3.0,
+        "claim": 2.0,
+        "nickname_displayed": "Player 1",
+        "leader": 2.0
+      },
+      {
+        "player": 1.0,
+        "team": 1.0,
+        "civilization": 12.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 16.0
+      },
+      {
+        "player": 2.0,
+        "team": 2.0,
+        "civilization": 8.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 0.0
+      },
+      {
+        "player": 3.0,
+        "team": 3.0,
+        "civilization": 39.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 35.0
+      },
+      {
+        "player": 4.0,
+        "team": 4.0,
+        "civilization": 7.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 4.0
+      },
+      {
+        "player": 5.0,
+        "team": 5.0,
+        "civilization": 15.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 5.0
+      },
+      {
+        "player": 6.0,
+        "team": 6.0,
+        "civilization": 41.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 40.0
+      },
+      {
+        "player": 7.0,
+        "team": 7.0,
+        "civilization": 27.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 30.0
+      },
+      {
+        "player": 8.0,
+        "team": 8.0,
+        "civilization": 34.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 34.0
+      },
+      {
+        "player": 9.0,
+        "team": 9.0,
+        "civilization": 6.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 12.0
+      },
+      {
+        "player": 10.0,
+        "team": 10.0,
+        "civilization": 32.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 26.0
+      },
+      {
+        "player": 11.0,
+        "team": 11.0,
+        "civilization": 5.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 7.0
+      },
+      {
+        "player": 12.0,
+        "team": 12.0,
+        "civilization": 24.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 23.0
+      },
+      {
+        "player": 13.0,
+        "team": 13.0,
+        "civilization": 40.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 37.0
+      },
+      {
+        "player": 14.0,
+        "team": 14.0,
+        "civilization": 22.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 20.0
+      },
+      {
+        "player": 15.0,
+        "team": 15.0,
+        "civilization": 4.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 14.0
+      },
+      {
+        "player": 16.0,
+        "team": 16.0,
+        "civilization": 43.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 38.0
+      },
+      {
+        "player": 17.0,
+        "team": 17.0,
+        "civilization": 30.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 27.0
+      },
+      {
+        "player": 18.0,
+        "team": 18.0,
+        "civilization": 29.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 28.0
+      },
+      {
+        "player": 19.0,
+        "team": 19.0,
+        "civilization": 35.0,
+        "status": 1.0,
+        "claim": 2.0,
+        "nickname_displayed": "",
+        "leader": 29.0
+      },
+      {
+        "player": 20.0,
+        "team": 42.0,
+        "civilization": 0.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 17.0
+      },
+      {
+        "player": 21.0,
+        "team": 42.0,
+        "civilization": 1.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 9.0
+      },
+      {
+        "player": 22.0,
+        "team": 42.0,
+        "civilization": 2.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 11.0
+      },
+      {
+        "player": 23.0,
+        "team": 42.0,
+        "civilization": 3.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 18.0
+      },
+      {
+        "player": 24.0,
+        "team": 42.0,
+        "civilization": 9.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 8.0
+      },
+      {
+        "player": 25.0,
+        "team": 42.0,
+        "civilization": 10.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 10.0
+      },
+      {
+        "player": 26.0,
+        "team": 42.0,
+        "civilization": 11.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 13.0
+      },
+      {
+        "player": 27.0,
+        "team": 42.0,
+        "civilization": 13.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 6.0
+      },
+      {
+        "player": 28.0,
+        "team": 42.0,
+        "civilization": 16.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 15.0
+      },
+      {
+        "player": 29.0,
+        "team": 42.0,
+        "civilization": 17.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 1.0
+      },
+      {
+        "player": 30.0,
+        "team": 42.0,
+        "civilization": 20.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 19.0
+      },
+      {
+        "player": 31.0,
+        "team": 42.0,
+        "civilization": 21.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 21.0
+      },
+      {
+        "player": 32.0,
+        "team": 42.0,
+        "civilization": 23.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 22.0
+      },
+      {
+        "player": 33.0,
+        "team": 42.0,
+        "civilization": 25.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 24.0
+      },
+      {
+        "player": 34.0,
+        "team": 42.0,
+        "civilization": 26.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 25.0
+      },
+      {
+        "player": 35.0,
+        "team": 42.0,
+        "civilization": 28.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 32.0
+      },
+      {
+        "player": 36.0,
+        "team": 42.0,
+        "civilization": 31.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 33.0
+      },
+      {
+        "player": 37.0,
+        "team": 42.0,
+        "civilization": 33.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 31.0
+      },
+      {
+        "player": 38.0,
+        "team": 42.0,
+        "civilization": 36.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 36.0
+      },
+      {
+        "player": 39.0,
+        "team": 42.0,
+        "civilization": 37.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 41.0
+      },
+      {
+        "player": 40.0,
+        "team": 42.0,
+        "civilization": 38.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 39.0
+      },
+      {
+        "player": 41.0,
+        "team": 42.0,
+        "civilization": 42.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 42.0
+      },
+      {
+        "player": 42.0,
+        "team": 42.0,
+        "civilization": 44.0,
+        "status": 4.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 43.0
+      },
+      {
+        "player": 43.0,
+        "team": 43.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 44.0,
+        "team": 44.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 45.0,
+        "team": 45.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 46.0,
+        "team": 46.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 47.0,
+        "team": 47.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 48.0,
+        "team": 48.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 49.0,
+        "team": 49.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 50.0,
+        "team": 50.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 51.0,
+        "team": 51.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 52.0,
+        "team": 52.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 53.0,
+        "team": 53.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 54.0,
+        "team": 54.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 55.0,
+        "team": 55.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 56.0,
+        "team": 56.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 57.0,
+        "team": 57.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 58.0,
+        "team": 58.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 59.0,
+        "team": 59.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 60.0,
+        "team": 60.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 61.0,
+        "team": 61.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 62.0,
+        "team": 62.0,
+        "civilization": 18.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      },
+      {
+        "player": 63.0,
+        "team": 63.0,
+        "civilization": 19.0,
+        "status": 1.0,
+        "claim": 0.0,
+        "nickname_displayed": "",
+        "leader": 3.0
+      }
+    ],
+    "missing_option_result_counts": [
+      0.0,
+      0.0
+    ],
+    "invalid_slot_refusals": [
+      false,
+      false
+    ],
+    "runtime": [
+      386486090.0,
+      386486090.0,
+      false,
+      false,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "load": {
+    "open_seconds": 0.021674399999028537,
+    "load_seconds": 12.03653900000063,
+    "private_loaded_bytes": 211488768,
+    "cl4_ui_enabled": true
+  },
+  "owner_copy": {
+    "path": "D:\\civ5-cl6-20261011\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
+    "bytes": 1842543,
+    "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+  },
+  "input_unchanged": true,
+  "native": {
+    "path": "D:\\civ5-cl6-20261011\\cl6\\pregame-2\\run.json",
+    "bytes": 97899,
+    "sha256": "25618f6755ed0cb16e948179dbfdbd5a61e458ad88121b62ad0310da5e45e6bc"
+  },
+  "build": {
+    "path": "D:\\civ5-cl6-20261011\\cl6\\pregame-build-3.json",
+    "bytes": 3610,
+    "sha256": "efc508717f8592e11cbe336a108047537bae1312bcedf0cd5c3e81e9ccb663eb"
+  },
+  "binaries": [
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\civ5core64.dll",
+      "bytes": 1504768,
+      "sha256": "c32f81de39ad2e46ee44b1cef338f2db3ae94e09da29a2392686251ae5776a48"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\CvGameCore_Expansion2.dll",
+      "bytes": 17318400,
+      "sha256": "b20ba3515f1a9ce5b3aa45aecca7a073ff4c4e4011b7bd7b0466e7a584f957bc"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "retained_failure": {
+    "report": {
+      "path": "D:\\civ5-cl6-20261011\\cl6\\pregame-1\\run.json",
+      "bytes": 547,
+      "sha256": "e5ba777db54c4b4670722ef25c867dc04a39b27c708a18d5cf39ae24902bba38"
+    },
+    "reason": "PreGame QueryInterface returns a non-refcounted alias. Corrected double destruction; one owner releases the base exactly once."
+  },
+  "limits": [
+    "Loaded-session read subset only; menu setters, credentials, package-text helper and file-header operations are not installed.",
+    "The present ICvPreGame2 branch is measured; an unavailable extension on another DLL is NOT RUN.",
+    "Network/multiplayer and enabled-timer gameplay remain NOT RUN."
+  ]
+}
