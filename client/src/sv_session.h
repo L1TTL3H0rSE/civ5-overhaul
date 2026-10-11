@@ -20,6 +20,7 @@ class SvSession {
     J copied(const char *json);
     static void progress(void *user, const char *json);
     void drain();
+    void answerPending();
   public:
     J report, plots, legal;
     SvSession();

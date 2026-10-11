@@ -7,3 +7,5 @@ This is IMPLEMENTER evidence, not an amendment to the analyst contracts. Final m
 - **CL-C4G-SESSION**: unchanged launch-main `--sv` on CL5 failed with `CL3 resume dialogue changed; explicit choice required`. The failure precedes a T129 SV frame; it is not a C4h rendering regression. The new client must use the CL5 interactive continuation and the recorded owner choices with full current legality checks.
 
 Owner pixel conformance remains NOT VERIFIED pending the independent Astra M2 reference and qualified phase/compositing evidence.
+
+- **CL-C4G-UI-SELECTION**: CL5 supplies copied timer/UI state and actual selection objects, but its published header has no game semaphore mutation, city-screen blocking/refresh operation, or owner art-override read bridge. These routes fail explicitly; unit wrappers retain native type/owner and are never converted to unit zero. `m2_nativeui.cpp` implements the qualified supplied-state rules; current core snapshots are retained separately.

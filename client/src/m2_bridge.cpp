@@ -27,6 +27,14 @@ J ordinaryResearchFields(const J &legal, const J &tuple) {
     fields.add("-1"); fields.add("-1"); fields.add(symbol); return fields;
 }
 void LuaHost::sendResearch(const J &tuple) {
+    if (nativeEnabled()) {
+        require(tuple.a.size() == 4, "CL-C4G-GAMECORE-SURFACE: four research fields required");
+        J technology = dataRow("Technologies", tuple[0]);
+        std::string symbol = tuple[0].num() == -1 ? "NO_TECH" : technology["Type"].str();
+        require(!symbol.empty(), "research technology ID is absent from the loaded database");
+        coreCommand("research_choice", tuple[3].boolean() ? 1 : 0, (int)tuple[1].num(), (int)tuple[2].num(), symbol);
+        return;
+    }
     require(tuple.a.size() == 4 && tuple[1].num() == 0 && tuple[2].num() == -1 && !tuple[3].boolean(),
         "R12-RESEARCH-TUPLE required for free/theft/queued research; no reduced command sent");
     require(coreHandle != 0, "NOT RUN: live CL3 research provider absent");
@@ -51,6 +59,33 @@ void LuaHost::sendResearch(const J &tuple) {
     writeText("client/out/m2-research.json", effects.dump() + "\n");
     require(coreFailure.empty(), coreFailure);
     require(reply["status"].str() == "ok", "CL3 research refused: " + reply.dump());
+}
+J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const std::string &symbol) {
+    require(coreHandle && coreFailure.empty(), "CL-C4G-GAMECORE-SURFACE: shared healthy core required " + coreFailure);
+    J legal = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
+    require(legal["phase"].str() == "human_active", "CL5 human-active command required; current phase=" + legal["phase"].str());
+    require(symbol.find_first_of(" \t\r\n") == std::string::npos, "command symbol contains whitespace");
+    std::string request = "1 " + legal["next_sequence"].dump() + " " + legal["turn"].dump() + " human_active " +
+        legal["player"].dump() + " " + J(unit).dump() + " " + type + " " + J(x).dump() + " " + J(y).dump() + " " + symbol;
+    svDiskGate("CL5 client command audit snapshots");
+    J reply = copied(bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str()));
+    if (!effects.has("cl5_commands")) effects["cl5_commands"] = J::array();
+    J record = J::object(); record["request"] = request; record["reply"] = reply;
+    record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
+    effects["cl5_commands"].add(record);
+    require(reply["status"].str() == "ok", "CL5 command refused: " + reply.dump());
+    refreshCoreUI(); return reply;
+}
+void LuaHost::refreshCoreUI() {
+    require(coreHandle != 0, "CL-C4G-UI-SELECTION: no shared core");
+    J read = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
+    providerState["cl5_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
+    providerState["cl5_timer"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(coreHandle));
+    J &loaded = providerState["loaded_state"];
+    loaded["selected_unit"] = read["unit"]; loaded["selected_city"] = read["city"];
+    const char *fields[] = {"interface_mode", "interface_mode_value", "city_screen_up"};
+    for (int i = 0; i < 3; ++i) { require(read.has(fields[i]), "CL5 UI field missing"); loaded[fields[i]] = read[fields[i]]; }
+    effects["cl5_ui_readback"] = providerState["cl5_ui"]; effects["cl5_timer_readback"] = providerState["cl5_timer"];
 }
 J notificationArgs(const J &row) {
     const char *keys[] = {"id", "type", "text", "summary", "data", "extra", "player"};
@@ -114,6 +149,10 @@ void LuaHost::checkCoreBridges() {
 }
 void LuaHost::initializeCoreFramework() {
     require(coreHandle && contexts.empty(), "CL4 framework requires attached root before contexts");
+    lua_getglobal(state, "UI");
+    const char *clientSetters[] = {"SetInterfaceMode", "SetInterfaceModeValue", "SetCityScreenUp"};
+    for (int i = 0; i < 3; ++i) { closure(state, NULL, std::string("UI.") + clientSetters[i]); lua_setfield(state, -2, clientSetters[i]); }
+    lua_pop(state, 1);
     lua_newtable(state); lua_setglobal(state, "Threads");
     J includes = J::array();
     for (size_t i = 0; i < ui.vfs.includeList.size(); ++i) includes.add(ui.vfs.includeList[i]);
@@ -177,8 +216,12 @@ void LuaHost::syncCoreInput() {
     civ5core_ui_input input = {sizeof(input)};
     input.interface_mode = (int)current["interface_mode"].num();
     input.interface_mode_value = (int)current["interface_mode_value"].num();
-    // Capture mode has no focused window/widget or keyboard modifiers.
-    input.popup_up = !ui.popups.empty();
+    const J &local = providerState["native_ui"];
+    if (local.has("interface_mode")) input.interface_mode = (int)local["interface_mode"].num();
+    if (local.has("interface_mode_value")) input.interface_mode_value = (int)local["interface_mode_value"].num();
+    input.focused = local["focused"].boolean(); input.focused_widget = ui.focus != NULL;
+    input.alt = local["alt"].boolean(); input.shift = local["shift"].boolean(); input.ctrl = local["ctrl"].boolean();
+    input.popup_up = local["popup_counter"].num() > 0;
     input.city_screen_up = current["city_screen_up"].boolean();
     accepted(bridge<decltype(&civ5core_ui_set_input)>("civ5core_ui_set_input")(coreHandle, &input));
     J after = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));

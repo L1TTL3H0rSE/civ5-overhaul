@@ -759,6 +759,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (signal >= 0) return signal;
     int handle = nativeHandleCall(L, n, name);
     if (handle >= 0) return handle;
+    int nativeUI = nativeUICall(L, n, name);
+    if (nativeUI >= 0) return nativeUI;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
     int hud = hudProviderCall(L, name);

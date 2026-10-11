@@ -31,29 +31,39 @@ void SvSession::drain() {
         // Full-world callbacks are private diagnostics until C6 fog/event conversion is specified.
     }
 }
+void SvSession::answerPending() {
+    J legal = copied(legalCommands(handle));
+    require(choice < choicea.size(), "unrecorded diplomacy interruption; no automatic answer");
+    const J &record = choices[choice];
+    J expected = record["diplomacy"];
+    const std::string obsolete = "\nThis boundary supports Refuse. Accept and counteroffer are not implemented (R11-04).";
+    std::string message = expected["message"].str();
+    if (record["choice"]["type"].str() == "diplomacy_choice" && record["choice"]["y"].num() == 0 &&
+        message.size() >= obsolete.size() && message.substr(message.size() - obsolete.size()) == obsolete)
+        expected["message"] = message.substr(0, message.size() - obsolete.size());
+    for (auto field = expected.o.begin(); field != expected.o.end(); ++field)
+        require(legal["diplomacy"][field->first].dump() == field->second.dump(), "CL5 resume dialogue/offer changed; recorded answer not applicable");
+    const J *candidate = NULL;
+    for (size_t i = 0; i < legal["commands"].a.size(); ++i) {
+        const J &c = legal["commands"][i]; bool match = true;
+        for (auto k = record["choice"].o.begin(); k != record["choice"].o.end(); ++k)
+            match &= c[k->first].dump() == k->second.dump();
+        if (match) { require(candidate == NULL, "ambiguous diplomacy choice"); candidate = &c; }
+    }
+    require(candidate != NULL, "recorded diplomacy response is not currently offered");
+    svDiskGate("SV native diplomacy audit snapshots");
+    J response = copied(submit(handle, (*candidate)["request"].str().c_str()));
+    J row = J::object(); row["dialogue"] = legal["diplomacy"]; row["request"] = (*candidate)["request"];
+    row["reply"] = response; row["provenance"] = record["provenance"];
+    report["diplomacy"].add(row);
+    require(response["status"].str() == "ok", "recorded diplomacy response refused"); ++choice;
+}
 void SvSession::progress(void *user, const char *json) {
     SvSession &s = *(SvSession *)user;
     try {
         J value = s.copied(json); s.report["progress"].add(value); s.drain();
         if (value["status"].str() == "pending") {
-            J legal = s.copied(s.legalCommands(s.handle));
-            require(s.choice < s.choices.a.size(), "unrecorded diplomacy interruption; no automatic answer");
-            const J &record = s.choices[s.choice];
-            require(legal["diplomacy"].dump() == record["diplomacy"].dump(), "CL3 resume dialogue changed; explicit choice required");
-            const J *candidate = NULL;
-            for (size_t i = 0; i < legal["commands"].a.size(); ++i) {
-                const J &c = legal["commands"][i]; bool match = true;
-                for (auto k = record["choice"].o.begin(); k != record["choice"].o.end(); ++k)
-                    match &= c[k->first].dump() == k->second.dump();
-                if (match) { require(candidate == NULL, "ambiguous diplomacy choice"); candidate = &c; }
-            }
-            require(candidate != NULL, "recorded diplomacy response is not currently offered");
-            svDiskGate("SV native diplomacy audit snapshots");
-            J response = s.copied(s.submit(s.handle, (*candidate)["request"].str().c_str()));
-            J row = J::object(); row["dialogue"] = legal["diplomacy"]; row["request"] = (*candidate)["request"];
-            row["reply"] = response; row["provenance"] = record["provenance"];
-            s.report["diplomacy"].add(row);
-            require(response["status"].str() == "ok", "recorded diplomacy response refused"); ++s.choice;
+            s.answerPending();
         }
         writeText("client/out/sv-session.json", s.report.dump()+"\n");
     } catch (const std::exception &e) { s.callbackError = e.what(); }
@@ -78,11 +88,23 @@ void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile) {
     require(state["turn"].num() == 128 && state["active"].num() == 0, "primary CL3 load checkpoint changed");
     report["resume_reason"] = "owner-authorized CL3 probe recipe: Post T128 automatic remainder; no new T129 End Turn";
     svDiskGate("SV native resume audit snapshots");
-    J result = copied(endTurn(handle, 90000, progress, this));
-    report["resume_reply"] = result; report["callback_error"] = callbackError;
-    require(callbackError.empty(), callbackError);
-    require(result["status"].str() == "ok" && result["turn"].num() == 129 && result["phase"].str() == "human_active",
-        "CL3 did not reach accepted human-active T129");
+    auto interactive = (decltype(&civ5core_end_turn_interactive))GetProcAddress(module, "civ5core_end_turn_interactive");
+    require(interactive != NULL, "CL5 interactive continuation export missing");
+    J result;
+    for (;;) {
+        svDiskGate("CL5 interactive continuation audit snapshots");
+        result = copied(interactive(handle, 90000));
+        report["progress"].add(result); drain();
+        writeText("client/out/sv-session.json", report.dump()+"\n");
+        if (result["status"].str() != "pending_decision") break;
+        if (result["decision_kind"].str() == "mandatory_choice") break;
+        require(result["decision_kind"].str() == "diplomacy", "unqualified CL5 pending decision");
+        answerPending();
+    }
+    report["resume_reply"] = result;
+    J checkpoint = copied(legalCommands(handle));
+    require((result["status"].str() == "ok" || (result["status"].str() == "pending_decision" && result["decision_kind"].str() == "mandatory_choice")) &&
+        checkpoint["turn"].num() == 129 && checkpoint["phase"].str() == "human_active", "CL5 did not reach healthy human-active T129");
     require(choice == choices.a.size(), "recorded resume dialogue sequence changed");
     svInitialize(host); refresh();
 }

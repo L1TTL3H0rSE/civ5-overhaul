@@ -212,12 +212,16 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lua.initializeCoreFramework();
     lua.checkCoreBridges();
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"game_view_present\":false,\"core_busy\":false,\"city_screen_up\":false}");
+    // Client-owned capture state is distinct from the save and copied native gameplay state.
+    lua.providerState["native_ui"] = parseJson("{\"popup_counter\":0,\"end_turn_counter\":0,\"cycle_selection_counter\":0,\"repeat_action_player\":-1,\"start_diplo_repeat_count\":0,\"offer_trade_repeat_count\":0,\"has_moved_unit\":false,\"no_selection_list_cycle\":false,\"force_discussion_mode_quit_on_back\":false,\"dont_show_popups\":false,\"city_screen_viewing_mode\":false,\"multiplayer_lobby_mode\":0,\"focused\":false,\"ctrl\":false,\"alt\":false,\"shift\":false,\"num_pointers\":0,\"mouse_pos\":[0,0],\"mouse_delta\":[0,0]}");
+    lua.refreshCoreUI();
     SvSession strategic;
     bool strategicView = args.count("--sv") != 0;
     if (strategicView || args.count("--m2-resume")) {
         require(strategicView ? profile["sv"].boolean() : profile["sv_resume_choices"].type == J::Array,
             "resume requires the qualified explicit CL3 choices");
         strategic.start(core.handle, lua, profile);
+        lua.refreshCoreUI();
         if (!strategicView) {
             lua.providerState.o.erase("sv");
             lua.providerState["loaded_state"]["game_view_present"] = false;
@@ -243,6 +247,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     require(luaL_loadstring(lua.state, probe) == 0, "core probe compile");
     if (lua_pcall(lua.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(lua.state, -1));
     core.report["state"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
+    lua.providerState["native_ui"]["active_player"] = core.report["state"]["active_player"];
+    lua.providerState["native_ui"]["diplo_wait"] = false; // Fresh synchronous checkpoint, no suspended diplomacy.
     core.report["hud_values_basis"] = "independent read-only core values; not substituted into controls; TopPanel update completion recorded separately";
     core.report["hud_date_status"] = "NOT RUN: CL4 GetTurnString exits 78 on Localization::String::toUTF8.transform number #; direct core year retained";
     writeText("client/out/m2-core.json", core.report.dump() + "\n");

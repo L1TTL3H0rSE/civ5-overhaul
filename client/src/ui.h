@@ -153,6 +153,7 @@ class UI {
     std::map<std::string, Xml> styles;
     std::vector<std::pair<Node *, unsigned>> popups;
     std::vector<Node *> retired, instanceRoots;
+    std::vector<Node *> modals, pendingModalRemoval;
     UI(Vfs &v, double physicalW = 3840, double physicalH = 2160, double s = 2, bool resources = true);
     ~UI();
     void issue(const std::string &api, const std::string &reason, Node *node = NULL);
