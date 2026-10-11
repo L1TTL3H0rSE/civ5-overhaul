@@ -56,6 +56,7 @@ struct Node {
     std::string mask, editSnapshot;
     Vec lineStart, lineEnd;
     float lineWidth, scrollRatio;
+    bool scrollRatioKnown;
     std::vector<Node *> children;
     std::vector<Node *> chrome;
     std::vector<Node *> hideOnHover;
@@ -72,6 +73,8 @@ struct Node {
     Vec textureExtent, normalizedExtent, normalizedOrigin;
     bool textureNormalized;
     float animationProgress;
+    Vec animationBegin, animationEnd, animationScroll;
+    float animationApplied;
     float animationPause, animationStartPause, animationSpeed, alphaStart, alphaEnd;
     bool animationReady, animationStopped, animationReverse;
     std::string animationCycle;
@@ -176,6 +179,7 @@ class UI {
     void normalizeTexture(Node *node);
     void resetAnimation(Node *node, bool branch);
     void stepAnimation(Node *node, float delta);
+    void applyAnimation(Node *node, float interpolation);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);
@@ -204,5 +208,6 @@ class UI {
 J constants();
 J meterSubmission(const Node &node);
 Rect inlineGlyphQuad(const Glyph &glyph, int spacing, int mainBaseline, int iconBaseline, Vec pen);
+float animationInterpolation(const Node &node, float progress);
 void uiSelfTest();
 } // namespace c3

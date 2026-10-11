@@ -233,12 +233,13 @@ Node::Node(const std::string &tag)
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
     percent = nextPercent = 0; percentAssigned = nextPercentAssigned = false;
     ownedByParent = true; modal = focused = trackingRight = trackingMiddle = false;
-    externalTextureHandle = 0; lineWidth = 1; scrollRatio = 0;
+    externalTextureHandle = 0; lineWidth = 1; scrollRatio = 0; scrollRatioKnown = false;
     flipColumns = 1; flipLast = flipFrame = 0; flipSpeed = 30; flipRate = 0;
     hasShadow = explicitFlipFrame = false; shadowAlpha = .5;
     replay = J::object();
     textureNormalized = false; normalizedExtent = Vec(1, 1);
     animationProgress = 0;
+    animationApplied = 0;
     animationPause = animationStartPause = 0; animationSpeed = 1; alphaStart = 0; alphaEnd = 1;
     animationReady = false; animationStopped = true; animationReverse = false; animationCycle = "Once";
     if (tag == "GridButton")
@@ -461,6 +462,10 @@ void UI::apply(Node *n, const Xml &source) {
         require(n->flipLast >= 0 && n->flipColumns > 0, "UNKNOWN invalid FlipAnim initialization");
         n->flipRate = n->flipLast > 0 ? n->flipSpeed/n->flipLast : 0;
         setFrame(n, 0);
+    }
+    if (n->type == "SlideAnim") {
+        n->animationBegin = pair(x.get("Start", x.get("Begin", "0,0")), screen);
+        n->animationEnd = pair(x.get("End", "0,0"), screen);
     }
     if (n->type == "RadioButton") n->radioGroup = x.get("RadioGroup");
     if (n->type == "ReplayMap") {
@@ -1048,6 +1053,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
         Color c = n->color;
         c.a *= opacity;
         try {
+            if (n->externalTextureHandle != 0) throw std::runtime_error("CL-C4G-WORLD-C6: external texture resource not installed in renderer");
             if (n->type == "Meter") n->renderObservation["meter_submission"] = meterSubmission(*n);
             if (n->type == "FlipAnim" && !n->explicitFlipFrame)
                 throw std::runtime_error("UNKNOWN MEASURE-C4C-FLIP: original animation phase; explicit frame geometry implemented");

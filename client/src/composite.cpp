@@ -125,6 +125,7 @@ void UI::calculateScroll(Node *n) {
     extent(n->internal, n->vertical, content);
     bool overflow = content > viewport;
     n->scrollRatio = content > 0 ? (float)(viewport / content) : 0;
+    n->scrollRatioKnown = content > 0;
     Node *chrome[] = {n->up, n->down, n->bar};
     for (int i = 0; i < 3; ++i) if (chrome[i]) {
         if (n->autoScrollBar) chrome[i]->hidden = !overflow;

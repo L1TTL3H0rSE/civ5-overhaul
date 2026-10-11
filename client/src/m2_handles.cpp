@@ -184,7 +184,7 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
         else { Vec point(number(L, 2), number(L, 3)); if (method == "SetStartVal") n->lineStart = point; else n->lineEnd = point; }
         n->size = Vec(n->lineEnd.x - n->lineStart.x, n->lineEnd.y - n->lineStart.y); n->renderObservation["line_geometry_dirty"] = true; return 0;
     }
-    if (method == "GetRatio") { lua_pushnumber(L, n->scrollRatio); return 1; }
+    if (method == "GetRatio") { require(n->scrollRatioKnown, "MEASURE-C4G-HANDLES: no established scroll ratio"); lua_pushnumber(L, n->scrollRatio); return 1; }
     return -1;
 }
 }

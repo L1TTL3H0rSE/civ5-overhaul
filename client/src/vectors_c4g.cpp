@@ -3,6 +3,7 @@
 namespace c3 {
 J c4gSignalsVector(MenuProbe &p, const std::string &id, const J &in);
 J c4gHandlesVector(MenuProbe &p, const std::string &id, const J &in);
+J c4gMotionVector(MenuProbe &p, const std::string &id, const J &in);
 static void tableInput(MenuProbe &p, const J &input) {
     p.global("__input", input);
     p.lua.evaluate(p.context, "t={}; for k,v in pairs(__input) do t[tonumber(k) or k]=v end; return nil");
@@ -14,6 +15,7 @@ J c4gVector(Vfs &v, const std::string &family, const std::string &id, const J &i
     J out = J::object(); p.start();
     if (family == "C4-SIGNALS") return c4gSignalsVector(p, id, in);
     if (family == "C4-HANDLES") return c4gHandlesVector(p, id, in);
+    if (family == "C4-MOTION") return c4gMotionVector(p, id, in);
     if (family != "C4-SURFACE") throw std::runtime_error("NOT RUN: C4g family adapter not exercised");
     if (in["lookup"].str() == "exposure parent") {
         out["parent"] = nativeSurface()["lua_exposure_parents"][in["receiver"].str()]; return out;

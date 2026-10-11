@@ -110,7 +110,19 @@ J c4gHandlesVector(MenuProbe &p, const std::string &id, const J &in) {
         p.call("subject:" + in["setter"].str(), in["value"].type == J::Array ? in["value"] : one(in["value"]));
         out["changed_field"] = in["setter"].str().substr(3); out["value"] = in["setter"].str() == "SetWidth" ? J(subject->lineWidth) : (in["setter"].str() == "SetStartVal" ? subject->lineStart : subject->lineEnd).json(); return out;
     }
-    if (rule == 26) { subject->scrollRatio = (float)in["stored_ratio"].num(); out["GetRatio"] = p.run("subject:GetRatio()")[0]["value"]; return out; }
+    if (rule == 26) { subject->scrollRatio = (float)in["stored_ratio"].num(); subject->scrollRatioKnown = true; out["GetRatio"] = p.run("subject:GetRatio()")[0]["value"]; return out; }
+    if (rule == 28 || rule == 29) {
+        Node *replay = node(p, "ReplayMap", "replay");
+        J result;
+        if (rule == 28) result = p.call("replay:SetMapSize", in["actual_args"]);
+        else {
+            p.call("replay:SetMapSize", parseJson("[2,2,0]")); J args = J::array();
+            args.add(in["in_bounds"].boolean() ? 0 : 3); args.add(0); args.add(0); args.add(in["last_actual_arg"]);
+            result = p.call("replay:SetPlot", args);
+        }
+        if (!result.a.empty()) out["returned"] = values(result);
+        if (rule == 28 || result.a.empty()) out["result_count"] = p.arities.a.back(); return out;
+    }
     throw std::runtime_error("NOT RUN: resource/world/replay receiver fixture is not installed for this handle vector");
 }
 }

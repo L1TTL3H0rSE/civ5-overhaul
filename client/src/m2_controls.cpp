@@ -104,7 +104,13 @@ int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
         require(luaControl(L, 1) == n, "ReplayMap receiver required");
         J args = J::array();
         for (int i = 2; i <= lua_gettop(L); ++i) args.add(host.get(L, i));
+        if (host.nativeEnabled() && method == "SetPlot") {
+            require(args.a.size() >= 3 && n->replay["size"].a.size() == 2, "ReplayMap plot requires initialized extent");
+            int x = (int)luaL_checkinteger(L, 2), y = (int)luaL_checkinteger(L, 3);
+            if (x < 0 || y < 0 || x >= n->replay["size"][0].num() || y >= n->replay["size"][1].num()) return 0;
+        }
         ui.replayInput(n, method, args);
+        if (host.nativeEnabled()) return 1;
         throw std::runtime_error("UNKNOWN MEASURE-C4C-REPLAY Lua return stack; input recorded, no return invented");
     }
     return -1;
