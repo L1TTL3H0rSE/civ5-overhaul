@@ -1,4 +1,4 @@
-"""Execute the separate 225-vector C6 suite; expectations never enter client.exe."""
+"""Execute the separate 435-vector C6 suite; expectations never enter client.exe."""
 import json
 from pathlib import Path
 import subprocess
@@ -45,7 +45,7 @@ def main():
             summary[status] += counts[status]
         write(out / (path.stem + '.result.json'), rows)
         print(path.stem, counts, flush=True)
-    assert len(summary['vectors']) == 225 and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == 225
+    assert len(summary['vectors']) == 435 and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == 435
     assert identity(OUT / 'client.exe') == executable
     summary['completed'] = time.time()
     write(OUT / 'sv-vectors.json', summary)

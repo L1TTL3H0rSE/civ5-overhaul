@@ -436,3 +436,15 @@ push or merge occurred. The 14a boundary was respected: no analyst artifacts,
 The only authorized outside-tree write is the C3c pipeline status. Final review
 is implementer/Ponytail self-review, not independent acceptance. All-hidden and
 owner M1 acceptance remain blocked; unverified native/reference work is NOT RUN.
+
+C6d adds qualified visible strategic terrain, feature/wonder and relief quads
+on the CL3 snapshot at `C6c-declared-C6b-camera-v1` (**declared test camera**,
+3834x2120 RGBA8 UNORM, one sample). Its T129 frame draws 73 terrain plots,
+9 features, 20 relief sprites and 12 inherited resource icons; hidden plots
+are omitted. River supplied-cell UV and grid inset are implemented, while
+real river joins remain gaps. `sv_c6d_setup.py` preserves the accepted CL3
+inputs; `sv_c6d_tests.py` checks knowledge barriers and actual GPU readback.
+C6 is 345 PASS / 0 FAIL / 90 NOT RUN of 435; M1 remains 707/707 and
+`8f206612…`. See [C6d evidence](../stand/evidence/c6d-strategic-terrain.json)
+and [open questions](spec/c6d-open-questions.md): native conformance is
+**NOT VERIFIED until A6**, and C4d owns the separate CL4/HUD work.
