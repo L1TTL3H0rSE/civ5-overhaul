@@ -9,9 +9,12 @@ struct Cl4UserInterface : UserInterface {
     cl3events::Queue* callbacks;
     std::map<std::pair<int, int>, Cl4Notification> notifications;
     unsigned notificationUpdates;
+    bool hudUiEnabled;
+    int popupSemaphore;
     Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
         popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
-        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0) {}
+        selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0),
+        hudUiEnabled(false), popupSemaphore(0) {}
     ~Cl4UserInterface() { delete callbacks; }
 
     void enableCallbacks() {
@@ -101,7 +104,12 @@ struct Cl4UserInterface : UserInterface {
     }
     bool isFocused() override { return clientUiEnabled ? focused : UserInterface::isFocused(); }
     bool isFocusedWidget() override { return clientUiEnabled ? focusedWidget : UserInterface::isFocusedWidget(); }
-    bool isPopupUp() override { return clientUiEnabled ? popupUp : UserInterface::isPopupUp(); }
+    bool isPopupUp() override { return hudUiEnabled ? popupSemaphore > 0 : clientUiEnabled ? popupUp : UserInterface::isPopupUp(); }
+    void updateCityScreen(ICvCity1* oldCity) override {
+        if (!hudUiEnabled) { UserInterface::updateCityScreen(oldCity); return; }
+        cl3events::Event event("ui", "ui.updateCityScreen");
+        event.arg("pOldCity", "ICvCity1*", cl3events::city(oldCity)); event.emit();
+    }
     bool isCityScreenUp() override { return clientUiEnabled ? cityScreenUp : UserInterface::isCityScreenUp(); }
     int GetInterfaceModeValue() override { return clientUiEnabled ? modeValue : UserInterface::GetInterfaceModeValue(); }
     bool CanDoInterfaceMode(InterfaceModeTypes value, bool testVisible) override {

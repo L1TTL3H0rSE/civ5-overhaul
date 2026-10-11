@@ -163,6 +163,16 @@ CIV5CORE_API const char* civ5core_art_data(civ5core_handle handle);
  * winners are null until that session provider exists (CL6-03).
  */
 CIV5CORE_API const char* civ5core_mod_registry(civ5core_handle handle);
+/* CL6 opt-in HUD state: city-screen native blocking/timer semaphore and a
+ * separate popup semaphore. Install after CL4 UI, before contexts/input.
+ * Existing CL4 set_input remains a raw adapter snapshot; do not mix its city/
+ * popup flags with these transitions. City result: 1 accepted (also unchanged),
+ * 2 native-blocked, 0 error. Unblocked calls always queue ui.updateCityScreen;
+ * transitions additionally queue CL6.CityScreenChanged. No rendering is implied.
+ */
+CIV5CORE_API int civ5core_lua_install_hud_ui(civ5core_handle handle, lua_State* root);
+CIV5CORE_API int civ5core_ui_set_city_screen(civ5core_handle handle, int up);
+CIV5CORE_API const char* civ5core_hud_ui(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif
