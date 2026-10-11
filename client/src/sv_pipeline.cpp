@@ -99,8 +99,28 @@ ID3D11ShaderResourceView *SvPipeline::texture(Renderer &r,const std::vector<Text
     ID3D11Texture2D *resource=NULL;hr(r.device->CreateTexture2D(&d,&data[0],&resource),"mip upload");
     HRESULT result=r.device->CreateShaderResourceView(resource,NULL,&view);release(resource);hr(result,"texture view");return view;
 }
-void SvPipeline::draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,bool hd) {
+void SvPipeline::bind(Renderer &r) {
     if(!vs) initialize(r);
+    r.context->IASetInputLayout(layout);UINT stride=2*sizeof(float),offset=0;
+    r.context->IASetVertexBuffers(0,1,&vertices,&stride,&offset);r.context->VSSetShader(vs,NULL,0);
+    r.context->VSSetConstantBuffers(0,1,&constants);r.context->PSSetSamplers(0,1,&sampler);
+    float factors[]={1,1,1,1};r.context->OMSetBlendState(blend,factors,0xffffffff);
+    r.context->RSSetState(raster);r.context->OMSetDepthStencilState(depth,0);
+}
+void SvPipeline::submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom) {
+    J c=svConstants(p,pan,Vec(r.width,r.height),zoom);float data[12]={};
+    for(int k=0;k<4;++k) { data[k]=(float)c["draw_row0"][k].num();data[k+4]=(float)c["draw_row1"][k].num(); }
+    data[8]=(float)c["global_row0_xy"][0].num();data[9]=(float)c["global_row0_xy"][1].num();
+    D3D11_MAPPED_SUBRESOURCE mapped;hr(r.context->Map(constants,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"constant map");
+    memcpy(mapped.pData,data,sizeof(data));r.context->Unmap(constants,0);
+    float points[24];const Vec *q=p.hex ? svHexVertices : svQuadVertices;
+    for(int k=0;k<p.triangles()*3;++k) { points[2*k]=(float)q[svTriangleIndices[k]].x;points[2*k+1]=(float)q[svTriangleIndices[k]].y; }
+    hr(r.context->Map(vertices,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"primitive map");
+    memcpy(mapped.pData,points,p.triangles()*3*2*sizeof(float));r.context->Unmap(vertices,0);
+    ID3D11ShaderResourceView *view=texture(r,levels);r.context->PSSetShaderResources(0,1,&view);
+    r.context->PSSetShader(p.hex ? terrain : sprite,NULL,0);r.context->Draw(p.triangles()*3,0);
+}
+void SvPipeline::draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,bool hd) {
     // Called directly after Renderer::begin; restore its HUD bindings without clearing terrain.
     ID3D11Buffer *oldBuffer=NULL,*oldConstant=NULL;UINT oldStride=0,oldOffset=0,oldStencil=0;
     ID3D11DepthStencilState *oldDepth=NULL;
@@ -115,30 +135,55 @@ void SvPipeline::draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,
     };
     int submitted=0;
     try {
-        r.context->IASetInputLayout(layout);UINT stride=2*sizeof(float),offset=0;
-        r.context->IASetVertexBuffers(0,1,&vertices,&stride,&offset);r.context->VSSetShader(vs,NULL,0);
-        r.context->VSSetConstantBuffers(0,1,&constants);r.context->PSSetSamplers(0,1,&sampler);
-        float factors[]={1,1,1,1};r.context->OMSetBlendState(blend,factors,0xffffffff);
-        r.context->RSSetState(raster);r.context->OMSetDepthStencilState(depth,0);
+        bind(r);
         for(size_t i=0;i<draws.a.size();++i) {
             const J &row=draws[i];if(!row.has("primitive")) continue;const J &m=row["primitive"];SvPrimitive p;
             p.hex=m["hex"].boolean();p.origin=Vec(m["origin"][0].num(),m["origin"][1].num());p.size=Vec(m["size"][0].num(),m["size"][1].num());
             p.uvOrigin=Vec(m["uv_origin"][0].num(),m["uv_origin"][1].num());p.uvScale=Vec(m["uv_scale"][0].num(),m["uv_scale"][1].num());
-            J c=svConstants(p,pan,Vec(r.width,r.height),zoom);float data[12]={};
-            for(int k=0;k<4;++k) { data[k]=(float)c["draw_row0"][k].num();data[k+4]=(float)c["draw_row1"][k].num(); }
-            data[8]=(float)c["global_row0_xy"][0].num();data[9]=(float)c["global_row0_xy"][1].num();
-            D3D11_MAPPED_SUBRESOURCE mapped;hr(r.context->Map(constants,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"constant map");
-            memcpy(mapped.pData,data,sizeof(data));r.context->Unmap(constants,0);
-            float points[24];const Vec *q=p.hex ? svHexVertices : svQuadVertices;
-            for(int k=0;k<p.triangles()*3;++k) { points[2*k]=(float)q[svTriangleIndices[k]].x;points[2*k+1]=(float)q[svTriangleIndices[k]].y; }
-            hr(r.context->Map(vertices,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"primitive map");
-            memcpy(mapped.pData,points,p.triangles()*3*2*sizeof(float));r.context->Unmap(vertices,0);
-            ID3D11ShaderResourceView *view=texture(r,art.mips(row["asset"].str(),hd));r.context->PSSetShaderResources(0,1,&view);
-            r.context->PSSetShader(p.hex ? terrain : sprite,NULL,0);r.context->Draw(p.triangles()*3,0);++submitted;
+            submit(r,p,art.mips(row["asset"].str(),hd),pan,zoom);++submitted;
         }
     } catch(...) { restore();throw; }
     restore();report["normal_pass_draws_per_frame"]=submitted;report["inherited_resource_draws_per_frame"]=(int)draws.a.size()-submitted;
     writeText("client/out/sv-pipeline.json",report.dump()+"\n");
+}
+J SvPipeline::probe(const J &in) {
+    require(in["viewport"].a.size()==2,"GPU probe viewport");unsigned w=(unsigned)in["viewport"][0].num(),h=(unsigned)in["viewport"][1].num();
+    require(w>0 && h>0 && w<=512 && h<=512 && in["cases"].a.size()<=32,"bounded synthetic GPU probe");
+    Renderer r(w,h,1,false);J result=J::object();result["cases"]=J::array();result["driver"]=r.probe["driver"];
+    std::vector<std::vector<Texture>> levels(in["cases"].a.size());
+    for(size_t n=0;n<in["cases"].a.size();++n) {
+        const J &c=in["cases"][n];require(c["mips"].a.size()>0 && c["mips"].a.size()<=10,"GPU probe mip chain");
+        for(size_t i=0;i<c["mips"].a.size();++i) {
+            const J &m=c["mips"][i];Texture t;t.w=(unsigned)m["width"].num();t.h=(unsigned)m["height"].num();
+            require(t.w>0 && t.h>0 && t.w<=64 && t.h<=64 && m["rgba"].a.size()==size_t(t.w)*t.h*4,"GPU probe texels");
+            for(size_t j=0;j<m["rgba"].a.size();++j) {
+                double value=m["rgba"][j].num(-1);require(value>=0 && value<=255 && floor(value)==value,"GPU probe byte");t.rgba.push_back((Byte)value);
+            }
+            levels[n].push_back(t);
+        }
+        r.begin();float bg[4];require(c["background"].a.size()==4,"GPU probe background");
+        for(int i=0;i<4;++i) bg[i]=(float)c["background"][i].num();r.context->ClearRenderTargetView(r.target,bg);bind(r);
+        Vec center(c["center"][0].num(),c["center"][1].num());
+        SvPrimitive p=c["hex"].boolean() ? svTerrain(center,(int)c["map_width"].num(),(int)c["copy"].num(),c["grid"].boolean(),c["phase"].num()) : svSprite(center,1,0);
+        if(c.has("uv_origin")) p.uvOrigin=Vec(c["uv_origin"][0].num(),c["uv_origin"][1].num());
+        if(c.has("uv_scale")) p.uvScale=Vec(c["uv_scale"][0].num(),c["uv_scale"][1].num());
+        Vec pan(c["pan"][0].num(),c["pan"][1].num());submit(r,p,levels[n],pan,1);
+        if(c.has("second_center")) { Vec q(c["second_center"][0].num(),c["second_center"][1].num());submit(r,svTerrain(q,166,0,false,0),levels[n],pan,1); }
+        ID3D11Texture2D *back=NULL,*staging=NULL;hr(r.swap->GetBuffer(0,__uuidof(ID3D11Texture2D),(void **)&back),"GPU probe backbuffer");
+        D3D11_TEXTURE2D_DESC d;back->GetDesc(&d);d.Usage=D3D11_USAGE_STAGING;d.BindFlags=0;d.CPUAccessFlags=D3D11_CPU_ACCESS_READ;
+        HRESULT code=r.device->CreateTexture2D(&d,NULL,&staging);if(FAILED(code)) { release(back);hr(code,"GPU probe staging"); }
+        r.context->CopyResource(staging,back);release(back);D3D11_MAPPED_SUBRESOURCE mapped;
+        code=r.context->Map(staging,0,D3D11_MAP_READ,0,&mapped);if(FAILED(code)) { release(staging);hr(code,"GPU probe readback"); }
+        Bytes pixels(size_t(w)*h*4);for(unsigned y=0;y<h;++y) memcpy(&pixels[size_t(y)*w*4],(Byte *)mapped.pData+size_t(y)*mapped.RowPitch,w*4);
+        r.context->Unmap(staging,0);release(staging);
+        J row=J::object();row["id"]=c["id"];row["samples"]=J::array();
+        for(size_t i=0;i<c["points"].a.size();++i) {
+            int x=(int)c["points"][i][0].num(),y=(int)c["points"][i][1].num();require(x>=0 && y>=0 && x<(int)w && y<(int)h,"GPU probe sample bounds");
+            size_t at=(size_t(y)*w+x)*4;row["samples"].add(numbers(pixels[at],pixels[at+1],pixels[at+2],pixels[at+3]));
+        }
+        row["rgba_sha256"]=hash(pixels);result["cases"].add(row);
+    }
+    result["pipeline"]=report;result["scope"]="synthetic texture/readback checks of actual C6d GPU submission; no game/world or native reference";return result;
 }
 static J blendColor(const J &s,const J &d) {
     require(s.a.size()==4 && d.a.size()==4,"blend RGBA inputs");J out=J::array();double a=s[3].num();

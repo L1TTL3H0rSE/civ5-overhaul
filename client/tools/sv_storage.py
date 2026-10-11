@@ -17,7 +17,10 @@ STORAGE = Path('D:/civ5-c6d-20261011/runs')
 def write(path, value):
     path = path.resolve()
     assert path.is_relative_to(STORAGE.resolve()), 'D: run evidence only'
-    path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    text = json.dumps(value, indent=2) + '\n'
+    if len(text.encode('utf-8')) >= 1024**2:
+        disk_gate('write ' + path.name)
+    path.write_text(text, encoding='utf-8')
 
 
 def large_directory(path):
@@ -70,6 +73,8 @@ def prepare_run(name, profile_name):
         else:
             before = identity(source)
             target.parent.mkdir(parents=True, exist_ok=True)
+            if before['bytes'] >= 1024**2:
+                disk_gate('run copy ' + source.name)
             shutil.copy2(source, target)
             after = identity(target)
             assert before['sha256'] == after['sha256'] and identity(source) == before

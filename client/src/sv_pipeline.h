@@ -14,12 +14,15 @@ class SvPipeline {
     ID3D11SamplerState *sampler;
     std::map<const Texture *,ID3D11ShaderResourceView *> textures;
     void initialize(Renderer &r);
+    void bind(Renderer &r);
+    void submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom);
     ID3D11ShaderResourceView *texture(Renderer &r,const std::vector<Texture> &levels);
   public:
     J report;
     SvPipeline();
     ~SvPipeline();
     void draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,bool hd);
+    J probe(const J &input);
 };
 J svConstants(const SvPrimitive &p,Vec pan,Vec viewport,double zoom);
 J svPipelineVector(const J &input);

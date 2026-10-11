@@ -1,4 +1,5 @@
 #include "sv_draw.h"
+#include "sv_knowledge.h"
 namespace c3 {
 static int appendPlot(J &draws,const std::string &layer,const J &plot,const J &entry,const J &snapshot,const J &camera,Vec viewport,Vec pan,double zoom) {
     Vec center=svCenter((int)plot["x"].num(),(int)plot["y"].num(),(int)snapshot["height"].num());
@@ -54,12 +55,13 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     report["core_terrain_art_joins"]=(int)terrains.size();report["terrain_failures"]=J::array();
     J &coverage=report["terrain_coverage"];
     coverage["eligible_visible_plots"]=coverage["drawn_plots"]=coverage["outside_viewport"]=coverage["missing_art"]=coverage["knowledge_unavailable"]=0;
-    coverage["revealed_hidden_omitted"]=coverage["unexplored_omitted"]=0;
+    coverage["revealed_hidden_omitted"]=coverage["unexplored_omitted"]=coverage["visible_facts_unavailable"]=0;
     int terrainDraws=0,terrainPlots=0,outsideTerrain=0,visibleTerrain=0;
     for(size_t i=0;i<snapshot["plots"].a.size();++i) {
         const J &p=snapshot["plots"][i];
-        if(!p["visible"].boolean() || !p["revealed"].boolean()) {
-            const char *key=p["revealed"].boolean() ? "revealed_hidden_omitted" : "unexplored_omitted";
+        std::string gap=svKnowledgeGap(p,"terrain");
+        if(!gap.empty()) {
+            const char *key=gap=="unexplored" ? "unexplored_omitted" : gap=="revealed-hidden" ? "revealed_hidden_omitted" : "visible_facts_unavailable";
             coverage[key]=coverage[key].num()+1;coverage["knowledge_unavailable"]=coverage["knowledge_unavailable"].num()+1;continue;
         }
         ++visibleTerrain;
@@ -93,9 +95,14 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     for(int stage=0;stage<3;++stage) {
         std::string layer=spriteLayers[stage];J &c=report["layer_coverage"][layer];
         c["eligible_visible_plots"]=c["drawn_plots"]=c["draws"]=c["outside_viewport"]=c["missing_art"]=c["disabled"]=c["suppressed_by_wonder"]=c["unresolved_wonder"]=0;
-        c["knowledge_unavailable"]=coverage["knowledge_unavailable"];
+        c["knowledge_unavailable"]=c["visible_facts_unavailable"]=0;
         for(size_t i=0;i<snapshot["plots"].a.size();++i) {
-            const J &p=snapshot["plots"][i];if(!p["visible"].boolean() || !p["revealed"].boolean()) continue;
+            const J &p=snapshot["plots"][i];std::string gap=svKnowledgeGap(p,layer);
+            if(!gap.empty()) {
+                c["knowledge_unavailable"]=c["knowledge_unavailable"].num()+1;
+                if(gap=="visible-current-facts-unavailable") c["visible_facts_unavailable"]=c["visible_facts_unavailable"].num()+1;
+                continue;
+            }
             int feature=(int)p["feature"].num(-1);bool known=features.count(feature)!=0;
             bool wonder=known && features[feature]["NaturalWonder"].num()!=0;
             std::string relief=svRelief((int)p["plot_type"].num(-1));
@@ -131,10 +138,11 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     }
     J &river=report["layer_coverage"]["river"];
     river["eligible_visible_plots"]=river["drawn_plots"]=river["outside_viewport"]=river["missing_art"]=0;
-    river["knowledge_unavailable"]=coverage["knowledge_unavailable"];river["supplied_cells"]=0;river["visible_edges"]=snapshot["counts"]["river_edges"];
+    river["knowledge_unavailable"]=0;river["supplied_cells"]=0;river["visible_edges"]=snapshot["counts"]["river_edges"];
     for(size_t i=0;i<snapshot["plots"].a.size();++i) {
         const J &p=snapshot["plots"][i],&r=p["river"];
-        if(p["visible"].boolean() && p["revealed"].boolean() && (r["ne"].boolean() || r["w"].boolean() || r["nw"].boolean()))
+        if(!svKnowledgeGap(p,"river").empty()) { river["knowledge_unavailable"]=river["knowledge_unavailable"].num()+1;continue; }
+        if(r["ne"].boolean() || r["w"].boolean() || r["nw"].boolean())
             river["eligible_visible_plots"]=river["eligible_visible_plots"].num()+1;
     }
     river["unresolved_topology"]=river["eligible_visible_plots"];river["reason"]="C6-TERRAIN-08 supplied-cell UV implemented; real edge-to-cell/anchor/join mapping UNKNOWN, omitted";
@@ -157,10 +165,12 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     }
     report["core_resource_art_joins"]=(int)resources.size();
     report["resource_failures"]=J::array();
+    report["resource_coverage"]["knowledge_unavailable"]=0;
     int eligible=0,outside=0,noPrimitive=0;
     for (size_t i=0;i<snapshot["plots"].a.size();++i) {
         const J &p=snapshot["plots"][i];
-        if (!p["visible"].boolean() || !p["revealed"].boolean() || !p.has("resource") || p["resource"].num()<0 || !sv["icons"]["resources"].boolean()) continue;
+        if(!svKnowledgeGap(p,"resource").empty()) { report["resource_coverage"]["knowledge_unavailable"]=report["resource_coverage"]["knowledge_unavailable"].num()+1;continue; }
+        if(p["resource"].num()<0 || !sv["icons"]["resources"].boolean()) continue;
         ++eligible;
         int resource=(int)p["resource"].num();
         if (!resources.count(resource)) {

@@ -407,5 +407,72 @@
       ],
       "matches_c3f": true
     }
+  },
+  "knowledge_checkpoint": {
+    "checks": {
+      "status": "PASS",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\client.exe",
+        "bytes": 5005312,
+        "sha256": "4539de9a7bd56b32a2575799d9769136a615efd4cf113d3835cfae55cfc84c9f"
+      },
+      "knowledge_cases": 61,
+      "gpu_cases": 8,
+      "gpu_pixels": 25
+    },
+    "checks_sha256": "d6259f670f95df2c1389d21bd1dffba80dcd0ed4ecb6f7d69762bcf1c5696e87",
+    "m1": {
+      "step": "c4b-c6d-final",
+      "executable": {
+        "bytes": 5005312,
+        "sha256": "4539de9a7bd56b32a2575799d9769136a615efd4cf113d3835cfae55cfc84c9f"
+      },
+      "profile": {
+        "bytes": 570845,
+        "sha256": "f460bd0a8901b22915abee40da358b5022080595ebd6ac893978d84e94184cd0"
+      },
+      "self_test_exit": 0,
+      "vectors": {
+        "total": 707,
+        "actual_outcomes": 707,
+        "PASS": 707,
+        "FAIL": 0
+      },
+      "contexts": {
+        "attempted": 45,
+        "completed": 45,
+        "failed": 0,
+        "include_attempts": 96,
+        "diagnostic_free": 41,
+        "include_completed": 96,
+        "include_failed": 0,
+        "top_level_completed": 45,
+        "callback_attempts": 47,
+        "callback_completed": 47,
+        "contexts_with_callbacks": 42,
+        "contexts_with_failed_callbacks": 0
+      },
+      "frames": [
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-final\\menu.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 224441035692,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-final\\menu-2.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 224458593119,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-final\\menu-3.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 224474596567,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        }
+      ],
+      "matches_c3f": true
+    }
   }
 }
