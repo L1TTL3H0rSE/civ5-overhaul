@@ -106,6 +106,52 @@ Interrupted edits were reviewed and completed. Combined engine/Ponytail
 self-review only; full client acceptance, long soaks and exact exe event parity
 remain **NOT RUN**.
 
+---
+
+# S1b
+
+**STATUS: DONE for the authorized S1b steps 1–5; codex/S1b.** S1-3D-v1: **303 PASS / 0 FAIL / 0 ERROR / 0 SKIP**, scene semantic audit and implementer artifact review **PASS** for small/heavy at P2 3834×2120 and 1920×1080. M1 **707/707 kept**, self-test PASS, three P2 frames retain `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`. M2 **NOT VERIFIED (absent)**. S1d is excluded: **NO DECISION** on the map stack and no valid frame/startup/memory performance result.
+
+Resumed after the owner pause/reboot on 11 October Moscow time, from `34389f5`. The two unfinished C++ validation edits were reviewed and retained; `account.py` was completed and exercised. Every interrupted native operation counted as NOT RUN and was replaced by fresh execution. The pinned S1a commit remains `c6afea28ee8a86a26c857d3f87449d87f7fbbf91`; launch/main `ce74fdd3809e373035731e5686d719703670c3b2`. All spec/vector files retain their canonical UTF-8/LF hashes; four FPK containers and 48 payloads match, with exactly 23 startup scene payloads.
+
+## Execution and scene evidence
+
+- Checked GR2/GSD container/codec/fixup/descriptor decoding, mesh/binding/skeleton, all 69 IdleA curves: all eight actual-result families repeat identically. The first execution exposed implementation errors in empty GSD string handling, descriptor field names/material paths and hexadecimal terrain CSV masks; fixed without changing expectations. Seven malformed GR2s, three malformed maps and an absent transform are rejected. All 863 bind vertices reconstruct within the supplied tolerance.
+- Five real Europe CSV/H inputs generate N=16 terrain; one Warrior/42 trees for small, 50 Warriors/1,368 trees for heavy. Shared static meshes/textures, one draw per instance, no culling or batching: 92/3,018 draws and 76,274/2,502,244 triangles. Six complete BC3 UNORM mip chains, the specified camera, fixed render states and common shader.
+- Independent audit checks the raw crop/census, every placement against H heights, texture bindings/states, deterministic pose clocks and exact palette upload bytes. GPU stream-output reads the actual vertex shader for every unit vertex: 863 per small pose and 43,150 for heavy frame 0, matching CPU position/normal calculations. All 50 heavy palettes differ and advance. Small world matrices at frames 0/90/180 match the vector oracles.
+- P2 small frames 0/90/180 and heavy frame 0, plus both 1080p workloads, were captured losslessly and inspected as saved artifacts. All eight PNGs repeated byte for byte after final cleanup. The patch is complete with visible relief/forest groups and changing idle pose; no image rescaling/cropping. Visual review is implementer self-review, not independent native/owner acceptance.
+- M1 used only `python client/build.py` and the unchanged C2 runner in this worktree. Its first vector attempt stopped on absent retained DB inputs; exact hash-matching historical snapshots were copied read-only from main into our output. Final 707/707 and self-test pass. Screenshot exit 2 retains inherited EULA/hidden-text diagnostics. Normal client sources, shared runner and `client/spec` are unchanged. Owner M1 pixel acceptance stays NOT VERIFIED.
+
+## Accounting
+
+| Added source area | Nonblank lines |
+|---|---:|
+| Import/container | 641 |
+| Mesh/skeleton/animation | 629 |
+| Terrain | 764 |
+| Material/shader | 146 |
+| Renderer/platform | 496 |
+| Diagnostics/vector runner/build | 855 |
+| Total added | 3,531 |
+
+Compiled read-only C3 common/assets source and headers: **1,282 reused lines, zero modified**; total target own-code footprint **4,813**. Reused offline FPK preflight tooling is listed separately. Generated source zero; generated XML manifest five lines/548 bytes.
+
+Release AMD64 clang-cl/lld-link 19.1.7, VC9 `/MD`, SDK 7.0, `/O2`, jobs=1, no LTO/debug symbols/fast-math option. Runtime D3DCompile uses the Windows compiler DLL. Three empty-output builds: median **27.421 s**, range 26.703–28.342; five no-op: **0.087 s**, 0.084–0.095; five timestamp-only scene.cpp+link: **3.434 s**, 3.090–3.485. Timestamp/content restored. Gate queries are included, compiler/linker time separately retained. These are concurrent-session build observations, including overlap with part of our M1 regression, not a quiet cross-stack comparison. The scene and measured binaries differ only in their PE COFF timestamp; original files were not modified for that check.
+
+EXE **1,306,624 bytes**; own deployable EXE/HLSL/hash-only manifest **1,329,914 bytes**. Two loaded non-OS VC9 CRT DLLs **1,500,952 bytes**; complete installed VC90 assembly **1,748,842 bytes**, giving **3,078,756 bytes** with own artifacts. Complete assembly accounting includes the unused managed CRT and manifest. No installer or redistributable package was created. New external dependencies **zero**; LLVM, SDK, VC9, Python, all linked libraries and observed OS/driver/runtime modules are recorded. Owner assets are excluded from package size. Existing C1 FPK helpers read whole containers, while startup extracts/hashes/decodes only the 23 selected scene payloads; no preconverted cache.
+
+## Boundaries and remaining work
+
+Every compiler/linker, runtime shader compile and scene launch was gated at ≥6,144 MiB free commit. Relaunch: **225 checks, zero waits**, minimum **20,250.75 MiB**; retained prior-launch logs contain **26 wait decisions** (23 S1, 3 normal-client), 60 s requested each, with the final old wait interrupted by pause/reboot. Requested intervals are not asserted to be completed wait duration. No process was killed.
+
+14a complied: no `host/work/analysis/**`, Firaxis EXE/DLL, third-party Granny reader code, game/engine or Computer Use. No downloads, installed-data/mod/save/fixture/pin/reference/VP edits, other worktree edits, push or merge. The owner-requested pipeline status is the only outside-worktree write. Debugging concerned our own executable only.
+
+Eight inherited native UNKNOWN rules remain in [OPEN-QUESTIONS](../client/s1/OPEN-QUESTIONS.md). No new blocking contract discrepancy remains. First-frame instrumentation samples are **NOT VALID — interference**; the hidden acceptance window and serialized GPU query reads are unsuitable for throughput comparison. S1d still needs equivalent presentation, delayed query collection, bounded memory sampling and the quiet paired campaign. No claim about rivers/roads/water/fog/LOD, native terrain/shader math, animation transitions or full-map compatibility.
+
+Sources/reproduction: [README](../client/s1/README.md). Compact hashes/counts/configuration/accounting: [evidence](../stand/evidence/s1b-cpp-scene.json). Full actual/expected results, audits and screenshots stay ignored under `client/s1/out/`. This is combined implementer contract/Ponytail self-review, not an independent review.
+
+---
+
 # C3g
 
 **STATUS: DONE for the declared-profile provider checkpoint.** **45/45 complete; 707 PASS / 0 FAIL / 0 NOT RUN**, all 707 actual outcomes in 27 families. Owner M1 acceptance, Astra MEASURE-C2E-SOURCES/PIPELINE/BC1 and pixels remain **NOT VERIFIED**. This is implementer execution and self-review under decision 14a, not independent native acceptance.
