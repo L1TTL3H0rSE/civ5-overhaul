@@ -285,11 +285,17 @@ into the same object; native trade commands still operate on it. The ordinary
 host and core callers that never request this bridge retain their old release
 behavior. No command parser or diplomacy choice was changed. Treat contents as
 live, use commands through `submit`/`end_turn`, and close caller Lua before core.
+After the measured T128→T129 trade-screen close, this same object is empty but
+has from/to 16/0 and native unsigned start/duration/end values 4294967295.
+The readback preserves those values; it does not recast them as signed −1.
 
 All bridges run on the opening thread. Lua coroutines sharing the attached
-registry may query; an independent state is refused. A push returns 1 and adds
+registry may query; an independent state is refused. An object push returns 1 and adds
 exactly one result, or 0 with `last_error` and no result. The in-process fault
 domain and inherited allocation/assertion limits documented above still apply.
+Only `ui_drain_callbacks` may reenter an in-progress engine operation. Other
+CL4 calls require the healthy idle core; the CL3 pending-command exception is
+unchanged. Copy borrowed JSON before making another JSON-returning call.
 
 Selection/input additions:
 
@@ -321,6 +327,12 @@ loaded values, not a claim about the original executable's first-frame choice.
 The probe selects actual Warrior1002 and Rome1174, checks native object identity,
 clears to nil, and checks refusals without changing the player observation.
 Changing focus changes the real `Game.CanDoControl(CONTROL_SELECTCAPITAL)` result.
+The native `CanDoInterfaceMode` query delegates to the selected unit. UnitPanel's
+visible-action loop is exercised with its real `(id,plot,testVisible)` arguments;
+invisible target-bearing missions must not be queried without their targets.
+VP's `canDoControl(CONTROL_TOGGLE_STRATEGIC_VIEW)` itself calls the UI. That
+request is preserved as `ui.ToggleStrategicView`; only the client changes its
+renderer state. The core does not claim a rendered strategic view.
 
 G02 is only partly covered. Multi-selection/toggle/audio semantics, cycling,
 `DoSelectCityAtPlot` with production effects, `HandleAction`, mode-targeted
@@ -328,6 +340,11 @@ missions and other gameplay changes require the shared player_v1 entry points
 owned by R12. CL4 neither calls mutating native Lua as a substitute nor guesses
 a wire request. Client window/context focus, popup lifecycle and render state
 remain client inputs; selection alone does not imply a city screen is visible.
+In particular, UnitPanel:667's `UI.SelectUnit(unit)` converts the omitted second
+argument to **false** under C5-SELECT-02. It explicitly refuses here because the
+shared host currently requires `clear=true`; it must not be silently normalized
+to true. R12 must qualify the `selectUnit(unit,false,false,false)` shared path
+before C4d can use that unchanged click handler. The probe retains this refusal.
 
 Notification/HUD services:
 
@@ -337,6 +354,10 @@ Notification/HUD services:
   preserve native parameter names/types and production order. The HUD stream
   omits GameEvents/LuaEvents; its sequence numbers are independent. Drain in
   batches until `[]`; strings are borrowed until the next JSON-returning call.
+  The UI installer (or the first callback drain) enables that second queue and
+  copies still-undrained load callbacks from CL3's queue. Install before draining
+  CL3 if those earlier UI records are needed; already consumed history cannot
+  be recovered. Old callers that never enable CL4 do not allocate this queue.
 - `civ5core_ui_notifications` returns the active player's callback cache, keyed
   by player and native lookup ID, sorted by ID for inspection. It is not a
   fabricated saved list or a UI bundle order. An Add for an existing ID updates
@@ -412,3 +433,58 @@ probe's resolver raises that real absence and native VP records
 historical failure counts. Loading the complete unchanged VPUI context stack
 remains a client/source-resolution dependency; G12 synchronous gameplay hook
 ownership and original event scheduling are still open.
+
+CL4 reproduction and C4d handoff:
+
+Use a fresh run parent under ignored `host/work/cl4/` that is a junction to a
+private directory on D:. Never delete old evidence to make room. Set
+`CIV5_CL4_DISK_GATE_LOG` to its `disk-gates.jsonl`; the shared admission helper
+then checks C: before every compiler/linker and core load, waiting 60 seconds
+and recording each sample below 10 GiB. Keep the 6144 MiB commit gate and the
+8192 MiB 43-civ DLL link gate. The unchanged CL2/CL3 regression callers run with
+only their private `WORK` directory configured to this D: run parent.
+
+```powershell
+$env:CIV5_TOOLCHAIN='C:\Dev\_Personal\_Mods\civ5\toolchain'
+$env:CIV5_VP_SRC='C:\Dev\_Personal\_Mods\civ5\vp-src'
+$env:CIV5_CL4_DISK_GATE_LOG='D:\<private-CL4-runs>\disk-gates.jsonl'
+python host/cl4_probe/prepare.py
+python host/build_x64.py --vp host/work/cl4/vp --major-civs 43 --jobs 2 --core --offline
+python host/cl4_probe/build.py
+python host/cl4_probe/run.py --out host/work/cl4/resume/probe-a
+python host/cl4_probe/run.py --out host/work/cl4/resume/probe-b
+python host/cl4_probe/regression.py --kind cl2 --bundle host/out/x64-43 --out host/work/cl4/resume/cl2
+python host/cl4_probe/regression.py --kind cl3 --bundle host/work/cl4/cl3-baseline --out host/work/cl4/resume/cl3-baseline
+python host/cl4_probe/regression.py --kind cl3 --bundle host/out/x64-43 --out host/work/cl4/resume/cl3-current
+python host/cl4_probe/compare.py --baseline host/work/cl4/resume/cl3-baseline --current host/work/cl4/resume/cl3-current --first host/work/cl4/resume/probe-a --second host/work/cl4/resume/probe-b --out host/work/cl4/resume/comparison.json
+```
+
+For the additional T130 regression, run both CL3 bundles with
+`--finish-edited-turn` and fresh output directories, then compare that pair with
+the same helper. This is the inherited Forge/move/skip script, not C5a's separate
+canonical Library/fortify acceptance script.
+
+`prepare.py` preserves and hashes existing copies; it refuses a mismatch rather
+than overwriting. The regression helpers require the preserved, hash-verified
+CL2/CL3 bundles. `--offline` refuses a missing local Lua archive. The reference
+probe uses the ordinary host load path and native interface getters, then
+destroys its private Deal; it does not change the ordinary host executable.
+The CL4 probe also replays its offered commands through the ordinary host and
+checks copied save/database/source hashes before and after every process.
+The final measured deployment is `host/work/cl4/qualified-bin-4/`: it retains
+the full offline VP/host/Lua build and rebuilds the changed core translation
+unit. Use its `--bundle` path for the recorded qualification; a fresh full build
+from the final sources can instead populate the default output directory.
+
+| C4b / C5a frontier | C4d integration route and remaining boundary |
+|---|---|
+| Observed 1, 67 scratch calls; C4-STATE-04 | Install UI before EUI includes; `UI.GetScratchDeal` is the actual cached DLL object. |
+| Public ABI City/Unit/Plot; G02 | Native pushes plus validated selection/input snapshot; refresh borrowed entities after gameplay changes. Group/cycle/action commands and omitted-flag SelectUnit remain R12 dependencies. |
+| Public ABI notifications; G03 | Drain callbacks, request rebroadcast, schedule native update, then deliver seven copied Added scalars/two Removed scalars. Activation/dismissal still require R12. |
+| Observed 2; C4-MINIMAP-02/03 | Consume the renderer request and map-cell metadata; the renderer must supply the actual texture and four event numbers. |
+| Public ABI InitLuaFramework; G12 | Bootstrap on the attached root before context registration; preserve the observed missing `VPUI_loader` error. |
+| Lifecycle producer; G12 | Native autosave/dirty/popup callbacks are available. Client dispatch, synchronous gameplay listener ownership and original timing remain unqualified. |
+
+Observed frontier items 3–6 (other client providers, source/XML resolution,
+controls and rendering) are outside this engine bridge delivery. The result is
+an engine-probe qualification, not acceptance of the unchanged in-game HUD.
