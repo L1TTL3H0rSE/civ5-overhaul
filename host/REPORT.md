@@ -1,5 +1,55 @@
 # R12
 
+## Integration with main, 11 October morning
+
+**Integration PASS; overall R12 remains PARTIAL for organic continuation.**
+Merged main `62801c0604cdbc2d20d21854203d5f97f9a7e934` locally on `codex/R12`, merge `8c57592`.
+A fresh offline 43-civ build compiled all 173 VP translation units with two jobs;
+all 224 build operations and two CL4 reference operations have admission receipts.
+Minimum admitted free commit: 16624.41 MiB;
+43-civ links require 8192 MiB, other compiler/load operations 6144 MiB.
+C: stayed above 10 GiB; no memory wait occurred during the successful build.
+
+| Merged bundle qualification | Result |
+|---|---|
+| Unchanged CL2 caller | 42/42 HUD fields, all eight T128/T139 files byte-identical; retained growth 9,306,112 bytes under the unchanged 16,777,216-byte bound |
+| CL3 | T129 and T129→T130, producer save/reload and standalone replay PASS; 10/11 boundary comparisons, tolerance 0 |
+| Historical CL3 comparison | 50/52 and 54/56 exact files; only the two pending trade observations contain the accepted R12-1 message and Accept/counteroffer additions; every other field is equal |
+| CL4 enabled | Two fresh processes; bridges vs DLL getters and standalone PASS; 46 snapshot/observation files and four callback streams byte-identical |
+| R12 | All 34 legal/refusal unit/build pairs and all 12 original trade scenarios plus a short Edit check PASS through CL4-enabled core and ordinary standalone host; all nine R11 offer tuples accepted; producer reloads PASS |
+| Hostile warning | Native MEAN_RESPONSE button2 at T133/player14, assistance 0→−225, war 0→0 in both adapters |
+| Tests and patch order | host 66 tests (3 skipped), stand 148 (34 skipped), CL4 5 tests; original 17 x64/11 x86 and opt-in R12 20 x64/12 x86 patch application PASS |
+
+The initial merged compile exposed a concrete UI-type const_cast error in the
+accepted-deal callback; the fix casts through the owning Engine. Close now releases
+both CL3 and CL4 queues before native teardown. Disk-gate receipts are serialized
+for parallel compiler threads. CL4 reference builds preserve linker paths across
+the private output junction.
+
+The first CL4 replay correctly failed R12's all-journal guard: client-only selection
+inputs had no standalone equivalent. The probe now performs those checks in a
+separate fresh load, preserves their two callback streams, and reloads the original
+input for common gameplay. No journal exclusion or native guard was added.
+The failed build, missing-zlib deployment attempts and selection mismatch remain
+in the integration evidence. The unchanged verified local zlib was staged without
+downloads; original inputs and previous artifacts were preserved.
+
+To fit the launch budget, the two long embassy scenarios ran ahead in fresh processes. The original coordinator later refused their existing output directory before starting a duplicate native process. Its scheduling failure is retained; the resumed coordinator verifies the original successful commands, binary hashes and reports, followed by the full journal audit. All reported native cases have their own completed process receipts.
+
+Merged game DLL SHA256 `00d5df74a1fdadc3e9550eb2ac4e1240ced4a3e7613e4b91b628f28bd0781d45`;
+core `32396f4a11b4c57771b9ffec9a8bdf9f162b2b3784eed7fbd3a2d270f015b608`; host `331c17a7e978249573fa46fd2290b0102e6a8f45654949db84dd936d77d515c3`.
+[Evidence](../stand/evidence/r12-owner-game.json), key `integration`, contains
+per-case reports, exact refusals, timings, hashes and the retained failures.
+Raw artifacts and reproducible task receipts are under `host/work/r12/integration/`;
+current status is `host/work/pipeline/R12/impl-status.md`.
+
+Organic continuation was not re-qualified by this integration run: its recorded
+T178 Congress prerequisites and promotion XP absence remain absence, not coverage.
+Full client M3/M4, war-producing MEAN_RESPONSE and original-client conformance
+remain outside these probes. The prior R12 limits and evidence below stay in force.
+
+### Earlier R12 qualification
+
 **STATUS: PARTIAL.** The shared x64 player boundary now executes native trade
 acceptance/editing/counteroffers, the hostile warning response, the added human
 unit commands, first contact, cooperative-war requests and generous gifts.

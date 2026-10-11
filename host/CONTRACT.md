@@ -6,6 +6,8 @@ rules remain in force. The standalone stdio session accepts a read-only line
 `legal_commands`; it returns the same JSON as `civ5core_legal_commands` and does
 not consume a request ID. Always refresh the list after submitting a command.
 
+The merged CL4 core retains the DLL's published scratch Deal allocation across trade closure; R12 edits/acceptance still use the shared command boundary. Existing selection/input bridges remain separate from gameplay commands. CL4 notification activation/dismissal and unsupported selection flag combinations retain their explicit refusals.
+
 | Request type | Parameters after TYPE | Native validation / execution |
 |---|---|---|
 | `fortify`, `sleep`, `alert`, `heal`, `pillage` | `-1 -1 -`; UNIT is the owned unit | `CanStartMission`, then the corresponding `ResponsePushMission`; heal is `MISSION_HEAL` until healed. |

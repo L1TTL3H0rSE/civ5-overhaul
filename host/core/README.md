@@ -249,7 +249,7 @@ The core and executable retain the **17 unchanged x64 VP patches, in order**,
 then R12 adds `vp_peace_notification.patch`, `vp_player_path_preview.patch`
 and `vp_player_path_zoc.patch` (12 x86 / 20 x64 in the opt-in check).
 The source checker keeps the original 11/17 defaults; `--r12` checks 12 x86 /
-19 x64 patches. The path-preview patch is x64-only. The checker applies patches only to fresh private source copies; its
+20 x64 patches. The path-preview patches are x64-only. The checker applies patches only to fresh private source copies; its
 x86 branch is a source-only check, not an engine run. The build expects a full
 private source tree with that x64 sequence already applied. Use two build jobs;
 the existing `civ5host64.exe` is built alongside the added DLL.
@@ -273,6 +273,29 @@ evidence. It runs the unchanged CL2 caller beside copies of the new DLLs, then
 compares both T128/T139 host load cases byte-for-byte. No original game process
 is needed by either probe.
 
+
+## R12
+
+R12's commands and native validation above share the same adapters with CL4.
+The merged core retains CL4's cached native scratch deal across trade closure;
+gameplay edits and acceptance still go through the shared `player_v1` boundary.
+Close disconnects both event streams and releases both queues before native
+teardown. Existing CL2/CL3 callers do not enable the second queue.
+
+The merged CL4 probe checks client-only selection in its own fresh load, then
+closes and reloads the original copy before replaying the common gameplay inputs.
+Both selection callback streams are preserved separately. Gameplay journal
+comparison still requires exact bytes, including any engine-driven selection;
+the standalone host is never credited with client inputs it did not receive.
+
+The R12 integration caller enables CL4 UI and caches the real scratch Deal before
+each owner load's command checks. It reuses the existing legal/refusal and host
+replay assertions, including producer-specific save/reload:
+
+```powershell
+python host/r12_cl4_probe.py host/r12_units.py --bundle host/out/x64-43 --out host/work/r12/new-fortify --case fortify --query-legal
+python host/r12_cl4_probe.py host/r12_probe.py --bundle host/out/x64-43 --out host/work/r12/new-trade --trade accept --hostile --turns 6 --query-legal
+```
 
 R12 relaunch admission additionally requires C: free space >=10 GB before builds,
 large runs and large evidence writes. Use
