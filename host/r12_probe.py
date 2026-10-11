@@ -122,6 +122,7 @@ def main():
     parser.add_argument('--core-only', action='store_true')
     parser.add_argument('--query-legal', action='store_true', help='compare R12 standalone pending legal queries')
     parser.add_argument('--organic', action='store_true', help='B1 discovery: list mandatory choices; submit ordinary B1 orders directly')
+    parser.add_argument('--native-b1-moves', action='store_true', help='retain B1 ranking and Skip fallback, restricting move candidates to native legal_commands')
     parser.add_argument('--reference-t152', type=Path, help='read-only R11 final snapshot, compared on reaching the reconstructed boundary')
     parser.add_argument('--finish-existing', action='store_true', help='finish reload/replay after a recorded harness-only failure')
     parser.add_argument('--bundle', type=Path, default=ROOT/'host/out/x64-43')
@@ -176,6 +177,8 @@ def main():
                   binaries=[cl3.info(p) for p in [bundle/'civ5host64.exe', *sorted(bundle.glob('*.dll'))]],
                   core=dict(status='RUNNING', pid=os.getpid(), commands=[], pending_dialogs=[], turns=[], choices=[]))
     result = report['core']
+    report['b1_move_profile']='native-filtered' if args.native_b1_moves else 'legacy-geometric'
+    result['native_move_filters']=[]
     result['query_pending_legal']=args.query_legal
     cl3.write(out/'run.json', report)
     core = cl3.Core(bundle, out)
@@ -280,6 +283,14 @@ def main():
             command = response['command']
             mandatory_choice = obs['mandatory']['blocking_type'] not in (-1, 5)
             legal = core.json('legal_commands') if not args.organic or mandatory_choice else None
+            if args.native_b1_moves and command['type']=='move':
+                legal = legal or core.json('legal_commands')
+                filtered = agent.decide(obs, legal_moves={(c['unit'],c['x'],c['y']) for c in legal['commands'] if c['type']=='move'})['command']
+                cl3.require(filtered is not None, 'native move filter has no B1 fallback')
+                if filtered != command:
+                    result['native_move_filters'].append(dict(turn=obs['turn'],proposed=command,selected=filtered,
+                        native_unit_options=[c for c in legal['commands'] if c['unit']==command['unit']]))
+                command=filtered
             request = wire(command, sequence, obs)
             if legal:
                 cl3.require(request in [a['request'] for a in legal['commands']], 'B1 command missing from legal_commands: '+request)

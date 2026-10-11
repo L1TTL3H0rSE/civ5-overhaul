@@ -248,7 +248,7 @@ def adjacent(a, b):
     return (abs(dx) + abs(dy) + abs(dx + dy)) == 2
 
 
-def decide(obs):
+def decide(obs, *, legal_moves=None):
     validate_observation(obs)
     def command(kind, unit=-1, **params):
         return dict(command=dict(type=kind, unit=unit, params=params), reason=None)
@@ -313,6 +313,8 @@ def decide(obs):
         if unit['moves'] <= 0:
             continue
         candidates = [p for p in plots if adjacent(unit, p) and (p['x'], p['y']) not in occupied]
+        if legal_moves is not None:
+            candidates = [p for p in candidates if (unit['id'], p['x'], p['y']) in legal_moves]
         if candidates:
             # Prefer the edge of revealed territory, then stable coordinates. No route prediction.
             def rank(p):

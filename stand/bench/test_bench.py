@@ -82,6 +82,17 @@ class Decisions(unittest.TestCase):
         self.assertFalse(agent.adjacent(dict(x=3, y=2), dict(x=4, y=3)))
         self.assertTrue(agent.adjacent(dict(x=3, y=2), dict(x=2, y=3)))
 
+    def test_native_move_filter_preserves_ranking_and_skips_unmovable_unit(self):
+        obs = observation()
+        obs['own']['units'][0]['type'] = 'UNIT_CARGO_SHIP'
+        plot = copy.deepcopy(obs['plots'][0])
+        plot.update(x=4, y=3)
+        obs['plots'].append(plot)
+        original = agent.decide(obs)
+        self.assertEqual(original['command']['type'], 'move')
+        self.assertEqual(agent.decide(obs, legal_moves={(1001,4,3)}), original)
+        self.assertEqual(agent.decide(obs, legal_moves={(999,4,3)})['command'], dict(type='skip', unit=1001, params={}))
+
     def test_end_turn_requires_no_mandatory_choice(self):
         obs = observation()
         obs['own']['units'][0]['moves'] = 0
