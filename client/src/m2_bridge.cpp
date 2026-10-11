@@ -10,6 +10,23 @@ static void accepted(int result) {
     if (!result) throw std::runtime_error(bridge<decltype(&civ5core_last_error)>("civ5core_last_error")());
 }
 static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
+J notificationArgs(const J &row) {
+    const char *keys[] = {"iID", "type", "cTooltip", "cSummary", "iGameData", "iExtraGameData", "ePlayer"};
+    J fields = J::object(), args = J::array();
+    for (size_t i = 0; i < row["payload"].a.size(); ++i) fields[row["payload"][i]["name"].str()] = row["payload"][i]["value"];
+    require(fields.has("iID") && fields.has("ePlayer"), "CL4 notification ID/player payload contract");
+    if (row["name"].str() == "ui.AddNotification") {
+        for (int i = 0; i < 7; ++i) {
+            require(fields.has(keys[i]), "CL4 notification field missing: " + std::string(keys[i]));
+            require(fields[keys[i]].type == (i == 2 || i == 3 ? J::String : J::Number), "CL4 notification scalar type");
+            args.add(fields[keys[i]]);
+        }
+    } else {
+        require(row["name"].str() == "ui.RemoveNotification", "CL4 notification event name");
+        args.add(fields["iID"]); args.add(fields["ePlayer"]);
+    }
+    return args;
+}
 static J rootRead(LuaHost &host, const char *code) {
     lua_State *L = host.state; int top = lua_gettop(L);
     int rc = luaL_loadstring(L, code);
@@ -25,6 +42,10 @@ void LuaHost::checkCoreBridges() {
         "bridge check requires fresh unselected UI");
     report["scratch"] = rootRead(*this, "local a=UI.GetScratchDeal(); local b=UI.GetScratchDeal(); return {same=rawequal(a,b), type=type(a), instance_type=a and type(rawget(a,'__instance'))}");
     report["nil_selection"] = rootRead(*this, "return {unit=UI.GetHeadSelectedUnit()==nil, city=UI.GetHeadSelectedCity()==nil, raw_unit_id=UI.GetSelectedUnitID()}");
+    report["minimap_returns"] = rootRead(*this, "return {dot=select('#',UI.RequestMinimapBroadcast()), colon=select('#',UI:RequestMinimapBroadcast())}");
+    report["minimap_metadata"] = copied(bridge<decltype(&civ5core_ui_request_minimap)>("civ5core_ui_request_minimap")(coreHandle));
+    require(report["minimap_returns"]["dot"].num(-1) == 0 && report["minimap_returns"]["colon"].num(-1) == 0 &&
+        report["minimap_metadata"]["texture_handle"].type == J::Null, "CL4 minimap request contract");
     J objects = rootRead(*this, "local id=Game.GetActivePlayer(); local p=Players[id]; local r={player=id}; for u in p:Units() do r.unit=u:GetID(); r.x=u:GetX(); r.y=u:GetY(); break end; for c in p:Cities() do r.city=c:GetID(); break end; return r");
     int player = (int)objects["player"].num();
     try {
@@ -129,16 +150,10 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             row["disposition"] = "NOT RUN: callback-to-Lua mapping/visibility requires contract";
             std::string name = row["name"].str();
             if (name == "ui.AddNotification" || name == "ui.RemoveNotification") {
-                const char *keys[] = {"iID", "type", "cTooltip", "cSummary", "iGameData", "iExtraGameData", "ePlayer"};
-                J fields = J::object(), args = J::array();
-                for (size_t j = 0; j < row["payload"].a.size(); ++j) fields[row["payload"][j]["name"].str()] = row["payload"][j]["value"];
-                require(fields.has("iID") && fields.has("ePlayer"), "CL4 notification ID/player payload contract");
+                J args = notificationArgs(row);
                 bool add = name == "ui.AddNotification";
-                if (add) for (int j = 0; j < 7; ++j) {
-                    require(fields.has(keys[j]), "CL4 notification field missing: " + std::string(keys[j])); args.add(fields[keys[j]]);
-                } else { args.add(fields["iID"]); args.add(fields["ePlayer"]); }
                 J current = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
-                if (fields["ePlayer"].num() != current["player"].num()) row["disposition"] = "filtered: another player's notification";
+                if (args.a.back().num() != current["player"].num()) row["disposition"] = "filtered: another player's notification";
                 else {
                     // Copy each occurrence: a later Add/Remove can already have changed the native cache.
                     row["lua_event"] = add ? "Events.NotificationAdded" : "Events.NotificationRemoved";
@@ -146,7 +161,7 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                     if (add) {
                         int top = lua_gettop(state);
                         int count = bridge<decltype(&civ5core_lua_push_notification)>("civ5core_lua_push_notification")(
-                            coreHandle, state, (int)fields["iID"].num());
+                            coreHandle, state, (int)args[0].num());
                         require(count == 0 || (count == 7 && lua_gettop(state) == top + 7), "CL4 seven-scalar push contract");
                         J pushed = J::array();
                         for (int j = 0; j < count; ++j) pushed.add(get(state, top + j + 1));
