@@ -418,6 +418,10 @@
    **C6f** (реализатор): туман, границы, реки, города, юниты, сетка и выбор клетки мышью → выделение (мост CL4) → законный ход CL3;
    `--sv` переходит на пакет CL4. Брифы `host/work/pipeline/R12/brief-r3.txt`, `C6f/brief.txt`.
 
+73. (11 октября, утро) **C4e слита (§8ax); C4f запущена** параллельно C6f — третий проход M2 по правилам C4e: аддины
+   (экспорт MouseEvents, цикл InGameUIAddin), обновление TopPanel с числами ядра, NotificationPanel, UnitPanel, MiniMapPanel,
+   баннеры/флажки по контрактованным провайдерам; файлы `sv_*` не трогает. Бриф `host/work/pipeline/C4f/brief.txt`.
+
 ### 1. Что сохраняем и что перестаём требовать
 
 Обязательно (наш контракт, не legacy): целостность состояния и сохранений, владение памятью; команды только
@@ -1378,6 +1382,20 @@ Modding/UI, `Network.SendResearch`, столбец `PreReqTech`, победит�
 при равенстве → шов X → границы. Восемь новых семейств (C6-UNITS/CITIES/RIVERS/ROUTES/BORDERS/FOG/GRID/PICK): 49 правил (40 разрешены,
 9 UNKNOWN), **633 вектора** — набор `--suite sv` теперь 18 семейств / **1068**. Handoff C6f. **Моя приёмка:** конфликтов нет;
 `--suite sv` 1068/18, основной 1079/48, `--suite 3d` 303/8, все self-test PASS.
+
+### 8ax. C4e слита (11 октября, утро, DONE): третий контракт M2 — рубеж C4d
+
+82 минуты. **Блокер аддинов:** CP InGame.lua:197 индексирует `MouseEvents.PointerUp` — родная регистрация окружения экспортирует
+583 (PointerDown 582, PointerUpdate 581); все 22 входа InGameUIAddin перечислены (их запуск — дело C4f). **Контролы и анимации:**
+ChangeParent, GetGrid у PullDown, GetOffsetY, SetWrapWidth (Stack и Label различаются), типизированный SetColor, SetTextureSizeVal
+и NormalizeTexture, ColorBox, RegisterCallback с nil-слотом, GetAlpha; регистрация колбэков анимации, BranchResetAnimation,
+SetToBeginning, Play/Reverse, чтение прогресса. Полный скан корпуса: 140 родных имён методов на 16 429 местах — 80 ограниченно
+разрешены, 2 частично, 58 UNKNOWN с предложениями. **Провайдеры:** GetModProperty (без фильтра активации), 19 геттеров
+OptionsManager с типами (всего 83 чтения / 156 членов), PreGame.GetSlotClaim через интерфейс CL4, Steam.GetMaxCloudSaves = 10,
+Network.SendResearch → CL3 только для обычного исследования (бесплатное/кража/очередь — пробел R12-RESEARCH-TUPLE). Восемь новых
+семейств (C4-EXPORTS/CONTROL/ANIMATION/OPTIONS/SESSION/DATA/PROFILE/CALLBACKS): 75 правил (9 UNKNOWN), **253 вектора**; основной набор
+**1332 / 56**. Handoff C4f. **Моя приёмка:** конфликт `host/REPORT.md` совмещён; основной 1332/56, `--suite 3d` 303/8,
+`--suite sv` 1068/18, все self-test PASS.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
 
