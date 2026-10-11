@@ -2,6 +2,7 @@ static bool cityAttackAction(const std::string& type) { return type=="attack_cit
 static bool checkCityAttack(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& error) {
     CvInterfacePtr<ICvGame1> game(ctx->GetGame());
     CvInterfacePtr<ICvPlayer1> own(game->GetPlayer((PlayerTypes)a.player)), enemy(game->GetPlayer((PlayerTypes)a.targetPlayer));
+    if(!own || !enemy || !enemy->IsAlive()) { error="city combat requires a living target player"; return false; }
     CvInterfacePtr<ICvMap1> map(ctx->GetMap()); CvInterfacePtr<ICvPlot1> target(map->GetPlot(a.x,a.y));
     CvInterfacePtr<ICvTeam1> team(ctx->GetTeam(own->GetTeam()));
     if(!target || !target->IsVisible(own->GetTeam(),false) || !team->IsAtWar(enemy->GetTeam())) { error="city combat requires a visible target at war"; return false; }

@@ -671,6 +671,8 @@ def replay(host, out, save, mods, core_result):
         result['all_journal_identities'][name] = dict(
             left=info(left) if left.exists() else None, right=info(right) if right.exists() else None,
             bytes_equal=left.read_bytes() == right.read_bytes() if left.exists() and right.exists() else False)
+        if name not in ('calls.jsonl', 'core_requests.jsonl'):
+            require(result['all_journal_identities'][name]['bytes_equal'], 'native gameplay journal differs: ' + name)
     for name in (*pins.JOURNALS, 'diplomacy.jsonl', 'trade_actions.jsonl', 'mission_ends.jsonl'):
         left, right = out / 'core' / name, directory / name
         require(left.exists() == right.exists(), 'journal presence differs: ' + name)

@@ -1,0 +1,18 @@
+--- a/CvGameCoreDLL_Expansion2/CvTeam.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTeam.cpp
+@@ -2381,6 +2381,7 @@
+ 			if (!veFirstPlayerAllies.empty())
+ 			{
+ 				Localization::String strTemp = kPlayer.getTeam() == GetID() ? Localization::Lookup("TXT_KEY_YOUR_ALLIES") : Localization::Lookup("TXT_KEY_OTHER_PLAYER_ALLIES");
++				if (kPlayer.getTeam() != GetID()) strTemp << getName().GetCString();
+ 				strTemp << strFirstPlayerAllyList;
+ 				strFirstPlayerAllyInformation = strTemp.toUTF8();
+ 			}
+@@ -2389,6 +2390,7 @@
+ 			if (!veSecondPlayerAllies.empty())
+ 			{
+ 				Localization::String strTemp = kPlayer.getTeam() == eTeam ? Localization::Lookup("TXT_KEY_YOUR_ALLIES") : Localization::Lookup("TXT_KEY_OTHER_PLAYER_ALLIES");
++				if (kPlayer.getTeam() != eTeam) strTemp << kTeam.getName().GetCString();
+ 				strTemp << strSecondPlayerAllyList;
+ 				strSecondPlayerAllyInformation = strTemp.toUTF8();
+ 			}

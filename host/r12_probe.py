@@ -34,8 +34,8 @@ def editor_plan(legal, player, mode='editor'):
                 (kind, candidate['y'], candidate['symbol'], False), ('diplomacy_choice', 0, '-', False)]
     item = next(row for row in legal['trade']['items'] if row['from'] == player and row['type'] in (5, 11))
     kind = 'deal_open_borders' if item['type'] == 5 else 'deal_embassy'
-    plan = [('deal_remove', item['index'], '-', False),
-            (kind, 0, str(player), False), (kind, 0, str(player), True)]
+    plan = [(kind, 0, str(player), True)] if mode == 'duplicate' else [
+        ('deal_remove', item['index'], '-', False), (kind, 0, str(player), False)]
     return plan + [('diplomacy_choice', 0, '-', False)]
 
 
@@ -67,7 +67,47 @@ def audit_pending(directory, pending):
         audit = cl3.stand.validate_observation_audit(cl3.read(Path(copied['audit']['path'])), snapshot, [player])
         cl3.stand.validate_observation(obs, snapshot, audit, player, promotions)
         cl3.stand.validate_combat(snapshot)
+        if item.get('answer',{}).get('status') == 'rejected':
+            suffix='step_'+str(item['answer']['id'])
+            after=cl3.read(directory/('snap_'+suffix+'.json'))
+            paths=cl3.compare_paths(snapshot,after)
+            cl3.require(obs==cl3.read(directory/('obs_'+suffix+'_p'+str(player)+'.json')), 'pending refusal changed observation')
+            item['refusal_unchanged']=dict(tolerance=0,paths=paths,observation_equal=True)
         item['deferred_audit'] = 'PASS'
+
+
+def verify_host_reload(out, host_result, label='host-reload'):
+    """Reload the standalone producer's own v2 file with unchanged identity guards."""
+    directory=out/label
+    cl3.require(WORK.resolve() in directory.resolve().parents and not directory.exists(), 'fresh private standalone reload required')
+    cl3.memory_gate.disk_wait('r12-host-reload', out/'disk-gates.jsonl')
+    cl3.copy_databases(directory)
+    save=out/'host/checkpoint.c5rt'
+    report=dict(status='RUNNING',input=cl3.info(save))
+    command=list(host_result['command'])
+    for flag in ('--session','--save-out','--profile'):
+        i=command.index(flag); del command[i:i+2]
+    for flag,value in (('--out',directory),('--db',directory/'gameplay.db'),
+                       ('--text',directory/'localization.db'),('--save',save)):
+        command[command.index(flag)+1]=str(value)
+    report['command']=command
+    try:
+        cl3.memory_gate.wait('r12-standalone-v2-load',out/'memory-gates.jsonl')
+        began=time.perf_counter()
+        with (directory/'process.log').open('wb') as log:
+            child=subprocess.Popen(command,cwd=directory,env=dict(os.environ,**cl3.ENVIRONMENT),stdout=log,stderr=subprocess.STDOUT)
+            report.update(pid=child.pid,exit=child.wait())
+        report['seconds']=time.perf_counter()-began
+        result=cl3.read(directory/'result.json')
+        verdict,reasons=cl3.stand.judge(result,report['exit'],False,'load',0,'none',run_dir=str(directory))
+        cl3.require(verdict=='PASS','standalone reload: '+str(reasons))
+        report['comparison']=cl3.compare_boundaries(out/'host',directory,'final','initial')
+        cl3.require(cl3.info(save)==report['input'],'standalone checkpoint changed')
+        report.update(status='PASS',input_unchanged=True)
+    except Exception as error:
+        report.update(status='FAIL',error=str(error))
+    cl3.write(out/(label+'.json'),report)
+    return report
 
 
 def main():
@@ -78,7 +118,7 @@ def main():
     parser.add_argument('--hostile', action='store_true')
     parser.add_argument('--coop-choice', type=int, choices=(1,2,3,4), default=1)
     parser.add_argument('--checkpoint-turn', type=int, help='also preserve a healthy intermediate v2 checkpoint')
-    parser.add_argument('--trade', choices=('accept','edit','counter','editor','gold','gpt'))
+    parser.add_argument('--trade', choices=('accept','edit','counter','editor','duplicate','gold','gpt','embassy','embassy-duplicate','gift','malformed'))
     parser.add_argument('--core-only', action='store_true')
     parser.add_argument('--query-legal', action='store_true', help='compare R12 standalone pending legal queries')
     parser.add_argument('--organic', action='store_true', help='B1 discovery: list mandatory choices; submit ordinary B1 orders directly')
@@ -115,6 +155,8 @@ def main():
             result['reload']['comparison']=cl3.compare_boundaries(out/'core',out/'verified-reload',result['final_suffix'],'initial')
             core.close(); result['status']='PASS'
             report['host']=cl3.replay(bundle/'civ5host64.exe',out,Path(report['input']['path']),out/'mods.json',result)
+            report['host_reload']=verify_host_reload(out,report['host'])
+            cl3.require(report['host_reload']['status']=='PASS','standalone v2 reload failed')
             report['recovered_harness_error']=report.pop('error',None)
             report['status']='PASS'
         except Exception as error:
@@ -155,46 +197,54 @@ def main():
                 return
             obs = core.json('observe')
             legal = core.json('legal_commands')
-            dialog = obs['choices']['diplomacy'][0]
-            choice = 2 if args.hostile and dialog['state'] == 13 else min(o['id'] for o in dialog['options'])
-            if dialog['state'] == 30:
-                choice = args.coop_choice
-            plan = [('diplomacy_choice', button, '-', button==99) for button in
-                    ([99, choice] if (args.hostile and dialog['state'] == 13) or dialog['state'] == 30 else [choice])]
-            if args.trade and dialog['state']==4:
-                plan=[]
-                if args.trade=='accept' and not result.get('trade_refusal_exercised'):
-                    plan=[('deal_remove',999,'-',True)]
-                    result['trade_refusal_exercised']=True
-                if args.trade in ('edit','counter'):
-                    remove=next(item for item in legal['trade']['items'] if item['from']==0)
-                    plan += [('deal_remove',remove['index'],'-',False),
-                             ('diplomacy_choice',1 if args.trade=='edit' else 2,'-',False)]
-                plan += [('diplomacy_choice',0 if args.trade=='edit' else 1,'-',False)]
-                if args.trade in ('editor', 'gold', 'gpt'):
-                    plan = editor_plan(legal, obs['viewer']['player'], args.trade)
-            for kind,button,symbol,refusal in plan:
-                legal = core.json('legal_commands')
-                sequence = legal['next_sequence']
-                request = f'1 {sequence} {obs["turn"]} diplomacy 0 -1 {kind} {dialog["from"]} {button} {symbol}'
-                index = len(result['pending_dialogs'])
-                pending_started = time.perf_counter()
-                pending = dict(index=index, reply={k:v for k,v in row.items() if k!='legal'}, legal=legal,
-                    request=request, boundary=preserve_pending_copy(directory, f'step_{row["id"]}', out/'pending'/str(index), obs))
-                pending['copy_seconds'] = time.perf_counter()-pending_started
-                result['pending_dialogs'].append(pending)
-                record()
-                submit_started = time.perf_counter()
-                answer = core.json('submit', request.encode('ascii'))
-                pending['submit_seconds'] = time.perf_counter()-submit_started
-                pending['answer'] = answer
-                record()
-                cl3.require(answer['status'] == ('rejected' if refusal else 'ok'), 'diplomacy result: '+json.dumps(answer))
-                row = answer
-                obs = cl3.read(directory/f'obs_step_{answer["id"]}_p{obs["viewer"]["player"]}.json')
-                if not obs['choices']['diplomacy']:
-                    break
-            cl3.require(not obs['choices']['diplomacy'], 'trade edit sequence left a mandatory response pending')
+            while obs['choices']['diplomacy']:
+                dialog = obs['choices']['diplomacy'][0]
+                choice = 2 if args.hostile and dialog['state'] == 13 else min(o['id'] for o in dialog['options'])
+                if dialog['state'] == 30:
+                    choice = args.coop_choice
+                if dialog['state'] == 41 and args.trade == 'gift':
+                    choice = 1
+                plan = [('diplomacy_choice', button, '-', button==99) for button in
+                        ([99, choice] if (args.hostile and dialog['state'] == 13) or (dialog['state'] == 30 and not args.organic) else [choice])]
+                if args.trade and args.trade not in ('embassy','embassy-duplicate','gift') and dialog['state']==4:
+                    plan=[]
+                    if args.trade=='accept' and not result.get('trade_refusal_exercised'):
+                        plan=[('deal_remove',999,'-',True)]
+                        result['trade_refusal_exercised']=True
+                    if args.trade in ('edit','counter'):
+                        remove=next(item for item in legal['trade']['items'] if item['from']==0)
+                        plan += [('deal_remove',remove['index'],'-',False),
+                                 ('diplomacy_choice',1 if args.trade=='edit' else 2,'-',False)]
+                    plan += [('diplomacy_choice',0 if args.trade=='edit' else 1,'-',False)]
+                    if args.trade in ('editor', 'duplicate', 'gold', 'gpt'):
+                        plan = editor_plan(legal, obs['viewer']['player'], args.trade)
+                    if args.trade == 'malformed':
+                        plan = [('diplomacy_choice','oops','-',True),('diplomacy_choice',0,'-',False)]
+                if args.trade in ('embassy','embassy-duplicate') and dialog['state'] == 4 and any(i['type']==11 for i in legal['trade']['items']):
+                    plan = editor_plan(legal, obs['viewer']['player'], 'duplicate' if args.trade=='embassy-duplicate' else 'editor')
+                for kind,button,symbol,refusal in plan:
+                    legal = core.json('legal_commands')
+                    sequence = legal['next_sequence']
+                    request = f'1 {sequence} {obs["turn"]} diplomacy 0 -1 {kind} {dialog["from"]} {button} {symbol}'
+                    index = len(result['pending_dialogs'])
+                    pending_started = time.perf_counter()
+                    pending = dict(index=index, reply={k:v for k,v in row.items() if k!='legal'}, legal=legal,
+                        request=request, boundary=preserve_pending_copy(directory, f'step_{row["id"]}', out/'pending'/str(index), obs))
+                    pending['copy_seconds'] = time.perf_counter()-pending_started
+                    result['pending_dialogs'].append(pending)
+                    record()
+                    submit_started = time.perf_counter()
+                    answer = core.json('submit', request.encode('ascii'))
+                    pending['submit_seconds'] = time.perf_counter()-submit_started
+                    pending['answer'] = answer
+                    record()
+                    cl3.require(answer['status'] == ('rejected' if refusal else 'ok'), 'diplomacy result: '+json.dumps(answer))
+                    row = answer
+                    obs = cl3.read(directory/f'obs_step_{answer["id"]}_p{obs["viewer"]["player"]}.json')
+                    if not obs['choices']['diplomacy']:
+                        break
+                cl3.require(not obs['choices']['diplomacy'] or obs['choices']['diplomacy'][0]['state'] != dialog['state'],
+                            'trade edit sequence left the same mandatory response pending')
         except Exception as error:
             errors.append(str(error))
             report['callback_errors'] = errors
@@ -266,6 +316,8 @@ def main():
         record()
         if not args.core_only:
             report['host'] = cl3.replay(bundle/'civ5host64.exe', out, save, mods, result)
+            report['host_reload'] = verify_host_reload(out, report['host'])
+            cl3.require(report['host_reload']['status']=='PASS','standalone v2 reload failed')
         report['status'] = 'PASS'
     except Exception as error:
         report.update(status='FAIL', error=str(error))
@@ -274,6 +326,8 @@ def main():
         core.close()
         report['seconds'] = time.perf_counter()-started
         report['input_unchanged'] = cl3.info(save)==report['input']
+        if not report['input_unchanged']:
+            report.update(status='FAIL',preservation_error='owner input copy changed')
         record()
     return 0 if report['status']=='PASS' else 1
 

@@ -89,7 +89,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
     if (g.diplomacyFrom >= 0) {
         if (g.diplomacyTo != active) throw std::runtime_error("pending diplomacy does not belong to the active human");
         std::string choices = "[";
-        for (int choice = 0; choice <= 2; ++choice) {
+        for (int choice = 0; choice <= 4; ++choice) {
             if (!diplomacyChoiceAllowed(g.diplomacyState, choice)) continue;
             std::string line = num(turn) + " diplomacy " + num(active) + " -1 diplomacy_choice "
                 + num(g.diplomacyFrom) + " " + num(choice) + " -";
@@ -117,10 +117,12 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
             trade=",\"trade\":{\"items\":"+g.tradeItems+",\"last_result\":"+(g.tradeResult.empty()?"null":g.tradeResult)
                 +",\"amount_input\":{\"types\":[\"deal_gold\",\"deal_gpt\"],\"min\":1,\"max\":2147483647,\"validation\":\"native IsPossibleToTradeItem on submit; listed amounts are examples\"}}";
         }
+        if(g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER)
+            trade=",\"trade\":{\"items\":"+g.tradeItems+",\"last_result\":"+(g.tradeResult.empty()?"null":g.tradeResult)+"}";
         return "{\"version\":1,\"turn\":" + num(turn) + ",\"player\":" + num(active)
             + ",\"next_sequence\":" + num(nextSequence) + ",\"phase\":\"diplomacy\",\"commands\":" + choices
             + "],\"units\":[],\"diplomacy\":{\"from\":" + num(g.diplomacyFrom) + ",\"state\":" + num(g.diplomacyState)
-            + ",\"message\":" + jstr(g.diplomacyMessage) + "}"+trade+",\"limits\":[\"trade editing supports removing unique type/giver items, gold/GPT, embassy, open borders and native equalization\"]}";
+            + ",\"message\":" + jstr(g.diplomacyMessage) + (g.diplomacyTarget<0?"":",\"target\":"+num(g.diplomacyTarget)) + "}"+trade+",\"limits\":[\"trade editing supports removing unique type/giver items, gold/GPT, embassy, open borders and native equalization\"]}";
     }
     bool humanActive = player->IsTurnActive() && g.diplomacyFrom < 0;
     CoreCommandList commands(ctx, engine, nextSequence, turn, active);

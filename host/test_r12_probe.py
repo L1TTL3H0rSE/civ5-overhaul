@@ -12,12 +12,36 @@ from stand import run as stand
 
 
 class R12Checks(unittest.TestCase):
+    def test_generous_offer_keeps_accept_and_refuse_without_editor_buttons(self):
+        obs = json.loads((Path(__file__).resolve().parents[1]/'stand/bench/states/s2_explorer/observation.json').read_text())
+        obs['contacts'] = [dict(player=1,team=1,at_war=False)]
+        obs['choices']['diplomacy'] = [{'from':1,'state':41,'message':'Native gift',
+            'options':[dict(id=i,text_key='TXT_KEY_DIPLO_TEST',text=str(i)) for i in (0,1)]}]
+        obs['viewer']['can_issue_commands'] = False
+        self.assertEqual(agent.decide(obs)['command']['params']['choice'], 0)
+        obs['choices']['diplomacy'][0]['options'].append(dict(id=2,text_key='TXT_KEY_DIPLO_TEST',text='2'))
+        with self.assertRaises(ValueError): agent.validate_observation(obs)
+
+    def test_cooperative_war_keeps_four_original_buttons_and_b1_declines(self):
+        obs = json.loads((Path(__file__).resolve().parents[1]/'stand/bench/states/s2_explorer/observation.json').read_text())
+        obs['contacts'] = [dict(player=1,team=1,at_war=False)]
+        obs['choices']['diplomacy'] = [{'from':1,'state':30,'message':'Native request',
+            'options':[dict(id=i,text_key='TXT_KEY_DIPLO_TEST',text=str(i)) for i in (1,2,3,4)]}]
+        obs['viewer']['can_issue_commands'] = False
+        self.assertEqual(agent.decide(obs)['command']['params']['choice'], 1)
+        cities = {c['id'] for c in obs['own']['cities']}
+        units = {u['id'] for u in obs['own']['units']}
+        stand.validate_choices(obs['choices'],obs['mandatory'],cities,unit_ids=units)
+        obs['choices']['diplomacy'][0]['options'].pop()
+        with self.assertRaises(ValueError): agent.validate_observation(obs)
+        with self.assertRaises(stand.Refused): stand.validate_choices(obs['choices'],obs['mandatory'],cities,unit_ids=units)
+
     def test_editor_restores_observed_item_and_only_uses_offered_amount_kinds(self):
         legal = dict(trade=dict(items=[dict(index=2, type=11, **{'from': 0})]),
                      commands=[dict(type='deal_gpt', y=1, symbol='8')])
         plan = editor_plan(legal, 0)
         self.assertIn(('deal_embassy', 0, '0', False), plan)
-        self.assertIn(('deal_embassy', 0, '0', True), plan)
+        self.assertIn(('deal_embassy', 0, '0', True), editor_plan(legal, 0, 'duplicate'))
         self.assertIn(('deal_gpt', 1, '8', False), editor_plan(legal, 0, 'gpt'))
         self.assertNotIn('deal_gold', [row[0] for row in plan])
         self.assertEqual(plan[-1], ('diplomacy_choice', 0, '-', False))
@@ -61,6 +85,12 @@ class R12Checks(unittest.TestCase):
         legal=dict(commands=[dict(type='build',symbol='BUILD_FARM'),dict(type='build',symbol='BUILD_REPAIR')])
         self.assertEqual(select(legal,'build_repair')['symbol'],'BUILD_REPAIR')
         with self.assertRaises(ValueError): select(legal,'build_road')
+
+    def test_build_refusal_preserves_the_requested_build_type(self):
+        command=dict(request='1 1 139 human_active 0 1628 build 65 33 BUILD_MINE')
+        obs=dict(own=dict(units=[dict(id=1758,x=67,y=31)]))
+        parts=refusal(command,'build_mine',obs)
+        self.assertEqual(parts[5:10],['1758','build','67','31','BUILD_MINE'])
 
     def test_move_case_requires_more_than_one_adjacent_step(self):
         legal=dict(commands=[dict(type='move_to',path=dict(plots=[[1,2],[1,3]]))])

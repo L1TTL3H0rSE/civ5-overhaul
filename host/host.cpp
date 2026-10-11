@@ -57,14 +57,14 @@ static struct Run {
     std::vector<std::string> cityDamageEvents;
     std::vector<std::string> productionRefunds;
     std::vector<int> observePlayers;
-    int diplomacyFrom, diplomacyTo, diplomacyState;
+    int diplomacyFrom, diplomacyTo, diplomacyState, diplomacyTarget;
     bool diplomacyResponding;
     std::string diplomacyMessage, diplomacyReply, tradeItems, tradeResult;
     int aiTurnEnded[MAX_PLAYERS];
     DWORD t0;
     Run() : status("running"), turn(-1), alive(-1), movedUnit(-1), movesAfterCommand(0), commandSequence(0),
         combatSequence(0), combatAttackerPlayer(-1), combatAttackerUnit(-1), combatDefenderPlayer(-1), combatDefenderUnit(-1),
-        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyState(-1), diplomacyResponding(false), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
+        combatFinalAttacker(-1), combatFinalDefender(-1), lastCombat("null"), diplomacyFrom(-1), diplomacyTo(-1), diplomacyState(-1), diplomacyTarget(-1), diplomacyResponding(false), t0(GetTickCount()) { std::fill(aiTurnEnded, aiTurnEnded + MAX_PLAYERS, -1); }
     const char* arg(const char* k, const char* def = "") { std::map<std::string, std::string>::iterator it = args.find(k); return it == args.end() ? def : it->second.c_str(); }
 } g;
 
@@ -1124,11 +1124,11 @@ struct Engine : EngineStubs {
             cl3_event.emit();
         }
         R1_ICV("engine.GameplayDiplomacyAILeaderMessage")
-        printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : "");
+        printf("diplomacy requires UI: player=%d state=%d animation=%d data=%d message=%s\n", player, state, animation, data, message ? message : ""); fflush(stdout);
 #ifdef CIV5_HOST_X64
-        if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) && data == -1 && g.diplomacyFrom == -1 && message) {
-            g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyMessage = message;
-            if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) {
+        if ((!strcmp(g.arg("session"), "stdio") || !strcmp(g.arg("session"), "core")) && (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US || state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN || state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state == DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER || (state==DIPLO_UI_STATE_DEFAULT_ROOT && animation==LEADERHEAD_ANIM_INTRO) || state==DIPLO_UI_STATE_DISCUSS_COOP_WAR) && (state==DIPLO_UI_STATE_DISCUSS_COOP_WAR ? data>=0 && data<MAX_MAJOR_CIVS && data!=player && data!=active() : data==-1) && g.diplomacyFrom == -1 && message) {
+            g.diplomacyFrom = player; g.diplomacyTo = active(); g.diplomacyState = state; g.diplomacyTarget=data; g.diplomacyMessage = message;
+            if (state==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || state==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER) {
                 std::string items;
                 if (!scratchCall("local rows={}; deal:ResetIterator(); assert(deal:GetNumItems()>0); for i=1,deal:GetNumItems() do local t,d,f,a,b,c,flag,p=deal:GetNextItem(); rows[#rows+1]=string.format('{\"type\":%d,\"duration\":%d,\"final_turn\":%d,\"data1\":%d,\"data2\":%d,\"data3\":%d,\"flag\":%s,\"from\":%d}',t,d,f,a,b,c,tostring(flag),p); end; return '['..table.concat(rows,',')..']'",&items)) return;
                 g.diplomacyMessage += "\nOffered items: " + items;
@@ -1140,6 +1140,10 @@ struct Engine : EngineStubs {
                 if(fclose(log)||wrote<0) { fail("trade offer journal failed"); return; }
             }
             ui.diploActive = true; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
+        }
+        if (g.diplomacyResponding && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER
+            && player==g.diplomacyFrom && state==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN && message && data==-1) {
+            g.diplomacyState=state; g.diplomacyReply=message; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;
         }
         if (g.diplomacyResponding && player == g.diplomacyFrom && (state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_TRADE_AI_REJECTS_OFFER) && message && data == -1) {
             g.diplomacyReply = message; ++g.calls["engine.GameplayDiplomacyAILeaderMessage"]; return;

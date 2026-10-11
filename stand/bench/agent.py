@@ -202,7 +202,7 @@ def validate_observation(obs):
     visible = set()
     known = {player, -1, None} | {c['player'] for c in obs['contacts']}
     dialogs = obs.get('choices',{}).get('diplomacy',[])
-    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state'] not in (4,12,13,28) or not d['message'] or [o['id'] for o in d['options']] not in ([[1,2]] if d['state']==28 else [[1],[1,2]] if d['state']==13 else [[0],[0,1,2]] if d['state']==4 else [[0]]) or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
+    if len(dialogs)>1 or any(d['from'] not in known-{player,-1,None} or d['state'] not in (0,4,12,13,28,30,41) or not d['message'] or [o['id'] for o in d['options']] not in ([[0,1]] if d['state']==41 else [[1,2,3,4]] if d['state']==30 else [[1,2]] if d['state']==28 else [[1],[1,2]] if d['state']==13 else [[0],[0,1,2]] if d['state']==4 else [[0]]) or any(not o['text_key'].startswith('TXT_KEY_') or not o['text'] for o in d['options']) for d in dialogs):
         raise ValueError('invalid mandatory diplomacy dialog')
     for plot in obs['plots']:
         if plot['visible'] != (plot['current'] is not None) or plot['owner'] not in known:

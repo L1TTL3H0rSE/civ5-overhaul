@@ -39,7 +39,9 @@ def refusal(command, case, observation):
     elif case=='sleep': parts[5]='1002'
     elif case=='heal': parts[5]='1758' # Uninjured original warrior.
     elif case.startswith('build_'):
-        parts[9]='BUILD_REMOVE_ROUTE' if case=='build_repair' else 'BUILD_REPAIR'
+        unit=next(u for u in observation['own']['units'] if u['id']==1758)
+        parts[5]='1758'  # Awake laboratory warrior: same build type, native CanBuild=false.
+        parts[7:9]=[str(unit['x']),str(unit['y'])]
     else: parts[7:9]=['1000000','1000000']
     return parts
 
@@ -95,6 +97,9 @@ def main():
         illegal=refusal(command,args.case,observation)
         after=args.case in ('wake','attack_city','ranged_attack_city','city_ranged_attack','ranged_attack')
         plan=[('legal',command['request'].split()),('refusal',illegal)] if after else [('refusal',illegal),('legal',command['request'].split())]
+        if args.case in ('attack_city','ranged_attack_city','city_ranged_attack'):
+            invalid=command['request'].split(); invalid[9]='40:999999'
+            plan.insert(0,('refusal',invalid))
         suffix='initial'
         for sequence,(kind,parts) in enumerate(plan,1):
             parts[1]=str(sequence); wire=' '.join(parts)
@@ -121,6 +126,8 @@ def main():
         except Exception as error:
             report.update(status='FAIL',close_error=str(error))
         report['input_unchanged']=cl3.info(save)==report['input']
+        if not report['input_unchanged']:
+            report.update(status='FAIL',preservation_error='owner input copy changed')
         cl3.write(out/'run.json',report)
     return 0 if report['status']=='PASS' else 1
 

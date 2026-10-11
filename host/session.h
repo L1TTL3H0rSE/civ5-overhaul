@@ -48,16 +48,19 @@ static bool requestId(const std::string& token, int& id) {
 // Shared by the stdio host and the in-process caller. Only observed host buttons are legal.
 struct DiplomacyChoice { int player, from, choice, giver; std::string type; };
 static bool diplomacyChoiceAllowed(int state, int choice) {
+    if (state == DIPLO_UI_STATE_DISCUSS_COOP_WAR) return choice >= 1 && choice <= 4;
     if (state == DIPLO_UI_STATE_DISCUSS_WORK_WITH_US) return choice == 1 || choice == 2;
     if (state == DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN) return choice == 1 || choice == 2;
     if (state == DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) return choice >= 0 && choice <= 2;
-    return (state == DIPLO_UI_STATE_BLANK_DISCUSSION) && choice == 0;
+    if (state == DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER) return choice == 0 || choice == 1;
+    return (state == DIPLO_UI_STATE_BLANK_DISCUSSION || state == DIPLO_UI_STATE_DEFAULT_ROOT) && choice == 0;
 }
 static bool parseDiplomacyChoice(const std::string& version, const std::string& line, int currentTurn,
                                  DiplomacyChoice& answer, std::string& err) {
     std::istringstream in(line);
     std::string phase, type, symbol, extra;
     int turn = -1, unit = -2;
+    answer.player=answer.from=answer.choice=answer.giver=-1;
     bool valid = version == "1" && (in >> turn >> phase >> answer.player >> unit >> type >> answer.from >> answer.choice >> symbol)
         && !(in >> extra) && g.diplomacyFrom >= 0 && turn == currentTurn && phase == "diplomacy"
         && answer.player == g.diplomacyTo && unit == -1 && answer.from == g.diplomacyFrom;
@@ -88,8 +91,10 @@ static bool sessionRequestLine(ICvGameContext1* ctx, Engine& engine, std::string
     return false;
 }
 #include "trade.h"
+#include "coop_war.h"
 static bool applyDiplomacyChoice(ICvGameContext1* ctx, Engine& engine, const DiplomacyChoice& answer, int turn, std::string& err) {
-    if(g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER) return applyTradeChoice(ctx,engine,answer,turn,err);
+    if(g.diplomacyState==DIPLO_UI_STATE_DISCUSS_COOP_WAR) return applyCoopWarChoice(ctx,engine,answer,turn,err);
+    if(g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER) return applyTradeChoice(ctx,engine,answer,turn,err);
     const int player = answer.player, from = answer.from, choice = answer.choice;
     int beforeHuman=-1, beforeAI=-1, afterHuman=-1, afterAI=-1;
     int beforeAssist=0, afterAssist=0, beforeWar=0, afterWar=0, opinionScale=100, assistMinimum=0;
