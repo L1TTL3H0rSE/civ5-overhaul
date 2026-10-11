@@ -44,3 +44,14 @@ remembered terrain/features are not supplied by a full-world snapshot.
 Omit unavailable knowledge and report coverage; a fog-display toggle cannot
 grant hidden state. CameraView's UI-culling rectangle is not revelation.
 See ../c6d-handoff.md and ../c6c-unresolved.md for implementation/capture gates.
+
+## C6e addendum
+
+[C6-UNITS](C6-UNITS.md), [C6-CITIES](C6-CITIES.md),
+[C6-RIVERS](C6-RIVERS.md), [C6-ROUTES](C6-ROUTES.md),
+[C6-BORDERS](C6-BORDERS.md) and [C6-FOG](C6-FOG.md) add bounded native
+consumers and explicit provider stops. EUI WorldAnchor flags/banners stay
+separate UI. Native city base and owner borders precede occlusion; unit
+sprites and native labels follow it in the inspected CPU dispatch. This
+does not replace the earlier GPU-order/state gate. C6e does not resolve
+full stack priority, hidden city memory or route mesh generation.

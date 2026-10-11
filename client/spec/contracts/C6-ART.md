@@ -40,3 +40,13 @@ wonder-list/variant/fallback state remain C6-ART-10 / A6-C6C-BASE/LAYERS.
 Route and procedural border/occlusion observations do not create new DDS
 ArtDefine rows. SV_RiverWidget belongs to the inspected MapEditor UI path,
 not a demonstrated fog texture.
+
+## C6e addendum
+
+[C6-UNITS](C6-UNITS.md) separates exact Unit strategic-row lookup
+from culture/era/embark art selection. Two database profiles and exact
+double-underscore tags are recorded in
+[c6e-data-observations.json](../c6e-data-observations.json). A selected
+Units/UnitInfos model row is not a strategic DDS selection algorithm.
+[C6-CITIES](C6-CITIES.md) qualifies the fixed native base-city texture;
+EUI capital/population controls remain separate WorldAnchor UI.

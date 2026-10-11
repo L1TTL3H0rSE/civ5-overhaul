@@ -34,3 +34,16 @@ They do not claim float-instruction, texel-raster or pixel equivalence.
 The supplied index order has mixed winding at one cap; C6-PIPELINE-06's
 no-cull state retains all four triangles. Do not drop a cap by imposing
 back-face culling while preserving these indices.
+
+## C6e addendum
+
+The earlier rules and vectors above remain historical, unchanged.
+[C6-RIVERS](C6-RIVERS.md) resolves TERRAIN-09's edge/junction/atlas/anchor
+computation; native GPU confirmation and missing knowledge remain explicit.
+[C6-BORDERS](C6-BORDERS.md) resolves TERRAIN-11's owner masks, strips,
+corners and owner colors. [C6-FOG](C6-FOG.md) resolves the bounded full-hex
+occlusion and establishes the source-backed cold-load memory limit of
+TERRAIN-12. [C6-ROUTES](C6-ROUTES.md) only narrows TERRAIN-10: colors and
+the supplied-geometry consumer are resolved, mesh generation remains UNKNOWN.
+[C6-GRID](C6-GRID.md) separates gap composition from the remaining clear/
+coverage measurement. No old UNKNOWN is a new passing vector.
