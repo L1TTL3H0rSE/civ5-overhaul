@@ -97,6 +97,13 @@ the 183-instance conditional native envelope.
    Exact crop/UV/shader rules and missing-style behavior are needed before
    these draws can pass.
    Numeric progress-vector PASS does not establish these pixels.
+6. **Other reached framework diagnostics:** NotificationPanel has one
+   `Instance.template` failure (C2-INSTANCE-11); UnitPanel's `15;1` and
+   LeagueProjectPopup's `385` pairs fail XML attribute parsing. The graph
+   also reaches FlipAnim (2 diagnostics), RadioButton (35), HideOnMouseOver
+   (18), ReplayMap (1) and inline-icon alignment (256). Which remaining C2
+   measurements resolve these exact inputs? Their side effects are retained,
+   and none of their contexts is counted clean merely because Lua returned.
 
 The two candidate lifecycle emissions have zero arguments. Only TechTree's
 SequenceGameInitComplete listener is reached and it fails an include; no
