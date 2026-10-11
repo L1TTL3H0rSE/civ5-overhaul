@@ -1,0 +1,126 @@
+{
+  "schema": "C6d-strategic-terrain-1",
+  "status": "PARTIAL",
+  "base_commit": "382970915d89a854bc1e0e3ce644cb8cd7bb8b11",
+  "baseline": {
+    "executable": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\client.exe",
+      "bytes": 4474368,
+      "sha256": "fd8895f78392ef8e1bf366af829e600fb1d3da3ec1a33b8d6cdc6d74cd336f06"
+    },
+    "c6": {
+      "PASS": 135,
+      "FAIL": 0,
+      "NOT RUN": 300,
+      "families": {
+        "C6-ART": {
+          "PASS": 53,
+          "FAIL": 0,
+          "NOT RUN": 0
+        },
+        "C6-CAMERA": {
+          "PASS": 0,
+          "FAIL": 0,
+          "NOT RUN": 50
+        },
+        "C6-HEX": {
+          "PASS": 24,
+          "FAIL": 0,
+          "NOT RUN": 0
+        },
+        "C6-INPUT": {
+          "PASS": 10,
+          "FAIL": 0,
+          "NOT RUN": 19
+        },
+        "C6-LAYERS": {
+          "PASS": 24,
+          "FAIL": 0,
+          "NOT RUN": 20
+        },
+        "C6-PATH": {
+          "PASS": 0,
+          "FAIL": 0,
+          "NOT RUN": 12
+        },
+        "C6-PIPELINE": {
+          "PASS": 0,
+          "FAIL": 0,
+          "NOT RUN": 90
+        },
+        "C6-PLOT": {
+          "PASS": 14,
+          "FAIL": 0,
+          "NOT RUN": 28
+        },
+        "C6-TERRAIN": {
+          "PASS": 0,
+          "FAIL": 0,
+          "NOT RUN": 70
+        },
+        "C6-VIEW": {
+          "PASS": 10,
+          "FAIL": 0,
+          "NOT RUN": 11
+        }
+      }
+    },
+    "m1": {
+      "step": "c4b-c6d-baseline",
+      "executable": {
+        "bytes": 4474368,
+        "sha256": "fd8895f78392ef8e1bf366af829e600fb1d3da3ec1a33b8d6cdc6d74cd336f06"
+      },
+      "profile": {
+        "bytes": 570845,
+        "sha256": "f460bd0a8901b22915abee40da358b5022080595ebd6ac893978d84e94184cd0"
+      },
+      "self_test_exit": 0,
+      "vectors": {
+        "total": 707,
+        "actual_outcomes": 707,
+        "PASS": 707,
+        "FAIL": 0
+      },
+      "contexts": {
+        "attempted": 45,
+        "completed": 45,
+        "failed": 0,
+        "include_attempts": 96,
+        "diagnostic_free": 41,
+        "include_completed": 96,
+        "include_failed": 0,
+        "top_level_completed": 45,
+        "callback_attempts": 47,
+        "callback_completed": 47,
+        "contexts_with_callbacks": 42,
+        "contexts_with_failed_callbacks": 0
+      },
+      "frames": [
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-baseline\\menu.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 206429585400,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-baseline\\menu-2.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 206448794049,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        },
+        {
+          "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c6d\\client\\out\\c3g\\c4b-c6d-baseline\\menu-3.png",
+          "qpc_frequency": 10000000,
+          "qpc_ticks": 206465398680,
+          "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+        }
+      ],
+      "matches_c3f": true
+    },
+    "build_sha256": "9bccf204efeafc639454a3146e8745f1b5b7e4056321c8ef5e877727f1e7627f"
+  },
+  "conformance": "NOT VERIFIED until A6",
+  "role_boundary": "IMPLEMENTER: public contracts, vectors and allowed sources only; no analyst artifacts, native binaries or game shaders inspected",
+  "execution": "Baseline only; terrain implementation pending"
+}
