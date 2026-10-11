@@ -237,6 +237,8 @@ Node::Node(const std::string &tag)
     replay = J::object();
     textureNormalized = false; normalizedExtent = Vec(1, 1);
     animationProgress = 0;
+    animationPause = animationStartPause = 0; animationSpeed = 1; alphaStart = 0; alphaEnd = 1;
+    animationReady = false; animationStopped = true; animationReverse = false; animationCycle = "Once";
     if (tag == "GridButton")
         size = Vec(256, 38);
     needsMouse = button();
@@ -261,6 +263,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
       tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
       tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
+    animationEvents = J::array();
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -391,6 +394,13 @@ void UI::apply(Node *n, const Xml &source) {
     n->consumeWheel = n->consume || flag(x.get("ConsumeMouseWheel"));
     n->noStateChange = flag(x.get("NoStateChange"));
     n->alpha = atof(x.get("BranchAlpha", "1").c_str());
+    if (n->animated()) {
+        n->animationStartPause = (float)atof(x.get("Pause", "0").c_str());
+        n->animationSpeed = (float)atof(x.get("Speed", "1").c_str());
+        n->animationCycle = x.get("Cycle", "Once");
+        n->alphaStart = (float)atof(x.get("AlphaStart", "0").c_str());
+        n->alphaEnd = (float)atof(x.get("AlphaEnd", "1").c_str());
+    }
     if (n->type == "AlphaAnim")
         n->alpha *= atof(x.get("AlphaEnd", "1").c_str()); // M1 explicitly uses the static final state.
     n->texture = x.get("Texture");
@@ -860,6 +870,7 @@ Node *UI::lookup(Node *n, const std::string &path) const {
 void UI::tick(Node *n, double delta) {
     if (!n->visible())
         return;
+    if (n->animated() && n->animationReady) stepAnimation(n, (float)delta);
     if (!n->luaFailed && hooks && n->handlers.count("update")) {
         J a = J::array();
         a.add(delta);
@@ -1123,6 +1134,12 @@ J UI::dump(Node *n) const {
     r["deferred"] = n->defer;
     r["initialized"] = n->initialized;
     r["lua_failed"] = n->luaFailed;
+    if (n->animated()) {
+        r["animation"]["ready"] = n->animationReady; r["animation"]["progress"] = n->animationProgress;
+        r["animation"]["pause"] = n->animationPause; r["animation"]["reverse"] = n->animationReverse;
+        r["animation"]["stopped"] = n->animationStopped; r["animation"]["alpha"] = n->alpha;
+        r["animation"]["phase"] = n->animationReady ? "explicit state; supplied driver delta" : "UNKNOWN native initial phase; retained M1 static state";
+    }
     std::string texture =
         n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
     r["texture"] = texture.empty() ? J() : J(texture);

@@ -1,5 +1,6 @@
 #include "vector_probe.h"
 namespace c3 {
+J c4eAnimationVector(Vfs &v, const J &in);
 static J values(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
@@ -9,6 +10,7 @@ static J childIds(Node *n) {
     J out = J::array(); for (size_t i = 0; i < n->children.size(); ++i) out.add(n->children[i]->id); return out;
 }
 J c4eVector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C4-ANIMATION") return c4eAnimationVector(v, in);
     if (in.has("prepared_texture")) {
         J profile = v.profile; const J &asset = in["prepared_texture"];
         profile["root_entries"].add(asset["path"]); profile["source_hashes"][asset["path"].str()] = asset["sha256"];

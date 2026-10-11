@@ -181,6 +181,7 @@ static void diagnostics(UI &ui, LuaHost &lua) {
     writeText("client/out/m2-effects.json", lua.effects.dump() + "\n");
     writeText("client/out/m2-assets.json", ui.vfs.reads.dump() + "\n");
     writeText("client/out/m2-mounts.json", ui.vfs.mountReport().dump() + "\n");
+    writeText("client/out/m2-animations.json", ui.animationEvents.dump() + "\n");
 }
 static void lifecycle(LuaHost &lua, const std::string &name) {
     J event = J::object(); event["event"] = name; event["stage"] = "own client lifecycle producer";

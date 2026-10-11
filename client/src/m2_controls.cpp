@@ -1,6 +1,7 @@
 #include "lua_host.h"
 #include <float.h>
 namespace c3 {
+int animationControl(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 static float component(lua_State *L, int at) {
     double value = luaL_checknumber(L, at); require(_finite(value), "finite control component required"); return (float)value;
 }
@@ -19,6 +20,8 @@ void UI::normalizeTexture(Node *n) {
 }
 int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
     UI &ui = host.ui;
+    int animation = animationControl(host, L, n, method);
+    if (animation >= 0) return animation;
     if (method == "ChangeParent") {
         require(lua_gettop(L) == 2 && luaControl(L, 1) == n, "ChangeParent requires self and parent");
         Node *parent = luaControl(L, 2);

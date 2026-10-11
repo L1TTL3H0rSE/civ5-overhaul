@@ -67,6 +67,9 @@ struct Node {
     Vec textureExtent, normalizedExtent, normalizedOrigin;
     bool textureNormalized;
     float animationProgress;
+    float animationPause, animationStartPause, animationSpeed, alphaStart, alphaEnd;
+    bool animationReady, animationStopped, animationReverse;
+    std::string animationCycle;
     Rect rect;
     Color color;
     Color palette[4];
@@ -95,6 +98,7 @@ struct Node {
     ~Node();
     bool isContext() const { return type == "Context" || type == "LuaContext"; }
     bool button() const { return type == "Button" || type == "GridButton" || type == "TextButton"; }
+    bool animated() const { return type == "AlphaAnim" || type == "SlideAnim" || type == "ScrollAnim" || type == "FlipAnim"; }
     bool visible() const;
     double opacity() const;
     bool flow() const;
@@ -134,6 +138,7 @@ class UI {
     Hooks *hooks;
     J missing;
     J contextLoads;
+    J animationEvents;
     std::map<std::string, Color> colors;
     std::map<std::string, std::vector<Color>> palettes;
     std::map<std::string, Xml> styles;
@@ -163,6 +168,8 @@ class UI {
     void replayInput(Node *node, const std::string &method, const J &args);
     void setPercent(Node *node, double percent, bool next = false);
     void normalizeTexture(Node *node);
+    void resetAnimation(Node *node, bool branch);
+    void stepAnimation(Node *node, float delta);
     void setScroll(Node *node, double value);
     void destroyChildren(Node *node);
     Node *buildInstance(Node *receiver, const std::string &name, Node *parent = NULL, int index = -1);
