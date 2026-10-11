@@ -21,6 +21,12 @@ source. No native binary or private analyst artifacts were inspected.
 4. **Existing HUD/source blockers.** CL3 does not provide the C4b scratch deal,
    native selection, notification or minimap bridges. CL4/C4c own these;
    C6b must preserve the C4b diagnostics and conditional source alternatives.
+5. **CL3 versus C6a DATA profile.** CL3's pinned `modded.db` has 380 strategic
+   art rows (Terrain 8, Feature 27, Resource 60, Improvement 53, Unit 232).
+   C6a's separate cached DB has 274. The save and CL3 DLL hashes match, but
+   this does not qualify identical runtime type/asset selection. Join core
+   numeric IDs to its own Type/ArtDefineTag first and qualify those names
+   against the C6a candidate envelope. Never index C6a tables with CL3 IDs.
 
 The 26 command ABI gaps and four engine provider requests remain exactly the
 ones in `sv-command-map.json`. Native conformance is NOT VERIFIED until A6;

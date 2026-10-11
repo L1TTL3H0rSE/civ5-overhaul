@@ -152,7 +152,7 @@ int main(int argc, char **argv) {
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             puts(runSvVectors(v, jsonFile(args["--sv-vectors"])).dump().c_str()); return 0;
         }
-        if (args.count("--m2")) return runM2(args, profile, physical);
+        if (args.count("--m2") || args.count("--sv")) return runM2(args, profile, physical);
         if (args.count("--m1")) {
             require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
