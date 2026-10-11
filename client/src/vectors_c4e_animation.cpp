@@ -11,7 +11,7 @@ J c4eAnimationVector(Vfs &v, const J &in) {
     UI ui(v, 3834, 2120, 2, false); MenuProbe p(ui);
     p.context = ui.create(parseXml("<Context ID='AnimationProbe'/>"), NULL, NULL, "C4e-animation-fixture");
     Node *n = ui.create(parseXml(in.has("children") ? "<Container ID='anim'/>" : "<AlphaAnim ID='anim'/>"), p.context, p.context);
-    n->hidden = in["hidden"].boolean(); n->animationReady = true;
+    n->hidden = in["receiver_hidden"].boolean(); n->animationReady = true;
     n->animationProgress = (float)in["progress"].num(); n->animationStopped = in["stopped"].boolean();
     n->animationReverse = in["reverse"].boolean(); n->animationPause = (float)in["pause"].num();
     n->animationStartPause = (float)in["start_pause"].num(); n->animationSpeed = (float)in["speed"].num(1);

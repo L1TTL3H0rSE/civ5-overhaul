@@ -26,11 +26,13 @@ def main():
         assert value in ('0', '1'), name
         current['Get' + name] = bool(int(value))
     # Persisted resolution indices have a separate native mode-list boundary.
+    resume = json.loads((OUT / 'sv-profile.json').read_text())['sv_resume_choices']
     for filename in ('m2-profile.json', 'sv-profile.json'):
         profile = json.loads((OUT / filename).read_text())
         state = profile['provider_state']
         current['GetResolution'] = state['committed_options']['GetResolution']
         state['current_options'] = current
+        profile['sv_resume_choices'] = resume
         profile['provenance']['c4f_current_options'] = 'own client initialized from whitelisted persisted DATA; native loaded values NOT VERIFIED; cache retained separately'
         profile['c4f_source_check'] = dict(index=identity(REPO / 'client/spec/c4e-source-index.json'), checked_ids=checked)
         write(OUT / filename, profile)

@@ -212,9 +212,16 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lua.checkCoreBridges();
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"game_view_present\":false,\"core_busy\":false,\"city_screen_up\":false}");
     SvSession strategic;
-    if (args.count("--sv")) {
-        require(profile["sv"].boolean(), "--sv requires sv-profile.json");
+    bool strategicView = args.count("--sv") != 0;
+    if (strategicView || args.count("--m2-resume")) {
+        require(strategicView ? profile["sv"].boolean() : profile["sv_resume_choices"].type == J::Array,
+            "resume requires the qualified explicit CL3 choices");
         strategic.start(core.handle, lua, profile);
+        if (!strategicView) {
+            lua.providerState.o.erase("sv");
+            lua.providerState["loaded_state"]["game_view_present"] = false;
+            lua.providerState["loaded_state"].o.erase("render_mode");
+        }
         if (args.count("--sv-read-check")) { svCheckReads(strategic,lua);strategic.verifyReadOnly(); }
         if (args.count("--sv-command-check")) {
             require(args.count("--core-only"),"command experiment must be separate from the static capture");
@@ -223,12 +230,20 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     }
     startCoreTrace(lua);
     core.report["ui_state_basis"] = "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED";
-    if (strategic.active()) core.report["ui_state_basis"] = "C6b human-active T129; C4b HUD and explicit diagnostic strategic view; native restoration NOT VERIFIED";
+    if (strategic.active()) core.report["ui_state_basis"] = strategicView ?
+        "human-active T129; explicit diagnostic strategic view; native restoration NOT VERIFIED" :
+        "human-active T129; M2 HUD without world-view provider; native restoration NOT VERIFIED";
     // Probe the real root without constructing or caching a context environment.
-    const char *probe = "return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize())}";
+    const char *probe = "local p=Players[Game.GetActivePlayer()]; return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), "
+        "width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize()), hud_values={"
+        "science_per_turn=p:GetScience(),culture=p:GetJONSCulture(),culture_per_turn=p:GetTotalJONSCulturePerTurn(),"
+        "faith=p:GetFaith(),faith_per_turn=p:GetTotalFaithPerTurn(),gold=p:GetGold(),gold_per_turn=p:CalculateGoldRate(),"
+        "happiness=p:GetExcessHappiness(),turn=Game.GetGameTurn(),year=Game.GetGameTurnYear()}}";
     require(luaL_loadstring(lua.state, probe) == 0, "core probe compile");
     if (lua_pcall(lua.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(lua.state, -1));
     core.report["state"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
+    core.report["hud_values_basis"] = "independent read-only core values; not substituted into controls; TopPanel update completion recorded separately";
+    core.report["hud_date_status"] = "NOT RUN: CL4 GetTurnString exits 78 on Localization::String::toUTF8.transform number #; direct core year retained";
     writeText("client/out/m2-core.json", core.report.dump() + "\n");
     if (args.count("--core-only")) return 0;
     J support = J::object(); support["ordinal"] = 0; support["instance"] = "ToolTips";
@@ -256,7 +271,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     ui.layout(ui.root);
     diagnostics(ui, lua);
     SvScene scene;
-    if (strategic.active()) {
+    if (strategicView) {
         require(args.count("--sv-camera"), "restored C6 camera UNKNOWN; provide explicit --sv-camera diagnostic stimulus");
         J camera=jsonFile(args.find("--sv-camera")->second);
         require(camera["show_city_banners"].type==J::Bool,"explicit second strategic flag required; native producer UNKNOWN");
@@ -268,7 +283,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     }
     Renderer renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
-    if (strategic.active()) renderer.probe["world"]=scene.report;
+    if (strategicView) renderer.probe["world"]=scene.report;
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
     renderer.probe["frames"] = J::array();
     double previous = seconds();
@@ -281,12 +296,12 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);
         writeText("client/out/m2-draw-ownership.json", m2DrawManifest(ui).dump() + "\n");
-        std::string path = std::string(strategic.active() ? "client/out/sv-frame-" : "client/out/m2-frame-") + J(i+1).dump() + ".png";
+        std::string path = std::string(strategicView ? "client/out/sv-frame-" : "client/out/m2-frame-") + J(i+1).dump() + ".png";
         renderer.screenshot(path); renderer.present();
         J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;
         renderer.probe["frames"].add(frame);
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
-        if (strategic.active()) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
+        if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
         diagnostics(ui, lua);
     }
     if (strategic.active()) strategic.verifyReadOnly();
