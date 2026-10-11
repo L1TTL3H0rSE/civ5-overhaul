@@ -51,9 +51,10 @@ class Regression(unittest.TestCase):
         child.wait.side_effect = lambda: order.append('wait') or 0
         (self.root / 'calls.jsonl').write_text('{"event":"unsupported","name":"control"}\n')
         with patch('host.cl3_probe.regression.memory_gate.wait', side_effect=lambda *args: order.append('gate')), \
+             patch('host.cl3_probe.regression.memory_gate.disk_wait', side_effect=lambda *args: order.append('disk')), \
              patch('host.cl3_probe.regression.subprocess.Popen', side_effect=lambda *args, **kwargs: order.append('launch') or child):
             result = launch(['private-caller.exe'], self.root, self.root / 'memory-gates.jsonl')
-        self.assertEqual(order, ['gate', 'launch', 'wait'])
+        self.assertEqual(order, ['disk', 'gate', 'launch', 'wait'])
         self.assertEqual(result['status'], 'FAIL')
         self.assertEqual(result['exit'], 0)
         child.kill.assert_not_called()

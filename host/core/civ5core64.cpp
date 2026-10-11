@@ -4,6 +4,7 @@
 #include "civ5core64.h"
 #include "commands.h"
 #include <psapi.h>
+#include <malloc.h>
 extern void r1_close_logs();
 
 namespace {
@@ -185,6 +186,7 @@ void destroyCore() {
     Core* closing = core;
     if (!closing) return;
     cl3events::install(NULL);
+    std::deque<std::string>().swap(closing->events.records); // Discard queued notifications before freeing the game heap.
     closing->loaded = false;
     if (closing->initialized) closing->context->Uninit();
     // The internal state can own gamecore finalizers, so close it before unloading VP.
@@ -210,6 +212,7 @@ void destroyCore() {
     SetEnvironmentVariableA("CIV5_R1_JOURNAL", hadJournal ? previousJournal.c_str() : NULL);
     activatedMods = ModRegistry();
     g = Run(); g_logDir.clear();
+    _heapmin(); // Release CRT free blocks after unloading VP; repeated caller loads otherwise retain fragmented segments.
 }
 
 void initializeCore() {
