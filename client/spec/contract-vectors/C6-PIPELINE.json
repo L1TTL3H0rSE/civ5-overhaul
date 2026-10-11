@@ -1,0 +1,4397 @@
+{
+  "schema": 1,
+  "family": "C6-PIPELINE",
+  "profile": "C6c static analytical examples; native/implementation NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-PIPELINE.constants-01",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          17,
+          22656
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "normalized_vertex": [
+          1,
+          0.75
+        ],
+        "renderer_viewport": [
+          3834,
+          2120
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          -14652,
+          6208
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          0.06640625,
+          88.5
+        ],
+        "global_row0_xy": [
+          3834.0,
+          2120.0
+        ],
+        "clip": [
+          -7.527386541471048,
+          -6.037735849056604,
+          0,
+          1
+        ],
+        "screen": [
+          -12513.0,
+          7460.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-02",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          128,
+          22464
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          100,
+          200
+        ],
+        "zoom": 0.5,
+        "normalized_vertex": [
+          0,
+          0.75
+        ],
+        "renderer_viewport": [
+          1920,
+          1080
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          28,
+          22264
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          0.5,
+          87.75
+        ],
+        "global_row0_xy": [
+          3840.0,
+          2160.0
+        ],
+        "clip": [
+          0.014583333333333334,
+          -20.79259259259259,
+          0,
+          1
+        ],
+        "screen": [
+          974.0,
+          11768.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-03",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          800,
+          600
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          239,
+          22272
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 0.75,
+        "normalized_vertex": [
+          1,
+          0.25
+        ],
+        "renderer_viewport": [
+          800,
+          600
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          239,
+          22272
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          0.93359375,
+          87.0
+        ],
+        "global_row0_xy": [
+          1066.6666666666667,
+          800.0
+        ],
+        "clip": [
+          0.864375,
+          -55.84,
+          0,
+          1
+        ],
+        "screen": [
+          745.75,
+          17052.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-04",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1280,
+          720
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          36758,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          -100,
+          40
+        ],
+        "zoom": 2,
+        "normalized_vertex": [
+          0,
+          0.25
+        ],
+        "renderer_viewport": [
+          1280,
+          720
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          36858,
+          152
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          143.5859375,
+          0.75
+        ],
+        "global_row0_xy": [
+          640.0,
+          360.0
+        ],
+        "clip": [
+          115.18125,
+          -1.2,
+          0,
+          1
+        ],
+        "screen": [
+          74356.0,
+          792.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-05",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          14558,
+          16320
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          128,
+          320
+        ],
+        "zoom": 0.125,
+        "normalized_vertex": [
+          0.5,
+          1
+        ],
+        "renderer_viewport": [
+          100,
+          100
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          14430,
+          16000
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          56.8671875,
+          63.75
+        ],
+        "global_row0_xy": [
+          800.0,
+          800.0
+        ],
+        "clip": [
+          36.3525,
+          -40.64,
+          0,
+          1
+        ],
+        "screen": [
+          1867.625,
+          2082.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-06",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          14447,
+          16128
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          36980,
+          16448
+        ],
+        "zoom": 1,
+        "normalized_vertex": [
+          0.5,
+          0
+        ],
+        "renderer_viewport": [
+          3834,
+          2120
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          -22533,
+          -320
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          56.43359375,
+          63.0
+        ],
+        "global_row0_xy": [
+          3834.0,
+          2120.0
+        ],
+        "clip": [
+          -11.696400625978091,
+          0.3018867924528302,
+          0,
+          1
+        ],
+        "screen": [
+          -20505.0,
+          740.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-07",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          640,
+          480
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          14780,
+          16320
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          3000,
+          -500
+        ],
+        "zoom": 0.25,
+        "normalized_vertex": [
+          1,
+          0.75
+        ],
+        "renderer_viewport": [
+          640,
+          480
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          11780,
+          16820
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          57.734375,
+          63.75
+        ],
+        "global_row0_xy": [
+          2560.0,
+          1920.0
+        ],
+        "clip": [
+          9.3765625,
+          -17.720833333333335,
+          0,
+          1
+        ],
+        "screen": [
+          3320.5,
+          4493.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-08",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          256,
+          256
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          17,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1,
+        "normalized_vertex": [
+          0,
+          0.75
+        ],
+        "renderer_viewport": [
+          256,
+          256
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          17,
+          192
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          0.06640625,
+          0.75
+        ],
+        "global_row0_xy": [
+          256.0,
+          256.0
+        ],
+        "clip": [
+          0.1328125,
+          -3.0,
+          0,
+          1
+        ],
+        "screen": [
+          145.0,
+          512.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-09",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3440,
+          1440
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          794,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          16000,
+          15000
+        ],
+        "zoom": 0.8,
+        "normalized_vertex": [
+          1,
+          0.25
+        ],
+        "renderer_viewport": [
+          3440,
+          1440
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          -15206,
+          -14808
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          3.1015625,
+          0.75
+        ],
+        "global_row0_xy": [
+          4300.0,
+          1800.0
+        ],
+        "clip": [
+          -6.9693023255813955,
+          16.38222222222222,
+          0,
+          1
+        ],
+        "screen": [
+          -10267.2,
+          -11075.2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.constants-10",
+      "rules": [
+        "C6-PIPELINE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1200
+        ],
+        "scale": 1,
+        "group": "constants",
+        "art_origin": [
+          461,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "pan": [
+          222,
+          192
+        ],
+        "zoom": 1.5,
+        "normalized_vertex": [
+          0,
+          0.25
+        ],
+        "renderer_viewport": [
+          1920,
+          1200
+        ]
+      },
+      "expected": {
+        "draw_row0": [
+          222,
+          256,
+          239,
+          0
+        ],
+        "draw_row1": [
+          0.8671875,
+          1.0,
+          1.80078125,
+          0.75
+        ],
+        "global_row0_xy": [
+          1280.0,
+          800.0
+        ],
+        "clip": [
+          0.3734375,
+          -0.16,
+          0,
+          1
+        ],
+        "screen": [
+          1318.5,
+          696.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-01",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-01",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-02",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-02",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-03",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          1,
+          0,
+          0,
+          0.25
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-03",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          1,
+          0,
+          0,
+          0.25
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          1,
+          0,
+          0,
+          0.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-04",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-04",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-05",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0,
+          0,
+          1,
+          0.75
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-05",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0,
+          0,
+          1,
+          0.75
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0,
+          0,
+          1,
+          0.75
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-06",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-06",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-07",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-07",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-08",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-08",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-09",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-09",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.terrain-color-10",
+      "rules": [
+        "C6-PIPELINE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "terrain-color",
+        "sampled_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          1
+        ],
+        "samples": 1,
+        "discard": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.sprite-color-10",
+      "rules": [
+        "C6-PIPELINE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-SPRITES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite-color",
+        "sampled_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ],
+        "unused_forwarded_tint": [
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      "expected": {
+        "output_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-01",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          0,
+          0
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.25,
+          0.25,
+          0.25,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-02",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          0.25,
+          0.25
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-03",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          0.75,
+          0.25
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-04",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          0.25,
+          0.75
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-05",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          0.75,
+          0.75
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-06",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          1,
+          1
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.25,
+          0.25,
+          0.25,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-07",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          -0.25,
+          0.75
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-08",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          1.25,
+          -0.25
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-09",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          0.5,
+          0.5
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.25,
+          0.25,
+          0.25,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.repeat-filter-10",
+      "rules": [
+        "C6-PIPELINE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SAMPLER",
+        "UI-C6C-TERRAIN-LOADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "repeat-filter",
+        "uv": [
+          2.125,
+          -1.375
+        ],
+        "texture_2x2_rgba": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "lod": 0,
+        "mip_count": 1
+      },
+      "expected": {
+        "sampled_rgba": [
+          0.0625,
+          0.5625,
+          0.1875,
+          1.0
+        ],
+        "filter": "linear",
+        "address": "repeat"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-01",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "destination": [
+          0,
+          1,
+          0,
+          0.5
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-02",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "destination": [
+          0,
+          0,
+          1,
+          0.75
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-03",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          1,
+          0,
+          0,
+          0.25
+        ],
+        "destination": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.4,
+          0.30000000000000004,
+          0.44999999999999996,
+          1
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-04",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0,
+          1,
+          0,
+          0.5
+        ],
+        "destination": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.45,
+          0.55,
+          0.15,
+          0.51
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-05",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0,
+          0,
+          1,
+          0.75
+        ],
+        "destination": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.0025,
+          0.2475,
+          0.8725,
+          0.75
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-06",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ],
+        "destination": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.32,
+          0.44000000000000006,
+          0.5599999999999999,
+          1
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-07",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ],
+        "destination": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.13275,
+          0.2485,
+          0.498,
+          0.635
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-08",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ],
+        "destination": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-09",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ],
+        "destination": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.8002,
+          0.6003999999999999,
+          0.4006,
+          1
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.blend-10",
+      "rules": [
+        "C6-PIPELINE-05",
+        "C6-PIPELINE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-BLEND",
+        "UI-C6C-RASTER",
+        "UI-C6C-DRAW-ENTRY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "blend",
+        "source": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ],
+        "destination": [
+          1,
+          0,
+          0,
+          0.25
+        ],
+        "target": "RGBA8_UNORM",
+        "quantization_excluded": true
+      },
+      "expected": {
+        "before_quantization_rgba": [
+          0.453125,
+          0.15625,
+          0.3125,
+          0.875
+        ],
+        "depth_test": false,
+        "depth_write": false,
+        "stencil": false,
+        "cull": "none",
+        "fill": "solid",
+        "scissor": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-01",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.0,
+          0.0,
+          0.0,
+          0.6000000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-01",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-01",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0,
+        "opacity": 1
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-01",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0,
+        "owner_selector": 0,
+        "first_lookup_rgb": [
+          0,
+          0,
+          0
+        ],
+        "second_lookup_rgb": [
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.0,
+          0.5
+        ],
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-02",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.3999999761581421,
+          0.3999999761581421,
+          0.3999999761581421,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-02",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-02",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.1,
+        "opacity": 0.5
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.45
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-02",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.1,
+        "owner_selector": 1,
+        "first_lookup_rgb": [
+          1,
+          1,
+          1
+        ],
+        "second_lookup_rgb": [
+          1,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.00390625,
+          0.50390625
+        ],
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-03",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          1,
+          0,
+          0,
+          0.25
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.3999999761581421,
+          0.0,
+          0.0,
+          0.8500000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-03",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          1,
+          0,
+          0,
+          0.25
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          0,
+          0,
+          0.25
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-03",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.2,
+        "opacity": 0.25
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-03",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.2,
+        "owner_selector": 2,
+        "first_lookup_rgb": [
+          1,
+          0,
+          0
+        ],
+        "second_lookup_rgb": [
+          0,
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.0078125,
+          0.5078125
+        ],
+        "shader_rgba": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-04",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0,
+          1,
+          0,
+          0.5
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.0,
+          0.3999999761581421,
+          0.0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-04",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-04",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.3,
+        "opacity": 0.75
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.5249999999999999
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-04",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.3,
+        "owner_selector": 3,
+        "first_lookup_rgb": [
+          0,
+          1,
+          0
+        ],
+        "second_lookup_rgb": [
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.01171875,
+          0.51171875
+        ],
+        "shader_rgba": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-05",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0,
+          0,
+          1,
+          0.75
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.0,
+          0.0,
+          0.3999999761581421,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-05",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0,
+          0,
+          1,
+          0.75
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          1,
+          0.75
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-05",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.300001,
+        "opacity": 1
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.699999
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-05",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.300001,
+        "owner_selector": 4,
+        "first_lookup_rgb": [
+          0,
+          0,
+          1
+        ],
+        "second_lookup_rgb": [
+          0.2,
+          0.4,
+          0.6
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.015625,
+          0.515625
+        ],
+        "shader_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          0.9999985999999998
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-06",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.07999999523162843,
+          0.15999999046325686,
+          0.23999998569488523,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-06",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0.2,
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-06",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.5,
+        "opacity": 0.2
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-06",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.5,
+        "owner_selector": 63,
+        "first_lookup_rgb": [
+          0.2,
+          0.4,
+          0.6
+        ],
+        "second_lookup_rgb": [
+          0.9,
+          0.1,
+          0.3
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.24609375,
+          0.74609375
+        ],
+        "shader_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          0.72
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-07",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.3599999785423279,
+          0.039999997615814215,
+          0.11999999284744262,
+          0.6100000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-07",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0.9,
+          0.1,
+          0.3,
+          0.01
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-07",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.65,
+        "opacity": 0.6
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.21
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-07",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.65,
+        "owner_selector": 64,
+        "first_lookup_rgb": [
+          0.9,
+          0.1,
+          0.3
+        ],
+        "second_lookup_rgb": [
+          0.01,
+          0.99,
+          0.49
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.25,
+          0.75
+        ],
+        "shader_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          0.51
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-08",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.003999999761581421,
+          0.39599997639656065,
+          0.19599998831748963,
+          0.6000000238418579
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-08",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0.01,
+          0.99,
+          0.49,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-08",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.8,
+        "opacity": 0.8
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.15999999999999998
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-08",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.8,
+        "owner_selector": 100,
+        "first_lookup_rgb": [
+          0.01,
+          0.99,
+          0.49
+        ],
+        "second_lookup_rgb": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.390625,
+          0.890625
+        ],
+        "shader_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          0.30000000000000004
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-09",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.3199999809265137,
+          0.23999998569488523,
+          0.15999999046325686,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-09",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0.8,
+          0.6,
+          0.4,
+          0.999
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-09",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 0.9,
+        "opacity": 0.9
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0.08999999999999998
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-09",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 0.9,
+        "owner_selector": 126,
+        "first_lookup_rgb": [
+          0.8,
+          0.6,
+          0.4
+        ],
+        "second_lookup_rgb": [
+          0.125,
+          0.25,
+          0.5
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.4921875,
+          0.9921875
+        ],
+        "shader_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.15999999999999992
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-darken-10",
+      "rules": [
+        "C6-PIPELINE-08",
+        "C6-PIPELINE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL",
+        "UI-C6C-BLEND"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-darken",
+        "branch": "constant-black",
+        "destination": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ],
+        "target": "UNORM"
+      },
+      "expected": {
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.6000000238418579
+        ],
+        "blended_rgba": [
+          0.04999999701976776,
+          0.09999999403953552,
+          0.19999998807907104,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-color-10",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-color",
+        "branch": "supplied-color",
+        "constant_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ]
+      },
+      "expected": {
+        "shader_rgba": [
+          0.125,
+          0.25,
+          0.5,
+          0.625
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-edge-10",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-edge",
+        "branch": "soft-white-edge",
+        "edge_coordinate": 1,
+        "opacity": 1
+      },
+      "expected": {
+        "shader_rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PIPELINE.procedural-border-10",
+      "rules": [
+        "C6-PIPELINE-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-PROCEDURAL"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "procedural-border",
+        "branch": "ownership-team-colors",
+        "edge_coordinate": 1,
+        "owner_selector": 127,
+        "first_lookup_rgb": [
+          0.125,
+          0.25,
+          0.5
+        ],
+        "second_lookup_rgb": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "lookup_u": [
+          0.49609375,
+          0.99609375
+        ],
+        "shader_rgba": [
+          0,
+          0,
+          0,
+          0.020000000000000018
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

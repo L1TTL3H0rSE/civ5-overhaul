@@ -1,3 +1,75 @@
+# C6c
+
+**STATUS: DONE for the requested ANALYST deliverables under decision 14a.**
+The C6d IMPLEMENTER receives **client/spec only**. The static pass makes
+normal terrain drawable at a declared camera on currently visible, qualified
+plots. This does not complete the native restored view, complete strategic
+map or original-client pixel acceptance: **conformance NOT VERIFIED**.
+
+Worktree/branch: `civ5-c6c` / `codex/C6c`; launch/main HEAD `011b658`.
+Start: 2026-10-11 02:51:42 UTC; four-hour ceiling: 06:51:42 UTC. Work completed
+within the ceiling; the owner status records the final timestamp and commits.
+
+| Scope | Static result | Remaining UNKNOWN |
+|---|---|---|
+| Camera at load | CP camera/load/city-exit corpus separated; configured bounds retained; explicit diagnostic camera | Native saved/recentered pan/zoom/phase, input limits and selected entity behavior |
+| Coordinate bridge | Exact artwork lattice, hex dimensions, screen transform, X-wrap endpoints and conditional world calibration | Loaded world/cube samples, physical/DPI bridge, native picking and anchors |
+| Terrain/layers | Hex topology and map-space UV; grid inset; feature/wonder/relief quads, eligibility; supplied-cell river UV | River/route/border joins, loaded variants, fog history/topology and grid-gap composition |
+| Pipeline | Shader inputs/outputs and semantic constants, linear repeat sampler, blend/depth/raster defaults; bounded procedural outputs | Actual bound profile/formats/target, MSAA/resolve, color space and GPU ordering |
+| C6b diagnostic camera | C6c-declared-C6b-camera-v1: pan(14669,16448), zoom1, 3834x2120, HD, phase0, normal/grid-off, declared UNORM/one sample | This is not restored P2; hidden terrain facts are not filled from the full world |
+| A6 and C6d | Public ordered handoff plus four minimal capture bundles | Execution awaits owner Steam restart without admin and A6's own authorization |
+
+Deliverables: [contract](../client/spec/c6c-contract.md),
+[source identities/areas](../client/spec/c6c-source-profile.json),
+[C6d handoff](../client/spec/c6d-handoff.md),
+[A6 plan](../client/spec/c6c-unresolved.md),
+[provenance](../client/spec/c6c-provenance.md).
+Added C6-TERRAIN/CAMERA/PIPELINE: 28 rules, 21 bounded resolved and 7 UNKNOWN;
+210 analytical vectors in 21 groups of ten. Three existing C6 family documents
+received headed appendices; original rules and vectors were preserved.
+
+Validation: SV **435**, default **1079**, 3d **303**, and all three self-tests
+PASS for schema/references. A second analytical formula/invariant calculation
+PASS for all 210 new cases; it is the same analyst's check, not independent
+review. All 63 inherited vector documents (1607 cases) remain unchanged.
+No renderer, core, game or native shader was executed; C6d/A6 behavior and
+repeatability remain NOT RUN. Schema or analytical PASS is not pixel PASS.
+
+CORPUS/DATA preceded bounded native analysis: 285 copied-input receipts,
+all rechecked against originals; 201 package entries rechecked; 14 address-free
+native areas; 138 registered strategic DXBC blobs disassembled offline with
+the installed system D3DDisassemble only. Three interior Ghidra candidates
+were MISSING, not successful analysis; ambiguous argument/cache recovery was
+retained as UNKNOWN. The C6a cached DB and C6b CL3 DB remain distinct profiles.
+Private game copies, projects, scripts, bytecode and listings remain only in
+own ignored `host/work/analysis/ui/C6c-*`. No game assets entered git.
+
+A6 order: (1) BASE first strategic capture, actual bindings/profile and initial
+camera/knowledge observations; (2) CAMERA paired grid/world/screen values,
+zoom/pan/resize/re-entry/seam sequence; (3) LAYERS cases missing from BASE;
+(4) FOG cold-load knowledge and only the necessary authorized history case.
+Reuse captures. Missing cases stay NOT RUN; native picking/selection/minimap
+and other inherited requests remain separate.
+
+Initial gates: free commit 20174.68 MiB, C: 43.1 GiB. Eight headless admissions:
+minimum free commit 19594.96875 MiB, C: 42.9 GiB, `MAXMEM=3G`, two workers.
+Memory waits **0**, disk waits **0**. No delete-to-free-space or process kill;
+all headless work finished; no monitor started or left running. No download.
+Installed game/mod/save, fixtures, pins, reference bundle, vp-src, main and
+other worktrees unchanged except the explicit owner-status path; `.env` unread.
+No `client/src`, `client/out`, other client/tools or host implementation edits.
+Only the allowed validator received five additive lines. HANDOFF's H1 is
+unchanged on line 1. Largest new public file is 96910 workspace bytes (<1 MiB).
+
+Local commit 1: `fff7fb0` — contract/rules/provenance identities/vectors.
+Local commit 2: `0e35183` — C6d handoff.
+Local commit 3: this REPORT, HANDOFF paragraph, unresolved plan and provenance;
+its final hash is recorded in
+`C:/Dev/_Personal/_Mods/civ5/host/work/pipeline/C6c/impl-status.md`.
+No push or merge. Final contract/Ponytail self-review completed; no independent
+review claimed. Remaining risk: native target/camera/history/topology can still
+change the eventual composited result, even when the declared terrain passes.
+
 # C4c
 
 **STATUS: DONE for the requested ANALYST deliverables under 14a.** The second

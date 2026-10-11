@@ -22,3 +22,25 @@ vector expectations are DATA identities even when a neighboring rule is BINARY.
 | C6-LAYERS-11 | UNKNOWN | MEASURE-C6-STACK; MEASURE-C6-ANCHORS; MEASURE-C6-MINIMAP | Resolve unit priority/stack/selected/embarked/airbase placements, city label placement and collision, clipping against HUD, health/team colors, world-anchor camera bridge, minimap image/rectangle and texture-handle lifetime. Reuse C4 metadata arity but do not fabricate its image. |
 | C6-LAYERS-12 | CORPUS | CP New UI/CameraView.lua:94-100,157-177,237-254,335-408 | When this CP addin is selected, its strategic UI-culling set is the inclusive grid rectangle center x plus/minus 14 and center y plus/minus 9. Y is first clamped to map bounds, even if WrapY is true; grid_to_index applies Lua modulo for wrapped X and deduplicates indices. This is a UI preload set, not team revelation or exact native renderer culling. A 0.1-second timer recomputes only when should_update and camera_data are present; VisibilityUpdated and StrategicViewStateChanged set the flag, CameraViewChanged stores the matrix. On a recompute, emit leaves, then enters, then queued full-set responses; iteration within a set has no declared order. |
 | C6-LAYERS-13 | CORPUS | Base ResourceIconManager.lua:152-178; CP YieldIconManager.lua:319-352,469-496 | When the base ResourceIconManager is selected, its ordinary resource container always hides in strategic view; leaving restores its saved resource-hide flag. USER_ALL_RESOURCE_ON/OFF updates that flag but cannot unhide the container while strategic. Native strategic resource icons remain the separate icon-mode layer. CP YieldIconManager renders only non-null, active-team-revealed plots and consumes CameraView plot-set events; UI culling does not reveal hidden plots. |
+
+
+## C6c addendum — normal terrain pass and safe knowledge boundary
+
+C6-LAYERS-04 remains a CPU enqueue subsequence, not a full GPU order.
+C6-PIPELINE-01..06 now supplies normal terrain/ordinary-sprite shader
+semantics and bounded blend/sampler/depth/raster defaults (BINARY
+UI-C6C-MAPSHADER/DRAW-ENTRY/SAMPLER/BLEND/RASTER). This narrows rule 10's
+UNKNOWN; the actual render target, color space, MSAA and later overrides
+still require A6-C6C-BASE. Rules and previous vectors are preserved.
+
+C6-TERRAIN supplies terrain/feature/relief geometry and river UV. Routes,
+border masks/joins, complete fog topology and grid-gap composition remain
+A6-C6C-LAYERS/FOG. Color-only shader branches in C6-PIPELINE-08 are not
+proof of their producer inputs or complete layer behavior.
+
+The declared C6d terrain milestone uses currently visible, qualified facts
+and same-profile asset joins. C6b's open question 3 still applies: cold-load
+remembered terrain/features are not supplied by a full-world snapshot.
+Omit unavailable knowledge and report coverage; a fog-display toggle cannot
+grant hidden state. CameraView's UI-culling rectangle is not revelation.
+See ../c6d-handoff.md and ../c6c-unresolved.md for implementation/capture gates.

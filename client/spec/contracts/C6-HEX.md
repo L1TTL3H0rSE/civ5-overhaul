@@ -19,3 +19,21 @@ vector expectations are DATA identities even when a neighboring rule is BINARY.
 | C6-HEX-08 | UNKNOWN | MEASURE-C6-COORDINATES | Native Lua ToHexFromGrid/ToGridFromHex additionally apply a view-dependent cube basis (origin, rotation/reflection) and inverse. Capture the loaded basis, GridToWorld/HexToWorld and WorldAnchor bridge. Core axial values alone do not prove native event coordinate values. |
 | C6-HEX-09 | UNKNOWN | MEASURE-C6-PICK; MEASURE-C6-CAMERA | Resolve exact screen-to-hex polygon, corner/edge ties, off-map and wrapped hits, viewport/DPI/UI-scale bridge, min/max interactive zoom, camera pan/recenter/clamp and default position. Never use rectangle hit tests as a substitute for hex picking. |
 | C6-HEX-10 | UNKNOWN | MEASURE-C6-GEOMETRY | Resolve per-layer vertex/index/UV topology and grid/overlay changes, raster coverage and half-pixel conventions in A6. A texture being 256 square does not establish a 256-square hit region or a six-corner mesh matching S1. |
+
+
+## C6c addendum — declared terrain camera and partial UNKNOWN closure
+
+The original rows and vectors above remain unchanged. C6-HEX-10's normal
+terrain topology is now bounded by C6-TERRAIN-01..04 and C6-PIPELINE-01..06
+(BINARY areas UI-C6C-MESH, TERRAIN-PLACEMENT, MAPSHADER and pipeline-state
+areas in c6c-source-profile.json). The terrain vertex stage uses its own
+viewport/zoom constants; the orthographic matrix observed in rule 03 is
+not an extra matrix to apply to this stage. No duplicate projection is needed.
+
+C6-CAMERA-01..04/08 specify a declared camera, invertible screen/artwork
+conversion, exact X-wrap endpoint behavior and conditional world/UI
+calibration. They refine C6-HEX-08/09 without resolving native P2 world
+samples, restored camera, physical/DPI bridge, interactive zoom or picking.
+The tested profile is explicitly diagnostic. A6-C6C-BASE/CAMERA requests
+the missing values; A6-C6C-LAYERS requests remaining topology and pixel
+coverage. See ../c6c-unresolved.md. S1 geometry is not substituted.

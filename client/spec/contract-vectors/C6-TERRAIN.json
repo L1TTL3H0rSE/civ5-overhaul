@@ -1,0 +1,5164 @@
+{
+  "schema": 1,
+  "family": "C6-TERRAIN",
+  "profile": "C6c static analytical examples; native/implementation NOT RUN",
+  "vectors": [
+    {
+      "id": "C6-TERRAIN.mesh-01",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          128,
+          22784
+        ],
+        "origin": [
+          17,
+          22656
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            239,
+            22848.0
+          ],
+          [
+            17,
+            22848.0
+          ],
+          [
+            239,
+            22720.0
+          ],
+          [
+            17,
+            22720.0
+          ],
+          [
+            128.0,
+            22912
+          ],
+          [
+            128.0,
+            22656
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-01",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          21.44000244140625,
+          22661.120002746582
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            234.55999755859375,
+            22845.43999862671
+          ],
+          [
+            21.44000244140625,
+            22845.43999862671
+          ],
+          [
+            234.55999755859375,
+            22722.56000137329
+          ],
+          [
+            21.44000244140625,
+            22722.56000137329
+          ],
+          [
+            128.0,
+            22906.879997253418
+          ],
+          [
+            128.0,
+            22661.120002746582
+          ]
+        ],
+        "center": [
+          128,
+          22784
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-02",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          0,
+          1
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          239,
+          22592
+        ],
+        "origin": [
+          128,
+          22464
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            350,
+            22656.0
+          ],
+          [
+            128,
+            22656.0
+          ],
+          [
+            350,
+            22528.0
+          ],
+          [
+            128,
+            22528.0
+          ],
+          [
+            239.0,
+            22720
+          ],
+          [
+            239.0,
+            22464
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-02",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          0,
+          1
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          132.44000244140625,
+          22469.120002746582
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            345.55999755859375,
+            22653.43999862671
+          ],
+          [
+            132.44000244140625,
+            22653.43999862671
+          ],
+          [
+            345.55999755859375,
+            22530.56000137329
+          ],
+          [
+            132.44000244140625,
+            22530.56000137329
+          ],
+          [
+            239.0,
+            22714.879997253418
+          ],
+          [
+            239.0,
+            22469.120002746582
+          ]
+        ],
+        "center": [
+          239,
+          22592
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-03",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          1,
+          2
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          350,
+          22400
+        ],
+        "origin": [
+          239,
+          22272
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            461,
+            22464.0
+          ],
+          [
+            239,
+            22464.0
+          ],
+          [
+            461,
+            22336.0
+          ],
+          [
+            239,
+            22336.0
+          ],
+          [
+            350.0,
+            22528
+          ],
+          [
+            350.0,
+            22272
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-03",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          1,
+          2
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          243.44000244140625,
+          22277.120002746582
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            456.55999755859375,
+            22461.43999862671
+          ],
+          [
+            243.44000244140625,
+            22461.43999862671
+          ],
+          [
+            456.55999755859375,
+            22338.56000137329
+          ],
+          [
+            243.44000244140625,
+            22338.56000137329
+          ],
+          [
+            350.0,
+            22522.879997253418
+          ],
+          [
+            350.0,
+            22277.120002746582
+          ]
+        ],
+        "center": [
+          350,
+          22400
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-04",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          165,
+          117
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          36869,
+          320
+        ],
+        "origin": [
+          36758,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            36980,
+            384.0
+          ],
+          [
+            36758,
+            384.0
+          ],
+          [
+            36980,
+            256.0
+          ],
+          [
+            36758,
+            256.0
+          ],
+          [
+            36869.0,
+            448
+          ],
+          [
+            36869.0,
+            192
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-04",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          165,
+          117
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          36762.440002441406,
+          197.12000274658203
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            36975.559997558594,
+            381.439998626709
+          ],
+          [
+            36762.440002441406,
+            381.439998626709
+          ],
+          [
+            36975.559997558594,
+            258.560001373291
+          ],
+          [
+            36762.440002441406,
+            258.560001373291
+          ],
+          [
+            36869.0,
+            442.87999725341797
+          ],
+          [
+            36869.0,
+            197.12000274658203
+          ]
+        ],
+        "center": [
+          36869,
+          320
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-05",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          14669,
+          16448
+        ],
+        "origin": [
+          14558,
+          16320
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            14780,
+            16512.0
+          ],
+          [
+            14558,
+            16512.0
+          ],
+          [
+            14780,
+            16384.0
+          ],
+          [
+            14558,
+            16384.0
+          ],
+          [
+            14669.0,
+            16576
+          ],
+          [
+            14669.0,
+            16320
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-05",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          14562.440002441406,
+          16325.120002746582
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            14775.559997558594,
+            16509.43999862671
+          ],
+          [
+            14562.440002441406,
+            16509.43999862671
+          ],
+          [
+            14775.559997558594,
+            16386.56000137329
+          ],
+          [
+            14562.440002441406,
+            16386.56000137329
+          ],
+          [
+            14669.0,
+            16570.879997253418
+          ],
+          [
+            14669.0,
+            16325.120002746582
+          ]
+        ],
+        "center": [
+          14669,
+          16448
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-06",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          65,
+          34
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          14558,
+          16256
+        ],
+        "origin": [
+          14447,
+          16128
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            14669,
+            16320.0
+          ],
+          [
+            14447,
+            16320.0
+          ],
+          [
+            14669,
+            16192.0
+          ],
+          [
+            14447,
+            16192.0
+          ],
+          [
+            14558.0,
+            16384
+          ],
+          [
+            14558.0,
+            16128
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-06",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          65,
+          34
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          14451.440002441406,
+          16133.120002746582
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            14664.559997558594,
+            16317.439998626709
+          ],
+          [
+            14451.440002441406,
+            16317.439998626709
+          ],
+          [
+            14664.559997558594,
+            16194.560001373291
+          ],
+          [
+            14451.440002441406,
+            16194.560001373291
+          ],
+          [
+            14558.0,
+            16378.879997253418
+          ],
+          [
+            14558.0,
+            16133.120002746582
+          ]
+        ],
+        "center": [
+          14558,
+          16256
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-07",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          66,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          14891,
+          16448
+        ],
+        "origin": [
+          14780,
+          16320
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            15002,
+            16512.0
+          ],
+          [
+            14780,
+            16512.0
+          ],
+          [
+            15002,
+            16384.0
+          ],
+          [
+            14780,
+            16384.0
+          ],
+          [
+            14891.0,
+            16576
+          ],
+          [
+            14891.0,
+            16320
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-07",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          66,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          14784.440002441406,
+          16325.120002746582
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            14997.559997558594,
+            16509.43999862671
+          ],
+          [
+            14784.440002441406,
+            16509.43999862671
+          ],
+          [
+            14997.559997558594,
+            16386.56000137329
+          ],
+          [
+            14784.440002441406,
+            16386.56000137329
+          ],
+          [
+            14891.0,
+            16570.879997253418
+          ],
+          [
+            14891.0,
+            16325.120002746582
+          ]
+        ],
+        "center": [
+          14891,
+          16448
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-08",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          1,
+          1
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          128,
+          320
+        ],
+        "origin": [
+          17,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            239,
+            384.0
+          ],
+          [
+            17,
+            384.0
+          ],
+          [
+            239,
+            256.0
+          ],
+          [
+            17,
+            256.0
+          ],
+          [
+            128.0,
+            448
+          ],
+          [
+            128.0,
+            192
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-08",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          1,
+          1
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          21.44000244140625,
+          197.12000274658203
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            234.55999755859375,
+            381.439998626709
+          ],
+          [
+            21.44000244140625,
+            381.439998626709
+          ],
+          [
+            234.55999755859375,
+            258.560001373291
+          ],
+          [
+            21.44000244140625,
+            258.560001373291
+          ],
+          [
+            128.0,
+            442.87999725341797
+          ],
+          [
+            128.0,
+            197.12000274658203
+          ]
+        ],
+        "center": [
+          128,
+          320
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-09",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          3,
+          3
+        ],
+        "map_size": [
+          4,
+          4
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          905,
+          320
+        ],
+        "origin": [
+          794,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            1016,
+            384.0
+          ],
+          [
+            794,
+            384.0
+          ],
+          [
+            1016,
+            256.0
+          ],
+          [
+            794,
+            256.0
+          ],
+          [
+            905.0,
+            448
+          ],
+          [
+            905.0,
+            192
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-09",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          3,
+          3
+        ],
+        "map_size": [
+          4,
+          4
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          798.4400024414062,
+          197.12000274658203
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            1011.5599975585938,
+            381.439998626709
+          ],
+          [
+            798.4400024414062,
+            381.439998626709
+          ],
+          [
+            1011.5599975585938,
+            258.560001373291
+          ],
+          [
+            798.4400024414062,
+            258.560001373291
+          ],
+          [
+            905.0,
+            442.87999725341797
+          ],
+          [
+            905.0,
+            197.12000274658203
+          ]
+        ],
+        "center": [
+          905,
+          320
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.mesh-10",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-MESH",
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "mesh",
+        "grid": [
+          2,
+          4
+        ],
+        "map_size": [
+          5,
+          5
+        ],
+        "copy": 0,
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1
+      },
+      "expected": {
+        "center": [
+          572,
+          320
+        ],
+        "origin": [
+          461,
+          192
+        ],
+        "size": [
+          222,
+          256
+        ],
+        "art_vertices": [
+          [
+            683,
+            384.0
+          ],
+          [
+            461,
+            384.0
+          ],
+          [
+            683,
+            256.0
+          ],
+          [
+            461,
+            256.0
+          ],
+          [
+            572.0,
+            448
+          ],
+          [
+            572.0,
+            192
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "area": 42624
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.grid-10",
+      "rules": [
+        "C6-TERRAIN-01",
+        "C6-TERRAIN-02",
+        "C6-TERRAIN-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MESH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "grid",
+        "grid": [
+          2,
+          4
+        ],
+        "map_size": [
+          5,
+          5
+        ],
+        "grid_enabled": true
+      },
+      "expected": {
+        "origin": [
+          465.44000244140625,
+          197.12000274658203
+        ],
+        "size": [
+          213.1199951171875,
+          245.75999450683594
+        ],
+        "art_vertices": [
+          [
+            678.5599975585938,
+            381.439998626709
+          ],
+          [
+            465.44000244140625,
+            381.439998626709
+          ],
+          [
+            678.5599975585938,
+            258.560001373291
+          ],
+          [
+            465.44000244140625,
+            258.560001373291
+          ],
+          [
+            572.0,
+            442.87999725341797
+          ],
+          [
+            572.0,
+            197.12000274658203
+          ]
+        ],
+        "center": [
+          572,
+          320
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-01",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "phase_u": 0,
+        "grid_enabled": false
+      },
+      "expected": {
+        "uv_scale": [
+          0.8671875,
+          1.0
+        ],
+        "uv_origin": [
+          0.06640625,
+          88.5
+        ],
+        "vertex_uv": [
+          [
+            0.93359375,
+            89.25
+          ],
+          [
+            0.06640625,
+            89.25
+          ],
+          [
+            0.93359375,
+            88.75
+          ],
+          [
+            0.06640625,
+            88.75
+          ],
+          [
+            0.5,
+            89.5
+          ],
+          [
+            0.5,
+            88.5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-02",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          0,
+          1
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 1,
+        "phase_u": 0,
+        "grid_enabled": true
+      },
+      "expected": {
+        "uv_scale": [
+          0.8324999809265137,
+          0.9599999785423279
+        ],
+        "uv_origin": [
+          144.47046875953674,
+          87.77000001072884
+        ],
+        "vertex_uv": [
+          [
+            145.30296874046326,
+            88.48999999463558
+          ],
+          [
+            144.47046875953674,
+            88.48999999463558
+          ],
+          [
+            145.30296874046326,
+            88.01000000536442
+          ],
+          [
+            144.47046875953674,
+            88.01000000536442
+          ],
+          [
+            144.88671875,
+            88.72999998927116
+          ],
+          [
+            144.88671875,
+            87.77000001072884
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-03",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          1,
+          2
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": -1,
+        "phase_u": 0.25,
+        "grid_enabled": false
+      },
+      "expected": {
+        "uv_scale": [
+          0.8671875,
+          1.0
+        ],
+        "uv_origin": [
+          -142.76953125,
+          87.0
+        ],
+        "vertex_uv": [
+          [
+            -141.90234375,
+            87.75
+          ],
+          [
+            -142.76953125,
+            87.75
+          ],
+          [
+            -141.90234375,
+            87.25
+          ],
+          [
+            -142.76953125,
+            87.25
+          ],
+          [
+            -142.3359375,
+            88.0
+          ],
+          [
+            -142.3359375,
+            87.0
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-04",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          165,
+          117
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "phase_u": -0.25,
+        "grid_enabled": true
+      },
+      "expected": {
+        "uv_scale": [
+          0.8324999809265137,
+          0.9599999785423279
+        ],
+        "uv_origin": [
+          143.35328125953674,
+          0.7700000107288361
+        ],
+        "vertex_uv": [
+          [
+            144.18578124046326,
+            1.489999994635582
+          ],
+          [
+            143.35328125953674,
+            1.489999994635582
+          ],
+          [
+            144.18578124046326,
+            1.010000005364418
+          ],
+          [
+            143.35328125953674,
+            1.010000005364418
+          ],
+          [
+            143.76953125,
+            1.729999989271164
+          ],
+          [
+            143.76953125,
+            0.7700000107288361
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-05",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 2,
+        "phase_u": 0.9609375,
+        "grid_enabled": false
+      },
+      "expected": {
+        "uv_scale": [
+          0.8671875,
+          1.0
+        ],
+        "uv_origin": [
+          345.734375,
+          63.75
+        ],
+        "vertex_uv": [
+          [
+            346.6015625,
+            64.5
+          ],
+          [
+            345.734375,
+            64.5
+          ],
+          [
+            346.6015625,
+            64.0
+          ],
+          [
+            345.734375,
+            64.0
+          ],
+          [
+            346.16796875,
+            64.75
+          ],
+          [
+            346.16796875,
+            63.75
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-06",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          65,
+          34
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": -2,
+        "phase_u": -0.9609375,
+        "grid_enabled": true
+      },
+      "expected": {
+        "uv_scale": [
+          0.8324999809265137,
+          0.9599999785423279
+        ],
+        "uv_origin": [
+          -232.41624999046326,
+          63.020000010728836
+        ],
+        "vertex_uv": [
+          [
+            -231.58375000953674,
+            63.73999999463558
+          ],
+          [
+            -232.41624999046326,
+            63.73999999463558
+          ],
+          [
+            -231.58375000953674,
+            63.26000000536442
+          ],
+          [
+            -232.41624999046326,
+            63.26000000536442
+          ],
+          [
+            -232.0,
+            63.979999989271164
+          ],
+          [
+            -232.0,
+            63.020000010728836
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-07",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          66,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "phase_u": 0.5,
+        "grid_enabled": false
+      },
+      "expected": {
+        "uv_scale": [
+          0.8671875,
+          1.0
+        ],
+        "uv_origin": [
+          58.234375,
+          63.75
+        ],
+        "vertex_uv": [
+          [
+            59.1015625,
+            64.5
+          ],
+          [
+            58.234375,
+            64.5
+          ],
+          [
+            59.1015625,
+            64.0
+          ],
+          [
+            58.234375,
+            64.0
+          ],
+          [
+            58.66796875,
+            64.75
+          ],
+          [
+            58.66796875,
+            63.75
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-08",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          1,
+          1
+        ],
+        "copy": 1,
+        "phase_u": 0,
+        "grid_enabled": true
+      },
+      "expected": {
+        "uv_scale": [
+          0.8324999809265137,
+          0.9599999785423279
+        ],
+        "uv_origin": [
+          0.9509375095367432,
+          0.7700000107288361
+        ],
+        "vertex_uv": [
+          [
+            1.7834374904632568,
+            1.489999994635582
+          ],
+          [
+            0.9509375095367432,
+            1.489999994635582
+          ],
+          [
+            1.7834374904632568,
+            1.010000005364418
+          ],
+          [
+            0.9509375095367432,
+            1.010000005364418
+          ],
+          [
+            1.3671875,
+            1.729999989271164
+          ],
+          [
+            1.3671875,
+            0.7700000107288361
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-09",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          3,
+          3
+        ],
+        "map_size": [
+          4,
+          4
+        ],
+        "copy": -1,
+        "phase_u": 0,
+        "grid_enabled": false
+      },
+      "expected": {
+        "uv_scale": [
+          0.8671875,
+          1.0
+        ],
+        "uv_origin": [
+          -0.3671875,
+          0.75
+        ],
+        "vertex_uv": [
+          [
+            0.5,
+            1.5
+          ],
+          [
+            -0.3671875,
+            1.5
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            -0.3671875,
+            1.0
+          ],
+          [
+            0.06640625,
+            1.75
+          ],
+          [
+            0.06640625,
+            0.75
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.uv-10",
+      "rules": [
+        "C6-TERRAIN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-PLACEMENT",
+        "UI-C6C-MAPSHADER",
+        "UI-C6C-WRAP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "uv",
+        "grid": [
+          2,
+          4
+        ],
+        "map_size": [
+          5,
+          5
+        ],
+        "copy": 0,
+        "phase_u": 0.125,
+        "grid_enabled": true
+      },
+      "expected": {
+        "uv_scale": [
+          0.8324999809265137,
+          0.9599999785423279
+        ],
+        "uv_origin": [
+          1.9431250095367432,
+          0.7700000107288361
+        ],
+        "vertex_uv": [
+          [
+            2.775624990463257,
+            1.489999994635582
+          ],
+          [
+            1.9431250095367432,
+            1.489999994635582
+          ],
+          [
+            2.775624990463257,
+            1.010000005364418
+          ],
+          [
+            1.9431250095367432,
+            1.010000005364418
+          ],
+          [
+            2.359375,
+            1.729999989271164
+          ],
+          [
+            2.359375,
+            0.7700000107288361
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-01",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 0,
+        "loaded_count": 0,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": false,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-02",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 0,
+        "loaded_count": 1,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": true,
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-03",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 1,
+        "loaded_count": 1,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": false,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-04",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 6,
+        "loaded_count": 7,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": true,
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-05",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 7,
+        "loaded_count": 7,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": false,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-06",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 31,
+        "loaded_count": 32,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": true,
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-07",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 31,
+        "loaded_count": 33,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": true,
+        "triangles": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-08",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 32,
+        "loaded_count": 33,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": false,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-09",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 255,
+        "loaded_count": 7,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": false,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.eligibility-10",
+      "rules": [
+        "C6-TERRAIN-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-TERRAIN-LOADER",
+        "UI-C6C-TERRAIN-PLACEMENT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "eligibility",
+        "qualified_cache_index": 255,
+        "loaded_count": 64,
+        "player_knowledge_qualified": true
+      },
+      "expected": {
+        "draw": false,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-01",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": -1,
+        "kind": "feature",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          -36852,
+          22656
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            -36596,
+            22912
+          ],
+          [
+            -36852,
+            22912
+          ],
+          [
+            -36596,
+            22656
+          ],
+          [
+            -36852,
+            22656
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-02",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          0,
+          1
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "kind": "wonder",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          111,
+          22464
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            367,
+            22720
+          ],
+          [
+            111,
+            22720
+          ],
+          [
+            367,
+            22464
+          ],
+          [
+            111,
+            22464
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-03",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          1,
+          2
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 1,
+        "kind": "relief",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          37074,
+          22272
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            37330,
+            22528
+          ],
+          [
+            37074,
+            22528
+          ],
+          [
+            37330,
+            22272
+          ],
+          [
+            37074,
+            22272
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-04",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          165,
+          117
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": -1,
+        "kind": "feature",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          -111,
+          192
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            145,
+            448
+          ],
+          [
+            -111,
+            448
+          ],
+          [
+            145,
+            192
+          ],
+          [
+            -111,
+            192
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-05",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 0,
+        "kind": "wonder",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          14541,
+          16320
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            14797,
+            16576
+          ],
+          [
+            14541,
+            16576
+          ],
+          [
+            14797,
+            16320
+          ],
+          [
+            14541,
+            16320
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-06",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          65,
+          34
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": 1,
+        "kind": "relief",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          51282,
+          16128
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            51538,
+            16384
+          ],
+          [
+            51282,
+            16384
+          ],
+          [
+            51538,
+            16128
+          ],
+          [
+            51282,
+            16128
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-07",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          66,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "copy": -1,
+        "kind": "feature",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          -22089,
+          16320
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            -21833,
+            16576
+          ],
+          [
+            -22089,
+            16576
+          ],
+          [
+            -21833,
+            16320
+          ],
+          [
+            -22089,
+            16320
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-08",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          0,
+          0
+        ],
+        "map_size": [
+          1,
+          1
+        ],
+        "copy": 0,
+        "kind": "wonder",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          0,
+          192
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            256,
+            448
+          ],
+          [
+            0,
+            448
+          ],
+          [
+            256,
+            192
+          ],
+          [
+            0,
+            192
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-09",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          3,
+          3
+        ],
+        "map_size": [
+          4,
+          4
+        ],
+        "copy": 1,
+        "kind": "relief",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          1665,
+          192
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            1921,
+            448
+          ],
+          [
+            1665,
+            448
+          ],
+          [
+            1921,
+            192
+          ],
+          [
+            1665,
+            192
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.sprite-10",
+      "rules": [
+        "C6-TERRAIN-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6C-MESH",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "sprite",
+        "grid": [
+          2,
+          4
+        ],
+        "map_size": [
+          5,
+          5
+        ],
+        "copy": -1,
+        "kind": "feature",
+        "eligible": true
+      },
+      "expected": {
+        "origin": [
+          -666,
+          192
+        ],
+        "size": [
+          256,
+          256
+        ],
+        "art_vertices": [
+          [
+            -410,
+            448
+          ],
+          [
+            -666,
+            448
+          ],
+          [
+            -410,
+            192
+          ],
+          [
+            -666,
+            192
+          ]
+        ],
+        "uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-01",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_hills_on_snow.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "hill",
+        "terrain_type": "snow",
+        "relief_enabled": true,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_hills_on_snow.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-02",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_hills_on_tundra.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "hill",
+        "terrain_type": "tundra",
+        "relief_enabled": true,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_hills_on_tundra.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-03",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_hills.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "hill",
+        "terrain_type": "grass",
+        "relief_enabled": true,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_hills.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-04",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_mountains_on_snow.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "mountain",
+        "terrain_type": "snow",
+        "relief_enabled": true,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_mountains_on_snow.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-05",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_mountains.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "mountain",
+        "terrain_type": "tundra",
+        "relief_enabled": true,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_mountains.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-06",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "none",
+        "terrain_type": "grass",
+        "relief_enabled": true,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": false,
+        "texture": null,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-07",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "hill",
+        "terrain_type": "grass",
+        "relief_enabled": true,
+        "wonder_enabled": true,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": false,
+        "texture": null,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-08",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_hills_on_snow.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "hill",
+        "terrain_type": "snow",
+        "relief_enabled": true,
+        "wonder_enabled": true,
+        "wonder_cache_index": 255,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_hills_on_snow.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-09",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "mountain",
+        "terrain_type": "snow",
+        "relief_enabled": false,
+        "wonder_enabled": false,
+        "wonder_cache_index": 0,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": false,
+        "texture": null,
+        "triangles": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.relief-10",
+      "rules": [
+        "C6-TERRAIN-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-SPRITES",
+        "UI-C6-RELIEF"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_hills_on_tundra.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "relief",
+        "relief": "hill",
+        "terrain_type": "tundra",
+        "relief_enabled": true,
+        "wonder_enabled": true,
+        "wonder_cache_index": 4,
+        "selected_wonder_list_count": 4
+      },
+      "expected": {
+        "draw": true,
+        "texture": "sv_hills_on_tundra.dds",
+        "triangles": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-01",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          0,
+          0
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.216796875,
+            0.1875
+          ],
+          [
+            0.0,
+            0.1875
+          ],
+          [
+            0.216796875,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "nominal_atlas_rect": [
+          0,
+          0,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-02",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          3,
+          0
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.8671875,
+            0.1875
+          ],
+          [
+            0.650390625,
+            0.1875
+          ],
+          [
+            0.8671875,
+            0.0
+          ],
+          [
+            0.650390625,
+            0.0
+          ]
+        ],
+        "nominal_atlas_rect": [
+          333,
+          0,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-03",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          1,
+          1
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.43359375,
+            0.375
+          ],
+          [
+            0.216796875,
+            0.375
+          ],
+          [
+            0.43359375,
+            0.1875
+          ],
+          [
+            0.216796875,
+            0.1875
+          ]
+        ],
+        "nominal_atlas_rect": [
+          111,
+          192,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-04",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          2,
+          1
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.650390625,
+            0.375
+          ],
+          [
+            0.43359375,
+            0.375
+          ],
+          [
+            0.650390625,
+            0.1875
+          ],
+          [
+            0.43359375,
+            0.1875
+          ]
+        ],
+        "nominal_atlas_rect": [
+          222,
+          192,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-05",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          0,
+          2
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.216796875,
+            0.5625
+          ],
+          [
+            0.0,
+            0.5625
+          ],
+          [
+            0.216796875,
+            0.375
+          ],
+          [
+            0.0,
+            0.375
+          ]
+        ],
+        "nominal_atlas_rect": [
+          0,
+          384,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-06",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          3,
+          2
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.8671875,
+            0.5625
+          ],
+          [
+            0.650390625,
+            0.5625
+          ],
+          [
+            0.8671875,
+            0.375
+          ],
+          [
+            0.650390625,
+            0.375
+          ]
+        ],
+        "nominal_atlas_rect": [
+          333,
+          384,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-07",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          1,
+          3
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.43359375,
+            0.75
+          ],
+          [
+            0.216796875,
+            0.75
+          ],
+          [
+            0.43359375,
+            0.5625
+          ],
+          [
+            0.216796875,
+            0.5625
+          ]
+        ],
+        "nominal_atlas_rect": [
+          111,
+          576,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-08",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          2,
+          3
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.650390625,
+            0.75
+          ],
+          [
+            0.43359375,
+            0.75
+          ],
+          [
+            0.650390625,
+            0.5625
+          ],
+          [
+            0.43359375,
+            0.5625
+          ]
+        ],
+        "nominal_atlas_rect": [
+          222,
+          576,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-09",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          0,
+          4
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.216796875,
+            0.9375
+          ],
+          [
+            0.0,
+            0.9375
+          ],
+          [
+            0.216796875,
+            0.75
+          ],
+          [
+            0.0,
+            0.75
+          ]
+        ],
+        "nominal_atlas_rect": [
+          0,
+          768,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN.river-uv-10",
+      "rules": [
+        "C6-TERRAIN-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6C-RIVER",
+        "UI-C6C-MAPSHADER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/DX9/StrategicViewTextures.fpk::sv_rivers.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "group": "river-uv",
+        "atlas_cell": [
+          3,
+          4
+        ],
+        "quad_uv": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "atlas_selection_supplied": true
+      },
+      "expected": {
+        "size": [
+          111,
+          192
+        ],
+        "indices": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "uv": [
+          [
+            0.8671875,
+            0.9375
+          ],
+          [
+            0.650390625,
+            0.9375
+          ],
+          [
+            0.8671875,
+            0.75
+          ],
+          [
+            0.650390625,
+            0.75
+          ]
+        ],
+        "nominal_atlas_rect": [
+          333,
+          768,
+          111,
+          192
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}
