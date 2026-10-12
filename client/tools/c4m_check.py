@@ -1,5 +1,6 @@
 """Retain a C4m build's M1/M2/SV regressions and unchanged C5b pending boundary."""
 import argparse
+import ctypes
 import json
 from pathlib import Path
 import subprocess
@@ -16,6 +17,30 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def storage_usage():
+    allocated_size = ctypes.WinDLL('kernel32', use_last_error=True).GetCompressedFileSizeW
+    allocated_size.argtypes = [ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_uint32)]
+    allocated_size.restype = ctypes.c_uint32
+    files = {}
+    for path in STORAGE.parent.rglob('*'):
+        if not path.is_file():
+            continue
+        stat = path.stat()
+        key = (stat.st_dev, stat.st_ino)
+        if key in files:
+            continue
+        high = ctypes.c_uint32()
+        ctypes.set_last_error(0)
+        low = allocated_size(str(path), ctypes.byref(high))
+        if low == 0xffffffff and ctypes.get_last_error():
+            raise ctypes.WinError(ctypes.get_last_error())
+        size = (high.value << 32) | low
+        assert stat.st_size == size or stat.st_file_attributes & (0x800 | 0x200), 'uncompressed file allocation mismatch'
+        files[key] = (stat.st_size, size)
+    return dict(unique_logical_bytes=sum(v[0] for v in files.values()),
+                allocated_bytes=sum(v[1] for v in files.values()), unique_files=len(files))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('step')
@@ -25,8 +50,8 @@ def main():
     assert args.step.replace('-', '').isalnum()
     assert REPO.name == 'civ5-c4m'
     assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == 'codex/C4m'
-    files = {p.stat().st_ino: p.stat().st_size for p in STORAGE.parent.rglob('*') if p.is_file()}
-    usage = sum(files.values())
+    storage = storage_usage()
+    usage = storage['allocated_bytes']
     assert usage < 40 * 1024**3, 'C4m D: storage budget exceeded; preserve and stop'
     commands = []
 
@@ -83,7 +108,7 @@ def main():
         sv={k: sv[k] for k in ('PASS', 'FAIL', 'NOT RUN')},
         m3=dict(boundary='kept', observation=observation, original=original['pending_observation'],
                 reply=original['loader_command']['reply'], evidence=identity(m3dir / 'm3-ui-run.json')),
-        frames=observed['frames'], commands=commands, storage_bytes_before=usage)
+        frames=observed['frames'], commands=commands, storage_bytes_before=usage, storage_before=storage)
     copy_file(OUT / 'build.json', directory / 'build.json')
     write(directory / 'c4m-checkpoint.json', record)
     evidence_path = REPO / 'stand/evidence/c4m-m2.json'

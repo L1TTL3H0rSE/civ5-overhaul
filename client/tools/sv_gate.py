@@ -24,7 +24,7 @@ def record(row):
 def disk_gate(command):
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
-            '[math]::Round((Get-PSDrive C).Free/1GB,1); [math]::Round((Get-PSDrive D).Free/1GB,1)'],
+            '(Get-PSDrive C).Free/1GB; (Get-PSDrive D).Free/1GB'],
             capture_output=True, text=True, check=True)
         free, free_d = (float(v.replace(',', '.')) for v in result.stdout.split())
         assert free >= 0 and free_d >= 0, 'invalid free-space result'
