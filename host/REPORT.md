@@ -1,3 +1,63 @@
+# C4j
+
+## C4j addendum
+
+**STATUS: PARTIAL — ANALYST 14a, `codex/C4j`, 12 October 2026. Implementers receive `client/spec` only.**
+The six exe-owned ArtInfo construction algorithms are contracted from corpus,
+loaded DATA and bounded static UI areas. Computed normal-profile Lua registries
+contain Units **207**, UniqueUnits **67**, UnitMembers **367**, Wonders **76**,
+Resources **92**, Improvements **56**. Native attachments and sparse indices
+are preserved. The actual session's graphics scale/count mode remains UNKNOWN;
+the delivered profile explicitly supplies 1/1. This does not make CL6-02 an
+available engine provider.
+
+The nine-mod reconstruction separates native query order from dependency/action
+order, reproduces the **22** InGameUIAddin rows independently of the **47**
+descriptor declarations, and records all **1868** import rows. It identifies
+final winners for **55** duplicate import keys, including the all-missing
+DiploList import's EUI fallthrough. Four additional DDS physical-container keys
+remain UNKNOWN, giving **55/59** distinct import/packed collisions resolved.
+All 12 relevant C4h final failure rows and all M2 source-profile collision rows
+are mapped individually. Shared's Common XML/Lua route and Expansion1's Gameplay
+TutorialChecks are included; selecting only UI-skin directories is insufficient.
+
+All **382** corpus include sites retain source/hash/line provenance: **374**
+derived first-match winners, **one** partial all-match sequence and **seven**
+UNKNOWN outcomes. GenericPopup has a 21-path ordinary prefix, with matched paths
+separated from VFS-opened source identities. Static code's additional enumeration
+pass remains unmeasured; neither a 21-file full native list nor empty returns for
+the seven unmatched ordinary patterns are claimed. Current ModsDB has no active
+rows; the nine-active profile was reconstructed in memory, without updating it.
+
+| Delivered owner artifact | Raw SHA256 of LF bytes |
+|---|---|
+| [art-registries.json](../client/spec/art-registries.json), 471393 bytes | `9566c113af659166169ac13a1059d156bebea7d6133db365784d35257bbf7e2e` |
+| [vfs-winners.json](../client/spec/vfs-winners.json), 712791 bytes | `d4baedf835a074e6e291683bf1f9a290c41e2dec92b741910cfd1622413f9bef` |
+
+Validation: **32 rules**, **75 new vectors** across C4-ARTREG/C4-VFS; default
+schema/reference PASS **1840**, including all inherited **1765**. Existing
+3D/SV/M4 remain **303/1068/191** and all four self-tests pass. All **201** inherited
+contract/vector Git identities are unchanged. Independent pinned SQLite queries
+confirm all **274** unit-member attachment orders; final integrity checks confirm
+**1823** hashed input identities and all nine descriptors. These are analyst
+derivation/schema checks, not client behavior, native conformance or pixel PASS.
+
+All 34 memory/disk admission samples passed, with **zero waits**. Minimum free
+commit/C:/D: were **12587.945 MB / 92.9607 GB / 248.4446 GB**; every Ghidra
+headless JVM used MAXMEM=3G. Analysis stayed in ignored UI area directories;
+no monitor remains. No game/client/engine launch, installed-file change,
+live-memory read, CEG/REA, download, push or merge occurred. C4i/CL7 implementation
+was untouched. The requested external pipeline status is the sole write outside
+this worktree. This is a combined contract/provenance/Ponytail self-review.
+
+See the [implementation handoff](../client/spec/c4j-handoff.md),
+[unresolved measurements](../client/spec/c4j-unresolved.md) and
+[provenance ledger](../client/spec/c4j-provenance.md). Native qualification and
+owner M2 pixels remain NOT VERIFIED; Astra's elevated-Steam restriction was not
+bypassed.
+
+---
+
 # C4h
 
 **STATUS: PARTIAL — IMPLEMENTER 14a, `codex/C4h`.** The 125/125 clean-context target is not achieved. All ten native areas were addressed, with separate area commits, before the first fresh M2 generation. The complete 1,458-entry / 63-area C4g manifest remains the registration and diagnosis envelope; missing providers and UNKNOWN domains are explicit failures, never successful empty replacements.
