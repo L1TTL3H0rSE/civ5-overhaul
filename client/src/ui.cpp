@@ -820,19 +820,23 @@ void UI::queue(Node *n, unsigned p) {
     while (pos < popups.size() && popups[pos].second > p)
         ++pos;
     bool newHead = pos == 0;
+    size_t originalSize = popups.size();
+    bool replacement = old < originalSize;
+    popups.insert(popups.begin() + pos, std::make_pair(n, p));
+    if (old < originalSize && pos <= old) ++old;
     if (newHead && previous) {
         previous->popupActive = false;
         setHide(previous, true);
     }
-    if (old < popups.size())
-        popups.erase(popups.begin() + old);
-    pos = 0;
-    while (pos < popups.size() && popups[pos].second > p)
-        ++pos;
-    popups.insert(popups.begin() + pos, std::make_pair(n, p));
     if (newHead) {
         n->popupActive = true;
         setHide(n, false);
+    }
+    require(popups.size() == originalSize+1 && pos < popups.size() && popups[pos].first == n,
+        "C5B-POPUP: reentrant context queue mutation is not qualified");
+    if (replacement) {
+        require(popups[old].first == n, "C5B-POPUP: replacement entry changed during callbacks");
+        popups.erase(popups.begin() + old);
     }
 }
 void UI::dequeue(Node *n) {
@@ -948,6 +952,14 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
         }
     }
     return inside && (msg == 512 ? n->consumeOver : n->consumeButton);
+}
+void windowInput(UI &ui, const MSG &message) {
+    Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
+    if (message.message == WM_MOUSEMOVE || message.message == WM_LBUTTONDOWN || message.message == WM_LBUTTONUP)
+        ui.mouse(receiver, message.message, mousePoint(Vec((short)LOWORD(message.lParam), (short)HIWORD(message.lParam)), ui.scale),
+            Rect(0, 0, ui.screen.x, ui.screen.y));
+    else if (message.message == WM_KEYDOWN || message.message == WM_KEYUP)
+        ui.input(receiver, message.message, (int)message.wParam, (int)message.lParam);
 }
 // C2-TEXT-27–29: TextRun is the measured built-in label; its anchor basis is its button.
 Rect captionRect(const Node &n) {

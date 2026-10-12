@@ -1,0 +1,22 @@
+#pragma once
+#include "common.h"
+struct lua_State;
+namespace c3 {
+class LuaHost;
+class UI;
+class Renderer;
+struct Node;
+J commandStamp(const J &legal, unsigned long long generation);
+std::string commandRequest(const J &legal, const J &stamp, unsigned long long generation,
+    const std::string &type, int entity, int x, int y, const std::string &symbol);
+void m3CommandSelfTest();
+std::string m3ReplyFailure(const J &reply, bool nullReply, const std::string &error, bool endTurn);
+std::string m3MissionCommand(const J &action, const J &mission);
+int m3ActionCall(LuaHost &host, lua_State *L, const std::string &name);
+void m3Interact(UI &ui, LuaHost &lua, Renderer &renderer);
+void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context);
+void m3PopupSelfTest(UI &ui);
+void m3InitializeSession(LuaHost &host);
+int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait);
+void m3ProviderSelfTest();
+}

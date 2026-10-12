@@ -1,0 +1,218 @@
+#include "m3.h"
+#include "sv_session.h"
+#include "sv_gate.h"
+namespace c3 {
+std::string m2Ownership(Node *node);
+static J readCore(LuaHost &lua, const char *name) {
+    typedef const char *(__cdecl *Read)(civ5core_handle);
+    Read read = (Read)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name);
+    require(read != NULL, std::string("C5b read export absent: ") + name);
+    const char *value = read(lua.coreHandle);
+    require(value != NULL, std::string("C5b read failed: ") + name);
+    return parseJson(std::string(value));
+}
+static Node *mouseTarget(Node *n, Vec point, Rect clip) {
+    if (!n->visible()) return NULL;
+    Rect children = n->noClip ? clip : intersect(clip, n->rect);
+    for (size_t i = n->children.size(); i > 0; --i) {
+        Node *target = mouseTarget(n->children[i-1], point, children);
+        if (target) return target;
+    }
+    return hit(n->rect, point, clip) && ((n->button() && !n->disabled) || n->consumeButton) ? n : NULL;
+}
+static void postClick(HWND window, Vec physical) {
+    DWORD process = 0; DWORD thread = GetWindowThreadProcessId(window, &process);
+    require(process == GetCurrentProcessId() && thread == GetCurrentThreadId(), "C5b input only targets this process and thread");
+    RECT client; require(GetClientRect(window, &client) != 0, "C5b window client bounds");
+    int x = (int)physical.x, y = (int)physical.y;
+    require(x >= 0 && y >= 0 && x < client.right && y < client.bottom && x < 32768 && y < 32768, "C5b input outside actual window");
+    require(PostMessageW(window, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(x,y)) &&
+        PostMessageW(window, WM_LBUTTONUP, 0, MAKELPARAM(x,y)), "C5b own-window input enqueue failed");
+}
+void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context) {
+    Node *button = context->controls["Probe"];
+    require(button != NULL, "C5b synthetic input test control");
+    context->rect = Rect(0,0,100,100); button->rect = Rect(10,10,20,20); button->hidden = false;
+    lua.evaluate(context, "input_count=0; Controls.Probe:RegisterCallback(0,function() input_count=input_count+1 end); return nil");
+    HWND window = CreateWindowExW(0, L"STATIC", L"C5b input self-test", WS_POPUP, 0,0,200,200,NULL,NULL,GetModuleHandleW(NULL),NULL);
+    require(window != NULL, "C5b self-test window");
+    Node *previous = ui.root; ui.root = context;
+    try {
+        Vec point(20,20); require(mouseTarget(context, point, context->rect) == button, "C5b target routing");
+        postClick(window, Vec(point.x*ui.scale, point.y*ui.scale));
+        MSG message; int delivered = 0;
+        while (PeekMessageW(&message, window, WM_LBUTTONDOWN, WM_LBUTTONUP, PM_REMOVE)) { windowInput(ui, message); ++delivered; }
+        require(delivered == 2 && lua.evaluate(context, "return input_count").num() == 1, "C5b posted click invokes exactly one Lua handler");
+        button->hidden = true;
+        require(mouseTarget(context, point, context->rect) != button, "C5b hidden target refusal");
+        button->hidden = false; button->disabled = true;
+        require(mouseTarget(context, point, context->rect) != button, "C5b disabled target refusal"); button->disabled = false;
+        bool refused = false; try { postClick(window, Vec(-1, 20)); } catch (const std::exception &) { refused = true; }
+        require(refused, "C5b outside-window refusal");
+    } catch (...) { ui.root = previous; DestroyWindow(window); throw; }
+    ui.root = previous; DestroyWindow(window);
+}
+class M3Input {
+    UI &ui; LuaHost &lua; Renderer &renderer;
+    J report;
+    void save() { writeText("client/out/m3-ui-run.json", report.dump()+"\n"); }
+    J checkpoint(const std::string &name) {
+        J result = J::object();
+        result["legal"] = readCore(lua, "civ5core_legal_commands");
+        result["ui"] = readCore(lua, "civ5core_ui_state");
+        result["timer"] = readCore(lua, "civ5core_turn_timer");
+        J observation = readCore(lua, "civ5core_observe");
+        std::string path = "client/out/m3-"+name+"-observation.json";
+        writeText(path, observation.dump()+"\n"); result["observation_sha256"] = hash(readFile(path));
+        if (!lua.providerState["m3_pending"].boolean()) {
+            result["hud"] = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; return {turn=Game.GetGameTurn(),date=Game.GetTurnString(),science=p:GetScience(),culture=p:GetJONSCulture(),culture_rate=p:GetTotalJONSCulturePerTurn(),faith=p:GetFaith(),faith_rate=p:GetTotalFaithPerTurn(),gold=p:GetGold(),gold_rate=p:CalculateGoldRate(),happiness=p:GetExcessHappiness()}");
+            result["hud_basis"] = "independent core read; original control text retained separately";
+        }
+        report["checkpoints"][name] = result; save(); return result;
+    }
+    void frame(const std::string &name) {
+        ui.layout(ui.root); renderer.begin(); ui.draw(renderer, ui.root);
+        std::string path = "client/out/m3-frame-"+name+".png";
+        renderer.screenshot(path); renderer.present();
+        J row = J::object(); row["path"] = path; row["sha256"] = hash(readFile(path));
+        row["physical"] = numbers(renderer.width, renderer.height); report["frames"][name] = row;
+        writeText("client/out/m3-"+name+"-tree.json", ui.dump(ui.root).dump()+"\n"); save();
+    }
+    Node *find(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
+        std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
+        std::set<Node *> matches;
+        for (size_t i = 0; i < items.size(); ++i) {
+            Node *n = items[i].node;
+            if (!n->owner || basename(n->owner->source) != context || (!id.empty() && n->id != id) ||
+                (matchFirst && n->void1 != first) || (matchSecond && n->void2 != second) ||
+                !n->button() || n->disabled || !n->callbacks.count(0) || m2Ownership(n) != "screen-hud") continue;
+            if (n->renderObservation["draw_status"][items[i].caption ? "caption" : "geometry"].str() != "DRAWN") continue;
+            Rect area = intersect(n->rect, items[i].clip);
+            if (area.w <= 0 || area.h <= 0 || !n->visible()) continue;
+            Vec point(n->rect.x+n->rect.w/2, n->rect.y+n->rect.h/2);
+            if (!hit(n->rect, point, items[i].clip)) continue;
+            Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
+            if (mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y)) == n) matches.insert(n);
+        }
+        J query = J::object(); query["context"] = context; query["id"] = id;
+        query["void1"] = matchFirst ? J(first) : J(); query["void2"] = matchSecond ? J(second) : J();
+        query["rendered_enabled_unoccluded_matches"] = (int)matches.size(); report["last_control_query"] = query; save();
+        require(matches.size() == 1, "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: "+query.dump());
+        return *matches.begin();
+    }
+    void click(const std::string &name, Node *control, const std::string &expected, bool action) {
+        J row = J::object(); row["step"] = name; row["control"] = control->id; row["context"] = control->instance;
+        row["voids"] = numbers(control->void1, control->void2); row["rect"] = control->rect.json();
+        row["expected_command"] = expected; row["gameplay_action"] = action;
+        size_t calls = lua.calls.a.size(), commands = lua.effects["cl5_commands"].a.size();
+        J before = readCore(lua, "civ5core_legal_commands");
+        row["stamp"] = commandStamp(before, lua.coreHandle); lua.providerState["command_input"] = row;
+        Vec point(floor((control->rect.x+control->rect.w/2)*ui.scale), floor((control->rect.y+control->rect.h/2)*ui.scale));
+        row["physical_click"] = point.json(); report["attempts"].add(row); save();
+        try {
+            postClick(renderer.window, point); MSG message; int delivered = 0;
+            while (PeekMessageW(&message, renderer.window, 0, 0, PM_REMOVE)) {
+                J &input = lua.providerState["native_ui"];
+                input["ctrl"] = (GetKeyState(VK_CONTROL)&0x8000) != 0; input["shift"] = (GetKeyState(VK_SHIFT)&0x8000) != 0;
+                input["alt"] = (GetKeyState(VK_MENU)&0x8000) != 0; input["focused"] = GetForegroundWindow() == renderer.window;
+                require(!input["ctrl"].boolean() && !input["alt"].boolean() && !input["shift"].boolean(), "C5b canonical click requires actual unmodified input");
+                if (message.message == WM_LBUTTONDOWN || message.message == WM_LBUTTONUP) {
+                    ++delivered; Vec logical = mousePoint(point, ui.scale);
+                    J &manager = lua.providerState["manager_input"];
+                    manager["ctrl"] = (message.wParam&MK_CONTROL) != 0; manager["shift"] = (message.wParam&MK_SHIFT) != 0;
+                    manager["num_pointers"] = 1;
+                    input["mouse_pos"] = logical.json(); input["num_pointers"] = 1;
+                    lua.syncCoreInput(); windowInput(ui, message);
+                }
+                TranslateMessage(&message); DispatchMessageW(&message);
+            }
+            require(delivered == 2, "C5b posted press/release delivery");
+            row["callbacks"] = J::array();
+            for (size_t i = calls; i < lua.calls.a.size(); ++i) if (lua.calls[i]["api"].str() == "Lua.callback") row["callbacks"].add(lua.calls[i]);
+            require(!row["callbacks"].a.empty() && row["callbacks"][0]["control"].str() == control->id &&
+                row["callbacks"][0]["context"].str() == control->instance, "C5b clicked handler identity changed");
+            row["commands"] = J::array();
+            for (size_t i = commands; i < lua.effects["cl5_commands"].a.size(); ++i) row["commands"].add(lua.effects["cl5_commands"][i]);
+            require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
+            require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
+            require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
+            require(row["commands"][0]["outcome"].str() == "ok", "C5b command rejected, errored, or awaiting an unexpected mandatory choice");
+            if (action) report["actions_completed"] = report["actions_completed"].num()+1;
+            lua.providerState.o.erase("command_input");
+            lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+            row["status"] = "PASS"; report["attempts"].a.back() = row;
+            checkpoint(name); frame(name);
+        } catch (const std::exception &e) {
+            row["status"] = "FAIL"; row["reason"] = e.what();
+            row["commands"] = J::array(); for (size_t i = commands; i < lua.effects["cl5_commands"].a.size(); ++i) row["commands"].add(lua.effects["cl5_commands"][i]);
+            report["attempts"].a.back() = row; lua.providerState.o.erase("command_input"); save(); throw;
+        }
+        save();
+    }
+  public:
+    M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
+    void run() {
+        report["schema"] = "C5b-original-controls-1"; report["status"] = "RUNNING"; report["actions_completed"] = 0;
+        report["attempts"] = J::array(); report["input_path"] = "PostMessageW(own HWND) -> shared windowInput -> UI::mouse -> original registered Lua handler";
+        report["real_game_reference"] = "NOT RUN"; report["native_cross_buffer_timing"] = "NOT VERIFIED";
+        try {
+            ShowWindow(renderer.window, SW_SHOW);
+            SetWindowTextW(renderer.window, L"C5b original controls - own client, M3 verification");
+            SetForegroundWindow(renderer.window);
+            require(IsWindowVisible(renderer.window) && GetForegroundWindow() == renderer.window,
+                "C5b original-controls input requires the visible focused client window");
+            J initial = checkpoint("R129"); frame("R129");
+            require(initial["legal"]["turn"].num() == 129 && initial["legal"]["phase"].str() == "human_active", "C5b R129 checkpoint");
+            J census = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; local c=assert(p:GetCapitalCity()); local us={}; for u in p:Units() do us[#us+1]={id=u:GetID(),owner=u:GetOwner(),x=u:GetX(),y=u:GetY(),type=GameInfo.Units[u:GetUnitType()].Type} end; local a; for id,v in pairs(GameInfoActions) do if v.Type=='MISSION_FORTIFY' then assert(not a); a=id end end; return {capital=c:GetID(),capital_name=c:GetName(),capital_x=c:GetX(),capital_y=c:GetY(),units=us,fortify=assert(a),library=GameInfo.Buildings.BUILDING_LIBRARY.ID,production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
+            report["native_census"] = census; save();
+            require(census["capital"].num() == 1174, "C5b CL0/CL5 Rome binding changed");
+            int notification = -1;
+            for (size_t i = 0; i < initial["ui"]["native"]["notifications"].a.size(); ++i) {
+                const J &n = initial["ui"]["native"]["notifications"][i];
+                if (n["type"].dump() == census["production_type"].dump() && n["dismissed"].num(-1) == 0) {
+                    require(notification == -1, "C5b ambiguous production notification"); notification = (int)n["id"].num(-1);
+                }
+            }
+            require(notification >= 0, "C5b native production notification missing");
+            click("production-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
+            require(readCore(lua,"civ5core_ui_state")["selection"]["city"].dump() == census["capital"].dump(),
+                "C5b production notification did not select the recorded Rome city");
+            click("library", find("cityview.xml", "Button",1,(int)census["library"].num(),true,true), "production_push", true);
+            const int units[] = {1002,1003,1758};
+            const char *types[] = {"UNIT_WARRIOR", "UNIT_SHOSHONE_PATHFINDER", "UNIT_WARRIOR"};
+            for (int i = 0; i < 3; ++i) {
+                bool bound = false;
+                for (size_t u = 0; u < census["units"].a.size(); ++u)
+                    if (census["units"][u]["id"].num() == units[i] && census["units"][u]["type"].str() == types[i] &&
+                        census["units"][u]["owner"].num() == initial["legal"]["player"].num()) bound = true;
+                require(bound, "C5b recorded owned unit absent");
+                size_t cycles = 0;
+                while (readCore(lua,"civ5core_ui_state")["selection"]["unit"].num(-1) != units[i]) {
+                    require(cycles++ < census["units"].a.size()+1, "C5b canonical unit unavailable through original cycle controls");
+                    click("cycle-"+J(units[i]).dump()+"-"+J((int)cycles).dump(), find("unitpanel.xml","CycleLeft",0,0,false,false), "unit_cycle", false);
+                }
+                click("fortify-"+J(units[i]).dump(), find("unitpanel.xml","UnitActionButton",(int)census["fortify"].num(),0,true,false), "fortify", true);
+            }
+            click("end-turn", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "end_turn", true);
+            J final = checkpoint("H130"); require(final["legal"]["turn"].num() == 130, "C5b H130 checkpoint"); frame("H130");
+            report["turn_execution"] = "PASS";
+            const char *panels[] = {"actioninfopanel.xml","notificationpanel.xml","unitpanel.xml","cityview.xml","toppanel.xml"};
+            report["path_failures"] = J::array();
+            for (auto context = lua.contexts.begin(); context != lua.contexts.end(); ++context) {
+                Node *n = context->first; bool required = false;
+                for (int i = 0; i < 5; ++i) required |= basename(n->source) == panels[i];
+                if (!required) continue;
+                if (n->luaFailed) report["path_failures"].add(n->instance+": original chunk failed");
+                for (size_t i = 0; i < lua.calls.a.size(); ++i)
+                    if (lua.calls[i]["api"].str() == "Lua.callback" && lua.calls[i]["context"].str() == n->instance &&
+                        !lua.calls[i]["completed"].boolean()) report["path_failures"].add(lua.calls[i]);
+            }
+            require(report["path_failures"].a.empty(), "C5b M3-path original HUD context/callback failures remain");
+            report["status"] = "PASS";
+        } catch (const std::exception &e) { report["status"] = "BLOCKED"; report["reason"] = e.what(); }
+        report["commands"] = lua.effects["cl5_commands"]; report["remaining_actions"] = 5-report["actions_completed"].num();
+        lua.effects["m3_status"] = report["status"]; save();
+    }
+};
+void m3Interact(UI &ui, LuaHost &lua, Renderer &renderer) { M3Input(ui,lua,renderer).run(); }
+}

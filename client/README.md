@@ -1,5 +1,7 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+**C5b — BLOCKED, IMPLEMENTER 14a, pinned CL6.** The guarded player_v1 adapter, bounded action/input providers and own-window original-control driver are implemented, but strict loading stops at the first native T128 diplomacy decision: the pending original-Lua popup/answer bridge is unavailable. **0/5 human actions; R129→H130 and client/standalone parity NOT RUN.** Full M2 improves to **95/125**, preserving all inherited 93 and 22 executed addins; M1 remains 707/707, self-test and P2 `8f206612…`; SV remains 915/22/131 of 1068. The separate CL5 wire replay reaches H130, without qualifying the original UI. See [evidence](../stand/evidence/c5b-m3.json) and [gaps](spec/c5b-open-questions.md).
+
 <!-- C4i -->
 **C4i — PARTIAL, pinned CL6, IMPLEMENTER 14a.** Baseline 30/125 → bound 78/125 → final 93/125 clean lifecycles; 22/22 addins executed, 19 root chunks completed (descendant failures retained). C4: 1607 PASS / 2 FAIL / 231 NOT RUN of 1840, including C4j's 75 new vectors. M1 stays 707/707, self-test and P2 `8f206612…`; SV stays 915/22/131 of 1068. Owner M2 pixels are **NOT VERIFIED**. See [evidence](../stand/evidence/c4i-m2.json) and [remaining gaps](spec/c4i-open-questions.md).
 <!-- /C4i -->
