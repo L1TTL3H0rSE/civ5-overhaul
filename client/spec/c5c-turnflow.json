@@ -1,0 +1,2122 @@
+{
+  "schema": 1,
+  "task": "C5c",
+  "role": "ANALYST under mandate decision 22 / 14a",
+  "implementer_boundary": "C5b/C7b receive client/spec only; no analysis artifacts or private locations are required.",
+  "launch_head": "223dfa146edb0a1f1167193ac6635af2307394ad",
+  "branch": "codex/C5c",
+  "date_utc": "2026-10-12",
+  "scope": "M3 one human turn and M4 ten turns/save/reload; single player; bounded valid inputs and loaded providers. Static behavior contracts, not executed original-client conformance.",
+  "source_line_convention": "CRCRLF, CRLF and CR normalized to LF for cited line numbers; hashes cover unmodified raw bytes.",
+  "profile": {
+    "id": "owner nine-mod candidate profile at launch",
+    "live_vfs_winner": "UNKNOWN, C4j scope",
+    "modinfo_check": [
+      {
+        "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+        "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+        "version": 151,
+        "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+        "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+        "version": 17,
+        "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+        "id": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+        "version": 1,
+        "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+        "id": "6521c02b-1c78-4826-a5b0-faed86235e98",
+        "version": 1,
+        "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+        "id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+        "version": 1,
+        "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+        "id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+        "version": 1,
+        "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+        "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+        "version": 25,
+        "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+        "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+        "version": 22,
+        "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b",
+        "matches_snapshot": true
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+        "id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+        "version": 39,
+        "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a",
+        "matches_snapshot": true
+      }
+    ],
+    "timer_enabled_owner_report": {
+      "value": false,
+      "provenance": "DATA",
+      "evidence": "EngineContract:454-459; existing CL5 qualification, not a C5c runtime run"
+    },
+    "autosave_settings": {
+      "interval": 2,
+      "kept": 20,
+      "provenance": "DATA",
+      "evidence": "Settings [AutoSave]"
+    }
+  },
+  "aliases": {
+    "CP.Save": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+    "CP.Pantheon": "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+    "CP.TimerPanel": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+    "CP.Action": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+    "EUI.Tech": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+    "EUI.City": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+    "Base.Load": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+    "Base.Progress": "game/Assets/UI/InGame/TurnProcessing.lua",
+    "VP.Notifications": "vp/CvNotifications.cpp",
+    "VP.Player": "vp/CvPlayer.cpp",
+    "VP.Game": "vp/CvGame.cpp",
+    "VP.DllGame": "vp/CvDllGame.cpp",
+    "VP.Interfaces": "vp-util/CvDllInterfaces.h",
+    "VP.Enums": "vp-util/CvEnums.h",
+    "CL3.README": "repo/host/core/README.md",
+    "Plan": "repo/civ5-plan.md",
+    "Settings": "profile/UserSettings.ini",
+    "CP.World": "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+    "VP.World": "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+    "VP.LuaPlayer": "vp/Lua/CvLuaPlayer.cpp",
+    "EngineContract": "repo/host/core/README.md",
+    "Base.LoadScreen": "game/Assets/UI/FrontEnd/LoadScreen.lua"
+  },
+  "files": [
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+      "bytes": 7385,
+      "sha256": "8841e238770a679bbc89c52e0684ea26b4e4a7cf04857d13ab5aa41c407ed6e7"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+      "bytes": 20358,
+      "sha256": "f60c3de875f598ef1624e5171b70409ae162bcd1e0f84a687fee1776601657e1"
+    },
+    {
+      "path": "vp/CvGame.cpp",
+      "bytes": 467813,
+      "sha256": "b895606c0d053cb3919ca30bc33f3c011672b194b39885ad6e5eea77c42a8037"
+    },
+    {
+      "path": "vp/CvNotifications.cpp",
+      "bytes": 66173,
+      "sha256": "4a0d13c2a1ec523115864a58a33e4970da137ccb61b168608fd60677e6dc13aa"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "bytes": 14433,
+      "sha256": "e483d4032212297d3dae329a0d4270c787fdfe6793c2e26aa078e5d51e08f62e"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "bytes": 23246,
+      "sha256": "221d4830c2952de9894c6e7d9f0e994fc623ab6691fc8eff38342872abbd3c2a"
+    },
+    {
+      "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "bytes": 25300,
+      "sha256": "dad6001a9ab024d0d9d5df35cfac608f830afc4161215aece9bb7b2210edc413"
+    },
+    {
+      "path": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "bytes": 4570,
+      "sha256": "0d6f1b277a53c5700fc35f57748e3fab5475028a598b12851276adfd087802fb"
+    },
+    {
+      "path": "vp/CvPlayer.cpp",
+      "bytes": 1649209,
+      "sha256": "3494f28570a3622a7cce86a161aa27658c8a6eb74bf559bcc2899a7483869c5b"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+      "bytes": 34959,
+      "sha256": "6cb53b3e659c329dc3355955bd1d3b673baf6e955727bc7a1e521a636b988d92"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+      "bytes": 49675,
+      "sha256": "50f79d0f54445499a531c541ae992ee614aedbfd209ef06f47c99e92209ae7f2"
+    },
+    {
+      "path": "vp/Lua/CvLuaPlayer.cpp",
+      "bytes": 673157,
+      "sha256": "92ea0aa294bf94104a7aec3ccd54eaea851621a34f9fb13ce9439324e0e47097"
+    },
+    {
+      "path": "vp-util/CvEnums.h",
+      "bytes": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239"
+    },
+    {
+      "path": "profile/UserSettings.ini",
+      "bytes": 1582,
+      "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+    },
+    {
+      "path": "repo/client/spec/m3-command-map.json",
+      "bytes": 368129,
+      "sha256": "e7e4eeab277c0a63903eca36c2fae453203c6946eae9584426ac5ef96fd870a0"
+    },
+    {
+      "path": "repo/client/spec/m4-command-map.json",
+      "bytes": 45319,
+      "sha256": "38086583c6c161b1189eef1ec2a73ae77efe8cb878be4469b8c2e1773067a807"
+    },
+    {
+      "path": "repo/host/core/README.md",
+      "bytes": 52111,
+      "sha256": "4546f80d50ae7f515a986d534ade5b492fbce4e8164db3179efeb226f812cd1f"
+    },
+    {
+      "path": "repo/civ5-plan.md",
+      "bytes": 394301,
+      "sha256": "53eee2fc15285f8ae021301d2e72fc3fd2571ceb54e0c12bf7bde081c94a2f8d"
+    },
+    {
+      "path": "vp-util/CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd"
+    },
+    {
+      "path": "vp/CvDllGame.cpp",
+      "bytes": 24986,
+      "sha256": "3f50d4d19c1bd636d0ba314f11d2d94078aa8bb81f48ed859f1c08e12cfbb0ee"
+    },
+    {
+      "path": "vp/CvGameTextMgr.cpp",
+      "bytes": 4928,
+      "sha256": "0493edb4eedde3a5d04b9c68e712f1abb218dac696edcccc849f52a5bd7423c3"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+      "bytes": 29113,
+      "sha256": "7b51133df42561bec513a374132aeb1273aba7354e204bed42712ae3fac0ec3f"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+      "bytes": 116395,
+      "sha256": "29a8668f72619e0763d1f94b936f6c4b1d9e99f748ff3312d8855ef412e84db8"
+    },
+    {
+      "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "bytes": 99240,
+      "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff"
+    },
+    {
+      "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "bytes": 190256,
+      "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+      "bytes": 5606,
+      "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f"
+    },
+    {
+      "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+      "bytes": 1418,
+      "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+      "bytes": 4158,
+      "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339"
+    },
+    {
+      "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+      "bytes": 3437,
+      "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a"
+    },
+    {
+      "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "bytes": 14307,
+      "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8"
+    },
+    {
+      "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+      "bytes": 5225,
+      "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+      "bytes": 11430,
+      "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a"
+    },
+    {
+      "path": "game/Assets/UI/FrontEnd/LoadScreen.lua",
+      "bytes": 5419,
+      "sha256": "b55f4563c22536c23cad50cb847eacb266320682364d9a71310157b7ff009135"
+    },
+    {
+      "path": "vp-util/ICvDLLUserInterface.h",
+      "bytes": 21501,
+      "sha256": "408deadf65c2dcc93b01b6b8f2f3cbf295d2145da46aaf9269c641a611856c58"
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/GlobalDefines.xml",
+      "bytes": 38274,
+      "sha256": "3d2841dcbc89138c31b87275b7b1b63727dea3b1f2fc76b7758ab56db295e52e"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml",
+      "bytes": 48278,
+      "sha256": "776886d572403932b525d441c07ad91e6ef212a0725afbe762d460a475702c43"
+    },
+    {
+      "path": "target/CivilizationV_DX11.exe",
+      "bytes": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+    }
+  ],
+  "counts": {
+    "areas": 5,
+    "areas_settled_static_bounded": 1,
+    "rule_rows": 63,
+    "resolved_rule_groups": 56,
+    "unknown_rule_groups": 7,
+    "vector_count": 200
+  },
+  "areas": [
+    {
+      "id": "UI-C5C-POPUP",
+      "priority": 1,
+      "scope": "popup",
+      "status": "PARTIAL STATIC",
+      "original_runtime": "NOT RUN",
+      "tools_settling_rules": [
+        "REA 6.4.0 / Ghidra 12.1.4",
+        "Ghidra 11.0.3",
+        "corpus/data"
+      ],
+      "approx_area_analysis_minutes": 15,
+      "timing_note": "Analyst estimate for interleaved research, not isolated tool benchmark; corpus/drafting overlap excluded. Shared REA first-query analysis 257.196 seconds; headless batches measured separately.",
+      "rea_evidence_ids": [
+        "ev_03a1c895cf2597b24c301c4f3cc34babda9a614e96dd275ba07418c9b76e1aa7",
+        "ev_04126ae1eaa01fd2d8374d731a132520f59ab5535fe63063f52b34ce791d83a6",
+        "ev_0c7706ca62165847c62f36668ecc4c4fe0c5d2663a00e0f9251dbb75eadcd02e",
+        "ev_0fc8bafe878ee6612c41ff38787960ce8bb17f4a6cd65f5025669c82b64677d1",
+        "ev_1c693bad5d0e9710f02a1b7c671f1a4745695bce990182fccddc7a91dd43f8a8",
+        "ev_33901de4c3243b7837e430b88f2666a9b33ab144c3a053ace0d03ae7f20f115f",
+        "ev_43be4f7c6b6d55c69a55cff323310900bd0e3015a279106d558b0f74ef43657b",
+        "ev_4c1a1c1bda61f8683b54ce51ce370f700564a3655c27a98a29096b2479d5a4b7",
+        "ev_5858e066a40961fdf148350f793bc9346acabf49e711cd20421cea0c080ee258",
+        "ev_65276f299cc8073b879377ab1f15b8f03b840a082bf39ed7d98670c77bd7b8b6",
+        "ev_6760db74c57f5d967c77e34a908c6a015fa5e732e6663d5f5d8b01b22ab086a7",
+        "ev_6d406b1ce74078d9f90a8d3497d6e7915fec9425b28ea2e9361351548a8a706c",
+        "ev_7535ee567a951751dbf53338449b4c809f5a0a0542807c5fc2061e78e0780bd4",
+        "ev_78495229add31d8c17a8e7d309693c129b9cb74e8a848acfaa3caf26d5f3a406",
+        "ev_7b82d0783df490af213ae57fc8ce41a37f49f1ce29fab6bb6d5a9d01bfb8c02b",
+        "ev_8135ca78cb658e359322f7cc3b56e0484c84c1298b69d11a760b1430b6069548",
+        "ev_8d534828bb39349faad8ded99c12250b23176c6e1987c510e032d599bcdac39c",
+        "ev_9447b951abe1cabc6ed8247c8a7ba331d728e6f9208e217b688353ad816f8890",
+        "ev_9487f9101c501b7acb4fa244a6a615004a238de39173c01ee049675f92e63788",
+        "ev_a7e8e54a19a55ac284c3eb8effd0c6d2f5bb6f9b62439b34072d78ba44f3207e",
+        "ev_b1003eb5428d785218f16db745e7496b13e450e4a2cd61ebfe2d07be3360ac56",
+        "ev_b32578cad92c1b188b56fd528ad23a95d235fa28e225916a0b4ac501f4330a0e",
+        "ev_b33a98cadd993ace726207d93b57ac6e58282255b13737bae033ddd5c3e526e8",
+        "ev_b6fad690cd4aba68d4ff710b07de29d26f12ed6f407f63922763b45c5b282edd",
+        "ev_b885212d58e8e7fe3698317621e9a7c3a683f6f41a6d2c5e64b8bd63ca44a7c7",
+        "ev_c47f54329c589542e31050ee204e10285dd43cb37bab0d43947e62156744abf0",
+        "ev_cd3c346a838990bfdc60a66fb0351013bb513ed0ce7e2bbe8527e53728276292",
+        "ev_d53e144457568f2da23c7ee7c5099fc0640b878582a64aa374b5fd4bb87ccda6",
+        "ev_dc1c4acf58895bc0f729f86689d419c42ec38d0db18f31532ef1b3a8600a150e",
+        "ev_e9098d9dc86f89593635cbee7259c9fe0e82db6c691bb96c62bc521053719738",
+        "ev_f04901c59253e2d193379a178d1a7b50e5fd02e4686d360c88ff5674b7935c10",
+        "ev_f10c529f7603f23a87f444412a827c6eb683a7df74b273f613b354dd277659a0",
+        "ev_f1a4b2d11366b68dc3043dc1465b41220901119663cebc7bc1b015feda9a8cff",
+        "ev_f58fe2376324390158e374db31394694418b6466822aef2909a44554541ac5cf",
+        "ev_fbf059bc9c269be50996a24d7d1d51ba9425de90e5188011781daae92d31d2e6"
+      ],
+      "ghidra11_artifact_identities": [
+        {
+          "label": "DeferredPopupDrain",
+          "sha256": "6c03a8855941bc9297534ea5932c11a158a151f80f569de778f934cea9c42269",
+          "bytes": 2062
+        },
+        {
+          "label": "NativeAddPopup",
+          "sha256": "1cde620525fc462cb97f95b7e9e83af877f6bba0231cdb7092117301bcb8be12",
+          "bytes": 1234
+        },
+        {
+          "label": "PopupEventAllocation",
+          "sha256": "35c83b4e8aa5da20f5aa06419df02bdd39fbf60f31d72d9ebde2de7c0ba2b96b",
+          "bytes": 2024
+        },
+        {
+          "label": "ProcessedImmediate",
+          "sha256": "bc8c898bd55c737cb87d8c30674917acd55fc08f2453a0649f6775a8d4718826",
+          "bytes": 534
+        },
+        {
+          "label": "ProcessedMethodTable",
+          "sha256": "208c0f6a3cbadf1206db36367ca0245d274b8df8a5eaaafd85ee7b922f15f4ff",
+          "bytes": 1906
+        },
+        {
+          "label": "ProcessedNativeConsumer",
+          "sha256": "e3103251d648a4ce130cbbec89bffd7aa2b14f99dc6f400b36f375c3ca3c34cf",
+          "bytes": 3275
+        },
+        {
+          "label": "ProcessedOperations",
+          "sha256": "2a693f3ccc82ee05cbf594f3732382ad7c0354de9487b330b067f878cf51017d",
+          "bytes": 1345
+        },
+        {
+          "label": "RegisterPopupType",
+          "sha256": "cb522737788fe781797d764f1d530db13e90e26efcb9dead64be27d4c8124dd9",
+          "bytes": 1734
+        },
+        {
+          "label": "UI2PopupCandidate",
+          "sha256": "a7f4714d9e7812a44add862143b8084bd6c9f5b744bfdae7f9f9f827e2c48355",
+          "bytes": 1518
+        },
+        {
+          "label": "UI2PopupCandidate2",
+          "sha256": "a3dfd885a4dda24b5fdb70c6500ee55e0b19a0da18464f02893466b47442bff0",
+          "bytes": 274
+        },
+        {
+          "label": "UI2RemoteTurnCandidate",
+          "sha256": "9dfe2b09c53e6f8dec1f07238de2e8d65ce7a84da265be2c6c3cc6b5fb617085",
+          "bytes": 76
+        },
+        {
+          "label": "UI2TailCandidate",
+          "sha256": "7c03c2dde3cefb90c0e5ba53b179022ce94611d0874294aeba3f54e64bd66f9b",
+          "bytes": 76
+        }
+      ]
+    },
+    {
+      "id": "UI-C5C-ENDTURN",
+      "priority": 2,
+      "scope": "endturn",
+      "status": "PARTIAL STATIC",
+      "original_runtime": "NOT RUN",
+      "tools_settling_rules": [
+        "Ghidra 11.0.3 (stored state and event wrappers)",
+        "REA 6.4.0 / Ghidra 12.1.4 (channel/call-site corroboration)",
+        "corpus/public engine source"
+      ],
+      "approx_area_analysis_minutes": 6,
+      "timing_note": "Analyst estimate for interleaved research, not isolated tool benchmark; corpus/drafting overlap excluded. Shared REA first-query analysis 257.196 seconds; headless batches measured separately.",
+      "rea_evidence_ids": [
+        "ev_0a3b05790172f6ac48d1d7d0e7bb4bb7725f022e80894ce148e0b32069059c51",
+        "ev_1445ffd7434d452b613bdbc601267e27446c51cacff66265ed05b74efa38bfd1",
+        "ev_152d2409375ef637408d314c027ff6adf1ca7685a0ad614fdf4004176eef238d",
+        "ev_182d36174e1243bf5cd0552c621fec352e50c84793819319de0906a89be9399e",
+        "ev_75665621e2f39c32df581174d1539ee5acb32797b1c7414726308bfc9d88fc8c",
+        "ev_825737c192d7491fe1399d9c6da7b5e90f31081aa42253101a17ead75566f9ea",
+        "ev_87131885eed1ef3ccea105ceaa941820d84b9cb4af843afb65afcc8761473856",
+        "ev_d9f0052c2e720faf8faa197a4819ca2bb39ff25cbbb70e3a23a9c073c87af12b",
+        "ev_f9641e73a655fd09e660e3282d2fe4266d8f5c2eeb44754d13f573a1841f3486"
+      ],
+      "ghidra11_artifact_identities": [
+        {
+          "label": "ActivePlayerTurnEnd",
+          "sha256": "09cd8dc4f96d9c98795381600e795510deb3d799afb83fafd8fe3dc54b237ad0",
+          "bytes": 274
+        },
+        {
+          "label": "ActivePlayerTurnStart",
+          "sha256": "fedb9e57b41018ea120a1e3fbe90d2a64e82301d11f35795918ac0c7b9718ae1",
+          "bytes": 274
+        },
+        {
+          "label": "CanEndTurn",
+          "sha256": "529956bc1eaad1bd9e5b404865a9b703396e31375a437752751da026a2a327e1",
+          "bytes": 83
+        },
+        {
+          "label": "EndTurnBlockingChanged",
+          "sha256": "94f0f80214e59f42619dbd181d22507549065ae5e546058684f3d275a1a07806",
+          "bytes": 453
+        },
+        {
+          "label": "EndTurnDirty",
+          "sha256": "630fa4668b1538aa5fe1a4883a64db4cdc3e12565aeeefadb497b58e6feddc10",
+          "bytes": 274
+        },
+        {
+          "label": "InterfaceUpdateEntry",
+          "sha256": "3ad37bc287b6d1c1b4f59aa9152e27ad1ad25046e0cb3bb935a3a9ae1693ff58",
+          "bytes": 667
+        },
+        {
+          "label": "SerialEnqueue",
+          "sha256": "62a5d5a509685c675eff91e597d491a0e9cb34a9d05b1d1da0ab450f13d592a6",
+          "bytes": 851
+        },
+        {
+          "label": "SetCanEndTurn",
+          "sha256": "d9e0cbf3b21277684da706d6e98fa343d563f7c88915b7d357e4f3496a699118",
+          "bytes": 521
+        }
+      ]
+    },
+    {
+      "id": "UI-C5C-MODE",
+      "priority": 3,
+      "scope": "mode",
+      "status": "PARTIAL STATIC",
+      "original_runtime": "NOT RUN",
+      "tools_settling_rules": [
+        "REA 6.4.0 / Ghidra 12.1.4",
+        "Ghidra 11.0.3",
+        "corpus/data"
+      ],
+      "approx_area_analysis_minutes": 5,
+      "timing_note": "Analyst estimate for interleaved research, not isolated tool benchmark; corpus/drafting overlap excluded. Shared REA first-query analysis 257.196 seconds; headless batches measured separately.",
+      "rea_evidence_ids": [
+        "ev_0ebad59430f01dc5885e02c0af7413d7b7a53ad6085d664a58ac07d345b1b9d9",
+        "ev_7cff36181d8d0563167a3e38808cab708920b6420d208e5eb6c18f2348640fb6",
+        "ev_d0696a34e21c01a5b0004352280884c9982b8c36a12626be56bedf3faaf6320c"
+      ],
+      "ghidra11_artifact_identities": [
+        {
+          "label": "CanDoInterfaceMode",
+          "sha256": "d3e1efbcd759cc9ea25c017e2ceed875b041a8d11d0e0bcfba28193cd5abc691",
+          "bytes": 1903
+        },
+        {
+          "label": "ManagerAlt",
+          "sha256": "2b5dd5e41223187af9a6e45061a4665746169237532072e0e828c9ecf95087d1",
+          "bytes": 889
+        },
+        {
+          "label": "ManagerControl",
+          "sha256": "47c8b6c4ec2281491d455d1404eae3b9a5a00e09377f6db67ba1fa7bb2075dee",
+          "bytes": 867
+        },
+        {
+          "label": "ManagerShift",
+          "sha256": "2d841b176381035feef1c3a5a22be8f7e5556a3e0a0ca9c82aee565fe2edf11a",
+          "bytes": 889
+        },
+        {
+          "label": "SetInterfaceMode",
+          "sha256": "8419b6f0b1fc19f21aef74a0db52b9eb4b6361197f7547dca336a8a0c0c3b248",
+          "bytes": 1931
+        },
+        {
+          "label": "UIAlt",
+          "sha256": "c5220a876ca948b927e6dce9083951bed089c70bae2bbb8e8a2662c70bf33c2f",
+          "bytes": 383
+        },
+        {
+          "label": "UIControl",
+          "sha256": "5f22515eb0467a7f723514191a02068aa12e522261a82668f6d1ff3a8daebd8d",
+          "bytes": 383
+        },
+        {
+          "label": "UIShift",
+          "sha256": "912f6e00ec3609e34746ce81f839f240fd7d8a2018a17b4042a987c50adbe781",
+          "bytes": 383
+        }
+      ]
+    },
+    {
+      "id": "UI-C5C-TIMER",
+      "priority": 4,
+      "scope": "timer",
+      "status": "SETTLED STATIC, bounded positive-duration one-human contract",
+      "original_runtime": "NOT RUN",
+      "tools_settling_rules": [
+        "Ghidra 11.0.3 (semaphore bindings)",
+        "REA 6.4.0 / Ghidra 12.1.4 (timer event allocation corroboration)",
+        "corpus/public engine source"
+      ],
+      "approx_area_analysis_minutes": 4,
+      "timing_note": "Analyst estimate for interleaved research, not isolated tool benchmark; corpus/drafting overlap excluded. Shared REA first-query analysis 257.196 seconds; headless batches measured separately.",
+      "rea_evidence_ids": [
+        "ev_1445ffd7434d452b613bdbc601267e27446c51cacff66265ed05b74efa38bfd1"
+      ],
+      "ghidra11_artifact_identities": [
+        {
+          "label": "ModeEventAllocate",
+          "sha256": "d33f3b16b8b28ec196295aac0e0f1d7dfb89705fbd02c67bacd81854cf69964d",
+          "bytes": 657
+        },
+        {
+          "label": "TimerEventAllocate",
+          "sha256": "3aedffe924eae1e2c044be4e81e72a7c6e05867168d6af4b0aed84b9a82dcd17",
+          "bytes": 657
+        },
+        {
+          "label": "TurnTimerDecrementNative",
+          "sha256": "ee22f7bf4664a38a5690ca74c6bf2d479c1b00b62e22744dfb19733e7e6c8d10",
+          "bytes": 875
+        },
+        {
+          "label": "TurnTimerIncrementLua",
+          "sha256": "a26a37d843ca066764c6d4266bd57f97b2d2563cc4b2c553862dc9f9ad68878b",
+          "bytes": 163
+        },
+        {
+          "label": "TurnTimerIncrementNative",
+          "sha256": "3d89aa6572fad1f6ce76bc2b8c435c82f04c6a39e4834169ecf5d07a3305cfce",
+          "bytes": 803
+        },
+        {
+          "label": "TurnTimerInterruptLua",
+          "sha256": "3026304a2f611aa205d500ca04412528d2267821392cc3401e257346fee9df0b",
+          "bytes": 163
+        },
+        {
+          "label": "TurnTimerInterruptNative",
+          "sha256": "933bc5462d07bc03806291a76b590a5a3f744290ba1e7d44452aab98fe6f8ad7",
+          "bytes": 700
+        },
+        {
+          "label": "UpdateEndTurnTimer",
+          "sha256": "257de85c0a771a75a8bc1d7df2806e16f1adcf666f838c2753323e68198e12b9",
+          "bytes": 153
+        }
+      ]
+    },
+    {
+      "id": "UI-C5C-SAVELOAD",
+      "priority": 5,
+      "scope": "save/load",
+      "status": "PARTIAL STATIC",
+      "original_runtime": "NOT RUN",
+      "tools_settling_rules": [
+        "REA 6.4.0 / Ghidra 12.1.4",
+        "Ghidra 11.0.3",
+        "corpus/data"
+      ],
+      "approx_area_analysis_minutes": 12,
+      "timing_note": "Analyst estimate for interleaved research, not isolated tool benchmark; corpus/drafting overlap excluded. Shared REA first-query analysis 257.196 seconds; headless batches measured separately.",
+      "rea_evidence_ids": [
+        "ev_53e6309f2c255243c9b99144c313fd1568a737942db9bacb976de94079e90e95",
+        "ev_578c261e8f17e53c3c80ae118abc7919d810cb83d4dde2d7d4948d7df5c0f5ce",
+        "ev_5b8c3b9ae47b87d86509dfc83455112bd38d5d3e050f9d0b032d5b480137a9a4",
+        "ev_9554e133ada6cf1bac571520a3b7ec31d33146f552eec5d7e82438f451cbd78b",
+        "ev_956ff46b75ac96f58db54d62dde9cee08873cf000c1a571cdb2d2aec81c95a50",
+        "ev_96ef85a2402eaac9b163b92b5a823fb7a83d8c3bf06de04f6b861064bc086b32",
+        "ev_9b5c94267c5e674f78fae7e4b524945dbe8e07ca1937293c2553d44a3051c2d0",
+        "ev_c6e7645910414c5905adcf7c41f83d024176015030067d73a359ada06c982d7a",
+        "ev_dd8b8b9ba18d324e1d445d8fcc6e30fbd7fbc077b4a40dd077ecf2729f13937c",
+        "ev_f065d6b48f8da8aa2b1049ecf4c9038e930f5de0906bebe159b943690590b640",
+        "ev_f3b0be950206c9df73e39e9aa7016253959d9b46811cfa099fe54aac8f348717"
+      ],
+      "ghidra11_artifact_identities": [
+        {
+          "label": "AutoSaveNative",
+          "sha256": "9e72a1aaeef68f166a51deceb2da4427d73cced9cf21464cc729061efe06bb32",
+          "bytes": 26965
+        },
+        {
+          "label": "CopyLastAutoSaveLua",
+          "sha256": "5f8ae34ed7cd0ca35b01c4ca885171fa97109fbacfcdfa6cc9db4d254c0fc52d",
+          "bytes": 4568
+        },
+        {
+          "label": "DeleteFileHelper",
+          "sha256": "e9448973ca9db47e93d20f5f7848098757832409af4839f3052e66bdeef32c35",
+          "bytes": 1844
+        },
+        {
+          "label": "FileCopyNative",
+          "sha256": "2cf958e5c21221367380d530fbb9167cea47e34d37c2c213f9a22d655209ff30",
+          "bytes": 2738
+        },
+        {
+          "label": "LoadIni",
+          "sha256": "fa8fd34373d116f83c2f3a86373611e052ccd47b3ffba9de34b59631c0d4bbbc",
+          "bytes": 10827
+        },
+        {
+          "label": "LoadSaveFileLua",
+          "sha256": "2ee5865f9a43c30b87f5612e34911c9434d251e285f9c1af5880eb13cc26b59e",
+          "bytes": 564
+        },
+        {
+          "label": "MoveFileHelper",
+          "sha256": "6446a8e8288cb53e5cc7d65574c85e330d4f95ef71b4bb98f9ead8715bcecacf",
+          "bytes": 5160
+        },
+        {
+          "label": "QuickSaveLua",
+          "sha256": "158ba07be2c6ce9ecc817f4a26d3a8b3283852b92101493e7cc9964c0ae19fd8",
+          "bytes": 157
+        },
+        {
+          "label": "QuickSaveNative",
+          "sha256": "631abccdbc4687213aa438ed48f2e54be9685de352956e8fc5a4b8466dc909d9",
+          "bytes": 4004
+        },
+        {
+          "label": "SaveGameLua",
+          "sha256": "0f90dca8724e01a655b5f04526a6e56d52aac41697387ee0d6cc078e0794781e",
+          "bytes": 3154
+        },
+        {
+          "label": "SaveNative",
+          "sha256": "27b0ab04bbf1e980552c31a846f4c7d178a83fed8d9d79384474ff05265f6173",
+          "bytes": 2150
+        },
+        {
+          "label": "SaveWrite",
+          "sha256": "a5b21c9eb6ee6b9f277e1147753cac5b1d142eb839b11d4c1395e43097124d09",
+          "bytes": 647
+        },
+        {
+          "label": "WriterOpen",
+          "sha256": "08e74a4557688f474a8378fdc00ec8f8ffa049cd832decab32bb5793b93fcd17",
+          "bytes": 1591
+        },
+        {
+          "label": "LoadCleanup",
+          "sha256": "58d58c8392b302c7a0433ba6ca75c33f28339d2d9ad04d11a9e19d325febdeed",
+          "bytes": 4244
+        },
+        {
+          "label": "LoadContinue",
+          "sha256": "4524fae7dd7456f08422b4ce341e70c7c939d43df47093203cf60bee4b96c968",
+          "bytes": 999
+        },
+        {
+          "label": "LoadIntentBridge",
+          "sha256": "3a1677d3acf320ca1725a0a324b7510ce128303438ecf427e349f8192b324471",
+          "bytes": 1345
+        },
+        {
+          "label": "LoadIntentImmediate",
+          "sha256": "3ba304c0c0fdfa9779d42c7eb2b51327fc5f3e24d6d5781b6f03390f521e163a",
+          "bytes": 490
+        },
+        {
+          "label": "LoadIntentMethods",
+          "sha256": "f8f83e0132fa2b1fbc8495c629610fd574907b83bb35a42cae835c8d71e37250",
+          "bytes": 1906
+        },
+        {
+          "label": "LoadIntentNativeConsumer",
+          "sha256": "6f3f9b8171eaead0af6ec9a236b5795bef665d106459b9502525823af22d6c30",
+          "bytes": 1130
+        },
+        {
+          "label": "LoadIntentQueued",
+          "sha256": "af21d3821403b468cd89e5f5f39f5d7ed95d371cbf227373d7b423c8fabd5346",
+          "bytes": 433
+        },
+        {
+          "label": "LoadNative",
+          "sha256": "0aa9d32e44d43d655e8a0473d5135bb191bb1d6ede5b05aa83be2b946850de73",
+          "bytes": 4500
+        },
+        {
+          "label": "LoadScreenCallback",
+          "sha256": "680aec54ce7806c744590c0c19ffdac70a111f97c1aa8e1631db3777aec5beba",
+          "bytes": 370
+        },
+        {
+          "label": "LoadScreenDeliver",
+          "sha256": "5ce8c419a1bef944c17d1b86de0aa4566f7273b91e08400b1fa00c924fc01916",
+          "bytes": 1020
+        },
+        {
+          "label": "LoadSetup",
+          "sha256": "20988fef1e393ffd76a6a8cd885120bb3ac91cefde40a60e436b3868b9f01226",
+          "bytes": 3700
+        },
+        {
+          "label": "StopExistingGame",
+          "sha256": "ee9a45052383f9a9df42d1cbf33df0a11e7d753f48dd06c64e1e3f6bfaa384d0",
+          "bytes": 13086
+        }
+      ]
+    }
+  ],
+  "enum_inventory": {
+    "provenance": "CORPUS-public",
+    "evidence": "VP.Enums:727-758,2872-2908",
+    "interface_modes": [
+      {
+        "name": "NO_INTERFACEMODE",
+        "value": -1
+      },
+      {
+        "name": "INTERFACEMODE_DEBUG",
+        "value": 0
+      },
+      {
+        "name": "INTERFACEMODE_SELECTION",
+        "value": 1
+      },
+      {
+        "name": "INTERFACEMODE_PING",
+        "value": 2
+      },
+      {
+        "name": "INTERFACEMODE_MOVE_TO",
+        "value": 3
+      },
+      {
+        "name": "INTERFACEMODE_MOVE_TO_TYPE",
+        "value": 4
+      },
+      {
+        "name": "INTERFACEMODE_MOVE_TO_ALL",
+        "value": 5
+      },
+      {
+        "name": "INTERFACEMODE_ROUTE_TO",
+        "value": 6
+      },
+      {
+        "name": "INTERFACEMODE_AIRLIFT",
+        "value": 7
+      },
+      {
+        "name": "INTERFACEMODE_NUKE",
+        "value": 8
+      },
+      {
+        "name": "INTERFACEMODE_PARADROP",
+        "value": 9
+      },
+      {
+        "name": "INTERFACEMODE_ATTACK",
+        "value": 10
+      },
+      {
+        "name": "INTERFACEMODE_RANGE_ATTACK",
+        "value": 11
+      },
+      {
+        "name": "INTERFACEMODE_AIRSTRIKE",
+        "value": 12
+      },
+      {
+        "name": "INTERFACEMODE_AIR_SWEEP",
+        "value": 13
+      },
+      {
+        "name": "INTERFACEMODE_REBASE",
+        "value": 14
+      },
+      {
+        "name": "INTERFACEMODE_PLACE_UNIT",
+        "value": 15
+      },
+      {
+        "name": "INTERFACEMODE_EMBARK",
+        "value": 16
+      },
+      {
+        "name": "INTERFACEMODE_DISEMBARK",
+        "value": 17
+      },
+      {
+        "name": "INTERFACEMODE_GIFT_UNIT",
+        "value": 18
+      },
+      {
+        "name": "INTERFACEMODE_CITY_PLOT_SELECTION",
+        "value": 19
+      },
+      {
+        "name": "INTERFACEMODE_PURCHASE_PLOT",
+        "value": 20
+      },
+      {
+        "name": "INTERFACEMODE_CITY_RANGE_ATTACK",
+        "value": 21
+      },
+      {
+        "name": "INTERFACEMODE_GIFT_TILE_IMPROVEMENT",
+        "value": 22
+      },
+      {
+        "name": "INTERFACEMODE_ESTABLISH_TRADE_ROUTE",
+        "value": 23
+      },
+      {
+        "name": "INTERFACEMODE_SEALIFT",
+        "value": 24
+      },
+      {
+        "name": "NUM_INTERFACEMODE_TYPES",
+        "value": 25
+      }
+    ],
+    "endturn_blockers": [
+      {
+        "name": "NO_ENDTURN_BLOCKING_TYPE",
+        "value": -1
+      },
+      {
+        "name": "ENDTURN_BLOCKING_POLICY",
+        "value": 0
+      },
+      {
+        "name": "ENDTURN_BLOCKING_RESEARCH",
+        "value": 1
+      },
+      {
+        "name": "ENDTURN_BLOCKING_PRODUCTION",
+        "value": 2
+      },
+      {
+        "name": "ENDTURN_BLOCKING_UNITS",
+        "value": 3
+      },
+      {
+        "name": "ENDTURN_BLOCKING_DIPLO_VOTE",
+        "value": 4
+      },
+      {
+        "name": "ENDTURN_BLOCKING_MINOR_QUEST",
+        "value": 5
+      },
+      {
+        "name": "ENDTURN_BLOCKING_FREE_TECH",
+        "value": 6
+      },
+      {
+        "name": "ENDTURN_BLOCKING_STACKED_UNITS",
+        "value": 7
+      },
+      {
+        "name": "ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS",
+        "value": 8
+      },
+      {
+        "name": "ENDTURN_BLOCKING_UNIT_PROMOTION",
+        "value": 9
+      },
+      {
+        "name": "ENDTURN_BLOCKING_CITY_RANGE_ATTACK",
+        "value": 10
+      },
+      {
+        "name": "ENDTURN_BLOCKING_FREE_POLICY",
+        "value": 11
+      },
+      {
+        "name": "ENDTURN_BLOCKING_FREE_ITEMS",
+        "value": 12
+      },
+      {
+        "name": "ENDTURN_BLOCKING_FOUND_PANTHEON",
+        "value": 13
+      },
+      {
+        "name": "ENDTURN_BLOCKING_FOUND_RELIGION",
+        "value": 14
+      },
+      {
+        "name": "ENDTURN_BLOCKING_ENHANCE_RELIGION",
+        "value": 15
+      },
+      {
+        "name": "ENDTURN_BLOCKING_STEAL_TECH",
+        "value": 16
+      },
+      {
+        "name": "ENDTURN_BLOCKING_MAYA_LONG_COUNT",
+        "value": 17
+      },
+      {
+        "name": "ENDTURN_BLOCKING_FAITH_GREAT_PERSON",
+        "value": 18
+      },
+      {
+        "name": "ENDTURN_BLOCKING_ADD_REFORMATION_BELIEF",
+        "value": 19
+      },
+      {
+        "name": "ENDTURN_BLOCKING_LEAGUE_CALL_FOR_PROPOSALS",
+        "value": 20
+      },
+      {
+        "name": "ENDTURN_BLOCKING_CHOOSE_ARCHAEOLOGY",
+        "value": 21
+      },
+      {
+        "name": "ENDTURN_BLOCKING_LEAGUE_CALL_FOR_VOTES",
+        "value": 22
+      },
+      {
+        "name": "ENDTURN_BLOCKING_CHOOSE_IDEOLOGY",
+        "value": 23
+      },
+      {
+        "name": "ENDTURN_BLOCKING_CITY_TILE",
+        "value": 24
+      },
+      {
+        "name": "ENDTURN_BLOCKING_PENDING_DEAL",
+        "value": 25
+      },
+      {
+        "name": "ENDTURN_BLOCKING_EVENT_CHOICE",
+        "value": 26
+      },
+      {
+        "name": "ENDTURN_BLOCKING_CHOOSE_CITY_FATE",
+        "value": 27
+      },
+      {
+        "name": "NUM_ENDTURN_BLOCKING_TYPES",
+        "value": 28
+      }
+    ],
+    "note": "Numeric enum order is identity only. MINOR_QUEST and UNIT_NEEDS_ORDERS exist; the inspected updateTestEndTurn site does not produce them as additional priority stages."
+  },
+  "blocker_notification_rules": {
+    "provenance": "CORPUS-public",
+    "evidence": "VP.Notifications:472-674",
+    "ordering": "ring traversal, skip dismissed, first eligible wins",
+    "rows": [
+      {
+        "notification": "NOTIFICATION_CITY_RANGE_ATTACK",
+        "blocker": "ENDTURN_BLOCKING_CITY_RANGE_ATTACK",
+        "additional_gate": "auto end turn"
+      },
+      {
+        "notification": "NOTIFICATION_DIPLO_VOTE",
+        "blocker": "ENDTURN_BLOCKING_DIPLO_VOTE",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_PRODUCTION",
+        "blocker": "ENDTURN_BLOCKING_PRODUCTION",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_CITY_TILE",
+        "blocker": "ENDTURN_BLOCKING_CITY_TILE",
+        "additional_gate": "MOD_UI_CITY_EXPANSION"
+      },
+      {
+        "notification": "NOTIFICATION_POLICY",
+        "blocker": "ENDTURN_BLOCKING_POLICY",
+        "additional_gate": "human policy"
+      },
+      {
+        "notification": "NOTIFICATION_FREE_POLICY",
+        "blocker": "ENDTURN_BLOCKING_FREE_POLICY",
+        "additional_gate": "human policy"
+      },
+      {
+        "notification": "NOTIFICATION_TECH",
+        "blocker": "ENDTURN_BLOCKING_RESEARCH",
+        "additional_gate": "human tech"
+      },
+      {
+        "notification": "NOTIFICATION_FREE_TECH",
+        "blocker": "ENDTURN_BLOCKING_FREE_TECH",
+        "additional_gate": "human tech"
+      },
+      {
+        "notification": "NOTIFICATION_FREE_GREAT_PERSON",
+        "blocker": "ENDTURN_BLOCKING_FREE_ITEMS",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_FOUND_PANTHEON",
+        "blocker": "ENDTURN_BLOCKING_FOUND_PANTHEON",
+        "additional_gate": "human religion"
+      },
+      {
+        "notification": "NOTIFICATION_FOUND_RELIGION",
+        "blocker": "ENDTURN_BLOCKING_FOUND_RELIGION",
+        "additional_gate": "human religion"
+      },
+      {
+        "notification": "NOTIFICATION_ENHANCE_RELIGION",
+        "blocker": "ENDTURN_BLOCKING_ENHANCE_RELIGION",
+        "additional_gate": "human religion"
+      },
+      {
+        "notification": "NOTIFICATION_SPY_STOLE_TECH",
+        "blocker": "ENDTURN_BLOCKING_STEAL_TECH",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_MAYA_LONG_COUNT",
+        "blocker": "ENDTURN_BLOCKING_MAYA_LONG_COUNT",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_FAITH_GREAT_PERSON",
+        "blocker": "ENDTURN_BLOCKING_FAITH_GREAT_PERSON",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_ADD_REFORMATION_BELIEF",
+        "blocker": "ENDTURN_BLOCKING_ADD_REFORMATION_BELIEF",
+        "additional_gate": "human religion"
+      },
+      {
+        "notification": "NOTIFICATION_LEAGUE_CALL_FOR_PROPOSALS",
+        "blocker": "ENDTURN_BLOCKING_LEAGUE_CALL_FOR_PROPOSALS",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_CHOOSE_ARCHAEOLOGY",
+        "blocker": "ENDTURN_BLOCKING_CHOOSE_ARCHAEOLOGY",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_LEAGUE_CALL_FOR_VOTES",
+        "blocker": "ENDTURN_BLOCKING_LEAGUE_CALL_FOR_VOTES",
+        "additional_gate": "always"
+      },
+      {
+        "notification": "NOTIFICATION_CHOOSE_IDEOLOGY",
+        "blocker": "ENDTURN_BLOCKING_CHOOSE_IDEOLOGY",
+        "additional_gate": "human policy"
+      },
+      {
+        "notification": "NOTIFICATION_PLAYER_DEAL_RECEIVED",
+        "blocker": "ENDTURN_BLOCKING_PENDING_DEAL",
+        "additional_gate": "always"
+      },
+      {
+        "notification": 826076831,
+        "blocker": "ENDTURN_BLOCKING_EVENT_CHOICE",
+        "additional_gate": "always"
+      },
+      {
+        "notification": 419811917,
+        "blocker": "ENDTURN_BLOCKING_EVENT_CHOICE",
+        "additional_gate": "always"
+      },
+      {
+        "notification": -1608954742,
+        "blocker": "ENDTURN_BLOCKING_EVENT_CHOICE",
+        "additional_gate": "always"
+      },
+      {
+        "notification": -364200720,
+        "blocker": "ENDTURN_BLOCKING_CHOOSE_CITY_FATE",
+        "additional_gate": "always"
+      }
+    ]
+  },
+  "popup_bypass_types": {
+    "provenance": "BINARY",
+    "evidence": "UI-C5C-POPUP/BypassTypes; fixed names cross-referenced to VP.Enums",
+    "fixed": [
+      {
+        "name": "BUTTONPOPUP_CONFIRMCOMMAND",
+        "value": 5
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSETECH",
+        "value": 11
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSEPRODUCTION",
+        "value": 16
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSEPOLICY",
+        "value": 17
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSECITYPURCHASE",
+        "value": 18
+      },
+      {
+        "name": "BUTTONPOPUP_DIPLOMACY",
+        "value": 29
+      },
+      {
+        "name": "BUTTONPOPUP_NOTIFICATION_LOG",
+        "value": 44
+      },
+      {
+        "name": "BUTTONPOPUP_ECONOMIC_OVERVIEW",
+        "value": 45
+      },
+      {
+        "name": "BUTTONPOPUP_MILITARY_OVERVIEW",
+        "value": 46
+      },
+      {
+        "name": "BUTTONPOPUP_DIPLOMATIC_OVERVIEW",
+        "value": 47
+      },
+      {
+        "name": "BUTTONPOPUP_DEMOGRAPHICS",
+        "value": 48
+      },
+      {
+        "name": "BUTTONPOPUP_VICTORY_INFO",
+        "value": 49
+      },
+      {
+        "name": "BUTTONPOPUP_TECH_TREE",
+        "value": 67
+      },
+      {
+        "name": "BUTTONPOPUP_ADVISOR_INFO",
+        "value": 70
+      },
+      {
+        "name": "BUTTONPOPUP_ADVISOR_COUNSEL",
+        "value": 71
+      },
+      {
+        "name": "BUTTONPOPUP_FOUND_PANTHEON",
+        "value": 76
+      },
+      {
+        "name": "BUTTONPOPUP_FOUND_RELIGION",
+        "value": 77
+      },
+      {
+        "name": "BUTTONPOPUP_ESPIONAGE_OVERVIEW",
+        "value": 78
+      },
+      {
+        "name": "BUTTONPOPUP_RELIGION_OVERVIEW",
+        "value": 79
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSE_TECH_TO_STEAL",
+        "value": 80
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSE_MAYA_BONUS",
+        "value": 81
+      },
+      {
+        "name": "BUTTONPOPUP_CHOOSE_FAITH_GREAT_PERSON",
+        "value": 82
+      },
+      {
+        "name": "BUTTONPOPUP_MODDER_6",
+        "value": 89
+      },
+      {
+        "name": "BUTTONPOPUP_MODDER_7",
+        "value": 90
+      },
+      {
+        "name": "BUTTONPOPUP_MODDER_8",
+        "value": 91
+      },
+      {
+        "name": "BUTTONPOPUP_MODDER_9",
+        "value": 92
+      },
+      {
+        "name": "BUTTONPOPUP_MODDER_10",
+        "value": 93
+      },
+      {
+        "name": "BUTTONPOPUP_MODDER_11",
+        "value": 94
+      }
+    ],
+    "registered_hashed": [
+      "BUTTONPOPUP_LEAGUE_OVERVIEW",
+      "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE",
+      "BUTTONPOPUP_CHOOSE_ARCHAEOLOGY",
+      "BUTTONPOPUP_CHOOSE_IDEOLOGY",
+      "BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE",
+      "BUTTONPOPUP_CULTURE_OVERVIEW",
+      "BUTTONPOPUP_CHOOSE_TRADE_UNIT_NEW_HOME",
+      "BUTTONPOPUP_GREAT_WORK_COMPLETED_ACTIVE_PLAYER",
+      "BUTTONPOPUP_TRADE_ROUTE_OVERVIEW",
+      "BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD",
+      "BUTTONPOPUP_LEAGUE_SPLASH",
+      "BUTTONPOPUP_CHOOSE_ADMIRAL_PORT"
+    ],
+    "registered_without_bypass": [
+      "BUTTONPOPUP_LEAGUE_PROJECT_COMPLETED"
+    ],
+    "dynamic_addition": "UI.RegisterPopupType(name,true); false does not remove membership"
+  },
+  "families": [
+    {
+      "id": "C5-POPUPQ",
+      "stem": "c5c-popupq",
+      "title": "Native popup requests and Lua context queue",
+      "area": "UI-C5C-POPUP",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-POPUPQ-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/RequestPayload"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/ICvDLLUserInterface.h"
+          ],
+          "contract": "For the CvPopupInfo request route, copy Type and Text plus integers Data1, Data2, Data3, Flags and booleans Option1, Option2 into owned request storage. Lua delivery exposes Flags as Data4 and absent Data5 as zero. Flags is payload, not context priority. The extended-array route copies supplied arrays; delivery retains at most 20 entries and exposes the first five integers and first two booleans. Do not assign specified values to Choice1..3 or to text on the extended route: initialization was not established."
+        },
+        {
+          "id": "C5-POPUPQ-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/Admission"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "When unsuppressed, an ordinary request whose Type is already open is appended to the duplicate-request list without posting another request event. Otherwise mark Type open and post SerialEventGameMessagePopup. The open registry is a set of Types, not a count of visible contexts. Distinct ordinary Types can both be posted by direct submission. IsPopupUp(Type) reads membership; Type=-1 tests any open Type."
+        },
+        {
+          "id": "C5-POPUPQ-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/SuppressionDrain"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "Explicit dont-show-popups or native game pause suppresses new requests into a separate tail-appended list. An admitted drain starts busy when any Type is open. In list order, while busy leave ordinary requests pending but submit bypass Types; after any submission mark busy. Thus a drain submits at most one ordinary request plus bypass requests, which may pass an earlier ordinary request. Drain invocation is conditional on no suppression/pause; its exact frame relative to other channels is UNKNOWN."
+        },
+        {
+          "id": "C5-POPUPQ-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/Acknowledge"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "The native Processed consumer uses the acknowledged Type, not the result/button value. Find the earliest duplicate request of that Type: remove and post it while retaining the open Type. If none exists, erase that Type from the open set. Other duplicate Types retain their relative order. This bookkeeping neither executes a gameplay choice nor guarantees a visible context."
+        },
+        {
+          "id": "C5-POPUPQ-05",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/EventDispatch"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "SerialEventGameMessagePopupProcessed.CallImmediate dispatches the event synchronously through its registered consumers; ordinary Call posts it for serial delivery. When the native consumer replays a duplicate, that new SerialEventGameMessagePopup remains posted, even inside CallImmediate. Native submission does not synthesize Shown or Processed. A separate Shown/Processed consumer sets/clears a world-popup flag and can refresh pending world state; it is not a mandatory-choice resolver."
+        },
+        {
+          "id": "C5-POPUPQ-06",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/ContextPriority"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "UIManager.QueuePopup is a separate queue keyed by context. Resolve Default=10000 to priority zero; resolve Current=9999 to the current head priority or zero when empty. Other priorities compare as unsigned values, descending; a new equal-priority context precedes existing equals. Replacing the visible head hides it before showing the new head synchronously. Native request Flags and native serial-event default priority do not select this context priority."
+        },
+        {
+          "id": "C5-POPUPQ-07",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/ContextReplacement"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "Requeueing an existing context with lower resolved priority is ignored. Equal or higher priority inserts its replacement first; when it becomes head, hide the old visible head and show the new head, then remove the old entry. The transient insertion/callback/removal order matters; vectors exclude callbacks that mutate the queue. Dequeue hides/removes the requested context and, if no head remains, shows the next queued head. It does not itself acknowledge a native popup Type; source hide handlers may do that."
+        },
+        {
+          "id": "C5-POPUPQ-08",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-POPUP/BypassTypes"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/CvEnums.h"
+          ],
+          "contract": "The target initializes a fixed and hashed bypass-Type set recorded in c5c-turnflow.json popup_bypass_types. Bypass affects duplicate admission and suppressed-list draining, not UIManager numeric priority. UI.RegisterPopupType with a nonempty name hashes/registers that name; a true second argument adds bypass membership. False/default does not remove existing membership. Empty name returns -1. LEAGUE_PROJECT_COMPLETED is registered without bypass."
+        },
+        {
+          "id": "C5-POPUPQ-09",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.Pantheon:40-63,169-179"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+          ],
+          "contract": "In the CP pantheon candidate, Escape and Return consume the key. If the nested confirmation is visible, hide it and leave the outer choice open; otherwise close the outer popup. Return is not a confirmation of the religious choice. The explicit Yes handler sends FoundPantheon then closes; No only hides confirmation."
+        },
+        {
+          "id": "C5-POPUPQ-10",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.Pantheon:30-37,181-200"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+          ],
+          "contract": "The CP pantheon handler filters the native popup Type and queues its context at SocialPolicy priority. Noninitial show increments the turn-timer semaphore, emits Shown and refreshes its choice UI in source order. Hide, when stored popup info exists, calls Processed.CallImmediate(Type,0) before decrementing the timer semaphore. Initial ShowHide setup does not count as a user popup show."
+        },
+        {
+          "id": "C5-POPUPQ-11",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Tech:649-706"
+          ],
+          "assets": [
+            "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+          ],
+          "contract": "The EUI TechTree candidate emits Shown on accepting its supported popup request before QueuePopup. If already open it closes as a toggle. Otherwise it stores Type, queues at InGameUtmost and increments the semaphore. Close with a stored Type calls Processed.CallImmediate, clears Type, decrements the semaphore, then dequeues. Therefore Shown cannot universally mean the context was already made visible by UIManager."
+        },
+        {
+          "id": "C5-POPUPQ-12",
+          "provenance": "DATA",
+          "evidence": [
+            "EngineContract:CL5 pending decisions and v2 UI state; CL6 popup/city-screen transitions",
+            "C7-CHOICE; C7-RELOAD"
+          ],
+          "assets": [
+            "repo/host/core/README.md"
+          ],
+          "contract": "The implementer uses native pending_decision, blockers and notification commands as gameplay authority. Closing or acknowledging a mandatory-choice view does not satisfy its native requirement. The CL5/CL6 v2 checkpoint retains native mandatory state at a healthy human checkpoint; it does not persist client popup stack, focus, selection or camera. On reload use fresh native readback and rebroadcast policy to reconstruct required UI. Do not serialize stale context handles or claim this is the original exe queue persistence format."
+        },
+        {
+          "id": "C5-POPUPQ-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-POPUP",
+            "Q-POPUP; G10"
+          ],
+          "assets": [],
+          "contract": "Native request queue persistence, reentrant hide/queue mutations, cross-context timing and unspecified extended request text/Choice fields. Proposal: Later, after Steam is non-elevated and a separately authorized original-reference run is available, use existing UI actions to open two distinct ordinary popups, repeat one Type, open a mandatory pantheon/research choice and nested confirmation, then Escape/Return, save a disposable copy and reload. Record source hashes, native request fields, queue identity, show/hide/Shown/Processed call depth and frame boundaries via an approved trace; video alone only establishes visible order. Compare three runs; do not turn unspecified native storage into deterministic values. Accept only the bounded observed routes; no owner-save writes or binary patching."
+        }
+      ]
+    },
+    {
+      "id": "C5-ENDTURN",
+      "stem": "c5c-endturn",
+      "title": "Blocker arbitration, end-turn controls and callback boundaries",
+      "area": "UI-C5C-ENDTURN",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-ENDTURN-01",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:2192-2365; VP.Notifications:472-674"
+          ],
+          "assets": [
+            "vp/CvGame.cpp",
+            "vp/CvNotifications.cpp"
+          ],
+          "contract": "The game core, not an exe enum-priority table, chooses the blocker. First select the first eligible undismissed notification in notification-ring traversal order. If none, a promotable unit blocks when human promotion handling is enabled and promotion saving is off. Otherwise human-handled ready units block: the first ready unit that cannot hold yields STACKED_UNITS, else UNITS. Numeric EndTurnBlockingTypes values do not define priority. Eligibility and type mapping are recorded in blocker_notification_rules."
+        },
+        {
+          "id": "C5-ENDTURN-02",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Notifications:472-674"
+          ],
+          "assets": [
+            "vp/CvNotifications.cpp"
+          ],
+          "contract": "Notification eligibility precedes first-match selection: dismissed entries are skipped; research/free research require human technology handling; policy/free policy/ideology require human policy handling; religion choices require human religion handling. City ranged attack is a blocker only under automatic end turn. CITY_TILE requires the city-expansion feature. Later eligible entries can win when an earlier one is ineligible. Never discard unrecognized notification types or fabricate a source panel for them."
+        },
+        {
+          "id": "C5-ENDTURN-03",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Player:34370-34389"
+          ],
+          "assets": [
+            "vp/CvPlayer.cpp"
+          ],
+          "contract": "Changing either blocker Type or its notification ID stores both. For the active player, call SetEndTurnBlockingChanged(oldType,newType), then UpdateEndTurn. The event arguments are two Types. A notification-ID-only change still emits an oldType==newType pair. No change to either field emits neither callback; a nonactive player stores state without these active-player UI calls."
+        },
+        {
+          "id": "C5-ENDTURN-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-ENDTURN/CanEndTurnDirty"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "Native CanEndTurn reads an independently stored boolean. SetCanEndTurn posts SerialEventEndTurnDirty only on a boolean transition; UpdateEndTurn posts it unconditionally. Do not derive this native boolean solely from blocker==NONE or coalesce all explicit dirty calls on the strength of this setter."
+        },
+        {
+          "id": "C5-ENDTURN-05",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.Action:536-575; VP.LuaPlayer:10219-10225"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+            "vp/Lua/CvLuaPlayer.cpp"
+          ],
+          "contract": "ActionInfoPanel left click returns without action unless it is the active player turn and Game.IsProcessingMessages is false. On this SP path, in VP it first calls EndTurnsForReadyUnits(true), and with Shift additionally EndTurnsForReadyUnits(false); it then rereads the blocker. UNITS/STACKED_UNITS/UNIT_NEEDS_ORDERS select the first ready unit, UNIT_PROMOTION selects the first promotable unit in Player:Units order. Known choice blockers activate their actual notification lookup ID; NONE or the source fallback reaches Game.DoControl(CONTROL_ENDTURN). Keep the reread after the preliminary unit operations."
+        },
+        {
+          "id": "C5-ENDTURN-06",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Player:10950-10999; VP.LuaPlayer:10219-10225"
+          ],
+          "assets": [
+            "vp/CvPlayer.cpp",
+            "vp/Lua/CvLuaPlayer.cpp"
+          ],
+          "contract": "EndTurnsForReadyUnits passes the first native flag true and the Lua argument as linkedOnly. The linked-only branch processes ready linked nonleaders: fortify when legal, otherwise sleep. The all-ready branch sends skip for eligible ready units that are not delayed-death and have not processed their turn. This is not a universal fortify or indiscriminate skip operation."
+        },
+        {
+          "id": "C5-ENDTURN-07",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.Action:298-319,457-528,578-605"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+          ],
+          "contract": "The action panel displays waiting when there is no active player or a multiplayer turn-complete send is pending. With blocker NONE it displays Next Turn unless waiting for remote players, where it displays waiting and disables the button. Known blockers select their source effect; unknown blocker mappings use the source Next Turn fallback. Waiting text uses Please Wait when no human wait is named, otherwise Waiting For Players; SP waiting does not unconditionally set disabled=true. Right click is separate: policy may remove its notification, city ranged attack looks at its target. Do not insert CITY_TILE into the source notification-action map: it is absent there."
+        },
+        {
+          "id": "C5-ENDTURN-08",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:3543-3549,3738-3772"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "CanDoControl for END/ALT_ENDTURN requires native canEndTurn and no focused UI. The actual end-turn control independently requires canEndTurn, all AI civilizations processed and all unit AI processed. With the optional RED TurnComplete hook enabled, call the hook synchronously before sending TurnComplete, then set interface mode to SELECTION. Eligibility is rechecked; displayed text is not authority to advance."
+        },
+        {
+          "id": "C5-ENDTURN-09",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Player:34048-34060,34104-34137"
+          ],
+          "assets": [
+            "vp/CvPlayer.cpp"
+          ],
+          "contract": "On the examined human activation path, native turn work and warnings precede rebuilding the unit cycle; selection/camera dirties precede publication of ActivePlayerTurnStart. The deactivation path clears the blocker, performs unit/notification and diplomacy end-turn work, then publishes ActivePlayerTurnEnd before the following synchronous optional completion hook/status work. These are core call-site orders, not a proven total order of delivered Lua callbacks across channels."
+        },
+        {
+          "id": "C5-ENDTURN-10",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-ENDTURN/EventChannels"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "The examined native ActivePlayerTurnStart and ActivePlayerTurnEnd methods allocate/post serial events rather than invoking Lua inline. Native InterfaceModeChanged and EndTurnTimerUpdate use a different update-event buffer. Preserve the distinction between enqueue order, synchronous hooks and eventual Lua callback execution; this evidence does not establish a total order or coalescing policy across the buffers."
+        },
+        {
+          "id": "C5-ENDTURN-11",
+          "provenance": "CORPUS",
+          "evidence": [
+            "Base.Progress:25-44,98-129"
+          ],
+          "assets": [
+            "game/Assets/UI/InGame/TurnProcessing.lua"
+          ],
+          "contract": "In the base TurnProcessing candidate, SP AI-processing-start shows a hidden context and hides its animation before validating the AI player/active turn; a valid display then resets the animation only if it is hidden. Known-major/minor privacy/grouping determines labels. ActivePlayerTurnStart reverses and plays only while the context is visible. The animation callback hides the context only when animation is stopped with alpha zero. Animation completion does not determine the native human-turn checkpoint."
+        },
+        {
+          "id": "C5-ENDTURN-12",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:2230-2243,2308"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "On the SP active-turn path with no blocker, no busy unit/city and no ready unit, setCanEndTurn(true) is reached when wait-end-turn is enabled, no unit has moved, or the game is hotseat/PBEM. If that condition is false, this branch does not write a new boolean. It does not set false merely because a blocker exists. Store the final native blocker separately; do not reduce the entire state machine to canEndTurn=(blocker==NONE)."
+        },
+        {
+          "id": "C5-ENDTURN-13",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:2311-2357"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "Automatic end turn additionally requires its SP/MP option, move-slice grace satisfied, blocker NONE, no selected head unit, no remote wait, game semaphore<1, canEndTurn, all civilization/unit AI processed and no previously sent turn-complete. Only then run the optional synchronous hook, send completion and restart the end-turn tick. This is a different branch from an explicit control; do not infer timer expiry or send completion from Please Wait text."
+        },
+        {
+          "id": "C5-ENDTURN-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-DISPATCH",
+            "G07/G12; Q-HUMAN-WAIT; Q-NATIVE-REF"
+          ],
+          "assets": [],
+          "contract": "Global serial/update flush order, coalescing, callback nesting and exact original human-turn display phase. Proposal: Later approved M3 plus M4 reference: align native callback enqueue, synchronous GameEvents entry/return, Lua dispatch, update/frame and human idle/pending boundaries for unit orders, mandatory choices and two diplomacy requests. Repeat three times. Record partial orders rather than timestamps alone. Reject a bridge that queues TestAll/TestAny return-bearing callbacks or resumes the engine from a recursive/cross-thread Update. Existing CL5 fiber ownership remains authoritative; Astra is currently blocked by elevated Steam."
+        }
+      ]
+    },
+    {
+      "id": "C5-MODE",
+      "stem": "c5c-mode",
+      "title": "Interface modes and M3 input eligibility",
+      "area": "UI-C5C-MODE",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-MODE-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-MODE/Transition"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/CvEnums.h"
+          ],
+          "contract": "SetInterfaceMode with a different mode stores it, publishes InterfaceModeChanged(old,new), dirties selection-related UI and resets the interface-mode value to -1. Setting the current non-SELECTION mode toggles to SELECTION; setting SELECTION while already in SELECTION does nothing and preserves the value. Mode values and enum meanings come from InterfaceModeTypes, not action IDs."
+        },
+        {
+          "id": "C5-MODE-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-MODE/CanDoMode"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/CvDllInterfaces.h"
+          ],
+          "contract": "CanDoInterfaceMode(-1) returns false. For valid native interface-mode info, a mode without a mission passes this native mission gate; a mission-bearing mode delegates to the actual head selected unit CanDoInterfaceMode(mode,testVisible) and propagates its result. This is not permission to fabricate a selected unit or accept missing/invalid info. Null/stale selection and invalid enum behavior remain UNKNOWN. Preserve the existing Lua colon-call argument convention."
+        },
+        {
+          "id": "C5-MODE-03",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:3178-3252"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "CanHandleAction resolves the action first. A legal control action can return true before the city-selection guard. Other actions reject city selection and require an active-player-owned head unit with an active or simultaneous turn. Target selection uses an explicit plot, otherwise the last mission plot under Shift, otherwise current plot; null/invisible target falls back to the current plot. Evaluate native mission, command and interface-mode predicates from the resolved action, without replacing them with a fixed M3 allowlist."
+        },
+        {
+          "id": "C5-MODE-04",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:3257-3440"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "HandleAction rechecks CanHandleAction. Button-action dispatch reads native Alt for confirmations/commands, but its ordinary mission-send uses Alt=false and Shift=false, although eligibility may have inspected a Shift target. A found/build confirmation path posts the corresponding request with Data1=action, Data2=build and Option1=Alt before the original gameplay mutation. Ordinary mission dispatch uses the resolved GameInfo action and then returns to SELECTION. Move, fortify, sleep and build legality remains native; do not hardcode action indices or hotkeys."
+        },
+        {
+          "id": "C5-MODE-05",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.World:364-382; VP.World:459-471"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+            "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+          ],
+          "contract": "In both inspected WorldView candidates, mission-mode left-button release checks the target plot and CanDoInterfaceMode, resolves its mission from GameInfo.InterfaceModes and sends PushMission with UIManager:GetShift. It then sets SELECTION even when the target/gate failed and consumes the input. Candidate agreement does not establish the live include/VFS winner. The world-click path has different modifier forwarding from HandleAction button dispatch."
+        },
+        {
+          "id": "C5-MODE-06",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-MODE/Modifiers"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "UIManager GetControl/GetAlt/GetShift read their manager-held modifier bits (Control=1, Alt=2, Shift=4). Their wrappers expect the manager self argument. UI.CtrlKeyDown/AltKeyDown/ShiftKeyDown use the engine input interface instead. Static evidence does not prove equality or update timing of those two providers. Keep the provider requested by each caller and leave key-down/up, focus-loss and OS repeat ordering to qualification."
+        },
+        {
+          "id": "C5-MODE-07",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Tech:202-219"
+          ],
+          "assets": [
+            "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+          ],
+          "contract": "For ordinary research in the EUI TechTree candidate, send Network.SendResearch(tech,freeCount,-1,UIManager:GetShift). Auto-close requires autoClose, no Shift and popup Type CHOOSETECH. Stolen-technology handling has its separate source-player path and must not be flattened to the ordinary tuple. The core validates legal technology/free-choice state."
+        },
+        {
+          "id": "C5-MODE-08",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.City:1088-1094,1111-1132"
+          ],
+          "assets": [
+            "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+          ],
+          "contract": "The ordinary EUI city production push forwards alt, shift and !control after the order tuple, then dirties city banner and production UI. Current UI.AltKeyDown/ShiftKeyDown/CtrlKeyDown values are the defaults for the ordinary path. Shift+Alt and Shift+Control bulk-production branches are separate source behavior; the ordinary tuple must not silently stand in for them. Preserve native city/order validation and production-choice state."
+        },
+        {
+          "id": "C5-MODE-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-INPUT",
+            "G02; Q-SOURCE"
+          ],
+          "assets": [],
+          "contract": "OS input/modifier update timing across UI versus UIManager, focus loss, stale selection and malformed native mode inputs; live source winner. Proposal: Later authorized input trace: press/release Shift, Alt and Control separately and in combinations before world move, fortify, sleep, build, city production and research; include focus loss and nested confirmation. Capture both provider modifier reads, selection/mode/value before native eligibility and command tuples after dispatch. Establish actual loaded WorldView/TechTree/CityView hashes through the source registry; current candidates and modinfo identities do not settle VFS order. Malformed native input stays outside positive conformance until a safe bounded test is authorized."
+        }
+      ]
+    },
+    {
+      "id": "C7-TURNCLOCK",
+      "stem": "c5c-turnclock",
+      "title": "Native gameplay clock and popup semaphore",
+      "area": "UI-C5C-TIMER",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C7-TURNCLOCK-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-TIMER/SemaphoreBridge; C7-TIMER-01/02"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/CvDllInterfaces.h"
+          ],
+          "contract": "incTurnTimerSemaphore invokes the game increment and increments a separate UI popup count. decTurnTimerSemaphore invokes the game decrement and floors the UI count at zero. interruptTurnTimer invokes only the game increment; it does not increment the examined UI popup count, end a turn or act as decrement. These Lua wrappers return zero values. This reaffirms and connects the existing C7-TIMER bindings, rather than replacing them."
+        },
+        {
+          "id": "C7-TURNCLOCK-02",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:11769-11789,2329-2365"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "The game semaphore increments independently. Decrement reduces it; at zero or below clamp to zero and start the end-turn semaphore tick. Reset also sets zero and starts that tick. This semaphore participates in the game-loop automatic-end-turn branch. It is distinct from the two clocks used by hasTurnTimerExpired; do not infer that opening a popup freezes the displayed elapsed-time fraction."
+        },
+        {
+          "id": "C7-TURNCLOCK-03",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:2056-2075,2149-2174"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "Timer expiry evaluation requires the enabled option, an unpaused game and GAMESTATE_ON. Otherwise expiry is false and this call does not issue a new progress update. For the local player, the first elapsed game turn holds displayed length/fraction at zero. On later turns, unfinished civilization AI or unit AI resets the clocks/pause delta and holds length/fraction at zero. The optional first-turn RED hook remains a synchronous core hook."
+        },
+        {
+          "id": "C7-TURNCLOCK-04",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:2084-2107,2142-2145"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "For the bounded positive-duration, one-human path, sequential time is current-turn clock plus pause delta; simultaneous time uses game-turn-start clock plus pause delta. Expiry requires active turn, elapsed strictly greater than maximum and either no unit-move slice or current slice strictly greater than move slice+10. Local progress uses elapsed/maximum passed as float32 without clamping (C7-TIMER-03 transport). Multiplayer sequential-wait rescaling is outside this M3/M4 contract."
+        },
+        {
+          "id": "C7-TURNCLOCK-05",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:5021-5063"
+          ],
+          "assets": [
+            "vp/CvGame.cpp"
+          ],
+          "contract": "With nonzero manual turn time, pitboss interprets it as hours and multiplies by 3600; otherwise the manual value is seconds. Without a manual override, maximum duration is timer base + city coefficient times maximum living-player city count + unit coefficient times maximum living-player unit count. These maxima are independent and can belong to different players. Use actual loaded timer data; no fixed 60-second default is implied."
+        },
+        {
+          "id": "C7-TURNCLOCK-06",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.TimerPanel:242-244,271-310,361-395; C7-TIMER-04/05"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+          ],
+          "contract": "The timer panel follows GAMEOPTION_END_TURN_TIMER_ENABLED. Display seconds as max(0,ceil(length-length*fraction)); select days/hours/minutes/seconds with integer-truncated higher units and the source localized labels. Pass the original fraction to the meter. Human start clears turnEnded; turnEnded selects the waiting meter and tooltip. The interrupt button invokes the distinct interrupt binding. Clock display is separate from CL5 human-wait suspension and its processing deadline."
+        },
+        {
+          "id": "C7-TURNCLOCK-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-TIMER-REF",
+            "Q-TIMER"
+          ],
+          "assets": [],
+          "contract": "Original enabled-timer visual timing and unusual zero/negative timer configurations are not qualified; owner reference has timer disabled. Proposal: Later authorized disposable timer-enabled scenario with positive loaded duration: record native current/game clocks, pause delta, semaphore/UI popup count and displayed fraction across first turn, AI work, two nested popup contexts and interrupt. Compare no-move and ten-slice boundaries. Keep core processing deadline and human pause separate. No current enabled-runtime or wall-clock parity claim; zero/negative/overflow duration is excluded."
+        }
+      ]
+    },
+    {
+      "id": "C7-AUTOSAVE",
+      "stem": "c5c-autosave",
+      "title": "Original cadence, naming and rotation versus private M4 policy",
+      "area": "UI-C5C-SAVELOAD",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C7-AUTOSAVE-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/AutoCadence"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "In the single-player noninitial native AutoSave path, do nothing when autosave is disabled, TurnsBetweenAutosave is zero, or PBEM is active. Otherwise save only when the absolute game-turn value modulo TurnsBetweenAutosave is zero. Initial autosave takes its own branch before these normal gates. This rule is bounded to nonnegative game turns and positive, nonoverflowing configured intervals; network multiplayer has a different guard path."
+        },
+        {
+          "id": "C7-AUTOSAVE-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/AutoName"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp/CvDllGame.cpp",
+            "vp/CvGameTextMgr.cpp"
+          ],
+          "contract": "Initial filenames use AutoSave_Initial_, normal post-turn filenames AutoSave_Post_, and normal pre-turn filenames AutoSave_. Append the DLL save-formatted time string for the selected game turn, then .Civ5Save. Native autosave naming adds no leader prefix. The time string comes from the game calendar/start-year/speed and localized date formatter, not the host date; supplied date strings in vectors isolate the native concatenation."
+        },
+        {
+          "id": "C7-AUTOSAVE-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/AutoRetention"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "On an eligible noninitial autosave, compute oldTurn=currentTurn-interval*NumAutosavesKept. Only when oldTurn>0, attempt deletion of the filename built for oldTurn with the same Pre/Post prefix, before writing the current save. This is a turn-indexed deletion, not enumerate/sort/delete-oldest-by-mtime. Missing old files, gaps or changed settings do not trigger additional eviction and do not imply an exact global retained count. Arithmetic-overflow and negative-setting behavior is unqualified."
+        },
+        {
+          "id": "C7-AUTOSAVE-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/InitialRotation"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "Initial rotation enumerates/deletes prior auto/prev entries matching 0ldAutoSave*.Civ5Save; the prefix starts with digit zero. Copy current auto entries matching AutoSave*.Civ5Save to auto/prev under 0ld+basename with overwrite allowed, then re-enumerate/delete current matches, then write the new Initial save. Copy/delete outcomes are not used as an atomic success gate in the examined loop. This describes original behavior; it is not permission to weaken private client publication safety or touch owner saves."
+        },
+        {
+          "id": "C7-AUTOSAVE-05",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Game:1037,1664,8673-8676; VP.Player:33713-33718"
+          ],
+          "assets": [
+            "vp/CvGame.cpp",
+            "vp/CvPlayer.cpp"
+          ],
+          "contract": "The source requests Initial autosave during game initialization paths. In nonnetwork SP, deactivating the first alive player requests AutoSave(false,true) before the later turn-state checks; that Post label is not a healthy-human-return checkpoint. The examined AutoSave(false,false) game-postprocessing call is network-multiplayer-only. Do not infer a normal SP Pre request every round from the presence of its filename branch."
+        },
+        {
+          "id": "C7-AUTOSAVE-06",
+          "provenance": "DATA",
+          "evidence": [
+            "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20; C7-SAVE-10; m4-ten-turns-contract.md"
+          ],
+          "assets": [
+            "profile/UserSettings.ini",
+            "repo/client/spec/m4-command-map.json"
+          ],
+          "contract": "The recorded owner settings remain interval 2 and retention 20. Existing M4-P1 remains the explicit private checkpoint policy: count completed rounds from H130 and publish at healthy human returns after rounds 2/4/6/8/10, retaining at most 20 private autos only after successful publication. Native absolute-turn/Post evidence does not silently replace this approved client policy. Record native request flags and actual private publication phase separately."
+        },
+        {
+          "id": "C7-AUTOSAVE-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-AUTO-IO",
+            "Q-AUTO"
+          ],
+          "assets": [],
+          "contract": "Actual filesystem outcomes, enumeration/partial-copy failures and native loaded-setting edge cases beyond the bounded SP arithmetic. Proposal: Later authorized private-profile filesystem observation: start with known auto/prev inventory, use intervals 0/2/3 and retention 1/20, a turn-zero deletion boundary, a missing old target and settings changed mid-run. Preserve before/after hashes and record request phase versus actual write phase. Separately inject private filesystem failure only in an audited disposable harness; never use owner saves. Compare native absolute-turn retention separately from M4-P1 rounds."
+        }
+      ]
+    },
+    {
+      "id": "C7-SAVEWRAP",
+      "stem": "c5c-savewrap",
+      "title": "SaveMenu native wrappers and observable result boundary",
+      "area": "UI-C5C-SAVELOAD",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C7-SAVEWRAP-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/SaveBinding; C7-SAVE-03/11"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "UI.SaveGame requires a string. An empty string performs no save. A nonempty name receives an unconditional .Civ5Save suffix and is passed through the original provider directory/save route; the wrapper returns zero Lua values. A name already ending in .Civ5Save gets that suffix again. This is original behavior, not a filesystem trust-boundary policy for the private client."
+        },
+        {
+          "id": "C7-SAVEWRAP-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/SaveResult; C7-SAVE-03"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "The examined nonnetwork save writer writes only after its file-open succeeds, then closes the writer. The outer native route returns the same success-shaped value regardless of that inner open branch, and the Lua SaveGame/QuickSave wrappers expose no result values. Consequently zero Lua values or the menu closing is not evidence of persistence. The actual user-visible native error surface, disk-full partial-write behavior are UNKNOWN."
+        },
+        {
+          "id": "C7-SAVEWRAP-03",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CP.Save:22-73,481-516"
+          ],
+          "assets": [
+            "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+          ],
+          "contract": "For a new local SP save, the source calls UI.SaveGame(NameBox text), then clears the name, rebuilds its list and goes back without testing a native success result. Case-insensitive Locale.ToUpper collision detection opens overwrite confirmation and returns before writing. Existing source ValidateText rejects empty/all-ASCII-space text, forbidden punctuation and control bytes; it does not establish private path safety. Preserve C7-SAVE-01/02 validation and confirmation, and keep actual private save failure visible under C7-SAVE-06."
+        },
+        {
+          "id": "C7-SAVEWRAP-04",
+          "provenance": "DATA",
+          "evidence": [
+            "C7-SAVE-04/05/06; EngineContract:CL5 checkpoint boundary"
+          ],
+          "assets": [
+            "repo/host/core/README.md"
+          ],
+          "contract": "Original wrapper behavior does not authorize original-format writing or owner-save mutation. Keep the private v2 save contract: healthy human checkpoint, new sibling target, explicit overwrite choice, verified publication and visible failure preserving the old checkpoint. pending_decision/executing AI is not a save boundary; ordinary mandatory-choice human state may be. A successful original-style Lua call must not suppress a failed host result."
+        },
+        {
+          "id": "C7-SAVEWRAP-05",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/QuickSave; VP.Interfaces:709; game/Assets/Gameplay/XML/GlobalDefines.xml:245-247; game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml:266-268"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/CvDllInterfaces.h",
+            "game/Assets/Gameplay/XML/GlobalDefines.xml",
+            "game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml"
+          ],
+          "contract": "The native QuickSave route returns early under its DisableQuickSave guard or network multiplayer. On the admitted SP route, read the QUICKSAVE string define and append .Civ5Save in the normal/modded quick directory class, then enter save mode 2. The inspected base and Expansion2 define candidates supply QuickSave; use the actual loaded define, not an assumed localized leader/date name. The Lua wrapper still returns zero values, and its post-save TXT_KEY_QUICKSAVING message path does not prove successful file persistence. Missing/oversized define and hotkey routing are unqualified."
+        },
+        {
+          "id": "C7-SAVEWRAP-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-SAVE-ERROR",
+            "Q-SAVE-UI"
+          ],
+          "assets": [],
+          "contract": "Actual native visible save error, disk-full/partial-write recovery, save-list ordering, loaded missing/oversized QUICKSAVE define and hotkey routing. Proposal: Later approved private-file scenario: new name, case-collision confirmation, cancel, inaccessible destination and controlled writer failure. Record menu/cursor/error text, zero-result Lua boundary, final file hashes and previous checkpoint survival. Measure hotkey-to-QuickSave separately from the wrapper. Do not treat the native return shape or a Quick Saving message as successful persistence."
+        }
+      ]
+    },
+    {
+      "id": "C7-LOADFLOW",
+      "stem": "c5c-loadflow",
+      "title": "Load intent, bootstrap boundaries and reconstruction",
+      "area": "UI-C5C-SAVELOAD",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C7-LOADFLOW-01",
+          "provenance": "CORPUS",
+          "evidence": [
+            "Base.Load:30-44"
+          ],
+          "assets": [
+            "game/Assets/UI/FrontEnd/LoadMenu.lua"
+          ],
+          "contract": "The SP local LoadMenu start handler first sets busy cursor 1. With a selected local path it calls Events.PlayerChoseToLoadGame(path), disables Start, then dequeues the menu. Without a selected path it sends no load event and does not disable/dequeue, although the cursor call already happened. Cloud loading adds a true argument and is outside the M4 local-file path. These steps record intent, not load success."
+        },
+        {
+          "id": "C7-LOADFLOW-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/LoadIntent"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "PlayerChoseToLoadGame ordinary Call queues an update event; CallImmediate invokes its event dispatcher synchronously. The registered native consumer, when a game is present, calls the existing-game stop path before cleanup and dispatch to native loading. UI.LoadSaveFile is a separate string-path wrapper returning zero values and directly entering the loader; do not equate it with the LoadMenu intent route or assume identical teardown. Full context destruction/creation and failure-event order remain UNKNOWN."
+        },
+        {
+          "id": "C7-LOADFLOW-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/LoadEntry"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe",
+            "vp-util/CvDllInterfaces.h"
+          ],
+          "contract": "The examined native loader entry resets PreGame players then slots before its later network/state checks and load-data acquisition. The inspected continuation requires nonempty acquired load data. This is a partial entry ordering only: it does not settle all context teardown, data restore, UI addin creation, SequenceGameInitComplete production or rollback after failure. Implementers retain existing generation/lifetime contracts and the unresolved bootstrap proposal."
+        },
+        {
+          "id": "C7-LOADFLOW-04",
+          "provenance": "CORPUS",
+          "evidence": [
+            "game/Assets/UI/FrontEnd/LoadScreen.lua:97-123,132-168"
+          ],
+          "assets": [
+            "game/Assets/UI/FrontEnd/LoadScreen.lua"
+          ],
+          "contract": "On SequenceGameInitComplete, the base SP LoadScreen candidate marks load complete, pauses the active player, sets Continue for a loaded game (Begin for a new one), shows its activation button and restores cursor 0. Escape/Return activates only after loadComplete; all input is consumed. Activation calls LoadScreenClose, unpauses SP and clears dont-show-popups in source order. This establishes handler order, not the native producer order of SequenceGameInitComplete or cross-context delivery."
+        },
+        {
+          "id": "C7-LOADFLOW-05",
+          "provenance": "DATA",
+          "evidence": [
+            "EngineContract:CL5 v2 readback; CL6 event and city-screen transitions; C7-RELOAD"
+          ],
+          "assets": [
+            "repo/host/core/README.md"
+          ],
+          "contract": "At private reload, destroy generation-owned client contexts and callback bindings according to the existing lifetime contract, create fresh bindings, then use the restored core readback/notification stream to reconstruct mandatory choices. Do not reuse old popup pointers or replay old answered choices. CL5 native notification rebroadcast flags intentionally reset on load; client popup order, selection, keyboard focus and camera were not added to v2 by CL5/CL6. A complete original-exe lifecycle equivalence claim remains blocked."
+        },
+        {
+          "id": "C7-LOADFLOW-06",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5C-SAVELOAD/ContextTeardown; UI-C5C-POPUP/ContextPriority"
+          ],
+          "assets": [
+            "target/CivilizationV_DX11.exe"
+          ],
+          "contract": "The existing-game stop path used by local load calls native UIManager cleanup before cleaning its game-view context. That manager cleanup hides the current popup if present, clears the head and empties the same context queue used by QueuePopup; it does not promote the next head. It does not itself emit a Processed event per removed entry; the hide handler can emit its own event. This establishes context-queue teardown, not serialization or restoration of the separate native request-Type/deferred queues. Vectors exclude reentrant queue mutation by hide handlers."
+        },
+        {
+          "id": "C7-LOADFLOW-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5C-LOAD-BOOT",
+            "Q-LOAD; G12"
+          ],
+          "assets": [],
+          "contract": "Complete original context teardown/re-creation, load failure rollback, addin init and event delivery around SequenceGameInitComplete and first active turn. Proposal: Later approved load of a disposable existing checkpoint from both front end and a running game: retain context-generation creation/destruction, listener registration, UIManager cleanup, producer/dispatch order for SequenceGameInitComplete, LoadScreenClose, active-player changes, notification rebroadcast and popup reopening. Include invalid/truncated private copy. Compare three same/fresh-process runs. Current stop/entry call order does not settle asynchronous context construction or rollback; preserve named failure instead of a successful empty HUD."
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "Q-C5C-POPUP",
+      "family": "C5-POPUPQ",
+      "provenance": "UNKNOWN",
+      "inherited": "Q-POPUP; G10",
+      "question": "Native request queue persistence, reentrant hide/queue mutations, cross-context timing and unspecified extended request text/Choice fields.",
+      "proposal": "Later, after Steam is non-elevated and a separately authorized original-reference run is available, use existing UI actions to open two distinct ordinary popups, repeat one Type, open a mandatory pantheon/research choice and nested confirmation, then Escape/Return, save a disposable copy and reload. Record source hashes, native request fields, queue identity, show/hide/Shown/Processed call depth and frame boundaries via an approved trace; video alone only establishes visible order. Compare three runs; do not turn unspecified native storage into deterministic values. Accept only the bounded observed routes; no owner-save writes or binary patching.",
+      "status": "NOT RUN; proposal only"
+    },
+    {
+      "id": "Q-C5C-DISPATCH",
+      "family": "C5-ENDTURN",
+      "provenance": "UNKNOWN",
+      "inherited": "G07/G12; Q-HUMAN-WAIT; Q-NATIVE-REF",
+      "question": "Global serial/update flush order, coalescing, callback nesting and exact original human-turn display phase.",
+      "proposal": "Later approved M3 plus M4 reference: align native callback enqueue, synchronous GameEvents entry/return, Lua dispatch, update/frame and human idle/pending boundaries for unit orders, mandatory choices and two diplomacy requests. Repeat three times. Record partial orders rather than timestamps alone. Reject a bridge that queues TestAll/TestAny return-bearing callbacks or resumes the engine from a recursive/cross-thread Update. Existing CL5 fiber ownership remains authoritative; Astra is currently blocked by elevated Steam.",
+      "status": "NOT RUN; proposal only"
+    },
+    {
+      "id": "Q-C5C-INPUT",
+      "family": "C5-MODE",
+      "provenance": "UNKNOWN",
+      "inherited": "G02; Q-SOURCE",
+      "question": "OS input/modifier update timing across UI versus UIManager, focus loss, stale selection and malformed native mode inputs; live source winner.",
+      "proposal": "Later authorized input trace: press/release Shift, Alt and Control separately and in combinations before world move, fortify, sleep, build, city production and research; include focus loss and nested confirmation. Capture both provider modifier reads, selection/mode/value before native eligibility and command tuples after dispatch. Establish actual loaded WorldView/TechTree/CityView hashes through the source registry; current candidates and modinfo identities do not settle VFS order. Malformed native input stays outside positive conformance until a safe bounded test is authorized.",
+      "status": "NOT RUN; proposal only"
+    },
+    {
+      "id": "Q-C5C-TIMER-REF",
+      "family": "C7-TURNCLOCK",
+      "provenance": "UNKNOWN",
+      "inherited": "Q-TIMER",
+      "question": "Original enabled-timer visual timing and unusual zero/negative timer configurations are not qualified; owner reference has timer disabled.",
+      "proposal": "Later authorized disposable timer-enabled scenario with positive loaded duration: record native current/game clocks, pause delta, semaphore/UI popup count and displayed fraction across first turn, AI work, two nested popup contexts and interrupt. Compare no-move and ten-slice boundaries. Keep core processing deadline and human pause separate. No current enabled-runtime or wall-clock parity claim; zero/negative/overflow duration is excluded.",
+      "status": "NOT RUN; proposal only"
+    },
+    {
+      "id": "Q-C5C-AUTO-IO",
+      "family": "C7-AUTOSAVE",
+      "provenance": "UNKNOWN",
+      "inherited": "Q-AUTO",
+      "question": "Actual filesystem outcomes, enumeration/partial-copy failures and native loaded-setting edge cases beyond the bounded SP arithmetic.",
+      "proposal": "Later authorized private-profile filesystem observation: start with known auto/prev inventory, use intervals 0/2/3 and retention 1/20, a turn-zero deletion boundary, a missing old target and settings changed mid-run. Preserve before/after hashes and record request phase versus actual write phase. Separately inject private filesystem failure only in an audited disposable harness; never use owner saves. Compare native absolute-turn retention separately from M4-P1 rounds.",
+      "status": "NOT RUN; proposal only"
+    },
+    {
+      "id": "Q-C5C-SAVE-ERROR",
+      "family": "C7-SAVEWRAP",
+      "provenance": "UNKNOWN",
+      "inherited": "Q-SAVE-UI",
+      "question": "Actual native visible save error, disk-full/partial-write recovery, save-list ordering, loaded missing/oversized QUICKSAVE define and hotkey routing.",
+      "proposal": "Later approved private-file scenario: new name, case-collision confirmation, cancel, inaccessible destination and controlled writer failure. Record menu/cursor/error text, zero-result Lua boundary, final file hashes and previous checkpoint survival. Measure hotkey-to-QuickSave separately from the wrapper. Do not treat the native return shape or a Quick Saving message as successful persistence.",
+      "status": "NOT RUN; proposal only"
+    },
+    {
+      "id": "Q-C5C-LOAD-BOOT",
+      "family": "C7-LOADFLOW",
+      "provenance": "UNKNOWN",
+      "inherited": "Q-LOAD; G12",
+      "question": "Complete original context teardown/re-creation, load failure rollback, addin init and event delivery around SequenceGameInitComplete and first active turn.",
+      "proposal": "Later approved load of a disposable existing checkpoint from both front end and a running game: retain context-generation creation/destruction, listener registration, UIManager cleanup, producer/dispatch order for SequenceGameInitComplete, LoadScreenClose, active-player changes, notification rebroadcast and popup reopening. Include invalid/truncated private copy. Compare three same/fresh-process runs. Current stop/entry call order does not settle asynchronous context construction or rollback; preserve named failure instead of a successful empty HUD.",
+      "status": "NOT RUN; proposal only"
+    }
+  ],
+  "validation": {
+    "suite": "c5c",
+    "meaning": "schema, source references, rule coverage and validator self-tests only",
+    "original_totals": {
+      "default": 1765,
+      "3d": 303,
+      "sv": 1068,
+      "m4": 191
+    },
+    "implementation_or_runtime_result": "NOT RUN"
+  },
+  "evidence_retention": {
+    "rea_records": 124,
+    "rea_unknown_records": 0,
+    "note": "No REA unknown objects were authored; the seven analyst UNKNOWN groups above remain explicit. Full bundle exported and session closed; sanitized area IDs/hashes only here.",
+    "bundle_sha256": "4ca6316fc8f8f5a4f38c12ecc6fadf873f77c753a9226007666bd929c5164072"
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "family": "C7-LOADFLOW",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C7-LOADFLOW.selected-local",
+      "rules": [
+        "C7-LOADFLOW-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load:30-44"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "single_player": true,
+          "cloud": false,
+          "path": "private-selected-save"
+        }
+      },
+      "expected": {
+        "calls": [
+          "cursor 1",
+          "PlayerChoseToLoadGame path",
+          "disable Start",
+          "DequeuePopup"
+        ],
+        "completion_proven": false
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.missing-local",
+      "rules": [
+        "C7-LOADFLOW-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load:30-44"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "single_player": true,
+          "cloud": false,
+          "path": null
+        }
+      },
+      "expected": {
+        "calls": [
+          "cursor 1"
+        ],
+        "load_event": false,
+        "disable_start": false,
+        "dequeue": false
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.cloud-distinct",
+      "rules": [
+        "C7-LOADFLOW-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Load:30-44"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "single_player": true,
+          "cloud": true,
+          "path": "cloud-name"
+        }
+      },
+      "expected": {
+        "event_args": [
+          "cloud-name",
+          true
+        ],
+        "m4_local_path": false
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.menu-intent",
+      "rules": [
+        "C7-LOADFLOW-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/LoadIntent"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "PlayerChoseToLoadGame.Call",
+          "existing_game": true
+        }
+      },
+      "expected": {
+        "delivery": "update queued",
+        "consumer_order": [
+          "stop existing game",
+          "cleanup",
+          "native load"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.immediate-intent",
+      "rules": [
+        "C7-LOADFLOW-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/LoadIntent"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "PlayerChoseToLoadGame.CallImmediate",
+          "existing_game": false
+        }
+      },
+      "expected": {
+        "delivery": "synchronous dispatcher",
+        "existing_game_stop": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.direct-wrapper",
+      "rules": [
+        "C7-LOADFLOW-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/LoadIntent"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "UI.LoadSaveFile",
+          "path": "selected-save"
+        }
+      },
+      "expected": {
+        "lua_results": 0,
+        "route": "direct native loader",
+        "menu_teardown_equivalence": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.loader-entry",
+      "rules": [
+        "C7-LOADFLOW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/LoadEntry"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "native loader"
+        }
+      },
+      "expected": {
+        "initial_call_order": [
+          "PreGame resetPlayers",
+          "PreGame resetSlots",
+          "later state/data checks"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.empty-load-data",
+      "rules": [
+        "C7-LOADFLOW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/LoadEntry"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "acquired_data_nonempty": false
+        }
+      },
+      "expected": {
+        "inspected_continuation": false,
+        "success_inferred": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.nonempty-load-data",
+      "rules": [
+        "C7-LOADFLOW-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/LoadEntry"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "acquired_data_nonempty": true
+        }
+      },
+      "expected": {
+        "inspected_continuation": true,
+        "full_initialization_proven": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.loaded-init",
+      "rules": [
+        "C7-LOADFLOW-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua:97-123,132-168"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "SequenceGameInitComplete",
+          "single_player": true,
+          "loaded_game": true
+        }
+      },
+      "expected": {
+        "load_complete": true,
+        "pause": "active player",
+        "button": "Continue",
+        "button_visible": true,
+        "cursor": 0
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.early-return",
+      "rules": [
+        "C7-LOADFLOW-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua:97-123,132-168"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "key": "Return",
+          "load_complete": false
+        }
+      },
+      "expected": {
+        "consumed": true,
+        "activate": false
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.late-escape",
+      "rules": [
+        "C7-LOADFLOW-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua:97-123,132-168"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "key": "Escape",
+          "load_complete": true,
+          "single_player": true
+        }
+      },
+      "expected": {
+        "consumed": true,
+        "calls": [
+          "LoadScreenClose",
+          "SetPausePlayer -1",
+          "SetDontShowPopups false"
+        ]
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.new-game-init",
+      "rules": [
+        "C7-LOADFLOW-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua:97-123,132-168"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "event": "SequenceGameInitComplete",
+          "single_player": true,
+          "loaded_game": false
+        }
+      },
+      "expected": {
+        "button": "Begin"
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.fresh-generation",
+      "rules": [
+        "C7-LOADFLOW-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EngineContract:CL5 v2 readback; CL6 event and city-screen transitions; C7-RELOAD"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old_generation": 3,
+          "new_generation": 4,
+          "old_popup_handle": "g3-popup"
+        }
+      },
+      "expected": {
+        "old_handle_usable": false,
+        "reconstruct_from": "restored core readback"
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.answered-before-save",
+      "rules": [
+        "C7-LOADFLOW-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EngineContract:CL5 v2 readback; CL6 event and city-screen transitions; C7-RELOAD"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_choice_pending": false,
+          "old_popup_visible": true
+        }
+      },
+      "expected": {
+        "replay_old_answered_choice": false
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.mandatory-after-load",
+      "rules": [
+        "C7-LOADFLOW-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EngineContract:CL5 v2 readback; CL6 event and city-screen transitions; C7-RELOAD"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_choice_pending": true,
+          "notification_rebroadcast_reset": true
+        }
+      },
+      "expected": {
+        "derive_required_ui": true,
+        "require_old_popup_order": false
+      }
+    },
+    {
+      "id": "C7-LOADFLOW.stop-popup-head",
+      "rules": [
+        "C7-LOADFLOW-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/ContextTeardown; UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing_game": true,
+          "context_queue": [
+            "a",
+            "b"
+          ],
+          "visible_head": "a",
+          "callbacks_mutate_queue": false
+        }
+      },
+      "expected": {
+        "queue_after": [],
+        "head_after": null,
+        "hide_called": [
+          "a"
+        ],
+        "promote_next": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.stop-no-head",
+      "rules": [
+        "C7-LOADFLOW-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/ContextTeardown; UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing_game": true,
+          "context_queue": [
+            "b"
+          ],
+          "visible_head": null,
+          "callbacks_mutate_queue": false
+        }
+      },
+      "expected": {
+        "queue_after": [],
+        "head_after": null,
+        "promote_next": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-LOADFLOW.stop-empty-queue",
+      "rules": [
+        "C7-LOADFLOW-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/ContextTeardown; UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "existing_game": true,
+          "context_queue": [],
+          "visible_head": null
+        }
+      },
+      "expected": {
+        "queue_after": [],
+        "automatic_processed_per_entry": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,3 +1,25 @@
+# C5c
+
+**STATUS: PARTIAL — ANALYST under 14a, codex/C5c.** Implementers C5b/C7b receive client/spec only. Documentary deliveries are complete: [contract and manifest](../client/spec/c5c-contract.md), seven new families with 200 vectors, both implementer handoff addenda, [UNKNOWN proposals](../client/spec/c5c-unresolved.md) and [provenance](../client/spec/c5c-provenance.md). There are 63 rule rows: 56 resolved groups and seven UNKNOWN groups. One of five areas is settled within the static positive-duration one-human timer scope; no original runtime or M3/M4 UI acceptance is claimed.
+
+| Area | Established | Still unknown | Tools / rough effort |
+|---|---|---|---|
+| Q-POPUP | Payload mapping; suppression/duplicate queues; bypass Types; ack/replay; context priority and source show/hide/key paths | Original request persistence, reentrant and global dispatch behavior | REA + Ghidra11 + corpus, about 15 min |
+| G07/G12 | Core blocker ring order; old/new-Type event; canEnd/dirty; source waiting/next-unit and synchronous core boundaries | Cross-buffer flush/coalescing and original accepted frame | Ghidra11 + REA corroboration + public source, about 6 min |
+| G02 | Native mode toggle/gate; distinct modifier providers; actual move/action/research/production tuples | Input synchronization, stale selection, live source winner | Ghidra11 + REA + corpus, about 5 min |
+| Q-TIMER | Separate UI count/game semaphore; interrupt; enabled clock, duration/expiry and display formula | Enabled original presentation and excluded invalid settings | Ghidra11 + REA transport + public source, about 4 min |
+| Auto/save/load | Absolute-turn cadence, same-phase retention, Initial rotation, define-based quicksave, wrapper result boundary, context-queue cleanup and partial loader order | Real IO/error surface, full bootstrap/rollback and native request reconstruction | REA + Ghidra11 + corpus, about 12 min |
+
+Effort estimates overlap; they are not isolated benchmarks. REA's first static query took 257.196 s; five successful reused-project Ghidra11 batches took 44.084 s total. Important branches were checked in assembly after pseudocode omissions. REA missing small procedures required Ghidra11 fallback. The exact target hash is 5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf; all 37 source identities matched at final verification, including the nine mod descriptors. The complete REA bundle contains 124 records and is preserved in ignored analyst storage; close_binary succeeded.
+
+Validation: default 65/1765, 3d 8/303, sv 18/1068, m4 9/191 and c5c 7/200 families/vectors all PASS schema/reference checks; self-tests pass 58/27/34/28/30 rejection cases respectively. Existing vectors are unchanged. At least three distinct vectors cover every resolved C5c group and at least ten cover every computational family. UNKNOWN rows never count as passing behavior. Private-reference and new-file-size scans pass. This is self-review, not independent review.
+
+Memory gate was >=8192 MiB free commit before every analyzer start; Ghidra11 used -Xmx3G (MAXMEM=3G cap). C:/D: large-write gates were >=10/60 GiB. Zero waits/rechecks; no deletion, kill or monitor. No game/engine, CEG, live-process memory, dynamic REA, installed corpus/save mutation, .env read, download, npm/npx, REA registration, push or merge. Raw analysis stayed in the ignored analysis tree. Existing M4-P1 private checkpoint policy is preserved despite the newly established original native cadence.
+
+Local delivery commits: 656c341 (contract/manifest), 8c6e309 (families/vectors/validator), followed by this handoff/report commit; the requested pipeline status records its final hash. Work started 01:24:25 UTC on 12 October and finished within the five-hour ceiling.
+
+---
+
 # C4h
 
 **STATUS: PARTIAL — IMPLEMENTER 14a, `codex/C4h`.** The 125/125 clean-context target is not achieved. All ten native areas were addressed, with separate area commits, before the first fresh M2 generation. The complete 1,458-entry / 63-area C4g manifest remains the registration and diagnosis envelope; missing providers and UNKNOWN domains are explicit failures, never successful empty replacements.

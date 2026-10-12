@@ -1,0 +1,1561 @@
+{
+  "schema": 1,
+  "family": "C5-ENDTURN",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C5-ENDTURN.ring-not-numeric",
+      "rules": [
+        "C5-ENDTURN-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2192-2365; VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "eligible_notifications": [
+            {
+              "id": 80,
+              "blocker": "RESEARCH"
+            },
+            {
+              "id": 2,
+              "blocker": "PRODUCTION"
+            }
+          ],
+          "promotable": true
+        }
+      },
+      "expected": {
+        "blocker": "RESEARCH",
+        "notification_id": 80
+      }
+    },
+    {
+      "id": "C5-ENDTURN.promotion-before-orders",
+      "rules": [
+        "C5-ENDTURN-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2192-2365; VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "eligible_notifications": [],
+          "promotable": true,
+          "promotion_saving": false,
+          "human_promotions": true,
+          "ready_units": true
+        }
+      },
+      "expected": {
+        "blocker": "UNIT_PROMOTION"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.cannot-hold",
+      "rules": [
+        "C5-ENDTURN-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2192-2365; VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "eligible_notifications": [],
+          "promotable": false,
+          "human_units": true,
+          "first_ready_can_hold": false
+        }
+      },
+      "expected": {
+        "blocker": "STACKED_UNITS"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.ordinary-orders",
+      "rules": [
+        "C5-ENDTURN-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2192-2365; VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "eligible_notifications": [],
+          "promotable": false,
+          "human_units": true,
+          "first_ready_can_hold": true
+        }
+      },
+      "expected": {
+        "blocker": "UNITS"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.dismissed-skip",
+      "rules": [
+        "C5-ENDTURN-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ring": [
+            {
+              "id": 1,
+              "type": "TECH",
+              "dismissed": true
+            },
+            {
+              "id": 2,
+              "type": "PRODUCTION",
+              "dismissed": false
+            }
+          ],
+          "human_tech": true
+        }
+      },
+      "expected": {
+        "notification_id": 2,
+        "blocker": "PRODUCTION"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.automated-tech",
+      "rules": [
+        "C5-ENDTURN-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ring": [
+            {
+              "id": 1,
+              "type": "TECH"
+            },
+            {
+              "id": 2,
+              "type": "PRODUCTION"
+            }
+          ],
+          "human_tech": false
+        }
+      },
+      "expected": {
+        "notification_id": 2,
+        "blocker": "PRODUCTION"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.range-auto-only",
+      "rules": [
+        "C5-ENDTURN-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ring": [
+            {
+              "id": 1,
+              "type": "CITY_RANGE_ATTACK"
+            }
+          ],
+          "automatic_end_turn": false
+        }
+      },
+      "expected": {
+        "notification_blocker": "NONE"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.policy-human",
+      "rules": [
+        "C5-ENDTURN-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Notifications:472-674"
+      ],
+      "assets": [
+        "vp/CvNotifications.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "ring": [
+            {
+              "id": 1,
+              "type": "CHOOSE_IDEOLOGY"
+            }
+          ],
+          "human_policy": true
+        }
+      },
+      "expected": {
+        "notification_id": 1,
+        "blocker": "CHOOSE_IDEOLOGY"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.type-change",
+      "rules": [
+        "C5-ENDTURN-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34370-34389"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "old": {
+            "type": "RESEARCH",
+            "id": 8
+          },
+          "next": {
+            "type": "PRODUCTION",
+            "id": 9
+          }
+        }
+      },
+      "expected": {
+        "callbacks": [
+          {
+            "name": "EndTurnBlockingChanged",
+            "args": [
+              "RESEARCH",
+              "PRODUCTION"
+            ]
+          },
+          {
+            "name": "UpdateEndTurn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.id-only-change",
+      "rules": [
+        "C5-ENDTURN-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34370-34389"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "old": {
+            "type": "PRODUCTION",
+            "id": 8
+          },
+          "next": {
+            "type": "PRODUCTION",
+            "id": 9
+          }
+        }
+      },
+      "expected": {
+        "callbacks": [
+          {
+            "name": "EndTurnBlockingChanged",
+            "args": [
+              "PRODUCTION",
+              "PRODUCTION"
+            ]
+          },
+          {
+            "name": "UpdateEndTurn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.unchanged",
+      "rules": [
+        "C5-ENDTURN-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34370-34389"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "old": {
+            "type": "PRODUCTION",
+            "id": 8
+          },
+          "next": {
+            "type": "PRODUCTION",
+            "id": 8
+          }
+        }
+      },
+      "expected": {
+        "callbacks": []
+      }
+    },
+    {
+      "id": "C5-ENDTURN.inactive-store",
+      "rules": [
+        "C5-ENDTURN-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34370-34389"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": false,
+          "old": {
+            "type": "NONE",
+            "id": -1
+          },
+          "next": {
+            "type": "RESEARCH",
+            "id": 3
+          }
+        }
+      },
+      "expected": {
+        "stored": {
+          "type": "RESEARCH",
+          "id": 3
+        },
+        "callbacks": []
+      }
+    },
+    {
+      "id": "C5-ENDTURN.false-true",
+      "rules": [
+        "C5-ENDTURN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/CanEndTurnDirty"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "SetCanEndTurn",
+          "old": false,
+          "next": true
+        }
+      },
+      "expected": {
+        "can_end": true,
+        "posted_dirty": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.same-true",
+      "rules": [
+        "C5-ENDTURN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/CanEndTurnDirty"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "SetCanEndTurn",
+          "old": true,
+          "next": true
+        }
+      },
+      "expected": {
+        "can_end": true,
+        "posted_dirty": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.explicit-dirty",
+      "rules": [
+        "C5-ENDTURN-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/CanEndTurnDirty"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "UpdateEndTurn",
+          "can_end": false
+        }
+      },
+      "expected": {
+        "can_end": false,
+        "posted_dirty": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.processing-guard",
+      "rules": [
+        "C5-ENDTURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:536-575; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn": true,
+          "processing_messages": true,
+          "shift": true
+        }
+      },
+      "expected": {
+        "calls": []
+      }
+    },
+    {
+      "id": "C5-ENDTURN.needs-orders",
+      "rules": [
+        "C5-ENDTURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:536-575; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn": true,
+          "processing_messages": false,
+          "vp": true,
+          "shift": false,
+          "blocker_after_preliminary": "UNITS",
+          "first_ready_id": 12
+        }
+      },
+      "expected": {
+        "calls": [
+          "EndTurnsForReadyUnits(true)",
+          "reread blocker",
+          "select unit 12"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.shift-clears-orders",
+      "rules": [
+        "C5-ENDTURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:536-575; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn": true,
+          "processing_messages": false,
+          "vp": true,
+          "shift": true,
+          "blocker_after_preliminary": "NONE"
+        }
+      },
+      "expected": {
+        "calls": [
+          "EndTurnsForReadyUnits(true)",
+          "EndTurnsForReadyUnits(false)",
+          "reread blocker",
+          "DoControl ENDTURN"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.production-click",
+      "rules": [
+        "C5-ENDTURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:536-575; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn": true,
+          "processing_messages": false,
+          "vp": true,
+          "shift": false,
+          "blocker_after_preliminary": "PRODUCTION",
+          "notification_id": 44
+        }
+      },
+      "expected": {
+        "calls": [
+          "EndTurnsForReadyUnits(true)",
+          "reread blocker",
+          "ActivateNotification 44"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.explicit-needs-orders",
+      "rules": [
+        "C5-ENDTURN-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:536-575; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_turn": true,
+          "processing_messages": false,
+          "vp": true,
+          "shift": false,
+          "blocker_after_preliminary": "UNIT_NEEDS_ORDERS",
+          "first_ready_id": 5
+        }
+      },
+      "expected": {
+        "calls": [
+          "EndTurnsForReadyUnits(true)",
+          "reread blocker",
+          "select unit 5"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.linked-fortify",
+      "rules": [
+        "C5-ENDTURN-06"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:10950-10999; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "linked_only": true,
+          "ready": true,
+          "linked": true,
+          "leader": false,
+          "can_fortify": true
+        }
+      },
+      "expected": {
+        "mission": "FORTIFY"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.linked-sleep",
+      "rules": [
+        "C5-ENDTURN-06"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:10950-10999; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "linked_only": true,
+          "ready": true,
+          "linked": true,
+          "leader": false,
+          "can_fortify": false
+        }
+      },
+      "expected": {
+        "mission": "SLEEP"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.unlinked-retained",
+      "rules": [
+        "C5-ENDTURN-06"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:10950-10999; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "linked_only": true,
+          "ready": true,
+          "linked": false
+        }
+      },
+      "expected": {
+        "mission": "NONE"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.all-ready-skip",
+      "rules": [
+        "C5-ENDTURN-06"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:10950-10999; VP.LuaPlayer:10219-10225"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp",
+        "vp/Lua/CvLuaPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "linked_only": false,
+          "ready": true,
+          "delayed_death": false,
+          "turn_processed": false
+        }
+      },
+      "expected": {
+        "mission": "SKIP"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.ordinary-next",
+      "rules": [
+        "C5-ENDTURN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:298-319,457-528,578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_player": true,
+          "blocker": "NONE",
+          "waiting_remote": false
+        }
+      },
+      "expected": {
+        "display": "Next Turn"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.remote-wait",
+      "rules": [
+        "C5-ENDTURN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:298-319,457-528,578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_player": true,
+          "blocker": "NONE",
+          "waiting_remote": true
+        }
+      },
+      "expected": {
+        "display": "waiting",
+        "disabled": true
+      }
+    },
+    {
+      "id": "C5-ENDTURN.sp-wait",
+      "rules": [
+        "C5-ENDTURN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:298-319,457-528,578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_player": false,
+          "multiplayer": false,
+          "named_human_wait": false
+        }
+      },
+      "expected": {
+        "display": "Please Wait",
+        "unconditional_disable": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.unmapped-blocker",
+      "rules": [
+        "C5-ENDTURN-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Action:298-319,457-528,578-605"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active_player": true,
+          "blocker": "CITY_TILE",
+          "waiting_remote": false
+        }
+      },
+      "expected": {
+        "display": "source fallback Next Turn",
+        "invent_notification_activation": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.focused-refusal",
+      "rules": [
+        "C5-ENDTURN-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3543-3549,3738-3772"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "query": "CanDoControl",
+          "can_end": true,
+          "focused": true
+        }
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.ai-not-finished",
+      "rules": [
+        "C5-ENDTURN-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3543-3549,3738-3772"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "DoControl ENDTURN",
+          "can_end": true,
+          "all_ai_processed": false,
+          "all_unit_ai_processed": true
+        }
+      },
+      "expected": {
+        "send_turn_complete": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.accepted-with-hook",
+      "rules": [
+        "C5-ENDTURN-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3543-3549,3738-3772"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "DoControl ENDTURN",
+          "can_end": true,
+          "all_ai_processed": true,
+          "all_unit_ai_processed": true,
+          "red_hook_enabled": true
+        }
+      },
+      "expected": {
+        "calls": [
+          "synchronous TurnComplete hook",
+          "send TurnComplete",
+          "SetInterfaceMode SELECTION"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.accepted-without-hook",
+      "rules": [
+        "C5-ENDTURN-08"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3543-3549,3738-3772"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "DoControl ENDTURN",
+          "can_end": true,
+          "all_ai_processed": true,
+          "all_unit_ai_processed": true,
+          "red_hook_enabled": false
+        }
+      },
+      "expected": {
+        "calls": [
+          "send TurnComplete",
+          "SetInterfaceMode SELECTION"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.human-start",
+      "rules": [
+        "C5-ENDTURN-09"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34048-34060,34104-34137"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "path": "human activation"
+        }
+      },
+      "expected": {
+        "call_order": [
+          "turn work and warnings",
+          "rebuild unit cycle",
+          "selection/camera dirties",
+          "publish ActivePlayerTurnStart"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.human-end",
+      "rules": [
+        "C5-ENDTURN-09"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34048-34060,34104-34137"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "path": "deactivation",
+          "optional_completion_hook": true
+        }
+      },
+      "expected": {
+        "call_order": [
+          "clear blocker",
+          "unit/notification/diplomacy work",
+          "publish ActivePlayerTurnEnd",
+          "optional synchronous completion hook"
+        ]
+      }
+    },
+    {
+      "id": "C5-ENDTURN.queued-start-not-inline",
+      "rules": [
+        "C5-ENDTURN-09"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Player:34048-34060,34104-34137"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "core_call": "publish ActivePlayerTurnStart",
+          "question": "Lua has completed?"
+        }
+      },
+      "expected": {
+        "inferred_lua_completion": false,
+        "delivery_order_scope": "call site only"
+      }
+    },
+    {
+      "id": "C5-ENDTURN.start-publish",
+      "rules": [
+        "C5-ENDTURN-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/EventChannels"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_call": "ActivePlayerTurnStart"
+        }
+      },
+      "expected": {
+        "delivery": "serial queued",
+        "inline_lua": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.end-publish",
+      "rules": [
+        "C5-ENDTURN-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/EventChannels"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_call": "ActivePlayerTurnEnd"
+        }
+      },
+      "expected": {
+        "delivery": "serial queued",
+        "inline_lua": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.mode-buffer",
+      "rules": [
+        "C5-ENDTURN-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/EventChannels"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_call": "InterfaceModeChanged"
+        }
+      },
+      "expected": {
+        "delivery": "update buffer",
+        "same_serial_queue": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.timer-buffer",
+      "rules": [
+        "C5-ENDTURN-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-ENDTURN/EventChannels"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_call": "EndTurnTimerUpdate"
+        }
+      },
+      "expected": {
+        "delivery": "update buffer",
+        "same_serial_queue": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-ENDTURN.ai-progress",
+      "rules": [
+        "C5-ENDTURN-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-44,98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "multiplayer": false,
+          "event": "AIProcessingStartedForPlayer",
+          "context_hidden": true,
+          "valid_active_ai": true
+        }
+      },
+      "expected": {
+        "show": true,
+        "reset_animation": true
+      }
+    },
+    {
+      "id": "C5-ENDTURN.human-progress",
+      "rules": [
+        "C5-ENDTURN-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-44,98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "multiplayer": false,
+          "event": "ActivePlayerTurnStart",
+          "context_hidden": false
+        }
+      },
+      "expected": {
+        "reverse_and_play": true,
+        "hide_immediately": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.fade-finished",
+      "rules": [
+        "C5-ENDTURN-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-44,98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "callback": "AnimStopped",
+          "alpha": 0
+        }
+      },
+      "expected": {
+        "hide": true
+      }
+    },
+    {
+      "id": "C5-ENDTURN.fade-not-zero",
+      "rules": [
+        "C5-ENDTURN-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "Base.Progress:25-44,98-129"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "callback": "AnimStopped",
+          "alpha": 0.5
+        }
+      },
+      "expected": {
+        "hide": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.wait-option-ready",
+      "rules": [
+        "C5-ENDTURN-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2230-2243,2308"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "sp": true,
+          "active": true,
+          "blocker": "NONE",
+          "busy": false,
+          "ready": false,
+          "wait_end_turn": true,
+          "has_moved": true
+        }
+      },
+      "expected": {
+        "set_can_end": true
+      }
+    },
+    {
+      "id": "C5-ENDTURN.no-unit-moved",
+      "rules": [
+        "C5-ENDTURN-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2230-2243,2308"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "sp": true,
+          "active": true,
+          "blocker": "NONE",
+          "busy": false,
+          "ready": false,
+          "wait_end_turn": false,
+          "has_moved": false
+        }
+      },
+      "expected": {
+        "set_can_end": true
+      }
+    },
+    {
+      "id": "C5-ENDTURN.no-boolean-write",
+      "rules": [
+        "C5-ENDTURN-12"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2230-2243,2308"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "sp": true,
+          "active": true,
+          "blocker": "NONE",
+          "busy": false,
+          "ready": false,
+          "wait_end_turn": false,
+          "has_moved": true,
+          "hotseat": false,
+          "pbem": false
+        }
+      },
+      "expected": {
+        "write_can_end": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.auto-popup-hold",
+      "rules": [
+        "C5-ENDTURN-13"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2311-2357"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "all_other_auto_gates": true,
+          "semaphore": 1
+        }
+      },
+      "expected": {
+        "send_turn_complete": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.auto-selection-hold",
+      "rules": [
+        "C5-ENDTURN-13"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2311-2357"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "all_other_auto_gates": true,
+          "semaphore": 0,
+          "head_unit_selected": true
+        }
+      },
+      "expected": {
+        "send_turn_complete": false
+      }
+    },
+    {
+      "id": "C5-ENDTURN.auto-complete",
+      "rules": [
+        "C5-ENDTURN-13"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2311-2357"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "all_auto_gates": true,
+          "semaphore": 0,
+          "red_hook_enabled": false
+        }
+      },
+      "expected": {
+        "calls": [
+          "send TurnComplete",
+          "restart end-turn tick"
+        ]
+      }
+    }
+  ]
+}
