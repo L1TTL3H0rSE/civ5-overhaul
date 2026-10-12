@@ -1,0 +1,1825 @@
+{
+  "schema": 1,
+  "family": "C4-ARTREG",
+  "profile": "C4j ANALYST; stipulated finite rows and explicit profile inputs; schema validation is not native execution",
+  "vectors": [
+    {
+      "id": "C4-ARTREG.unit-query-order",
+      "rules": [
+        "C4-ARTREG-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_query_types": [
+          "ART_DEF_UNIT_ZULU",
+          "ART_DEF_UNIT_ARCHER"
+        ],
+        "accepted_member_counts": [
+          3,
+          1
+        ],
+        "fresh": true
+      },
+      "expected": {
+        "Units": {
+          "0": {
+            "Type": "ZULU",
+            "MemberCount": 3,
+            "TypeID": 0
+          },
+          "1": {
+            "Type": "ARCHER",
+            "MemberCount": 1,
+            "TypeID": 1
+          }
+        },
+        "UniqueUnits": {}
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.split-dense-counters",
+      "rules": [
+        "C4-ARTREG-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_query_types": [
+          "ART_DEF_UNIT_A",
+          "ART_DEF_UNIT_U_ROMAN",
+          "ART_DEF_UNIT_B",
+          "ART_DEF_UNIT_U_GREEK"
+        ],
+        "accepted_member_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fresh": true
+      },
+      "expected": {
+        "Units": {
+          "0": {
+            "Type": "A",
+            "MemberCount": 1,
+            "TypeID": 0
+          },
+          "1": {
+            "Type": "B",
+            "MemberCount": 3,
+            "TypeID": 2
+          }
+        },
+        "UniqueUnits": {
+          "0": {
+            "Type": "ROMAN",
+            "MemberCount": 2,
+            "TypeID": 1
+          },
+          "1": {
+            "Type": "GREEK",
+            "MemberCount": 4,
+            "TypeID": 3
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.substring-not-prefix-validation",
+      "rules": [
+        "C4-ARTREG-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_query_types": [
+          "ART_DEF_UNIT_XU_SCOUT",
+          "ART_DEF_UNIT_NORMAL"
+        ],
+        "accepted_member_counts": [
+          0,
+          1
+        ],
+        "fresh": true
+      },
+      "expected": {
+        "Units": {
+          "0": {
+            "Type": "NORMAL",
+            "MemberCount": 1,
+            "TypeID": 1
+          }
+        },
+        "UniqueUnits": {
+          "0": {
+            "Type": "_SCOUT",
+            "MemberCount": 0,
+            "TypeID": 0
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.links-invalid-reference",
+      "rules": [
+        "C4-ARTREG-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "member_types": [
+          "A"
+        ],
+        "link_rows": [
+          [
+            "missing",
+            7
+          ],
+          [
+            "A",
+            0
+          ],
+          [
+            "A",
+            -2
+          ],
+          [
+            "A",
+            3
+          ]
+        ],
+        "member_count_multiplier": 1
+      },
+      "expected": {
+        "MemberCount": 3,
+        "accepted": [
+          {
+            "member_type": "A",
+            "count": 3
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.links-skip-whole-group-continue",
+      "rules": [
+        "C4-ARTREG-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "member_types": [
+          "A",
+          "B",
+          "C"
+        ],
+        "link_rows": [
+          [
+            "A",
+            30
+          ],
+          [
+            "B",
+            3
+          ],
+          [
+            "C",
+            2
+          ]
+        ],
+        "member_count_multiplier": 1
+      },
+      "expected": {
+        "MemberCount": 32,
+        "accepted": [
+          {
+            "member_type": "A",
+            "count": 30
+          },
+          {
+            "member_type": "C",
+            "count": 2
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.links-scale-truncate-minimum",
+      "rules": [
+        "C4-ARTREG-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "member_types": [
+          "A",
+          "B"
+        ],
+        "link_rows": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            5
+          ]
+        ],
+        "member_count_multiplier": 0.5
+      },
+      "expected": {
+        "MemberCount": 3,
+        "accepted": [
+          {
+            "member_type": "A",
+            "count": 1
+          },
+          {
+            "member_type": "B",
+            "count": 2
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.member-float32",
+      "rules": [
+        "C4-ARTREG-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "member": {
+          "Type": "ART_DEF_UNIT_MEMBER_A",
+          "Scale": 0.1,
+          "Model": "a.fxsxml"
+        },
+        "member_scale": 1,
+        "combat_rows": [
+          {
+            "UnitMemberType": "ART_DEF_UNIT_MEMBER_A",
+            "RendererOnly": true
+          }
+        ]
+      },
+      "expected": {
+        "UnitMembers": {
+          "ART_DEF_UNIT_MEMBER_A": {
+            "Type": "ART_DEF_UNIT_MEMBER_A",
+            "Scale": 0.10000000149011612,
+            "ModelFilename": "a.fxsxml"
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.member-nonpositive",
+      "rules": [
+        "C4-ARTREG-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "member": {
+          "Type": "ART_DEF_UNIT_MEMBER_b",
+          "Scale": -2,
+          "Model": "missing-but-preserved.fxsxml"
+        },
+        "member_scale": 0.5,
+        "combat_rows": [
+          {
+            "UnitMemberType": "ART_DEF_UNIT_MEMBER_b",
+            "RendererOnly": true
+          }
+        ]
+      },
+      "expected": {
+        "UnitMembers": {
+          "ART_DEF_UNIT_MEMBER_b": {
+            "Type": "ART_DEF_UNIT_MEMBER_b",
+            "Scale": 0.5,
+            "ModelFilename": "missing-but-preserved.fxsxml"
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.member-ascii-model-bound",
+      "rules": [
+        "C4-ARTREG-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-UNITS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "member": {
+          "Type": "ART_DEF_UNIT_MEMBER_C",
+          "Scale": 2,
+          "Model": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+        },
+        "member_scale": 0.5,
+        "combat_rows": [
+          {
+            "UnitMemberType": "ART_DEF_UNIT_MEMBER_C",
+            "RendererOnly": true
+          }
+        ]
+      },
+      "expected": {
+        "UnitMembers": {
+          "ART_DEF_UNIT_MEMBER_C": {
+            "Type": "ART_DEF_UNIT_MEMBER_C",
+            "Scale": 1.0,
+            "ModelFilename": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.landmark-union-sparse",
+      "rules": [
+        "C4-ARTREG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "landmark_type_pairs": [
+          [
+            "ART_DEF_IMPROVEMENT_FARM",
+            "ART_DEF_RESOURCE_ALL"
+          ],
+          [
+            "ART_DEF_IMPROVEMENT_NONE",
+            "ART_DEF_RESOURCE_WHEAT"
+          ],
+          [
+            "ART_DEF_FEATURE_FOREST",
+            "ART_DEF_RESOURCE_NONE"
+          ]
+        ],
+        "sqlite": "3.7.17",
+        "collation": "BINARY"
+      },
+      "expected": {
+        "shared_type_order": [
+          "ART_DEF_FEATURE_FOREST",
+          "ART_DEF_IMPROVEMENT_FARM",
+          "ART_DEF_RESOURCE_WHEAT"
+        ],
+        "improvement_keys": [
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.landmark-union-distinct",
+      "rules": [
+        "C4-ARTREG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "landmark_type_pairs": [
+          [
+            "ART_DEF_IMPROVEMENT_NONE",
+            "ART_DEF_RESOURCE_IRON"
+          ],
+          [
+            "ART_DEF_IMPROVEMENT_NONE",
+            "ART_DEF_RESOURCE_IRON"
+          ],
+          [
+            "ART_DEF_IMPROVEMENT_MINE",
+            "ART_DEF_RESOURCE_IRON"
+          ]
+        ],
+        "sqlite": "3.7.17",
+        "collation": "BINARY"
+      },
+      "expected": {
+        "shared_type_order": [
+          "ART_DEF_IMPROVEMENT_MINE",
+          "ART_DEF_RESOURCE_IRON"
+        ],
+        "improvement_keys": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.landmark-union-excludes-none",
+      "rules": [
+        "C4-ARTREG-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "landmark_type_pairs": [
+          [
+            "ART_DEF_IMPROVEMENT_NONE",
+            "ART_DEF_RESOURCE_NONE"
+          ],
+          [
+            "ART_DEF_ROUTE_ROAD",
+            "ART_DEF_RESOURCE_NONE"
+          ],
+          [
+            "ART_DEF_IMPROVEMENT_FORT",
+            "ART_DEF_RESOURCE_ALL"
+          ]
+        ],
+        "sqlite": "3.7.17",
+        "collation": "BINARY"
+      },
+      "expected": {
+        "shared_type_order": [
+          "ART_DEF_IMPROVEMENT_FORT",
+          "ART_DEF_ROUTE_ROAD"
+        ],
+        "improvement_keys": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.resource-repeated-eras",
+      "rules": [
+        "C4-ARTREG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shared_type_index": 9,
+        "improvement_type": "ART_DEF_IMPROVEMENT_NONE",
+        "resource_rows": [
+          {
+            "Type": "ART_DEF_RESOURCE_IRON",
+            "Model": "model.gr2",
+            "Scale": 2,
+            "Era": "Ancient"
+          },
+          {
+            "Type": "ART_DEF_RESOURCE_IRON",
+            "Model": "model.gr2",
+            "Scale": 2,
+            "Era": "Ancient"
+          }
+        ]
+      },
+      "expected": {
+        "Resources": {
+          "9": {
+            "Type": "ART_DEF_RESOURCE_IRON"
+          }
+        },
+        "outer_integer_keys": [
+          9
+        ],
+        "row_fields": [
+          "Type"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.resource-feature-name",
+      "rules": [
+        "C4-ARTREG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shared_type_index": 4,
+        "improvement_type": "ART_DEF_IMPROVEMENT_NONE",
+        "resource_rows": [
+          {
+            "Type": "ART_DEF_FEATURE_REEF",
+            "Model": "model.gr2",
+            "Scale": 2,
+            "Era": "Ancient"
+          }
+        ]
+      },
+      "expected": {
+        "Resources": {
+          "4": {
+            "Type": "ART_DEF_FEATURE_REEF"
+          }
+        },
+        "outer_integer_keys": [
+          4
+        ],
+        "row_fields": [
+          "Type"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.resource-sparse-index",
+      "rules": [
+        "C4-ARTREG-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shared_type_index": 17,
+        "improvement_type": "ART_DEF_IMPROVEMENT_NONE",
+        "resource_rows": [
+          {
+            "Type": "ART_DEF_RESOURCE_WHEAT",
+            "Model": "model.gr2",
+            "Scale": 2,
+            "Era": "Ancient"
+          }
+        ]
+      },
+      "expected": {
+        "Resources": {
+          "17": {
+            "Type": "ART_DEF_RESOURCE_WHEAT"
+          }
+        },
+        "outer_integer_keys": [
+          17
+        ],
+        "row_fields": [
+          "Type"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.improvement-known-resource",
+      "rules": [
+        "C4-ARTREG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "improvement_index": 5,
+        "improvement_type": "ART_DEF_IMPROVEMENT_FARM",
+        "shared_resource_indices": {
+          "ART_DEF_RESOURCE_IRON": 11
+        },
+        "resource_rows": [
+          "ART_DEF_RESOURCE_IRON"
+        ],
+        "era": "ANY",
+        "state": "ANY"
+      },
+      "expected": {
+        "Improvements": {
+          "5": {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceTypes": {
+              "11": {
+                "ResourceType": "ART_DEF_RESOURCE_IRON",
+                "Eras": {
+                  "0": {
+                    "EraName": "AnyEra",
+                    "States": {
+                      "1": {
+                        "StateName": "AnyState"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.improvement-all-sentinel",
+      "rules": [
+        "C4-ARTREG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "improvement_index": 5,
+        "improvement_type": "ART_DEF_IMPROVEMENT_FARM",
+        "shared_resource_indices": {},
+        "resource_rows": [
+          "ART_DEF_RESOURCE_ALL"
+        ],
+        "era": "ANY",
+        "state": "ANY"
+      },
+      "expected": {
+        "Improvements": {
+          "5": {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceTypes": {
+              "-2": {
+                "ResourceType": "ART_DEF_RESOURCE_ALL",
+                "Eras": {
+                  "0": {
+                    "EraName": "AnyEra",
+                    "States": {
+                      "1": {
+                        "StateName": "AnyState"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.improvement-unresolved-first-spelling",
+      "rules": [
+        "C4-ARTREG-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "improvement_index": 5,
+        "improvement_type": "ART_DEF_IMPROVEMENT_FARM",
+        "shared_resource_indices": {},
+        "resource_rows": [
+          "UNKNOWN_A",
+          "UNKNOWN_B"
+        ],
+        "era": "ANY",
+        "state": "ANY"
+      },
+      "expected": {
+        "Improvements": {
+          "5": {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceTypes": {
+              "-1": {
+                "ResourceType": "UNKNOWN_A",
+                "Eras": {
+                  "0": {
+                    "EraName": "AnyEra",
+                    "States": {
+                      "1": {
+                        "StateName": "AnyState"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.era-state-canonical",
+      "rules": [
+        "C4-ARTREG-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eras": [
+          "Ancient",
+          "Modern"
+        ],
+        "states": [
+          "UnderConstruction",
+          "Pillaged"
+        ]
+      },
+      "expected": {
+        "era_keys": [
+          1,
+          4
+        ],
+        "era_names": [
+          "Ancient",
+          "Modern"
+        ],
+        "state_keys": [
+          2,
+          8
+        ],
+        "state_names": [
+          "UnderConstruction",
+          "Pillaged"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.era-state-case-fallback",
+      "rules": [
+        "C4-ARTREG-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eras": [
+          "ancient",
+          "MEDIEVAL"
+        ],
+        "states": [
+          "constructed",
+          "PILLAGED"
+        ]
+      },
+      "expected": {
+        "era_keys": [
+          0,
+          0
+        ],
+        "era_names": [
+          "AnyEra",
+          "AnyEra"
+        ],
+        "state_keys": [
+          1,
+          1
+        ],
+        "state_names": [
+          "AnyState",
+          "AnyState"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.era-state-default-and-repeat",
+      "rules": [
+        "C4-ARTREG-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eras": [
+          "Any",
+          "Medieval",
+          "Medieval"
+        ],
+        "states": [
+          "Any",
+          "Constructed",
+          "Constructed"
+        ]
+      },
+      "expected": {
+        "era_keys": [
+          0,
+          2,
+          2
+        ],
+        "era_names": [
+          "AnyEra",
+          "Medieval",
+          "Medieval"
+        ],
+        "state_keys": [
+          1,
+          4,
+          4
+        ],
+        "state_names": [
+          "AnyState",
+          "Constructed",
+          "Constructed"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.landmark-retain-model-duplicates",
+      "rules": [
+        "C4-ARTREG-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "attachment_rows": [
+          {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceType": "ART_DEF_RESOURCE_ALL",
+            "Era": "Ancient",
+            "State": "Constructed",
+            "Scale": 1,
+            "TerrainContour": 1,
+            "Model": "a.gr2",
+            "LayoutHandler": "FARM",
+            "Tech": "TECH_A"
+          },
+          {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceType": "ART_DEF_RESOURCE_ALL",
+            "Era": "Ancient",
+            "State": "Constructed",
+            "Scale": 2,
+            "TerrainContour": 1,
+            "Model": "b.gr2",
+            "LayoutHandler": "FARM",
+            "Tech": "TECH_A"
+          }
+        ]
+      },
+      "expected": {
+        "attachment_count": 2,
+        "models": [
+          "a.gr2",
+          "b.gr2"
+        ],
+        "effective_scales": [
+          1.0,
+          2.0
+        ],
+        "projected_state_keys": [
+          4
+        ],
+        "lua_state_fields": [
+          "StateName"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.landmark-scale-default",
+      "rules": [
+        "C4-ARTREG-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "attachment_rows": [
+          {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceType": "ART_DEF_RESOURCE_ALL",
+            "Era": "Ancient",
+            "State": "Constructed",
+            "Scale": 0,
+            "TerrainContour": 1,
+            "Model": "a.gr2",
+            "LayoutHandler": "FARM",
+            "Tech": "TECH_A"
+          },
+          {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceType": "ART_DEF_RESOURCE_ALL",
+            "Era": "Ancient",
+            "State": "Constructed",
+            "Scale": -1,
+            "TerrainContour": 1,
+            "Model": "b.gr2",
+            "LayoutHandler": "FARM",
+            "Tech": "TECH_A"
+          }
+        ]
+      },
+      "expected": {
+        "attachment_count": 2,
+        "models": [
+          "a.gr2",
+          "b.gr2"
+        ],
+        "effective_scales": [
+          1.0,
+          1.0
+        ],
+        "projected_state_keys": [
+          4
+        ],
+        "lua_state_fields": [
+          "StateName"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.landmark-tech-layout-attachments",
+      "rules": [
+        "C4-ARTREG-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-LANDMARKS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "attachment_rows": [
+          {
+            "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+            "ResourceType": "ART_DEF_RESOURCE_ALL",
+            "Era": "Ancient",
+            "State": "Constructed",
+            "Scale": 0.1,
+            "TerrainContour": 1,
+            "Model": "unavailable.gr2",
+            "LayoutHandler": "FARM",
+            "Tech": "TECH_A"
+          }
+        ]
+      },
+      "expected": {
+        "attachment_count": 1,
+        "models": [
+          "unavailable.gr2"
+        ],
+        "effective_scales": [
+          0.10000000149011612
+        ],
+        "projected_state_keys": [
+          4
+        ],
+        "lua_state_fields": [
+          "StateName"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.wonder-order-not-alpha",
+      "rules": [
+        "C4-ARTREG-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-WONDERS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "ordered_file_types": [
+          [
+            "Z",
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ]
+      },
+      "expected": {
+        "Wonders": {
+          "0": {
+            "Type": "Z"
+          },
+          "1": {
+            "Type": "A"
+          },
+          "2": {
+            "Type": "B"
+          }
+        },
+        "native_records": [
+          {
+            "Type": "Z",
+            "type_index": 0
+          },
+          {
+            "Type": "A",
+            "type_index": 1
+          },
+          {
+            "Type": "B",
+            "type_index": 2
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.wonder-duplicate-hole",
+      "rules": [
+        "C4-ARTREG-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-WONDERS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "ordered_file_types": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ]
+        ]
+      },
+      "expected": {
+        "Wonders": {
+          "0": {
+            "Type": "A"
+          },
+          "1": {
+            "Type": "B"
+          },
+          "3": {
+            "Type": "C"
+          }
+        },
+        "native_records": [
+          {
+            "Type": "A",
+            "type_index": 0
+          },
+          {
+            "Type": "B",
+            "type_index": 1
+          },
+          {
+            "Type": "A",
+            "type_index": 0
+          },
+          {
+            "Type": "C",
+            "type_index": 3
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.wonder-duplicate-only-tail",
+      "rules": [
+        "C4-ARTREG-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-WONDERS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "ordered_file_types": [
+          [
+            "A"
+          ],
+          [
+            "A",
+            "A"
+          ]
+        ]
+      },
+      "expected": {
+        "Wonders": {
+          "0": {
+            "Type": "A"
+          }
+        },
+        "native_records": [
+          {
+            "Type": "A",
+            "type_index": 0
+          },
+          {
+            "Type": "A",
+            "type_index": 0
+          },
+          {
+            "Type": "A",
+            "type_index": 0
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.wonder-first-state",
+      "rules": [
+        "C4-ARTREG-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-WONDERS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "Type": "WONDER_A",
+        "WonderArtStates": [
+          {
+            "fScale": "0.5",
+            "Granny": "first.gr2"
+          },
+          {
+            "fScale": "2",
+            "Granny": "second.gr2"
+          }
+        ]
+      },
+      "expected": {
+        "attachment": {
+          "Scale": 0.5,
+          "ModelFilename": "first.gr2"
+        },
+        "LuaRow": {
+          "Type": "WONDER_A"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.wonder-nonpositive",
+      "rules": [
+        "C4-ARTREG-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-WONDERS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "Type": "WONDER_A",
+        "WonderArtStates": [
+          {
+            "fScale": "0",
+            "Granny": "missing.gr2"
+          }
+        ]
+      },
+      "expected": {
+        "attachment": {
+          "Scale": 1.0,
+          "ModelFilename": "missing.gr2"
+        },
+        "LuaRow": {
+          "Type": "WONDER_A"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.wonder-model-bound",
+      "rules": [
+        "C4-ARTREG-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-ART-WONDERS",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "Type": "WONDER_A",
+        "WonderArtStates": [
+          {
+            "fScale": "2",
+            "Granny": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ]
+      },
+      "expected": {
+        "attachment": {
+          "Scale": 2.0,
+          "ModelFilename": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "LuaRow": {
+          "Type": "WONDER_A"
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.art-refresh-units",
+      "rules": [
+        "C4-ARTREG-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ARTINFO",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context_artinfo_refs": {
+          "A": "outer-1",
+          "B": "outer-1"
+        },
+        "refresh": "units",
+        "old_children": {
+          "Units": "Units-old",
+          "UniqueUnits": "UniqueUnits-old",
+          "UnitMembers": "UnitMembers-old",
+          "Resources": "Resources-old",
+          "Improvements": "Improvements-old",
+          "Wonders": "Wonders-old"
+        }
+      },
+      "expected": {
+        "context_artinfo_refs": {
+          "A": "outer-1",
+          "B": "outer-1"
+        },
+        "replaced_children": [
+          "Units",
+          "UniqueUnits",
+          "UnitMembers"
+        ],
+        "unchanged_children": [
+          "Resources",
+          "Improvements",
+          "Wonders"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.art-refresh-landmarks",
+      "rules": [
+        "C4-ARTREG-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ARTINFO",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context_artinfo_refs": {
+          "A": "outer-1",
+          "B": "outer-1"
+        },
+        "refresh": "landmarks",
+        "old_children": {
+          "Units": "Units-old",
+          "UniqueUnits": "UniqueUnits-old",
+          "UnitMembers": "UnitMembers-old",
+          "Resources": "Resources-old",
+          "Improvements": "Improvements-old",
+          "Wonders": "Wonders-old"
+        }
+      },
+      "expected": {
+        "context_artinfo_refs": {
+          "A": "outer-1",
+          "B": "outer-1"
+        },
+        "replaced_children": [
+          "Resources",
+          "Improvements"
+        ],
+        "unchanged_children": [
+          "Units",
+          "UniqueUnits",
+          "UnitMembers",
+          "Wonders"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.art-refresh-wonders",
+      "rules": [
+        "C4-ARTREG-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4G-ARTINFO",
+        "art-registries.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context_artinfo_refs": {
+          "A": "outer-1",
+          "B": "outer-1"
+        },
+        "refresh": "wonders",
+        "old_children": {
+          "Units": "Units-old",
+          "UniqueUnits": "UniqueUnits-old",
+          "UnitMembers": "UnitMembers-old",
+          "Resources": "Resources-old",
+          "Improvements": "Improvements-old",
+          "Wonders": "Wonders-old"
+        }
+      },
+      "expected": {
+        "context_artinfo_refs": {
+          "A": "outer-1",
+          "B": "outer-1"
+        },
+        "replaced_children": [
+          "Wonders"
+        ],
+        "unchanged_children": [
+          "Units",
+          "UniqueUnits",
+          "UnitMembers",
+          "Resources",
+          "Improvements"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTREG.owner-unit-registry-hashes",
+      "rules": [
+        "C4-ARTREG-12"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "art-registries.json",
+        "C4j identified owner DATA profile"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-art-profile-1",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "parameters": {
+          "member_scale": 1,
+          "member_count_multiplier": 1
+        },
+        "registries": [
+          "Units",
+          "UniqueUnits",
+          "UnitMembers"
+        ]
+      },
+      "expected": {
+        "registries": {
+          "Units": {
+            "count": 207,
+            "key_type": "integer",
+            "dense_zero_based": true,
+            "sha256_canonical_rows": "fd381c7e020e07f7619581814be3a26f2a575422db05766a8ad224a580727450",
+            "provenance": [
+              "BINARY UI-C4J-ART-UNITS",
+              "DATA owner-art-profile-1"
+            ]
+          },
+          "UniqueUnits": {
+            "count": 67,
+            "key_type": "integer",
+            "dense_zero_based": true,
+            "sha256_canonical_rows": "0ce88338f807938fbef58e917306843baf266bb77e421c5ad33e424715d461d5",
+            "provenance": [
+              "BINARY UI-C4J-ART-UNITS",
+              "DATA owner-art-profile-1"
+            ]
+          },
+          "UnitMembers": {
+            "count": 367,
+            "key_type": "string",
+            "dense_zero_based": false,
+            "sha256_canonical_rows": "898d0142a14435b659be2bcca5fa409c82581b545db7671b573906c629ceb17e",
+            "provenance": [
+              "BINARY UI-C4J-ART-UNITS",
+              "DATA owner-art-profile-1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C4-ARTREG.owner-landmark-registry-hashes",
+      "rules": [
+        "C4-ARTREG-12"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "art-registries.json",
+        "C4j identified owner DATA profile"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-art-profile-1",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "parameters": {
+          "member_scale": 1,
+          "member_count_multiplier": 1
+        },
+        "registries": [
+          "Resources",
+          "Improvements"
+        ]
+      },
+      "expected": {
+        "registries": {
+          "Resources": {
+            "count": 92,
+            "key_type": "integer",
+            "dense_zero_based": false,
+            "sha256_canonical_rows": "7f463d34e44323bcd07e6be83797107a7130f35d62e71b39772eab45b02b261c",
+            "provenance": [
+              "BINARY UI-C4J-ART-LANDMARKS",
+              "DATA owner-art-profile-1"
+            ]
+          },
+          "Improvements": {
+            "count": 56,
+            "key_type": "integer",
+            "dense_zero_based": false,
+            "sha256_canonical_rows": "d8c4b735436d2a59b21b8032b5ad635e0b2107c638776d118cd0a1c6ca8fa476",
+            "provenance": [
+              "BINARY UI-C4J-ART-LANDMARKS",
+              "DATA owner-art-profile-1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C4-ARTREG.owner-wonder-registry-hash",
+      "rules": [
+        "C4-ARTREG-12"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "art-registries.json",
+        "C4j identified owner DATA profile"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-art-profile-1",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "parameters": {
+          "member_scale": 1,
+          "member_count_multiplier": 1
+        },
+        "registries": [
+          "Wonders"
+        ]
+      },
+      "expected": {
+        "registries": {
+          "Wonders": {
+            "count": 76,
+            "key_type": "integer",
+            "dense_zero_based": false,
+            "sha256_canonical_rows": "de578383ff70134cc30c9b7c383708b6a80b060d779f9eb909164504e61e2c60",
+            "provenance": [
+              "BINARY UI-C4J-ART-WONDERS",
+              "DATA owner-art-profile-1"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

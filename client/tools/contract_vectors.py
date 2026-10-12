@@ -22,6 +22,9 @@ FAMILIES |= {"C4-" + x for x in ("EXPORTS", "CONTROL", "ANIMATION", "OPTIONS", "
 # C4g addendum: new documents only; retain every existing suite member.
 FAMILIES |= {"C4-" + x for x in ("SURFACE", "HANDLES", "MOTION", "UNICODE", "NATIVEUI", "SIGNALS", "SETTINGS", "PROTOCOLS", "RENDERAPI")}
 FAMILIES |= {"C5-" + x for x in ("COMMAND", "INPUT", "SELECT", "TURN", "EVENT", "DIRTY", "POPUP", "NOTIFY")}
+# C4j addendum: only these new families require the new group checks below.
+C4J_FAMILIES = {"C4-ARTREG", "C4-VFS"}
+FAMILIES |= C4J_FAMILIES
 COMPUTATION = {"C2-" + x for x in (
     "LAYOUT", "STACK", "TEXT", "TEXTURE", "SCALE", "LOCALE", "STYLE", "LOAD", "INSTANCE", "EDIT", "SCROLL",
     "PREGAME-menu", "GAMECORE-exposure", "DB", "TOOLTIP")}
@@ -30,6 +33,7 @@ COMPUTATION |= {"C4-SOURCES", "C4-AUTOSIZE", "C4-GLYPHS", "C4-WIDGETS"}
 COMPUTATION |= {"C4-CONTROL", "C4-ANIMATION", "C4-DATA", "C4-PROFILE", "C4-CALLBACKS"}
 COMPUTATION |= {"C4-" + x for x in ("SURFACE", "HANDLES", "MOTION", "UNICODE", "NATIVEUI", "SIGNALS", "SETTINGS", "PROTOCOLS", "RENDERAPI")}
 COMPUTATION |= {"C5-COMMAND", "C5-TURN", "C5-DIRTY", "C5-NOTIFY"}
+COMPUTATION |= C4J_FAMILIES
 RULE_ROW = r"^\| (C[245]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
 
@@ -122,6 +126,12 @@ def validate_document(doc, known_rules, known_assets):
         serialized = json.dumps(vector, ensure_ascii=False)
         require(not re.search(r"host[/\\]+work[/\\]+analysis|(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}", serialized),
                 ident + ": private analysis reference/address")
+    if family in C4J_FAMILIES:
+        for rule, provenance in known_rules.items():
+            if rule.startswith(family + "-") and provenance != "UNKNOWN":
+                covered = [v for v in vectors if rule in v["rules"]]
+                require(len(covered) >= 3, rule + ": fewer than three group vectors")
+                require(all(v["provenance"] == provenance for v in covered), rule + ": provenance mismatch")
     if family.startswith("C7-"):
         # C7a requires coverage per resolved rule group, not only per family.
         for rule, provenance in known_rules.items():
@@ -221,6 +231,25 @@ def self_test():
             extra_rejections += 1
         else:
             raise AssertionError("C7 vector provenance differs from its rule")
+    for doc in documents:
+        if doc["family"] not in C4J_FAMILIES:
+            continue
+        group = doc["family"] + "-02"
+        group_rules = dict(rules, **{group: "BINARY"})
+        for count in (0, 1, 2, 3):
+            example = copy.deepcopy(doc)
+            for vector in example["vectors"][:count]:
+                vector["rules"].append(group)
+            if count == 3:
+                validate_document(example, group_rules, {asset})
+                example["vectors"][0].update(provenance="DATA")
+                example["vectors"][0].pop("confidence")
+            try:
+                validate_document(example, group_rules, {asset})
+            except ValueError:
+                extra_rejections += 1
+            else:
+                raise AssertionError("C4j group coverage/provenance violation accepted")
     rows = "\n".join(f"| {f}-01 | BINARY | UI-AREA | behavior |" for f in sorted(FAMILIES))
     assert dict(re.findall(RULE_ROW, rows, re.M)) == rules
     assert not re.findall(RULE_ROW, "| C2-GAME-menu-extra-01 | BINARY |", re.M)
