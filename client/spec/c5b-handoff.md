@@ -137,3 +137,17 @@ no new dependency or renderer choice.
 Strategic view remains the owner's pending decision. The scope delta is listed
 separately in `m3-turn-contract.md`; no map framework or strategic-map acceptance
 is selected by C5a.
+
+
+## C5c addendum — turn-flow contract (12 October 2026)
+
+**ANALYST 14a. C5b receives client/spec only.** Read [c5c-contract.md](c5c-contract.md), the hash-bound [turnflow manifest](c5c-turnflow.json) and new [popup](contracts/c5c-popupq.md), [end-turn](contracts/c5c-endturn.md), [mode](contracts/c5c-mode.md) and [clock](contracts/c5c-turnclock.md) families. Original C5a rows remain historical; this addendum narrows their unknowns and updates engine availability without rewriting them.
+
+- **G02:** SetInterfaceMode toggles a repeated nonselection mode back to SELECTION and preserves mode-value on selection no-op. Use native CanHandleAction/CanDoControl/CanDoInterfaceMode and actual action metadata. Ordinary button missions forward Alt=false/Shift=false; WorldView/research use UIManager Shift; ordinary city production uses UI native Alt/Shift/Control and forwards alt,shift,!control. Do not unify modifier providers before Q-C5C-INPUT is qualified.
+- **G07:** Blocker priority belongs to the core: first eligible native notification-ring entry, then promotion, then ready/stacked units. Do not sort enum numbers. On a VP End Turn click, process ready linked units (and all eligible ready units under Shift), then reread the blocker. UNITS/STACKED_UNITS/UNIT_NEEDS_ORDERS select the first ready unit. Preserve notification lookup IDs.
+- **G12/event correction:** EndTurnBlockingChanged arguments are oldType,newType, including equal values when only the notification ID changes. Native canEndTurn is independent stored state. Explicit UpdateEndTurn dirties unconditionally; its boolean setter only dirties on change. Preserve synchronous script return paths and queued delivery boundaries. Cross-buffer/global frame order is still UNKNOWN.
+- **Q-POPUP/G10:** Implement separate native Type bookkeeping and UIManager context priority. Processed acknowledgements replay/release Type requests; they do not answer gameplay choices. Shown placement is owned by the actual source handler and differs between pantheon and tech tree. Context requeue inserts before hide/show and old-entry removal. Do not use a universal Show→Shown sequence.
+
+CL5/CL6 now supply pending_decision, notification activation/dismissal/rebroadcast, expanded legal gameplay commands, native ui_state, turn_timer and city-screen transitions. Use those providers instead of reproducing core blocker/clock logic. CL6's adapter popup count/boolean is separate from the original exe Type set; a count alone cannot answer IsPopupUp(Type). City-screen transition semaphore effects must not be duplicated through raw input flags. Keep selection/mode/focus/modifier state synchronized before core predicates. A pending native stack resumes on its owning thread after the explicit answer; UI callback dispatch must not recursively call Update.
+
+Run the new isolated --suite c5c and its --self-test. Current default/3d/sv/m4 totals are 1765/303/1068/191; the earlier 947 total above describes C5a's historical baseline. C5c adds 200 vectors and preserves every old vector. Schema PASS is not a behavior-driver PASS; report unimplemented/new rules as NOT RUN. [Unresolved proposals](c5c-unresolved.md) retain source precedence, original timing and runtime acceptance. No launch/instrumentation authority is conveyed by this handoff.
