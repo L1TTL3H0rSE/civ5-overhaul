@@ -53,17 +53,43 @@ The remaining limits are explicit:
   standalone creates an empty file. Gameplay snapshots match; journal presence
   differs. The unreachable-case probes add a real `production_pop` control after
   refusal and retain NOT RUN for the missing action. The comparator is unchanged.
+- **CL7-44:** missing private regression inputs caused pre-load harness failures.
+  Their original attempts remain FAIL; native cases without a later execution
+  remain unqualified/NOT RUN, despite the repaired input preparation.
 
-The one-slot final regression queue is in progress. Its complete matrix has
-82 historical CL6 rows plus 41 new rows. Already qualified CL7 rows use exact
-final-bundle receipts; remaining rows execute sequentially. Initial admission
-reserves both an attempt and a possible retry. A real 90-second deadline records
-free commit and system CPU load and gets one fresh retry; a second failure is
-FAIL with both records. Unreached rows remain NOT RUN by name. The separate
-one-millisecond guard test does not change the production limit. Current sealed
-counts and all receipts are in [CL7 evidence](../stand/evidence/cl7-vocabulary.json).
+The final one-slot matrix is **77 PASS / 33 FAIL / 13 NOT RUN of 123**.
+Its 82 historical rows have 38 PASS, 33 preparation FAIL and 11 NOT RUN;
+the 41 new rows have 39 PASS and the two measured unreachable actions NOT RUN.
+All 26 CL5 cases pass, as do the canonical ten-turn/save/reload sequence,
+interactive wait/cancel checks, CL2/CL3/CL4, all six CL6 providers, the new
+readback guards and localization qualification. Same-bundle CL7 qualification
+receipts are retained and reverified. Every unadmitted row is named in
+[CL7 evidence](../stand/evidence/cl7-vocabulary.json).
 
-The inspected Python checks pass **42 tests**. Another **236 named tests** with
+Initial admission reserves an attempt and a possible deadline retry. No real
+90000 ms deadline occurred. The separate one-millisecond guard passed and
+recorded native free commit and CPU utilization over its stated interval.
+Production limits and historical comparisons are unchanged; no process was
+killed to enforce the budget.
+
+The first CL4-a attempt failed before native loading because its private
+`ui-inventory.json` was missing. The exact frozen copy and twelve referenced
+source/copy hashes were verified. CL4-b passed, and a fresh independent CL4-a
+repeat passed in 299.5 seconds after the main queue released the native slot.
+The original failed attempt and original ledger are preserved, with a separate
+corrected ledger; CL4-b was never substituted for the CL4-a repetition.
+
+The initial R12 unit rows also exposed a missing private `r12/inputs` set,
+before any core was loaded. Thirty-three failed attempts are retained. Four
+byte-identical save/database copies were provisioned and verified. The final
+driver now checks CL4 and R12 inputs before scheduling a single native row;
+that new preflight passes on the current inputs, but was added after this
+queue started and does not retroactively qualify those failed attempts.
+`unit-build_villa`, trade counter and trade gold pass after provisioning. The
+33 earlier R12 native repetitions are NOT RUN within the remaining budget;
+their harness rows remain FAIL, explicitly separated from engine execution.
+
+The inspected Python checks pass **43 tests**. Another **236 named tests** with
 cleanup/termination lifecycles are NOT RUN; no unsafe runner was executed.
 
 Resource admission requires 6,144 MiB free commit before each compiler/core/

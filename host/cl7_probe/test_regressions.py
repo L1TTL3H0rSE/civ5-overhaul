@@ -3,11 +3,20 @@ import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from host.cl7_probe.regressions import tasks,result,deadline_records,retained_cl7
+from host.cl7_probe.regressions import tasks,result,deadline_records,retained_cl7,verify_inputs
 from host.cl3_probe.run import REFUSAL_PATHS
 
 
 class Receipts(unittest.TestCase):
+    def test_preflight_requires_all_private_inputs_and_exact_copies(self):
+        identity=dict(bytes=4,sha256='same')
+        with patch.object(Path,'is_file',return_value=True),patch('host.cl7_probe.regressions.cl3.info',return_value=identity):
+            verify_inputs(Path('root'))
+        with patch.object(Path,'is_file',side_effect=[True,False]),patch('host.cl7_probe.regressions.cl3.info',return_value=identity):
+            with self.assertRaisesRegex(ValueError,'R12 private input is required'):verify_inputs(Path('root'))
+        with patch.object(Path,'is_file',return_value=True),patch('host.cl7_probe.regressions.cl3.info',side_effect=[identity,identity,identity,dict(identity,sha256='changed')]):
+            with self.assertRaisesRegex(ValueError,'R12 private input differs'):verify_inputs(Path('root'))
+
     def test_complete_unique_matrix(self):
         source=Path('D:/civ5-cl6-20261011/cl6/r12-integration-tasks.json')
         matrix=tasks(Path('bundle'),Path('run'),json.loads(source.read_text()))

@@ -17,6 +17,18 @@ from host.cl6_probe.regressions import read_result
 from host.cl7_probe.cases import CASES as CL7_CASES
 
 
+def verify_inputs(root):
+    """Fail before scheduling native rows when a private input set is incomplete."""
+    inventory=root/'host/work/cl4/ui-inventory.json'
+    cl3.require(inventory.is_file(),'CL4 private ui-inventory.json is required before the regression queue')
+    cl3.require(cl3.info(inventory)['sha256']==cl3.info(Path('D:/civ5-cl6-20261011/cl4/ui-inventory.json'))['sha256'],'CL4 inventory copy differs from frozen CL6')
+    for name in ('astra-cl0-20261010.Civ5Save','AutoSave_Post_0128 BC-0800.Civ5Save','modded.db','localization.db'):
+        source=root/'host/work/cl3'/name;copy=root/'host/work/r12/inputs'/name
+        cl3.require(copy.is_file(),'R12 private input is required before the regression queue: '+str(copy))
+        expected=cl3.info(source);actual=cl3.info(copy)
+        cl3.require(all(actual[k]==expected[k] for k in ('bytes','sha256')),'R12 private input differs: '+name)
+
+
 def tasks(bundle,out,original):
     result=original[:5]+[t for t in original if t['name']=='trade-edit-full']
     result += [dict(name='cl5-canonical',argv=['python','host/cl5_probe/run.py','--bundle',str(bundle),'--out','replace','--turns','10']),
@@ -135,6 +147,7 @@ def main():
     deadline=datetime.fromisoformat(args.deadline_utc).timestamp()
     assert (ROOT/'host/work/cl7').resolve() in out.parents and not out.exists()
     assert bundle==(ROOT/'host/out/cl7').resolve()
+    verify_inputs(ROOT)
     out.mkdir(parents=True)
     original_path=Path('D:/civ5-cl6-20261011/cl6/r12-integration-tasks.json')
     original=cl3.read(original_path);matrix=tasks(bundle,out,original)

@@ -13,7 +13,7 @@ sys.path.insert(0,str(ROOT))
 from host import disk_gate
 from host.cl3_probe import run as cl3
 from host.cl7_probe.cases import CASES
-from host.cl7_probe.regressions import tasks,retained_cl7
+from host.cl7_probe.regressions import tasks,retained_cl7,verify_inputs
 
 WORK=ROOT/'host/work/cl7'
 DROOT=Path('D:/civ5-cl7-20261012')
@@ -28,6 +28,7 @@ def main():
     parser.add_argument('--regressions',type=Path)
     args=parser.parse_args();bundle=(ROOT/'host/out/cl7').resolve()
     assert subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()=='codex/CL7'
+    verify_inputs(ROOT)
     os.environ['CIV5_CL7_ROOT']=str(DROOT);disk=disk_gate.wait('CL7 evidence writes',WORK/'evidence-disk-gates.jsonl')
     binaries=[cl3.info(bundle/n) for n in ('civ5host64.exe','civ5core64.dll','CvGameCore_Expansion2.dll','r1_lua.dll','r1_sqlite.dll','zlib1.dll')]
     qualified=retained_cl7(args.vocabulary,args.localization,binaries[:4])
@@ -91,14 +92,62 @@ def main():
         regression=cl3.read(args.regressions/'summary.json')
         cl3.require(regression['status']!='RUNNING','native queue still active')
         cl3.require(regression['binaries']==regression['binaries_after']==binaries[:4],'regressions are not on the final bundle')
+        for row in regression['results']:
+            cl3.require(row['status'] in ('PASS','FAIL','NOT RUN'),'unfinished regression row')
+            for attempt in row.get('attempts',[]):
+                cl3.require(attempt['status'] in ('PASS','FAIL','NOT RUN'),'unfinished native attempt')
+                for receipt in attempt['reports']:cl3.require(cl3.info(receipt['path'])==receipt,'regression worker receipt changed')
+            if row['status']=='PASS' and row.get('attempts'):
+                cl3.require(row['attempts'][-1]['status']=='PASS' and row['attempts'][-1]['exit']==0,'passing row lacks successful final attempt')
+        correction=regression.get('preparation_correction')
+        if correction:
+            for key in ('source','preparation','failed_log','script'):
+                cl3.require(cl3.info(correction[key]['path'])==correction[key],'preparation correction evidence changed')
+            old=cl3.read(Path(correction['source']['path']));before={r['name']:r for r in old['results']}
+            cl3.require(old['status']!='RUNNING' and old['binaries_after']==binaries[:4],'preparation retry overlapped an unfinished queue')
+            for row in regression['results']:
+                prior=before[row['name']]
+                if row['name']!='cl4-a':cl3.require(row==prior,'preparation correction changed an unrelated result')
+                else:
+                    cl3.require(prior['status']=='FAIL' and row['attempts'][:len(prior['attempts'])]==prior['attempts'],'initial preparation failure was not preserved')
+                    cl3.require(not prior['attempts'][0]['reports'] and not prior['attempts'][0]['deadline_records'],'preparation retry incorrectly replaced native evidence')
         regression['receipt']=cl3.info(args.regressions/'summary.json')
     else:regression=dict(status='NOT RUN',results=[dict(name=t['name'],**qualified.get(t['name'],dict(status='NOT RUN',reason='Regression completion not yet sealed; qualification snapshot only'))) for t in matrix])
     cl3.require({r['name'] for r in regression['results']}=={t['name'] for t in matrix},'regression matrix identity differs')
     regression['counts']={s:sum(r['status']==s for r in regression['results']) for s in ('PASS','FAIL','NOT RUN')}
+    preparation_failures=[]
+    for row in regression['results']:
+        for attempt in row.get('attempts',[]):
+            if attempt['status']!='FAIL' or attempt.get('reports') or attempt.get('deadline_records'):continue
+            log=WORK/'final-regressions'/(row['name']+'.log')
+            if not log.exists():continue
+            message=log.read_text(encoding='utf-8')
+            if 'FileNotFoundError' not in message:continue
+            target=Path(attempt['target'])
+            cl3.require(not (target/'core').exists() and not (target/'run.json').exists(),'claimed preparation failure reached native output')
+            preparation_failures.append(dict(name=row['name'],status='FAIL',phase='before native load',log=cl3.info(log),
+                final_row_status=row['status'],native_retest='PASS' if row['status']=='PASS' else 'NOT RUN'))
+    if preparation_failures:
+        gaps.append(dict(id='CL7-44',case='final_regression_input_preparation',status='PARTIAL',failures=preparation_failures,
+            reason='Missing private CL4 inventory and R12 inputs caused early harness failures. Exact copies were provisioned; original failures are retained and unexecuted native retests are NOT RUN.'))
     ledger_path=ROOT/'stand/evidence/cl6-ledger-completion.json';ledger=cl3.read(ledger_path)
     for row in ledger['retained']+ledger['results']:
         for receipt in row['reports']:cl3.require(cl3.info(receipt['path'])==receipt,'CL6 receipt changed after completion')
     preparation=cl3.read(WORK/'prepare.json');preserved=[]
+    provision_path=WORK/'provision-cl4-inventory.json';provision=cl3.read(provision_path)
+    cl3.require(provision['status']=='PASS' and provision['source_before']==provision['source_after'],'CL4 manifest source changed during provisioning')
+    for item in (provision['source_before'],provision['copy']):cl3.require(cl3.info(item['path'])==item,'CL4 manifest source/copy changed')
+    cl3.require(all(provision['source_before'][k]==provision['copy'][k] for k in ('bytes','sha256')),'CL4 manifest was not copied exactly')
+    r12_path=WORK/'provision-r12-inputs.json';r12_provision=cl3.read(r12_path)
+    cl3.require(r12_provision['status']=='PASS' and len(r12_provision['files'])==4,'R12 provision did not finalize')
+    cl3.require({Path(r['copy']['path']).name for r in r12_provision['files']}=={'astra-cl0-20261010.Civ5Save','AutoSave_Post_0128 BC-0800.Civ5Save','modded.db','localization.db'},'R12 provision file identities differ')
+    for row in r12_provision['files']:
+        cl3.require(row['source_before']==row['source_after'],'R12 source changed during provisioning')
+        for key in ('source_before','source_after','copy','original'):cl3.require(cl3.info(row[key]['path'])==row[key],'R12 input provenance changed')
+        cl3.require(all(row['copy'][k]==row['original'][k] for k in ('bytes','sha256')),'R12 copy differs from frozen input')
+    preflight_path=WORK/'input-preflight.json';preflight=cl3.read(preflight_path)
+    cl3.require(preflight['status']=='PASS' and cl3.info(preflight['source']['path'])==preflight['source'],'post-provision preflight source changed')
+    for item in preflight['inputs']:cl3.require(cl3.info(item['path'])==item,'post-provision input changed')
     for category,rows in preparation.items():
         for before in rows:
             cl3.require(cl3.info(before['path'])==before,'frozen source changed: '+before['path'])
@@ -153,17 +202,29 @@ def main():
             development.append(dict(receipt=cl3.info(path),qualification=False,
                 results=[{k:r.get(k) for k in ('case','status','seconds','error','report')} for r in draft['results']]))
     count=sum(g['status']=='PASS' for g in groups);counts=regression['counts']
+    loaded=[c['load']['private_loaded_bytes']/1048576 for c in cases if c.get('load')]
+    assert loaded and all(isinstance(c['seconds'],(int,float)) and c['seconds']>=0 for c in cases)
+    timings=dict(frozen_cl6_completion_seconds=ledger['seconds'],qualified_vocabulary_case_seconds=sum(c['seconds'] for c in cases),
+        localization_seconds=localization['seconds'],final_regression_attempt_seconds=sum(a['seconds'] for r in regression['results'] for a in r.get('attempts',[])),
+        production_deadline_failures=sum(e['limit_ms']==90000 for r in regression['results'] for a in r.get('attempts',[]) for e in a.get('deadline_records',[])),
+        controlled_deadline_records=sum(e['limit_ms']==1 for r in regression['results'] for a in r.get('attempts',[]) for e in a.get('deadline_records',[])),
+        compiler_and_link_attempt_seconds=sum(c['seconds'] for b in builds for c in b['commands']),
+        elapsed_since_launch_seconds=datetime.now(timezone.utc).timestamp()-launch,
+        qualification_loaded_private_mib_range=[min(loaded),max(loaded)],loaded_memory_is_peak_measurement=False,
+        note='Retained final-bundle qualification cases are counted once. Run durations and build-command durations are separate from total elapsed time; loaded memory is not peak memory.')
     status='DONE' if ledger['status']=='PASS' and count==len(groups) and localization['status']=='PASS' and counts['PASS']==len(matrix) else 'PARTIAL'
     result=dict(task='CL7',status=status,track='ENGINE',branch='codex/CL7',base=BASE,launch_utc='2026-10-12T00:39:33Z',deadline_utc='2026-10-12T07:39:33Z',assembled_utc=datetime.now(timezone.utc).isoformat(),
         cl6_ledger=dict(receipt=cl3.info(ledger_path),status=ledger['status'],counts=ledger['counts'],retained=59,new_runs=23,
             note='Fable CL5 rows lacked a parent report hash; their summary and worker hashes were sealed by CL7 and rechecked. Prior binary/save hashes and all available historical report hashes were verified.'),
         vocabulary=dict(groups_pass=count,groups_total=len(groups),groups=groups,cases=cases,receipt=cl3.info(args.vocabulary/'summary.json'),retained_qualifications=vocabulary.get('retained_qualifications',[])),
         localization=dict(receipt=cl3.info(args.localization/'run.json'),**localization),remaining_gaps=gaps,regressions=regression,
-        binaries=binaries,abi_exports=exports,builds=builds,development_runs=development,final_source_qualified_builds=final_builds,patch_checks=checks,pure_tests=cl3.read(WORK/'pure-tests.json'),
+        binaries=binaries,abi_exports=exports,builds=builds,timings=timings,development_runs=development,final_source_qualified_builds=final_builds,patch_checks=checks,pure_tests=cl3.read(WORK/'pure-tests.json'),
         gates=dict(memory_count=len(memory),disk_count=len(disks),minimum_free_commit_mb=min(r['free_commit_mb'] for r in memory),
             minimum_c_free_gb=min(r['free_gb'] for r in disks),minimum_d_free_gb=min(r['d_free_gb'] for r in disks),waits=[r for r in gates if r['wait_seconds']],receipt_files=gate_files,inherited_history=inherited_gate_files),
         d_usage=dict(root=str(DROOT),current_gb=disk['task_used_gb'],peak_measured_gb=max(r['task_used_gb'] for r in disks),limit_gb=60),
-        preservation=dict(manifest=cl3.info(WORK/'prepare.json'),sources=preserved,all_owner_copies_unchanged=True,cl6_receipts_unchanged=True,localization_source_hashes_reverified=len(audit['sources'])),
+        preservation=dict(manifest=cl3.info(WORK/'prepare.json'),sources=preserved,all_owner_copies_unchanged=True,cl6_receipts_unchanged=True,localization_source_hashes_reverified=len(audit['sources']),cl4_inventory_provision=dict(receipt=cl3.info(provision_path),**provision),r12_input_provision=dict(receipt=cl3.info(r12_path),**r12_provision)),
+        regression_preflight=dict(receipt=cl3.info(preflight_path),current_source=cl3.info(ROOT/'host/cl7_probe/regressions.py'),applied_to_recorded_queue=False,
+            reason='The already running queue loaded the driver from commit 0ba93d3; its missing-input failures prompted the later preflight. Current preflight passes against the provisioned inputs; pure coverage is in pure-tests.json.'),
         environment=cl3.ENVIRONMENT,commits=commits,containing_commit='Recorded after commit in main pipeline impl-status.md',
         limits=['Native x64 engine and labelled copied-session qualification only; no original-client or rendered-HUD conformance.',
             'Other locales, dynamic localization forms and unexecuted command combinations remain unqualified.',
@@ -184,9 +245,10 @@ def main():
         '2. Localization: '+localization['status']+f'; {len(localization["cases"])} real formatter calls; 435 source hashes. Dynamic forms remain CL7-40 NOT RUN.',
         '3. ABI: civ5core_player_state and civ5core_localize; 43 old core exports preserved; existing player_v1 meanings unchanged. Probe/docs and bounded evidence provided.',
         '4. Final regression matrix: '+json.dumps(counts)+'. One native slot; unchanged 90 s limit; deadline receipts and one-retry policy. Unreached rows NOT RUN by name.','',
+        'Preparation failures retained: '+json.dumps(preparation_failures,ensure_ascii=False),'',
         'Resource gates: '+json.dumps(result['gates']|{'receipt_files':len(gate_files)},ensure_ascii=False),
         'D usage: '+json.dumps(result['d_usage']),
-        'Timings and loaded private-memory measurements: per-case load records and final regression attempt receipts in evidence.',
+        'Timings and loaded private-memory measurements: '+json.dumps(timings),
         'Patch apply checks PASS: default 11/17 and R12 12/20; no new patches, no x86 execution.',
         'Binary SHA-256:']
     lines += [Path(r['path']).name+' '+r['sha256'] for r in binaries]

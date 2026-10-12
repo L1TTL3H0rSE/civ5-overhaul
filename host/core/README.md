@@ -373,7 +373,7 @@ python host/cl7_probe/regressions.py --workers 1 --bundle host/out/cl7 --out hos
 ```
 
 The last command verifies completed CL7 receipt hashes against exactly the final
-bundle and reuses those native executions; it runs the full named CL6 matrix
+bundle and reuses those native executions; it schedules all 82 named CL6 rows
 and the additional provider/deadline checks in one native slot. Unadmitted rows
 remain NOT RUN by name. `CIV5_CL7_DEADLINE_LOG` enables native failure-time free
 system commit and CPU-counter measurements. CPU utilization is averaged over
@@ -383,6 +383,26 @@ FAIL. The short controlled deadline probe is a separate historical guard test,
 not a change to production limits. No process is killed to enforce the budget.
 Initial admission reserves the estimated time for both attempts, even if the
 first attempt passes and the retry is not needed.
+
+CL4 also requires its `host/work/cl4/ui-inventory.json` input. This run copied
+that manifest byte-for-byte from frozen CL6 and verified its twelve referenced
+source/copy files. The first CL4-a attempt failed before native loading because
+the manifest was absent; the original failure is retained. Any native rerun
+after this preparation correction uses a fresh directory and a separate ledger
+that preserves all original attempts and leaves unrelated results unchanged.
+
+R12 expects its four private save/database copies under `host/work/r12/inputs`,
+not directly under `r12`. The final driver checks those hashes against the
+prepared CL3 copies, and checks the CL4 manifest against frozen CL6, before
+scheduling any row. Missing files refuse the queue immediately. This preflight
+was added after the recorded queue exposed 33 early R12 input failures; it
+does not turn those unexecuted native cases into passes.
+
+The recorded final matrix is 77 PASS / 33 preparation FAIL / 13 NOT RUN of
+123. Both independent CL4 repetitions ultimately pass, with the initial
+pre-load failure retained. All 26 CL5 cases pass; the 33 failed R12 unit
+preparations have no subsequent native qualification. See the evidence for
+the complete named ledger and measured limits.
 
 The frozen CL6 completion is independent: `host/cl6_probe/complete.py` verifies
 59 retained receipts and runs only the remaining 23 CL5 cases against the frozen
