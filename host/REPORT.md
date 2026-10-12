@@ -1,3 +1,59 @@
+# C4l
+
+**STATUS: PARTIAL — ANALYST under 14a, `codex/C4l`. Implementers receive `client/spec` only.**
+[Contract](../client/spec/c4l-contract.md), [per-context handoff](../client/spec/c4l-handoff.md),
+[UNKNOWN ledger](../client/spec/c4l-unresolved.md) and [provenance](../client/spec/c4l-provenance.md)
+deliver 54 rules (46 resolved, eight UNKNOWN) and 222 vectors in eight new families.
+The recorded causes of **22 of 32** C4i frontier rows have bounded contracts/dispositions;
+this includes two correctly deferred NOT RUN children and is **not** 22 new runtime completions.
+All 32 rows retain expected post-implementation behavior and remaining dependencies.
+
+| Cause group | Contract-covered / rows | Established and limits |
+|---|---:|---|
+| C4i-RICH-TEXT | 5/5 | Static bitmap grammar, missing/unknown tokens, color stack, escaped bracket, inline metric/wrap/truncate rules; DATA joins 224 icon mappings/four textures/244 colors. Native resource bind and pixels remain MEASURE-C4C-INLINE. |
+| CL-C4G-WORLD-C6 | 5/6 | Yield grid delivery and unused radius; strategic hover store/event order; renderer predicate; anchor projection and supplied-basis height/water arithmetic. Actual loaded GridToWorld basis/terrain is still unknown for CityBannerManager and later calls. 3D projection is separate. |
+| CL-C4G-GAMECORE-SURFACE | 2/2 | Dynamic per-context wrappers/shared bus, callback/error/ordering boundaries and nine methods; native handled/seed semantics. CL must implement synchronous ICvEngineScriptSystem1 emission into the same runtime. |
+| SESSION-REMOTE-WAIT | 1/1 | Session reset and eligible-member wait predicate establish explicit one-participant SP false; no AI-slot substitution. |
+| CL-C4G-NETWORK-COMMANDS | 1/1 | IsPlayerKicked reads reset session flags for 0..63 and returns false outside; SP outcome is qualified state. |
+| MEASURE-C4G-RECEIVER | 2/2 | BoxButton constructs ColorBoxButtonControl inheriting ButtonControlBase; controls expose CTypeName metatable. No global method grant or environment-guard removal. |
+| MEASURE-C4J-INCLUDE-SECOND-PASS | 2/2 | Static identity is the same registered Modding index; independently repeated SQLite 3.7.17 query verifies 1868 rows, 1820 existing identities/48 missing declarations and 260 ordered Lua paths. GenericPopup has 21 matches; TutorialInclude has Expansion2 then Expansion1. Actual execution/activation correlation is not measured. |
+| C4i-DEFERRED-CONTEXTS | 2/2 dispositions | Source-owned Replay/Touch Help activation and once-per-generation initialization; ordinary hidden state remains NOT RUN. |
+| CL-C4G-UI-SELECTION | 2/2 | No-era owner-art selection and NULL-index fallback yield loaded unit types 0/83 icon pairs; broader era/owner routes retain a proposal. |
+| CL-C4G-PREGAME | 0/1 | Public loaded victory-vector getter is specified; GameMenu also needs whitespace-prefixed upper localization. |
+| CL-C4G-LOCALIZATION | 0/6 | Exact textkey/ToNumber/positional-argument dependencies retained for CL; RelationsPanel separately needs its DLC04 PAK mount. |
+| CL6-LOCALIZATION-FLOAT | 0/1 | CultureOverview's exact float tooltip call requires qualified CL support; no concurrent CL7 bundle is claimed tested. |
+| CL6-02 / MEASURE-C4J-ART-MODE | 0/1 | Loaded mode/provider and refresh remain unknown; explicit C4j 1/1 test DATA is not a native owner setting. |
+
+**Under Construction correction DONE.** DATA input is `UnderConstruction`; the binary exporter emits
+`Under Construction`. The additive corrected Improvements payload changes exactly 141 labels in 56 rows;
+five other hashes are unchanged. Both old C4-ARTREG vectors retain their complete bodies and are marked
+superseded in the accepted changelog convention, with new vectors and mapping. No historical FAIL was
+silently relabelled. Corrected canonical Improvements SHA256:
+`1913db1df04007f090ebe018b097dc173905f797993bf336150e4ac5abd7338d`.
+
+Validation: default **1840**, 3d **303**, sv **1068**, m4 **191**, c5c **200**, c4l **222** all PASS
+schema/reference checks and self-tests (68/27/34/28/30/59 rejection cases). All 3602 inherited vector
+bodies across 109 documents are unchanged; each new resolved group has >=3 vectors, every computational
+family >=10. Direct source recheck: 457 identities. Scope/size/private-reference scans and diff checks pass.
+This is analyst/Ponytail self-review, not independent review or behavior-adapter/native acceptance.
+
+Tools: Ghidra11 **15 runs**, MAXMEM=3G, about 141.1 s summed process time; one static REA session with
+Ghidra 12.1.4 provider, 145 complete evidence records saved before successful close_binary. Missing early
+helper candidates and the failed Ghidra11 unit-row decompile are explicitly recorded; checked REA/assembly
+and actual registration paths supply the published rules. EXE SHA256
+`5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf`.
+All 21 memory/disk gate samples passed: minimum free commit 10932.02 MiB, C:90.48 GiB, D:189.11 GiB;
+zero waits, no deletion/kill and no monitor left. No game/client/engine, original DLL execution, CEG,
+live memory, dynamic REA, .env, downloads/npm/npx, REA registration, installed/source/save mutation,
+fixture/pin/reference change, push or merge. C5b/CL7 implementation files were untouched.
+
+Local delivery commits: `65189f8` contract/DATA; `6b8e93c` families/vectors/validator/addenda; this
+handoff/report commit's final hash is in the requested external pipeline status. Started
+2026-10-12 03:57:17 UTC, within the five-hour ceiling. C4i remains historically 93/125 complete,
+1607/2/231 PASS/FAIL/NOT RUN of 1840, and owner M2 pixels NOT VERIFIED.
+
+---
+
 # C5c
 
 **STATUS: PARTIAL — ANALYST under 14a, codex/C5c.** Implementers C5b/C7b receive client/spec only. Documentary deliveries are complete: [contract and manifest](../client/spec/c5c-contract.md), seven new families with 200 vectors, both implementer handoff addenda, [UNKNOWN proposals](../client/spec/c5c-unresolved.md) and [provenance](../client/spec/c5c-provenance.md). There are 63 rule rows: 56 resolved groups and seven UNKNOWN groups. One of five areas is settled within the static positive-duration one-human timer scope; no original runtime or M3/M4 UI acceptance is claimed.
