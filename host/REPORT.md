@@ -1,3 +1,62 @@
+# C5e
+
+**STATUS: PARTIAL — ANALYST under 14a, `codex/C5e`. Implementers receive
+`client/spec` only.** [Contract](../client/spec/c5e-contract.md),
+[source identities and exact mappings](../client/spec/c5e-diplo.json),
+[validation](../client/spec/c5e-validation.json),
+[UNKNOWN proposals](../client/spec/c5e-unresolved.md),
+[provenance](../client/spec/c5e-provenance.md). **Areas settled 1 of 5;
+T128 decisions mapped 2 of 2; 35 rules, 112 vectors.**
+
+| Area | Result | Established and remaining limits |
+|---|---|---|
+| 1 Dispatch | PARTIAL | Five arguments, native first/current/queued-speaker branches, selected 2D contexts, priorities, RootUp and waiting predicates. Total delivery/frame order, entry/exit mode and focus remain unmeasured. |
+| 2 Answers | PARTIAL | Exact terminal calls for seven observed states, enum/data domains, conditional labels and bounded one-op answer/edit mappings. Full pending-safe provider closure, other original controls and native T128 valuation are unqualified. |
+| 3 Exit/resume | PARTIAL | Native leave no-op/queue/final completion gates, zero-argument Leaving event, Escape handlers and CL5 owner-thread continuation. Actual exit timing, hooks and acknowledgement presentation remain open. |
+| 4 Text | SETTLED, bounded | Formatted UTF-8 speech, direct Lua display, XML/localized response labels and exact retained T128 strings. Overlong/other-locale/pixel cases are outside this settlement. |
+| 5 Owner T128 vectors | PARTIAL; 2/2 mappings | Speaker9/state12 Discussion Back → recorded choice0; speaker16/state4 Trade Refuse → recorded choice0. Optional second-screen controls and original runtime are not measured. |
+
+The first request is `1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -`; the second
+is `1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -`. The first sentence reports
+an existing friendship, not a state28 invitation. The second offers reciprocal
+open borders and 1 GPT from speaker16 for70 turns. Original AILeaderMessage
+text must use native_message, excluding the host's explanatory offer suffix.
+Animation/data predictions from public producer code are not recorded callback
+fields. C4j source selection is a reconstruction, not a fresh native load trace.
+
+The important CL8 dependencies are atomic interception of original mutators,
+pending-safe native reads, enabled UiDiploEvent hooks and acknowledgement
+presentation after answers. Raw native mutation followed by player_v1 would
+duplicate the operation. A later acknowledgement Back must not answer the next
+pending decision. The CL5 interactive deadline excludes human wait; resumption
+continues the same owner-thread stack, not a second end_turn command. CL6's
+introduction-only cohort does not qualify the general native queue.
+
+Five new families provide 30 resolved groups and five UNKNOWN groups, with
+112 vectors. All eight suites and self-tests pass: inherited
+**1840/303/1068/191/200/222/141**, new **112**; total **125 families/4077 vectors**.
+All 120 inherited vector files are byte-identical to launch. Checks cover
+schema, references, provenance and declared coverage, not Lua/native behavior.
+No game, engine, client or attached Lua ran. C5b remains **0/5 human UI actions**;
+no original-frame, pixel, lifecycle or campaign-coverage PASS is added.
+
+Eight Ghidra11.0.3 batches (MAXMEM=3G), 37 target exports; one static REA session
+(Ghidra12.1.4 provider), 29 retained evidence records. Complete bundle saved
+before successful close. All 12 gate samples passed, zero waits; minimum free
+commit before Ghidra was 9,947.69 MiB, minimum C:/D: free 89.01/142.09 GiB.
+No monitor, kill, deletion, dynamic REA, live-memory read, CEG/protection work,
+download, npm/npx, registration or push/merge. Installed inputs, saves, fixtures,
+pins, reference bundles, vp-src and concurrent C4m/CL8 sources were untouched.
+The requested final pipeline status is the sole explicit write outside this
+worktree. HANDOFF's H1 is unchanged on line1.
+
+Local commits: **34a248f** contract/data; **4fee8ba** families/validator;
+the third handoff/report commit is identified in the final pipeline status.
+All binary artifacts remain ignored and private. Implementers consume only
+the specifications and the headed C5e addenda in C5b/C7b handoffs.
+
+---
+
 # C6h
 
 **STATUS: PARTIAL — ANALYST under 14a, `codex/C6h`. Implementers receive `client/spec` only.**
