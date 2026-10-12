@@ -158,7 +158,12 @@ def main():
           local human=Players[Game.GetActivePlayer()]; local other=Players[p]
           CL8Reads={turn=Game.GetGameTurn(),human=human:GetID(),team=other:GetTeam(),name=other:GetName(),
              leader=other:GetLeaderType(),alive=other:IsAlive(),war=Teams[human:GetTeam()]:IsAtWar(other:GetTeam()),
-             approach=human:GetApproachTowardsUsGuess(p),root=UI.GetLeaderHeadRootUp(),items=UI.GetScratchDeal():GetNumItems()}
+             approach=human:GetApproachTowardsUsGuess(p),root=UI.GetLeaderHeadRootUp(),items=UI.GetScratchDeal():GetNumItems(),renew=Game.GetRenewDeal(0,p),renew_gpt=Game.GetRenewDealGoldPerTurn(0,p,0),
+             renew_resource=Game.GetRenewDealResourceCount(0,p,0,0),resync=Game.IsExeWantForceResyncAvailable(),
+             researching=human:IsResearch(),imports=human:IsShowImports(),changed=other:IsCurrentDealOfferChanged(),
+             sanctioned=other:IsTradeSanctioned(0)}
+          CL8CityReads={}; for city in human:Cities() do
+            CL8CityReads[#CL8CityReads+1]={id=city:GetID(),name=city:GetName(),x=city:GetX(),y=city:GetY(),population=city:GetPopulation()} end
         end''')
         action = next(a for a in core.json('legal_commands')['commands'] if a['type']=='end_turn')
         outer = dict(kind='end_turn', request=action['request'], pending=[])
@@ -202,6 +207,7 @@ def main():
                 assert core.json('observe')==observation and core.json('legal_commands')==legal
             assert core.dispatch() == 1 and core.dispatch() == 0
             pending['readback'] = core.execute('return CL8Reads',1)[0]
+            pending['city_readback']=core.execute('return CL8CityReads',1)[0]
             assert core.json('observe') == observation and core.json('legal_commands') == legal
             expected = cl3.diplomacy_answer(legal,observation)
             if args.full_handlers:

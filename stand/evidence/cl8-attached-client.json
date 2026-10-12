@@ -25,7 +25,7 @@
             "version": 1,
             "id": 3,
             "status": "ok",
-            "pid": 16348,
+            "pid": 26456,
             "turn": 129,
             "active_player": 0,
             "phase": "human_active",
@@ -35,7 +35,7 @@
               "status": "declined"
             }
           },
-          "seconds": 44.4087112000052
+          "seconds": 44.30198869999731
         }
       ],
       "pending_dialogs": [
@@ -45,7 +45,7 @@
             "version": 1,
             "id": 1,
             "status": "pending",
-            "pid": 16348,
+            "pid": 26456,
             "turn": 128,
             "active_player": 0,
             "phase": "diplomacy",
@@ -80,39 +80,70 @@
           },
           "boundary": {
             "snapshot": {
-              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\pending\\0\\snapshot.json",
+              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\pending\\0\\snapshot.json",
               "bytes": 19028964,
               "sha256": "8bf2767904a8e74f444ff7ff11c245edb2ff223ce69f1fcb5be12359de3982e2"
             },
             "observation": {
-              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\pending\\0\\observation.json",
+              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\pending\\0\\observation.json",
               "bytes": 791190,
               "sha256": "ceaede241d18e48ef660dea6cb692a69917eef48b9615ac80c09fdf0ff3c66bd"
             },
             "audit": {
-              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\pending\\0\\audit.json",
+              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\pending\\0\\audit.json",
               "bytes": 5270041,
               "sha256": "c9e54fd947bfcd0f894ad54b4938deb7632554b0453d804c20819e439145a70b"
             }
           },
           "readback": {
-            "war": false,
+            "renew": -1.0,
+            "changed": 0.0,
             "leader": 12.0,
             "turn": 128.0,
+            "alive": true,
+            "team": 9.0,
+            "imports": false,
+            "resync": false,
+            "war": false,
+            "sanctioned": false,
             "items": 0.0,
             "approach": 6.0,
             "name": "Napoleon",
-            "team": 9.0,
+            "renew_resource": 0.0,
+            "researching": true,
             "human": 0.0,
-            "root": true,
-            "alive": true
+            "renew_gpt": 0.0,
+            "root": true
           },
+          "city_readback": [
+            {
+              "y": 33.0,
+              "x": 65.0,
+              "name": "Rome",
+              "id": 1174.0,
+              "population": 6.0
+            },
+            {
+              "y": 40.0,
+              "x": 65.0,
+              "name": "Antium",
+              "id": 1967.0,
+              "population": 7.0
+            },
+            {
+              "y": 34.0,
+              "x": 70.0,
+              "name": "Cumae",
+              "id": 2655.0,
+              "population": 6.0
+            }
+          ],
           "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
           "answer": {
             "version": 1,
             "id": 2,
             "status": "ok",
-            "pid": 16348,
+            "pid": 26456,
             "turn": 128,
             "active_player": 0,
             "phase": "initial",
@@ -126,7 +157,7 @@
             "version": 1,
             "id": 2,
             "status": "pending",
-            "pid": 16348,
+            "pid": 26456,
             "turn": 128,
             "active_player": 0,
             "phase": "diplomacy",
@@ -296,39 +327,70 @@
           },
           "boundary": {
             "snapshot": {
-              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\pending\\1\\snapshot.json",
+              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\pending\\1\\snapshot.json",
               "bytes": 19036913,
               "sha256": "ab8f08782c7c1fa815f9b1c878f614f31ec0020c0056070c6c53e89291ff80ec"
             },
             "observation": {
-              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\pending\\1\\observation.json",
+              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\pending\\1\\observation.json",
               "bytes": 791708,
               "sha256": "cdc767fd4600c18809d7e17cb87b8984f1b7501ca8d0a870859a0254e8a33820"
             },
             "audit": {
-              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\pending\\1\\audit.json",
+              "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\pending\\1\\audit.json",
               "bytes": 5270431,
               "sha256": "ac319beb6ea5dfc91afe6033c4de184ca65e3d29eebace210e486acfd73181ad"
             }
           },
           "readback": {
-            "war": false,
+            "renew": -1.0,
+            "changed": 1.0,
             "leader": 38.0,
             "turn": 128.0,
+            "alive": true,
+            "team": 16.0,
+            "imports": false,
+            "resync": false,
+            "war": false,
+            "sanctioned": false,
             "items": 3.0,
             "approach": 6.0,
             "name": "Enrico Dandolo",
-            "team": 16.0,
+            "renew_resource": 0.0,
+            "researching": true,
             "human": 0.0,
-            "root": true,
-            "alive": true
+            "renew_gpt": 0.0,
+            "root": true
           },
+          "city_readback": [
+            {
+              "y": 33.0,
+              "x": 65.0,
+              "name": "Rome",
+              "id": 1174.0,
+              "population": 6.0
+            },
+            {
+              "y": 40.0,
+              "x": 65.0,
+              "name": "Antium",
+              "id": 1967.0,
+              "population": 7.0
+            },
+            {
+              "y": 34.0,
+              "x": 70.0,
+              "name": "Cumae",
+              "id": 2655.0,
+              "population": 6.0
+            }
+          ],
           "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
           "answer": {
             "version": 1,
             "id": 3,
             "status": "ok",
-            "pid": 16348,
+            "pid": 26456,
             "turn": 128,
             "active_player": 0,
             "phase": "initial",
@@ -346,7 +408,7 @@
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
         "bytes": 1622528,
-        "sha256": "746e922948071a66648a76f6e43dd117ac4b57e053c5bba77e3099de9b1a912d"
+        "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
       },
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
@@ -365,9 +427,9 @@
       }
     ],
     "load": {
-      "open_seconds": 0.03167150000081165,
-      "load_seconds": 10.808267100001103,
-      "private_loaded_bytes": 211808256,
+      "open_seconds": 0.019499699999869335,
+      "load_seconds": 10.760763700003736,
+      "private_loaded_bytes": 212156416,
       "cl4_ui_enabled": true
     },
     "operations": {
@@ -392,6 +454,10 @@
         "Game.GetMinimumVassalTurns",
         "Game.GetMinimumVoluntaryVassalTurns",
         "Game.GetResearchAgreementCost",
+        "Game.GetRenewDeal",
+        "Game.GetRenewDealGoldPerTurn",
+        "Game.GetRenewDealResourceCount",
+        "Game.IsExeWantForceResyncAvailable",
         "Player.GetID",
         "Player.GetTeam",
         "Player.GetName",
@@ -444,6 +510,13 @@
         "Player.GetDiplomacyOpinion",
         "Player.GetApproachTowardsUsGuess",
         "Player.CanCommitVote",
+        "Player.GetCommitVoteDetails",
+        "Player.IsCurrentDealOfferChanged",
+        "Player.IsTradeSanctioned",
+        "Player.IsResearch",
+        "Player.IsShowImports",
+        "Player.Cities",
+        "Player.GetCityByID",
         "Player.GetNumCities",
         "Player.GetNumUnits",
         "Player.GetScore",
@@ -477,12 +550,13 @@
         "Deal.GetGoldAvailable",
         "Deal.GetReasonsItemUntradeable",
         "Deal.GetSurrenderingPlayer",
-        "Deal.GetTotalValueToMe",
-        "Deal.GetTotalValueToMeNormal",
         "Deal.IsPossibleToTradeItem",
-        "Deal.IsTradeItemValuedImpossible",
-        "Deal.IsTradeSanctioned",
-        "Deal.IsCurrentDealOfferChanged",
+        "Deal.BlockTemporaryForPermanentTrade",
+        "City.GetID",
+        "City.GetName",
+        "City.GetX",
+        "City.GetY",
+        "City.GetPopulation",
         "League.GetID",
         "League.IsInSession",
         "League.GetTurnsUntilSession",
@@ -520,6 +594,9 @@
         "UI.SetOfferTradeRepeatCount(0)",
         "UI.RequestLeaveLeader after offer refusal"
       ],
+      "pregame_if_installed": [
+        "PreGame.IsVictory"
+      ],
       "locale_if_installed": [
         "Locale.ConvertTextKey",
         "Locale.ToNumber"
@@ -549,7 +626,7 @@
     "progress_pending_set_refusal": "core calls cannot reenter an engine operation",
     "native_refusals": {
       "status": "PASS",
-      "count": 3355,
+      "count": 3338,
       "names": [
         "Area.CalculateTotalBestNatureYield",
         "Area.CountCoastalLand",
@@ -806,7 +883,6 @@
         "City.GetHappinessFromBuildings",
         "City.GetHighestPopulation",
         "City.GetHurryProduction",
-        "City.GetID",
         "City.GetImprovementCount",
         "City.GetImprovementGreatPersonRateModifier",
         "City.GetJONSCultureLevel",
@@ -835,7 +911,6 @@
         "City.GetModFromGoldenAge",
         "City.GetModFromWLTKD",
         "City.GetMultiAttackBonusCity",
-        "City.GetName",
         "City.GetNameKey",
         "City.GetNextBuyablePlot",
         "City.GetNukeModifier",
@@ -880,7 +955,6 @@
         "City.GetPlagueTurns",
         "City.GetPlagueType",
         "City.GetPlotsBoostedByBuilding",
-        "City.GetPopulation",
         "City.GetPressurePerTurn",
         "City.GetPreviousOwner",
         "City.GetProcessProductionTurnsLeft",
@@ -981,8 +1055,6 @@
         "City.GetWonderProductionModifier",
         "City.GetWorkPlotDistance",
         "City.GetWorldWonderCost",
-        "City.GetX",
-        "City.GetY",
         "City.GetYieldChangeFromCorporationFranchises",
         "City.GetYieldChangeTradeRoute",
         "City.GetYieldFromCityYieldTimes100",
@@ -1216,7 +1288,6 @@
         "Deal.AddUnitTrade",
         "Deal.AddVassalageTrade",
         "Deal.AddVoteCommitment",
-        "Deal.BlockTemporaryForPermanentTrade",
         "Deal.ChangeResourceTrade",
         "Deal.ChangeThirdPartyEmbargoDuration",
         "Deal.ChangeThirdPartyPeaceDuration",
@@ -1455,9 +1526,6 @@
         "Game.GetReligionName",
         "Game.GetReligiousUnrestModifierBuilding",
         "Game.GetReligiousUnrestModifierBuildingGlobal",
-        "Game.GetRenewDeal",
-        "Game.GetRenewDealGoldPerTurn",
-        "Game.GetRenewDealResourceCount",
         "Game.GetReplayInfo",
         "Game.GetReplayMessage",
         "Game.GetReplayMessages",
@@ -1510,7 +1578,6 @@
         "Game.IsDebugMode",
         "Game.IsEverAttackedTutorial",
         "Game.IsEverRightClickMoved",
-        "Game.IsExeWantForceResyncAvailable",
         "Game.IsFinalInitialized",
         "Game.IsHideOpinionTable",
         "Game.IsHost",
@@ -1792,7 +1859,6 @@
         "Player.ChangeUnitSupplyFromExpendedGreatPeople",
         "Player.ChangeWarWeariness",
         "Player.ChooseTech",
-        "Player.Cities",
         "Player.ClearResearchQueue",
         "Player.CompleteAccomplishment",
         "Player.CountAggressiveMilitaryScore",
@@ -1887,7 +1953,6 @@
         "Player.GetCapitalYieldRateModifier",
         "Player.GetCitiesLost",
         "Player.GetCityAutomatonWorkersChange",
-        "Player.GetCityByID",
         "Player.GetCityConnectionGold",
         "Player.GetCityConnectionGoldTimes100",
         "Player.GetCityConnectionRouteGoldTimes100",
@@ -1911,7 +1976,6 @@
         "Player.GetCombatExperience",
         "Player.GetCombatExperienceTimes100",
         "Player.GetCombinedChangeValue",
-        "Player.GetCommitVoteDetails",
         "Player.GetCommonFoeValue",
         "Player.GetCompetitiveSpawnUnitType",
         "Player.GetContractGoldMaintenance",
@@ -2671,7 +2735,6 @@
         "Player.IsConnectedTo",
         "Player.IsConnectedToPlayer",
         "Player.IsConnectionBonus",
-        "Player.IsCurrentDealOfferChanged",
         "Player.IsCurrentResearchRepeat",
         "Player.IsDemandEverMade",
         "Player.IsDenounceMessageTooSoon",
@@ -2771,13 +2834,11 @@
         "Player.IsRefuseEmbassyTrade",
         "Player.IsRefuseOpenBordersTrade",
         "Player.IsRefuseResearchAgreementTrade",
-        "Player.IsResearch",
         "Player.IsResearchingTech",
         "Player.IsResourceCityTradeable",
         "Player.IsResourceImproveable",
         "Player.IsResourceNotForSale",
         "Player.IsResourceRevealed",
-        "Player.IsShowImports",
         "Player.IsSimultaneousTurns",
         "Player.IsSpyDiplomat",
         "Player.IsSpySchmoozing",
@@ -2785,7 +2846,6 @@
         "Player.IsStrike",
         "Player.IsThreateningBarbariansEventActiveForPlayer",
         "Player.IsTradeItemValuedImpossible",
-        "Player.IsTradeSanctioned",
         "Player.IsTraitAnyBelief",
         "Player.IsTraitBonusReligiousBelief",
         "Player.IsTurnActive",
@@ -4088,7 +4148,7 @@
         "data": -1.0
       }
     ],
-    "private_final_bytes": 401854464,
+    "private_final_bytes": 405463040,
     "ai_progress": {
       "status": "PASS",
       "callbacks": [
@@ -4102,7 +4162,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 1,
-            "elapsed_ms": 235,
+            "elapsed_ms": 234,
             "active_players": [
               1
             ]
@@ -4118,7 +4178,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 2,
-            "elapsed_ms": 610,
+            "elapsed_ms": 609,
             "active_players": [
               2
             ]
@@ -4134,7 +4194,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 3,
-            "elapsed_ms": 797,
+            "elapsed_ms": 781,
             "active_players": [
               3
             ]
@@ -4150,7 +4210,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 4,
-            "elapsed_ms": 1016,
+            "elapsed_ms": 1000,
             "active_players": [
               4
             ]
@@ -4166,7 +4226,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 5,
-            "elapsed_ms": 1282,
+            "elapsed_ms": 1250,
             "active_players": [
               5
             ]
@@ -4182,7 +4242,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 6,
-            "elapsed_ms": 1547,
+            "elapsed_ms": 1531,
             "active_players": [
               6
             ]
@@ -4198,7 +4258,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 7,
-            "elapsed_ms": 1703,
+            "elapsed_ms": 1672,
             "active_players": [
               7
             ]
@@ -4214,7 +4274,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 8,
-            "elapsed_ms": 1938,
+            "elapsed_ms": 1906,
             "active_players": [
               8
             ]
@@ -4230,7 +4290,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 9,
-            "elapsed_ms": 2063,
+            "elapsed_ms": 2031,
             "active_players": [
               9
             ]
@@ -4246,7 +4306,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 10,
-            "elapsed_ms": 18235,
+            "elapsed_ms": 18000,
             "active_players": [
               10
             ]
@@ -4262,7 +4322,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 11,
-            "elapsed_ms": 18391,
+            "elapsed_ms": 18172,
             "active_players": [
               11
             ]
@@ -4278,7 +4338,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 12,
-            "elapsed_ms": 18485,
+            "elapsed_ms": 18266,
             "active_players": [
               12
             ]
@@ -4294,7 +4354,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 13,
-            "elapsed_ms": 18625,
+            "elapsed_ms": 18422,
             "active_players": [
               13
             ]
@@ -4310,7 +4370,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 14,
-            "elapsed_ms": 18875,
+            "elapsed_ms": 18656,
             "active_players": [
               14
             ]
@@ -4326,7 +4386,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 15,
-            "elapsed_ms": 19125,
+            "elapsed_ms": 18922,
             "active_players": [
               15
             ]
@@ -4342,7 +4402,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 16,
-            "elapsed_ms": 19235,
+            "elapsed_ms": 19016,
             "active_players": [
               16
             ]
@@ -4358,7 +4418,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 17,
-            "elapsed_ms": 36016,
+            "elapsed_ms": 35594,
             "active_players": [
               17
             ]
@@ -4374,7 +4434,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 18,
-            "elapsed_ms": 36219,
+            "elapsed_ms": 35766,
             "active_players": [
               18
             ]
@@ -4390,7 +4450,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 19,
-            "elapsed_ms": 36375,
+            "elapsed_ms": 35937,
             "active_players": [
               19
             ]
@@ -4406,7 +4466,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 20,
-            "elapsed_ms": 36453,
+            "elapsed_ms": 36016,
             "active_players": [
               43
             ]
@@ -4422,7 +4482,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 21,
-            "elapsed_ms": 36485,
+            "elapsed_ms": 36047,
             "active_players": [
               44
             ]
@@ -4438,7 +4498,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 22,
-            "elapsed_ms": 36500,
+            "elapsed_ms": 36062,
             "active_players": [
               45
             ]
@@ -4454,7 +4514,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 23,
-            "elapsed_ms": 36516,
+            "elapsed_ms": 36078,
             "active_players": [
               46
             ]
@@ -4470,7 +4530,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 24,
-            "elapsed_ms": 36532,
+            "elapsed_ms": 36094,
             "active_players": [
               47
             ]
@@ -4486,7 +4546,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 25,
-            "elapsed_ms": 36563,
+            "elapsed_ms": 36109,
             "active_players": [
               48
             ]
@@ -4502,7 +4562,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 26,
-            "elapsed_ms": 36578,
+            "elapsed_ms": 36141,
             "active_players": [
               49
             ]
@@ -4518,7 +4578,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 27,
-            "elapsed_ms": 36625,
+            "elapsed_ms": 36187,
             "active_players": [
               50
             ]
@@ -4534,7 +4594,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 28,
-            "elapsed_ms": 36657,
+            "elapsed_ms": 36219,
             "active_players": [
               51
             ]
@@ -4550,7 +4610,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 29,
-            "elapsed_ms": 36672,
+            "elapsed_ms": 36234,
             "active_players": [
               52
             ]
@@ -4566,7 +4626,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 30,
-            "elapsed_ms": 36703,
+            "elapsed_ms": 36250,
             "active_players": [
               53
             ]
@@ -4582,7 +4642,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 31,
-            "elapsed_ms": 36719,
+            "elapsed_ms": 36266,
             "active_players": [
               54
             ]
@@ -4598,7 +4658,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 32,
-            "elapsed_ms": 36735,
+            "elapsed_ms": 36281,
             "active_players": [
               55
             ]
@@ -4614,7 +4674,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 33,
-            "elapsed_ms": 36750,
+            "elapsed_ms": 36312,
             "active_players": [
               56
             ]
@@ -4630,7 +4690,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 34,
-            "elapsed_ms": 36766,
+            "elapsed_ms": 36328,
             "active_players": [
               57
             ]
@@ -4646,7 +4706,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 35,
-            "elapsed_ms": 36782,
+            "elapsed_ms": 36344,
             "active_players": [
               58
             ]
@@ -4662,7 +4722,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 36,
-            "elapsed_ms": 36813,
+            "elapsed_ms": 36359,
             "active_players": [
               59
             ]
@@ -4678,7 +4738,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 37,
-            "elapsed_ms": 36828,
+            "elapsed_ms": 36391,
             "active_players": [
               60
             ]
@@ -4694,7 +4754,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 38,
-            "elapsed_ms": 36844,
+            "elapsed_ms": 36406,
             "active_players": [
               61
             ]
@@ -4710,7 +4770,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 39,
-            "elapsed_ms": 36875,
+            "elapsed_ms": 36422,
             "active_players": [
               62
             ]
@@ -4726,7 +4786,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 40,
-            "elapsed_ms": 36907,
+            "elapsed_ms": 36469,
             "active_players": [
               63
             ]
@@ -4742,7 +4802,7 @@
             "start_turn": 128,
             "turn": 128,
             "frames": 41,
-            "elapsed_ms": 37110,
+            "elapsed_ms": 36672,
             "active_players": []
           }
         },
@@ -4756,7 +4816,7 @@
             "start_turn": 128,
             "turn": 129,
             "frames": 42,
-            "elapsed_ms": 37235,
+            "elapsed_ms": 36797,
             "active_players": [
               0
             ]
@@ -4772,7 +4832,7 @@
             "start_turn": 128,
             "turn": 129,
             "frames": 42,
-            "elapsed_ms": 37235,
+            "elapsed_ms": 36797,
             "active_players": [
               0
             ]
@@ -4803,15 +4863,15 @@
         "--mode",
         "load",
         "--out",
-        "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host",
+        "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host",
         "--game",
         "D:\\civ5-cl8-20261012\\out\\cl8",
         "--dll",
         "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
         "--db",
-        "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\gameplay.db",
+        "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\gameplay.db",
         "--text",
-        "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\localization.db",
+        "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\localization.db",
         "--save",
         "C:\\Dev\\_Personal\\_Mods\\civ5-cl8\\host\\work\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
         "--turns",
@@ -4825,20 +4885,20 @@
         "--observation-version",
         "2",
         "--mods",
-        "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\mods.json",
+        "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\mods.json",
         "--session",
         "stdio",
         "--profile",
         "owner-game",
         "--save-out",
-        "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\checkpoint.c5rt"
+        "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\checkpoint.c5rt"
       ],
       "replies": [
         {
           "version": 1,
           "id": 0,
           "status": "ready",
-          "pid": 19164,
+          "pid": 17668,
           "turn": 128,
           "active_player": 0,
           "phase": "initial",
@@ -4849,7 +4909,7 @@
           "version": 1,
           "id": 1,
           "status": "pending",
-          "pid": 19164,
+          "pid": 17668,
           "turn": 128,
           "active_player": 0,
           "phase": "diplomacy",
@@ -4860,7 +4920,7 @@
           "version": 1,
           "id": 2,
           "status": "pending",
-          "pid": 19164,
+          "pid": 17668,
           "turn": 128,
           "active_player": 0,
           "phase": "diplomacy",
@@ -4871,7 +4931,7 @@
           "version": 1,
           "id": 3,
           "status": "ok",
-          "pid": 19164,
+          "pid": 17668,
           "turn": 129,
           "active_player": 0,
           "phase": "human_active",
@@ -4885,7 +4945,7 @@
           "version": 1,
           "id": 4,
           "status": "closed",
-          "pid": 19164,
+          "pid": 17668,
           "turn": 129,
           "active_player": 0,
           "phase": "human_active",
@@ -4912,12 +4972,12 @@
           },
           "observation_bytes_equal": true,
           "observation_left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\obs_initial_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\obs_initial_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           },
           "observation_right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\obs_initial_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\obs_initial_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           }
@@ -4976,12 +5036,12 @@
           },
           "observation_bytes_equal": true,
           "observation_left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\obs_step_3_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\obs_step_3_p0.json",
             "bytes": 399155,
             "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
           },
           "observation_right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\obs_step_3_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\obs_step_3_p0.json",
             "bytes": 399155,
             "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
           }
@@ -4990,39 +5050,39 @@
       "turns": [
         {
           "turn": 128,
-          "seconds": 32.871466299999156,
-          "private_bytes": 211476480,
+          "seconds": 33.96044690000417,
+          "private_bytes": 211492864,
           "memory": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host-memory-128.json",
-            "bytes": 333884,
-            "sha256": "91cb5566e33a37309214f38d46b2b64c338a35d407bb235bab247996fba0703c"
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host-memory-128.json",
+            "bytes": 335408,
+            "sha256": "cb9aad2e5d3846a0b2fcd4a924478cc467dda4cbdf40ee208f66612822b3137c"
           }
         },
         {
           "turn": 129,
-          "seconds": 27.79731410000386,
-          "private_bytes": 325820416,
+          "seconds": 27.83789959999558,
+          "private_bytes": 327839744,
           "memory": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host-memory-129.json",
-            "bytes": 420339,
-            "sha256": "66064bb5aed9fa71ea98359faae4cdfa8d1ed3ab8ec4ab9dd775e6a330480988"
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host-memory-129.json",
+            "bytes": 418968,
+            "sha256": "2655d386a2fad251af036f64dc10a671ed41f3c2230eae57d3122d857cbceee7"
           }
         }
       ],
-      "pid": 19164,
+      "pid": 17668,
       "exit": 0,
-      "seconds": 85.02872460000071,
+      "seconds": 85.86833099999785,
       "observation_audit": "PASS",
       "journals": {
         "combat.jsonl": {
           "equal": true,
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\combat.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\combat.jsonl",
             "bytes": 13034,
             "sha256": "6200e6319a746b7f9156721dedf32db3e200df44a0f06902c71160ceaa5955fe"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\combat.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\combat.jsonl",
             "bytes": 13034,
             "sha256": "6200e6319a746b7f9156721dedf32db3e200df44a0f06902c71160ceaa5955fe"
           }
@@ -5030,12 +5090,12 @@
         "city_damage.jsonl": {
           "equal": true,
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\city_damage.jsonl",
             "bytes": 683,
             "sha256": "85ea4be5a41b9de9dc4b5475179b448deb9a8b9b2e81818f56a159c89710fc01"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\city_damage.jsonl",
             "bytes": 683,
             "sha256": "85ea4be5a41b9de9dc4b5475179b448deb9a8b9b2e81818f56a159c89710fc01"
           }
@@ -5043,12 +5103,12 @@
         "diplomacy.jsonl": {
           "equal": true,
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\diplomacy.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\diplomacy.jsonl",
             "bytes": 281,
             "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\diplomacy.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\diplomacy.jsonl",
             "bytes": 281,
             "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
           }
@@ -5056,12 +5116,12 @@
         "trade_actions.jsonl": {
           "equal": true,
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\trade_actions.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\trade_actions.jsonl",
             "bytes": 428,
             "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\trade_actions.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\trade_actions.jsonl",
             "bytes": 428,
             "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
           }
@@ -5070,12 +5130,12 @@
       "all_journal_identities": {
         "calls.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\calls.jsonl",
-            "bytes": 19522925,
-            "sha256": "3200cb25806f0862659a8e122a2294d3d0f336e43cfa9919a8c6646f57b161fc"
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\calls.jsonl",
+            "bytes": 19529441,
+            "sha256": "47615e4f6aeca97a4fd0189b4e6ccd8ca79070613aa7c0014e6d4f9c122d82e8"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\calls.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\calls.jsonl",
             "bytes": 18463509,
             "sha256": "ff732ebacce078cbbbc2aab48923ab00736882ad17700b8b2a3d839177606db4"
           },
@@ -5083,12 +5143,12 @@
         },
         "city_damage.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\city_damage.jsonl",
             "bytes": 683,
             "sha256": "85ea4be5a41b9de9dc4b5475179b448deb9a8b9b2e81818f56a159c89710fc01"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\city_damage.jsonl",
             "bytes": 683,
             "sha256": "85ea4be5a41b9de9dc4b5475179b448deb9a8b9b2e81818f56a159c89710fc01"
           },
@@ -5096,12 +5156,12 @@
         },
         "combat.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\combat.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\combat.jsonl",
             "bytes": 13034,
             "sha256": "6200e6319a746b7f9156721dedf32db3e200df44a0f06902c71160ceaa5955fe"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\combat.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\combat.jsonl",
             "bytes": 13034,
             "sha256": "6200e6319a746b7f9156721dedf32db3e200df44a0f06902c71160ceaa5955fe"
           },
@@ -5109,12 +5169,12 @@
         },
         "commands.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\commands.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\commands.jsonl",
             "bytes": 352,
             "sha256": "3f74b591c2d91f279489810b89baca11d79571ca23359600ed56bc9bd96c80c1"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\commands.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\commands.jsonl",
             "bytes": 352,
             "sha256": "3f74b591c2d91f279489810b89baca11d79571ca23359600ed56bc9bd96c80c1"
           },
@@ -5122,21 +5182,21 @@
         },
         "core_requests.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\core_requests.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\core_requests.jsonl",
             "bytes": 694,
-            "sha256": "887bf8fd34f56526e6a1fefd768ca7b0c002d4ddebe62acc9a5a7807cc35960a"
+            "sha256": "cc5c6607eb06139814f226c7ab1628864f15cb42f59166d51de5bb360b6fd6a9"
           },
           "right": null,
           "bytes_equal": false
         },
         "diplomacy.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\diplomacy.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\diplomacy.jsonl",
             "bytes": 281,
             "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\diplomacy.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\diplomacy.jsonl",
             "bytes": 281,
             "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
           },
@@ -5144,12 +5204,12 @@
         },
         "minor_protection.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\minor_protection.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\minor_protection.jsonl",
             "bytes": 87,
             "sha256": "32660e56fab46442842baf6f04aa01bc0f39ae383f7a66ca99af161cfacfc720"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\minor_protection.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\minor_protection.jsonl",
             "bytes": 87,
             "sha256": "32660e56fab46442842baf6f04aa01bc0f39ae383f7a66ca99af161cfacfc720"
           },
@@ -5157,12 +5217,12 @@
         },
         "mod_queries.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\mod_queries.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\mod_queries.jsonl",
             "bytes": 520,
             "sha256": "2158bccfe71cba923a11415c8dcf8547d6a926757d0840cb86370b66bed0a53e"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\mod_queries.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\mod_queries.jsonl",
             "bytes": 520,
             "sha256": "2158bccfe71cba923a11415c8dcf8547d6a926757d0840cb86370b66bed0a53e"
           },
@@ -5170,12 +5230,12 @@
         },
         "production_refunds.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\production_refunds.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\production_refunds.jsonl",
             "bytes": 393,
             "sha256": "fac1e0b5cb7e514815e85a0fef68608c7fe576248817249e2ea024c2796f8db8"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\production_refunds.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\production_refunds.jsonl",
             "bytes": 393,
             "sha256": "fac1e0b5cb7e514815e85a0fef68608c7fe576248817249e2ea024c2796f8db8"
           },
@@ -5183,12 +5243,12 @@
         },
         "trade_actions.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\trade_actions.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\trade_actions.jsonl",
             "bytes": 428,
             "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\trade_actions.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\trade_actions.jsonl",
             "bytes": 428,
             "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
           },
@@ -5196,12 +5256,12 @@
         },
         "trade_offers.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\trade_offers.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\trade_offers.jsonl",
             "bytes": 332,
             "sha256": "3799e0afd4bd52c7b249e29b4c8e4526ca196799af0ead1a1ca74f96157e4ba5"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\trade_offers.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\trade_offers.jsonl",
             "bytes": 332,
             "sha256": "3799e0afd4bd52c7b249e29b4c8e4526ca196799af0ead1a1ca74f96157e4ba5"
           },
@@ -5209,12 +5269,12 @@
         },
         "unit_embark.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\unit_embark.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\unit_embark.jsonl",
             "bytes": 1999,
             "sha256": "cf02ae94f0acc23b90b66f7a68cad687d94bd3adf901f94c9f640335bd14d8fc"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\unit_embark.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\unit_embark.jsonl",
             "bytes": 1999,
             "sha256": "cf02ae94f0acc23b90b66f7a68cad687d94bd3adf901f94c9f640335bd14d8fc"
           },
@@ -5222,12 +5282,12 @@
         },
         "wall_changed.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\core\\wall_changed.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\wall_changed.jsonl",
             "bytes": 149,
             "sha256": "586174d24060f8b2b1d739a5b0e03a9eef53f4516393ac3870e6ba306dde4ba7"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\host\\wall_changed.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\host\\wall_changed.jsonl",
             "bytes": 149,
             "sha256": "586174d24060f8b2b1d739a5b0e03a9eef53f4516393ac3870e6ba306dde4ba7"
           },
@@ -5238,9 +5298,231 @@
     "cl5_r129_observation_bytes_equal": true,
     "input_unchanged": true,
     "receipt": {
-      "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\run.json",
-      "bytes": 1445141,
-      "sha256": "3a596756b955afbe0a37fcea6a7ca179ff276952ce938c1c9073c88315991f63"
+      "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\run.json",
+      "bytes": 1446539,
+      "sha256": "0fdc5b8acdf82e4ce9215233c0f92de63e754dfcb26c5898297aea9f08281831"
+    },
+    "canonical": {
+      "status": "PASS",
+      "attached": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\run.json",
+        "bytes": 1446539,
+        "sha256": "0fdc5b8acdf82e4ce9215233c0f92de63e754dfcb26c5898297aea9f08281831"
+      },
+      "journals": [
+        {
+          "name": "city_damage.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\city_damage.jsonl",
+            "bytes": 683,
+            "sha256": "85ea4be5a41b9de9dc4b5475179b448deb9a8b9b2e81818f56a159c89710fc01"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\city_damage.jsonl",
+            "bytes": 6158,
+            "sha256": "0763fe17915cd1c496b67616bdf1e97bac7d664f83bf8c5e2d4b7db509904e72"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 683,
+          "canonical_boundary_sha256": "85ea4be5a41b9de9dc4b5475179b448deb9a8b9b2e81818f56a159c89710fc01",
+          "bytes_equal": true
+        },
+        {
+          "name": "combat.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\combat.jsonl",
+            "bytes": 13034,
+            "sha256": "6200e6319a746b7f9156721dedf32db3e200df44a0f06902c71160ceaa5955fe"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\combat.jsonl",
+            "bytes": 120382,
+            "sha256": "61852166d78bc90a13b8a73c1b5106842c323988f9a8baf71d148356b09aacd4"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 13034,
+          "canonical_boundary_sha256": "6200e6319a746b7f9156721dedf32db3e200df44a0f06902c71160ceaa5955fe",
+          "bytes_equal": true
+        },
+        {
+          "name": "commands.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\commands.jsonl",
+            "bytes": 352,
+            "sha256": "3f74b591c2d91f279489810b89baca11d79571ca23359600ed56bc9bd96c80c1"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\commands.jsonl",
+            "bytes": 3132,
+            "sha256": "083c5e80a1db375e6f1738c231d1ffd11987a82b036a9e4c5ebe586fa81adee9"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 352,
+          "canonical_boundary_sha256": "3f74b591c2d91f279489810b89baca11d79571ca23359600ed56bc9bd96c80c1",
+          "bytes_equal": true
+        },
+        {
+          "name": "diplomacy.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\diplomacy.jsonl",
+            "bytes": 407,
+            "sha256": "43871c922549f4c47cef515626bbab89cd57e90cddcbca27817f5fbfd344cad1"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 281,
+          "canonical_boundary_sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3",
+          "bytes_equal": true
+        },
+        {
+          "name": "minor_protection.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\minor_protection.jsonl",
+            "bytes": 87,
+            "sha256": "32660e56fab46442842baf6f04aa01bc0f39ae383f7a66ca99af161cfacfc720"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\minor_protection.jsonl",
+            "bytes": 434,
+            "sha256": "4def72294c4d7befe1bd07879fa22c0d2b32bfd7bdc2c82c81be7c86f9c29deb"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 87,
+          "canonical_boundary_sha256": "32660e56fab46442842baf6f04aa01bc0f39ae383f7a66ca99af161cfacfc720",
+          "bytes_equal": true
+        },
+        {
+          "name": "mod_queries.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\mod_queries.jsonl",
+            "bytes": 520,
+            "sha256": "2158bccfe71cba923a11415c8dcf8547d6a926757d0840cb86370b66bed0a53e"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\mod_queries.jsonl",
+            "bytes": 975,
+            "sha256": "8d639b2ee159fe9c37ff31522ddb238286672422725fa1d7d1d06c1bb4c26f66"
+          },
+          "scope": "undated exact prefix only",
+          "canonical_boundary_bytes": 520,
+          "canonical_boundary_sha256": "2158bccfe71cba923a11415c8dcf8547d6a926757d0840cb86370b66bed0a53e",
+          "bytes_equal": true
+        },
+        {
+          "name": "production_refunds.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\production_refunds.jsonl",
+            "bytes": 393,
+            "sha256": "fac1e0b5cb7e514815e85a0fef68608c7fe576248817249e2ea024c2796f8db8"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\production_refunds.jsonl",
+            "bytes": 393,
+            "sha256": "fac1e0b5cb7e514815e85a0fef68608c7fe576248817249e2ea024c2796f8db8"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 393,
+          "canonical_boundary_sha256": "fac1e0b5cb7e514815e85a0fef68608c7fe576248817249e2ea024c2796f8db8",
+          "bytes_equal": true
+        },
+        {
+          "name": "trade_actions.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\trade_actions.jsonl",
+            "bytes": 856,
+            "sha256": "a0a6e1f24487a2c7218bf8e5ca96a9299a25046c8849bdf0b77509ec3a78c425"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 428,
+          "canonical_boundary_sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03",
+          "bytes_equal": true
+        },
+        {
+          "name": "trade_offers.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\trade_offers.jsonl",
+            "bytes": 332,
+            "sha256": "3799e0afd4bd52c7b249e29b4c8e4526ca196799af0ead1a1ca74f96157e4ba5"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\trade_offers.jsonl",
+            "bytes": 664,
+            "sha256": "36b99e23dd4c2dd53197a7d0580ff3a9a4b945ab7e465cf998c8aebceeb91c04"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 332,
+          "canonical_boundary_sha256": "3799e0afd4bd52c7b249e29b4c8e4526ca196799af0ead1a1ca74f96157e4ba5",
+          "bytes_equal": true
+        },
+        {
+          "name": "unit_embark.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\unit_embark.jsonl",
+            "bytes": 1999,
+            "sha256": "cf02ae94f0acc23b90b66f7a68cad687d94bd3adf901f94c9f640335bd14d8fc"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\unit_embark.jsonl",
+            "bytes": 24730,
+            "sha256": "0f2306d11aaaf2bf8d415e62b6b0d560e352996003584ba86d64b28bbe8cc246"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 1999,
+          "canonical_boundary_sha256": "cf02ae94f0acc23b90b66f7a68cad687d94bd3adf901f94c9f640335bd14d8fc",
+          "bytes_equal": true
+        },
+        {
+          "name": "wall_changed.jsonl",
+          "status": "PASS",
+          "attached": {
+            "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\wall_changed.jsonl",
+            "bytes": 149,
+            "sha256": "586174d24060f8b2b1d739a5b0e03a9eef53f4516393ac3870e6ba306dde4ba7"
+          },
+          "canonical": {
+            "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\wall_changed.jsonl",
+            "bytes": 899,
+            "sha256": "50fa08005939475235a9b1980894d51c1c255e1cfe5059807a76d8c407ab3b75"
+          },
+          "scope": "dated R129 boundary",
+          "canonical_boundary_bytes": 149,
+          "canonical_boundary_sha256": "586174d24060f8b2b1d739a5b0e03a9eef53f4516393ac3870e6ba306dde4ba7",
+          "bytes_equal": true
+        }
+      ],
+      "boundary": "Before the first R129 human command: turn<129; production_refunds includes the native R129 turn-start refund. Undated mod_queries can only be checked as an exact prefix of the longer canonical run. The fresh standalone replay separately compares its entire file. Raw retained lines are unchanged; no hash normalization.",
+      "observation": {
+        "left": {
+          "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\core\\obs_step_3_p0.json",
+          "bytes": 399155,
+          "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+        },
+        "right": {
+          "path": "D:\\civ5-cl5-20261011\\work\\guarded-canonical\\core\\obs_step_3_p0.json",
+          "bytes": 399155,
+          "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+        },
+        "bytes_equal": true
+      }
     }
   },
   "gameevents": {
@@ -5563,7 +5845,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 1,
-          "elapsed_ms": 235,
+          "elapsed_ms": 234,
           "active_players": [
             1
           ]
@@ -5579,7 +5861,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 2,
-          "elapsed_ms": 610,
+          "elapsed_ms": 609,
           "active_players": [
             2
           ]
@@ -5595,7 +5877,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 3,
-          "elapsed_ms": 797,
+          "elapsed_ms": 781,
           "active_players": [
             3
           ]
@@ -5611,7 +5893,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 4,
-          "elapsed_ms": 1016,
+          "elapsed_ms": 1000,
           "active_players": [
             4
           ]
@@ -5627,7 +5909,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 5,
-          "elapsed_ms": 1282,
+          "elapsed_ms": 1250,
           "active_players": [
             5
           ]
@@ -5643,7 +5925,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 6,
-          "elapsed_ms": 1547,
+          "elapsed_ms": 1531,
           "active_players": [
             6
           ]
@@ -5659,7 +5941,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 7,
-          "elapsed_ms": 1703,
+          "elapsed_ms": 1672,
           "active_players": [
             7
           ]
@@ -5675,7 +5957,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 8,
-          "elapsed_ms": 1938,
+          "elapsed_ms": 1906,
           "active_players": [
             8
           ]
@@ -5691,7 +5973,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 9,
-          "elapsed_ms": 2063,
+          "elapsed_ms": 2031,
           "active_players": [
             9
           ]
@@ -5707,7 +5989,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 10,
-          "elapsed_ms": 18235,
+          "elapsed_ms": 18000,
           "active_players": [
             10
           ]
@@ -5723,7 +6005,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 11,
-          "elapsed_ms": 18391,
+          "elapsed_ms": 18172,
           "active_players": [
             11
           ]
@@ -5739,7 +6021,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 12,
-          "elapsed_ms": 18485,
+          "elapsed_ms": 18266,
           "active_players": [
             12
           ]
@@ -5755,7 +6037,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 13,
-          "elapsed_ms": 18625,
+          "elapsed_ms": 18422,
           "active_players": [
             13
           ]
@@ -5771,7 +6053,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 14,
-          "elapsed_ms": 18875,
+          "elapsed_ms": 18656,
           "active_players": [
             14
           ]
@@ -5787,7 +6069,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 15,
-          "elapsed_ms": 19125,
+          "elapsed_ms": 18922,
           "active_players": [
             15
           ]
@@ -5803,7 +6085,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 16,
-          "elapsed_ms": 19235,
+          "elapsed_ms": 19016,
           "active_players": [
             16
           ]
@@ -5819,7 +6101,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 17,
-          "elapsed_ms": 36016,
+          "elapsed_ms": 35594,
           "active_players": [
             17
           ]
@@ -5835,7 +6117,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 18,
-          "elapsed_ms": 36219,
+          "elapsed_ms": 35766,
           "active_players": [
             18
           ]
@@ -5851,7 +6133,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 19,
-          "elapsed_ms": 36375,
+          "elapsed_ms": 35937,
           "active_players": [
             19
           ]
@@ -5867,7 +6149,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 20,
-          "elapsed_ms": 36453,
+          "elapsed_ms": 36016,
           "active_players": [
             43
           ]
@@ -5883,7 +6165,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 21,
-          "elapsed_ms": 36485,
+          "elapsed_ms": 36047,
           "active_players": [
             44
           ]
@@ -5899,7 +6181,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 22,
-          "elapsed_ms": 36500,
+          "elapsed_ms": 36062,
           "active_players": [
             45
           ]
@@ -5915,7 +6197,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 23,
-          "elapsed_ms": 36516,
+          "elapsed_ms": 36078,
           "active_players": [
             46
           ]
@@ -5931,7 +6213,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 24,
-          "elapsed_ms": 36532,
+          "elapsed_ms": 36094,
           "active_players": [
             47
           ]
@@ -5947,7 +6229,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 25,
-          "elapsed_ms": 36563,
+          "elapsed_ms": 36109,
           "active_players": [
             48
           ]
@@ -5963,7 +6245,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 26,
-          "elapsed_ms": 36578,
+          "elapsed_ms": 36141,
           "active_players": [
             49
           ]
@@ -5979,7 +6261,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 27,
-          "elapsed_ms": 36625,
+          "elapsed_ms": 36187,
           "active_players": [
             50
           ]
@@ -5995,7 +6277,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 28,
-          "elapsed_ms": 36657,
+          "elapsed_ms": 36219,
           "active_players": [
             51
           ]
@@ -6011,7 +6293,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 29,
-          "elapsed_ms": 36672,
+          "elapsed_ms": 36234,
           "active_players": [
             52
           ]
@@ -6027,7 +6309,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 30,
-          "elapsed_ms": 36703,
+          "elapsed_ms": 36250,
           "active_players": [
             53
           ]
@@ -6043,7 +6325,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 31,
-          "elapsed_ms": 36719,
+          "elapsed_ms": 36266,
           "active_players": [
             54
           ]
@@ -6059,7 +6341,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 32,
-          "elapsed_ms": 36735,
+          "elapsed_ms": 36281,
           "active_players": [
             55
           ]
@@ -6075,7 +6357,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 33,
-          "elapsed_ms": 36750,
+          "elapsed_ms": 36312,
           "active_players": [
             56
           ]
@@ -6091,7 +6373,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 34,
-          "elapsed_ms": 36766,
+          "elapsed_ms": 36328,
           "active_players": [
             57
           ]
@@ -6107,7 +6389,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 35,
-          "elapsed_ms": 36782,
+          "elapsed_ms": 36344,
           "active_players": [
             58
           ]
@@ -6123,7 +6405,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 36,
-          "elapsed_ms": 36813,
+          "elapsed_ms": 36359,
           "active_players": [
             59
           ]
@@ -6139,7 +6421,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 37,
-          "elapsed_ms": 36828,
+          "elapsed_ms": 36391,
           "active_players": [
             60
           ]
@@ -6155,7 +6437,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 38,
-          "elapsed_ms": 36844,
+          "elapsed_ms": 36406,
           "active_players": [
             61
           ]
@@ -6171,7 +6453,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 39,
-          "elapsed_ms": 36875,
+          "elapsed_ms": 36422,
           "active_players": [
             62
           ]
@@ -6187,7 +6469,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 40,
-          "elapsed_ms": 36907,
+          "elapsed_ms": 36469,
           "active_players": [
             63
           ]
@@ -6203,7 +6485,7 @@
           "start_turn": 128,
           "turn": 128,
           "frames": 41,
-          "elapsed_ms": 37110,
+          "elapsed_ms": 36672,
           "active_players": []
         }
       },
@@ -6217,7 +6499,7 @@
           "start_turn": 128,
           "turn": 129,
           "frames": 42,
-          "elapsed_ms": 37235,
+          "elapsed_ms": 36797,
           "active_players": [
             0
           ]
@@ -6233,7 +6515,7 @@
           "start_turn": 128,
           "turn": 129,
           "frames": 42,
-          "elapsed_ms": 37235,
+          "elapsed_ms": 36797,
           "active_players": [
             0
           ]
@@ -6257,9 +6539,9 @@
     "gameplay_mutation_refusals": 129,
     "human_wait_has_no_callbacks": true,
     "receipt": {
-      "path": "D:\\civ5-cl8-20261012\\cl8\\pending-full-01\\run.json",
-      "bytes": 1445141,
-      "sha256": "3a596756b955afbe0a37fcea6a7ca179ff276952ce938c1c9073c88315991f63"
+      "path": "D:\\civ5-cl8-20261012\\cl8\\pending-final-01\\run.json",
+      "bytes": 1446539,
+      "sha256": "0fdc5b8acdf82e4ce9215233c0f92de63e754dfcb26c5898297aea9f08281831"
     },
     "standalone_parity": "PASS",
     "cl5_r129_observation_bytes_equal": true
@@ -6842,6 +7124,11 @@
       "probe": "city-03",
       "status": "FAIL",
       "reason": "Probe compared live elapsed clocks; now compares all timer control fields and records clocks separately"
+    },
+    {
+      "probe": "hooks-final-01",
+      "status": "FAIL",
+      "reason": "Probe popup queue assertion: hook harness had not enqueued its original LeaderHeadRoot context; receiver now records that event. Native aggregation vectors had passed."
     }
   ],
   "snapshot_hash": {
