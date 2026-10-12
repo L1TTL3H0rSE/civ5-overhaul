@@ -18,6 +18,15 @@ class Preparation(unittest.TestCase):
         paths=inputs(dict(name='cl4-a'),Path('private'))
         self.assertIn(Path('private/host/work/cl4/ui-inventory.json'),paths)
 
+    def test_source_lua_fixtures_are_required_before_native_start(self):
+        for name,fixture in [('cl2','host/cl2_probe/hud.lua'),
+                             ('cl6-diplomacy','host/cl6_probe/two_introductions.lua')]:
+            paths=inputs(dict(name=name),Path('private'))
+            source=Path('private')/fixture
+            self.assertIn(source,paths)
+            with patch.object(Path,'is_file',lambda p:p!=source):
+                self.assertEqual(missing_inputs(paths),[str(source)])
+
     def test_required_native_order(self):
         names=['trade-edit-full','unit-move','cl7-case-gold_unit','cl6-diplomacy','cl5-canonical']
         self.assertEqual(sorted(names,key=lambda n:priority(dict(name=n))),list(reversed(names)))

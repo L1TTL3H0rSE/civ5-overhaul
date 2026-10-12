@@ -37,7 +37,9 @@ def inputs(task, root=ROOT):
     if name.startswith('cl5-case-'): paths.append(root/'host/cl5_lab.cpp')
     if name.startswith('cl4-'):
         paths += [root/'host/cl4_probe'/n for n in ('objects.lua','selection.lua','actions.lua','framework.lua','notifications.lua')]
-    if name=='cl2': paths.append(root/'stand/evidence/cl2-core-in-process.json')
+    if name=='cl2':
+        paths += [root/'stand/evidence/cl2-core-in-process.json',root/'host/cl2_probe/hud.lua']
+    if name=='cl6-diplomacy': paths.append(root/'host/cl6_probe/two_introductions.lua')
     mods=Path.home()/"Documents/My Games/Sid Meier's Civilization 5/MODS"
     if name=='cl6-localization': paths.append(mods/'(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua')
     if name=='cl6-mods':
