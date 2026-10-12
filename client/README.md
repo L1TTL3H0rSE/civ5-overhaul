@@ -1,5 +1,8 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C4i -->
+**C4i — PARTIAL, pinned CL6, IMPLEMENTER 14a.** Baseline 30/125 → bound 78/125 → final 93/125 clean lifecycles; 22/22 addins executed, 19 root chunks completed (descendant failures retained). C4: 1607 PASS / 2 FAIL / 231 NOT RUN of 1840, including C4j's 75 new vectors. M1 stays 707/707, self-test and P2 `8f206612…`; SV stays 915/22/131 of 1068. Owner M2 pixels are **NOT VERIFIED**. See [evidence](../stand/evidence/c4i-m2.json) and [remaining gaps](spec/c4i-open-questions.md).
+<!-- /C4i -->
 **C4h — PARTIAL, pinned CL5.** All ten native areas were addressed before the first fresh M2 generation. The final T128 load and T129 resume each have 30/125 clean context lifecycles and 22/22 executed addins (11 top-level completions); PreGame, core hooks, localization and renderer/provider gaps remain explicit. C4 is 1522 PASS / 5 FAIL / 238 NOT RUN of 1765; SV preserves its measured baseline 915/22/131 of 1068; M1 remains 707/707, self-test PASS and `8f206612…`. Owner M2 pixels are **NOT VERIFIED**. See [C4h evidence](../stand/evidence/c4h-m2.json) and [named gaps](spec/c4h-open-questions.md).
 
 ## C6f strategic layers and clicks
