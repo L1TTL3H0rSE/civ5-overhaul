@@ -106,6 +106,10 @@ int cl8NativeCall(lua_State* L) {
                         "CL8 operation refused inside an AI-progress callback");
         } else if(core->engine.hooks.executing) {
             requireCore(cl8HookRead(type,name),"CL8 operation refused inside a synchronous GameEvents hook");
+        } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0) {
+            requireCore((!strcmp(type,"City") && !strcmp(name,"Plot"))
+                || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
+                "CL8 operation refused during a mandatory human choice");
         } else if(core->busy) {
             requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }

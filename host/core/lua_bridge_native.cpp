@@ -10,6 +10,7 @@
 #include "../cl7_readback.cpp"
 #include "../cl7_probe/lab.cpp"
 #include "../cl6_probe/selection_lab.cpp"
+#include "../cl8_native.cpp"
 
 extern "C" __declspec(dllexport) void Civ5CL4UpdateNotifications(int player) {
     GET_PLAYER((PlayerTypes)player).GetNotifications()->Update();

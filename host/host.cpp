@@ -417,6 +417,8 @@ struct UserInterface : UserInterfaceStubs {
     ScriptSystem* script;
     Database::Connection* db;
     int selectedPlayer, selectedUnit;
+    int commandCityPlayer, commandCity;
+    bool commandCityScreenUp;
     unsigned scratchDeal;
     bool dealInTransit;
     int offerTradeRepeatCount;
@@ -426,7 +428,19 @@ struct UserInterface : UserInterfaceStubs {
     bool noPopups, movedUnit, selectedUnitRevealing;
     InterfaceModeTypes mode;
     bool noCycle, policyNotificationSeen, diploActive, combatFocus;
-    UserInterface() : ctx(NULL), script(NULL), db(NULL), selectedPlayer(-1), selectedUnit(-1), scratchDeal(UINT_MAX), dealInTransit(false), offerTradeRepeatCount(0), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    UserInterface() : ctx(NULL), script(NULL), db(NULL), selectedPlayer(-1), selectedUnit(-1), commandCityPlayer(-1), commandCity(-1), commandCityScreenUp(false), scratchDeal(UINT_MAX), dealInTransit(false), offerTradeRepeatCount(0), unitMessageSequence(0), endTurn(false), cycle(0), noPopups(false), movedUnit(false), selectedUnitRevealing(false), mode(INTERFACEMODE_SELECTION), noCycle(false), policyNotificationSeen(false), diploActive(false), combatFocus(false) { memset(dirty, 0, sizeof dirty); }
+    virtual void selectCityFromCommand(ICvCity1* city) {
+        ClearSelectionList();
+        commandCityPlayer=city->GetOwner(); commandCity=city->GetID();
+        if(!commandCityScreenUp) CvInterfacePtr<ICvGame1>(ctx->GetGame())->EndTurnTimerSemaphoreIncrement();
+        commandCityScreenUp=true;
+    }
+    ICvCity1* getHeadSelectedCity() override {
+        if(commandCity<0) return UserInterfaceStubs::getHeadSelectedCity();
+        CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)commandCityPlayer));
+        return owner->GetCity(commandCity);
+    }
+    bool isCitySelection() override { return commandCity>=0 ? true : UserInterfaceStubs::isCitySelection(); }
     bool IsDealInTransit() override { R1_ICV("ui.IsDealInTransit") return dealInTransit; }
     void SetDealInTransit(bool value) override {
         if (cl3events::active()) { cl3events::Event cl3_event("ui", "ui.SetDealInTransit"); cl3_event.arg("value", "bool", cl3events::boolean(value)); cl3_event.emit(); }
@@ -580,7 +594,7 @@ struct UserInterface : UserInterfaceStubs {
         if (!ctx || !unit || !clear || toggle || sound || unit->GetOwner() != CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetActivePlayer()) {
             engineUnsupported("ui.selectUnit.mode"); return;
         }
-        selectedPlayer = unit->GetOwner(); selectedUnit = unit->GetID();
+        selectedPlayer = unit->GetOwner(); selectedUnit = unit->GetID(); commandCityPlayer=commandCity=-1;
         ICvUnit1* check = GetHeadSelectedUnit();
         bool valid = check && check->GetOwner() == selectedPlayer && check->GetID() == selectedUnit &&
             check->IsSelected() && GetLengthSelectionList() == 1;
@@ -715,12 +729,16 @@ struct UserInterface : UserInterfaceStubs {
     bool IsUnitSelected(PlayerTypes player, int unit) override { R1_ICV("ui.IsUnitSelected") return selectedUnit >= 0 && selectedPlayer == player && selectedUnit == unit; }
     ICvPlot1* getSelectionPlot() override {
         R1_ICV("ui.getSelectionPlot")
+        if(commandCity>=0) {
+            CvInterfacePtr<ICvCity1> city(getHeadSelectedCity());
+            return city ? CvInterfacePtr<ICvMap1>(ctx->GetMap())->GetPlot(city->GetX(),city->GetY()) : NULL;
+        }
         ICvUnit1* unit = GetHeadSelectedUnit();
         ICvPlot1* plot = unit ? unit->GetPlot() : NULL;
         if (unit) unit->Destroy();
         return plot;
     }
-    bool isCitySelected(ICvCity1*) override { R1_ICV("ui.isCitySelected") return false; }
+    bool isCitySelected(ICvCity1* city) override { R1_ICV("ui.isCitySelected") return commandCity>=0 && city && city->GetOwner()==commandCityPlayer && city->GetID()==commandCity; }
     bool RemoveFromSelectionList(ICvUnit1* unit) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("ui", "ui.RemoveFromSelectionList");
@@ -764,7 +782,7 @@ struct UserInterface : UserInterfaceStubs {
     void DLLCALL Destroy() override { R1_ICV("ui.Destroy")}
     bool isDiploActive() override { R1_ICV("ui.isDiploActive") return diploActive; }
     bool isPopupUp() override { R1_ICV("ui.isPopupUp") return false; }
-    bool isCityScreenUp() override { R1_ICV("ui.isCityScreenUp") return false; }
+    bool isCityScreenUp() override { R1_ICV("ui.isCityScreenUp") return commandCityScreenUp; }
     ICvUnit1* GetHeadSelectedUnit() override {
         R1_ICV("ui.GetHeadSelectedUnit")
         if (selectedUnit < 0) return NULL;

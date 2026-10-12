@@ -91,6 +91,18 @@ struct Cl4UserInterface : UserInterface {
         event.arg("city", "ICvCity1*", cl3events::city(city));
         event.arg("testProduction", "bool", "false"); event.emit();
     }
+    void selectCityFromCommand(ICvCity1* city) override {
+        if(!clientUiEnabled) { UserInterface::selectCityFromCommand(city); return; }
+        CvInterfacePtr<ICvCity1> previous(getHeadSelectedCity());
+        selectCity(city,false);
+        if(!cityScreenUp) {
+            CvInterfacePtr<ICvGame1>(ctx->GetGame())->EndTurnTimerSemaphoreIncrement(); cityScreenUp=true;
+            cl3events::Event event("ui","CL6.CityScreenChanged"); event.arg("up","bool","true"); event.emit();
+        }
+        updateCityScreen(previous.get());
+        cl3events::Event event("ui","CL8.CityScreenEntered");
+        event.arg("city","ICvCity1*",cl3events::city(city)); event.emit();
+    }
     ICvPlot1* getSelectionPlot() override {
         if (!clientUiEnabled) return UserInterface::getSelectionPlot();
         if (explicitPlot) {

@@ -224,6 +224,13 @@ CIV5CORE_API int civ5core_lua_set_ai_progress(civ5core_handle handle,lua_State* 
  * explicitly read-only operations in CL8 pending/progress/hook windows.
  */
 CIV5CORE_API int civ5core_lua_install_locale(civ5core_handle handle,lua_State* root);
+/* Shared player_v1 city_select: owned plot, native production prompt when empty,
+ * selected city/plot and city-screen timer semaphore. Requires idle or returned
+ * mandatory human choice, never pending diplomacy. JSON is the command reply.
+ * Existing civ5core_ui_select_city remains a selection-only CL4 operation.
+ */
+CIV5CORE_API const char* civ5core_ui_select_city_at_plot(civ5core_handle handle,int x,int y);
+CIV5CORE_API int civ5core_lua_install_city_select(civ5core_handle handle,lua_State* root);
 #ifdef __cplusplus
 }
 #endif
