@@ -3206,6 +3206,303 @@
         "Fresh owner DATA registry comparison changes exactly 141 StateName values in 56 Improvements rows; five other registry hashes and input DB unchanged.",
         "The two conflicting historical C4j vectors remain intact and explicitly superseded; loaded native art mode for context 118 remains unqualified."
       ]
+    },
+    {
+      "step": "c4m-rich-lines",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 10202112,
+        "sha256": "f35ad556d6cc76562b11b4fbb7e239162e3706a4adad8a8db6d2c04d98b5f1c3"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 220292,
+        "sha256": "3f37205c43d4c77aed0c94a9d5753c93b1b890d578c05639a3713366a7615f7b"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-rich-lines\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 382187662539,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-rich-lines\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 382204224142,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-rich-lines\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 382219411801,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 106,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-rich-lines\\c4m-observed.json",
+          "bytes": 1289540,
+          "sha256": "81b02b10872e63ecc2218d4a467621914dd67be5b29ab781c27a7dd0b10bdcdc"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-rich-lines-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-rich-lines-m3\\m3-ui-run.json",
+          "bytes": 3887573,
+          "sha256": "0b772118fd90988bde7a426221d8e921769174f39dcec54bbd4c4f5d556fd490"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 38438.106646,
+          "sha256": "cad3916d09bba9c0b3d00d35d15613fac7b1486cb87c98b48828d43ad9127171"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 38482.3802982,
+          "sha256": "cad3916d09bba9c0b3d00d35d15613fac7b1486cb87c98b48828d43ad9127171"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 38525.9524579,
+          "sha256": "cad3916d09bba9c0b3d00d35d15613fac7b1486cb87c98b48828d43ad9127171"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 6.065056562423706,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-lines-build.log",
+            "bytes": 285,
+            "sha256": "af991fa6f55cc4253d39e8061e866fc1a60d52f8da6d31c3526b63403811f9be"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-rich-lines",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 520.9009051322937,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-lines-m2.log",
+            "bytes": 884,
+            "sha256": "ca4c4472dc35b97c802fa84b3ad7e42ad21c345b1c726d5413aa880641e6b47a"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.9643795490264893,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-lines-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-rich-lines-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-rich-lines",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 407.23377776145935,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-lines-m3.log",
+            "bytes": 852,
+            "sha256": "9d48aba92f70e50641eee7c6256a771b6b469030f2abf34a6cfd1fe8e581062a"
+          }
+        }
+      ],
+      "storage_bytes_before": 32101354107,
+      "cause_group": "C4l multiline truncation",
+      "newly_complete": [],
+      "c4l": {
+        "PASS": 190,
+        "FAIL": 0,
+        "NOT_RUN": 32,
+        "total": 222,
+        "artifact": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-rich-lines\\c4l-vectors.json",
+          "bytes": 920839,
+          "sha256": "451411e96ba4c98601b7f474a006c73e288204dc8dabca39c47197159f1c54b9"
+        }
+      },
+      "limits": [
+        "Shared bitmap text measurement uses the maximum explicit line width and resets the truncation pen at NEWLINE; wrapping remains disabled with positive truncation.",
+        "Two focused self-test cases cover fitting multiline text and second-line truncation. All 48 rich-text vectors and the unchanged M1/P2 frame pass.",
+        "Standalone TextButton sizing and TopPanel numeric formatting remain separately unqualified; no generic autosize or number formatter was introduced."
+      ]
     }
   ],
   "c6h_data_readback": {

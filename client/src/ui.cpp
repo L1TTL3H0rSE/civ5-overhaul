@@ -117,22 +117,26 @@ TextRun measure(const Font &f, const std::string &text, double wrap, double trun
         }
     }
     run.stackDepth = (int)colors.size() - 1;
-    double width = 0;
-    bool single = true;
+    double width = 0, lineWidth = 0;
     for (size_t i = 0; i < chars.size(); ++i) {
-        if (chars[i].ch == '\n' && chars[i].font == &f)
-            single = false;
-        else
-            width += chars[i].advance();
+        if (chars[i].ch == '\n' && chars[i].font == &f) lineWidth = 0;
+        else lineWidth += chars[i].advance();
+        width = std::max(width, lineWidth);
     }
     if (truncate > 0) {
         wrap = -1;
-        if (single && width > truncate) {
+        if (width > truncate) {
             run.truncated = true;
             double pen = 0, marker = f.glyph('.').advance() * 3;
             size_t n = 0;
-            while (n < chars.size() && pen + chars[n].advance() + marker <= truncate)
-                pen += chars[n++].advance();
+            while (n < chars.size()) {
+                if (chars[n].ch == '\n' && chars[n].font == &f) pen = 0;
+                else {
+                    if ((int)(pen + chars[n].advance() + marker) > truncate) break;
+                    pen += (int)chars[n].advance();
+                }
+                ++n;
+            }
             chars.erase(chars.begin() + n, chars.end());
             for (int i = 0; i < 3; ++i) chars.push_back(TextAtom('.', &f, initial));
         }
@@ -1286,6 +1290,13 @@ J constants() {
     return c;
 }
 void uiSelfTest() {
+    std::string metrics="<glyphgen><textures width='8' height='8'/><glyphs ascent='13' descent='2'><glyph ch='46' b='5'/><glyph ch='65' b='13'/></glyphs></glyphgen>";
+    Font font(Bytes(metrics.begin(),metrics.end()));
+    TextRun fitting = measure(font, "A[NEWLINE]A", -1, 15, 0);
+    require(!fitting.truncated && fitting.size.x == 13, "C4l truncation measures maximum explicit line width");
+    TextRun truncated = measure(font, "A[NEWLINE]AAAA", -1, 30, 0);
+    require(truncated.truncated && truncated.visible == "A\nA..." && truncated.lineWidths.size() == 2 && truncated.lineWidths[1] == 28,
+            "C4l truncation resets the pen at explicit newline and stops at first rejected glyph");
     Locale locale;
     require(locale.lookup("{plain:upper}", J::array()) == "PLAIN" && locale.diagnostic.empty(), "named upper needs no positional argument");
     require(locale.lookup("prefix {1_Name} suffix", J::array()).empty() && locale.diagnostic == "missing positional argument 1",
