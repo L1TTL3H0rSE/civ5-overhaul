@@ -59,7 +59,8 @@ def main():
         assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==9
         before=core.json('observe')
         assert core.execute('return Locale.ToNumber(1234567,"#,##0"),Locale.ConvertTextKey("TXT_KEY_CIV_ROME_SHORT_DESC")',2)==['1,234,567','Rome']
-        assert core.execute('return pcall(PreGame.IsVictory,0)',2)[0] is False
+        assert core.execute('return PreGame.IsVictory(0)',1)==[rows[0]['enabled']]
+        assert core.execute('return pcall(PreGame.GetGameSpeed)',2)[0] is False
         assert not core.dll.civ5core_lua_install_locale(core.handle,core.state)
         arg=argument(1234.0); assert not core.dll.civ5core_localize(core.handle,b'{1:number #,##0}',c.byref(arg),1,1)
         assert core.json('observe')==before

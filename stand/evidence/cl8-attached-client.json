@@ -7082,7 +7082,12 @@
     "status": "OPEN"
   },
   "pregame_locale": {
-    "status": "NOT RUN"
+    "status": "PASS",
+    "receipt": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\providers-final-01\\run.json",
+      "bytes": 3774,
+      "sha256": "dd6b45a234dc4bf4360cc1382cdd78495fc4b98d1beaf6006b733a33ce0cfbba"
+    }
   },
   "regressions": {
     "status": "NOT RUN"
@@ -7293,18 +7298,18 @@
     "binaries": [
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
-        "bytes": 1603072,
-        "sha256": "4d556033275aed8d0efc827e85c2c607521fb5774f0ba9415126cfac8711b6c2"
+        "bytes": 1622528,
+        "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
       },
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
-        "bytes": 1336320,
-        "sha256": "108da60d0b3413ce85bc003be5a1074205b478fbeef061d6008db3e26993c0f8"
+        "bytes": 1341952,
+        "sha256": "1154f9f23195acefd5233034855cd3726ff9b33caad0869ea49345df6e914288"
       },
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
-        "bytes": 17362432,
-        "sha256": "f476a1ab4c03d3f2047ff3ecd902541530839bb4a17ee747e950f556e874caa4"
+        "bytes": 17363456,
+        "sha256": "365ad6348f59f3dc14902f6d2a775e3df9b94a15dc944a127ce48ab183d96f96"
       },
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
@@ -7313,9 +7318,9 @@
       }
     ],
     "load": {
-      "open_seconds": 0.04522989999532001,
-      "load_seconds": 16.44704929999716,
-      "private_loaded_bytes": 211857408,
+      "open_seconds": 0.01969960000133142,
+      "load_seconds": 10.895943100003933,
+      "private_loaded_bytes": 211255296,
       "cl4_ui_enabled": true
     },
     "victories": [
@@ -7437,14 +7442,10 @@
     "pending_locale": "PASS",
     "legacy_idle_guards": "PASS",
     "input_unchanged": true,
-    "record": {
-      "path": "D:\\civ5-cl8-20261012\\cl8\\providers-02\\run.json",
-      "bytes": 3773,
-      "sha256": "5572aad93786f2f83cf0a1eb6aa63ea4871d042ab1c6e00df4c5bdce7b504df5"
-    },
-    "limits": [
-      "ToNumber Lua adapter accepts only common numeric #/0/comma/decimal patterns, at most 9 decimal positions; CL7 advanced patterns remain available through its existing formatter API.",
-      "PreGame.IsVictory remains idle-only, as other CL6 PreGame getters."
-    ]
+    "receipt": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\providers-final-01\\run.json",
+      "bytes": 3774,
+      "sha256": "dd6b45a234dc4bf4360cc1382cdd78495fc4b98d1beaf6006b733a33ce0cfbba"
+    }
   }
 }

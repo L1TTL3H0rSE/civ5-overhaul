@@ -66,7 +66,7 @@ int pregameQuery(lua_State* L) {
     int option = numericOption ? lua_tointeger(L, 1) : 0;
     const char* key = (kind == PG_GetMapOption || (kind == PG_GetGameOption && !numericOption)) ? luaL_checkstring(L, 1) : NULL;
     try {
-        checkClientLua(bridgeHandle(L), L);
+        checkClientLua(bridgeHandle(L), L, kind==PG_IsVictory);
         requireCore(!usesSlot || (player >= 0 && player < MAX_PLAYERS), "PreGame slot outside loaded player domain");
         PlayerTypes p = (PlayerTypes)player;
         CvInterfacePtr<ICvPreGame1> pre(core->context->GetPreGame());
