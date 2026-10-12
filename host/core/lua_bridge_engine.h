@@ -25,10 +25,25 @@ struct Cl4FrameworkScript : ScriptSystem {
     }
 };
 
+struct Cl8LeaderMessage {
+    int player, state, animation, data;
+    std::string text;
+    Cl8LeaderMessage(int p, int s, const char* t, int a, int d)
+        : player(p), state(s), animation(a), data(d), text(t ? t : "") {}
+};
+
 struct Cl4Engine : Engine {
     Cl4FrameworkScript framework;
     bool frameworkActive;
-    Cl4Engine() : frameworkActive(false) {}
+    bool pendingLuaEnabled, leaderRootUp;
+    std::deque<Cl8LeaderMessage> leaderMessages;
+    Cl4Engine() : frameworkActive(false), pendingLuaEnabled(false), leaderRootUp(false) {}
+    void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message,
+                                         LeaderheadAnimationTypes animation, int data) override {
+        Engine::GameplayDiplomacyAILeaderMessage(player, state, message, animation, data);
+        if (pendingLuaEnabled && g.status != "fail")
+            leaderMessages.push_back(Cl8LeaderMessage(player, state, message, animation, data));
+    }
     ICvEngineScriptSystem1* GetScriptSystem() override {
         return frameworkActive ? &framework : Engine::GetScriptSystem();
     }

@@ -1,7 +1,7 @@
 // Included in civ5core64.cpp to share its handle/thread/error boundary, not the command parser.
 namespace {
-void checkClientLua(civ5core_handle id, lua_State* L) {
-    checkLoaded(id);
+void checkClientLua(civ5core_handle id, lua_State* L, bool pendingRead = false) {
+    checkLoaded(id, pendingRead && core && core->engine.pendingLuaEnabled && core->turnFiber);
     requireCore(L && core->attached && core->attachmentReady, "CL4 requires attached client Lua");
     lua_pushlightuserdata(L, &attachedKey); lua_rawget(L, LUA_REGISTRYINDEX);
     civ5core_handle* marker = (civ5core_handle*)lua_touserdata(L, -1);
@@ -48,7 +48,7 @@ int installUi(lua_State* L) {
 extern "C" int civ5core_lua_push_scratch_deal(civ5core_handle id, lua_State* L) {
     coreError.clear();
     try {
-        checkClientLua(id, L);
+        checkClientLua(id, L, true);
         core->engine.ui.publishScratchDeal();
         CvInterfacePtr<ICvDeal1> deal(core->engine.ui.GetScratchDeal());
         requireCore(deal.get() != NULL, "DLL scratch deal missing after allocation");
@@ -103,3 +103,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 #include "lua_bridge_data.cpp"
 #include "lua_bridge_mods.cpp"
 #include "lua_bridge_hud_ui.cpp"
+#include "lua_bridge_pending.cpp"

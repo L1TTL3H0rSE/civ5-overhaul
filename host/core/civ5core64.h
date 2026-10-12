@@ -191,6 +191,16 @@ typedef struct civ5core_text_argument {
 } civ5core_text_argument;
 CIV5CORE_API const char* civ5core_localize(civ5core_handle handle,const char* key,
     const civ5core_text_argument* arguments,uint32_t count,int form);
+/* CL8 opt-in, install immediately after CL4 on the root before caching bindings.
+ * Native functions keep idle behavior; while interactive diplomacy is suspended
+ * only the explicit read list and shared-boundary answers are admitted.
+ * A dispatcher callback receives the original five AILeaderMessage arguments.
+ * Dispatch returns 1 delivered, 0 no new message, -1 error; it preserves the stack.
+ * The callback index refers to a function on this state's stack (not a registry ref).
+ */
+CIV5CORE_API int civ5core_lua_install_pending(civ5core_handle handle, lua_State* root);
+CIV5CORE_API int civ5core_lua_dispatch_pending(civ5core_handle handle, lua_State* state, int callback_index);
+CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif
