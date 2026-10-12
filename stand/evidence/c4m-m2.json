@@ -1579,5 +1579,38 @@
         "No native emissions or decision callbacks replayed; M3 observation unchanged."
       ]
     }
-  ]
+  ],
+  "c6h_data_readback": {
+    "PASS": 129,
+    "FAIL": 0,
+    "NOT RUN": 12,
+    "families": {
+      "c6h-camera3d": {
+        "PASS": 44,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "c6h-pick3d": {
+        "PASS": 28,
+        "FAIL": 0,
+        "NOT RUN": 3
+      },
+      "c6h-world": {
+        "PASS": 57,
+        "FAIL": 0,
+        "NOT RUN": 9
+      }
+    },
+    "data_adapter": {
+      "path": "client/tools/c4m_c6data.py",
+      "sha256": "e88a101a6703d37cc6059641dcdde60d5c8dcfb150972b4269dcdef13625cc63"
+    },
+    "artifact": {
+      "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-session\\c6h-data-vectors.json",
+      "bytes": 90273,
+      "sha256": "56895cc497076ed5d42d069eb0bc60f042a4e069dda9c983a2d010a6c683b3fb"
+    },
+    "data_vectors": 13,
+    "qualification": "13 own DATA-reader checks, separately from 116 C++ geometry/adapter checks. No loaded composed raster or final camera inferred."
+  }
 }

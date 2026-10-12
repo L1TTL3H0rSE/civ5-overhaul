@@ -256,6 +256,13 @@ def main():
         rows = []
         for vector in doc['vectors']:
             response = actual.get(vector['id'], dict(error=f'no valid runtime response; exit={result.returncode}'))
+            if args.suite == 'c6h':
+                from c4m_c6data import observe
+                data_observation = observe(vector['input'])
+                if data_observation is not None:
+                    response = data_observation
+                    summary['data_adapter'] = dict(path='client/tools/c4m_c6data.py',
+                        sha256=hashlib.sha256((REPO / 'client/tools/c4m_c6data.py').read_bytes()).hexdigest())
             if doc['family'] in ('C4-ARTREG', 'C4-ARTLABELS') and 'constructed_registries' in response.get('actual', {}):
                 built = response['actual']['constructed_registries']
                 metadata = {}
