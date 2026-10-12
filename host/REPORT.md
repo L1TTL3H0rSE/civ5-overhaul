@@ -1,3 +1,12 @@
+# CL8
+
+**STATUS: RUNNING — ENGINE, `codex/CL8`, 12 October.** The six engine deliverables
+have bounded owner-copy measurements; the final one-slot regression ledger is
+running. [Contract](core/README.md#cl8),
+[evidence](../stand/evidence/cl8-attached-client.json),
+[probe](cl8_probe/README.md). Final counts and limitations will be recorded here
+when the ledger completes. No original executable or rendered client was run.
+
 # C6h
 
 **STATUS: PARTIAL — ANALYST under 14a, `codex/C6h`. Implementers receive `client/spec` only.**

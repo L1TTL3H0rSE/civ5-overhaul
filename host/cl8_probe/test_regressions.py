@@ -1,0 +1,34 @@
+from pathlib import Path
+import json
+import unittest
+from unittest.mock import patch
+
+from host.cl8_probe.regressions import inputs, missing_inputs, priority
+
+
+class Preparation(unittest.TestCase):
+    def test_unit_requires_astra_before_native_start(self):
+        paths=inputs(dict(name='unit-move'),Path('private'))
+        astra=Path('private/host/work/r12/inputs/astra-cl0-20261010.Civ5Save')
+        self.assertIn(astra,paths)
+        with patch.object(Path,'is_file',lambda p:p!=astra):
+            self.assertEqual(missing_inputs(paths),[str(astra)])
+
+    def test_cl4_requires_ignored_inventory(self):
+        paths=inputs(dict(name='cl4-a'),Path('private'))
+        self.assertIn(Path('private/host/work/cl4/ui-inventory.json'),paths)
+
+    def test_required_native_order(self):
+        names=['trade-edit-full','unit-move','cl7-case-gold_unit','cl6-diplomacy','cl5-canonical']
+        self.assertEqual(sorted(names,key=lambda n:priority(dict(name=n))),list(reversed(names)))
+
+    def test_cl4_requires_files_referenced_by_inventory(self):
+        inventory=dict(vpui_sources=[dict(source='source.lua',copy='copied.lua')],probe_sources=[],context_paths={'context':['context.lua']})
+        with patch.object(Path,'is_file',return_value=True), patch.object(Path,'read_text',return_value=json.dumps(inventory)):
+            paths=inputs(dict(name='cl4-a'),Path('private'))
+        self.assertIn(Path('context.lua'),paths)
+        with patch.object(Path,'is_file',lambda p:p!=Path('copied.lua')):
+            self.assertEqual(missing_inputs(paths),['copied.lua'])
+
+
+if __name__=='__main__': unittest.main()

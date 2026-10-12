@@ -1,5 +1,7 @@
 # CL3 in-process gamecore integration
 
+The additive attached-client extensions are documented in [CL8](#cl8).
+
 `civ5core64.dll` runs the existing x64 host adapters and VP gamecore inside the
 caller's process. The public C ABI is [civ5core64.h](civ5core64.h). It supports one
 live core and one attached caller Lua state. All ABI calls, Lua binding calls,
@@ -876,3 +878,202 @@ from the final sources can instead populate the default output directory.
 Observed frontier items 3–6 (other client providers, source/XML resolution,
 controls and rendering) are outside this engine bridge delivery. The result is
 an engine-probe qualification, not acceptance of the unchanged in-game HUD.
+
+
+## CL8
+
+CL8 adds an opt-in surface for a retained attached Lua root while the CL5
+interactive native fiber waits for a decision. The private x64 bundle is
+`D:\civ5-cl8-20261012\out\cl8`; the frozen CL6 client bundle is unchanged.
+[Evidence](../../stand/evidence/cl8-attached-client.json) separates owner-save
+execution, repeatability, exact replay, and unmeasured client rendering.
+
+Install CL4 UI, CL6 HUD UI, then the CL8 providers on the attached root **before
+creating contexts or caching native functions**. The guards wrap native Game,
+Map, Fractal and LuaTypes functions; previously cached unguarded pointers are
+not a supported installation order. Use the existing shared `r1_lua.dll`.
+All entry points stay on the opening OS thread. Existing ABI signatures,
+ordinary idle operations, synchronous `end_turn`, and standalone callers retain
+their meanings. No VP source or patch was changed.
+
+| Additive C ABI | Contract |
+|---|---|
+| `civ5core_lua_install_pending(handle, root)` | Idle, attached root after CL4 UI; returns 1/0. Installs explicit native guards and the original diplomacy UI names. |
+| `civ5core_lua_dispatch_pending(handle, L, callback_index)` | Returned interactive diplomacy only. Calls the function at this stack index with original `(speaker, state, text, animation, data)`; FIFO, 1 delivered / 0 empty / -1 error. Stack depth is preserved. A delivered event is consumed even if its client callback errors; the native decision remains unanswered. |
+| `civ5core_lua_pending_response(handle, L, callback_index)` | Returned interactive diplomacy only. Runs one original button handler, stages its answer, and submits exactly one shared `player_v1` command if the handler succeeds. Returns 1/0 and preserves stack depth. This is a gameplay transaction, not rollback of arbitrary client UI globals. |
+| `civ5core_pending_lua_operations(handle)` | Borrowed JSON of explicit reads, answers, UI helpers, response-only preparation, optional providers and mandatory-choice operations. |
+| `civ5core_lua_connect_gameevents(handle, root)` / `civ5core_lua_disconnect_gameevents(handle)` | Idle, returns 1/0. Connect requires the guarded attached root and its existing C4l GameEvents namespace. Neither replaces listeners nor creates a second runtime. |
+| `civ5core_lua_set_ai_progress(handle, root, callback_index)` | Idle function stack index, or nil to disconnect; returns 1/0. Called between native interactive-turn frames with one copied JSON progress string. |
+| `civ5core_ui_select_city_at_plot(handle, x, y)` | Borrowed shared-command reply JSON. Requires CL4 + CL6 HUD UI; idle or returned mandatory human choice, never pending diplomacy or native execution. |
+| `civ5core_lua_install_city_select(handle, root)` | Idle 1/0 installer of original `UI.DoSelectCityAtPlot(nativePlot)`, which submits the shared city command and returns no Lua values on success. Invalid/refused selection raises a Lua error. |
+| `civ5core_lua_install_locale(handle, root)` | Idle 1/0 installer of native `Locale.ConvertTextKey` and `Locale.ToNumber`; preserves other Locale entries. |
+
+The existing PreGame installer additionally registers `PreGame.IsVictory(index)`;
+`civ5core_pregame` adds a `victories` array of `{index, enabled}` from loaded
+ICvPreGame1. Indices must be integers in the actual victory registry. This new
+read alone is admitted while waiting; old PreGame operations remain idle-only.
+Locale number formatting uses the engine CL7 transform, including `#,##0`,
+negative values and rounding. Lua ToNumber accepts bounded #/0/comma/decimal
+patterns (up to nine fractional positions); unsupported patterns and nonfinite
+numbers error. General typed CL7 formatting remains available through the old
+idle-only C ABI. Only the loaded en_US profile was qualified.
+
+### Pending diplomacy: exact permitted operations
+
+The following native methods are admitted by name; permission is never inferred
+from a Get/Is prefix. They still use the original native argument/type rules.
+`Player` means an instance in `Players`, `Team` an instance in `Teams`, etc.
+
+- **Game**: `GetActivePlayer`, `GetActiveTeam`, `GetGameTurn`, `GetGameState`, `GetGameSpeedType`, `GetDealDuration`, `GetPeaceDuration`, `GetNumActiveLeagues`, `GetActiveLeague`, `GetSpyThreshold`, `GetVassalageEnabledEra`, `IsGameMultiPlayer`, `IsHotSeat`, `IsInternetGame`, `IsOption`, `IsUnitedNationsActive`, `IsVictoryValid`, `GetMinimumVassalTurns`, `GetMinimumVoluntaryVassalTurns`, `GetResearchAgreementCost`, `GetRenewDeal`, `GetRenewDealGoldPerTurn`, `GetRenewDealResourceCount`, `IsExeWantForceResyncAvailable`.
+- **Player**: `GetID`, `GetTeam`, `GetName`, `GetNameKey`, `GetNickName`, `GetCivilizationType`, `GetCivilizationShortDescription`, `GetCivilizationShortDescriptionKey`, `GetCivilizationDescription`, `GetCivilizationAdjective`, `GetLeaderType`, `GetPlayerColor`, `GetCurrentEra`, `GetApproachTowardsUsGuess`, `GetMilitaryStrengthComparedToUs`, `GetEconomicStrengthComparedToUs`, `GetNumTurnsLockedIntoWar`, `GetTreatyWillingToOffer`, `GetWarDamageValue`, `GetWarDuration`, `GetWarScore`, `GetWarWearinessPercent`, `GetHighestWarWearinessPercent`, `GetNumUnassignedSpies`, `GetSpyPoints`, `GetGold`, `GetGoldPerTurn`, `CalculateGoldRate`, `GetNumResourceAvailable`, `GetResourceExport`, `GetResourceImport`, `GetAlly`, `IsAlive`, `IsEverAlive`, `IsHuman`, `IsMajorCiv`, `IsMinorCiv`, `IsBarbarian`, `IsDenouncingPlayer`, `IsDenouncedPlayer`, `IsDoF`, `IsWantsPeaceWithPlayer`, `IsAITeammateOfHuman`, `WasResurrectedThisTurnBy`, `CalculateDefensivePactLimit`, `GetCachedValueOfPeaceWithHuman`, `GetDealMyValue`, `GetWLTKDResourceTT`, `GetDiplomacyOpinionTable`, `GetDiplomacyOpinion`, `CanCommitVote`, `GetCommitVoteDetails`, `IsCurrentDealOfferChanged`, `IsTradeSanctioned`, `IsResearch`, `IsShowImports`, `Cities`, `GetCityByID`, `GetNumCities`, `GetNumUnits`, `GetScore`.
+- **Team**: `GetID`, `GetName`, `GetMaster`, `IsAtWar`, `IsHasMet`, `IsForcePeace`, `IsWarBlockedByPeaceTreaty`, `IsVassal`, `IsVassalOfSomeone`, `IsVassalLockedIntoWar`, `CanChangeWarPeace`, `CanDeclareWar`, `CanSetVassalTax`, `HasEmbassyAtTeam`, `IsResearch`, `IsTechTrading`, `IsDefensivePactTradingAllowed`, `IsAllowsOpenBordersToTeam`.
+- **Deal**: `GetFromPlayer`, `GetToPlayer`, `GetOtherPlayer`, `GetStartTurn`, `GetDuration`, `GetEndTurn`, `GetNumItems`, `ResetIterator`, `GetNextItem`, `GetGoldAvailable`, `GetReasonsItemUntradeable`, `GetSurrenderingPlayer`, `IsPossibleToTradeItem`, `BlockTemporaryForPermanentTrade`.
+- **City**: `GetID`, `GetName`, `GetX`, `GetY`, `GetPopulation`.
+- **League**: `GetID`, `IsInSession`, `GetTurnsUntilSession`, `GetTurnsUntilVictorySession`, `GetCoreVotesForMember`, `GetPotentialVotesForMember`, `GetEnactProposals`, `GetRepealProposals`, `GetResolutionName`, `GetChoicesForDecision`, `GetTextForChoice`.
+
+Additional pending UI reads are `UI.GetScratchDeal`, `UI.GetLeaderHeadRootUp`
+and `UI.GetOfferTradeRepeatCount`; `UI.SetLeaderHeadRootUp(boolean)` changes only
+the engine-owned leader-view flag. Optional `PreGame.IsVictory`,
+`Locale.ConvertTextKey` and `Locale.ToNumber` are read-only in this window.
+The existing copied-event drains, CL5 observation/legal/UI-state/turn-timer/answer
+lifecycle and CL7 player_state keep their own published pending contracts. All other installed ordinary CL4/Lua operations
+retain their refusal, including selection, notifications, saves, installers,
+gameplay mutators, and `Player.GetMilitaryMight`.
+
+Original answer calls map to one existing shared command, with legality checked
+against the current pending description:
+
+| Original Lua call | Shared operation / restriction |
+|---|---|
+| `UI.RequestLeaveLeader()` | `diplomacy_choice 0` for blank discussion/introduction; choice 1 for the supported mean-human warning. |
+| `Game.DoFromUIDiploEvent(event, speaker, a, b)` | The pending work-with-us, cooperative-war or mean-response event only; speaker/target and choice must match its description. |
+| `Players[pendingSpeaker]:DoTradeScreenClosed(true)` | `diplomacy_choice 0` for the current state-4 AI offer. |
+| `UI.DoProposeDeal()` / `UI.DoEqualizeDealWithHuman()` | Pending accepted offer / counteroffer choices 1 / 2 only where offered. |
+| Scratch `AddGoldTrade` / `ChangeGoldTrade` | `deal_gold`, validated giver and amount. |
+| Scratch `AddGoldPerTurnTrade` / `ChangeGoldPerTurnTrade` | `deal_gpt`, exact native deal duration. |
+| Scratch `AddAllowEmbassy` / `AddOpenBorders` | `deal_embassy` / `deal_open_borders`, exact participants and native duration where applicable. |
+| Scratch `RemoveByType(type, giver)` | Resolve the matching current item index, then one `deal_remove`. |
+
+A full original TradeLogic.OnBack calls `Deal.ClearItems` before refusing its
+offer. Call that handler through `civ5core_lua_pending_response`. Within this
+explicit transaction, scratch ClearItems is staged only for the pending state-4
+offer; it must be followed by that speaker's `DoTradeScreenClosed(true)`.
+The shared native decline performs the actual clear. Reads of the staged deal
+are refused, rather than returning an invented cleared view. The subsequent
+original `UI.SetOfferTradeRepeatCount(0)` and `UI.RequestLeaveLeader()` are the
+same response's UI completion, not additional commands. A missing answer,
+duplicate answer, wrong speaker, forbidden native operation or Lua exception
+refuses the transaction before native submission. Direct ClearItems outside
+this transaction stays refused. Resume/submit reentry from the handler is refused.
+
+The original LeaderHeadRoot.OnClose and the **complete** TradeLogic.OnBack
+state-4 branch answered the real `(9,12)` and `(16,4)` T128 decisions. The first
+wire answer is `diplomacy_choice -1 9 0` in the user's short notation. Resume
+continues the same native fiber, reaching R129 after the same 41 frames. The
+probe's popup queue is client-owned test state, not a renderer or a success
+stub. `CL8.LeavingLeaderViewMode` is an explicitly named copied engine event;
+no original scene acknowledgement is fabricated.
+
+The source audit also found apparently read-like functions which are **not
+read-only**: `Player.GetTotalValueToMe` / `GetTotalValueToMeNormal` write deal
+values through CvDealAI::GetDealValue; `IsTradeItemValuedImpossible` writes the
+native valuation cache; `Deal.GetRenewDealMessage` invokes native valuation and
+diplomacy message generation. They remain refused. Full TradeLogic population,
+all alternative diplomacy states, all include/helper branches, and complete
+rendered LeaderHeadRoot/DiploCorner contexts are NOT RUN. Ordinary scratch
+participant setters, arbitrary trade item kinds and unrelated diplomacy events
+are not opened by CL8.
+
+### Synchronous hooks and AI processing
+
+ICvEngineScriptSystem1 now enters the connected client's retained root
+synchronously, using `GameEvents[name].Call/TestAll/TestAny/AccumulateINT/Accumulate`.
+The client supplies its C4l aggregation and context ownership. Each method returns
+one aggregate, nil when unhandled; it is not a `(handled, value)` pair. CallHook
+initializes its boolean output to false; TestAll/TestAny preserve an unhandled
+seed; accumulators add the aggregate to the incoming integer/float seed. Arguments
+preserve native booleans, strings, ints, floats and nil. The stack is restored;
+transport errors emit `CL8.GameEventsError` and report unhandled. Native-created
+Lua threads share the same registry with a root-fallback environment; disconnect
+releases retained references, and Lua-close disconnects before native teardown.
+The inherited private query state remains in the same r1_lua module.
+
+During a synchronous hook, the pending read list is allowed, plus
+`Game.GetResourceUsageType`, `Map.GetPlot`, Plot `GetPlotCity/GetWorkingCity/
+GetResourceType/GetPlotIndex`, City `GetOwner/GetName/GetGameTurnAcquired/
+IsPuppet/IsResistance`, and Player `GetCityByID/AddNotification`. The last is the
+explicit native notification effect required by original NotificationPanel
+hooks. Other gameplay mutation is refused. Original SetPopulation and
+CityBoughtPlot handlers ran on the owner T128 turn; a PlayerCanConstruct veto
+changed actual DLL eligibility and shared production acceptance, then removal
+restored legal construction. This qualifies synchronous return consumption,
+not every gameplay hook family.
+
+AI UI callbacks get the read list plus `Game.GetNumGameTurnActive`, optional
+read-only providers and existing safe copied-event drains. Commands and ordinary
+CL4 mutation remain refused. Each callback runs in a temporary coroutine with a
+100,000 Lua-instruction budget; an error is copied as `CL8.AIProgressError`, then
+the native turn continues. Native C calls are cooperative and not preempted by
+this Lua instruction budget. No callback is scheduled during the human wait,
+and the human has no deadline. The probe exercised 43 successful callbacks,
+one deliberate budget error, mutation refusals and exact standalone replay.
+
+### City selection and pending snapshots
+
+New shared wire: `1 ID TURN human_active PLAYER CITY_ID city_select X Y -`.
+The boundary checks owned city identity/coordinates, active human turn and the
+native city-screen block. Execution clears unit selection, selects the city and
+plot, opens the city screen once, and holds its native timer semaphore once.
+An empty non-puppet, non-razing city's queue calls actual `CvCity::chooseProduction`;
+it does not choose a build or clear the mandatory production blocker. The native
+result reports `production_requested`. The same boundary serves standalone and
+attached clients. Existing CL4 `ui_select_city` stays selection-only.
+
+At a returned **mandatory human choice**, the native method exception is only
+Player.GetCityByID and City.Plot; the new UI.DoSelectCityAtPlot and UI.IsCityScreenUp
+support the original CityView selection route. The common optional read-only
+Locale/PreGame and leader/scratch helpers above retain their own permission.
+This is a separate phase from pending diplomacy. Actual R129 empty production,
+foreign/blocked refusal, repeated selection, timer semantics, unit clearing and
+standalone command parity were measured; full rendered CityView is NOT RUN.
+
+C5B-PENDING-SNAPSHOT is **FOUND**, with no normalization or VP patch. Original
+Demographics.GetArmyValue calls Player.GetMilitaryMight for IDs 0..43. Its const
+native getter calls updateMightStatistics through const_cast when the cache is
+old, writing serialized might/cache-turn fields. An isolated owner-copy run
+reproduced `volatile.state_hash_players = 1f2288e10c769211` exactly from baseline
+`12e2f2aab57b597d`: 23 changed bytes in the player block, equal serialized length,
+all bytes outside players equal, observations byte-equal. The four squad setters
+and notification rebroadcast/update did not reproduce the difference. Idle
+native getter semantics are preserved; the pending guard refuses this getter.
+See evidence for source hashes, offsets, raw dumps and C5b trace identity.
+
+### Reproduction and limits
+
+Run directories are junctions into `D:\civ5-cl8-20261012`; use a new output name,
+never delete a prior attempt. `host/cl8_probe/prepare.py` prepares hashed copies
+from the read-only CL7 bundle and owner CL0 save directory, including the ignored
+R12 astra save and CL4 inventory. The final runner checks every row's required
+inputs before any native launch and rechecks per row. A missing path is NOT RUN
+with a preparation reason, not FAIL. Optional absent files recorded as null by
+the inherited mod catalogue are not required inputs. Files actually read are
+hashed before/after. Native slots=1; no test process is killed.
+
+```powershell
+python host/cl8_probe/build.py --name new-build --jobs 2 civ5core64 civ5core64-link-final
+python host/cl8_probe/pending.py --out host/work/cl8/new-pending --ai-progress --full-handlers
+python host/cl8_probe/canonical.py --attached host/work/cl8/new-pending --out host/work/cl8/new-canonical.json
+python host/cl8_probe/hooks.py --out host/work/cl8/new-hooks
+python host/cl8_probe/providers.py --out host/work/cl8/new-providers
+python host/cl8_probe/city.py --out host/work/cl8/new-city
+python host/cl8_probe/regressions.py --out host/work/cl8/new-ledger --workers 1 --deadline-utc 2026-10-12T14:20:00+00:00
+```
+
+Compiler/load admission requires free commit >=6144 MiB, final 43-civ link
+>=8192 MiB, C free >=10 GiB, D free >=60 GiB and private D usage <60 GiB.
+Failed gates wait 60 seconds and record the wait. Owner loads use
+`CIV5_R1_JOURNAL_SUMMARY=2`, `CIV5_R1_JOURNAL_PERSISTENT=1`, `CIV5_R7_PERF=0`.
+The lab export `civ5core_cl8_probe_hooks` is enabled only by
+`CIV5_CL8_HOOK_LAB=1`; it is qualification instrumentation, not a client service.
+No original executable, x86 engine, client renderer, installed game mutation,
+fixture/pin replacement, process termination or deletion is part of this work.

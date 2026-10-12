@@ -1,3 +1,51 @@
+# CL8 attached-client engine surface
+
+CL8 is additive and opt-in. [The core contract](core/README.md#cl8) specifies
+all new C exports, stack/ownership rules and the exact pending operation list.
+[Measured evidence](../stand/evidence/cl8-attached-client.json) identifies the
+owner-copy runs, binary hashes, refusals and final regression ledger. The
+private deployment is `D:\civ5-cl8-20261012\out\cl8`; frozen CL6 is unchanged.
+
+- Install the pending guard on the attached root before contexts cache native
+  bindings. At a returned CL5 diplomacy boundary, deliver the original native
+  AILeaderMessage tuple in FIFO order. Admit explicit native reads and original
+  answer calls only; original answers submit one existing diplomacy/deal command.
+- Execute compound original TradeLogic.OnBack through
+  `civ5core_lua_pending_response`. Its ClearItems is staged only for a state-4
+  offer refusal; duplicate/missing/forbidden answers are refused before submission.
+  The original follow-up repeat-count reset and leader close do not create a
+  second command. Native resume uses the same fiber and has no human deadline.
+- ICvEngineScriptSystem1 enters the client's existing retained C4l GameEvents
+  namespace synchronously. One aggregate is returned, nil means unhandled;
+  native TestAll/TestAny preserve unhandled seeds, accumulators add to the seed,
+  and Call initializes false. Original NotificationPanel's AddNotification is
+  the explicit hook-side effect; unrelated gameplay mutation remains refused.
+- An opt-in Lua AI-progress callback runs between native interactive frames with
+  copied progress, explicit read permissions and a 100,000-instruction budget.
+  Errors are reported and native processing continues. Human waits do not invoke
+  these callbacks; native C work is cooperative, not preempted by the Lua budget.
+- New `city_select` uses the unchanged `player_v1` envelope:
+  `1 ID TURN human_active PLAYER CITY_ID city_select X Y -`. It validates ownership,
+  active human control and native city-screen block; clears unit selection,
+  selects the city/plot, holds the city-screen semaphore once, and calls native
+  chooseProduction for an empty non-puppet/non-razing queue. It does not choose a
+  build. The original `UI.DoSelectCityAtPlot` routes through this shared boundary.
+  CL4's old selection-only function retains its meaning.
+- Loaded PreGame supplies the victory vector and `PreGame.IsVictory`. The optional
+  Lua Locale provider uses CL7's engine transform for `#,##0`, text keys and the
+  documented bounded numeric grammar. Unsupported forms error.
+
+The C5b player-hash difference is caused by original Demographics calling
+GetMilitaryMight, whose const native getter updates serialized might/cache-turn
+fields. An isolated run reproduces C5b's exact hash with 23 changed player bytes;
+no normalization or VP patch was made. This getter is refused while pending.
+Other value-computing getters with native writes stay refused as named in CL8.
+
+The two real T128 decisions, native hook return consumption, progress and city
+selection are measured engine qualifications. Complete rendered contexts,
+alternative diplomacy states and the actual C5b/C4m client integration remain
+NOT RUN; no client lifecycle or M3 action count is raised by this engine probe.
+
 # CL7 player vocabulary and localization
 
 CL7 uses the unchanged `player_v1` envelope

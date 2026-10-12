@@ -7119,7 +7119,8 @@
     "scope": "Original CityView call site, actual R129 empty queue, native blocked/foreign refusals, repeated selection, unit clearing, unchanged legacy selection and strict standalone replay. Full rendered CityView NOT RUN."
   },
   "snapshot": {
-    "status": "OPEN"
+    "status": "FOUND",
+    "details": "snapshot_hash"
   },
   "pregame_locale": {
     "status": "PASS",
@@ -7130,7 +7131,10 @@
     }
   },
   "regressions": {
-    "status": "NOT RUN"
+    "status": "RUNNING",
+    "ledger": "D:/civ5-cl8-20261012/cl8/final-regressions/summary.json",
+    "rows": 123,
+    "native_slots": 1
   },
   "preparation": {
     "path": "D:\\civ5-cl8-20261012\\cl8\\prepare.json",
@@ -7174,6 +7178,46 @@
       "probe": "hooks-final-01",
       "status": "FAIL",
       "reason": "Probe popup queue assertion: hook harness had not enqueued its original LeaderHeadRoot context; receiver now records that event. Native aggregation vectors had passed."
+    },
+    {
+      "probe": "snapshot-base-01",
+      "status": "FAIL",
+      "reason": "client Lua: [string \"local rows={}; for u in Players[Game.GetAct...\"]:2: attempt to call method 'GetSquadEndMovementType' (a nil value)",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\snapshot-base-01\\run.json",
+        "bytes": 586,
+        "sha256": "de8bc46a79d9755be4294352a9495f8b893e1953d4f7fb8400956f58edc37068"
+      }
+    },
+    {
+      "probe": "hooks-01",
+      "status": "FAIL",
+      "reason": "client Lua: [string \"CL8Library=GameInfoTypes.BUILDING_LIBRARY; ...\"]:2: CL8 Lua unavailable during native execution",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-01\\run.json",
+        "bytes": 8937,
+        "sha256": "de3ba6274557726248fb3c1ebbc6e57653ba198cbe51d12947fe146cc2918239"
+      }
+    },
+    {
+      "probe": "hooks-02",
+      "status": "FAIL",
+      "reason": "{'version': 1, 'id': 5, 'status': 'error', 'pid': 18056, 'turn': 129, 'active_player': 0, 'phase': 'human_active', 'snapshot': 'snap_step_5.json', 'error': 'rejection changed state or player observation: research/production/policy branch command not applicable'}",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-02\\run.json",
+        "bytes": 9305,
+        "sha256": "4d754c96c36338be7bbcaadf1343318c5cbff17a55f0142877532ce7dcc0c7e5"
+      }
+    },
+    {
+      "probe": "providers-01",
+      "status": "FAIL",
+      "reason": "client Lua: [string \"return PreGame.IsVictory(0),Game.IsVictory(...\"]:1: attempt to call field 'IsVictory' (a nil value)",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\providers-01\\run.json",
+        "bytes": 1601,
+        "sha256": "d129e3d7890c55ce38814582f2848bfdf4ecf80f5e5fb40db6adfd6b307c8e95"
+      }
     }
   ],
   "snapshot_hash": {
@@ -7508,6 +7552,1364 @@
       "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
       "bytes": 126464,
       "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "pure_tests": {
+    "status": "PASS",
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-m",
+      "unittest",
+      "host.cl3_probe.test_run",
+      "host.cl5_probe.test_run",
+      "host.test_core_events",
+      "host.test_r12_probe",
+      "host.cl4_probe.test_run.BridgeEvidenceTests.test_notification_lookup_identity_and_text_are_independent_checks",
+      "host.cl6_probe.test_admission",
+      "host.cl6_probe.test_regressions",
+      "host.cl7_probe.test_regressions",
+      "host.cl6_probe.test_contract",
+      "host.cl3_probe.test_timeout",
+      "host.cl3_probe.test_callback_timeout",
+      "host.cl8_probe.test_regressions"
+    ],
+    "exit": 0,
+    "tests": 47,
+    "seconds": 1.0536176999958116,
+    "excluded": [
+      {
+        "name": "host.test_cl0_probe.EvidenceChecks.test_interface_destructor_does_not_hide_first_method",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_cl0_probe.EvidenceChecks.test_equality_rejects_changed_journal_and_missing_path",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_cl0_probe.EvidenceChecks.test_surface_refuses_missing_turn_and_shutdown",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_cl3_regression.Regression.test_snapshot_comparison_requires_identical_bytes_and_all_boundaries",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_cl3_regression.Regression.test_hud_missing_reference_boolean_alias_or_turn_never_passes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_cl3_regression.Regression.test_process_wait_is_gated_and_unsupported_is_failure_even_with_exit_zero",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_read_cli_returns_success_only_for_explicit_overall_pass",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_observed_success_and_each_expected_error_shape",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_bind_schema_and_fixed_native_sequences",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_bind_mutations_report_exact_paths_and_require_diagnostics",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_bind_negative_controls_reject_shared_wrong_outcomes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_cell_value_type_and_missing_row_report_exact_first_path",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_null_empty_zero_and_false_remain_distinct",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_column_name_order_and_metadata_are_compared",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_only_two_diagnostics_are_excluded",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_error_cannot_be_replaced_by_successful_empty_result",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_strict_schema_eof_resources_and_reuse",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_decoder_rejects_duplicate_keys_and_non_json_numbers",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_shared_consumer_mistakes_fail_fixed_input_sentinels",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_timeout_kills_and_reaps_only_its_own_process",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_fixed_corpus_and_fixture_cover_required_edges",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_run_rejects_mutations_with_exact_diff_and_unchanged_source",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_backend_identity_requires_measured_source_and_ordered_options",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_run_gates_backend_identity_and_preserves_error_wording",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_db_probe.DatabaseProbe.test_changed_or_missing_amalgamation_refuses_build_before_compiler",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_memory_gate.CommitGate.test_disk_hook_rechecks_after_memory_wait",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_memory_gate.CommitGate.test_parallel_cl4_disk_receipts",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_memory_gate.CommitGate.test_parallel_compilers_preserve_every_json_receipt",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_memory_gate.CommitGate.test_43_civ_link_requires_eight_gib",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_memory_gate.CommitGate.test_wait_is_recorded_before_admission",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_r1.RefusalTools.test_native_module_boundaries",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_r1.RefusalTools.test_native_database_sequences",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_r1.RefusalTools.test_link_errors_are_not_lost",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_r1.RefusalTools.test_argument_locations",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_r1.RefusalTools.test_thunk_never_returns",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_r1.RefusalTools.test_native_arguments_and_crc",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_parser_self_check",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_serialized_missing_member_and_reset_negative_control",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_build_cap_preserves_reference_flags_and_rejects_drift",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_reserved_array_tail_is_not_mistaken_for_full_initialization",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_gate_waits_for_tablet_game_then_launches_with_x64_host",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_gate_waits_for_runtime",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.test_vp_state_audit.Audit.test_gate_fails_closed_on_invalid_tasklist",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.cl4_probe.test_disk_gate.DiskGateTests.test_waits_without_deleting_and_records_threshold",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.cl4_probe.test_disk_gate.DiskGateTests.test_disk_is_rechecked_after_a_memory_wait",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.cl4_probe.test_run.BridgeEvidenceTests.test_existing_input_is_never_overwritten",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "host.cl4_probe.test_run.BridgeEvidenceTests.test_snapshot_equality_requires_same_coverage_and_exact_bytes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_big_game.BigGameTests.test_experiment_registry_requires_matching_declared_hash",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_big_game.BigGameTests.test_wrong_architecture_refuses_before_preparing_a_run",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_big_game.BigGameTests.test_summary_preserves_calls_arguments_and_refusal",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_big_game.BigGameTests.test_missing_path_refuses",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_big_game.BigGameTests.test_native_memory_and_address_space",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_big_game.BigGameTests.test_fixture",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_greeting_policy_is_explicit",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_fixed_scenario_pins_and_nine_fields",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_new_actions_reject_invalid_fields_types_and_selectors",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_optional_localization_pin_is_checked_before_engine",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_journal_resolved_city_is_checked_not_discarded",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_production_uses_last_acknowledged_snapshot",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_completed_choices_allow_idle_nulls_and_remain_compared",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.CityRunner.test_named_checkpoint_matches_acknowledged_state",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.RealCity.test_rejected_city_actions_preserve_state_then_accept_choices",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_city.RealCity.test_greeting_guard_and_moved_settler",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_cl2_compare.CoreComparison.test_recorded_values_pass_but_r11_gaps_remain_explicit",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_cl2_compare.CoreComparison.test_mismatch_and_missing_probe_are_failures",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_cl2_compare.CoreComparison.test_missing_supplemental_evidence_never_passes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_cl2_compare.CoreComparison.test_tampered_snapshot_or_observation_rejected",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_cl2_compare.CoreComparison.test_conflicting_supplemental_value_rejected",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_cl2_compare.CoreComparison.test_both_turns_required",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.CombatRunner.test_fixed_fixture_retains_observed_worker_prefix_and_explicit_combat_choices",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.CombatRunner.test_attack_and_promotion_require_exact_json_and_wire",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.CombatRunner.test_combat_schema_rejects_missing_fields_types_and_unit_coverage",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.CombatRunner.test_city_health_requires_all_living_cities_complete_hp_and_observed_coverage",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.CombatRunner.test_every_combat_event_remains_in_repeatability_even_before_last_event",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.CombatRunner.test_combat_and_unrecognized_fields_stay_in_snapshot_comparisons",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.RealCombat.test_rejections_preserve_accepted_state_and_valid_combat_continues",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_combat.RealCombat.test_dead_unit_commands_preserve_state_after_melee_and_moved_ranged_deaths",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_decision_trace.DecisionTrace.test_prefixes_values_and_order",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_decision_trace.DecisionTrace.test_missing_and_invalid",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_decision_trace.DecisionTrace.test_first_difference_follows_events",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_decision_trace.DecisionTrace.test_cli_and_files",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_multi_city.MultipleCityRunner.test_fifty_turn_fixture_is_separate_and_contains_only_observed_explicit_choices",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_multi_city.MultipleCityRunner.test_second_city_journal_must_resolve_its_own_observed_id",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_multi_city.RealDevelopment.test_rejections_preserve_state_and_both_city_choices_continue",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_explicit_human_and_ai_views_validate_without_active_player_substitution",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_missing_unknown_and_wrongly_typed_fields_fail_at_each_privacy_boundary",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_self_consistent_hidden_or_invisible_unit_leaks_fail_against_separate_audit",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_missing_and_forged_audit_fields_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_debug_and_any_observer_team_member_are_refused",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_ordered_cli_and_session_result_contract",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_every_named_ack_and_final_view_requires_its_audit_and_unique_json",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.ObservationRunner.test_runtime_forwarding_records_the_exact_viewer_order_and_missing_views_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.RealObservation.test_reverse_viewer_order_and_final_only_debug_control_preserve_world_rng_and_events",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_observation.RealObservation.test_three_fresh_resource_sessions_hide_unknown_iron_and_unexplored_plots",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_owner_game.LoadVerdict.test_repeat_requires_every_path_and_journal_prefix",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_owner_game.LoadVerdict.test_journal_prefix_hashes_include_appends_but_not_pid_protocol",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_owner_game.LoadVerdict.test_stages_exit_and_unsupported_are_independent_gates",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_pins.Pins.test_round_trip_and_provenance",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_pins.Pins.test_changed_value_missing_snapshot_and_journal_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_pins.Pins.test_wrong_inputs_and_checkpoints_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_pins.Pins.test_registry_identity_cannot_be_added_omitted_or_changed",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_pins.Pins.test_unobserved_values_cannot_be_pinned",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_pins.Pins.test_raw_hashes_are_never_pinned",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicySchema.test_fixed_timeline_preserves_pins_and_requires_completed_evidence",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicySchema.test_action_uses_exact_json_and_nine_wire_tokens",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicySchema.test_all_symbol_types_obey_the_shared_96_byte_limit",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicySchema.test_policy_schema_is_additive_and_nullable_opener_is_valid",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicySchema.test_invalid_policy_diagnostics_and_missing_coverage_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicyEffects.test_journal_policy_type_params_and_truncation_are_not_ignored",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.PolicyEffects.test_policy_rng_and_completion_fields_remain_in_exact_comparisons",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_policy.RealPolicy.test_rejections_preserve_state_and_mandatory_choice_resumes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_save_registry.SaveRegistry.test_explicit_lists_and_invalid_headers",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RunnerSession.test_pass_prepares_and_assesses",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RunnerSession.test_client_host_failures_are_distinct",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RunnerSession.test_requires_experiment_and_client",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RunnerSession.test_protocol_corruption_cannot_pass",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RunnerSession.test_common_comparison_does_not_hide_session_repeat_difference",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_rejections_do_not_advance_and_session_continues",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_unknown_version_type_and_malformed_requests_do_not_dispatch",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_reused_or_wrong_id_ends_without_overwriting_snapshot",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_truncated_and_eof_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_broken_output_at_close_cannot_leave_pass",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_fixed_batch_and_session_share_existing_checkpoints",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_session.RealSession.test_rust_crash_timeout_and_parent_cancellation_leave_no_host",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_pass",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_file_info_accepts_paths_in_json_evidence",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_fail",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_crash",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_timeout_kills_only_its_tree",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_inconsistent",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_missing_save_is_usage",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_repeat_compares_snapshots",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_refuses_db_with_sidecar",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_judge_rules",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_fixed_actions_and_four_assessments",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_experiment_validation_before_execution",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_experiment_host_rejection_and_journal",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_pins_regression",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_required_conformance",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_reference_trace_manifest_and_difference",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_reference_trace_missing_or_invalid",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RunnerOnFakeHost.test_snapdiff_first_difference",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_init_passes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_inject_assert",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_inject_dllassert",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_inject_unsupported",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_inject_hang",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_inject_crash",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_load_missing_save",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_load_empty_save",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_load_random_1k",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_load_truncated_fixture",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_fixed_actions_reject_invalid",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_new_repeat_snapshots_agree",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_stand.RealEngine.test_new_turn_stuck",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_work.WorkRunner.test_observed_fixture_pins_actions_and_completion_boundary",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_work.WorkRunner.test_train_and_build_use_exact_json_and_wire_fields",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_work.WorkRunner.test_exact_journal_city_build_identity_and_named_ack_are_required",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_work.WorkRunner.test_train_city_comes_from_last_ack_and_work_rng_and_unknown_fields_stay_compared",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.test_work.RealWork.test_rejected_training_and_building_preserve_state_then_continue",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_found_uses_observed_settler_id_and_does_not_mutate_input",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_research_and_production_are_not_invented",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_policy_is_lexicographic_observed_unowned_affordable_branch",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_explore_only_adjacent_current_visible_land",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_even_and_odd_hex_rows",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_native_move_filter_preserves_ranking_and_skips_unmovable_unit",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_end_turn_requires_no_mandatory_choice",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_inactive_is_not_guessed_to_be_defeat",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Decisions.test_mandatory_promotion_uses_first_listed_legal_option_only",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_actual_process_gets_only_exact_observation_and_constant_schemas",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_unknown_fields_at_every_object_depth_never_reach_process",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_wrong_player_foreign_economy_and_hidden_entities_blocked",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_missing_nullable_and_wrong_scalar_types",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_schema_cannot_smuggle_options_or_diagnostics",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_duplicate_keys_rejected",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_full_valid_observation_including_foreign_contacts_reaches_agent",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Boundary.test_v2_extension_objects_cannot_carry_debug_fields",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Controller.test_limits_mandatory_end_turn_and_refusal_fail_closed",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Controller.test_game_runtime_x86_and_unknown_block_x64_is_allowed",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Controller.test_wire_command_uses_only_current_observation_and_agent_choice",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Controller.test_v2_legal_choices_and_terminal_are_used_without_extra_input",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Controller.test_refusals_count_real_protocol_response_status_only",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_bench.Controller.test_interactive_loop_closes_at_limit_and_journals_refusal_without_retry",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_end_to_end_three_turns_invalid_choices_refusal_429_and_replay",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_budget_stops_before_generation_and_replays",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_static_cache_prefix_bytes_and_input_billing",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_plan_round_trip_absence_and_truncation_keep_static_prefix_and_k",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_budget_after_paid_responses_includes_invalid_usage",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_second_invalid_stuck_mandatory_is_not_submitted",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_three_consecutive_refusals_and_repetition_never_sent",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_refusal_classes_keep_raw_reasons_and_observed_choice_context",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_loop_metrics_from_fake_journal_and_bounded_observed_movement",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_operating_point_records_request_and_comparison_requires_mixed",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_preflight_exact_production_body_once_then_clean_close_no_dispatch",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_preflight_api_and_schema_errors_never_retry_and_close",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_over_100k_never_generates",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_other_api_errors_are_terminal_and_recorded",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_backoff_five_tries_429_529_no_redirect_and_no_key_echo",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_price_arithmetic_and_key_precedence_without_reading_any_env_file",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_exact_allowlist_runs_before_render_and_network",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_schema_types_choices_why_and_duplicate_keys",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_worker_isolated_empty_directory_minimal_env_key_only_in_env",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_llm.B2Tests.test_cli_defaults_to_local_x64_and_keeps_host_overridable",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_independent_samples_identical_bytes_and_local_table",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_budget_is_global_and_does_not_generate_when_empty",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_shared_budget_after_first_model_and_partial_api_accounting",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_interrupted_probe_retains_already_paid_usage",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_modified_state_fails_before_http",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_x86_and_original_saves_rejected_without_start",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.ProbeTests.test_v2_keeps_architecture_and_version_guards",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_probe.NativeFrozenState.test_one_x64_load_close_and_fake_samples",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_midgame_turn_44_is_not_accepted_as_turn_20_to_40",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_attempted_owner_load_refusal_is_not_not_run",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_vp_unhappiness_uses_citizen_ratio_not_vanilla_counter",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_visible_site_symbols_and_hills_reach_the_renderer",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_event_choices_cannot_hide_behind_unit_blocker",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_held_units_with_moves_do_not_compete",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_round_two_extra_unit_research_and_promotion_reject",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_wrong_intended_unit_and_no_pending_unit_reject",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_policy_is_the_only_pending_decision",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.SingleDecisionTests.test_idle_research_and_production_cannot_hide_behind_another_blocker",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.LibraryTests.test_recipe_coverage",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.LibraryTests.test_every_published_state",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.bench.test_states.LibraryTests.test_regeneration_bytes_separately_from_single_decision",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_loaded.LoadedBoundary.test_loaded_checkpoint_copy_does_not_occupy_next_save",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_loaded.LoadedBoundary.test_only_explicit_v2_load_is_accepted",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_loaded.LoadedBoundary.test_reload_is_an_explicit_client_operation",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_recorded_views_render_without_mutating_or_hidden_input",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_fog_is_unknown_and_own_details_stay_observed",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_selection_movement_and_found",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_legal_research_production_policy_and_unsupported_choices",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_attack_identity_war_and_promotion_readiness",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_localization_private_database_is_read_only_and_not_formatter",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.RenderAndCommands.test_x86_gate_includes_x64_for_human_play",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.ClientLoop.test_refusal_shown_journaled_not_retried_and_eof_closes",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      },
+      {
+        "name": "stand.play.test_play.ClientLoop.test_load_refuses_before_host_or_fixture_access",
+        "status": "NOT RUN",
+        "reason": "Unchanged module contains a cleanup/termination lifecycle; only separately inspected pure methods are selected."
+      }
+    ],
+    "native_execution": false,
+    "cleanup_or_termination": false,
+    "receipt": {
+      "path": "D:\\civ5-cl8-20261012\\cl7\\pure-tests.json",
+      "bytes": 65466,
+      "sha256": "cc6b6e7029dab242f3886e78e06bf1c8967b23961cbfa3dfc6c7ff93e8fa4e93"
+    }
+  },
+  "preserved_builds": [
+    {
+      "name": "city-build-01.json",
+      "status": "FAIL",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\city-build-01.json",
+        "bytes": 2391,
+        "sha256": "220b3c9f4da8b89815f3d7161ae3381c6bfef46ba50b0aead5fbd975a0350a3e"
+      }
+    },
+    {
+      "name": "city-build-02.json",
+      "status": "FAIL",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\city-build-02.json",
+        "bytes": 4538,
+        "sha256": "637f72cb04cdca5baac7d001912027adaf9dd6cf88fe6d0cf36d430ed7714c3d"
+      }
+    },
+    {
+      "name": "city-build-03.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\city-build-03.json",
+        "bytes": 6358,
+        "sha256": "b5af89cdbb230f5d0e5e9ab6261afe0104f1ae38c9a805f4cfb25d14d18d8907"
+      }
+    },
+    {
+      "name": "city-build-04.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\city-build-04.json",
+        "bytes": 3550,
+        "sha256": "e13dac9f64fa074c8a977146c5c8484a57264c65ad8205afa58f27657defdc54"
+      }
+    },
+    {
+      "name": "city-build-05.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\city-build-05.json",
+        "bytes": 6020,
+        "sha256": "48963d5e32790bfced374a0ec96e8f283b7187e516d563dc201c055167ef7e25"
+      }
+    },
+    {
+      "name": "hooks-build-01.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-build-01.json",
+        "bytes": 3550,
+        "sha256": "505c8f46bf34bca935b2b0084c78666d0fbae5e3bb81e86724600f3cb10dc305"
+      }
+    },
+    {
+      "name": "hooks-build-02.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-build-02.json",
+        "bytes": 3550,
+        "sha256": "f7599f565abcd221aaeed40e730b403293a6565b1b7c3acf08366d673c1d79fe"
+      }
+    },
+    {
+      "name": "pending-build-01.json",
+      "status": "FAIL",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\pending-build-01.json",
+        "bytes": 2415,
+        "sha256": "04478a17775de0d27d12f1d63eabe2358a5cc2fe80694999c6e437205d861730"
+      }
+    },
+    {
+      "name": "pending-build-02.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\pending-build-02.json",
+        "bytes": 3550,
+        "sha256": "5917a0225fdc7ea80cf850d61d09bdd80aa95feffda93e852b9052904fd7c877"
+      }
+    },
+    {
+      "name": "pending-build-03.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\pending-build-03.json",
+        "bytes": 3550,
+        "sha256": "6a81740323a8ab0edfafe846a235e14e91f19e533dd9102355fb76c79c8d99fe"
+      }
+    },
+    {
+      "name": "progress-build-01.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\progress-build-01.json",
+        "bytes": 3550,
+        "sha256": "0338d7900a0985dc34e61f11bad0891c34cb1b614cbc0df07d576c4b4b5eb63e"
+      }
+    },
+    {
+      "name": "providers-build-01.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\providers-build-01.json",
+        "bytes": 3549,
+        "sha256": "38f384632aa7416c31d004158b6b0dfc6a527db5e625f48670853b05d7c95d6e"
+      }
+    },
+    {
+      "name": "response-build-01.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\response-build-01.json",
+        "bytes": 3551,
+        "sha256": "d721be2ede92582bc8de86b8ab3aa19ec9957814747d5a588a49b9b2a5b6b8cf"
+      }
+    },
+    {
+      "name": "source-read-build-01.json",
+      "status": "PASS",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\source-read-build-01.json",
+        "bytes": 3550,
+        "sha256": "91db6762af0338653b080c5250e0b6a018fae6ba7d52ef7a9600d6f498f91c90"
+      }
+    }
+  ],
+  "patch_order": [
+    {
+      "profile": "patch-order-baseline",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\patch-order-baseline\\apply-check.json",
+        "bytes": 12949,
+        "sha256": "694524e3ab6a36abfde6efd313d30b9455154b4dc4985b1f4365ff14a833bac5"
+      }
+    },
+    {
+      "profile": "patch-order-r12",
+      "receipt": {
+        "path": "D:\\civ5-cl8-20261012\\cl8\\patch-order-r12\\apply-check.json",
+        "bytes": 14625,
+        "sha256": "8f57332f2234d8d767a803a8ce35fca511390333956e1e71dc5c0841c443dfeb"
+      }
     }
   ]
 }
