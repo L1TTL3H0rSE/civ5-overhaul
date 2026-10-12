@@ -6596,8 +6596,8 @@
     "binaries": [
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
-        "bytes": 1617408,
-        "sha256": "07141619b2ab49c32aa23eabb12b023d38c073c27b43ec439a2561a05717d796"
+        "bytes": 1622528,
+        "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
       },
       {
         "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
@@ -6616,9 +6616,9 @@
       }
     ],
     "load": {
-      "open_seconds": 0.022296299997833557,
-      "load_seconds": 10.784810599994671,
-      "private_loaded_bytes": 211894272,
+      "open_seconds": 0.02030390000436455,
+      "load_seconds": 11.074949100002414,
+      "private_loaded_bytes": 211836928,
       "cl4_ui_enabled": true
     },
     "source": {
@@ -6726,7 +6726,7 @@
       "version": 1,
       "id": 3,
       "status": "rejected",
-      "pid": 12460,
+      "pid": 24132,
       "turn": 128,
       "active_player": 0,
       "phase": "human_active",
@@ -6740,15 +6740,15 @@
         "--mode",
         "load",
         "--out",
-        "D:\\civ5-cl8-20261012\\cl8\\city-04\\host",
+        "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host",
         "--game",
         "D:\\civ5-cl8-20261012\\out\\cl8",
         "--dll",
         "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
         "--db",
-        "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\gameplay.db",
+        "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\gameplay.db",
         "--text",
-        "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\localization.db",
+        "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\localization.db",
         "--save",
         "C:\\Dev\\_Personal\\_Mods\\civ5-cl8\\host\\work\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
         "--turns",
@@ -6762,20 +6762,20 @@
         "--observation-version",
         "2",
         "--mods",
-        "D:\\civ5-cl8-20261012\\cl8\\city-04\\mods.json",
+        "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\mods.json",
         "--session",
         "stdio",
         "--profile",
         "owner-game",
         "--save-out",
-        "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\checkpoint.c5rt"
+        "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\checkpoint.c5rt"
       ],
       "replies": [
         {
           "version": 1,
           "id": 0,
           "status": "ready",
-          "pid": 26808,
+          "pid": 25172,
           "turn": 128,
           "active_player": 0,
           "phase": "initial",
@@ -6786,7 +6786,7 @@
           "version": 1,
           "id": 1,
           "status": "ok",
-          "pid": 26808,
+          "pid": 25172,
           "turn": 128,
           "active_player": 0,
           "phase": "human_active",
@@ -6802,7 +6802,7 @@
           "version": 1,
           "id": 2,
           "status": "ok",
-          "pid": 26808,
+          "pid": 25172,
           "turn": 128,
           "active_player": 0,
           "phase": "human_active",
@@ -6818,7 +6818,7 @@
           "version": 1,
           "id": 3,
           "status": "rejected",
-          "pid": 26808,
+          "pid": 25172,
           "turn": 128,
           "active_player": 0,
           "phase": "human_active",
@@ -6829,7 +6829,7 @@
           "version": 1,
           "id": 4,
           "status": "closed",
-          "pid": 26808,
+          "pid": 25172,
           "turn": 128,
           "active_player": 0,
           "phase": "human_active",
@@ -6856,12 +6856,12 @@
           },
           "observation_bytes_equal": true,
           "observation_left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\obs_initial_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\obs_initial_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           },
           "observation_right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\obs_initial_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\obs_initial_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           }
@@ -6884,12 +6884,12 @@
           },
           "observation_bytes_equal": true,
           "observation_left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\obs_step_1_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\obs_step_1_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           },
           "observation_right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\obs_step_1_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\obs_step_1_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           }
@@ -6912,12 +6912,12 @@
           },
           "observation_bytes_equal": true,
           "observation_left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\obs_step_2_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\obs_step_2_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           },
           "observation_right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\obs_step_2_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\obs_step_2_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           }
@@ -6940,12 +6940,12 @@
           },
           "observation_bytes_equal": true,
           "observation_left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\obs_step_3_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\obs_step_3_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           },
           "observation_right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\obs_step_3_p0.json",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\obs_step_3_p0.json",
             "bytes": 414742,
             "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
           }
@@ -6954,29 +6954,29 @@
       "turns": [
         {
           "turn": 128,
-          "seconds": 32.443376300005184,
-          "private_bytes": 211894272,
+          "seconds": 35.65806409999641,
+          "private_bytes": 216260608,
           "memory": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host-memory-128.json",
-            "bytes": 327934,
-            "sha256": "2674243cb975c1bf7a2b880c6f6cb170fb3583366fc8b8fa17d6a6bca64812df"
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host-memory-128.json",
+            "bytes": 331489,
+            "sha256": "308f52d2d1c61e559a5c0c6ddf7bb6372fa57e095ab25b7f4549fb9d76a19b5e"
           }
         }
       ],
-      "pid": 26808,
+      "pid": 25172,
       "exit": 0,
-      "seconds": 77.2987690000009,
+      "seconds": 80.51974779999728,
       "observation_audit": "PASS",
       "journals": {
         "city_damage.jsonl": {
           "equal": true,
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\city_damage.jsonl",
             "bytes": 0,
             "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\city_damage.jsonl",
             "bytes": 0,
             "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           }
@@ -6985,12 +6985,12 @@
       "all_journal_identities": {
         "calls.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\calls.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\calls.jsonl",
             "bytes": 11677818,
             "sha256": "ad7ada4663ee8743b12883032d16aead2fb51c4b9b49926a348f14ab972fd880"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\calls.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\calls.jsonl",
             "bytes": 12378801,
             "sha256": "a289dc33af2b91011b5a0b63c228d0c8161e443db73dab62644a437c880d8fbe"
           },
@@ -6998,12 +6998,12 @@
         },
         "city_damage.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\city_damage.jsonl",
             "bytes": 0,
             "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\city_damage.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\city_damage.jsonl",
             "bytes": 0,
             "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           },
@@ -7011,12 +7011,12 @@
         },
         "commands.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\commands.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\commands.jsonl",
             "bytes": 228,
             "sha256": "7ad0fe75924936d130c446d024dbcf1dedb2c7288ef738ef18ed35de8cd1409c"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\commands.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\commands.jsonl",
             "bytes": 228,
             "sha256": "7ad0fe75924936d130c446d024dbcf1dedb2c7288ef738ef18ed35de8cd1409c"
           },
@@ -7024,21 +7024,21 @@
         },
         "core_requests.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\core_requests.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\core_requests.jsonl",
             "bytes": 855,
-            "sha256": "361533b8bdeb6acb95ac48258734dd2d10fa304d31c45860b4f1d43063504c25"
+            "sha256": "5430237d5972159747c6681608102c0c7d81bdaee86cff1e1c6110e943907956"
           },
           "right": null,
           "bytes_equal": false
         },
         "selection.jsonl": {
           "left": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\core\\selection.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\core\\selection.jsonl",
             "bytes": 192,
             "sha256": "8abda6f9e33f703cb92cda9fa2a6d54280f002532a15aba392184949f4b7951a"
           },
           "right": {
-            "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\host\\selection.jsonl",
+            "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\host\\selection.jsonl",
             "bytes": 192,
             "sha256": "8abda6f9e33f703cb92cda9fa2a6d54280f002532a15aba392184949f4b7951a"
           },
@@ -7047,16 +7047,16 @@
       }
     },
     "production_load": {
-      "open_seconds": 0.018456800004059914,
-      "load_seconds": 10.613905400001386,
-      "private_loaded_bytes": 266280960,
+      "open_seconds": 0.023554200000944547,
+      "load_seconds": 12.872812199995678,
+      "private_loaded_bytes": 266248192,
       "cl4_ui_enabled": true
     },
     "empty_queue_result": {
       "version": 1,
       "id": 4,
       "status": "ok",
-      "pid": 12460,
+      "pid": 24132,
       "turn": 129,
       "active_player": 0,
       "phase": "human_active",
@@ -7069,17 +7069,17 @@
       }
     },
     "blocked_load": {
-      "open_seconds": 0.0217008999970858,
-      "load_seconds": 10.588436400001228,
-      "private_loaded_bytes": 279728128,
+      "open_seconds": 0.01958770000055665,
+      "load_seconds": 12.101290699996753,
+      "private_loaded_bytes": 278786048,
       "cl4_ui_enabled": true
     },
     "blocked_timer": {
       "before": {
         "enabled": false,
         "max_turn_seconds": 630,
-        "current_turn_seconds": 10.5884361,
-        "since_turn_start_seconds": 10.5884399,
+        "current_turn_seconds": 12.0982533,
+        "since_turn_start_seconds": 12.0982571,
         "owner": "DLL",
         "semaphore": 0,
         "pause_delta_seconds": 0,
@@ -7088,8 +7088,8 @@
       "after": {
         "enabled": false,
         "max_turn_seconds": 630,
-        "current_turn_seconds": 24.597086,
-        "since_turn_start_seconds": 24.5970898,
+        "current_turn_seconds": 27.5081272,
+        "since_turn_start_seconds": 27.508131,
         "owner": "DLL",
         "semaphore": 0,
         "pause_delta_seconds": 0,
@@ -7101,7 +7101,7 @@
       "version": 1,
       "id": 1,
       "status": "rejected",
-      "pid": 12460,
+      "pid": 24132,
       "turn": 128,
       "active_player": 0,
       "phase": "initial",
@@ -7112,11 +7112,11 @@
     "legacy_selection_unchanged": "PASS",
     "input_unchanged": true,
     "receipt": {
-      "path": "D:\\civ5-cl8-20261012\\cl8\\city-04\\run.json",
-      "bytes": 111152,
-      "sha256": "11035344ce6f823a417c2585b09c70bce346653f6beb6c40b9e5ae1fd571c223"
+      "path": "D:\\civ5-cl8-20261012\\cl8\\city-final-01\\run.json",
+      "bytes": 111340,
+      "sha256": "7e8dcee34f51114c25f9d3271291175e62195259cc397582a65d0f41f754d479"
     },
-    "scope": "Original CityView DoSelectCityAtPlot call site; shared standalone command parity; actual R129 empty queue; native blocked-screen refusal. Full rendered CityView context is NOT RUN."
+    "scope": "Original CityView call site, actual R129 empty queue, native blocked/foreign refusals, repeated selection, unit clearing, unchanged legacy selection and strict standalone replay. Full rendered CityView NOT RUN."
   },
   "snapshot": {
     "status": "OPEN"
@@ -7487,5 +7487,27 @@
       "bytes": 3774,
       "sha256": "dd6b45a234dc4bf4360cc1382cdd78495fc4b98d1beaf6006b733a33ce0cfbba"
     }
-  }
+  },
+  "final_bundle": [
+    {
+      "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
+      "bytes": 1622528,
+      "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
+    },
+    {
+      "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
+      "bytes": 1341952,
+      "sha256": "1154f9f23195acefd5233034855cd3726ff9b33caad0869ea49345df6e914288"
+    },
+    {
+      "path": "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
+      "bytes": 17363456,
+      "sha256": "365ad6348f59f3dc14902f6d2a775e3df9b94a15dc944a127ce48ab183d96f96"
+    },
+    {
+      "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ]
 }
