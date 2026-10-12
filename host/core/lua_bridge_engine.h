@@ -1,4 +1,5 @@
 #pragma once
+#include "lua_gameevents.h"
 
 struct Cl4FrameworkScript : ScriptSystem {
     lua_State* root;
@@ -34,6 +35,7 @@ struct Cl8LeaderMessage {
 
 struct Cl4Engine : Engine {
     Cl4FrameworkScript framework;
+    Cl8ScriptSystem hooks;
     bool frameworkActive;
     bool pendingLuaEnabled, leaderRootUp;
     std::deque<Cl8LeaderMessage> leaderMessages;
@@ -45,7 +47,7 @@ struct Cl4Engine : Engine {
             leaderMessages.push_back(Cl8LeaderMessage(player, state, message, animation, data));
     }
     ICvEngineScriptSystem1* GetScriptSystem() override {
-        return frameworkActive ? &framework : Engine::GetScriptSystem();
+        return frameworkActive ? &framework : hooks.root ? &hooks : Engine::GetScriptSystem();
     }
     bool altKey() override { return ui.clientUiEnabled ? ui.alt : Engine::altKey(); }
     bool shiftKey() override { return ui.clientUiEnabled ? ui.shift : Engine::shiftKey(); }

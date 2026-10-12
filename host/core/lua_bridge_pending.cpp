@@ -16,6 +16,19 @@ bool cl8ReadAllowed(const std::string& type, const char* name) {
 bool cl8Suspended() {
     return core && core->turnFiber && core->pendingDiplomacy && GetCurrentFiber() == core->callerFiber;
 }
+bool cl8HookRead(const std::string& type,const char* name) {
+    if(cl8ReadAllowed(type,name)) return true;
+    const Cl8ReadList extra[]={
+        {"Game"," GetResourceUsageType "},
+        {"Map"," GetPlot "},
+        {"Plot"," GetPlotCity GetWorkingCity GetResourceType GetPlotIndex "},
+        {"City"," GetOwner GetName GetGameTurnAcquired IsPuppet IsResistance "},
+        {"Player"," GetCityByID AddNotification "}
+    };
+    for(unsigned i=0;i<sizeof extra/sizeof *extra;++i)
+        if(type==extra[i].type && strstr(extra[i].names,(" "+std::string(name)+" ").c_str())) return true;
+    return false;
+}
 bool cl8AnswerName(const std::string& type, const char* name) {
     return (type=="Game" && !strcmp(name,"DoFromUIDiploEvent"))
         || (type=="Player" && !strcmp(name,"DoTradeScreenClosed"))
@@ -88,7 +101,9 @@ int cl8NativeCall(lua_State* L) {
         checkClientLua(bridgeHandle(L),L,true);
         const char* type=lua_tostring(L,lua_upvalueindex(3));
         const char* name=lua_tostring(L,lua_upvalueindex(4));
-        if(core->busy) {
+        if(core->engine.hooks.executing) {
+            requireCore(cl8HookRead(type,name),"CL8 operation refused inside a synchronous GameEvents hook");
+        } else if(core->busy) {
             requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             requireCore(cl8ReadAllowed(type,name),"CL8 operation refused while pending");

@@ -201,6 +201,14 @@ CIV5CORE_API const char* civ5core_localize(civ5core_handle handle,const char* ke
 CIV5CORE_API int civ5core_lua_install_pending(civ5core_handle handle, lua_State* root);
 CIV5CORE_API int civ5core_lua_dispatch_pending(civ5core_handle handle, lua_State* state, int callback_index);
 CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle);
+/* Connect the client's existing C4l GameEvents namespace to native synchronous
+ * dispatch. Its methods return ONE aggregate (nil means no handlers).
+ * Hook initializes false; tests preserve unhandled outputs; accumulators ADD to
+ * the incoming seed. Connect/disconnect are idle-only and do not replace the
+ * client's namespace/listeners. Lua close disconnects before native teardown.
+ */
+CIV5CORE_API int civ5core_lua_connect_gameevents(civ5core_handle handle,lua_State* root);
+CIV5CORE_API int civ5core_lua_disconnect_gameevents(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

@@ -1,7 +1,7 @@
 // Included in civ5core64.cpp to share its handle/thread/error boundary, not the command parser.
 namespace {
 void checkClientLua(civ5core_handle id, lua_State* L, bool pendingRead = false) {
-    checkLoaded(id, pendingRead && core && core->engine.pendingLuaEnabled && core->turnFiber);
+    checkLoaded(id, pendingRead && core && core->engine.pendingLuaEnabled && core->turnFiber, pendingRead);
     requireCore(L && core->attached && core->attachmentReady, "CL4 requires attached client Lua");
     lua_pushlightuserdata(L, &attachedKey); lua_rawget(L, LUA_REGISTRYINDEX);
     civ5core_handle* marker = (civ5core_handle*)lua_touserdata(L, -1);
@@ -104,3 +104,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 #include "lua_bridge_mods.cpp"
 #include "lua_bridge_hud_ui.cpp"
 #include "lua_bridge_pending.cpp"
+#include "lua_bridge_gameevents.cpp"

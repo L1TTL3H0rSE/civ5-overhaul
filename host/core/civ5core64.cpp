@@ -44,13 +44,13 @@ char attachedKey;
 void requireCore(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
 }
-void checkHandle(civ5core_handle id, bool allowPending = false) {
+void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
-    requireCore(!core->busy || (allowPending && core->pendingDiplomacy), "core calls cannot reenter an engine operation");
+    requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && core->engine.hooks.executing), "core calls cannot reenter an engine operation");
 }
-void checkLoaded(civ5core_handle id, bool allowPending = false) {
-    checkHandle(id, allowPending);
+void checkLoaded(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
+    checkHandle(id, allowPending, allowHook);
     requireCore(core->loaded && !core->failed && g.status != "fail", "operation requires a healthy loaded core; close after an error");
 }
 void ensureBoundary() {
@@ -321,7 +321,10 @@ void initializeCore() {
 }
 int releaseAttachment(lua_State* L) {
     civ5core_handle id = *(civ5core_handle*)lua_touserdata(L, 1);
-    if (core && core->id == id) { core->attached = NULL; core->attachmentReady = false; }
+    if (core && core->id == id) {
+        core->engine.hooks.disconnect(true);
+        core->attached = NULL; core->attachmentReady = false;
+    }
     return 0;
 }
 int registerBindings(lua_State* L) {

@@ -4088,7 +4088,311 @@
     ]
   },
   "gameevents": {
-    "status": "NOT RUN"
+    "status": "PASS",
+    "input": {
+      "path": "D:\\civ5-cl8-20261012\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "load": {
+      "open_seconds": 0.02149449999706121,
+      "load_seconds": 15.25805009999749,
+      "private_loaded_bytes": 210874368,
+      "cl4_ui_enabled": true
+    },
+    "missing_namespace_refusal": "client must supply its C4l GameEvents namespace before connecting",
+    "aggregation": [
+      {
+        "code": "",
+        "result": [
+          {
+            "dispatch": "Call",
+            "handled": false,
+            "value": false
+          },
+          {
+            "dispatch": "TestAll",
+            "handled": false,
+            "value": true
+          },
+          {
+            "dispatch": "TestAny",
+            "handled": false,
+            "value": false
+          },
+          {
+            "dispatch": "AccumulateINT",
+            "handled": false,
+            "value": 7
+          },
+          {
+            "dispatch": "Accumulate",
+            "handled": false,
+            "value": 10
+          }
+        ],
+        "trace": {}
+      },
+      {
+        "code": "GameEvents.CL8Fixture.Add(function(a,b,c,d,e)\n          assert(a==true and b=='typed' and c==17 and d==1.5 and e==nil)\n          CL8Trace[#CL8Trace+1]='first'; return 2 end)\n          GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='last'; return 3 end)",
+        "result": [
+          {
+            "dispatch": "Call",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "TestAll",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "TestAny",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "AccumulateINT",
+            "handled": true,
+            "value": 12
+          },
+          {
+            "dispatch": "Accumulate",
+            "handled": true,
+            "value": 15
+          }
+        ],
+        "trace": [
+          "first",
+          "last",
+          "first",
+          "last",
+          "first",
+          "last",
+          "first",
+          "last",
+          "first",
+          "last"
+        ]
+      },
+      {
+        "code": "GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='false'; return false end)\n          GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='error'; error('CL8 expected') end)\n          GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='true'; return true end)",
+        "result": [
+          {
+            "dispatch": "Call",
+            "handled": true,
+            "value": false
+          },
+          {
+            "dispatch": "TestAll",
+            "handled": true,
+            "value": false
+          },
+          {
+            "dispatch": "TestAny",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "AccumulateINT",
+            "handled": true,
+            "value": 7
+          },
+          {
+            "dispatch": "Accumulate",
+            "handled": true,
+            "value": 10
+          }
+        ],
+        "trace": [
+          "false",
+          "error",
+          "true",
+          "false",
+          "error",
+          "true",
+          "false",
+          "error",
+          "true",
+          "false",
+          "error",
+          "true",
+          "false",
+          "error",
+          "true"
+        ]
+      }
+    ],
+    "context_teardown": "PASS",
+    "expected_callback_errors": [
+      {
+        "name": "CL8Fixture",
+        "error": "[string \"GameEvents.CL8Fixture.RemoveAll(); CL8Trace...\"]:2: CL8 expected"
+      },
+      {
+        "name": "CL8Fixture",
+        "error": "[string \"GameEvents.CL8Fixture.RemoveAll(); CL8Trace...\"]:2: CL8 expected"
+      },
+      {
+        "name": "CL8Fixture",
+        "error": "[string \"GameEvents.CL8Fixture.RemoveAll(); CL8Trace...\"]:2: CL8 expected"
+      },
+      {
+        "name": "CL8Fixture",
+        "error": "[string \"GameEvents.CL8Fixture.RemoveAll(); CL8Trace...\"]:2: CL8 expected"
+      },
+      {
+        "name": "CL8Fixture",
+        "error": "[string \"GameEvents.CL8Fixture.RemoveAll(); CL8Trace...\"]:2: CL8 expected"
+      }
+    ],
+    "notification_source": {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\LUA\\NotificationPanel.lua",
+      "bytes": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    "notification_handlers": "GameEvents.SetPopulation.Add(\r\nfunction( x, y, oldPopulation, newPopulation )\r\n\tlocal plot = Map_GetPlot( x, y )\r\n\tlocal city = plot and plot:GetPlotCity()\r\n\tlocal playerID = city and city:GetOwner()\r\n\t--print(\"Player#\", playerID, \"City:\", city and city:GetName(), x, y, plot)\r\n\tif playerID == g_activePlayerID\t-- active player only\r\n\t\tand newPopulation > 5\t\t\t-- game engine already does up to 5 pop\r\n\t\tand newPopulation > oldPopulation\t-- growth only\r\n\t\tand not city:IsPuppet()\t\t\t-- who cares ? nothing to be done\r\n\t\tand not city:IsResistance()\t\t-- who cares ? nothing to be done\r\n\t\tand Game.GetGameTurn() > city:GetGameTurnAcquired() -- inhibit upon city creation & capture\r\n\tthen\r\n\t\tg_activePlayer:AddNotification(NotificationTypes.NOTIFICATION_CITY_GROWTH,\r\n\t\t\tL(\"TXT_KEY_NOTIFICATION_CITY_GROWTH\", city:GetName(), newPopulation ),\r\n\t\t\tL(\"TXT_KEY_NOTIFICATION_SUMMARY_CITY_GROWTH\", city:GetName() ),\r\n\t\t\tx, y, plot:GetPlotIndex() )\t--iGameDataIndex, int iExtraGameData\r\n\t\t--print( \"Notification sent:\", NotificationTypes.NOTIFICATION_CITY_GROWTH, sTip, sTitle, x, y )\r\n\tend\r\nend)\r\n\r\nGameEvents.CityBoughtPlot.Add(\r\nfunction( playerID, cityID, x, y, isWithGold, isWithFaithOrCulture )\r\n\r\n\tif isWithFaithOrCulture and playerID == g_activePlayerID then\r\n\t\t--print( \"Border growth at coordinates: \", x, y, \"playerID:\", playerID, \"isWithGold\", isWithGold, \"isWithFaithOrCulture\", isWithFaithOrCulture )\r\n\t\tlocal plot = Map_GetPlot( x, y )\r\n\t\tlocal city = g_activePlayer:GetCityByID( cityID )\r\n\t\t--print( \"CityTileNotification:\", city and city:GetName(), x, y, plot, city and city:GetCityPlotIndex(plot) )\r\n\r\n\t\tif plot and city and ( ( plot:GetWorkingCity() and not city:IsPuppet() ) or (plot:GetResourceType( g_activeTeamID ) ~= -1 and Game.GetResourceUsageType( plot:GetResourceType( g_activeTeamID ) ) > 0 ))\r\n\t\t-- valid plot, either worked by city which is not a puppet, or has some kind of resource we can use\r\n\t\tthen\r\n\t\t\tg_activePlayer:AddNotification( NotificationTypes.NOTIFICATION_CITY_TILE,\r\n\t\t\t\tL( \"TXT_KEY_NOTIFICATION_CITY_CULTURE_ACQUIRED_NEW_PLOT\", city:GetName() ),\r\n\t\t\t\tL( \"TXT_KEY_NOTIFICATION_SUMMARY_CITY_CULTURE_ACQUIRED_NEW_PLOT\", city:GetName() ),\r\n\t\t\t\tx, y, plot:GetPlotIndex() )\t--iGameDataIndex, int iExtraGameData\r\n\t\t\t--print( \"CityTileNotification sent:\", NotificationTypes.NOTIFICATION_CITY_TILE, city:GetName(), x, y )\r\n\t\tend\r\n\tend\r\nend)\r\n\r\n",
+    "construction_candidate": {
+      "type": "production",
+      "unit": 1174,
+      "x": 65,
+      "y": 33,
+      "symbol": "BUILDING_LIBRARY",
+      "request": "1 1 128 human_active 0 1174 production 65 33 BUILDING_LIBRARY"
+    },
+    "native_hook_counts": {
+      "SetPopulation": 8.0,
+      "CityEventCanActivate": 2998.0,
+      "PlayerCityFounded": 1.0,
+      "EconomicStrategyCanActivate": 143.0,
+      "UnitUpgraded": 2.0,
+      "EventCanActivate": 346.0,
+      "CanStartMission": 2077.0,
+      "UnitGetSpecialExploreTarget": 220.0,
+      "CanHavePromotion": 2562.0,
+      "CanHaveAnyUpgrade": 3.0,
+      "CityCanAcquirePlot": 188.0,
+      "CityEventCanTake": 2998.0,
+      "GetReligionToSpread": 64.0,
+      "MilitaryStrategyCanActivate": 37.0,
+      "CityCanBuyPlot": 2.0,
+      "CityStrategyCanActivate": 475.0,
+      "CanHaveUpgrade": 791.0,
+      "PlayerCanTrain": 2052.0,
+      "GameCoreTestVictory": 1.0,
+      "CityEventChoiceCanTake": 4.0,
+      "EventCanTake": 346.0,
+      "CityBeginsWLTKD": 1.0,
+      "PlayerCanDisbandUnit": 408.0,
+      "GameCoreUpdateBegin": 42.0,
+      "CL8Fixture": 25.0,
+      "CanSaveUnit": 14.0,
+      "PlayerDoTurn": 41.0,
+      "IsAbleToMakePeace": 4.0,
+      "GatherPerTurnReplayStats": 41.0,
+      "GameCoreUpdateEnd": 42.0,
+      "UnitPromoted": 7.0,
+      "UnitKilledInCombat": 4.0,
+      "CanDeclareWar": 6099.0,
+      "CityCanConstruct": 1648.0,
+      "TeamMeet": 2.0,
+      "CityTrained": 3.0,
+      "CityConstructed": 13.0,
+      "BuildFinished": 7.0,
+      "CityCanTrain": 1603.0,
+      "CityEventChoiceEnded": 1.0,
+      "UnitPrekill": 14.0,
+      "PlayerCanResearch": 138.0,
+      "PlayerCanEverResearch": 468.0,
+      "TeamSetHasTech": 2.0,
+      "TeamTechResearched": 2.0,
+      "PlayerCanConstruct": 7413.0,
+      "CityInvestedBuilding": 6.0,
+      "PlayerPreAIUnitUpdate": 42.0,
+      "CityCanMaintain": 118.0,
+      "UnitSetXY": 734.0,
+      "CityBoughtPlot": 5.0,
+      "PlayerCanMaintain": 118.0
+    },
+    "unexpected_errors": {},
+    "mandatory_answer": {
+      "version": 1,
+      "id": 4,
+      "status": "ok",
+      "pid": 7476,
+      "turn": 129,
+      "active_player": 0,
+      "phase": "human_active",
+      "snapshot": "snap_step_4.json",
+      "error": null
+    },
+    "construction_refused": {
+      "version": 1,
+      "id": 5,
+      "status": "rejected",
+      "pid": 7476,
+      "turn": 129,
+      "active_player": 0,
+      "phase": "human_active",
+      "snapshot": "snap_step_5.json",
+      "error": "research/production/policy branch command not applicable"
+    },
+    "mutation_refused": [
+      "[string \"CL8Library=GameInfoTypes.BUILDING_LIBRARY; ...\"]:4: CL8 operation refused inside a synchronous GameEvents hook",
+      89.0
+    ],
+    "construction_accepted": {
+      "version": 1,
+      "id": 6,
+      "status": "ok",
+      "pid": 7476,
+      "turn": 129,
+      "active_player": 0,
+      "phase": "human_active",
+      "snapshot": "snap_step_6.json",
+      "error": null
+    },
+    "reopen": {
+      "open_seconds": 0.02359259999866481,
+      "load_seconds": 15.697156300000643,
+      "private_loaded_bytes": 228896768,
+      "cl4_ui_enabled": true
+    },
+    "retained_runtime_teardown": "PASS",
+    "input_unchanged": true,
+    "record": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-03\\run.json",
+      "bytes": 878781,
+      "sha256": "7ed3cf398c695d24e4468a476ca6a99a601e86854fec95b379980f67338a2696"
+    },
+    "binaries": [
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
+        "bytes": 1336320,
+        "sha256": "108da60d0b3413ce85bc003be5a1074205b478fbeef061d6008db3e26993c0f8"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
+        "bytes": 1592832,
+        "sha256": "2f7e31072d334e1bc097d18d2da2059ca26e6a81dc15f1ea124f0438aba33124"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
+        "bytes": 17362432,
+        "sha256": "f476a1ab4c03d3f2047ff3ecd902541530839bb4a17ee747e950f556e874caa4"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      }
+    ],
+    "transport": "Opt-in synchronous ICvEngineScriptSystem1; existing attached root and r1_lua.dll; client owns its one-result C4l aggregation; no replay into an isolated hook state.",
+    "limits": [
+      "Original SetPopulation and CityBoughtPlot handlers executed for real native events; complete NotificationPanel control lifecycle is not exercised.",
+      "Final probe also adds foreign-root refusal and fractional accumulation; these additional assertions are NOT RUN in hooks-03 and will be qualified on the final bundle.",
+      "The old internal query state and standalone script semantics remain unchanged."
+    ]
   },
   "ai_progress": {
     "status": "NOT RUN"
