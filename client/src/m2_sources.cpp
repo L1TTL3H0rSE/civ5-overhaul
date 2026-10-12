@@ -47,12 +47,17 @@ Rect inlineGlyphQuad(const Glyph &g, int spacing, int mainBaseline, int iconBase
 }
 J importIndex(const J &rows) {
     J out = J::object(); out["index_by_normalized_basename"] = J::object();
+    out["ordered_entries"] = J::array();
     int skipped = 0;
     for (size_t i = 0; i < rows.a.size(); ++i) {
         const J &row = rows[i];
         require(row.has("exists") && row["evaluated_path"].type == J::String, "qualified evaluated row required");
         if (!row["exists"].boolean()) { ++skipped; continue; }
-        out["index_by_normalized_basename"][basename(row["evaluated_path"].str())] = row["evaluated_path"];
+        std::string key = basename(row["evaluated_path"].str());
+        auto &entries = out["ordered_entries"].a;
+        entries.erase(std::remove_if(entries.begin(), entries.end(), [&](const J &entry) { return basename(entry.str()) == key; }), entries.end());
+        out["ordered_entries"].add(row["evaluated_path"]);
+        out["index_by_normalized_basename"][key] = row["evaluated_path"];
     }
     out["missing_rows_skipped"] = skipped; out["later_rows_attempted"] = true;
     return out;

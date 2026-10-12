@@ -263,6 +263,10 @@ def main():
                     response = data_observation
                     summary['data_adapter'] = dict(path='client/tools/c4m_c6data.py',
                         sha256=hashlib.sha256((REPO / 'client/tools/c4m_c6data.py').read_bytes()).hexdigest())
+            if doc['family'] == 'C4-LIFECYCLE' and 'secondary_rows' in response.get('actual', {}):
+                secondary_rows = response['actual']['secondary_rows']
+                canonical = json.dumps(secondary_rows, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+                response['actual']['secondary_lua_sha256_canonical'] = hashlib.sha256(canonical).hexdigest()
             if doc['family'] in ('C4-ARTREG', 'C4-ARTLABELS') and 'constructed_registries' in response.get('actual', {}):
                 built = response['actual']['constructed_registries']
                 metadata = {}

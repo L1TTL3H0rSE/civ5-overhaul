@@ -411,15 +411,15 @@ Vfs::Vfs(const std::string &game, const std::string &mod, const std::string &spe
 void Vfs::configureMounts(const J &input) {
     resolved.clear();
     profile = input;
+    profile.o.erase("c4m_secondary_include_index");
     mounts = orderMounts(eligibleMounts(input["mounts_in_registration_order"], input));
     for (size_t i = 0; i < mounts.a.size(); ++i) {
         J &mount = mounts[i];
         if (mount.has("qualified_import_rows")) {
             J index = importIndex(mount["qualified_import_rows"]);
-            mount["entries"] = J::array();
-            for (auto j = index["index_by_normalized_basename"].o.begin(); j != index["index_by_normalized_basename"].o.end(); ++j)
-                mount["entries"].add(j->second);
-            require(mount.has("qualified_include_order"), "UNKNOWN imported include enumeration order");
+            mount["entries"] = index["ordered_entries"];
+            mount["qualified_include_order"] = bucketLuaEntries(mount["entries"]);
+            if (mount["name"].str() == "Modding") profile["c4m_secondary_include_index"] = mount["qualified_include_order"];
         }
         if (mount.has("qualified_common_index")) {
             require(mount.has("active") && mount.has("override") && mount.has("ui_priority"), "qualified Common eligibility/rank required");
@@ -435,9 +435,14 @@ void Vfs::refreshIncludes() {
     J paths;
     if (profile.has("c4j_vfs")) {
         J luaMounts = orderMounts(profile["c4j_vfs"]["lua_mounts"]);
-        for (size_t i = 0; i < luaMounts.a.size(); ++i) luaMounts[i]["qualified_include_order"] = bucketLuaEntries(luaMounts[i]["entries"]);
+        for (size_t i = 0; i < luaMounts.a.size(); ++i) {
+            if (luaMounts[i]["name"].str() == "Modding" && profile.has("c4m_secondary_include_index"))
+                luaMounts[i]["qualified_include_order"] = profile["c4m_secondary_include_index"];
+            else luaMounts[i]["qualified_include_order"] = bucketLuaEntries(luaMounts[i]["entries"]);
+        }
         paths = enumerateLua(luaMounts, bucketLuaEntries(profile["c4j_vfs"]["root_lua"]));
     } else paths = enumerateLua(mounts, rootEntries);
+    for (size_t i = 0; i < profile["c4m_secondary_include_index"].a.size(); ++i) paths.add(profile["c4m_secondary_include_index"][i]);
     for (size_t i = 0; i < paths.a.size(); ++i) includeList.push_back(paths[i].str());
     if (profile["m2"].boolean()) unresolvedIncludes = profile["source_conflicts"];
 }

@@ -652,7 +652,7 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
         if (!all)
             break;
     }
-    require(!includeFixtures.empty() || !ui.vfs.profile.has("c4j_vfs") || (!all && !matches.a.empty()),
+    require(!includeFixtures.empty() || !ui.vfs.profile.has("c4j_vfs") || ui.vfs.profile["c4m_secondary_include_index"].type == J::Array || (!all && !matches.a.empty()),
             "MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only");
     return matches;
 }
