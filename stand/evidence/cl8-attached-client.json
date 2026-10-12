@@ -4128,5 +4128,157 @@
       "status": "PASS",
       "superseded_by": "Additional answer and Fractal refusal coverage"
     }
-  ]
+  ],
+  "snapshot_hash": {
+    "status": "FOUND",
+    "cause": "Original Demographics.GetArmyValue calls Player.GetMilitaryMight for players 0 through MAX_MAJOR_CIVS inclusive (43). CvPlayer::GetMilitaryMight const_casts and calls updateMightStatistics when the cached turn is older. It writes the serialized might values and cache turn.",
+    "baseline": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\snapshot-base-02\\run.json",
+      "bytes": 22019703,
+      "sha256": "4b5c103e8d1a97f4dc1cf33b145cc9a683750f92b45c3070b197c6a0aa25f029"
+    },
+    "reproduction": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\snapshot-military-01\\run.json",
+      "bytes": 22022817,
+      "sha256": "18f3401fb44aab9bdf6cc3b209821ea16cc81a32fbd50163568a940a89f1b55b"
+    },
+    "baseline_hash": "12e2f2aab57b597d",
+    "reproduced_hash": "1f2288e10c769211",
+    "c5b_expected_hash": "1f2288e10c769211",
+    "observation_bytes_equal": true,
+    "dump_equal_length": true,
+    "different_bytes": 23,
+    "different_ranges": [
+      [
+        38082661,
+        38082662
+      ],
+      [
+        38246626,
+        38246627
+      ],
+      [
+        38410591,
+        38410592
+      ],
+      [
+        38574556,
+        38574557
+      ],
+      [
+        38738525,
+        38738526
+      ],
+      [
+        38902490,
+        38902491
+      ],
+      [
+        39066455,
+        39066456
+      ],
+      [
+        39230424,
+        39230425
+      ],
+      [
+        39394393,
+        39394394
+      ],
+      [
+        39558358,
+        39558359
+      ],
+      [
+        39722323,
+        39722324
+      ],
+      [
+        39886288,
+        39886289
+      ],
+      [
+        40050257,
+        40050258
+      ],
+      [
+        40214226,
+        40214227
+      ],
+      [
+        40378191,
+        40378192
+      ],
+      [
+        40542156,
+        40542157
+      ],
+      [
+        40706125,
+        40706126
+      ],
+      [
+        40870094,
+        40870095
+      ],
+      [
+        41034063,
+        41034064
+      ],
+      [
+        41198028,
+        41198029
+      ],
+      [
+        41361997,
+        41361998
+      ],
+      [
+        41525966,
+        41525967
+      ],
+      [
+        41689935,
+        41689936
+      ]
+    ],
+    "outside_player_block_equal": true,
+    "serialized_fields": [
+      "m_iMilitaryMight",
+      "m_iNuclearMight",
+      "m_iEconomicMight",
+      "m_iProductionMight",
+      "m_iTurnSliceMightRecomputed",
+      "m_iMilitarySeaMight",
+      "m_iMilitaryAirMight",
+      "m_iMilitaryLandMight"
+    ],
+    "source": {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files\\Overrides\\Demographics.lua",
+      "bytes": 21905,
+      "sha256": "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9"
+    },
+    "native_source": {
+      "path": "D:\\civ5-cl5-20261011\\work\\vp-x64\\CvGameCoreDLL_Expansion2\\CvPlayer.cpp",
+      "bytes": 1649519,
+      "sha256": "1a2da5f44595af3a4ba8e53490da3c80f9995cf738acd418d8c90dd08a7f3973"
+    },
+    "call_site": "function GetArmyValue( iPlayer )\r\n    return math.sqrt( Players[iPlayer]:GetMilitaryMight() ) * 5000;\r\nend",
+    "trace_source": {
+      "path": "D:\\civ5-c5b-20261012\\runs\\m2-c5b-ui-a\\m2-core-calls.jsonl",
+      "bytes": 193542959,
+      "sha256": "ea76fe2a44e8a2fd900d9d4b37140efb3f18a02b397da83e827b8a7034eba40a"
+    },
+    "ruled_out": [
+      {
+        "name": "snapshot-squads-01",
+        "hash": "12e2f2aab57b597d"
+      },
+      {
+        "name": "snapshot-notifications-01",
+        "hash": "12e2f2aab57b597d"
+      }
+    ],
+    "resolution": "Named with a matching isolated reproduction. No hash normalization and no VP patch. The idle API retains native cache semantics; GetMilitaryMight is not admitted as a read-only pending operation. Full client admission must account for native getter side effects."
+  }
 }
