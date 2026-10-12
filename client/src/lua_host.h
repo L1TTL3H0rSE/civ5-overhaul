@@ -117,7 +117,7 @@ class LuaHost : public Hooks {
     int nativeYieldCall(lua_State *L, Node *node, const std::string &name);
     int nativeApplicationCall(lua_State *L, Node *node, const std::string &name);
     void initializeArtInfo();
-    void refreshArtInfo();
+    void refreshArtInfo(const std::string &family = "");
     void refreshCoreUI();
     J coreCommand(const std::string &type, int unit, int x, int y, const std::string &symbol);
     void consumeNativeEvent(const PendingEvent &event);
@@ -127,6 +127,8 @@ class LuaHost : public Hooks {
     void syncCoreInput();
     void pumpCoreCallbacks(bool update);
     void checkCoreBridges();
+    void installCL6Providers();
+    void checkCL6Providers();
     void checkCL5Commands();
     void sendResearch(const J &tuple);
     void loadPreGameSettings(const std::string &phase);

@@ -1,4 +1,5 @@
 #include "lua_host.h"
+#include "m2_artdata.h"
 namespace c3 {
 static void artValue(LuaHost &host, lua_State *L, const J &value) {
     if (value.type != J::Object) { host.push(L, value); return; }
@@ -23,8 +24,7 @@ void LuaHost::initializeArtInfo() {
     effects["art_info"]["table_created_before_contexts"] = true;
     effects["art_info"]["provider_status"] = "CL-C4G-ART-DATA: native registry order/resource events unavailable";
 }
-void LuaHost::refreshArtInfo() {
-    const J &registry = providerState["art_registry"];
+J artRegistryProjection(const J &registry) {
     require(registry.type == J::Object, "CL-C4G-ART-DATA: ordered art registry unavailable");
     J result = J::object(); const char *groups[] = {"Units", "UniqueUnits", "UnitMembers", "Wonders", "Resources", "Improvements"};
     const char *inputs[] = {"units", "units", "unit_members", "wonders", "resources", "improvements"};
@@ -32,9 +32,9 @@ void LuaHost::refreshArtInfo() {
     int ordinary = 0, unique = 0;
     for (size_t i = 0; i < registry["units"].a.size(); ++i) {
         const J &source = registry["units"][i]; std::string type = source["Type"].str(); bool special = type.find("U_") != std::string::npos;
-        std::string prefix = special ? "ART_DEF_UNIT_U_" : "ART_DEF_UNIT_";
-        require(type.substr(0, prefix.size()) == prefix, "CL-C4G-ART-DATA: unqualified art unit prefix");
-        J row = J::object(); row["Type"] = type.substr(prefix.size()); row["MemberCount"] = source["MemberCount"]; row["TypeID"] = source["TypeID"];
+        size_t prefix = special ? 15 : 13;
+        require(type.size() >= prefix, "MEASURE-C4J-ART-MALFORMED: short art unit identifier");
+        J row = J::object(); row["Type"] = type.substr(prefix); row["MemberCount"] = source["MemberCount"]; row["TypeID"] = source["TypeID"];
         result[special ? "UniqueUnits" : "Units"][J(special ? unique++ : ordinary++).dump()] = row;
     }
     for (size_t i = 0; i < registry["unit_members"].a.size(); ++i) {
@@ -49,12 +49,22 @@ void LuaHost::refreshArtInfo() {
     }
     for (size_t i = 0; i < registry["improvements"].a.size(); ++i) {
         const J &source = registry["improvements"][i]; J &improvement = result["Improvements"][source["improvement_index"].dump()];
-        improvement["ImprovementType"] = source["ImprovementType"]; J &resource = improvement["ResourceTypes"][source["resource_index"].dump()]; resource["ResourceType"] = source["ResourceType"];
+        improvement["ImprovementType"] = source["ImprovementType"]; J &resource = improvement["ResourceTypes"][source["resource_index"].dump()];
+        if (!resource.has("ResourceType")) resource["ResourceType"] = source["ResourceType"];
         int eraCode = (int)source["era"].num(), stateCode = (int)source["state"].num();
         J &era = resource["Eras"][source["era_index"].dump()]; const char *eras[] = {"AnyEra", "Ancient", "Medieval", "Industrial", "Modern"};
         era["EraName"] = eras[eraCode >= 1 && eraCode <= 4 ? eraCode : 0];
         era["States"][source["state_index"].dump()]["StateName"] = stateCode == 2 ? "Under Construction" : stateCode == 4 ? "Constructed" : stateCode == 8 ? "Pillaged" : "AnyState";
     }
+    return result;
+}
+void LuaHost::refreshArtInfo(const std::string &family) {
+    J registry = providerState.has("art_source_data") ? deriveArtRegistry(providerState["art_source_data"], providerState["art_parameters"])["registry"] : providerState["art_registry"];
+    if (!family.empty()) {
+        const char *keys[] = {"units", "unit_members", "wonders", "resources", "improvements"};
+        for (int i = 0; i < 5; ++i) if (!((family == "units_members" && i < 2) || (family == "wonders" && i == 2) || (family == "resources_improvements" && i > 2))) registry.o.erase(keys[i]);
+    }
+    J result = artRegistryProjection(registry);
     lua_rawgeti(state, LUA_REGISTRYINDEX, services["ArtInfo"]);
     for (auto i = result.o.begin(); i != result.o.end(); ++i) { lua_pushlstring(state, i->first.data(), i->first.size()); artValue(*this, state, i->second); lua_rawset(state, -3); }
     lua_pop(state, 1); effects["art_info"]["provider_status"] = "supplied ordered registry refreshed";

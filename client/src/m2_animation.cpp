@@ -44,6 +44,9 @@ void UI::stepAnimation(Node *n, float delta) {
     require(n->animationReady && _finite(delta) && delta > 0, "animation requires established state and positive driver delta");
     if (n->animationStopped) return;
     if (n->animationPause > 0) { n->animationPause -= delta; return; }
+    require(n->animationProgress + n->animationSpeed * delta < 1 || n->animationCycle == "Once" ||
+            n->animationCycle == "Loop" || n->animationCycle == "Bounce",
+            "MEASURE-C4G-MOTION: unsupported animation cycle " + n->animationCycle);
     n->animationProgress += n->animationSpeed * delta;
     bool boundary = n->animationProgress >= 1;
     float t = boundary ? 1 : n->animationProgress;

@@ -5,11 +5,18 @@ std::string m2Ownership(Node *node);
 J c4cVector(Vfs &vfs, const std::string &family, const J &input);
 J c4eVector(Vfs &vfs, const std::string &family, const J &input);
 J c4gVector(Vfs &vfs, const std::string &family, const std::string &id, const J &input);
+J c4jVector(Vfs &vfs, const std::string &family, const J &input);
 J notificationArgs(const J &row);
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
 static J c4Vector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C4-ARTREG" || family == "C4-VFS") return c4jVector(v, family, in);
+    if (family == "C4-STATE" && in["native_state"]["selected_unit"].type == J::Object &&
+        !in["native_state"]["selected_unit"]["delayed_death"].boolean())
+        throw std::runtime_error("NOT RUN: CL-C4G-UI-SELECTION: this stimulus requires a real live core Unit with its supplied ID; JSON cannot manufacture that wrapper");
+    if (family == "C4-MINIMAP" && in["native_minimap_metadata_available"].boolean())
+        throw std::runtime_error("NOT RUN: CL4-MINIMAP: the standalone probe has no renderer metadata; the loaded CL6 request/zero-return observation is a separate check");
     if (family == "C4-EXPORTS" || family == "C4-OPTIONS" || family == "C4-SESSION" || family == "C4-CONTROL" ||
         family == "C4-ANIMATION" || family == "C4-DATA" || family == "C4-PROFILE" || family == "C4-CALLBACKS") return c4eVector(v, family, in);
     if (family == "C4-AUTOSIZE" || family == "C4-PROVIDERS" || family == "C4-SOURCES" ||
@@ -85,20 +92,24 @@ static J c4Vector(Vfs &v, const std::string &family, const J &in) {
         return out;
     }
     if (family == "C4-EVENT" && in.has("stage")) {
-        Vfs loaded(v.install, v.mods, "client/spec", jsonFile(in["runtime_profile_file"].str()));
-        const char *panels[] = {"TopPanel", "NotificationPanel", "UnitPanel"};
-        for (int i = 0; i < 3; ++i) {
-            Xml x; x.tag = "Context"; x.attr["ID"] = panels[i];
-            Node *n = ui.create(x, p.context, p.context, panels[i]);
-            std::string source = loaded.resolve(std::string(panels[i]) + ".lua"); Bytes bytes = loaded.read(source);
-            bool completed = p.lua.execute(n, std::string(bytes.begin(), bytes.end()), "@" + source);
-            require(completed, "unchanged panel paired chunk failed: " + p.lua.lastFailure.dump());
-            int count = 0;
-            for (size_t c = 0; c < p.lua.calls.a.size(); ++c)
-                if (p.lua.calls[c]["api"].str() == "Lua.callback" && p.lua.calls[c]["context"].str() == panels[i]) ++count;
-            out["init_body_executions"][panels[i]] = count;
+        if (in.has("loaded_observation")) {
+            const J &artifact = in["loaded_observation"]; std::string path = artifact["path"].str(); requireOutputPath(path);
+            Bytes bytes = readFile(path); require(hash(bytes) == artifact["sha256"].str(), "loaded lifecycle observation identity changed");
+            J observation = parseJson(std::string(bytes.begin(), bytes.end()));
+            require(observation["schema"].str() == "C4-init-boundary-1" && observation["core_attached"].boolean() &&
+                    observation["stage"].str() == in["stage"].str(), "loaded lifecycle observation scope mismatch");
+            Vfs loaded(v.install, v.mods, "client/spec", jsonFile(in["runtime_profile_file"].str()));
+            const char *panels[] = {"TopPanel", "NotificationPanel", "UnitPanel"};
+            for (int i = 0; i < 3; ++i) {
+                const J &row = observation["panels"][panels[i]]; std::string source = loaded.resolve(std::string(panels[i]) + ".lua");
+                require(row["source"].str() == source && row["source_sha256"].str() == hash(loaded.read(source)), "loaded panel source identity mismatch");
+                require(!row["chunks"].a.empty(), "NOT RUN: paired panel chunk absent from loaded observation");
+                for (size_t c = 0; c < row["chunks"].a.size(); ++c) require(row["chunks"][c]["completed"].boolean(), "NOT RUN: paired panel chunk did not complete in loaded observation");
+                out["init_body_executions"][panels[i]] = row["callback_executions"];
+            }
+            out["basis"] = "actual same-build loaded lifecycle observation, evaluated without another core execution"; return out;
         }
-        return out;
+        throw std::runtime_error("NOT RUN: C4-EVENT init boundary requires a same-build loaded M2 checkpoint; use --loaded-checkpoint");
     }
     if (family == "C4-EVENT" && in.has("native_event_fields_in_delivery_order")) {
         // These stimuli start after native producer population; no notification state is synthesized.

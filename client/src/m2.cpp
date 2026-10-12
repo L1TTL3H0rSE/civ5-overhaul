@@ -162,6 +162,8 @@ class Core {
         require(install != NULL, "CL4 UI installer missing");
         if (!install(handle, lua.state)) throw std::runtime_error(error());
         lua.coreHandle = handle;
+        lua.installCL6Providers();
+        report["cl6_providers_installed_before_contexts"] = true;
         report["cl4_ui_installed_before_drain"] = true;
         require(lua.coreGlobals.count("Game") && lua.coreGlobals.count("Players") &&
                 lua.coreGlobals.count("Map") && lua.coreGlobals.count("Teams"), "core namespaces absent after attachment");
@@ -195,9 +197,6 @@ static void lifecycle(LuaHost &lua, const std::string &name) {
         lua.invoke(list[i].node, list[i].ref, J::array());
         lua.calls[index]["event"] = name;
     }
-}
-static int unavailableCL5Date(lua_State *L) {
-    return luaL_error(L, "CL-C4G-LOCALIZATION: pinned CL5 GetTurnString aborts with exit 78 at number #; isolated C4h audit retained; no date substituted");
 }
 int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
     require(profile["m2"].boolean(), "--m2 requires client/out/m2-profile.json");
@@ -253,29 +252,20 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lua.providerState["native_ui"]["active_player"] = core.report["state"]["active_player"];
     lua.providerState["native_ui"]["diplo_wait"] = false; // Fresh synchronous checkpoint, no suspended diplomacy.
     core.report["hud_values_basis"] = "independent read-only core values; not substituted into controls; TopPanel update completion recorded separately";
-    core.report["hud_date_status"] = "NOT RUN in this capture; core date requires the separate actual transform audit";
+    require(luaL_loadstring(lua.state, "return Game.GetTurnString()") == 0, "core date probe compile");
+    if (lua_pcall(lua.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(lua.state, -1));
+    core.report["hud_date"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
+    core.report["hud_date_status"] = "EXECUTED on CL6; source contexts retain the real Game.GetTurnString";
     writeText("client/out/m2-core.json", core.report.dump() + "\n");
-    if (args.count("--core-date-probe")) {
-        core.report["hud_date_status"] = "ATTEMPTED on current pinned core; no client formatter";
-        writeText("client/out/m2-core.json", core.report.dump() + "\n");
-        require(luaL_loadstring(lua.state, "return Game.GetTurnString()") == 0, "core date probe compile");
-        if (lua_pcall(lua.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(lua.state, -1));
-        core.report["hud_date"] = lua.get(lua.state, -1); lua_pop(lua.state, 1);
-        core.report["hud_date_status"] = "EXECUTED on current pinned core";
-        writeText("client/out/m2-core.json", core.report.dump() + "\n");
+    if (args.count("--cl6-provider-check")) {
+        require(args.count("--core-only"), "CL6 transition check requires a separate core-only copy");
+        lua.checkCL6Providers();
     }
     if (args.count("--cl5-command-check")) {
         require(args.count("--core-only") && args.count("--m2-resume"), "CL5 command check needs a separate core-only T129 continuation");
         lua.checkCL5Commands();
     }
     if (args.count("--core-only")) return 0;
-    if (core.report["core_sha256"].str() == "1d3fc87d6db3fb8ebf5ff0ba634ee479b3585a377a254cc0903746fa1a5b97a8" &&
-        core.report["gamecore_sha256"].str() == "ef361f12884b4310e70119fc029c109d63d0428b10a944f1c270ac69bb973ddf") {
-        // Keep the measured fatal provider failure explicit without aborting unrelated UI contexts.
-        lua_getglobal(lua.state, "Game"); lua_pushcfunction(lua.state, unavailableCL5Date); lua_setfield(lua.state, -2, "GetTurnString"); lua_pop(lua.state, 1);
-        core.report["hud_date_status"] = "CL-C4G-LOCALIZATION: actual isolated CL5 audit exited 78; capture calls raise a Lua error";
-        writeText("client/out/m2-core.json", core.report.dump() + "\n");
-    }
     J support = J::object(); support["ordinal"] = 0; support["instance"] = "ToolTips";
     support["parent"] = J(); support["status"] = "ATTEMPTED"; support["source_basis"] = "existing C2 tooltip bootstrap";
     ui.contextLoads.add(support);
@@ -294,6 +284,25 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
     diagnostics(ui, lua);
+    J boundary = J::object(); boundary["schema"] = "C4-init-boundary-1";
+    boundary["stage"] = "paired chunks completed; SequenceGameInitComplete not delivered";
+    boundary["core_attached"] = lua.coreHandle != NULL;
+    const char *panels[] = {"TopPanel", "NotificationPanel", "UnitPanel"};
+    for (int i = 0; i < 3; ++i) {
+        J row = J::object(); std::string source = v.resolve(std::string(panels[i]) + ".lua");
+        row["source"] = source; row["source_sha256"] = hash(v.read(source));
+        row["chunks"] = J::array(); row["callback_executions"] = 0;
+        for (size_t j = 0; j < lua.executed.a.size(); ++j) {
+            const J &chunk = lua.executed[j];
+            if (chunk["include"].boolean() || chunk["path"].str() != source) continue;
+            row["chunks"].add(chunk);
+            for (size_t k = 0; k < lua.calls.a.size(); ++k)
+                if (lua.calls[k]["api"].str() == "Lua.callback" && lua.calls[k]["context"].str() == chunk["context"].str())
+                    row["callback_executions"] = row["callback_executions"].num() + 1;
+        }
+        boundary["panels"][panels[i]] = row;
+    }
+    writeText("client/out/m2-init-boundary.json", boundary.dump() + "\n");
     lifecycle(lua, "Events.SequenceGameInitComplete");
     lifecycle(lua, "Events.LoadScreenClose");
     lua.pumpCoreCallbacks(true);

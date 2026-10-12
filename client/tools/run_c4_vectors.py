@@ -14,6 +14,7 @@ from contextlib import closing
 from asset_inventory import GAME, MODS
 from run_vectors import differences
 from sv_storage import copy_file
+from c4b_profile import write as write_json
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / 'client/out'
@@ -25,6 +26,43 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if 'mod_query_rows' in value or 'native_join_rows' in value:
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.executescript('CREATE TABLE Mods(ModID TEXT, Version INTEGER, Enabled INTEGER, Activated INTEGER);'
+                'CREATE TABLE ModFiles(ModID TEXT, Version INTEGER, Import INTEGER, EvaluatedPath TEXT);')
+            for i, row in enumerate(value.get('mod_query_rows', value.get('native_join_rows', []))):
+                mod_id = row.get('id', 'fixture-' + str(i))
+                db.execute('INSERT INTO Mods VALUES(?,?,?,?)', (mod_id, 1, row.get('Enabled', 0), row['Activated']))
+                if 'path' in row:
+                    db.execute('INSERT INTO ModFiles VALUES(?,?,?,?)', (mod_id, 1, row['Import'], row['path']))
+            data = db.serialize()
+        target = out / (serial + '-query.db')
+        target.write_bytes(data)
+        profile = json.loads((OUT / 'm2-profile.json').read_text(encoding='utf-8'))
+        value['prepared_vfs_query'] = dict(path=str(target), sha256=hashlib.sha256(data).hexdigest(),
+            sqlite=profile['core']['bundle_files']['r1_sqlite.dll'])
+    if value.get('profile') == 'owner-art-profile-1':
+        from c4i_art import prepare_art
+        value['prepared_art'] = copy.deepcopy(prepare_art())
+    if 'landmark_type_pairs' in value:
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute('CREATE TABLE ArtDefine_Landmarks(ImprovementType TEXT, ResourceType TEXT)')
+            db.executemany('INSERT INTO ArtDefine_Landmarks VALUES(?,?)', value['landmark_type_pairs'])
+            data = db.serialize()
+        target = out / (serial + '-landmarks.db')
+        target.write_bytes(data)
+        profile = json.loads((OUT / 'm2-profile.json').read_text(encoding='utf-8'))
+        value['prepared_art'] = dict(database=dict(path=str(target), sha256=hashlib.sha256(data).hexdigest()),
+            sqlite=profile['core']['bundle_files']['r1_sqlite.dll'])
+    if 'localization' in value and 'supplied_result' in value['localization']:
+        supplied = value['localization']
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute('CREATE TABLE Language_en_US(Tag TEXT, Text TEXT)')
+            db.execute('INSERT INTO Language_en_US VALUES(?,?)', (supplied['key'], supplied['supplied_result']))
+            data = db.serialize()
+        target = out / (serial + '-localization.db')
+        target.write_bytes(data)
+        value['prepared_localization'] = dict(file=str(target), sha256=hashlib.sha256(data).hexdigest(), language='en_US')
     if 'unit_type' in value and 'database' in value:
         pair = value['database']
         value['Units'] = [] if pair is None else [dict(ID=value['unit_type'], IconAtlas=pair[1], PortraitIndex=pair[0], UnitFlagAtlas=pair[1], UnitFlagIconOffset=pair[0])]
@@ -92,10 +130,10 @@ def prepare(value, out, serial):
                 db.execute('CREATE TABLE Unrelated(ID INTEGER)')
             target.write_bytes(db.serialize())
         value['prepared_mods'] = str(target)
-    if value.get('selected_set') or value.get('profile') or value.get('stage'):
+    if value.get('selected_set') or value.get('profile') or value.get('stage') or value.get('returned_rows'):
         value['runtime_profile_file'] = str(OUT / 'm2-profile.json')
     if value.get('profile'):
-        profile = json.loads((OUT / 'm2-profile.json').read_text())
+        profile = json.loads((OUT / 'm2-profile.json').read_text(encoding='utf-8'))
         target = out / f'fixture-owner-mods-{serial}.db'
         copy_file(profile['provider_state']['mods_database'], target)
         value['prepared_mods'] = str(target)
@@ -134,23 +172,49 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', action='store_true', help='original 84 C4b vectors only')
     parser.add_argument('--all', action='store_true', help='entire default contract suite, including C2 and C5; 1765 vectors')
+    parser.add_argument('--loaded-checkpoint', help='evaluate the init-boundary observation from this exact-build M2 checkpoint')
+    parser.add_argument('--c4j', action='store_true', help='also execute the two published C4j families without changing client/spec')
     args = parser.parse_args()
     out = OUT / 'c4-vectors'
     out.mkdir(exist_ok=True)
     executable = hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest()
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
                    started=time.time(), executable_sha256=executable, inputs={})
+    observation = None
+    if args.loaded_checkpoint:
+        assert args.loaded_checkpoint.replace('-', '').isalnum(), 'simple checkpoint name required'
+        directory = OUT / ('m2-' + args.loaded_checkpoint)
+        m1 = json.loads((directory / 'm1.json').read_text(encoding='utf-8'))
+        core = json.loads((directory / 'm2-core.json').read_text(encoding='utf-8'))
+        commands = json.loads((directory / 'commands.json').read_text(encoding='utf-8'))
+        assert m1['executable']['sha256'] == executable and core['close_success']
+        assert any(row['name'] == 'core' and row['exit'] in (0, 2) for row in commands)
+        path = directory / 'm2-init-boundary.json'
+        staged = out / ('loaded-init-boundary-' + args.loaded_checkpoint + '.json')
+        copy_file(path, staged)
+        observation = dict(path=str(staged), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        summary['loaded_observation'] = dict(checkpoint=args.loaded_checkpoint, **observation,
+            source_path=str(path.resolve()),
+            basis='actual same-build M2 execution; C4 runner evaluates the retained pre-init observation')
     assert not (args.all and args.baseline), 'all and baseline are mutually exclusive'
-    for path in sorted((REPO / 'client/spec/contract-vectors').glob('C[45]-*.json' if args.all else 'C4-*.json')):
+    documents = {path.name: path.read_bytes() for path in sorted((REPO / 'client/spec/contract-vectors').glob('C[45]-*.json' if args.all else 'C4-*.json'))}
+    if args.c4j:
+        for family in ('C4-ARTREG', 'C4-VFS'):
+            documents[family + '.json'] = subprocess.check_output(['git', 'show', '9effd50:client/spec/contract-vectors/' + family + '.json'], cwd=REPO)
+        summary['c4j_contract_revision'] = '9effd50'
+    for name, content in documents.items():
+        path = Path(name)
         if args.baseline and path.stem not in ('C4-CORE', 'C4-EVENT', 'C4-LOAD', 'C4-MINIMAP', 'C4-PROGRESS', 'C4-STATE', 'C4-TEXTBUTTON'):
             continue
-        doc = json.loads(path.read_text(encoding='utf-8'))
+        doc = json.loads(content)
         target = out / path.name
         inputs = stimulus(doc)
         for serial, row in enumerate(inputs['vectors']):
             prepare(row['input'], out, path.stem + '-' + str(serial))
-        target.write_text(json.dumps(inputs), encoding='utf-8')
-        summary['inputs'][path.name] = dict(contract_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            if observation and path.stem == 'C4-EVENT' and 'stage' in row['input']:
+                row['input']['loaded_observation'] = observation
+        write_json(target, inputs)
+        summary['inputs'][path.name] = dict(contract_sha256=hashlib.sha256(content).hexdigest(),
             stimulus_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
         command = [str(OUT / 'client.exe'), '--c4-vectors', str(target), '--install', str(GAME),
                    '--mods', str(MODS), '--profile', str(OUT / 'c3c-profile.json')]
@@ -167,6 +231,20 @@ def main():
         rows = []
         for vector in doc['vectors']:
             response = actual.get(vector['id'], dict(error=f'no valid runtime response; exit={result.returncode}'))
+            if path.stem == 'C4-ARTREG' and 'constructed_registries' in response.get('actual', {}):
+                built = response['actual']['constructed_registries']
+                metadata = {}
+                for name, registry in built.items():
+                    if name == 'UnitMembers':
+                        for member in registry.values():
+                            member['Scale'] = float(member['Scale'])
+                    canonical = json.dumps(registry, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+                    area = 'UNITS' if name in ('Units', 'UniqueUnits', 'UnitMembers') else 'WONDERS' if name == 'Wonders' else 'LANDMARKS'
+                    indices = None if name == 'UnitMembers' else sorted(int(key) for key in registry)
+                    metadata[name] = dict(count=len(registry), key_type='string' if name == 'UnitMembers' else 'integer',
+                        dense_zero_based=indices == list(range(len(registry))), sha256_canonical_rows=hashlib.sha256(canonical).hexdigest(),
+                        provenance=['BINARY UI-C4J-ART-' + area, 'DATA owner-art-profile-1'])
+                response['actual']['registries'] = metadata
             status, errors = outcome(response, vector['expected'])
             counts[status] += 1
             row = dict(id=vector['id'], status=status, errors=errors, response=response)
@@ -175,7 +253,7 @@ def main():
         summary['families'][path.stem] = counts
         for status in counts:
             summary[status] += counts[status]
-        (out / (path.stem + '.result.json')).write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
+        write_json(out / (path.stem + '.result.json'), rows)
         print(path.stem, counts, flush=True)
     if args.all:
         with (out / 'C2-runtime.log').open('w', encoding='utf-8') as log:
@@ -187,16 +265,17 @@ def main():
         for status in ('PASS', 'FAIL'):
             summary[status] += c2[status]
         for path in sorted((REPO / 'client/spec/contract-vectors').glob('C2-*.json')):
+            documents[path.name] = path.read_bytes()
             summary['inputs'][path.name] = dict(contract_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 stimulus_sha256=hashlib.sha256((OUT / 'vectors' / path.name).read_bytes()).hexdigest())
-    total = sum(len(json.loads((REPO / 'client/spec/contract-vectors' / name).read_text())['vectors'])
+    total = sum(len(json.loads(documents[name])['vectors'])
                 for name in summary['inputs'])
     assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     if args.all:
-        assert total == 1765 and len(summary['families']) == 65
+        assert total == 1765 + (75 if args.c4j else 0) and len(summary['families']) == 65 + (2 if args.c4j else 0)
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()
-    (OUT / 'm2-c4-vectors.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    write_json(OUT / 'm2-c4-vectors.json', summary)
     return int(summary['FAIL'] != 0)
 
 

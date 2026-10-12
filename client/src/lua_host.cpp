@@ -1,6 +1,7 @@
 #include "lua_host.h"
 #include "m2_surface.h"
 namespace c3 {
+int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
@@ -355,6 +356,11 @@ void LuaHost::environment(Node *n) {
     }
     lua_setfield(L, -2, "Controls");
     J all = menuConstants();
+    if (nativeEnabled()) {
+        // C4-SESSION-05 and public CvEnums.h slot values consumed by the loaded UI.
+        all["SlotClaim"] = parseJson("{\"SLOTCLAIM_UNASSIGNED\":0,\"SLOTCLAIM_RESERVED\":1,\"SLOTCLAIM_ASSIGNED\":2}");
+        all["SlotStatus"] = parseJson("{\"SS_OPEN\":0,\"SS_COMPUTER\":1,\"SS_CLOSED\":2,\"SS_TAKEN\":3,\"SS_OBSERVER\":4}");
+    }
     for (std::map<std::string, J>::const_iterator i = all.o.begin(); i != all.o.end(); ++i) {
         push(L, i->second);
         lua_setfield(L, -2, i->first.c_str());
@@ -600,10 +606,12 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
     }
     for (size_t i = 0; i < ui.vfs.includeList.size(); ++i) {
         std::string path = ui.vfs.includeList[i];
+        std::string matchPath = path;
+        if (includeFixtures.empty() && ui.vfs.profile.has("c4j_vfs")) std::replace(matchPath.begin(), matchPath.end(), '/', '\\');
         lua_getglobal(state, "string");
         lua_getfield(state, -1, "find");
         lua_remove(state, -2);
-        lua_pushlstring(state, path.data(), path.size());
+        lua_pushlstring(state, matchPath.data(), matchPath.size());
         lua_pushlstring(state, pattern.data(), pattern.size());
         int rc = lua_pcall(state, 2, 1, 0);
         if (rc) {
@@ -618,17 +626,21 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
         matches.add(path);
         {
             Bytes bytes;
+            std::string source = path;
             if (includeFixtures.count(path)) {
                 const std::string &synthetic = includeFixtures[path];
                 bytes.assign(synthetic.begin(), synthetic.end());
-            } else
-                bytes = ui.vfs.read(path);
+            } else {
+                source = ui.vfs.includeSource(path);
+                bytes = ui.vfs.read(source);
+            }
             J row = J::object();
             row["context"] = n->instance;
-            row["path"] = path;
+            row["path"] = source;
+            row["matched_path"] = path;
             row["sha256"] = hash(bytes);
             row["include"] = true;
-            bool ok = execute(n, std::string(bytes.begin(), bytes.end()), "@" + path);
+            bool ok = execute(n, std::string(bytes.begin(), bytes.end()), "@" + source);
             row["completed"] = ok;
             row["failure"] = ok ? J() : lastFailure;
             row["failure_stage"] = ok ? J() : lastFailure["stage"];
@@ -640,6 +652,8 @@ J LuaHost::include(Node *n, const std::string &pattern, bool all) {
         if (!all)
             break;
     }
+    require(!includeFixtures.empty() || !ui.vfs.profile.has("c4j_vfs") || (!all && !matches.a.empty()),
+            "MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only");
     return matches;
 }
 void LuaHost::dispatchEvent(const std::string &name, const J &args) {
@@ -782,6 +796,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (settings >= 0) return settings;
     int session = nativeSessionCall(L, name);
     if (session >= 0) return session;
+    int cl6 = cl6ProviderCall(*this, L, name);
+    if (cl6 >= 0) return cl6;
     int render = nativeRenderCall(L, n, name);
     if (render >= 0) return render;
     int yield = nativeYieldCall(L, n, name);

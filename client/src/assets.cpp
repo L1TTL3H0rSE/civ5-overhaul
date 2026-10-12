@@ -432,7 +432,12 @@ void Vfs::configureMounts(const J &input) {
 void Vfs::refreshIncludes() {
     includeList.clear();
     unresolvedIncludes = J::array();
-    J paths = enumerateLua(mounts, rootEntries);
+    J paths;
+    if (profile.has("c4j_vfs")) {
+        J luaMounts = orderMounts(profile["c4j_vfs"]["lua_mounts"]);
+        for (size_t i = 0; i < luaMounts.a.size(); ++i) luaMounts[i]["qualified_include_order"] = bucketLuaEntries(luaMounts[i]["entries"]);
+        paths = enumerateLua(luaMounts, bucketLuaEntries(profile["c4j_vfs"]["root_lua"]));
+    } else paths = enumerateLua(mounts, rootEntries);
     for (size_t i = 0; i < paths.a.size(); ++i) includeList.push_back(paths[i].str());
     if (profile["m2"].boolean()) unresolvedIncludes = profile["source_conflicts"];
 }
@@ -443,7 +448,8 @@ J Vfs::mountReport() const {
     r["selected_ui_set"] = profile["selected_ui_set"];
     r["current_platform"] = profile["current_platform"];
     r["root_entries"] = rootEntries;
-    r["include_file_list"] = enumerateLua(mounts, rootEntries);
+    r["include_file_list"] = J::array();
+    for (size_t i = 0; i < includeList.size(); ++i) r["include_file_list"].add(includeList[i]);
     r["selections"] = selections;
     r["reads"] = reads;
     r["reference_acceptance"] = "NOT VERIFIED: MEASURE-C2B-LOAD";
@@ -505,6 +511,8 @@ Bytes Vfs::read(const std::string &path) {
 }
 std::string Vfs::resolve(const std::string &request) {
     if (profile["m2"].boolean() && request.size() >= 3 && request[1] == ':') {
+        if (profile.has("c4j_vfs") && resolveMounted(mounts, rootEntries, request).type != J::Null)
+            return resolve(basename(request));
         std::string normalized = lower(request); std::replace(normalized.begin(), normalized.end(), '\\', '/');
         std::string cache = "absolute:" + normalized;
         if (resolved.count(cache)) return resolved[cache];
@@ -540,6 +548,20 @@ std::string Vfs::resolve(const std::string &request) {
     for (size_t i = 1; i < c.size(); ++i)
         require(c[i]["sha256"].str() == c[0]["sha256"].str(), "UNKNOWN mount winner; supply --profile: " + request);
     return c[0]["path"].str();
+}
+std::string Vfs::includeSource(const std::string &path) {
+    if (profile.has("c4j_vfs")) {
+        bool indexed = false;
+        const J &roots = profile["c4j_vfs"]["indexed_roots"];
+        for (size_t i = 0; i < roots.a.size(); ++i) {
+            std::string prefix = roots[i].str() + "/";
+            if (path.substr(0, prefix.size()) == prefix) indexed = true;
+        }
+        bool exists = GetFileAttributesW(wide(physical(path)).c_str()) != INVALID_FILE_ATTRIBUTES;
+        J hit = resolveMounted(mounts, rootEntries, path);
+        return openedSource(path, indexed, exists, hit["path"].str());
+    }
+    return path;
 }
 Texture &Vfs::texture(const std::string &request) {
     std::string p = resolve(request);

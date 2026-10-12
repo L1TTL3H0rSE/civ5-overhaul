@@ -9,7 +9,7 @@ class Database {
     Database(const Database &);
     Database &operator=(const Database &);
   public:
-    explicit Database(const std::string &path, bool write = false, bool create = false);
+    explicit Database(const std::string &path, bool write = false, bool create = false, const J &engine = J());
     ~Database();
     J query(const std::string &sql, const J &args = J::array());
 };

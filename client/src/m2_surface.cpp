@@ -120,7 +120,7 @@ int LuaHost::nativeRuntimeCall(lua_State *L, Node *node, const std::string &name
     if (!nativeEnabled()) return -1;
     if (name == "ArtInfo.unavailable") throw std::runtime_error("CL-C4G-ART-DATA: ordered native art registry unavailable");
     if (name == "ArtInfo.collect") { effects["art_info"]["listener_collected"] = true; return 0; }
-    if (name.substr(0, 16) == "ArtInfo.refresh.") { refreshArtInfo(); return 0; }
+    if (name.substr(0, 16) == "ArtInfo.refresh.") { refreshArtInfo(name.substr(16)); return 0; }
     if (name == "print") {
         int count = lua_gettop(L); std::string message = providerState["log_prefix"].str();
         for (int i = 1; i <= count; ++i) {
