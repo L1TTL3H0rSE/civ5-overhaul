@@ -1,4 +1,5 @@
 #include "m2.h"
+#include "m3.h"
 #include "sv_gate.h"
 #include "../../host/core/civ5core64.h"
 namespace c3 {
@@ -73,18 +74,43 @@ void LuaHost::sendResearch(const J &tuple) {
 }
 J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const std::string &symbol) {
     require(coreHandle && coreFailure.empty(), "CL-C4G-GAMECORE-SURFACE: shared healthy core required " + coreFailure);
+    require(!providerState["command_inflight"].boolean(), "C5b recursive command submission refused");
     J legal = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
-    require(legal["phase"].str() == "human_active", "CL5 human-active command required; current phase=" + legal["phase"].str());
-    require(symbol.find_first_of(" \t\r\n") == std::string::npos, "command symbol contains whitespace");
-    std::string request = "1 " + legal["next_sequence"].dump() + " " + legal["turn"].dump() + " human_active " +
-        legal["player"].dump() + " " + J(unit).dump() + " " + type + " " + J(x).dump() + " " + J(y).dump() + " " + symbol;
+    J stamp = commandStamp(legal, coreHandle);
+    if (providerState["command_input"].type != J::Null) stamp = providerState["command_input"]["stamp"];
+    std::string request = commandRequest(legal, stamp, coreHandle, type, unit, x, y, symbol);
+    require(providerState["last_command_request"].str() != request, "C5b duplicate command envelope refused");
     svDiskGate("CL5 client command audit snapshots");
-    J reply = copied(bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str()));
     if (effects["cl5_commands"].type == J::Null) effects["cl5_commands"] = J::array();
-    J record = J::object(); record["request"] = request; record["reply"] = reply;
-    if (reply["status"].str() == "error") coreFailure = reply["error"].str("CL5 command error");
-    else record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
+    J record = J::object(); record["request"] = request; record["stamp"] = stamp;
+    record["origin"] = providerState["command_origin"].str("original Lua provider");
+    record["input"] = providerState["command_input"]; record["before_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
+    for (size_t i = calls.a.size(); i > 0; --i) if (!calls[i-1].has("exit_sequence")) { record["provider"] = calls[i-1]; break; }
+    providerState["command_inflight"] = true;
+    record["transport"] = "civ5core_submit";
+    const char *raw = bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str());
+    // Copy either the borrowed reply or error before any other ABI call.
+    std::string result = raw ? raw : bridge<decltype(&civ5core_last_error)>("civ5core_last_error")();
+    providerState["command_inflight"] = false; providerState["last_command_request"] = request;
+    J reply;
+    if (raw) try { reply = parseJson(result); }
+    catch (const std::exception &e) { coreFailure = std::string("CL5 malformed reply: ") + e.what(); record["raw_reply"] = result; }
+    record["reply"] = reply;
+    if (!raw) record["last_error"] = result;
+    record["outcome"] = !raw ? J("NULL") : coreFailure.empty() ? reply["status"] : J("INVALID_JSON");
+    if (coreFailure.empty()) coreFailure = m3ReplyFailure(reply, raw == NULL, result, type == "end_turn");
+    if (coreFailure.empty()) {
+        providerState["m3_pending"] = reply["status"].str() == "pending_decision";
+        record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
+        record["after_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
+        if (providerState["command_input"].type != J::Null && !providerState["m3_pending"].boolean())
+            providerState["command_input"]["stamp"] = commandStamp(record["after_legal"], coreHandle);
+    }
+    if (!coreFailure.empty()) record["terminal_error"] = coreFailure;
     effects["cl5_commands"].add(record);
+    writeText("client/out/m3-commands.json", effects["cl5_commands"].dump() + "\n");
+    require(coreFailure.empty(), coreFailure);
+    require(!providerState["m3_pending"].boolean(), "C5B-PENDING: native decision retained without an answer; original popup/read bridge required; ordinary Lua is idle-only on CL6");
     require(reply["status"].str() == "ok", "CL5 command refused: " + reply.dump());
     refreshCoreUI(); return reply;
 }

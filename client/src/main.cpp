@@ -1,5 +1,6 @@
 #include "tests.h"
 #include "m2.h"
+#include "m3.h"
 #include "sv.h"
 using namespace c3;
 static Vec physicalSize(const std::string &value) {
@@ -24,6 +25,7 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
+            m3CommandSelfTest();
             modEnableSelfTest();
             Vfs v("", "", "client/spec", profile);
             require(physicalSize("3834x2120").json().dump() == "[3834,2120]", "physical size parser");
