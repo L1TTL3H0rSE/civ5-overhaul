@@ -95,7 +95,7 @@ def prepare(value, out, serial):
     if value.get('selected_set') or value.get('profile') or value.get('stage'):
         value['runtime_profile_file'] = str(OUT / 'm2-profile.json')
     if value.get('profile'):
-        profile = json.loads((OUT / 'm2-profile.json').read_text())
+        profile = json.loads((OUT / 'm2-profile.json').read_text(encoding='utf-8'))
         target = out / f'fixture-owner-mods-{serial}.db'
         copy_file(profile['provider_state']['mods_database'], target)
         value['prepared_mods'] = str(target)
@@ -189,7 +189,7 @@ def main():
         for path in sorted((REPO / 'client/spec/contract-vectors').glob('C2-*.json')):
             summary['inputs'][path.name] = dict(contract_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                 stimulus_sha256=hashlib.sha256((OUT / 'vectors' / path.name).read_bytes()).hexdigest())
-    total = sum(len(json.loads((REPO / 'client/spec/contract-vectors' / name).read_text())['vectors'])
+    total = sum(len(json.loads((REPO / 'client/spec/contract-vectors' / name).read_text(encoding='utf-8'))['vectors'])
                 for name in summary['inputs'])
     assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     if args.all:
