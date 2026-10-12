@@ -30,6 +30,10 @@ def main():
     cl3.signature(core.dll,'civ5core_lua_push_unit_combat_infos',c.c_int,[c.c_uint64,c.c_void_p])
     cl3.signature(core.dll,'civ5core_ui_set_city_screen',c.c_int,[c.c_uint64,c.c_int])
     cl3.signature(core.dll,'civ5core_ui_select_city_at_plot',c.c_char_p,[c.c_uint64,c.c_int,c.c_int])
+    cl3.signature(core.dll,'civ5core_lua_connect_gameevents',c.c_int,[c.c_uint64,c.c_void_p])
+    cl3.signature(core.dll,'civ5core_lua_disconnect_gameevents',c.c_int,[c.c_uint64])
+    cl3.signature(core.dll,'civ5core_lua_set_ai_progress',c.c_int,[c.c_uint64,c.c_void_p,c.c_int])
+    cl3.signature(core.dll,'civ5core_localize',c.c_char_p,[c.c_uint64,c.c_char_p,c.c_void_p,c.c_uint32,c.c_int])
     try:
         report['load']=core.open(out/'core',save,mods)
         for name in installers:core.checked(getattr(core.dll,'civ5core_lua_install_'+name)(core.handle,core.state))
@@ -57,6 +61,9 @@ def main():
         report['additional_abi']=[]
         for name,args in [(n,()) for n in ('pregame','unit_combat_infos','art_data','mod_registry','hud_ui')]+[
             ('lua_push_unit_combat_infos',(core.state,)),('ui_set_city_screen',(1,)),('ui_select_city_at_plot',(65,33)),
+            ('lua_connect_gameevents',(core.state,)),('lua_disconnect_gameevents',()),
+            ('lua_set_ai_progress',(core.state,0)),('load_save',(cl3.encoded(save),)),
+            ('localize',(b'TXT_KEY_CIV_ROME_SHORT_DESC',None,0,1)),('close',()),
         ]+ [('lua_install_'+name,(core.state,)) for name in installers]:
             value=getattr(core.dll,'civ5core_'+name)(core.handle,*args)
             assert value is None or value==0,(name,value)
