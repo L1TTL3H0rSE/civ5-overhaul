@@ -1,0 +1,245 @@
+{
+  "schema": "C4m-M2-1",
+  "status": "PARTIAL",
+  "branch": "codex/C4m",
+  "launch_head": "a80f77aa2a1ef01960312851316a7ae533d9087f",
+  "started_utc": "2026-10-12T07:00:49Z",
+  "deadline_utc": "2026-10-12T13:00:49Z",
+  "checkpoints": [
+    {
+      "step": "c4m-baseline",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 9289216,
+        "sha256": "bac26e6efff899333962715a84fe60f7e1b8d9ba07cb723051945edae122a4b3"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 204494,
+        "sha256": "d1b10a655c262956e3cec5726fa90700a6804b3e4e5c4c52c855abbec067792a"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-baseline\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 276992044637,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-baseline\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 277009047779,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-baseline\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 277023927037,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 95,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-baseline\\c4m-observed.json",
+          "bytes": 974484,
+          "sha256": "db9af87d9d8baa8f3e483e5bf20a8fe97585c4139a13d17609e0c4339c64e01a"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-baseline-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-baseline-m3\\m3-ui-run.json",
+          "bytes": 3887680,
+          "sha256": "fa39bbd8ad9679a72f35557a043af92f35f90a4cf80decf932383b835b30c22f"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 27908.2812583,
+          "sha256": "a7bc286b3ca4e0f914d8ec8f15b4e3e204a13f93ac38ee99590356f6f21c9e2b"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 27952.4599591,
+          "sha256": "a7bc286b3ca4e0f914d8ec8f15b4e3e204a13f93ac38ee99590356f6f21c9e2b"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 27998.8446677,
+          "sha256": "a7bc286b3ca4e0f914d8ec8f15b4e3e204a13f93ac38ee99590356f6f21c9e2b"
+        }
+      ],
+      "commands": [
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.9505860805511475,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-baseline-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-baseline-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-baseline",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 375.9210317134857,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-baseline-m3.log",
+            "bytes": 846,
+            "sha256": "c1ef424c775cdbe19cdd12816372a3f4c808eb2a153f2bf19350edb51647eb47"
+          }
+        }
+      ],
+      "storage_bytes_before": 3031657210
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from asset_inventory import GAME, MODS
 from c3g_check import BASELINE
 from c4b_profile import identity, OUT, REPO
 from sv_gate import disk_gate
-from sv_storage import large_directory, prepare_run, write, copy_file
+from sv_storage import large_directory, prepare_run, write, copy_file, archive_file
 
 
 def main():
@@ -105,7 +105,7 @@ def main():
         for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'm3-*.json', 'm3-*.jsonl', 'm3-frame-*.png', 'sv-*.json', 'sv-*.jsonl', 'memory-gates.jsonl', 'disk-gates.jsonl'):
             for path in runtime_out.glob(pattern):
                 if path.stat().st_mtime >= core_started:
-                    copy_file(path, directory / path.name)
+                    archive_file(path, directory / path.name)
         assert before == after, 'input save copy changed'
 
 
