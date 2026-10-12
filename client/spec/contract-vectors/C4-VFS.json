@@ -1,0 +1,1867 @@
+{
+  "schema": 1,
+  "family": "C4-VFS",
+  "profile": "C4j ANALYST; stipulated finite rows and explicit profile inputs; schema validation is not native execution",
+  "vectors": [
+    {
+      "id": "C4-VFS.active-not-enabled",
+      "rules": [
+        "C4-VFS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mod_query_rows": [
+          {
+            "id": "A",
+            "Enabled": 1,
+            "Activated": 0
+          },
+          {
+            "id": "B",
+            "Enabled": 1,
+            "Activated": 1
+          }
+        ]
+      },
+      "expected": {
+        "active_mods": [
+          "B"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.active-preserve-query-order",
+      "rules": [
+        "C4-VFS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mod_query_rows": [
+          {
+            "id": "Z",
+            "Enabled": 1,
+            "Activated": 1
+          },
+          {
+            "id": "A",
+            "Enabled": 1,
+            "Activated": 1
+          }
+        ]
+      },
+      "expected": {
+        "active_mods": [
+          "Z",
+          "A"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.active-independent-bit",
+      "rules": [
+        "C4-VFS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mod_query_rows": [
+          {
+            "id": "A",
+            "Enabled": 0,
+            "Activated": 1
+          },
+          {
+            "id": "B",
+            "Enabled": 1,
+            "Activated": 0
+          }
+        ]
+      },
+      "expected": {
+        "active_mods": [
+          "A"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.actions-empty-closures",
+      "rules": [
+        "C4-VFS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "original_order": [
+          "Z",
+          "A"
+        ],
+        "closures": {
+          "Z": [],
+          "A": []
+        }
+      },
+      "expected": {
+        "action_order": [
+          "Z",
+          "A"
+        ]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "C4-VFS.actions-zero-count-first",
+      "rules": [
+        "C4-VFS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "original_order": [
+          "A",
+          "C",
+          "B"
+        ],
+        "closures": {
+          "A": [
+            "B",
+            "C"
+          ],
+          "C": [],
+          "B": [
+            "C"
+          ]
+        }
+      },
+      "expected": {
+        "action_order": [
+          "C",
+          "B",
+          "A"
+        ]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "C4-VFS.actions-owner-nine",
+      "rules": [
+        "C4-VFS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "original_order": [
+          "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+          "8411a7a8-dad3-4622-a18e-fcc18324c799",
+          "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+          "6521c02b-1c78-4826-a5b0-faed86235e98",
+          "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+          "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+          "36e88483-48fe-4545-b85f-bafc50dde315",
+          "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+          "170c8ed1-b516-4fe2-b571-befeac39d220"
+        ],
+        "closures": {
+          "d1b6328c-ff44-4b0d-aad7-c657f83610cd": [],
+          "8411a7a8-dad3-4622-a18e-fcc18324c799": [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd"
+          ],
+          "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2": [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            "8411a7a8-dad3-4622-a18e-fcc18324c799",
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd"
+          ],
+          "6521c02b-1c78-4826-a5b0-faed86235e98": [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd"
+          ],
+          "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2": [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            "8411a7a8-dad3-4622-a18e-fcc18324c799",
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd"
+          ],
+          "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1": [
+            "d1b6328c-ff44-4b0d-aad7-c657f83610cd"
+          ],
+          "36e88483-48fe-4545-b85f-bafc50dde315": [],
+          "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3": [],
+          "170c8ed1-b516-4fe2-b571-befeac39d220": []
+        }
+      },
+      "expected": {
+        "action_order": [
+          "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+          "36e88483-48fe-4545-b85f-bafc50dde315",
+          "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+          "170c8ed1-b516-4fe2-b571-befeac39d220",
+          "8411a7a8-dad3-4622-a18e-fcc18324c799",
+          "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+          "6521c02b-1c78-4826-a5b0-faed86235e98",
+          "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+          "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1"
+        ]
+      },
+      "confidence": "medium"
+    },
+    {
+      "id": "C4-VFS.addin-cp-covering-index",
+      "rules": [
+        "C4-VFS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "bound_type": "InGameUIAddin",
+        "returned_rows": [
+          {
+            "index": 0,
+            "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            "version": 151,
+            "name": "CameraView",
+            "file": "Core Files/New UI/CameraView.xml",
+            "evaluated_path": "mods/(1) Community Patch/Core Files/New UI/CameraView.xml"
+          },
+          {
+            "index": 1,
+            "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            "version": 151,
+            "name": "CityEvent",
+            "file": "Core Files/New UI/EventChoicePopupCity.lua",
+            "evaluated_path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+          },
+          {
+            "index": 2,
+            "mod_id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+            "version": 151,
+            "name": "CityEventPopup",
+            "file": "Core Files/New UI/CityEventPopup.lua",
+            "evaluated_path": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+          }
+        ]
+      },
+      "expected": {
+        "LoadNewContext_stems": [
+          "mods/(1) Community Patch/Core Files/New UI/CameraView",
+          "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity",
+          "mods/(1) Community Patch/Core Files/New UI/CityEventPopup"
+        ],
+        "independent_companions": [
+          {
+            "lua": {
+              "bytes": 13321,
+              "path": "mods/(1) Community Patch/Core Files/New UI/CameraView.lua",
+              "selection": "evaluated physical companion",
+              "sha256": "41eb8a8ec9feeb2a0c1f0f26cf4b5c5506e353fa5e0b103b033cafee39c06dc3"
+            },
+            "xml": {
+              "bytes": 77,
+              "path": "mods/(1) Community Patch/Core Files/New UI/CameraView.xml",
+              "selection": "evaluated physical companion",
+              "sha256": "c5b9e488c882a9c3a96590ef2edea28e65ed69fb8878be13d02b72ffcf83a119"
+            }
+          },
+          {
+            "lua": {
+              "bytes": 10025,
+              "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+              "selection": "evaluated physical companion",
+              "sha256": "32e7b63b6143f70edadd7d6e330ce34c69cbba14a2948d1996f476b5dfc42c01"
+            },
+            "xml": {
+              "bytes": 3748,
+              "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.xml",
+              "selection": "evaluated physical companion",
+              "sha256": "da115906ee0763cf3f84f20e69b906cd3a89fc3e351cefdd1f3840dcc498340b"
+            }
+          },
+          {
+            "lua": {
+              "bytes": 8264,
+              "path": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+              "selection": "evaluated physical companion",
+              "sha256": "6707d032935fa5246114e477feeeb80faee3433830effa04ae2df7973f067790"
+            },
+            "xml": {
+              "bytes": 1674,
+              "path": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.xml",
+              "selection": "evaluated physical companion",
+              "sha256": "8a9ab6638a244689a1b45d71259f1ef1284c59db9cb787012810009106e853c1"
+            }
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.addin-ynaemp-share-first",
+      "rules": [
+        "C4-VFS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "bound_type": "InGameUIAddin",
+        "returned_rows": [
+          {
+            "index": 18,
+            "mod_id": "36e88483-48fe-4545-b85f-bafc50dde315",
+            "version": 25,
+            "name": "ShareData",
+            "file": "LUA/ShareData.lua",
+            "evaluated_path": "mods/Gedemon's YnAEMP v25/LUA/ShareData.lua"
+          },
+          {
+            "index": 19,
+            "mod_id": "36e88483-48fe-4545-b85f-bafc50dde315",
+            "version": 25,
+            "name": "YnAEMP",
+            "file": "LUA/YnaemInGame.lua",
+            "evaluated_path": "mods/Gedemon's YnAEMP v25/LUA/YnaemInGame.lua"
+          }
+        ]
+      },
+      "expected": {
+        "LoadNewContext_stems": [
+          "mods/Gedemon's YnAEMP v25/LUA/ShareData",
+          "mods/Gedemon's YnAEMP v25/LUA/YnaemInGame"
+        ],
+        "independent_companions": [
+          {
+            "lua": {
+              "bytes": 5996,
+              "exists": true,
+              "path": "mods/Gedemon's YnAEMP v25/LUA/ShareData.lua",
+              "query_index": 1744,
+              "selection": "Modding basename lookup",
+              "sha256": "054e8b2dce660a3b3f2f68aefff5e09e128765448c09e2a5d0a713f2a98ec2a4"
+            },
+            "xml": null
+          },
+          {
+            "lua": {
+              "bytes": 7125,
+              "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemInGame.lua",
+              "selection": "evaluated physical companion",
+              "sha256": "0c754d9f358adfafbea0ff5370b1e91a5b243451f050be37e5cb8588cfbf850b"
+            },
+            "xml": null
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.addin-lua-only",
+      "rules": [
+        "C4-VFS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MODS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "bound_type": "InGameUIAddin",
+        "returned_rows": [
+          {
+            "index": 17,
+            "mod_id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+            "version": 1,
+            "name": "Modpack Maker",
+            "file": "ModpackMaker.lua",
+            "evaluated_path": "mods/(5) Modpack Maker for VP/ModpackMaker.lua"
+          }
+        ]
+      },
+      "expected": {
+        "LoadNewContext_stems": [
+          "mods/(5) Modpack Maker for VP/ModpackMaker"
+        ],
+        "independent_companions": [
+          {
+            "lua": {
+              "bytes": 10899,
+              "path": "mods/(5) Modpack Maker for VP/ModpackMaker.lua",
+              "selection": "evaluated physical companion",
+              "sha256": "2db5cc393153ca6af9d6b9c9276f603906d5f032d22e894874f49d136bf3d337"
+            },
+            "xml": null
+          }
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.imports-activated-and-import",
+      "rules": [
+        "C4-VFS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-IMPORT",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_join_rows": [
+          {
+            "path": "A.lua",
+            "Activated": 1,
+            "Import": 1
+          },
+          {
+            "path": "B.lua",
+            "Activated": 0,
+            "Import": 1
+          },
+          {
+            "path": "C.lua",
+            "Activated": 1,
+            "Import": 0
+          }
+        ]
+      },
+      "expected": {
+        "registration_paths": [
+          "A.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.imports-preserve-native-row-order",
+      "rules": [
+        "C4-VFS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-IMPORT",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_join_rows": [
+          {
+            "path": "z.lua",
+            "Activated": 1,
+            "Import": 1
+          },
+          {
+            "path": "a.lua",
+            "Activated": 1,
+            "Import": 1
+          }
+        ]
+      },
+      "expected": {
+        "registration_paths": [
+          "z.lua",
+          "a.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.imports-enabled-is-insufficient",
+      "rules": [
+        "C4-VFS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-IMPORT",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_join_rows": [
+          {
+            "path": "A.lua",
+            "Activated": 0,
+            "Enabled": 1,
+            "Import": 1
+          }
+        ]
+      },
+      "expected": {
+        "registration_paths": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.key-slash-case",
+      "rules": [
+        "C4-VFS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-OPEN",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": "Assets/UI/Popups/DeclareWarPopup.LUA",
+        "operation": "mounted_key"
+      },
+      "expected": {
+        "keys": [
+          "declarewarpopup.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.key-extension-twins",
+      "rules": [
+        "C4-VFS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-OPEN",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": "C:\\Mods\\Popup.xml",
+        "operation": "mounted_key"
+      },
+      "expected": {
+        "keys": [
+          "popup.xml"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.key-qualified-stem-companions",
+      "rules": [
+        "C4-VFS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-OPEN",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": "Assets\\UI\\WorldView",
+        "operation": "companion_keys"
+      },
+      "expected": {
+        "keys": [
+          "worldview.xml",
+          "worldview.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.last-existing-missing-does-not-erase",
+      "rules": [
+        "C4-VFS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-IMPORT",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "import_rows": [
+          {
+            "path": "CP/Popup.lua",
+            "exists": true
+          },
+          {
+            "path": "VP/Popup.lua",
+            "exists": true
+          },
+          {
+            "path": "EUI/Popup.lua",
+            "exists": false
+          }
+        ]
+      },
+      "expected": {
+        "import_winner": "VP/Popup.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.all-imports-missing-fallback",
+      "rules": [
+        "C4-VFS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-IMPORT",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "import_rows": [
+          {
+            "path": "CP/DiploList.lua",
+            "exists": false
+          },
+          {
+            "path": "VP/DiploList.lua",
+            "exists": false
+          }
+        ],
+        "lower_eligible_winner": "EUI/DiploList.lua"
+      },
+      "expected": {
+        "import_winner": null,
+        "winner": "EUI/DiploList.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.same-bytes-last-path-still-wins",
+      "rules": [
+        "C4-VFS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-IMPORT",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "import_rows": [
+          {
+            "path": "A/Foo.lua",
+            "exists": true,
+            "bytes_label": "same"
+          },
+          {
+            "path": "B/foo.lua",
+            "exists": true,
+            "bytes_label": "same"
+          }
+        ]
+      },
+      "expected": {
+        "import_winner": "B/foo.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.shared-common-xml-is-not-excluded",
+      "rules": [
+        "C4-VFS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MOUNTS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "package": "Shared",
+        "common_directories": [],
+        "ui_skin": null,
+        "files": [
+          "UI/ConfirmKick.xml",
+          "UI/ConfirmKick.lua"
+        ],
+        "other_mode_roots": []
+      },
+      "expected": {
+        "eligible": [
+          "UI/ConfirmKick.xml",
+          "UI/ConfirmKick.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.gameplay-separate-from-skin-set",
+      "rules": [
+        "C4-VFS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MOUNTS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selected_ui_set": "Expansion2",
+        "active_gameplay": [
+          "Expansion1",
+          "Expansion2"
+        ],
+        "candidates": [
+          {
+            "path": "Expansion1/UI/Popup.lua",
+            "mode": "UISkin",
+            "set": "Expansion1"
+          },
+          {
+            "path": "Expansion1/Tutorial/TutorialChecks.lua",
+            "mode": "Gameplay"
+          },
+          {
+            "path": "Expansion2/UI/Popup.lua",
+            "mode": "UISkin",
+            "set": "Expansion2"
+          }
+        ]
+      },
+      "expected": {
+        "eligible": [
+          "Expansion1/Tutorial/TutorialChecks.lua",
+          "Expansion2/UI/Popup.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.common-other-mode-exclusions",
+      "rules": [
+        "C4-VFS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MOUNTS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "package": "P",
+        "common_directories": [],
+        "other_mode_roots": [
+          "UI"
+        ],
+        "files": [
+          "Core/Helper.lua",
+          "UI/Popup.lua",
+          "Scenarios/Test.lua",
+          "Sounds/Speech/Voice.lua"
+        ]
+      },
+      "expected": {
+        "eligible": [
+          "Core/Helper.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.modding-appended-last",
+      "rules": [
+        "C4-VFS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MOUNTS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "overlays_in_registration_order": [
+          {
+            "name": "DLC",
+            "active": true,
+            "overriding": true,
+            "hit": "DLC/Foo.lua"
+          },
+          {
+            "name": "Modding",
+            "active": true,
+            "overriding": true,
+            "hit": "Mod/Foo.lua"
+          }
+        ],
+        "root_hit": "Assets/Foo.lua"
+      },
+      "expected": {
+        "winner": "Mod/Foo.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.fallback-defers-to-root",
+      "rules": [
+        "C4-VFS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MOUNTS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "overlays_in_registration_order": [
+          {
+            "name": "DLC",
+            "active": true,
+            "overriding": false,
+            "hit": "DLC/Foo.lua"
+          }
+        ],
+        "root_hit": "Assets/Foo.lua"
+      },
+      "expected": {
+        "winner": "Assets/Foo.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.skin-submount-and-equal-rank",
+      "rules": [
+        "C4-VFS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-MOUNTS",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "skin_registration": [
+          {
+            "name": "A",
+            "priority": 200,
+            "submount": 0
+          },
+          {
+            "name": "B",
+            "priority": 200,
+            "submount": 1
+          },
+          {
+            "name": "C",
+            "priority": 200,
+            "submount": 1
+          }
+        ],
+        "all_have_key": "foo.lua"
+      },
+      "expected": {
+        "mount_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "lookup_order": [
+          "C",
+          "B",
+          "A"
+        ],
+        "winner_mount": "C"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.include-case-sensitive-empty",
+      "rules": [
+        "C4-VFS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "IncludeFileList": [
+          "Assets/Foo.lua"
+        ],
+        "pattern": "foo",
+        "all": false,
+        "execution": "successful if selected"
+      },
+      "expected": {
+        "returned_paths": [],
+        "execution_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.include-substring-first-not-exact",
+      "rules": [
+        "C4-VFS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "IncludeFileList": [
+          "Assets/FooExtra.lua",
+          "Assets/Foo.lua"
+        ],
+        "pattern": "Foo",
+        "all": false,
+        "execution": "successful"
+      },
+      "expected": {
+        "returned_paths": [
+          "Assets/FooExtra.lua"
+        ],
+        "execution_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.include-all-duplicates-repeat",
+      "rules": [
+        "C4-VFS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "IncludeFileList": [
+          "A/Popup.lua",
+          "A/Popup.lua",
+          "B/PopupXlua"
+        ],
+        "pattern": "Popup.lua",
+        "all": true,
+        "repeat_calls": 2,
+        "execution": "successful",
+        "caller_environment": "caller-A"
+      },
+      "expected": {
+        "returned_paths_each_call": [
+          "A/Popup.lua",
+          "A/Popup.lua",
+          "B/PopupXlua"
+        ],
+        "execution_count": 6,
+        "execution_environment": "caller-A"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.include-buckets-not-alphabetic",
+      "rules": [
+        "C4-VFS-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "insertion_names": [
+          "Popup.lua",
+          "Alpha.lua",
+          "Foo.lua"
+        ],
+        "bucket_count": 16383
+      },
+      "expected": {
+        "buckets": {
+          "Popup.lua": 10243,
+          "Alpha.lua": 8000,
+          "Foo.lua": 4826
+        },
+        "enumerated_names": [
+          "Foo.lua",
+          "Alpha.lua",
+          "Popup.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.include-chain-insertion-order",
+      "rules": [
+        "C4-VFS-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "insertion_names": [
+          "File200.lua",
+          "File4.lua"
+        ],
+        "bucket_count": 16383,
+        "allocation_growth": true
+      },
+      "expected": {
+        "buckets": {
+          "File200.lua": 10290,
+          "File4.lua": 10290
+        },
+        "enumerated_names": [
+          "File200.lua",
+          "File4.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.include-overlay-duplicate-paths",
+      "rules": [
+        "C4-VFS-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "overlays_in_registration_order": [
+          {
+            "name": "A",
+            "names": [
+              "Foo.lua"
+            ]
+          },
+          {
+            "name": "B",
+            "names": [
+              "Foo.lua"
+            ]
+          }
+        ],
+        "root_names": [
+          "Foo.lua"
+        ]
+      },
+      "expected": {
+        "enumerated_sources": [
+          "B/Foo.lua",
+          "A/Foo.lua",
+          "Assets/Foo.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.indexed-game-path-reopens-import",
+      "rules": [
+        "C4-VFS-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-OPEN",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matched_path": "Assets/UI/Popup.lua",
+        "under_indexed_directory": true,
+        "vfs_winner": "MODS/VP/Popup.lua",
+        "physical_exists": true
+      },
+      "expected": {
+        "returned_match": "Assets/UI/Popup.lua",
+        "opened_source": "MODS/VP/Popup.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.explicit-mod-path-physical-first",
+      "rules": [
+        "C4-VFS-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-OPEN",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matched_path": "C:/MODS/A/Private/Foo.lua",
+        "under_indexed_directory": false,
+        "vfs_winner": "C:/MODS/B/Foo.lua",
+        "physical_exists": true
+      },
+      "expected": {
+        "returned_match": "C:/MODS/A/Private/Foo.lua",
+        "opened_source": "C:/MODS/A/Private/Foo.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.explicit-missing-path-vfs-fallback",
+      "rules": [
+        "C4-VFS-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-OPEN",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matched_path": "C:/MODS/A/Private/Foo.lua",
+        "under_indexed_directory": false,
+        "vfs_winner": "C:/MODS/B/Foo.lua",
+        "physical_exists": false
+      },
+      "expected": {
+        "returned_match": "C:/MODS/A/Private/Foo.lua",
+        "opened_source": "C:/MODS/B/Foo.lua"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.refresh-nonnull-additional-index",
+      "rules": [
+        "C4-VFS-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "table_identity": "T",
+        "old_dense": [
+          "old1",
+          "old2"
+        ],
+        "global_enumeration": [
+          "A.lua",
+          "B.lua"
+        ],
+        "additional_index": [
+          "C.lua"
+        ]
+      },
+      "expected": {
+        "table_identity": "T",
+        "dense": [
+          "A.lua",
+          "B.lua",
+          "C.lua"
+        ],
+        "return_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.refresh-null-additional-repeats-global",
+      "rules": [
+        "C4-VFS-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "table_identity": "T",
+        "old_dense": [
+          "old1"
+        ],
+        "global_enumeration": [
+          "A.lua",
+          "B.lua"
+        ],
+        "additional_index": null
+      },
+      "expected": {
+        "table_identity": "T",
+        "dense": [
+          "A.lua",
+          "B.lua",
+          "A.lua",
+          "B.lua"
+        ],
+        "return_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.refresh-nonnull-empty-keeps-hash-keys",
+      "rules": [
+        "C4-VFS-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE",
+        "vfs-winners.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "table_identity": "T",
+        "old_dense": [
+          "old1",
+          "old2",
+          "old3"
+        ],
+        "other_keys": {
+          "marker": 7
+        },
+        "global_enumeration": [
+          "A.lua"
+        ],
+        "additional_index": []
+      },
+      "expected": {
+        "table_identity": "T",
+        "dense": [
+          "A.lua"
+        ],
+        "other_keys": {
+          "marker": 7
+        },
+        "return_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-VFS.owner-import-and-fallthrough-winners",
+      "rules": [
+        "C4-VFS-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "vfs-winners.json",
+        "C4j identified owner DATA profile"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active",
+        "mods_database_sha256": "2c955b0c34cb65d3fe8c3f16091d935697d4c2df37eec05c6429cb323dd71d44",
+        "keys": [
+          "diplolist.lua",
+          "tradelogic.lua",
+          "worldview.lua"
+        ]
+      },
+      "expected": {
+        "winners": {
+          "diplolist.lua": {
+            "bytes": 377,
+            "mount": "game/Assets/DLC/UI_bc1/EUI_2.Civ5Pkg:Expansion2:Skin",
+            "path": "game/Assets/DLC/UI_bc1/NotificationPanel/DiploList.lua",
+            "selection": "both missing imports skipped; eligible UI fallback",
+            "sha256": "388e1070af2a6396b6ff6c4e1218214c76ca2a7f1509af91dd646b5779b13771"
+          },
+          "tradelogic.lua": {
+            "bytes": 187881,
+            "exists": true,
+            "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+            "query_index": 1726,
+            "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+          },
+          "worldview.lua": {
+            "bytes": 49675,
+            "exists": true,
+            "path": "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+            "query_index": 1644,
+            "sha256": "50f79d0f54445499a531c541ae992ee614aedbfd209ef06f47c99e92209ae7f2"
+          }
+        }
+      }
+    },
+    {
+      "id": "C4-VFS.owner-default-include-winners",
+      "rules": [
+        "C4-VFS-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "vfs-winners.json",
+        "C4j identified owner DATA profile"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active",
+        "requests": [
+          "EUI_utilities",
+          "TradeLogic",
+          "TutorialChecks"
+        ]
+      },
+      "expected": {
+        "winners": {
+          "EUI_utilities": {
+            "bucket": 4009,
+            "mount": "game/Assets/DLC/UI_bc1/EUI_2.Civ5Pkg:Expansion2:Skin",
+            "opened_source": {
+              "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+              "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+            },
+            "path": "game/Assets/DLC/UI_bc1/Core/EUI_utilities.lua",
+            "sha256": "bf33aa10b28297588e19250071a6f48913ea308fac8959ad1f2b2e37c8cecca9"
+          },
+          "TradeLogic": {
+            "bucket": 6556,
+            "mount": "Modding",
+            "opened_source": {
+              "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+              "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+            },
+            "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+            "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+          },
+          "TutorialChecks": {
+            "bucket": 4398,
+            "mount": "game/Assets/DLC/Expansion/Expansion1.Civ5Pkg:Gameplay",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion/Tutorial/lua/TutorialChecks.lua",
+              "sha256": "c9f8f720786ad4fabe215de1e1f091d80ef0850070a8c65e923e6af9e083a9c8"
+            },
+            "path": "game/Assets/DLC/Expansion/Tutorial/lua/TutorialChecks.lua",
+            "sha256": "c9f8f720786ad4fabe215de1e1f091d80ef0850070a8c65e923e6af9e083a9c8"
+          }
+        }
+      }
+    },
+    {
+      "id": "C4-VFS.owner-popup-prefix-preserves-unresolved-suffix",
+      "rules": [
+        "C4-VFS-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "vfs-winners.json",
+        "C4j identified owner DATA profile"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active",
+        "request": "InGame\\PopupsGeneric\\%w+Popup.lua",
+        "additional_index": "unmeasured"
+      },
+      "expected": {
+        "ordinary_prefix": [
+          {
+            "bucket": 52,
+            "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+              "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+            },
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+            "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+          },
+          {
+            "bucket": 6625,
+            "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+              "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+            },
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+            "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+          },
+          {
+            "bucket": 10766,
+            "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+            "opened_source": {
+              "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+              "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+            },
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/PuppetCityPopup.lua",
+            "sha256": "94b5f7862cc530caac37b054e3d978b7987c7f9fdf4e91481d4d2219c7ad0072"
+          },
+          {
+            "bucket": 11636,
+            "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+              "sha256": "5fa67b1d096192e03316aeef2c306eb7dd9a1c6f90a84e8ea3ec19a0e3e728b7"
+            },
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+            "sha256": "5fa67b1d096192e03316aeef2c306eb7dd9a1c6f90a84e8ea3ec19a0e3e728b7"
+          },
+          {
+            "bucket": 13407,
+            "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+              "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+            },
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+            "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+          },
+          {
+            "bucket": 52,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+              "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+            "sha256": "7d7b42f9d0ca46df610bb79147817917889a11bd226a750979e03928df707e72"
+          },
+          {
+            "bucket": 2156,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+              "sha256": "71a2c046a822382df79362f842e998ed5c016e9656f08a18a9a947f4071677e5"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+            "sha256": "71a2c046a822382df79362f842e998ed5c016e9656f08a18a9a947f4071677e5"
+          },
+          {
+            "bucket": 2475,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+              "sha256": "bd1e85e40dbfda9b4f4d8ad15438156b042f0637696073f7a1ca42b4a0c821e8"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+            "sha256": "bd1e85e40dbfda9b4f4d8ad15438156b042f0637696073f7a1ca42b4a0c821e8"
+          },
+          {
+            "bucket": 2530,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/DLC/UI_bc1/Improvements/ConfirmCommandPopup.lua",
+              "sha256": "fef0e26b54bd29cbc6008ee7b69fe442a2ba84742266d8cb3faf35f037213838"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmCommandPopup.lua",
+            "sha256": "66d76a688bfc6d635b89d1c796b90f7a854fc2adf38f49c82443b2b3ce4f28d0"
+          },
+          {
+            "bucket": 3354,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+              "sha256": "25ef9ac6d3ee5a22509975829e7f4ca55bb7da5a5ab84c146d4d52176d4a1691"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+            "sha256": "25ef9ac6d3ee5a22509975829e7f4ca55bb7da5a5ab84c146d4d52176d4a1691"
+          },
+          {
+            "bucket": 4139,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+              "sha256": "a15e368f2c0bdeccb164ff5970a7ff67646eec16c3f0a3a33fdc59115678a6f0"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+            "sha256": "a15e368f2c0bdeccb164ff5970a7ff67646eec16c3f0a3a33fdc59115678a6f0"
+          },
+          {
+            "bucket": 5586,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+              "sha256": "b3577627066bb5e55f128efcc7e3e64f300285b659d78e275ccffa2e664cef43"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+            "sha256": "b3577627066bb5e55f128efcc7e3e64f300285b659d78e275ccffa2e664cef43"
+          },
+          {
+            "bucket": 5849,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+              "sha256": "88220e619162a5ea484141d080a32a345511b66b36b73e7e0314152dce36b619"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+            "sha256": "88220e619162a5ea484141d080a32a345511b66b36b73e7e0314152dce36b619"
+          },
+          {
+            "bucket": 6625,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+              "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+            "sha256": "0f51ff59bea08b640ea7f3ab053d53efd34bc4ba43abc5b97286b388c54b9b5f"
+          },
+          {
+            "bucket": 7825,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+              "sha256": "52d1d63f95a152054fe4d51fb01b55cc4893db45fdd6bd01ee3a6fea51ba9a07"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+            "sha256": "52d1d63f95a152054fe4d51fb01b55cc4893db45fdd6bd01ee3a6fea51ba9a07"
+          },
+          {
+            "bucket": 9186,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+              "sha256": "d734af0fdf58a12722d9516dd7f7385e4f364659999f241ecf1c5465778e531c"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+            "sha256": "d734af0fdf58a12722d9516dd7f7385e4f364659999f241ecf1c5465778e531c"
+          },
+          {
+            "bucket": 9189,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+              "sha256": "a54ea311545032acc49962fb8b64ead37c2633133264058133ce0df4b290f2b2"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmCityTaskPopup.lua",
+            "sha256": "1915ff4f6b48d196263125e48857a2e360eabffbe808647c50d3d7e5b8a615dc"
+          },
+          {
+            "bucket": 10766,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+              "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/PuppetCityPopup.lua",
+            "sha256": "57ca10d40de96b971b9ee715a9954d45eeee00a5d9fc86e07f4f5b08bb68a181"
+          },
+          {
+            "bucket": 13407,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+              "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+            "sha256": "77e35e3a7bbbef7a0cc4a9f79b30d007459b436d7798f3f0eb2ded8bf728b5d4"
+          },
+          {
+            "bucket": 14965,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+              "sha256": "61fa8d4a8b5bf0c307ed92714174fb081f1fd77670eefccf151e1a1b067219b8"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+            "sha256": "61fa8d4a8b5bf0c307ed92714174fb081f1fd77670eefccf151e1a1b067219b8"
+          },
+          {
+            "bucket": 16276,
+            "mount": "Assets",
+            "opened_source": {
+              "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua",
+              "sha256": "3596d6ebc677ad9d2d5fed2876fd517f9a9ffe43c0ac16905ce5a073dbe612d6"
+            },
+            "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua",
+            "sha256": "3596d6ebc677ad9d2d5fed2876fd517f9a9ffe43c0ac16905ce5a073dbe612d6"
+          }
+        ],
+        "full_result_status": "PARTIAL",
+        "proposal": "MEASURE-C4J-INCLUDE-SECOND-PASS"
+      }
+    }
+  ]
+}
