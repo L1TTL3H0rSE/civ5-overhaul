@@ -19,7 +19,9 @@ private deployment is `D:\civ5-cl8-20261012\out\cl8`; frozen CL6 is unchanged.
   namespace synchronously. One aggregate is returned, nil means unhandled;
   native TestAll/TestAny preserve unhandled seeds, accumulators add to the seed,
   and Call initializes false. Original NotificationPanel's AddNotification is
-  the explicit hook-side effect; unrelated gameplay mutation remains refused.
+  the explicit hook-side effect; unrelated wrapped native Lua gameplay mutation
+  remains refused. Reentrant embedding C-ABI calls from idle-originated hooks
+  are outside the measured contract.
 - An opt-in Lua AI-progress callback runs between native interactive frames with
   copied progress, explicit read permissions and a 100,000-instruction budget.
   Errors are reported and native processing continues. Human waits do not invoke

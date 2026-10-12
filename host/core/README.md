@@ -1003,7 +1003,10 @@ During a synchronous hook, the pending read list is allowed, plus
 GetResourceType/GetPlotIndex`, City `GetOwner/GetName/GetGameTurnAcquired/
 IsPuppet/IsResistance`, and Player `GetCityByID/AddNotification`. The last is the
 explicit native notification effect required by original NotificationPanel
-hooks. Other gameplay mutation is refused. Original SetPopulation and
+hooks. Other wrapped native Lua gameplay mutation is refused. This is not a
+general C-ABI reentry barrier for hooks raised by an otherwise idle Lua query;
+reentrant embedding calls in that case are NOT RUN and must stay outside hook
+handlers. Original SetPopulation and
 CityBoughtPlot handlers ran on the owner T128 turn; a PlayerCanConstruct veto
 changed actual DLL eligibility and shared production acceptance, then removal
 restored legal construction. This qualifies synchronous return consumption,
