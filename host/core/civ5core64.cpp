@@ -547,6 +547,24 @@ extern "C" const char* civ5core_ui_state(civ5core_handle id) {
     try { checkLoaded(id,true); CoreOperation operation; coreJson=cl5UiState(core->engine); return coreJson.c_str(); }
     catch(const std::exception& error) { coreError=error.what(); return NULL; }
 }
+extern "C" const char* civ5core_player_state(civ5core_handle id) {
+    coreError.clear();
+    try { checkLoaded(id,true); CoreOperation operation; coreJson=cl7PlayerState(core->engine); return coreJson.c_str(); }
+    catch(const std::exception& error) { coreError=error.what(); return NULL; }
+}
+extern "C" const char* civ5core_localize(civ5core_handle id,const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
+    coreError.clear();
+    try {
+        checkLoaded(id); CoreOperation operation;
+        requireCore(key && strlen(key)<=1048576 && count<=32 && (!count || args) && form>0,"invalid localization envelope");
+        for(uint32_t i=0;i<count;++i) requireCore(args[i].type<=4 && (args[i].type!=4 || (args[i].text && strlen(args[i].text)<=1048576)),"invalid localization argument");
+        typedef const char* (*Localize)(const char*,const civ5core_text_argument*,uint32_t,int);
+        Localize localize=(Localize)GetProcAddress(core->module,"Civ5CL7Localize");
+        requireCore(localize!=NULL,"native localization export unavailable");
+        const char* value=localize(key,args,count,form); requireCore(value!=NULL,"native localization argument or form refused");
+        coreJson=value; return coreJson.c_str();
+    } catch(const std::exception& error) { coreError=error.what(); return NULL; }
+}
 extern "C" const char* civ5core_turn_timer(civ5core_handle id) {
     coreError.clear();
     try { checkLoaded(id,true); CoreOperation operation; coreJson=cl5Timer(); return coreJson.c_str(); }

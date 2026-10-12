@@ -454,6 +454,115 @@ Recorded UTC: 2026-10-12T03:52:41.413508+00:00
 
 <!-- /C4i report -->
 
+---
+
+# CL7
+
+**STATUS: PARTIAL — ENGINE vocabulary, localization and regression receipts.**
+Local branch `codex/CL7`, base `7d4b6024d1c63313ce9e15b36fb12b45d5e69cea`,
+12 October 2026. The private x64 bundle is `host/out/cl7`, under
+`D:\civ5-cl7-20261012`. The original executable, installed inputs, frozen CL6
+bundle and concurrent client worktrees were not changed or opened for execution.
+
+The frozen CL6 ledger is complete: **82/82 PASS**. Its repaired reader requires
+both the unique outer summary row and the matching per-case native receipt to
+pass with exit zero. Fifty-nine retained results were verified without rerun;
+the remaining 23 CL5 scenarios ran sequentially on the frozen CL6 bundle in
+4,489 seconds. Fable's three successful CL5 rows had no parent report hash due
+to the reader defect; CL7 seals and rechecks their summary/worker hashes and
+verifies the available historical binary/save hashes. It does not invent a
+missing historical receipt. See [ledger evidence](../stand/evidence/cl6-ledger-completion.json).
+
+CL7 adds 28 `player_v1` command names for native trade routes, great-person
+missions, purchases, religion, citizens, capture decisions, city-states and
+espionage. Existing `build` handles the five great-person improvements.
+Validation and execution use the open DLL's real predicates and net-message
+handlers. `civ5core_player_state` exposes owned action state for before/after
+checks; `civ5core_localize` exposes the same loaded formatter with typed numeric
+and text arguments. All 43 pre-existing core exports remain present.
+
+The final-bundle localization qualification passes **338 real calls**, covering
+the 13 number patterns, 53 plural transforms and two gender transforms reached
+by the hashed 435-source owner UI audit, both forms of the eight multi-form
+database strings, and exact int64 endpoints. Unsupported/dynamic forms remain
+named; this is loaded `en_US` coverage, not rendered-HUD or original-client
+conformance.
+
+Vocabulary qualification is **38/40 groups PASS**: 30 complete scenarios,
+each with legal/refused native actions and exact standalone replay. Forty
+refusals also preserve all seven historical gameplay snapshot sections.
+Nineteen passing scenarios were retained after a probe-only correction on the
+same four binary hashes; the pre-edit five-source archive and both parent/worker
+receipts are reverified. The original unsuccessful receipt is preserved.
+
+The remaining limits are explicit:
+
+- **CL7-17:** no separate culture-bomb unit ability is offered; the loaded unit
+  database has zero positive culture-bomb radii. Citadel construction passes.
+- **CL7-26:** the copied owner game has `NO_CITY_RAZING=1`; native raze refuses.
+- **CL7-40:** dynamic localization and other locale/value combinations remain
+  unqualified; the 435-source grammar audit is not rendered-UI conformance.
+- **CL7-41:** free/faith great-person chooser counters are zero in the measured
+  owner state; those separate pending-choice messages are not implemented.
+- **CL7-42:** external Steam bullied-gold statistics remain unavailable. Get/Set
+  return false, Get does not assign an output, and Set persists nothing. Native
+  tribute and matching failure journals pass independently.
+- **CL7-43:** with only a refusal, core leaves `commands.jsonl` absent while
+  standalone creates an empty file. Gameplay snapshots match; journal presence
+  differs. The unreachable-case probes add a real `production_pop` control after
+  refusal and retain NOT RUN for the missing action. The comparator is unchanged.
+- **CL7-44:** missing private regression inputs caused pre-load harness failures.
+  Their original attempts remain FAIL; native cases without a later execution
+  remain unqualified/NOT RUN, despite the repaired input preparation.
+
+The final one-slot matrix is **77 PASS / 33 FAIL / 13 NOT RUN of 123**.
+Its 82 historical rows have 38 PASS, 33 preparation FAIL and 11 NOT RUN;
+the 41 new rows have 39 PASS and the two measured unreachable actions NOT RUN.
+All 26 CL5 cases pass, as do the canonical ten-turn/save/reload sequence,
+interactive wait/cancel checks, CL2/CL3/CL4, all six CL6 providers, the new
+readback guards and localization qualification. Same-bundle CL7 qualification
+receipts are retained and reverified. Every unadmitted row is named in
+[CL7 evidence](../stand/evidence/cl7-vocabulary.json).
+
+Initial admission reserves an attempt and a possible deadline retry. No real
+90000 ms deadline occurred. The separate one-millisecond guard passed and
+recorded native free commit and CPU utilization over its stated interval.
+Production limits and historical comparisons are unchanged; no process was
+killed to enforce the budget.
+
+The first CL4-a attempt failed before native loading because its private
+`ui-inventory.json` was missing. The exact frozen copy and twelve referenced
+source/copy hashes were verified. CL4-b passed, and a fresh independent CL4-a
+repeat passed in 299.5 seconds after the main queue released the native slot.
+The original failed attempt and original ledger are preserved, with a separate
+corrected ledger; CL4-b was never substituted for the CL4-a repetition.
+
+The initial R12 unit rows also exposed a missing private `r12/inputs` set,
+before any core was loaded. Thirty-three failed attempts are retained. Four
+byte-identical save/database copies were provisioned and verified. The final
+driver now checks CL4 and R12 inputs before scheduling a single native row;
+that new preflight passes on the current inputs, but was added after this
+queue started and does not retroactively qualify those failed attempts.
+`unit-build_villa`, trade counter and trade gold pass after provisioning. The
+33 earlier R12 native repetitions are NOT RUN within the remaining budget;
+their harness rows remain FAIL, explicitly separated from engine execution.
+
+The inspected Python checks pass **43 tests**. Another **236 named tests** with
+cleanup/termination lifecycles are NOT RUN; no unsafe runner was executed.
+
+Resource admission requires 6,144 MiB free commit before each compiler/core/
+host load and 8,192 MiB before the 43-civ DLL link, with C: at least 10 GiB and
+D: at least 60 GiB free. Private D: usage stays below 60 GiB; waits and exact
+binary hashes, including `r1_lua.dll`, are retained in the final evidence.
+No VP patch was added. Both default and R12 patch-application checks pass.
+Inherited tests that delete directories or terminate processes are NOT RUN.
+
+This is a combined implementation/Ponytail self-review, not an independent
+review. Client rendering, dynamic localization, and unavailable pending-choice
+domains require separate qualification; accepted tuples alone do not establish
+full gameplay compatibility.
+
+---
 # C4h
 
 **STATUS: PARTIAL — IMPLEMENTER 14a, `codex/C4h`.** The 125/125 clean-context target is not achieved. All ten native areas were addressed, with separate area commits, before the first fresh M2 generation. The complete 1,458-entry / 63-area C4g manifest remains the registration and diagnosis envelope; missing providers and UNKNOWN domains are explicit failures, never successful empty replacements.

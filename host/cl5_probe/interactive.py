@@ -102,12 +102,16 @@ def turn(core, out, report, delay=0, refusal=False, mandatory=None):
                 descriptor={key:reply.get(key) for key in ('native_message','message_provenance','decision_kind')},
                 timer=core.json('turn_timer'),
                 boundary=cl3.preserve_pending(out/'core', f'step_{current["id"]}', out/'pending'/str(index), observation))
+            if 'player_states' in result:
+                pending['player_state']=core.json('player_state')
+                cl3.require(core.json('player_state')==pending['player_state'] and core.json('legal_commands')==legal,'player readback changed suspended state or sequence')
             result['pending_dialogs'].append(pending); row['pending'].append(index)
             answer = core.json('submit', wire.encode('ascii'))
             pending['answer'] = answer
             cl3.require(answer['status'] == ('rejected' if kind == 'refusal' else 'ok'), 'unexpected answer: '+json.dumps(answer))
             if kind == 'refusal':
                 cl3.require(core.json('observe') == observation, 'refused answer changed state')
+                if 'player_state' in pending:cl3.require(core.json('player_state')==pending['player_state'],'refused pending answer changed CL7 state')
                 current = answer
             cl3.write(out/'run.json', report)
         refusal = False

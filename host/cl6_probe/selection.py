@@ -48,11 +48,12 @@ def city(core,lab):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,required=True)
-    out=parser.parse_args().out.resolve(); assert (ROOT/'host/work/cl6').resolve() in out.parents and not out.exists()
+    parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl6')
+    args=parser.parse_args();out=args.out.resolve(); assert (ROOT/'host/work/cl6').resolve() in out.parents and not out.exists()
     out.mkdir();os.environ.update(cl3.ENVIRONMENT,CIV5_CL6_ROOT='D:/civ5-cl6-20261011',CIV5_CL6_SELECTION_LAB='1',CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
     save=(cl3.WORK/cl3.SAVE).resolve();mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
     report=dict(status='RUNNING',input=cl3.info(save),core=dict(commands=[],pending_dialogs=[]));cl3.write(out/'run.json',report)
-    bundle=(ROOT/'host/out/cl6').resolve();core=Core(bundle,out)
+    bundle=args.bundle.resolve();core=Core(bundle,out)
     cl3.signature(core.dll,'civ5core_lua_install_hud_ui',c.c_int,[c.c_uint64,c.c_void_p])
     cl3.signature(core.dll,'civ5core_ui_set_city_screen',c.c_int,[c.c_uint64,c.c_int])
     cl3.signature(core.dll,'civ5core_hud_ui',c.c_char_p,[c.c_uint64])

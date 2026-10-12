@@ -274,6 +274,144 @@ compares both T128/T139 host load cases byte-for-byte. No original game process
 is needed by either probe.
 
 
+## CL7
+
+The two exports below are additive; all 43 preceding core exports retain their
+meaning. Gold tribute's external Steam statistic is unavailable (CL7-42):
+Get/Set return false, Get leaves its output untouched, and no external value is
+persisted. Core/host journals record that failure separately from native gold.
+
+CL7 extends `player_v1` through the same parser, native preflight, journal and
+execution path in the core and standalone host. The tuple remains
+`1 SEQUENCE TURN human_active PLAYER ENTITY TYPE X Y SYMBOL`; existing command
+meanings and refusal/sequence rules are unchanged. The complete new tuple table
+is in [CONTRACT.md](../CONTRACT.md#cl7-player-vocabulary-and-localization).
+`legal_commands` includes currently applicable native examples and must be
+refreshed after a command. It does not grant an operation independently of its
+second native validation at submission.
+
+The private bundle is `host/out/cl7`, under
+`D:\civ5-cl7-20261012\out\cl7`. Keep its dependencies together. The frozen
+CL6 bundle used by C4i is not replaced. No VP source or patch is changed.
+
+| Additive C ABI | Result and lifetime |
+|---|---|
+| `civ5core_player_state(handle)` | Borrowed JSON for the owned player's purchases/citizens, capture flags, religious units, own routes, spies and met city-state relations. Healthy loaded opening-thread core, including a returned pending decision. No sequence consumed. |
+| `civ5core_localize(handle,key,args,count,form)` | Borrowed UTF-8, **not JSON**, through the loaded en_US native formatter. Healthy loaded idle opening-thread core; up to 32 typed arguments, 1-based output form. Copy before another ABI call. Invalid envelope/type/value/form returns NULL and `last_error`. Unsupported grammar keeps explicit exit 78. |
+
+`civ5core_text_argument` uses type 0=int32 (`integer`), 1=int64 (`integer`),
+2=float (`decimal`, narrowed to finite float), 3=double (`decimal`), and
+4=UTF-8 text/text key (`text`). Unused members are ignored. There is no new
+language initializer, fallback locale, client `Locale` installation or renderer
+provider. Integer grouping avoids floating-point conversion, including both
+int64 endpoints. Numeric patterns support the en_US grouping, decimal precision,
+quoted affixes and positive/negative alternatives reached by the 435-source
+audit. Top-level `|` forms preserve separate plurality/gender metadata; choice
+branches can contain references to the original argument list. Dynamic keys,
+other locale rules and unmeasured grammar remain named limits in the evidence.
+
+The standalone session additionally accepts `player_state` as a read-only line.
+Its response is exactly the new core JSON. Existing `ui_state`, `turn_timer` and
+observation versions are unchanged. Boolean state flags are native 0/1 integers.
+Readback arrays use native IDs/order:
+city `buildings` columns are `[building_id,count,specialists,forced_specialists]`;
+`building_investments` contains the invested building-class IDs.
+`plots` columns are `[city_plot_index,x,y,revealed_owner,worked,forced]`;
+`religions` columns are `[religion_id,followers,accumulated_pressure]`;
+`technologies` columns are `[tech_id,known,research_progress_times100]`.
+Golden-age duration and progress, and research overflow, are separate counters:
+VP's Artist mission can grant progress without immediately adding duration.
+Purchase cooldowns are
+`[gold_military,gold_civilian,faith_military,faith_civilian,building]`.
+Other players' hidden cities, units and plots are not supplied.
+
+Purchases retain the loaded VP rules: a gold building purchase can invest in
+construction instead of instantly completing the building. Observe the native
+investment, currency and production state; an accepted tuple does not promise
+an immediately completed building.
+
+Native dispatch is in `cl7_native.cpp`; `cl7_readback.cpp` adds observational
+fields that existing projections did not expose. Great-person improvement
+actions reuse the existing native `build` command. Actions that consume a
+previously moved unit retire that unit's movement-restoration expectation only
+when the accepted native action actually removes it or marks delayed death.
+The existing full-turn, AI-activity, refusal and persistence guards remain.
+
+`GameplayUnitResetAnimationState` now copies the unit identity into the existing
+CL3/CL4 callback queues and journals an `animation_resets.jsonl` request with
+`status:"pending_renderer"`. A missionary with spreads remaining reaches this
+callback after applying religious pressure. The probe requires the exact queued
+identity and equal core/standalone request journals. It does not claim that a
+renderer reset an animation. Null identity or journal failure fails the stage;
+the unsupported-call policy is unchanged.
+
+`host/cl7_probe/cases.py` records legal/refused pairs, unchanged refusal state,
+native effects, and exact core/standalone boundaries and gameplay journals.
+Every scenario is explicitly labelled as a native setup on the copied owner
+T139 session. `Civ5CL7Lab` is probe-only: it requires the matching
+`CIV5_CL7_LAB_CASE`, active human0 and T139. It does not alter the save input or
+the loaded rules database. Missing native legal candidates are NOT RUN with
+their measured state, never successful empty choices. Qualification and named
+gaps are in [cl7-vocabulary.json](../../stand/evidence/cl7-vocabulary.json).
+
+A refusal-only session exposed a journal-file difference (CL7-43):
+core leaves `commands.jsonl` absent, standalone creates an empty file. The
+unreachable-action probes therefore perform a real existing `production_pop`
+control after measuring refusal; the missing action remains NOT RUN. The
+strict journal byte/presence comparison is unchanged, and the original failed
+receipt is retained. Probe-only corrections can resume previously passing
+cases on identical binaries using a pre-edit source archive; both parent and
+worker hashes, archived source content and full refusal snapshots are checked.
+
+```powershell
+python host/cl7_probe/build.py --name UNIQUE --jobs 2 host civ5core64 cl4_native r1_closed_data localization-abort civ5host64-link-final civ5core64-link-final CvGameCore_Expansion2-link-final
+python host/cl7_probe/cases.py --bundle host/out/cl7 --out host/work/cl7/NEW-VOCABULARY
+python host/cl7_probe/player_state.py --bundle host/out/cl7 --out host/work/cl7/NEW-READBACK
+python host/cl6_probe/localization_audit.py
+python host/cl7_probe/localization.py --bundle host/out/cl7 --out host/work/cl7/NEW-LOCALIZATION
+python host/cl7_probe/regressions.py --workers 1 --bundle host/out/cl7 --out host/work/cl7/NEW-REGRESSIONS --deadline-utc 2026-10-12T07:35:00+00:00 --vocabulary host/work/cl7/NEW-VOCABULARY --localization host/work/cl7/NEW-LOCALIZATION
+```
+
+The last command verifies completed CL7 receipt hashes against exactly the final
+bundle and reuses those native executions; it schedules all 82 named CL6 rows
+and the additional provider/deadline checks in one native slot. Unadmitted rows
+remain NOT RUN by name. `CIV5_CL7_DEADLINE_LOG` enables native failure-time free
+system commit and CPU-counter measurements. CPU utilization is averaged over
+the explicitly recorded last native interval. A real 90000 ms deadline failure
+gets one fresh-directory retry, retaining both attempts; a second failure is
+FAIL. The short controlled deadline probe is a separate historical guard test,
+not a change to production limits. No process is killed to enforce the budget.
+Initial admission reserves the estimated time for both attempts, even if the
+first attempt passes and the retry is not needed.
+
+CL4 also requires its `host/work/cl4/ui-inventory.json` input. This run copied
+that manifest byte-for-byte from frozen CL6 and verified its twelve referenced
+source/copy files. The first CL4-a attempt failed before native loading because
+the manifest was absent; the original failure is retained. Any native rerun
+after this preparation correction uses a fresh directory and a separate ledger
+that preserves all original attempts and leaves unrelated results unchanged.
+
+R12 expects its four private save/database copies under `host/work/r12/inputs`,
+not directly under `r12`. The final driver checks those hashes against the
+prepared CL3 copies, and checks the CL4 manifest against frozen CL6, before
+scheduling any row. Missing files refuse the queue immediately. This preflight
+was added after the recorded queue exposed 33 early R12 input failures; it
+does not turn those unexecuted native cases into passes.
+
+The recorded final matrix is 77 PASS / 33 preparation FAIL / 13 NOT RUN of
+123. Both independent CL4 repetitions ultimately pass, with the initial
+pre-load failure retained. All 26 CL5 cases pass; the 33 failed R12 unit
+preparations have no subsequent native qualification. See the evidence for
+the complete named ledger and measured limits.
+
+The frozen CL6 completion is independent: `host/cl6_probe/complete.py` verifies
+59 retained receipts and runs only the remaining 23 CL5 cases against the frozen
+four-binary identities. Its strict reader requires both the outer summary row
+and matching per-case worker to finish PASS with exit 0. The result is
+[cl6-ledger-completion.json](../../stand/evidence/cl6-ledger-completion.json).
+Memory/disk admission, D: accounting, waits and preservation are recorded in
+CL7 evidence; no inherited cleanup/termination test is executed.
+
 ## CL6
 
 CL6 adds the HUD providers in [civ5core64.h](civ5core64.h), with measured

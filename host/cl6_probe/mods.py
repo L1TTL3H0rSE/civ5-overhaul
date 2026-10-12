@@ -48,12 +48,13 @@ def catalogue():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl6')
     args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl6').resolve() in out.parents and not out.exists()
     out.mkdir();os.environ.update(cl3.ENVIRONMENT,CIV5_CL6_ROOT='D:/civ5-cl6-20261011',CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
     save=(cl3.WORK/cl3.SAVE).resolve();mods=out/'mods.json'; supplied=cl3.registry(save);cl3.write(mods,supplied)
     report=dict(status='RUNNING',input=cl3.info(save),core=dict(commands=[],pending_dialogs=[]),source_audit=catalogue());cl3.write(out/'run.json',report)
-    core=Core((ROOT/'host/out/cl6').resolve(),out);cl3.signature(core.dll,'civ5core_mod_registry',c.c_char_p,[c.c_uint64])
+    core=Core(args.bundle.resolve(),out);cl3.signature(core.dll,'civ5core_mod_registry',c.c_char_p,[c.c_uint64])
     try:
         report['unloaded_refused']=not core.dll.civ5core_mod_registry(0);assert report['unloaded_refused']
         report['load']=core.open(out/'core',save,mods)

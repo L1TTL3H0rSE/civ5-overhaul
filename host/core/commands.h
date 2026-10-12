@@ -72,6 +72,12 @@ struct CoreCommandList {
         if(!candidates) throw std::runtime_error("CL5 native candidate export unavailable");
         std::istringstream tuples(candidates(player)); std::string type,symbol; int entity,x,y;
         while(tuples>>type>>entity>>x>>y>>symbol) add(type.c_str(),entity,x,y,symbol);
+        candidates=(Candidates)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL7CandidateTuples");
+        if(!candidates) throw std::runtime_error("CL7 native candidate export unavailable");
+        const char* values=candidates(player);
+        if(!values) throw std::runtime_error("CL7 native candidates unavailable");
+        std::istringstream extra(values);
+        while(extra>>type>>entity>>x>>y>>symbol) add(type.c_str(),entity,x,y,symbol);
     }
 
     void congress() {

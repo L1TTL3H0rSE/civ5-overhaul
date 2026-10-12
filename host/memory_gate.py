@@ -9,13 +9,13 @@ import time
 _log_lock = threading.Lock()
 
 def disk_wait(name, log):
-    if os.environ.get('CIV5_CL6_ROOT'):
+    if os.environ.get('CIV5_CL7_ROOT') or os.environ.get('CIV5_CL6_ROOT'):
         from host import disk_gate
         return disk_gate.wait(name, log)
     log = Path(log)
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
-            '[math]::Round((Get-PSDrive C).Free/1GB,1)'],
+            '(Get-PSDrive C).Free/1GB'],
             capture_output=True, text=True, check=True)
         free = float(result.stdout.strip().replace(',', '.'))
         row = dict(command=name, time=time.time(), free_gb=free, minimum_gb=10,

@@ -33,12 +33,13 @@ def inspect(core,directory):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl6')
     args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl6').resolve() in out.parents and not out.exists()
     out.mkdir();os.environ.update(cl3.ENVIRONMENT,CIV5_CL6_ROOT='D:/civ5-cl6-20261011',CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
     save=(cl3.WORK/cl3.SAVE).resolve();mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
     report=dict(status='RUNNING',input=cl3.info(save),core=dict(commands=[],pending_dialogs=[]));cl3.write(out/'run.json',report)
-    core=Core((ROOT/'host/out/cl6').resolve(),out)
+    core=Core(args.bundle.resolve(),out)
     for name in ('unit_combat_infos','art_data'):cl3.signature(core.dll,'civ5core_'+name,c.c_char_p,[c.c_uint64])
     cl3.signature(core.dll,'civ5core_lua_push_unit_combat_infos',c.c_int,[c.c_uint64,c.c_void_p])
     try:

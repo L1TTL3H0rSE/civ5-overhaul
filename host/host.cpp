@@ -816,6 +816,37 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 #endif
 
 struct Engine : EngineStubs {
+    bool unavailableBullyStat(const char* operation, ESteamStat stat, int32 value) const {
+        FILE* log=fopen((std::string(g.arg("out"))+"\\steam_stat_unavailable.jsonl").c_str(),"a");
+        if(!log) { fail("cannot journal unavailable Steam statistic"); return false; }
+        std::ostringstream requested; if(strcmp(operation,"set")==0) requested<<value; else requested<<"null";
+        int wrote=fprintf(log,"{\"operation\":\"%s\",\"stat\":%d,\"requested_value\":%s,\"available\":false,\"returned\":false,\"persisted\":false}\n",operation,(int)stat,requested.str().c_str());
+        if(fclose(log) || wrote<0) fail("unavailable Steam statistic journal write failed");
+        return false;
+    }
+    bool GetSteamStat(ESteamStat stat, int32* value) const override {
+        R1_ICV("engine.GetSteamStat")
+        if(stat!=ESTEAMSTAT_BULLIEDGOLD || !value) { engineUnsupported("engine.GetSteamStat.arguments"); return false; }
+        // No external provider exists: failure leaves the caller's value untouched.
+        return unavailableBullyStat("get",stat,0);
+    }
+    bool SetSteamStat(ESteamStat stat, int32 value) override {
+        R1_ICV("engine.SetSteamStat")
+        if(stat!=ESTEAMSTAT_BULLIEDGOLD) { engineUnsupported("engine.SetSteamStat.arguments"); return false; }
+        return unavailableBullyStat("set",stat,value);
+    }
+    void GameplayUnitResetAnimationState(ICvUnit1* unit) override {
+        R1_ICV("engine.GameplayUnitResetAnimationState")
+        if(!unit) { fail("animation-reset callback omitted the unit"); return; }
+        cl3events::Event cl3_event("engine", "engine.GameplayUnitResetAnimationState");
+        cl3_event.arg("pThisUnit", "ICvUnit1*", cl3events::unit(unit)); cl3_event.emit();
+        // This publishes a renderer request; gameplay has already consumed the spread.
+        FILE* log=fopen((std::string(g.arg("out"))+"\\animation_resets.jsonl").c_str(),"a");
+        if(!log) { fail("cannot journal animation-reset request"); return; }
+        int wrote=fprintf(log,"{\"turn\":%d,\"player\":%d,\"unit\":%d,\"status\":\"pending_renderer\"}\n",
+            CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(),unit->GetOwner(),unit->GetID());
+        if(fclose(log) || wrote<0) fail("animation-reset request journal write failed");
+    }
     void GameplayUnitMissionEnd(ICvUnit1* unit) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("engine", "engine.GameplayUnitMissionEnd");
@@ -1671,6 +1702,7 @@ static bool activateHuman(ICvGameContext1* ctx, Engine& engine, std::string& err
 // active again; every living AI (and the barbarians) must have had its turn in between.
 static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err);
 #include "core/turn.h"
+#include "cl7_deadline.h"
 static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, bool autoSkip = true) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
@@ -1680,6 +1712,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
     for (int p = 0; p < MAX_PLAYERS; ++p) { ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p); aiAlive[p] = pl->IsAlive() && !pl->IsHuman(); }
     DWORD t0 = GetTickCount();
     DWORD began = t0, timeout = coreTurnControl ? coreTurnControl->timeout : 90000;
+    Cl7Deadline deadlineTelemetry;
     int frames = 0, presses = 0, skips = 0, unready0 = engine.unready;
     // The scripted human does what the UI lets a player do: every unit still awaiting orders gets the unit panel's
     // "Skip Turn" (MISSION_SKIP through the net message handler); once the DLL reports canEndTurn - computed by
@@ -1714,15 +1747,18 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
             else { t0 += coreTurnControl->suspendedMilliseconds; coreTurnControl->suspendedMilliseconds = 0; }
         }
         if (coreTurnControl && GetTickCount() - t0 >= timeout) {
+            deadlineTelemetry.sample(true,start,GetTickCount()-t0,timeout);
             err = "turn deadline exceeded after a native frame or progress callback";
             turnProgress(ctx, start, frames + 1, began, "incomplete");
             return false;
         }
+        deadlineTelemetry.sample(false,start,GetTickCount()-t0,timeout);
         if (game->GetGameTurn() > start && human->IsTurnActive()) break;
     }
     printf("turn: %d -> %d after %d frames, %lu ms; %d units skipped, end turn pressed %d times, %d cancelled by the game\n",
            start, game->GetGameTurn(), frames, GetTickCount() - t0, skips, presses, engine.unready - unready0);
     if (game->GetGameTurn() != start + 1 || !human->IsTurnActive()) {
+        if(GetTickCount()-t0>=timeout) deadlineTelemetry.sample(true,start,GetTickCount()-t0,timeout);
         turnProgress(ctx, start, frames, began, "incomplete");
         char q[200]; sprintf(q, "print('blocking', Players[%d]:GetEndTurnBlockingType(), 'busy', Players[%d]:HasBusyUnit())", human->GetID(), human->GetID());
         if (luaL_dostring(engine.script.state(), q)) printf("lua: %s\n", lua_tostring(engine.script.L, -1));
@@ -1745,6 +1781,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
     g.turn = game->GetGameTurn();
     turnProgress(ctx, start, frames + 1, began, "completed");
     if (coreTurnControl && GetTickCount() - t0 >= timeout) {
+        deadlineTelemetry.sample(true,start,GetTickCount()-t0,timeout);
         err = "turn deadline exceeded after the completion callback";
         turnProgress(ctx, start, frames + 1, began, "incomplete");
         return false;

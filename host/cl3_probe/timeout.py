@@ -112,7 +112,7 @@ def main():
     bundle, out = args.bundle.resolve(), args.out.resolve()
     require(os.name == 'nt' and c.sizeof(c.c_void_p) == 8, 'Windows x64 Python required')
     require(WORK.resolve() in out.parents and not out.exists(), 'output must be new under host/work/cl3')
-    require(ROOT in bundle.parents, 'bundle must be private to this worktree')
+    require((ROOT/'host/out').resolve() in bundle.parents, 'bundle must be private to this worktree')
     require(all(is_x64(bundle / name) for name in ('civ5core64.dll', 'CvGameCore_Expansion2.dll')), 'x64 core required')
     inputs = [info(WORK / name) for name in (SAVE, 'modded.db', 'localization.db')]
     require(inputs[0]['sha256'] == SAVE_SHA, 'owner T128 copy hash differs')

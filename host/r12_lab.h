@@ -1,5 +1,15 @@
 // Explicit test setup on a loaded copy; the normal owner load has no setup script.
 static bool r12LoadedCopySetup(Engine& engine, std::string& error) {
+    char cl7[80]; DWORD cl7Length=GetEnvironmentVariableA("CIV5_CL7_LAB_CASE",cl7,sizeof cl7);
+    if(cl7Length) {
+        if(cl7Length>=sizeof cl7) { error="CL7 lab case too long"; return false; }
+        typedef const char* (*Lab)(const char*);
+        Lab lab=(Lab)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL7Lab");
+        if(!lab) { error="CL7 lab export missing"; return false; }
+        r1_call("cl7.loaded_copy_setup",jstr(cl7).c_str());
+        const char* reason=lab(cl7);
+        if(reason) { error=reason; return false; }
+    }
     char test[80]; DWORD testLength=GetEnvironmentVariableA("CIV5_CL5_LAB_CASE",test,sizeof test);
     if(testLength) {
         if(testLength>=sizeof test) { error="CL5 lab case too long"; return false; }

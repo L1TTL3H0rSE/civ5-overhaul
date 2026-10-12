@@ -14,6 +14,36 @@ from host.cl3_probe import run as cl3
 from host.cl5_probe.cases import CASES
 
 
+def case_result(summary, native, case):
+    """Both outer receipt and finalized worker must independently pass."""
+    rows = [row for row in summary if row.get('case') == case] if isinstance(summary, list) else []
+    if len(rows) != 1:
+        return 'FAIL', 'missing or duplicate case summary row: ' + case
+    for label, row in (('summary', rows[0]), ('worker', native)):
+        if row.get('status') != 'PASS' or row.get('exit') != 0:
+            return 'FAIL', row.get('error') or label + ' did not finish PASS with exit 0'
+    if native.get('case') != case:
+        return 'FAIL', 'worker case identity differs'
+    return 'PASS', None
+
+
+def read_result(name, target, code):
+    if name.startswith('cl5-case-'):
+        case = name[len('cl5-case-'):]
+        paths = [target/'summary.json', target/case/'run.json']
+        summary, native = [cl3.read(path) if path.exists() else {} for path in paths]
+        status, error = case_result(summary, native, case)
+    else:
+        paths = [target/('regression.json' if name == 'cl2' else 'run.json')]
+        native = cl3.read(paths[0]) if paths[0].exists() else {}
+        status, error = native.get('status'), native.get('error')
+    passed = code == 0 and status == 'PASS'
+    return dict(status='PASS' if passed else 'FAIL',
+                error=None if passed else error or 'process or report did not finish PASS',
+                report=cl3.info(paths[0]) if paths[0].exists() else None,
+                reports=[cl3.info(path) for path in paths if path.exists()])
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers',type=int,choices=[1],required=True)
@@ -58,9 +88,7 @@ def main():
         with (out/(name+'.log')).open('wb') as log:
             child=subprocess.Popen(argv,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
             code=child.wait()
-        path=target/('regression.json' if name=='cl2' else 'run.json');native=cl3.read(path) if path.exists() else {}
-        row.update(exit=code,pid=child.pid,seconds=time.time()-start,report=cl3.info(path) if path.exists() else None,
-            status='PASS' if code==0 and native.get('status')=='PASS' else 'FAIL',error=native.get('error'))
+        row.update(exit=code,pid=child.pid,seconds=time.time()-start,**read_result(name,target,code))
         cl3.write(out/(name+'-receipt.json'),row);cl3.write(out/'summary.json',report)
         print(name,row['status'],round(row['seconds'],1),row['error'],flush=True)
     report['binaries_after']=[cl3.info(r['path']) for r in binaries]

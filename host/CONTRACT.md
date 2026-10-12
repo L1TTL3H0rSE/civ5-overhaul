@@ -1,3 +1,56 @@
+# CL7 player vocabulary and localization
+
+CL7 uses the unchanged `player_v1` envelope
+`1 SEQUENCE TURN human_active PLAYER ENTITY TYPE X Y SYMBOL`. Every mutation
+requires active human control, current turn/sequence and owned entity where
+applicable. Discovery and submission call the same native applicability checks;
+the net message handler performs the operation. Refusals preserve game state.
+Core and standalone share dispatch. Existing tuples retain their meanings.
+
+Religious spread publishes `engine.GameplayUnitResetAnimationState` with a
+copied `pThisUnit` identity when the native unit remains alive. The callback
+queue and matching journal record carry the request; rendering is still
+pending and is not reported as complete. Missing identity or journal failure
+fails the stage. The existing unsupported-call and assertion guards remain.
+
+Gold tribute also requests the external `ESTEAMSTAT_BULLIEDGOLD` statistic.
+Without a Steam provider, its Get/Set calls explicitly return false: Get leaves
+the supplied value untouched and Set persists nothing. Both failures are
+journaled in `steam_stat_unavailable.jsonl`; other statistics retain their
+unsupported-call guard. Gameplay gold is verified separately. This external
+statistic remains unavailable as CL7-42.
+
+| TYPE | ENTITY / X / Y / SYMBOL | Native validation and operation |
+|---|---|---|
+| `trade_route` | `unit_id / target_x / target_y / INTERNATIONAL, FOOD, PRODUCTION, WONDER_RESOURCE or INTERNAL_GOLD` | Ready owned caravan/cargo ship, known city, map bounds, `canMakeTradeRouteAt` and `CanStartMission`; establish the selected native connection type. |
+| `trade_home` | `unit_id / city_x / city_y / -` | Native change-home availability and known city; exact home-city mission. |
+| `great_work`, `golden_age`, `discover`, `hurry`, `culture_bomb`, `trade_mission` | `unit_id / -1 / -1 / -` | Current-plot native great-person mission predicate and `ResponsePushMission`. Registry availability is not execution qualification. |
+| Existing `build` | Existing unit/current-plot/`BUILD_TYPE` tuple | Academy, customs house, manufactory, holy site and citadel use the existing native builder path. |
+| `religion_spread`, `religion_remove` | `unit_id / -1 / -1 / -` | Native current-plot spread/removal mission; no invented city target or religion strength. |
+| `city_purchase` | `city_id / order / currency / loaded_type` | order 0=unit, 1=building; currency 2=gold, 5=faith. Exact registry identity and `IsCanPurchase(true,true,...)`, including cost/prerequisites/cooldowns; `ResponseCityPurchase`. |
+| `tile_purchase` | `city_id / plot_x / plot_y / -` | Revealed in-bounds plot, owned city and native `CanBuyPlot`; `ResponseCityBuyPlot`. |
+| `city_focus` | `city_id / focus / -1 / -` | Owned non-puppet city, native focus enum -1 through 8, changed value; `ResponseSetCityAIFocus`. |
+| `city_avoid_growth` | `city_id / enabled(0/1) / -1 / -` | Owned non-puppet city and changed boolean; native avoid-growth setter. |
+| `specialist_auto` | `city_id / enabled(0/1) / -1 / -` | `enabled=1` allows automatic specialists; native task receives the inverse no-auto flag. Unchanged requests are refused. |
+| `specialist_add`, `specialist_remove` | `city_id / -1 / -1 / BUILDING_TYPE` | Existing owned building; native add capacity or positive specialist count; exact city specialist task. |
+| `worked_tile` | `city_id / city_plot_index / -1 / -` | Native city plot index and workability/ownership; `TASK_CHANGE_WORKING_PLOT`. Index 0 invokes the native reset behavior. |
+| `city_annex`, `city_puppet`, `city_raze` | `city_id / -1 / -1 / -` | Pending capture identity or existing puppet for annex; pending capture for puppet; native `canRaze` and not already razing for raze. Annexing traits are respected. |
+| `city_liberate` | `city_id / recipient_player / -1 / -` | Pending owned capture, exact native liberation recipient and `CanLiberatePlayerCity`; `ResponseLiberatePlayer`. |
+| `minor_gift_gold` | `-1 / minor_player / gold_amount / -` | Living met peaceful city-state and positive affordable gold; native gift operation. Discovery gives examples, not an exhaustive amount domain. |
+| `minor_gift_unit` | `unit_id / minor_player / -1 / -` | Same city-state boundary, owned live non-busy unit and native `CanDistanceGift`; exact gift message. |
+| `minor_bully_gold` | `-1 / minor_player / native_gold_amount / -` | Native tribute eligibility and exact current quoted amount. |
+| `minor_bully_unit` | `-1 / minor_player / -1 / UNIT_TYPE` | Native heavy-tribute eligibility and the minor's current native tribute unit type. |
+| `spy_move` | `spy_index / target_player / target_city_id / SPY or DIPLOMAT` | Existing live spy, known city and native `CanMoveSpyTo`, including mode and occupied-slot restrictions; `ResponseMoveSpy`. |
+| `spy_recall` | `spy_index / -1 / -1 / -` | Existing placed live spy and native unassignment permission; exact recall message. |
+
+The two additive exports, typed localization structure, phase/lifetime rules,
+readback columns and probe commands are in [core/README.md#cl7](core/README.md#cl7).
+`player_state` adds observation without changing existing `ui_state` or save
+formats. `civ5core_localize` returns UTF-8 rather than JSON, keeps unsupported
+grammar explicit, and does not install a client locale provider. Measured
+coverage and remaining CL7-xx limits are in
+[cl7-vocabulary.json](../stand/evidence/cl7-vocabulary.json).
+
 # CL6 HUD providers
 
 The additive C ABI and Lua names are specified in the

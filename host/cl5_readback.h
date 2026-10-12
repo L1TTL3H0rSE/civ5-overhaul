@@ -1,4 +1,12 @@
 #pragma once
+static std::string cl7PlayerState(Engine& engine) {
+    typedef const char* (*Read)(int);
+    Read read=(Read)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL7Readback");
+    if(!read) throw std::runtime_error("CL7 readback export unavailable");
+    const char* value=read(CvInterfacePtr<ICvGame1>(engine.ctx->GetGame())->GetActivePlayer());
+    if(!value) throw std::runtime_error("native player state unavailable");
+    return value;
+}
 static std::string cl5UiState(Engine& engine) {
     typedef const char* (*Read)(int);
     Read read=(Read)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5Readback");

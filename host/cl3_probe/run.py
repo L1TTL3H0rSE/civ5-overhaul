@@ -599,6 +599,10 @@ def replay(host, out, save, mods, core_result):
             child.stdin.flush()
 
         def compare_ui_state(suffix):
+            if suffix in core_result.get('player_states', {}):
+                send('player_state')
+                require(receive() == core_result['player_states'][suffix], 'CL7 native player state differs: ' + suffix)
+                result.setdefault('player_state_comparisons', []).append(dict(boundary=suffix,status='PASS',tolerance=0))
             expected = core_result.get('ui_states', {}).get(suffix)
             if expected is not None:
                 send('ui_state')
@@ -642,6 +646,10 @@ def replay(host, out, save, mods, core_result):
                     if core_result.get('query_pending_legal'):
                         send('legal_commands')
                         require(receive()==pending['legal'], 'standalone pending legal_commands differs')
+                    if 'player_state' in pending:
+                        send('player_state')
+                        require(receive()==pending['player_state'],'CL7 suspended player state differs: '+str(index))
+                        result.setdefault('player_state_comparisons',[]).append(dict(pending=index,status='PASS',tolerance=0))
                     comparison = compare_pending(directory, f'step_{reply["id"]}', pending['boundary'])
                     result['comparisons'].append(dict(kind='pending', index=index, **comparison))
                     send(pending['request'])

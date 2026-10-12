@@ -48,7 +48,11 @@ def submit(core,out,report,action,expected='ok'):
         row['refusal_unchanged']='PASS'
     cl3.boundary(out/'core',suffix,core.json('observe'))
     while core.json('drain_events'): pass
-    while core.json('ui_drain_callbacks'): pass
+    while True:
+        callbacks=core.json('ui_drain_callbacks')
+        if not callbacks:break
+        if report['core'].get('capture_ui_callback_names'):
+            row.setdefault('callbacks',[]).extend(c for c in callbacks if c['name'] in report['core']['capture_ui_callback_names'])
     return reply
 
 
