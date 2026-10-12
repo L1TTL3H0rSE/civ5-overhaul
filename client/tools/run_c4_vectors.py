@@ -54,6 +54,14 @@ def prepare(value, out, serial):
     if value.get('profile') == 'owner-art-profile-1':
         from c4i_art import prepare_art
         value['prepared_art'] = copy.deepcopy(prepare_art())
+    if value.get('base_artifact') == 'art-registries.json':
+        from c4i_art import prepare_art
+        value['prepared_art'] = copy.deepcopy(prepare_art())
+        base = json.loads((REPO / 'client/spec/art-registries.json').read_text(encoding='utf-8'))
+        value['database_sha256'] = base['database']['sha256']
+        value['parameters'] = base['parameters']
+        value['registries'] = list(base['registries'])
+
     if 'landmark_type_pairs' in value:
         with closing(sqlite3.connect(':memory:')) as db:
             db.execute('CREATE TABLE ArtDefine_Landmarks(ImprovementType TEXT, ResourceType TEXT)')
@@ -291,6 +299,28 @@ def main():
                         dense_zero_based=indices == list(range(len(registry))), sha256_canonical_rows=hashlib.sha256(canonical).hexdigest(),
                         provenance=[provenance, 'DATA owner-art-profile-1'])
                 response['actual']['registries'] = metadata
+                if 'base_artifact' in vector['input']:
+                    base = json.loads((REPO / 'client/spec/art-registries.json').read_text(encoding='utf-8'))
+                    changes = []
+                    def changed(before, after, path=()):
+                        if isinstance(before, dict) and isinstance(after, dict):
+                            for key in sorted(before.keys() | after.keys()):
+                                changed(before.get(key), after.get(key), path + (key,))
+                        elif before != after:
+                            changes.append(path)
+                    changed(base['registries'], built)
+                    fields = {path[-1] for path in changes}
+                    registries = {path[0] for path in changes}
+                    observed = response['actual']
+                    observed['changed_values'] = len(changes)
+                    observed['changed_field'] = next(iter(fields)) if len(fields) == 1 else sorted(fields)
+                    observed['changed_registry'] = next(iter(registries)) if len(registries) == 1 else sorted(registries)
+                    observed['registry_count'] = len(built['Improvements'])
+                    prepared = inputs['vectors'][next(i for i, v in enumerate(doc['vectors']) if v['id'] == vector['id'])]['input']['prepared_art']
+                    observed['input_data_changed'] = hashlib.sha256(Path(prepared['database']['path']).read_bytes()).hexdigest() != prepared['database']['sha256']
+                    observed['unchanged_registry_hashes'] = {name: metadata[name]['sha256_canonical_rows']
+                        for name in built if base['registries'][name] == built[name]}
+
             status, errors = outcome(response, vector['expected'], doc['family'] if args.suite == 'c6h' else '')
             if vector['id'] in superseded:
                 replacement = superseded[vector['id']]

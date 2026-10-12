@@ -6,6 +6,7 @@ J c4lEventsVector(Vfs &v, const J &input);
 J c4lReceiversVector(Vfs &v, const J &input);
 J c4lLifecycleVector(Vfs &v, const J &input);
 J c4lUnitIconsVector(Vfs &v, const J &input);
+J c4lArtLabelsVector(Vfs &v, const J &input);
 static J rgba8(Color c) { return numbers(floor(c.r*255+.5), floor(c.g*255+.5), floor(c.b*255+.5), floor(c.a*255+.5)); }
 static Color color8(const J &v) { return Color(v[0].num()/255, v[1].num()/255, v[2].num()/255, v[3].num()/255); }
 static J richTextVector(Vfs &base, const J &in) {
@@ -78,6 +79,7 @@ J c4lVector(Vfs &v, const std::string &family, const J &in) {
     if (family == "C4-RECEIVERS") return c4lReceiversVector(v, in);
     if (family == "C4-LIFECYCLE") return c4lLifecycleVector(v, in);
     if (family == "C4-UNITICONS") return c4lUnitIconsVector(v, in);
+    if (family == "C4-ARTLABELS") return c4lArtLabelsVector(v, in);
     throw std::runtime_error("NOT RUN: C4l behavior driver not implemented for " + family);
 }
 }
