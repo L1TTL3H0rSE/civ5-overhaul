@@ -86,9 +86,13 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     record["origin"] = providerState["command_origin"].str("original Lua provider");
     record["input"] = providerState["command_input"]; record["before_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
     for (size_t i = calls.a.size(); i > 0; --i) if (!calls[i-1].has("exit_sequence")) { record["provider"] = calls[i-1]; break; }
+    // Interactive end-turn consumes its one player_v1 envelope inside the shared core.
+    require(type != "end_turn" || providerState["core_owner_thread"].num() == GetCurrentThreadId(), "C5b end turn requires the opening thread");
     providerState["command_inflight"] = true;
-    record["transport"] = "civ5core_submit";
-    const char *raw = bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str());
+    record["transport"] = type == "end_turn" ? "civ5core_end_turn_interactive" : "civ5core_submit";
+    const char *raw = type == "end_turn" ?
+        bridge<decltype(&civ5core_end_turn_interactive)>("civ5core_end_turn_interactive")(coreHandle, 90000) :
+        bridge<decltype(&civ5core_submit)>("civ5core_submit")(coreHandle, request.c_str());
     // Copy either the borrowed reply or error before any other ABI call.
     std::string result = raw ? raw : bridge<decltype(&civ5core_last_error)>("civ5core_last_error")();
     providerState["command_inflight"] = false; providerState["last_command_request"] = request;
