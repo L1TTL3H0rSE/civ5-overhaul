@@ -91,7 +91,7 @@ def main():
             CL8MutationRefused=err; return false end; return true end
           GameEvents.PlayerCanConstruct.Add(CL8Veto)''')
         original_calls(core)
-        core.execute('function CL8Receive() end')
+        core.execute('function CL8Receive() UIManager.current=ContextPtr end')
         reply=core.json('end_turn_interactive',90000)
         for speaker,state in ((9,12),(16,4)):
             assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==speaker,reply

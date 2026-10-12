@@ -5532,13 +5532,36 @@
       "bytes": 1842543,
       "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
     },
+    "binaries": [
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
+        "bytes": 1622528,
+        "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
+        "bytes": 1341952,
+        "sha256": "1154f9f23195acefd5233034855cd3726ff9b33caad0869ea49345df6e914288"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
+        "bytes": 17363456,
+        "sha256": "365ad6348f59f3dc14902f6d2a775e3df9b94a15dc944a127ce48ab183d96f96"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      }
+    ],
     "load": {
-      "open_seconds": 0.02149449999706121,
-      "load_seconds": 15.25805009999749,
-      "private_loaded_bytes": 210874368,
+      "open_seconds": 0.019208600002457388,
+      "load_seconds": 10.8830667000002,
+      "private_loaded_bytes": 210563072,
       "cl4_ui_enabled": true
     },
     "missing_namespace_refusal": "client must supply its C4l GameEvents namespace before connecting",
+    "foreign_runtime_refusal": "CL4 state must share the attached client's registry",
     "aggregation": [
       {
         "code": "",
@@ -5612,6 +5635,37 @@
           "first",
           "last"
         ]
+      },
+      {
+        "code": "GameEvents.CL8Fixture.Add(function() return 1.25 end)\n          GameEvents.CL8Fixture.Add(function() return 2.5 end)",
+        "result": [
+          {
+            "dispatch": "Call",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "TestAll",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "TestAny",
+            "handled": true,
+            "value": true
+          },
+          {
+            "dispatch": "AccumulateINT",
+            "handled": true,
+            "value": 10
+          },
+          {
+            "dispatch": "Accumulate",
+            "handled": true,
+            "value": 13.75
+          }
+        ],
+        "trace": {}
       },
       {
         "code": "GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='false'; return false end)\n          GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='error'; error('CL8 expected') end)\n          GameEvents.CL8Fixture.Add(function() CL8Trace[#CL8Trace+1]='true'; return true end)",
@@ -5723,7 +5777,7 @@
       "CityBeginsWLTKD": 1.0,
       "PlayerCanDisbandUnit": 408.0,
       "GameCoreUpdateBegin": 42.0,
-      "CL8Fixture": 25.0,
+      "CL8Fixture": 30.0,
       "CanSaveUnit": 14.0,
       "PlayerDoTurn": 41.0,
       "IsAbleToMakePeace": 4.0,
@@ -5757,7 +5811,7 @@
       "version": 1,
       "id": 4,
       "status": "ok",
-      "pid": 7476,
+      "pid": 18324,
       "turn": 129,
       "active_player": 0,
       "phase": "human_active",
@@ -5768,7 +5822,7 @@
       "version": 1,
       "id": 5,
       "status": "rejected",
-      "pid": 7476,
+      "pid": 18324,
       "turn": 129,
       "active_player": 0,
       "phase": "human_active",
@@ -5783,7 +5837,7 @@
       "version": 1,
       "id": 6,
       "status": "ok",
-      "pid": 7476,
+      "pid": 18324,
       "turn": 129,
       "active_player": 0,
       "phase": "human_active",
@@ -5791,46 +5845,32 @@
       "error": null
     },
     "reopen": {
-      "open_seconds": 0.02359259999866481,
-      "load_seconds": 15.697156300000643,
-      "private_loaded_bytes": 228896768,
+      "open_seconds": 0.018305300000065472,
+      "load_seconds": 11.010038799999165,
+      "private_loaded_bytes": 229371904,
       "cl4_ui_enabled": true
     },
     "retained_runtime_teardown": "PASS",
     "input_unchanged": true,
-    "record": {
-      "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-03\\run.json",
-      "bytes": 878781,
-      "sha256": "7ed3cf398c695d24e4468a476ca6a99a601e86854fec95b379980f67338a2696"
+    "receipt": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\hooks-final-02\\run.json",
+      "bytes": 880358,
+      "sha256": "1020254e43fe6046d182322dda6f4e962608007ebb40c587838dba70ee9bbdaa"
     },
-    "binaries": [
-      {
-        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
-        "bytes": 1336320,
-        "sha256": "108da60d0b3413ce85bc003be5a1074205b478fbeef061d6008db3e26993c0f8"
+    "after_construction": {
+      "turn": 129,
+      "viewer": {
+        "player": 0,
+        "team": 0,
+        "can_issue_commands": true
       },
-      {
-        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
-        "bytes": 1592832,
-        "sha256": "2f7e31072d334e1bc097d18d2da2059ca26e6a81dc15f1ea124f0438aba33124"
-      },
-      {
-        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
-        "bytes": 17362432,
-        "sha256": "f476a1ab4c03d3f2047ff3ecd902541530839bb4a17ee747e950f556e874caa4"
-      },
-      {
-        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
-        "bytes": 126464,
-        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      "mandatory": {
+        "research": false,
+        "production": [],
+        "policy": false,
+        "blocking_type": 3
       }
-    ],
-    "transport": "Opt-in synchronous ICvEngineScriptSystem1; existing attached root and r1_lua.dll; client owns its one-result C4l aggregation; no replay into an isolated hook state.",
-    "limits": [
-      "Original SetPopulation and CityBoughtPlot handlers executed for real native events; complete NotificationPanel control lifecycle is not exercised.",
-      "Final probe also adds foreign-root refusal and fractional accumulation; these additional assertions are NOT RUN in hooks-03 and will be qualified on the final bundle.",
-      "The old internal query state and standalone script semantics remain unchanged."
-    ]
+    }
   },
   "ai_progress": {
     "status": "PASS",
