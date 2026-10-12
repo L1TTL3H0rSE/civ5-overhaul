@@ -1,5 +1,6 @@
 #include "lua_host.h"
 #include "m2_surface.h"
+#include "m3.h"
 namespace c3 {
 int LuaHost::nativeSessionCall(lua_State *L, const std::string &name) {
     if (!nativeEnabled()) return -1;
@@ -10,7 +11,7 @@ int LuaHost::nativeSessionCall(lua_State *L, const std::string &name) {
             session["kicked"].a.size() == 64, "C4l explicit SP session is not initialized for this core");
         int player = (int)lua_tointeger(L, 1);
         lua_pushboolean(L, name == "UI.WaitingForRemotePlayers" ? session["waiting"].boolean() :
-            player >= 0 && player < 64 && session["kicked"][player].boolean()); return 1;
+            m3IsPlayerKicked(session, player)); return 1;
     }
     if (name == "Steam.GetCloudSaveFileName") {
         lua_pushfstring(L, "CloudSave %d.Civ5Save", (int)luaL_checkinteger(L, 1)); return 1;

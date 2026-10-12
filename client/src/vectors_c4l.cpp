@@ -1,4 +1,5 @@
 #include "vector_probe.h"
+#include "m3.h"
 namespace c3 {
 J c4lWorldVector(Vfs &v, const J &input);
 J c4lEventsVector(Vfs &v, const J &input);
@@ -70,6 +71,7 @@ J c4lVector(Vfs &v, const std::string &family, const J &in) {
     if (family == "C4-RICHTEXT") return richTextVector(v, in);
     if (family == "C4-WORLDHUD") return c4lWorldVector(v, in);
     if (family == "C4-GAMEEVENTS") return c4lEventsVector(v, in);
+    if (family == "C4-SPSESSION") return c4lSessionVector(in);
     throw std::runtime_error("NOT RUN: C4l behavior driver not implemented for " + family);
 }
 }

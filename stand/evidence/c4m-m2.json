@@ -1578,6 +1578,340 @@
         "Contexts 16 and 30 execute root chunks but remain incomplete with explicit pinned-CL6 synchronous bridge diagnostics.",
         "No native emissions or decision callbacks replayed; M3 observation unchanged."
       ]
+    },
+    {
+      "step": "c4m-session",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 9933312,
+        "sha256": "da73d92b378aa22ef2c7dcc6ec0469e4c32c3d0237c70fd9340f2503f2d6c5e0"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 218070,
+        "sha256": "e13c44e4eb943ad13e073f38e4e8edd43b31a9905c612b04f2a9d0002e54ad41"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-session\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 325343985383,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-session\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 325361611150,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-session\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 325376605480,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 104,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-session\\c4m-observed.json",
+          "bytes": 1293849,
+          "sha256": "cfc7707dc34df370ad4f0750d41fb6f3511f9d6dac75d718b9b0fcf57c295300"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-session-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-session-m3\\m3-ui-run.json",
+          "bytes": 3887578,
+          "sha256": "82979efb067a675ce4710d1c9c06be3b0ffb2ee8d6e4d54e14313f7116546d41"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 32776.2800223,
+          "sha256": "046e4002d3cd016f1edfc7df3c794204276eee53fd1d5ae791667fc961eed7e2"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 32819.0148737,
+          "sha256": "046e4002d3cd016f1edfc7df3c794204276eee53fd1d5ae791667fc961eed7e2"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 32861.4234132,
+          "sha256": "558c83a22c3237664e246afa59f701a31664f43fdc6b6af106087deb13475bf0"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 224.19096326828003,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-session-build.log",
+            "bytes": 8947,
+            "sha256": "a4676fc5862b3d076745d49176c4ded9f962632c20e082b07d6d372450a49b80"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-session",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 544.6420352458954,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-session-m2.log",
+            "bytes": 875,
+            "sha256": "c76ce0424bd7ec9860e25e13dcbc6569ab3739bf302831b8bdc1294573d2790f"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.8554744720458984,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-session-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-session-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-session",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 450.3694725036621,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-session-m3.log",
+            "bytes": 843,
+            "sha256": "c523fb5c03d69cd5b2ece2898de4c682f36716544ca128e4abac9a439e9eb7d5"
+          }
+        }
+      ],
+      "storage_bytes_before": 14627771931,
+      "cause_group": "C4l SP session reset, remote wait and kick flags",
+      "c4l": {
+        "PASS": 138,
+        "FAIL": 0,
+        "NOT RUN": 84,
+        "families": {
+          "c4l-artlabels": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 10
+          },
+          "c4l-gameevents": {
+            "PASS": 41,
+            "FAIL": 0,
+            "NOT RUN": 12
+          },
+          "c4l-lifecycle": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 20
+          },
+          "c4l-receivers": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 10
+          },
+          "c4l-richtext": {
+            "PASS": 48,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "c4l-session": {
+            "PASS": 12,
+            "FAIL": 0,
+            "NOT RUN": 4
+          },
+          "c4l-uniticons": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 15
+          },
+          "c4l-world": {
+            "PASS": 37,
+            "FAIL": 0,
+            "NOT RUN": 13
+          }
+        },
+        "artifact": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-session\\c4l-vectors.json",
+          "bytes": 141336,
+          "sha256": "9bbc318b6f7107a7392006bbbff398d448fa61126d090c665b4b268ecc727fc1"
+        }
+      },
+      "limits": [
+        "12 session behavior vectors PASS through production reset/wait/kick helpers; four victory identity vectors NOT RUN.",
+        "Contexts 0 and 15 were already complete in the C5b baseline; no new context completion claimed."
+      ]
     }
   ],
   "c6h_data_readback": {

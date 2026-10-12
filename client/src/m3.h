@@ -17,6 +17,8 @@ void m3Interact(UI &ui, LuaHost &lua, Renderer &renderer);
 void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context);
 void m3PopupSelfTest(UI &ui);
 void m3InitializeSession(LuaHost &host);
+bool m3IsPlayerKicked(const J &session, int player);
+J c4lSessionVector(const J &input);
 int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait);
 void m3ProviderSelfTest();
 }

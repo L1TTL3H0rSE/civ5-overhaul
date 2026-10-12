@@ -17,6 +17,31 @@ static void sessionWait(J &session, bool requested) {
     session["waiting"] = requested && session["present"].boolean() &&
         (int)session["members"].a.size() - (int)session["excluded"].a.size() > 1;
 }
+bool m3IsPlayerKicked(const J &session, int player) {
+    require(session["kicked"].a.size() == 64, "C4l explicit session kick state required");
+    return player >= 0 && player < 64 && session["kicked"][player].boolean();
+}
+J c4lSessionVector(const J &in) {
+    if (in.has("victory_vector")) throw std::runtime_error("NOT RUN: loaded PreGame identity/victory provider unavailable in pinned CL6");
+    J session, out = J::object(); sessionReset(session, 0);
+    if (in.has("request")) {
+        session["present"] = in["session_present"]; session["members"] = J::array(); session["excluded"] = J::array();
+        for (int i=0; i<in["member_count"].num(); ++i) session["members"].add(i);
+        for (int i=0; i<in["excluded_count"].num(); ++i) session["excluded"].add(i);
+        sessionWait(session, in["request"].boolean()); out["WaitingForRemotePlayers"] = session["waiting"];
+    } else if (in.has("player")) {
+        require(in["session_initialized"].boolean(), "C4l declared session initialization required");
+        for (size_t i=0; i<in["kicked_indices"].a.size(); ++i) session["kicked"][(int)in["kicked_indices"][i].num()] = true;
+        out["IsPlayerKicked"] = m3IsPlayerKicked(session, (int)in["player"].num());
+    } else if (in["operation"].str() == "session reset") {
+        session["waiting"] = in["previous_waiting"];
+        for (size_t i=0; i<in["previous_kicked_indices"].a.size(); ++i) session["kicked"][(int)in["previous_kicked_indices"][i].num()] = true;
+        sessionReset(session, 0); out["WaitingForRemotePlayers"] = session["waiting"];
+        out["kicked_indices"] = J::array(); out["flag_count"] = (int)session["kicked"].a.size();
+        for (int i=0; i<64; ++i) if (m3IsPlayerKicked(session,i)) out["kicked_indices"].add(i);
+    } else throw std::runtime_error("NOT RUN: C4l session stimulus unavailable");
+    return out;
+}
 void m3InitializeSession(LuaHost &host) {
     require(host.coreHandle && host.coreFailure.empty(), "C5b session requires a healthy loaded core");
     J native = nativeRead(host, host.state,
