@@ -13,6 +13,7 @@ from sv_gate import disk_gate
 
 STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
                else 'D:/civ5-c4i-20261012/runs' if REPO.name == 'civ5-c4i'
+               else 'D:/civ5-c5b-20261012/runs' if REPO.name == 'civ5-c5b'
                else 'D:/' + REPO.name + '-20261011/runs')
 
 

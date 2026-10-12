@@ -1,0 +1,567 @@
+{
+  "schema": "C5b-M3-UI-1",
+  "status": "PARTIAL",
+  "branch": "codex/C5b",
+  "launch_head": "48ce06e329118a81682417c6c0c8a62407f0095b",
+  "started_utc": "2026-10-12T03:57:18Z",
+  "deadline_utc": "2026-10-12T10:57:18Z",
+  "checkpoints": [
+    {
+      "checkpoint": "c5b-baseline",
+      "executable": {
+        "bytes": 8878080,
+        "sha256": "11c3c4b3e02c3f175b03d715488836949b2e824df4fc9a9a4814dca11ad16fd5"
+      },
+      "m1": {
+        "step": "c4b-c5b-baseline",
+        "executable": {
+          "bytes": 8878080,
+          "sha256": "11c3c4b3e02c3f175b03d715488836949b2e824df4fc9a9a4814dca11ad16fd5"
+        },
+        "profile": {
+          "bytes": 570845,
+          "sha256": "d34c446cf1bcd4dd96bb7bf5be1e98bb4c43a97e1ec7f2869938f856e48579a9"
+        },
+        "self_test_exit": 0,
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "contexts": {
+          "attempted": 45,
+          "completed": 45,
+          "failed": 0,
+          "include_attempts": 96,
+          "diagnostic_free": 41,
+          "include_completed": 96,
+          "include_failed": 0,
+          "top_level_completed": 45,
+          "callback_attempts": 47,
+          "callback_completed": 47,
+          "contexts_with_callbacks": 42,
+          "contexts_with_failed_callbacks": 0
+        },
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5b\\client\\out\\c3g\\c4b-c5b-baseline\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 167357460015,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5b\\client\\out\\c3g\\c4b-c5b-baseline\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 167374649449,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5b\\client\\out\\c3g\\c4b-c5b-baseline\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 167389651475,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ],
+        "matches_c3f": true
+      },
+      "m2": {
+        "complete": 93,
+        "denominator": 125,
+        "inherited_complete_preserved": [
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          121,
+          122,
+          123,
+          124
+        ],
+        "addins_executed": 22,
+        "addins_root_completed": 19
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "ledger": {
+        "path": "D:\\civ5-c5b-20261012\\runs\\m2-c5b-baseline\\c4h-observed.json",
+        "bytes": 978296,
+        "sha256": "c1ed7cfa45f1234598047f21215da1df4079b5e6bc5e1ab009e9dcc569f9ee2c"
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 16942.5547397,
+          "sha256": "7b565da1633a2d6bb3a893d524fd7d1485123411cf2f275f337e669d6faeda25"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 16985.1604768,
+          "sha256": "7b565da1633a2d6bb3a893d524fd7d1485123411cf2f275f337e669d6faeda25"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 17029.2959844,
+          "sha256": "7b565da1633a2d6bb3a893d524fd7d1485123411cf2f275f337e669d6faeda25"
+        }
+      ],
+      "core": {
+        "attached": true,
+        "cl4_ui_installed_before_drain": true,
+        "cl6_providers_installed_before_contexts": true,
+        "close_success": true,
+        "core_namespaces": [
+          "AccomplishmentTypes",
+          "ActionSubTypes",
+          "ActivityTypes",
+          "AdvisorTypes",
+          "AggressivePostureTypes",
+          "BeliefTypes",
+          "ButtonPopupTypes",
+          "ChatTargetTypes",
+          "CityAIFocusTypes",
+          "CityUpdateTypes",
+          "CivApproachTypes",
+          "CivOpinionTypes",
+          "CombatPredictionTypes",
+          "CommandTypes",
+          "ContractTypes",
+          "ControlTypes",
+          "CoopWarStates",
+          "CorporationTypes",
+          "DiploUIStateTypes",
+          "DirectionTypes",
+          "DisputeLevelTypes",
+          "DomainTypes",
+          "EndTurnBlockingTypes",
+          "FaithPurchaseTypes",
+          "FeatureTypes",
+          "FlowDirectionTypes",
+          "FogOfWarModeTypes",
+          "Fractal",
+          "FromUIDiploEventTypes",
+          "Game",
+          "GameInfoActions",
+          "GameInfoTypes",
+          "GameMessageTypes",
+          "GameOptionTypes",
+          "GameStates",
+          "GameplayGameStateTypes",
+          "GenericWorldAnchorTypes",
+          "InfluenceLevelTrend",
+          "InfluenceLevelTypes",
+          "InstantYieldType",
+          "InterfaceDirtyBits",
+          "InterfaceModeTypes",
+          "LeaderheadAnimationTypes",
+          "LuaTypes",
+          "MajorCivApproachTypes",
+          "Map",
+          "MinorCivPersonalityTypes",
+          "MinorCivQuestTypes",
+          "MinorCivTraitTypes",
+          "MissionTypes",
+          "NotificationTypes",
+          "OrderTypes",
+          "PeaceTreatyTypes",
+          "Player",
+          "Players",
+          "PlotTypes",
+          "PolicyBranchTypes",
+          "PreGame",
+          "PublicOpinionTypes",
+          "ReligionTypes",
+          "ResolutionDecisionTypes",
+          "ResourceUsageTypes",
+          "RoutePlanTypes",
+          "StrengthTypes",
+          "TaskTypes",
+          "Team",
+          "Teams",
+          "TerraformingEventTypes",
+          "TerrainTypes",
+          "ThreatTypes",
+          "TradeConnectionTypes",
+          "TradeableItems",
+          "YieldTypes"
+        ],
+        "core_sha256": "399c2bb6bdf26107debff9e5003a6b0b567a69de68754d3562685a539684b3c3",
+        "data_after": {
+          "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+          "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+          "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+        },
+        "data_before": {
+          "database": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+          "localization": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+          "registry_identity": "681e8818e7473dd22ea81584f67f7472466041780c7bc96fdf017020c3b43577"
+        },
+        "gamecore_sha256": "8879d8937ab33439317ab88de1bec0084356166b3d359b3289fbdf2339832e9b",
+        "hud_date": "800 BC",
+        "hud_date_status": "EXECUTED on CL6; source contexts retain the real Game.GetTurnString",
+        "hud_values_basis": "independent read-only core values; not substituted into controls; TopPanel update completion recorded separately",
+        "library_load_error": 0,
+        "library_path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\core\\civ5core64.dll",
+        "load_seconds": 11.715173500000674,
+        "load_started": true,
+        "load_success": true,
+        "loaded_modules": [
+          {
+            "name": "civ5core64.dll",
+            "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\core\\civ5core64.dll",
+            "sha256": "399c2bb6bdf26107debff9e5003a6b0b567a69de68754d3562685a539684b3c3"
+          },
+          {
+            "name": "CvGameCore_Expansion2.dll",
+            "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\core\\CvGameCore_Expansion2.dll",
+            "sha256": "8879d8937ab33439317ab88de1bec0084356166b3d359b3289fbdf2339832e9b"
+          },
+          {
+            "name": "r1_lua.dll",
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5b\\client\\out\\r1_lua.dll",
+            "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+          },
+          {
+            "name": "r1_sqlite.dll",
+            "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\core\\r1_sqlite.dll",
+            "sha256": "8c0e4040704ef0b9d324094d22238c9bb2cf5cc816b0d7cc8d5bb1f695a14d65"
+          },
+          {
+            "name": "zlib1.dll",
+            "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\core\\zlib1.dll",
+            "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+          },
+          {
+            "name": "msvcr90.dll",
+            "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCR90.dll",
+            "sha256": "9660860d3513934eab21de84462edbaac8e846e4273d07cdd371ed6e471ee2b8"
+          },
+          {
+            "name": "msvcp90.dll",
+            "path": "C:\\WINDOWS\\WinSxS\\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_08e2c157a83ed5da\\MSVCP90.dll",
+            "sha256": "352e0fc7ffd8a1cd7f4ffc6863675a650a398f52239ab978d4f1d4e1f8d940bd"
+          }
+        ],
+        "lua_module": "C:\\Dev\\_Personal\\_Mods\\civ5-c5b\\client\\out\\r1_lua.dll",
+        "lua_sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b",
+        "memory_after_load": {
+          "private_bytes": 209563648,
+          "working_set_bytes": 219287552
+        },
+        "memory_before_load": {
+          "private_bytes": 27623424,
+          "working_set_bytes": 36143104
+        },
+        "memory_before_open": {
+          "private_bytes": 21360640,
+          "working_set_bytes": 28123136
+        },
+        "open_seconds": 0.197137200000725,
+        "pid": 1188,
+        "root_before_contexts": true,
+        "save_after": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+        "save_before": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+        "state": {
+          "active_player": 0,
+          "height": 118,
+          "hud_values": {
+            "culture": 481,
+            "culture_per_turn": 12,
+            "faith": 725,
+            "faith_per_turn": 16,
+            "gold": 62,
+            "gold_per_turn": 14,
+            "happiness": 96,
+            "science_per_turn": 16,
+            "turn": 128,
+            "year": -800
+          },
+          "turn": 128,
+          "width": 166
+        },
+        "thread": 17684,
+        "ui_state_basis": "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED",
+        "working_data": {
+          "database": {
+            "after": "94e99e593ee51e718f00f93ccc216c9ec6148a046003d7270ea2911bf8a430c9",
+            "before": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+            "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\run/modded.db"
+          },
+          "localization": {
+            "after": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+            "before": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b",
+            "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-baseline\\client\\out\\run/localization.db"
+          }
+        }
+      },
+      "m3_path": [
+        {
+          "id": 15,
+          "context": "InGame/WorldView/ActionInfoPanel",
+          "complete": false,
+          "failures": [
+            {
+              "api": "UI.WaitingForRemotePlayers",
+              "context": "InGame/WorldView/ActionInfoPanel",
+              "source": "@mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+              "line": 427,
+              "diagnostic": "UNKNOWN SESSION-REMOTE-WAIT producer"
+            },
+            {
+              "api": "Lua chunk",
+              "context": "InGame/WorldView/ActionInfoPanel",
+              "source": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+              "source_sha256": "f60c3de875f598ef1624e5171b70409ae162bcd1e0f84a687fee1776601657e1",
+              "line": null,
+              "diagnostic": "UNKNOWN SESSION-REMOTE-WAIT producer"
+            }
+          ],
+          "diagnostics": [
+            {
+              "api": "UI.WaitingForRemotePlayers",
+              "control": "ActionInfoPanel",
+              "reason": "UNKNOWN SESSION-REMOTE-WAIT producer",
+              "xml": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/ActionInfoPanel.xml",
+              "candidate_lines": [
+                2
+              ]
+            },
+            {
+              "api": "Lua.execute",
+              "control": "ActionInfoPanel",
+              "reason": "@mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua: UNKNOWN SESSION-REMOTE-WAIT producer",
+              "xml": "game/Assets/DLC/Expansion2/UI/InGame/WorldView/ActionInfoPanel.xml",
+              "candidate_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "complete": false,
+          "failures": [
+            {
+              "api": "Lua.callback",
+              "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+              "diagnostic": "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement"
+            },
+            {
+              "api": "GameEvents.SetPopulation.Add",
+              "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+              "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+              "line": 725,
+              "diagnostic": "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement"
+            }
+          ],
+          "diagnostics": [
+            {
+              "api": "GameEvents.SetPopulation.Add",
+              "control": "NotificationPanel",
+              "reason": "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement",
+              "xml": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml",
+              "candidate_lines": [
+                3
+              ]
+            },
+            {
+              "api": "Lua.callback",
+              "control": "NotificationPanel",
+              "reason": "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement",
+              "xml": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml",
+              "candidate_lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "context": "InGame/WorldView/UnitPanel",
+          "complete": false,
+          "failures": [
+            {
+              "api": "Lua.callback",
+              "context": "InGame/WorldView/UnitPanel",
+              "diagnostic": "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=83 owner=0"
+            },
+            {
+              "api": "UI.GetUnitPortraitIcon",
+              "context": "InGame/WorldView/UnitPanel",
+              "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+              "line": 656,
+              "diagnostic": "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=83 owner=0"
+            }
+          ],
+          "diagnostics": [
+            {
+              "api": "UI.GetUnitPortraitIcon",
+              "control": "UnitPanel",
+              "reason": "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=83 owner=0",
+              "xml": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+              "candidate_lines": [
+                2,
+                124
+              ]
+            },
+            {
+              "api": "Lua.callback",
+              "control": "UnitPanel",
+              "reason": "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=83 owner=0",
+              "xml": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+              "candidate_lines": [
+                2,
+                124
+              ]
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "context": "InGame/CityView",
+          "complete": true,
+          "failures": [],
+          "diagnostics": []
+        },
+        {
+          "id": 90,
+          "context": "InGame/ProductionPopup",
+          "complete": true,
+          "failures": [],
+          "diagnostics": []
+        },
+        {
+          "id": 103,
+          "context": "InGame/TopPanel",
+          "complete": false,
+          "failures": [
+            {
+              "api": "Lua.callback",
+              "context": "InGame/TopPanel",
+              "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0"
+            },
+            {
+              "api": "Locale.ToNumber",
+              "context": "InGame/TopPanel",
+              "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+              "line": 15,
+              "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0"
+            }
+          ],
+          "diagnostics": [
+            {
+              "api": "Locale.ToNumber",
+              "control": "TopPanel",
+              "reason": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0",
+              "xml": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+              "candidate_lines": [
+                2
+              ]
+            },
+            {
+              "api": "Lua.callback",
+              "control": "TopPanel",
+              "reason": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0",
+              "xml": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+              "candidate_lines": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "real_game_reference": "NOT RUN: elevated Steam; original game launch prohibited",
+  "role_boundary": "IMPLEMENTER 14a: no host/work/analysis or Firaxis EXE/DLL inspection; no Computer Use, original game or x86 engine; game DATA only via own loaders.",
+  "recorded_utc": "2026-10-12T04:12:41.648456+00:00"
+}
