@@ -1,0 +1,802 @@
+{
+  "schema": 1,
+  "role": "ANALYST; implementers receive client/spec only",
+  "source_ledger": "stand/evidence/c4i-m2.json",
+  "source_ledger_sha256": "a7b163504a6cbc0b6394e53c22e05ea48498eb34f5c680cd9ac1e8235ded5d7c",
+  "coverage_definition": "22 of 32 means the recorded cause has a bounded implementation contract or source-owned deferred disposition. It is not a projected/runtime completion count. Downstream prerequisites and secondary diagnostics are retained per row.",
+  "contract_covered": 22,
+  "contexts_total": 32,
+  "executed_by_C4l": 0,
+  "groups": [
+    {
+      "cause_group": "CL-C4G-NETWORK-COMMANDS",
+      "total": 1,
+      "contract_covered": 1
+    },
+    {
+      "cause_group": "C4i-RICH-TEXT",
+      "total": 5,
+      "contract_covered": 5
+    },
+    {
+      "cause_group": "CL-C4G-WORLD-C6",
+      "total": 6,
+      "contract_covered": 5
+    },
+    {
+      "cause_group": "SESSION-REMOTE-WAIT",
+      "total": 1,
+      "contract_covered": 1
+    },
+    {
+      "cause_group": "CL-C4G-GAMECORE-SURFACE",
+      "total": 2,
+      "contract_covered": 2
+    },
+    {
+      "cause_group": "CL-C4G-UI-SELECTION",
+      "total": 2,
+      "contract_covered": 2
+    },
+    {
+      "cause_group": "MEASURE-C4G-RECEIVER",
+      "total": 2,
+      "contract_covered": 2
+    },
+    {
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "total": 6,
+      "contract_covered": 0
+    },
+    {
+      "cause_group": "MEASURE-C4J-INCLUDE-SECOND-PASS",
+      "total": 2,
+      "contract_covered": 2
+    },
+    {
+      "cause_group": "C4i-DEFERRED-CONTEXTS",
+      "total": 2,
+      "contract_covered": 2
+    },
+    {
+      "cause_group": "CL6-LOCALIZATION-FLOAT",
+      "total": 1,
+      "contract_covered": 0
+    },
+    {
+      "cause_group": "CL-C4G-PREGAME",
+      "total": 1,
+      "contract_covered": 0
+    },
+    {
+      "cause_group": "CL6-02 / MEASURE-C4J-ART-MODE",
+      "total": 1,
+      "contract_covered": 0
+    }
+  ],
+  "contexts": [
+    {
+      "id": 0,
+      "context": "InGame",
+      "cause_group": "CL-C4G-NETWORK-COMMANDS",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "CL-C4G-NETWORK-COMMANDS: provider unavailable for Network.IsPlayerKicked (C4-PROTOCOLS-01)"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-NETWORK-COMMANDS: provider unavailable for Network.IsPlayerKicked (C4-PROTOCOLS-01)"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-SPSESSION-02",
+      "expected_after_implementation": "Initialize the explicit SP session and its reset kicked flags; IsPlayerKicked(0) returns false from that state.",
+      "still_required": "Supply session lifetime/reset state; later networking transitions remain separate.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 1,
+      "context": "InGame/CivilopediaScreen",
+      "cause_group": "C4i-RICH-TEXT",
+      "recorded_failure": {
+        "api": "Control.SetText",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 2310,
+        "diagnostic": "UNKNOWN rich-text token [TAB]"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN rich-text token [TAB]",
+        "@mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua: UNKNOWN rich-text token [TAB]"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RICHTEXT-01/02/08",
+      "expected_after_implementation": "SetText consumes complete TAB/STYLE/unknown label tokens without glyphs, preserves stored text, and no longer rejects this Civilopedia token.",
+      "still_required": "Bind the actual selected bitmap font; verify the unchanged source and native pixels later.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 2,
+      "context": "InGame/YieldIconManager",
+      "cause_group": "CL-C4G-WORLD-C6",
+      "recorded_failure": null,
+      "recorded_diagnostics": [
+        "CL-C4G-WORLD-C6: native coordinate delivery unavailable; radius outside mode 8 unspecified"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-WORLDHUD-01/02",
+      "expected_after_implementation": "Deliver mode/radius/grid vector to the selected YieldIconManager; allow non-AREA modes whose listeners ignore the unspecified radius.",
+      "still_required": "Grid-derived world anchors still need qualified world data; do not assert radius=0 outside mode 8.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 3,
+      "context": "InGame/PlotHelpManager",
+      "cause_group": "CL-C4G-WORLD-C6",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "UNKNOWN C6 mouse-over coordinate provider"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN C6 mouse-over coordinate provider"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-WORLDHUD-03; C6-PICK",
+      "expected_after_implementation": "Use the shared C6 picker in the enabled strategic branch; store narrowed grid coordinates before mouse-over-hex delivery, including rejected raw winners.",
+      "still_required": "Use actual renderer-local cursor/camera state; physical input quantization and 3D picking remain unmeasured.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 6,
+      "context": "InGame/UnitFlagManager",
+      "cause_group": "CL-C4G-WORLD-C6",
+      "recorded_failure": {
+        "api": "InStrategicView",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+        "line": 100,
+        "diagnostic": "CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable",
+        "@mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua: CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-WORLDHUD-04/05/06/07",
+      "expected_after_implementation": "InStrategicView reads the real C6 mode and source-owned flag visibility proceeds. Grid/Z-offset anchors compose with the C6 projection when world calibration is supplied.",
+      "still_required": "The next reached GridToWorld call still needs the world tuple provider; this row closes its recorded strategic-predicate failure only.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 7,
+      "context": "InGame/CityBannerManager",
+      "cause_group": "CL-C4G-WORLD-C6",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "UNKNOWN C6-MAP-WORLD provider; loaded map is not no-map"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN C6-MAP-WORLD provider; loaded map is not no-map"
+      ],
+      "contract_covered": false,
+      "contract_refs": "C4-WORLDHUD-04/05/09/11",
+      "expected_after_implementation": "Implement the supplied-basis world transform, height lookup and strategic anchor projection; keep the loaded native tuple unavailable until its basis/terrain state is qualified.",
+      "still_required": "UNKNOWN MEASURE-C4L-WORLD-BASIS, A6-C6C-BASE/CAMERA. A zero tuple is only the no-map branch.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 14,
+      "context": "InGame/WorldView/MiniMapPanel",
+      "cause_group": "CL-C4G-WORLD-C6",
+      "recorded_failure": {
+        "api": "InStrategicView",
+        "source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "line": 311,
+        "diagnostic": "CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable",
+        "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua: CL-C4G-WORLD-C6: loaded renderer is unwired; native absent-view branch is not applicable"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-WORLDHUD-06; C6 renderer",
+      "expected_after_implementation": "InStrategicView reads the loaded C6 renderer mode and no longer treats the loaded view as absent.",
+      "still_required": "The live minimap texture/cache and its existing provider qualification remain required if reached.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 15,
+      "context": "InGame/WorldView/ActionInfoPanel",
+      "cause_group": "SESSION-REMOTE-WAIT",
+      "recorded_failure": {
+        "api": "UI.WaitingForRemotePlayers",
+        "source": "@mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+        "line": 427,
+        "diagnostic": "UNKNOWN SESSION-REMOTE-WAIT producer"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN SESSION-REMOTE-WAIT producer",
+        "@mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua: UNKNOWN SESSION-REMOTE-WAIT producer"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-SPSESSION-01",
+      "expected_after_implementation": "An explicitly initialized SP session with one eligible participant returns false for WaitingForRemotePlayers, including a start-wait request.",
+      "still_required": "Preserve the separate T129 OneBounce/ScrollAnim and turn-state qualifications; no animation fix or new runtime result is claimed.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 16,
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "cause_group": "CL-C4G-GAMECORE-SURFACE",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-GAMEEVENTS-01 through 10",
+      "expected_after_implementation": "PlayerDoTurn.Add reaches a context-local wrapper on the shared dynamic bus; the actual core hook enters that same runtime synchronously.",
+      "still_required": "Implement CL-C4G-GAMECORE-SURFACE / ICvEngineScriptSystem1, not a queued replay or disconnected UI-only table.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 19,
+      "context": "InGame/WorldView/UnitPanel",
+      "cause_group": "CL-C4G-UI-SELECTION",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=83 owner=0"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=83 owner=0"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-UNITICONS-01 through 04",
+      "expected_after_implementation": "For owner 0, unit type 83 resolves portrait (3,UNIT_ATLAS_1) and flag (3,UNIT_FLAG_ATLAS) in the identified DATA, after the no-era owner-art lookup.",
+      "still_required": "Keep the real owner/session identity; broader era/invalid-owner art is outside this rule.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 20,
+      "context": "InGame/WorldView/MPList",
+      "cause_group": "MEASURE-C4G-RECEIVER",
+      "recorded_failure": {
+        "api": "Lua chunk",
+        "source": "mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+        "line": 371,
+        "diagnostic": ".../(1) Community Patch/Core Files/Overrides/MPList.lua:371: attempt to call method 'RegisterCallback' (a nil value)"
+      },
+      "recorded_diagnostics": [
+        "P1 control semantics absent; structural handle only",
+        "@mods/(1) Community Patch/Core Files/Overrides/MPList.lua: .../(1) Community Patch/Core Files/Overrides/MPList.lua:371: attempt to call method 'RegisterCallback' (a nil value)"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RECEIVERS-01/03",
+      "expected_after_implementation": "Base-XML BoxButton instance handles are ColorBoxButtonControl and inherit ButtonControlBase.RegisterCallback for selected CP MPList Lua.",
+      "still_required": "Keep the selected XML/Lua pairing and concrete receiver checks.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 28,
+      "context": "InGame/WorldView/InfoCorner/TechPanel",
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "recorded_failure": {
+        "api": "Locale.Lookup",
+        "source": "@mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+        "line": 807,
+        "diagnostic": "UNKNOWN localization mode textkey"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN localization mode textkey",
+        "@mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua: UNKNOWN localization mode textkey"
+      ],
+      "contract_covered": false,
+      "contract_refs": "CL-C4G-LOCALIZATION; MEASURE-C4G-LOCALE",
+      "expected_after_implementation": "After CL supplies qualified installed-language textkey behavior, TechPanel can pass its recorded Locale.Lookup boundary.",
+      "still_required": "UNKNOWN textkey grammar/provider and selected-language evidence; C4l does not supply a generic replacement.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 30,
+      "context": "InGame/WorldView/DiploCorner",
+      "cause_group": "CL-C4G-GAMECORE-SURFACE",
+      "recorded_failure": {
+        "api": "GameEvents.PlayerDoTurn.Add",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+        "line": 523,
+        "diagnostic": "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement",
+        "@mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua: CL-C4G-GAMECORE-SURFACE: actual dynamic GameEvents hook/aggregation bridge unavailable; no client-local replacement"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-GAMEEVENTS-01 through 10",
+      "expected_after_implementation": "DiploCorner registers PlayerDoTurn on the shared named bus and receives the synchronous real engine hook with the specified aggregation/error rules.",
+      "still_required": "Same retained CL-C4G-GAMECORE-SURFACE / ICvEngineScriptSystem1 dependency as context 16.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 35,
+      "context": "InGame/WorldView/Tutorial",
+      "cause_group": "MEASURE-C4J-INCLUDE-SECOND-PASS",
+      "recorded_failure": {
+        "api": "include",
+        "source": "@game/Assets/UI/InGame/Tutorial.lua",
+        "line": 21,
+        "diagnostic": "include execution failed game/Assets/Tutorial/lua/Tutorial_MainGame.lua"
+      },
+      "recorded_diagnostics": [
+        "MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only",
+        "@game/Assets/Tutorial/lua/Tutorial_MainGame.lua: MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only",
+        "include execution failed game/Assets/Tutorial/lua/Tutorial_MainGame.lua",
+        "@game/Assets/UI/InGame/Tutorial.lua: include execution failed game/Assets/Tutorial/lua/Tutorial_MainGame.lua"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-LIFECYCLE-01/03/04/06/07",
+      "expected_after_implementation": "Tutorial_MainGame all-match TutorialInclude[%w_]+.lua returns/executes Expansion2 then Expansion1. The verified Modding second pass adds no matching path.",
+      "still_required": "This qualifies source order for ordinary owner-nine-active, not successful chunk execution or separately mounted tutorial scenarios.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 37,
+      "context": "InGame/TechTree",
+      "cause_group": "CL-C4G-UI-SELECTION",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=0 owner=0"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=0 owner=0"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-UNITICONS-01 through 04",
+      "expected_after_implementation": "For owner 0, unit type 0 resolves portrait (0,UNIT_ATLAS_1) and flag (0,UNIT_FLAG_ATLAS); cultural art rows with SQL-null icon indices fall back to Units.",
+      "still_required": "Use the actual owner suffix; supplied Austria/Rome examples are not a claim about player 0 civilization.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 44,
+      "context": "InGame/GenericPopup",
+      "cause_group": "MEASURE-C4J-INCLUDE-SECOND-PASS",
+      "recorded_failure": {
+        "api": "include",
+        "source": "@game/Assets/UI/InGame/Popups/GenericPopup.lua",
+        "line": 124,
+        "diagnostic": "MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only"
+      },
+      "recorded_diagnostics": [
+        "MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only",
+        "@game/Assets/UI/InGame/Popups/GenericPopup.lua: MEASURE-C4J-INCLUDE-SECOND-PASS: additional application include index unavailable; ordinary prefix only"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-LIFECYCLE-01/03/04/06/07",
+      "expected_after_implementation": "GenericPopup has 21 complete matches in the existing C4j order. Process the full second pass, whose matched suffix is empty for this pattern.",
+      "still_required": "Reopen each matched path through the qualified VFS rule; retain repeated opened winners and all side effects. Execution remains NOT RUN.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 46,
+      "context": "InGame/DeclareWarPopup",
+      "cause_group": "C4i-RICH-TEXT",
+      "recorded_failure": null,
+      "recorded_diagnostics": [
+        "UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation",
+        "UNKNOWN inline icon/font data ICON_RES_ALUMINNUM"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RICHTEXT-01 through 08",
+      "expected_after_implementation": "Mixed bitmap runs use qualified wrap/truncation geometry. Missing ICON_RES_ALUMINNUM consumes no glyph; do not edit the selected XML typo.",
+      "still_required": "Bind native-selected font/texture/tint state and verify pixels later; the typo is not remapped to ALUMINUM.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 49,
+      "context": "InGame/NotificationLogPopup",
+      "cause_group": "MEASURE-C4G-RECEIVER",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "...mmunity Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua:55: attempt to index local 'meta' (a boolean value)"
+      },
+      "recorded_diagnostics": [
+        "...mmunity Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua:55: attempt to index local 'meta' (a boolean value)"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RECEIVERS-02/03",
+      "expected_after_implementation": "CPK control inspection receives an inspectable native-control metatable and its CTypeName, so it does not index a boolean lock.",
+      "still_required": "Do not relax C2 global/environment protections or apply this rule to event wrappers.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 67,
+      "context": "InGame/EconomicOverview/EconomicGeneralInfo",
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00"
+      ],
+      "contract_covered": false,
+      "contract_refs": "CL-C4G-LOCALIZATION; MEASURE-C4G-LOCALE",
+      "expected_after_implementation": "With a qualified ToNumber provider, EconomicGeneralInfo formats #,##0.00 in the installed language.",
+      "still_required": "UNKNOWN formatting grammar, rounding and locale symbols; CL contract/implementation evidence is still needed.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 71,
+      "context": "InGame/DiploOverview/RelationsPanel",
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "UNKNOWN localization mode textkey"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation",
+        "missing positional argument 2",
+        "UNKNOWN localization mode textkey",
+        "asset absent from eligible mounts: CivSymbolsColor32_DLC_04.dds"
+      ],
+      "contract_covered": false,
+      "contract_refs": "C4-RICHTEXT; CL-C4G-LOCALIZATION; C4i-DLC04-PAK-MOUNT",
+      "expected_after_implementation": "C4l removes the bounded mixed-inline uncertainty only. RelationsPanel still needs textkey/positional-argument handling and a qualified CivSymbolsColor32_DLC_04.dds mount.",
+      "still_required": "UNKNOWN missing positional argument 2; textkey; PAK registration/container selection. An installed DenmarkTextures payload alone is insufficient.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 73,
+      "context": "InGame/MilitaryOverview",
+      "cause_group": "C4i-RICH-TEXT",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "UNKNOWN rich-text token [LINK=CONCEPT_MOVEMENT]"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN rich-text token [LINK=CONCEPT_MOVEMENT]"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RICHTEXT-01/08",
+      "expected_after_implementation": "The ordinary text label consumes LINK=CONCEPT_MOVEMENT and ENDLINK without glyphs or creating link hit targets; GetText retains the literal markup.",
+      "still_required": "This is not a hyperlink-control contract; qualify selected label geometry/pixels separately.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 76,
+      "context": "InGame/EndGameMenu/EndGameReplay",
+      "cause_group": "C4i-DEFERRED-CONTEXTS",
+      "recorded_failure": null,
+      "recorded_diagnostics": [],
+      "contract_covered": true,
+      "contract_refs": "C4-LIFECYCLE-02/05",
+      "expected_after_implementation": "Ordinary hidden DeferLoad remains NOT RUN. A valid ReplayButton/OnReplay show request constructs and initializes EndGameReplay once per live generation.",
+      "still_required": "Reach the real replay prerequisites later; activated child execution and descendants are NOT RUN. Do not force eager construction to increase coverage.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 77,
+      "context": "InGame/EndGameMenu/EndGameDemographics",
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "recorded_failure": {
+        "api": "Locale.ToNumber",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 131,
+        "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###",
+        "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua: CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+      ],
+      "contract_covered": false,
+      "contract_refs": "CL-C4G-LOCALIZATION; MEASURE-C4G-LOCALE",
+      "expected_after_implementation": "With the qualified installed-language ToNumber provider, EndGameDemographics passes #,###,###,### at the selected Demographics.lua line.",
+      "still_required": "UNKNOWN same formatting dependency as context 78; do not parse or round with an invented generic grammar.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 78,
+      "context": "InGame/Demographics",
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "recorded_failure": {
+        "api": "Locale.ToNumber",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 131,
+        "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###",
+        "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua: CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+      ],
+      "contract_covered": false,
+      "contract_refs": "CL-C4G-LOCALIZATION; MEASURE-C4G-LOCALE",
+      "expected_after_implementation": "With the qualified installed-language ToNumber provider, Demographics passes #,###,###,###.",
+      "still_required": "UNKNOWN shared formatting provider; retain separate context execution coverage.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 85,
+      "context": "InGame/ReligionOverview",
+      "cause_group": "C4i-RICH-TEXT",
+      "recorded_failure": null,
+      "recorded_diagnostics": [
+        "UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RICHTEXT-01 through 08",
+      "expected_after_implementation": "ReligionOverview uses one bitmap pen across text, icon and color runs, with native word-equality and atomic truncation rules.",
+      "still_required": "Native-selected resources and pixels remain MEASURE-C4C-INLINE.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 95,
+      "context": "InGame/CultureOverview",
+      "cause_group": "CL6-LOCALIZATION-FLOAT",
+      "recorded_failure": {
+        "api": "Lua chunk",
+        "source": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua",
+        "line": 845,
+        "diagnostic": "... Vox Populi/Core Files/Overrides/CultureOverview.lua:845: CL6-LOCALIZATION-FLOAT: City.GetYieldRateTooltip(6) terminates this CL6 bundle at PushArgument(float); C4i c4i-vfs exit 78 retained"
+      },
+      "recorded_diagnostics": [
+        "@mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua: ... Vox Populi/Core Files/Overrides/CultureOverview.lua:845: CL6-LOCALIZATION-FLOAT: City.GetYieldRateTooltip(6) terminates this CL6 bund"
+      ],
+      "contract_covered": false,
+      "contract_refs": "CL6-LOCALIZATION-FLOAT",
+      "expected_after_implementation": "The exact City.GetYieldRateTooltip(6) call must reach a qualified float-localization provider and return a real tooltip without the pinned-CL6 terminating path.",
+      "still_required": "UNKNOWN/CL7 dependency; retain C4i containment until a new exact bundle/call is qualified. No host code changed here.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 102,
+      "context": "InGame/LeagueSplash",
+      "cause_group": "C4i-RICH-TEXT",
+      "recorded_failure": null,
+      "recorded_diagnostics": [
+        "UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-RICHTEXT-01 through 08",
+      "expected_after_implementation": "LeagueSplash no longer rejects bounded mixed text/icon wrapping/truncation; preserve glyph-specific advances and main-font line metrics.",
+      "still_required": "Native-selected resources, clipping/tint and pixels remain unverified.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 103,
+      "context": "InGame/TopPanel",
+      "cause_group": "CL-C4G-LOCALIZATION",
+      "recorded_failure": {
+        "api": "Lua.callback",
+        "source": null,
+        "line": null,
+        "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0"
+      ],
+      "contract_covered": false,
+      "contract_refs": "CL-C4G-LOCALIZATION; MEASURE-C4G-LOCALE",
+      "expected_after_implementation": "After qualified ToNumber #,##0 behavior is supplied, TopPanel can fill its failed numeric controls.",
+      "still_required": "UNKNOWN localization transform; the already qualified turn-date getter does not fill failed controls by itself.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 104,
+      "context": "InGame/GameMenu",
+      "cause_group": "CL-C4G-PREGAME",
+      "recorded_failure": {
+        "api": "PreGame.IsVictory",
+        "source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "line": 364,
+        "diagnostic": "CL-C4G-PREGAME: shared loaded PreGame interface unavailable: IsVictory"
+      },
+      "recorded_diagnostics": [
+        "UNKNOWN localization mode  upper",
+        "CL-C4G-PREGAME: shared loaded PreGame interface unavailable: IsVictory",
+        "@game/Assets/UI/InGame/Menus/GameMenu.lua: CL-C4G-PREGAME: shared loaded PreGame interface unavailable: IsVictory"
+      ],
+      "contract_covered": false,
+      "contract_refs": "C4-SPSESSION-03; CL-C4G-PREGAME; CL-C4G-LOCALIZATION",
+      "expected_after_implementation": "PreGame.IsVictory uses the shared loaded victory vector with the public nonnegative-index bounds. GameMenu also needs the whitespace-prefixed upper localization modifier.",
+      "still_required": "UNKNOWN loaded victory-vector provider/identity and remaining locale modifier; the context is not counted covered by the getter rule alone.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 110,
+      "context": "InGame/GameMenu/TouchControlsMenu",
+      "cause_group": "C4i-DEFERRED-CONTEXTS",
+      "recorded_failure": null,
+      "recorded_diagnostics": [],
+      "contract_covered": true,
+      "contract_refs": "C4-LIFECYCLE-02/05",
+      "expected_after_implementation": "Ordinary hidden DeferLoad remains NOT RUN. In an eligible touch session, the source-owned Touch Help action shows and initializes TouchControlsMenu once.",
+      "still_required": "Desktop non-touch does not expose the action. Activated execution/descendants remain NOT RUN; do not synthesize a touch session silently.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 118,
+      "context": "InGame/DebugMenu/DebugMode_Panel",
+      "cause_group": "CL6-02 / MEASURE-C4J-ART-MODE",
+      "recorded_failure": {
+        "api": "ArtInfo.unavailable",
+        "source": "@game/Assets/UI/InGame/DebugMode.lua",
+        "line": 197,
+        "diagnostic": "CL-C4G-ART-DATA: ordered native art registry unavailable"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-ART-DATA: ordered native art registry unavailable",
+        "@game/Assets/UI/InGame/DebugMode.lua: CL-C4G-ART-DATA: ordered native art registry unavailable"
+      ],
+      "contract_covered": false,
+      "contract_refs": "C4-ARTLABELS; C4-ARTREG; CL6-02; MEASURE-C4J-ART-MODE",
+      "expected_after_implementation": "Apply corrected Under Construction output while retaining the loaded ordered ArtInfo provider requirement.",
+      "still_required": "UNKNOWN actual scale/count mode and refresh timing. C4j normal 1/1 DATA is an explicit test profile, not the owner native setting.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    },
+    {
+      "id": 120,
+      "context": "InGame/DebugMenu/Terrain_Panel",
+      "cause_group": "CL-C4G-WORLD-C6",
+      "recorded_failure": {
+        "api": "Water_SetFlowParameters",
+        "source": "@game/Assets/UI/InGame/TerrainPanel.lua",
+        "line": 30,
+        "diagnostic": "CL-C4G-WORLD-C6: water resource presence unavailable"
+      },
+      "recorded_diagnostics": [
+        "CL-C4G-WORLD-C6: water resource presence unavailable",
+        "@game/Assets/UI/InGame/TerrainPanel.lua: CL-C4G-WORLD-C6: water resource presence unavailable"
+      ],
+      "contract_covered": true,
+      "contract_refs": "C4-WORLDHUD-06",
+      "expected_after_implementation": "Water_SetFlowParameters stores the three converted parameters and safely takes the established no-resource branch when C6 explicitly has no water resource.",
+      "still_required": "Bind actual resource presence/absence; unknown presence cannot be represented as absent, and the loaded view cannot use the no-view fallback.",
+      "execution_in_C4l": "NOT RUN",
+      "provenance": [
+        "DATA stand/evidence/c4i-m2.json final frontier",
+        "Normative rule provenance in the referenced C4l families; unresolved CL/measurement entries remain UNKNOWN"
+      ]
+    }
+  ]
+}

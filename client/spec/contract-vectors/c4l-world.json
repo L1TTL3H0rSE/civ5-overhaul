@@ -1,0 +1,2156 @@
+{
+  "schema": 1,
+  "family": "C4-WORLDHUD",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-WORLDHUD.yield-city-owned",
+      "rules": [
+        "C4-WORLDHUD-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-YIELD-DELIVERY; C4-SIGNALS-08",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_arguments": [
+          5,
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "delivered_mode": 5,
+        "delivered_radius": {
+          "qualification": "unspecified integer; not observed"
+        },
+        "delivered_vector": {
+          "x": 65,
+          "y": 33,
+          "z": -98
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.yield-city-worked",
+      "rules": [
+        "C4-WORLDHUD-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-YIELD-DELIVERY; C4-SIGNALS-08",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_arguments": [
+          6,
+          -1,
+          4
+        ]
+      },
+      "expected": {
+        "delivered_mode": 6,
+        "delivered_radius": {
+          "qualification": "unspecified integer; not observed"
+        },
+        "delivered_vector": {
+          "x": -1,
+          "y": 4,
+          "z": -3
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.yield-city-purchasable",
+      "rules": [
+        "C4-WORLDHUD-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-YIELD-DELIVERY; C4-SIGNALS-08",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_arguments": [
+          7,
+          32768,
+          -32769
+        ]
+      },
+      "expected": {
+        "delivered_mode": 7,
+        "delivered_radius": {
+          "qualification": "unspecified integer; not observed"
+        },
+        "delivered_vector": {
+          "x": -32768,
+          "y": 32767,
+          "z": 1
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.yield-area",
+      "rules": [
+        "C4-WORLDHUD-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-YIELD-DELIVERY; C4-SIGNALS-08",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_arguments": [
+          8,
+          3,
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "delivered_mode": 8,
+        "delivered_radius": 3,
+        "delivered_vector": {
+          "x": 65,
+          "y": 33,
+          "z": -98
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.yield-other",
+      "rules": [
+        "C4-WORLDHUD-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-YIELD-DELIVERY; C4-SIGNALS-08",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_arguments": [
+          4,
+          999,
+          888
+        ]
+      },
+      "expected": {
+        "delivered_mode": 4,
+        "delivered_radius": {
+          "qualification": "unspecified integer; not observed"
+        },
+        "delivered_vector": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.yield-consumer-city-ignores-radius",
+      "rules": [
+        "C4-WORLDHUD-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mode": "CITY_OWNED",
+        "radius": {
+          "qualification": "unspecified"
+        },
+        "vector": {
+          "x": 65,
+          "y": 33,
+          "z": -98
+        }
+      },
+      "expected": {
+        "grid_lookup": [
+          65,
+          33
+        ],
+        "reads_radius": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.yield-consumer-empire-ignores-pair",
+      "rules": [
+        "C4-WORLDHUD-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mode": "EMPIRE",
+        "radius": {
+          "qualification": "unspecified"
+        },
+        "vector": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "reads_radius": false,
+        "reads_coordinates": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.yield-consumer-area-clear",
+      "rules": [
+        "C4-WORLDHUD-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mode": "AREA",
+        "radius": 0,
+        "vector": {
+          "x": 65,
+          "y": 33,
+          "z": -98
+        }
+      },
+      "expected": {
+        "clear_requested": true,
+        "reads_radius": true
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.yield-consumer-resource-mode-ignored",
+      "rules": [
+        "C4-WORLDHUD-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mode": "USER_ALL_RESOURCE_ON",
+        "radius": {
+          "qualification": "unspecified"
+        },
+        "vector": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "request_ignored_by_selected_listener": true
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.yield-consumer-user-all-on",
+      "rules": [
+        "C4-WORLDHUD-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mode": "USER_ALL_ON",
+        "radius": {
+          "qualification": "unspecified"
+        },
+        "vector": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "is_global_on": true,
+        "source_call": "RequestViewPlots",
+        "reads_radius": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.yield-consumer-user-all-off",
+      "rules": [
+        "C4-WORLDHUD-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mode": "USER_ALL_OFF",
+        "radius": {
+          "qualification": "unspecified"
+        },
+        "vector": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "is_global_on": false,
+        "source_call": "RenderCurrent",
+        "reads_radius": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.hover-changed",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_grid": [
+          0,
+          0
+        ],
+        "raw_pick": [
+          65,
+          33
+        ],
+        "pick_accepted": true,
+        "enabled_strategic_branch": true
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          33
+        ],
+        "event_count": 1,
+        "order": [
+          "store",
+          "post SerialEventMouseOverHex"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.hover-unchanged",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_grid": [
+          65,
+          33
+        ],
+        "raw_pick": [
+          65,
+          33
+        ],
+        "pick_accepted": true,
+        "enabled_strategic_branch": true
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          33
+        ],
+        "event_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.hover-outside-y",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_grid": [
+          65,
+          33
+        ],
+        "raw_pick": [
+          65,
+          118
+        ],
+        "pick_accepted": false,
+        "enabled_strategic_branch": true
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          118
+        ],
+        "event_count": 1,
+        "Map.GetPlot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.hover-disabled",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_grid": [
+          65,
+          33
+        ],
+        "raw_pick": [
+          66,
+          33
+        ],
+        "pick_accepted": true,
+        "enabled_strategic_branch": false
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          33
+        ],
+        "event_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.hover-worldmouseover-only",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_grid": [
+          65,
+          33
+        ],
+        "event": "WorldMouseOver",
+        "value": true
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          33
+        ],
+        "delivered_values": [
+          true
+        ],
+        "pick_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.cursor-center",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "normalized_cursor": [
+          0,
+          0
+        ],
+        "enabled_strategic_branch": true
+      },
+      "expected": {
+        "renderer_local_cursor": [
+          960,
+          540
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.cursor-top-left",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "normalized_cursor": [
+          -1,
+          1
+        ],
+        "enabled_strategic_branch": true
+      },
+      "expected": {
+        "renderer_local_cursor": [
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.cursor-bottom-right",
+      "rules": [
+        "C4-WORLDHUD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "normalized_cursor": [
+          1,
+          -1
+        ],
+        "enabled_strategic_branch": true
+      },
+      "expected": {
+        "renderer_local_cursor": [
+          1920,
+          1080
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.grid-cube-0-0",
+      "rules": [
+        "C4-WORLDHUD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-GRID; UI-C4L-WORLD-HEX; UI-C4L-WORLD-BASIS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          0,
+          0
+        ],
+        "orientation": "identity supplied for this synthetic case"
+      },
+      "expected": {
+        "unoriented_cube": [
+          0,
+          0,
+          0
+        ],
+        "inverse_grid": [
+          0,
+          0
+        ],
+        "world_provider_called": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.grid-cube-65-33",
+      "rules": [
+        "C4-WORLDHUD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-GRID; UI-C4L-WORLD-HEX; UI-C4L-WORLD-BASIS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          65,
+          33
+        ],
+        "orientation": "identity supplied for this synthetic case"
+      },
+      "expected": {
+        "unoriented_cube": [
+          49,
+          33,
+          -82
+        ],
+        "inverse_grid": [
+          65,
+          33
+        ],
+        "world_provider_called": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.grid-cube-3--1",
+      "rules": [
+        "C4-WORLDHUD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-GRID; UI-C4L-WORLD-HEX; UI-C4L-WORLD-BASIS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          3,
+          -1
+        ],
+        "orientation": "identity supplied for this synthetic case"
+      },
+      "expected": {
+        "unoriented_cube": [
+          4,
+          -1,
+          -3
+        ],
+        "inverse_grid": [
+          3,
+          -1
+        ],
+        "world_provider_called": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.no-map-zero-tuple",
+      "rules": [
+        "C4-WORLDHUD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-GRID; UI-C4L-WORLD-HEX; UI-C4L-WORLD-BASIS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "api": "GridToWorld",
+        "arguments": [
+          65,
+          33
+        ],
+        "map_present": false
+      },
+      "expected": {
+        "returns": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-center",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          110,
+          -130,
+          500
+        ],
+        "calibration": {
+          "scale": [
+            2,
+            -3
+          ],
+          "offset": [
+            10,
+            20
+          ]
+        },
+        "pan": [
+          50,
+          50
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "screen_unrounded": [
+          960.0,
+          540.0
+        ],
+        "screen_position": [
+          960,
+          540
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-zoom",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          130,
+          -160,
+          0
+        ],
+        "calibration": {
+          "scale": [
+            2,
+            -3
+          ],
+          "offset": [
+            10,
+            20
+          ]
+        },
+        "pan": [
+          50,
+          50
+        ],
+        "zoom": 2,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "screen_unrounded": [
+          980.0,
+          560.0
+        ],
+        "screen_position": [
+          980,
+          560
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-z-ignored",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          110,
+          -130,
+          -500
+        ],
+        "calibration": {
+          "scale": [
+            2,
+            -3
+          ],
+          "offset": [
+            10,
+            20
+          ]
+        },
+        "pan": [
+          50,
+          50
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "screen_unrounded": [
+          960.0,
+          540.0
+        ],
+        "screen_position": [
+          960,
+          540
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-half-round",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "world": [
+          11,
+          -55.75,
+          0
+        ],
+        "calibration": {
+          "scale": [
+            2,
+            -3
+          ],
+          "offset": [
+            10,
+            20
+          ]
+        },
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "screen_unrounded": [
+          50.5,
+          75.25
+        ],
+        "screen_position": [
+          51,
+          75
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-inclusive-edge",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          50,
+          99
+        ],
+        "calibration": {
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "pan": [
+          50,
+          50
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "screen_position": [
+          0,
+          50
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-negative-half-cull",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "world": [
+          -50.5,
+          -50.5,
+          0
+        ],
+        "calibration": {
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "screen_position": [
+          -1,
+          -1
+        ],
+        "culled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-last-visible-copy",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          0,
+          3
+        ],
+        "calibration": {
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            -20,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "visited_screen_positions": [
+          [
+            30,
+            50
+          ],
+          [
+            70,
+            50
+          ]
+        ],
+        "screen_position": [
+          70,
+          50
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.anchor-render-in-world",
+      "rules": [
+        "C4-WORLDHUD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          100,
+          100
+        ],
+        "scale": 1,
+        "world": [
+          0.25,
+          0.75,
+          999
+        ],
+        "calibration": {
+          "scale": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "pan": [
+          0,
+          0
+        ],
+        "zoom": 1,
+        "wrap_art_translations": [
+          [
+            0,
+            0
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": true
+      },
+      "expected": {
+        "render_position": [
+          50.25,
+          50.75,
+          0
+        ],
+        "culled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.strategic-sv",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "InStrategicView",
+        "arguments": [],
+        "view_present": true,
+        "renderer_mode": 2
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.strategic-3d",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "InStrategicView",
+        "arguments": [],
+        "view_present": true,
+        "renderer_mode": 1
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.strategic-no-view",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "InStrategicView",
+        "arguments": [],
+        "view_present": false,
+        "renderer_mode": null
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.strategic-arity",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "InStrategicView",
+        "arguments": [
+          true
+        ],
+        "view_present": true,
+        "renderer_mode": 2
+      },
+      "expected": {
+        "returns": [],
+        "diagnostic": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.water-0",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Water_SetFlowParameters",
+        "arguments": [
+          0,
+          0,
+          0
+        ],
+        "water_resource": "known absent"
+      },
+      "expected": {
+        "stored_parameters": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "returns": [],
+        "GPU_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.water-10",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Water_SetFlowParameters",
+        "arguments": [
+          10,
+          -20,
+          3
+        ],
+        "water_resource": "known absent"
+      },
+      "expected": {
+        "stored_parameters": [
+          0.09999999403953552,
+          -0.19999998807907104,
+          3.0
+        ],
+        "returns": [],
+        "GPU_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.water-100",
+      "rules": [
+        "C4-WORLDHUD-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Water_SetFlowParameters",
+        "arguments": [
+          100,
+          250,
+          1
+        ],
+        "water_resource": "known absent"
+      },
+      "expected": {
+        "stored_parameters": [
+          1.0,
+          2.5,
+          1.0
+        ],
+        "returns": [],
+        "GPU_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.source-policy-3d",
+      "rules": [
+        "C4-WORLDHUD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected EUI UnitFlagManager.lua and CityBannerManager.lua; C6-UNITS-08; C6-CITIES-05",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "strategic": false,
+        "showCityBanners": false
+      },
+      "expected": {
+        "ordinary_unit_containers_hidden": false,
+        "city_banners_shown": true,
+        "strategic_strike_shown": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.source-policy-sv-banners",
+      "rules": [
+        "C4-WORLDHUD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected EUI UnitFlagManager.lua and CityBannerManager.lua; C6-UNITS-08; C6-CITIES-05",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "strategic": true,
+        "showCityBanners": true
+      },
+      "expected": {
+        "ordinary_unit_containers_hidden": true,
+        "garrison_hidden": false,
+        "city_banners_shown": true,
+        "strategic_strike_shown": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.source-policy-sv-no-banners",
+      "rules": [
+        "C4-WORLDHUD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected EUI UnitFlagManager.lua and CityBannerManager.lua; C6-UNITS-08; C6-CITIES-05",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "strategic": true,
+        "showCityBanners": false
+      },
+      "expected": {
+        "ordinary_unit_containers_hidden": true,
+        "garrison_hidden": true,
+        "city_banners_shown": false,
+        "strategic_strike_shown": true
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.declared-camera-center",
+      "rules": [
+        "C4-WORLDHUD-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6-CAMERA-01; C6-HEX-02; c6c-source-profile.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "qualification": "C6 declared diagnostic camera"
+      },
+      "expected": {
+        "artwork_center": [
+          14669,
+          16448
+        ],
+        "screen_center": [
+          1917,
+          1060
+        ],
+        "native_camera_observation": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.declared-camera-right",
+      "rules": [
+        "C4-WORLDHUD-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6-CAMERA-01; C6-HEX-02; c6c-source-profile.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "grid": [
+          66,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "qualification": "C6 declared diagnostic camera"
+      },
+      "expected": {
+        "artwork_center": [
+          14891,
+          16448
+        ],
+        "screen_center": [
+          2139,
+          1060
+        ],
+        "native_camera_observation": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.declared-camera-even-row",
+      "rules": [
+        "C4-WORLDHUD-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6-CAMERA-01; C6-HEX-02; c6c-source-profile.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 1,
+        "grid": [
+          65,
+          34
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "qualification": "C6 declared diagnostic camera"
+      },
+      "expected": {
+        "artwork_center": [
+          14558,
+          16256
+        ],
+        "screen_center": [
+          1806,
+          868
+        ],
+        "native_camera_observation": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.declared-camera-center-scale2",
+      "rules": [
+        "C4-WORLDHUD-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C6-CAMERA-01; C6-HEX-02; c6c-source-profile.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "grid": [
+          65,
+          33
+        ],
+        "map_size": [
+          166,
+          118
+        ],
+        "pan": [
+          14669,
+          16448
+        ],
+        "zoom": 1,
+        "qualification": "C6 declared diagnostic camera"
+      },
+      "expected": {
+        "artwork_center": [
+          14669,
+          16448
+        ],
+        "screen_center": [
+          1917,
+          1060
+        ],
+        "native_camera_observation": false
+      }
+    },
+    {
+      "id": "C4-WORLDHUD.height-inside",
+      "rules": [
+        "C4-WORLDHUD-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-HEX; UI-C4L-WORLD-HEIGHT; DATA native binary32 factor and c4l-data-reproduction.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "transformed_xy": [
+          2,
+          3
+        ],
+        "xy_scale": [
+          2,
+          4
+        ],
+        "xy_offset": [
+          1,
+          1
+        ],
+        "z_scale": 2,
+        "terrain_mode": 0,
+        "terrain_extent": [
+          8,
+          8
+        ],
+        "wrap_stride": 8,
+        "sample_at_qualified_index": 255
+      },
+      "expected": {
+        "world": [
+          3,
+          11,
+          2,
+          1
+        ],
+        "height_index": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.height-low-word",
+      "rules": [
+        "C4-WORLDHUD-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-HEX; UI-C4L-WORLD-HEIGHT; DATA native binary32 factor and c4l-data-reproduction.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "transformed_xy": [
+          2,
+          3
+        ],
+        "xy_scale": [
+          2,
+          4
+        ],
+        "xy_offset": [
+          1,
+          1
+        ],
+        "z_scale": 2,
+        "terrain_mode": 0,
+        "terrain_extent": [
+          8,
+          8
+        ],
+        "wrap_stride": 8,
+        "sample_at_qualified_index": 65791
+      },
+      "expected": {
+        "world": [
+          3,
+          11,
+          2,
+          1
+        ],
+        "height_index": [
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.height-outside-y",
+      "rules": [
+        "C4-WORLDHUD-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-HEX; UI-C4L-WORLD-HEIGHT; DATA native binary32 factor and c4l-data-reproduction.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "transformed_xy": [
+          2,
+          9
+        ],
+        "xy_scale": [
+          2,
+          4
+        ],
+        "xy_offset": [
+          1,
+          1
+        ],
+        "z_scale": 2,
+        "terrain_mode": 0,
+        "terrain_extent": [
+          8,
+          8
+        ],
+        "wrap_stride": 8,
+        "sample_at_qualified_index": 255
+      },
+      "expected": {
+        "world": [
+          3,
+          35,
+          0,
+          1
+        ],
+        "height_index": [
+          2,
+          9
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.height-wrapped-x",
+      "rules": [
+        "C4-WORLDHUD-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-HEX; UI-C4L-WORLD-HEIGHT; DATA native binary32 factor and c4l-data-reproduction.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "transformed_xy": [
+          -1,
+          3
+        ],
+        "xy_scale": [
+          2,
+          4
+        ],
+        "xy_offset": [
+          1,
+          1
+        ],
+        "z_scale": 2,
+        "terrain_mode": 1,
+        "terrain_extent": [
+          8,
+          8
+        ],
+        "wrap_stride": 8,
+        "sample_at_qualified_index": 255
+      },
+      "expected": {
+        "world": [
+          -3,
+          11,
+          2,
+          1
+        ],
+        "height_index": [
+          7,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-WORLDHUD.height-negative-no-wrap",
+      "rules": [
+        "C4-WORLDHUD-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WORLD-HEX; UI-C4L-WORLD-HEIGHT; DATA native binary32 factor and c4l-data-reproduction.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "transformed_xy": [
+          -1,
+          3
+        ],
+        "xy_scale": [
+          2,
+          4
+        ],
+        "xy_offset": [
+          1,
+          1
+        ],
+        "z_scale": 2,
+        "terrain_mode": 0,
+        "terrain_extent": [
+          8,
+          8
+        ],
+        "wrap_stride": 8,
+        "sample_at_qualified_index": 255
+      },
+      "expected": {
+        "world": [
+          -3,
+          11,
+          0,
+          1
+        ],
+        "height_index": [
+          -1,
+          3
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -99,3 +99,14 @@ All 147 installed FPK entry tables were inspected: none contains a Lua script, a
 Apply C4-RENDERAPI-13–16: one shared `ArtInfo` table is assigned into context environments, with the native listener/refresh behavior. Units/UniqueUnits/UnitMembers refresh together; Wonders and landmark projections have their own refresh paths. Replace the appropriate child tables while preserving the shared outer-table identity and ordinary assignment behavior needed by InitLuaFramework. Do not synthesize a framework-ready flag or use GameInfo tables as placeholder ArtInfo registries.
 
 The computed data is safe to consume only with its declared database/package/profile identity. A changed database, source query plan, package set or scale mode requires recomputation or an explicit unsupported result. It is not permission to silently reuse these owner rows for a different game. Malformed XML, null Scale constructors, non-ASCII/overlong identifier recovery, hot append/reload timing and the uncaptured final mode have named proposals in the C4j unresolved ledger.
+
+## C4l addendum — corrected landmark display label
+
+The input state `UnderConstruction` maps to key 2; the Lua exporter emits
+`StateName="Under Construction"`. The old unspaced output in the C4j artifact
+is superseded by [c4l-art-labels.json](c4l-art-labels.json), an explicit delta
+and corrected Improvements payload. It changes 141 labels, keeps 56 rows,
+and preserves the other five registry hashes. The original artifact remains
+historical evidence. Read [C4-ARTLABELS](contracts/c4l-artlabels.md) and the
+[supersession map](c4l-supersessions.json) for the two replacement vectors.
+Mode/scale selection and hot-refresh qualification are still open.

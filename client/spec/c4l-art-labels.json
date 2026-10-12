@@ -1,0 +1,3446 @@
+{
+  "schema": "C4l-art-labels-1",
+  "heading": "C4l addendum",
+  "provenance": [
+    "BINARY UI-C4L-ART-LABEL",
+    "DATA owner-art-profile-1"
+  ],
+  "base_artifact": "art-registries.json",
+  "base_sha256": "60d8b59b775dc12d0d6dd48f7447e3e51c416b203be8b338244af791fe13c9fc",
+  "correction": {
+    "field": "StateName",
+    "old": "UnderConstruction",
+    "new": "Under Construction",
+    "data_input_unchanged": "UnderConstruction"
+  },
+  "changed_paths": [
+    "/registries/Improvements/27/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/30/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/32/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/33/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/34/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/37/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/38/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/149/Eras/0/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/149/Eras/1/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/149/Eras/3/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/120/Eras/0/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/120/Eras/1/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/120/Eras/3/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/131/Eras/0/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/131/Eras/1/States/2/StateName",
+    "/registries/Improvements/39/ResourceTypes/131/Eras/3/States/2/StateName",
+    "/registries/Improvements/40/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/40/ResourceTypes/-1/Eras/1/States/2/StateName",
+    "/registries/Improvements/42/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/42/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/44/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/46/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/47/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/48/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/49/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/50/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/50/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/82/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/82/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/83/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/83/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/90/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/90/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/91/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/91/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/92/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/92/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/93/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/93/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/107/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/107/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/108/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/108/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/112/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/112/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/113/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/113/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/114/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/114/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/115/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/115/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/-1/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/-1/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/135/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/135/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/132/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/132/Eras/3/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/96/Eras/1/States/2/StateName",
+    "/registries/Improvements/52/ResourceTypes/96/Eras/3/States/2/StateName",
+    "/registries/Improvements/53/ResourceTypes/-1/Eras/0/States/2/StateName",
+    "/registries/Improvements/53/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/54/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/59/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/62/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/63/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/86/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/86/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/98/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/98/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/102/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/102/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/111/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/111/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/134/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/134/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/136/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/136/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/138/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/138/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/150/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/150/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/88/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/88/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/94/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/94/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/122/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/122/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/89/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/89/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/129/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/129/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/95/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/95/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/141/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/141/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/142/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/142/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/127/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/127/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/130/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/130/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/139/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/139/Eras/3/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/103/Eras/1/States/2/StateName",
+    "/registries/Improvements/65/ResourceTypes/103/Eras/3/States/2/StateName",
+    "/registries/Improvements/66/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/66/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/67/ResourceTypes/-1/Eras/0/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/144/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/144/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/145/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/145/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/146/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/146/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/147/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/147/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/121/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/121/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/137/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/137/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/84/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/84/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/117/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/117/Eras/3/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/119/Eras/1/States/2/StateName",
+    "/registries/Improvements/68/ResourceTypes/119/Eras/3/States/2/StateName",
+    "/registries/Improvements/69/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/70/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/71/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/73/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/75/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/75/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/76/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/76/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/77/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/77/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/78/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/78/ResourceTypes/-2/Eras/3/States/2/StateName",
+    "/registries/Improvements/79/ResourceTypes/-2/Eras/0/States/2/StateName",
+    "/registries/Improvements/80/ResourceTypes/-2/Eras/1/States/2/StateName",
+    "/registries/Improvements/80/ResourceTypes/-2/Eras/3/States/2/StateName"
+  ],
+  "changed_value_count": 141,
+  "registry_metadata": {
+    "Units": {
+      "count": 207,
+      "sha256_canonical_rows": "fd381c7e020e07f7619581814be3a26f2a575422db05766a8ad224a580727450",
+      "old_sha256_canonical_rows": "fd381c7e020e07f7619581814be3a26f2a575422db05766a8ad224a580727450"
+    },
+    "UniqueUnits": {
+      "count": 67,
+      "sha256_canonical_rows": "0ce88338f807938fbef58e917306843baf266bb77e421c5ad33e424715d461d5",
+      "old_sha256_canonical_rows": "0ce88338f807938fbef58e917306843baf266bb77e421c5ad33e424715d461d5"
+    },
+    "UnitMembers": {
+      "count": 367,
+      "sha256_canonical_rows": "898d0142a14435b659be2bcca5fa409c82581b545db7671b573906c629ceb17e",
+      "old_sha256_canonical_rows": "898d0142a14435b659be2bcca5fa409c82581b545db7671b573906c629ceb17e"
+    },
+    "Resources": {
+      "count": 92,
+      "sha256_canonical_rows": "7f463d34e44323bcd07e6be83797107a7130f35d62e71b39772eab45b02b261c",
+      "old_sha256_canonical_rows": "7f463d34e44323bcd07e6be83797107a7130f35d62e71b39772eab45b02b261c"
+    },
+    "Improvements": {
+      "count": 56,
+      "sha256_canonical_rows": "1913db1df04007f090ebe018b097dc173905f797993bf336150e4ac5abd7338d",
+      "old_sha256_canonical_rows": "d8c4b735436d2a59b21b8032b5ad635e0b2107c638776d118cd0a1c6ca8fa476"
+    },
+    "Wonders": {
+      "count": 76,
+      "sha256_canonical_rows": "de578383ff70134cc30c9b7c383708b6a80b060d779f9eb909164504e61e2c60",
+      "old_sha256_canonical_rows": "de578383ff70134cc30c9b7c383708b6a80b060d779f9eb909164504e61e2c60"
+    }
+  },
+  "corrected_improvements": {
+    "26": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_ACADEMY",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "27": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_APLEKTON",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "28": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_ARCHAEOLOGICAL_DIG",
+      "ResourceTypes": {
+        "85": {
+          "ResourceType": "ART_DEF_RESOURCE_ARTIFACTS",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "109": {
+          "ResourceType": "ART_DEF_RESOURCE_HIDDEN_ARTIFACTS",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "29": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_BARBARIAN_CAMP",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "30": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_BRAZILWOOD_CAMP",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "31": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_CAMP",
+      "ResourceTypes": {
+        "101": {
+          "ResourceType": "ART_DEF_RESOURCE_DEER",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "105": {
+          "ResourceType": "ART_DEF_RESOURCE_FURS",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "106": {
+          "ResourceType": "ART_DEF_RESOURCE_FURS_HILL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "116": {
+          "ResourceType": "ART_DEF_RESOURCE_IVORY",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "143": {
+          "ResourceType": "ART_DEF_RESOURCE_TRUFFLES",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "87": {
+          "ResourceType": "ART_DEF_RESOURCE_BISON",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "32": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_CHARBAGH",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "33": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_CHATEAU",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "34": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_CHATEAU_NEW",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "35": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_CITADEL",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "36": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_CUSTOMS_HOUSE",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "37": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_EKI",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "38": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_EMBASSY",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "39": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_FARM",
+      "ResourceTypes": {
+        "-1": {
+          "ResourceType": "ART_DEF_RESOURCE_NONE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "149": {
+          "ResourceType": "ART_DEF_RESOURCE_WHEAT",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                },
+                "2": {
+                  "StateName": "Under Construction"
+                }
+              }
+            },
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "120": {
+          "ResourceType": "ART_DEF_RESOURCE_MAIZE",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                },
+                "2": {
+                  "StateName": "Under Construction"
+                }
+              }
+            },
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "131": {
+          "ResourceType": "ART_DEF_RESOURCE_RICE",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                },
+                "2": {
+                  "StateName": "Under Construction"
+                }
+              }
+            },
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "40": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_FEITORIA",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "-1": {
+          "ResourceType": "ART_DEF_RESOURCE_NONE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "41": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_FISHING_BOATS",
+      "ResourceTypes": {
+        "104": {
+          "ResourceType": "ART_DEF_RESOURCE_FISH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "128": {
+          "ResourceType": "ART_DEF_RESOURCE_PEARLS",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "148": {
+          "ResourceType": "ART_DEF_RESOURCE_WHALE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "100": {
+          "ResourceType": "ART_DEF_RESOURCE_CRAB",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "97": {
+          "ResourceType": "ART_DEF_RESOURCE_CORAL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "118": {
+          "ResourceType": "ART_DEF_RESOURCE_LAKE_FISH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "42": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_FORT",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "43": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_GOODY_HUT",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "44": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_HACIENDA",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "45": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_HOLY_SITE",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "46": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_ISIBAYA",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "47": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_KAMPONG",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "48": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_KASBAH",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "49": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_KUNA",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "50": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_LUMBERMILL",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "51": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MANUFACTORY",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "52": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MINE",
+      "ResourceTypes": {
+        "82": {
+          "ResourceType": "ART_DEF_RESOURCE_ALUMINUM",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "83": {
+          "ResourceType": "ART_DEF_RESOURCE_ALUMINUM_HEAVY",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "90": {
+          "ResourceType": "ART_DEF_RESOURCE_COAL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "91": {
+          "ResourceType": "ART_DEF_RESOURCE_COAL_HEAVY",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "92": {
+          "ResourceType": "ART_DEF_RESOURCE_COAL_HEAVY_MARSH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "93": {
+          "ResourceType": "ART_DEF_RESOURCE_COAL_MARSH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "107": {
+          "ResourceType": "ART_DEF_RESOURCE_GEMS",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "108": {
+          "ResourceType": "ART_DEF_RESOURCE_GOLD",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "112": {
+          "ResourceType": "ART_DEF_RESOURCE_IRON",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "113": {
+          "ResourceType": "ART_DEF_RESOURCE_IRON_HEAVY",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "114": {
+          "ResourceType": "ART_DEF_RESOURCE_IRON_HEAVY_MARSH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "115": {
+          "ResourceType": "ART_DEF_RESOURCE_IRON_MARSH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "-1": {
+          "ResourceType": "ART_DEF_RESOURCE_NONE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "135": {
+          "ResourceType": "ART_DEF_RESOURCE_SILVER",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "132": {
+          "ResourceType": "ART_DEF_RESOURCE_SALT",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "96": {
+          "ResourceType": "ART_DEF_RESOURCE_COPPER",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "53": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MOAI_STATUES",
+      "ResourceTypes": {
+        "-1": {
+          "ResourceType": "ART_DEF_RESOURCE_NONE",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "8": {
+                  "StateName": "Pillaged"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "2": {
+                  "StateName": "Under Construction"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "54": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MONOLITHIC_CHURCH",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "55": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MONOLITH_AFRI",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "56": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MONOLITH_AMER",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "57": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MONOLITH_ASIA",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "58": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MONOLITH_EURO",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "59": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MOTTE_BAILEY",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "60": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_MOUNTAIN_CITY",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "61": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_OFFSHORE_PLATFORM",
+      "ResourceTypes": {
+        "125": {
+          "ResourceType": "ART_DEF_RESOURCE_OIL_HEAVY_WATER",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "126": {
+          "ResourceType": "ART_DEF_RESOURCE_OIL_WATER",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "62": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_OPPIDUM",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "63": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_ORDO",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "64": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_PASTURE",
+      "ResourceTypes": {
+        "99": {
+          "ResourceType": "ART_DEF_RESOURCE_COW",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "110": {
+          "ResourceType": "ART_DEF_RESOURCE_HORSE",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "133": {
+          "ResourceType": "ART_DEF_RESOURCE_SHEEP",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "140": {
+          "ResourceType": "ART_DEF_RESOURCE_SUPERHORSE",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "65": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_PLANTATION",
+      "ResourceTypes": {
+        "86": {
+          "ResourceType": "ART_DEF_RESOURCE_BANANA",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "98": {
+          "ResourceType": "ART_DEF_RESOURCE_COTTON",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "102": {
+          "ResourceType": "ART_DEF_RESOURCE_DYE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "111": {
+          "ResourceType": "ART_DEF_RESOURCE_INCENSE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "134": {
+          "ResourceType": "ART_DEF_RESOURCE_SILK",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "136": {
+          "ResourceType": "ART_DEF_RESOURCE_SPICE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "138": {
+          "ResourceType": "ART_DEF_RESOURCE_SUGAR",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "150": {
+          "ResourceType": "ART_DEF_RESOURCE_WINE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "88": {
+          "ResourceType": "ART_DEF_RESOURCE_CITRUS",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "94": {
+          "ResourceType": "ART_DEF_RESOURCE_COCOA",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "122": {
+          "ResourceType": "ART_DEF_RESOURCE_NUTMEG",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "89": {
+          "ResourceType": "ART_DEF_RESOURCE_CLOVES",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "129": {
+          "ResourceType": "ART_DEF_RESOURCE_PEPPER",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "95": {
+          "ResourceType": "ART_DEF_RESOURCE_COFFEE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "141": {
+          "ResourceType": "ART_DEF_RESOURCE_TEA",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "142": {
+          "ResourceType": "ART_DEF_RESOURCE_TOBACCO",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "127": {
+          "ResourceType": "ART_DEF_RESOURCE_OLIVE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "130": {
+          "ResourceType": "ART_DEF_RESOURCE_PERFUME",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "139": {
+          "ResourceType": "ART_DEF_RESOURCE_SUGAR_ALT",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "103": {
+          "ResourceType": "ART_DEF_RESOURCE_FIGS",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "66": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_POLDER",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "67": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_PONTOON_BRIDGE",
+      "ResourceTypes": {
+        "-1": {
+          "ResourceType": "ART_DEF_RESOURCE_NONE",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "68": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_QUARRY",
+      "ResourceTypes": {
+        "144": {
+          "ResourceType": "ART_DEF_RESOURCE_URANIUM",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "145": {
+          "ResourceType": "ART_DEF_RESOURCE_URANIUM_HEAVY",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "146": {
+          "ResourceType": "ART_DEF_RESOURCE_URANIUM_HEAVY_MARSH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "147": {
+          "ResourceType": "ART_DEF_RESOURCE_URANIUM_MARSH",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "121": {
+          "ResourceType": "ART_DEF_RESOURCE_MARBLE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "137": {
+          "ResourceType": "ART_DEF_RESOURCE_STONE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "84": {
+          "ResourceType": "ART_DEF_RESOURCE_AMBER",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "117": {
+          "ResourceType": "ART_DEF_RESOURCE_JADE",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        },
+        "119": {
+          "ResourceType": "ART_DEF_RESOURCE_LAPIS",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "69": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_SALTWORKS",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "70": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_SIHEYUAN",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "71": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TERRACE_FARM",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "72": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TERSANE",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "73": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TIPIS",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "74": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TORII",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "75": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TRADING_POST1",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "76": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TRADING_POST2",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "77": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TRADING_POST3",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "78": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_TRADING_POST4",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "79": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_VILLA",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "80": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_WAJO",
+      "ResourceTypes": {
+        "-2": {
+          "ResourceType": "ART_DEF_RESOURCE_ALL",
+          "Eras": {
+            "1": {
+              "EraName": "Ancient",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            },
+            "3": {
+              "EraName": "Industrial",
+              "States": {
+                "2": {
+                  "StateName": "Under Construction"
+                },
+                "4": {
+                  "StateName": "Constructed"
+                },
+                "8": {
+                  "StateName": "Pillaged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "81": {
+      "ImprovementType": "ART_DEF_IMPROVEMENT_WELL",
+      "ResourceTypes": {
+        "123": {
+          "ResourceType": "ART_DEF_RESOURCE_OIL",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        },
+        "124": {
+          "ResourceType": "ART_DEF_RESOURCE_OIL_HEAVY",
+          "Eras": {
+            "0": {
+              "EraName": "AnyEra",
+              "States": {
+                "1": {
+                  "StateName": "AnyState"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "qualification": "Derived corrected Lua registry; no native runtime execution",
+  "canonical_hash_encoding": "UTF-8 JSON; sorted object keys; no whitespace; ensure_ascii=false; arrays retain order"
+}

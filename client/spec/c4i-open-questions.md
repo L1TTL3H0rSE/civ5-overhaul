@@ -43,3 +43,14 @@ C4j's new contracts were read only from `client/spec` at commits `0f3ae4b`,
 `8584c01`, `9effd50` and `0222ad5`. No analyst working artifacts or original
 Firaxis executables/libraries were opened. CL7's concurrent engine work was
 not substituted for the explicitly pinned CL6 bundle.
+
+## C4l addendum — analyst contract follow-up
+
+[c4l-contract.md](c4l-contract.md) and its eight `c4l-*` families provide the
+follow-up contracts for this exact 32-context frontier. Read the final
+[handoff](c4l-handoff.md) for each context's expected next outcome and the
+[unresolved ledger](c4l-unresolved.md) for measurements/provider dependencies.
+The two failed C4-ARTREG expectations are explicitly superseded through
+[c4l-supersessions.json](c4l-supersessions.json), without changing this run's
+historical results. C4l executes no client/game/engine, so none of these
+addenda upgrades a C4i runtime result to PASS.

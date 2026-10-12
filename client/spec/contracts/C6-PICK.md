@@ -38,3 +38,14 @@ MSAA or polygon sample-coverage dependency. Computational groups `centers`,
 `ties`, `seams`, `outside` have ten or more vectors each; provider group
 `input-boundary` has at least three. Float inputs are rounded to binary32
 before evaluation; accepted plot identity and tie ordering are exact.
+
+## C4l addendum — hover observes the raw winner
+
+Rule 04's instruction to ignore coordinates on rejection remains the map
+action/accepted-hit contract. The native **hover** caller is a separate
+consumer: it reads the picker-written winning coordinates even on rejection,
+stores the narrowed grid pair and posts mouse-over-hex when changed. See
+[C4-WORLDHUD-03](c4l-world.md). Do not force a valid edge plot or authorize a
+map command from that rejected hover. The six-candidate order, tie handling
+and existing C6 vector expectations are unchanged. Physical input rounding
+and native event timing remain A6-C6E-PICK.

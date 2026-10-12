@@ -1,0 +1,6497 @@
+{
+  "schema": "C4l-font-icons-1",
+  "role": "ANALYST; implementation consumes client/spec only",
+  "qualification": "DATA joins and C4j-derived source candidates; not a live selected-font capture",
+  "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+  "queries": {
+    "IconFontTextures": "SELECT * FROM IconFontTextures",
+    "IconFontMapping": "SELECT * FROM IconFontMapping",
+    "Colors": "SELECT * FROM Colors"
+  },
+  "counts": {
+    "IconFontTextures": 4,
+    "IconFontMapping": 224,
+    "Colors": 244
+  },
+  "textures": [
+    {
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "IconFontTextureFile": "FontIcons"
+    },
+    {
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "IconFontTextureFile": "FontIcons_Expansion2"
+    },
+    {
+      "IconFontTexture": "ICON_FONT_TEXTURE_DLC_07",
+      "IconFontTextureFile": "FontIcons_DLC_07"
+    },
+    {
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "IconFontTextureFile": "CommunityFontIconAtlas"
+    }
+  ],
+  "fonts": {
+    "FontIcons": {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml",
+      "sha256": "a887e2ffbf90acafb7d7d70634843d57e3ac911ea0965005b75cf6b5dd87924e",
+      "metric_texture_extent": [
+        256,
+        256
+      ],
+      "textures": [
+        {
+          "name": "",
+          "src": "FontIcons.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        }
+      ],
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "79",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      }
+    },
+    "FontIcons_Expansion2": {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons_Expansion2.ggxml",
+      "sha256": "fefded85f3e738f10386e029a63c8ed466883cb08ef074ac0bf2998a98c55eeb",
+      "metric_texture_extent": [
+        256,
+        256
+      ],
+      "textures": [
+        {
+          "name": "",
+          "src": "FontIcons_Expansion2.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        }
+      ],
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "79",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      }
+    },
+    "FontIcons_DLC_07": {
+      "path": "game/Assets/DLC/Shared/UI/Art/Fonts/Font Icons/FontIcons_DLC_07.ggxml",
+      "sha256": "d4b7a74c6555aef4b4851a888a816109a24a87c837caa15e69ccc478e1683419",
+      "metric_texture_extent": [
+        44,
+        22
+      ],
+      "textures": [
+        {
+          "name": "",
+          "src": "FontIcons_DLC_07.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        }
+      ],
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "2",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      }
+    },
+    "CommunityFontIconAtlas": {
+      "path": "mods/(1) Community Patch/Assets/FontIcons/CommunityFontIconAtlas.ggxml",
+      "sha256": "87ab0a67a8f833bb76e68be224e9111e3a44450c594c7098b60a0b13fdb6f8cc",
+      "metric_texture_extent": [
+        256,
+        192
+      ],
+      "textures": [
+        {
+          "name": "",
+          "src": "CommunityFontIconAtlas.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        }
+      ],
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "79",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      }
+    },
+    "TwCenMT22": {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+      "sha256": "cc34055436e177b365a51aba2616e9cfe7b8127a2c3f5b24fa55f47daa711b36",
+      "metric_texture_extent": [
+        512,
+        512
+      ],
+      "textures": [
+        {
+          "name": "",
+          "src": "TwCenMT22.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        },
+        {
+          "name": "TwCenMT22Base",
+          "src": "TwCenMT22Base.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        },
+        {
+          "name": "TwCenMT22Shadow",
+          "src": "TwCenMT22Shadow.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        },
+        {
+          "name": "TwCenMT22Soft",
+          "src": "TwCenMT22Soft.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        },
+        {
+          "name": "TwCenMT22Stroke",
+          "src": "TwCenMT22Stroke.dds",
+          "allowcolor": "1",
+          "alloweffects": "1",
+          "inuse": "1"
+        }
+      ],
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "4",
+        "spacing": "6",
+        "count": "195",
+        "height": "22",
+        "ascent": "19",
+        "descent": "6"
+      }
+    }
+  },
+  "mappings": [
+    {
+      "IconName": "ICON_BULLET",
+      "IconMapping": 1,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 1,
+        "u": 0,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RESEARCH",
+      "IconMapping": 2,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 2,
+        "u": 22,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GOLD",
+      "IconMapping": 3,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 3,
+        "u": 44,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PRODUCTION",
+      "IconMapping": 4,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 4,
+        "u": 66,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_FOOD",
+      "IconMapping": 5,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 5,
+        "u": 88,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CULTURE",
+      "IconMapping": 6,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 6,
+        "u": 110,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MOVES",
+      "IconMapping": 7,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 7,
+        "u": 132,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RANGE_STRENGTH",
+      "IconMapping": 8,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 8,
+        "u": 154,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_STRENGTH",
+      "IconMapping": 9,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 9,
+        "u": 176,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_IRON",
+      "IconMapping": 10,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 10,
+        "u": 198,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_HORSE",
+      "IconMapping": 11,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 11,
+        "u": 220,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COAL",
+      "IconMapping": 12,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 12,
+        "u": 0,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_OIL",
+      "IconMapping": 13,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 13,
+        "u": 22,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_ALUMINUM",
+      "IconMapping": 14,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 14,
+        "u": 44,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_URANIUM",
+      "IconMapping": 15,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 15,
+        "u": 66,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_WHEAT",
+      "IconMapping": 16,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 16,
+        "u": 88,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COW",
+      "IconMapping": 17,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 17,
+        "u": 110,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_DEER",
+      "IconMapping": 18,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 18,
+        "u": 132,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_FISH",
+      "IconMapping": 19,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 19,
+        "u": 154,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_WHALE",
+      "IconMapping": 20,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 20,
+        "u": 176,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_BANANA",
+      "IconMapping": 21,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 21,
+        "u": 198,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_GOLD",
+      "IconMapping": 22,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 22,
+        "u": 220,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_GEMS",
+      "IconMapping": 23,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 23,
+        "u": 0,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_MARBLE",
+      "IconMapping": 24,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 24,
+        "u": 22,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_IVORY",
+      "IconMapping": 25,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 25,
+        "u": 44,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_DYE",
+      "IconMapping": 26,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 26,
+        "u": 66,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_SPICES",
+      "IconMapping": 27,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 27,
+        "u": 88,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_SILK",
+      "IconMapping": 28,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 28,
+        "u": 110,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_SUGAR",
+      "IconMapping": 29,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 29,
+        "u": 132,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COTTON",
+      "IconMapping": 30,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 30,
+        "u": 154,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_HAPPINESS_1",
+      "IconMapping": 31,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 31,
+        "u": 176,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_HAPPINESS_2",
+      "IconMapping": 32,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 32,
+        "u": 198,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_HAPPINESS_3",
+      "IconMapping": 33,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 33,
+        "u": 220,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_HAPPINESS_4",
+      "IconMapping": 34,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 34,
+        "u": 0,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GOLDEN_AGE",
+      "IconMapping": 35,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 35,
+        "u": 22,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PLUS",
+      "IconMapping": 36,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 36,
+        "u": 44,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MINUS",
+      "IconMapping": 37,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 37,
+        "u": 66,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_WTF1",
+      "IconMapping": 38,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 38,
+        "u": 88,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_WTF2",
+      "IconMapping": 39,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 39,
+        "u": 110,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_PEARLS",
+      "IconMapping": 40,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 40,
+        "u": 132,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_INCENSE",
+      "IconMapping": 41,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 41,
+        "u": 154,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_WINE",
+      "IconMapping": 42,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 42,
+        "u": 176,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_SILVER",
+      "IconMapping": 43,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 43,
+        "u": 198,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_FUR",
+      "IconMapping": 44,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 44,
+        "u": 220,
+        "v": 66,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITIZEN",
+      "IconMapping": 45,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 45,
+        "u": 0,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_PEOPLE",
+      "IconMapping": 46,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 46,
+        "u": 22,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RAZING",
+      "IconMapping": 47,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 47,
+        "u": 44,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RESISTANCE",
+      "IconMapping": 48,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 48,
+        "u": 66,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CONNECTED",
+      "IconMapping": 49,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 49,
+        "u": 88,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_BLOCKADED",
+      "IconMapping": 50,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 50,
+        "u": 110,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PUPPET",
+      "IconMapping": 51,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 51,
+        "u": 132,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_OCCUPIED",
+      "IconMapping": 52,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 52,
+        "u": 154,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_INFLUENCE",
+      "IconMapping": 53,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 53,
+        "u": 176,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CAPITAL",
+      "IconMapping": 54,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 54,
+        "u": 198,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_LOCKED",
+      "IconMapping": 55,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 55,
+        "u": 220,
+        "v": 88,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_SHEEP",
+      "IconMapping": 56,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 56,
+        "u": 0,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_WAR",
+      "IconMapping": 57,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 57,
+        "u": 22,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PEACE",
+      "IconMapping": 58,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 58,
+        "u": 44,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TRADE",
+      "IconMapping": 59,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 59,
+        "u": 66,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TRADE_WHITE",
+      "IconMapping": 60,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 60,
+        "u": 88,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_1",
+      "IconMapping": 61,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 61,
+        "u": 110,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_2",
+      "IconMapping": 62,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 62,
+        "u": 132,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_3",
+      "IconMapping": 63,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 63,
+        "u": 154,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_4",
+      "IconMapping": 64,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 64,
+        "u": 176,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_5",
+      "IconMapping": 65,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 65,
+        "u": 198,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_6",
+      "IconMapping": 66,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 66,
+        "u": 220,
+        "v": 110,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_7",
+      "IconMapping": 67,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 67,
+        "u": 0,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_8",
+      "IconMapping": 68,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 68,
+        "u": 22,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_9",
+      "IconMapping": 69,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 69,
+        "u": 44,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_10",
+      "IconMapping": 70,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 70,
+        "u": 66,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_11",
+      "IconMapping": 71,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 71,
+        "u": 88,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TEAM_USA",
+      "IconMapping": 72,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 72,
+        "u": 110,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PIRATE",
+      "IconMapping": 73,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 73,
+        "u": 132,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_STAR",
+      "IconMapping": 74,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 74,
+        "u": 154,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MUSHROOM",
+      "IconMapping": 75,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 75,
+        "u": 176,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_FLOWER",
+      "IconMapping": 76,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 76,
+        "u": 198,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_ALPHA",
+      "IconMapping": 77,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 77,
+        "u": 220,
+        "v": 132,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_OMEGA",
+      "IconMapping": 78,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 78,
+        "u": 0,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITY_STATE",
+      "IconMapping": 79,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 79,
+        "u": 22,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_STONE",
+      "IconMapping": 80,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 80,
+        "u": 44,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_SWAP",
+      "IconMapping": 121,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 121,
+        "u": 220,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_CITRUS",
+      "IconMapping": 81,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 81,
+        "u": 66,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COPPER",
+      "IconMapping": 82,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 82,
+        "u": 88,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_CRAB",
+      "IconMapping": 83,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 83,
+        "u": 110,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_SALT",
+      "IconMapping": 84,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 84,
+        "u": 132,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_TRUFFLES",
+      "IconMapping": 85,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 85,
+        "u": 154,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_JEWELRY",
+      "IconMapping": 86,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 86,
+        "u": 176,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_PORCELAIN",
+      "IconMapping": 87,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 87,
+        "u": 198,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_BUDDHISM",
+      "IconMapping": 88,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 88,
+        "u": 220,
+        "v": 154,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_CHRISTIANITY",
+      "IconMapping": 89,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 89,
+        "u": 0,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_CONFUCIANISM",
+      "IconMapping": 90,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 90,
+        "u": 22,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_HINDUISM",
+      "IconMapping": 91,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 91,
+        "u": 44,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_ISLAM",
+      "IconMapping": 92,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 92,
+        "u": 66,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_JUDAISM",
+      "IconMapping": 93,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 93,
+        "u": 88,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_PANTHEON",
+      "IconMapping": 94,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 94,
+        "u": 110,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_SHINTO",
+      "IconMapping": 95,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 95,
+        "u": 132,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_SIKHISM",
+      "IconMapping": 96,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 96,
+        "u": 154,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_TAOISM",
+      "IconMapping": 97,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 97,
+        "u": 176,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_TENGRIISM",
+      "IconMapping": 98,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 98,
+        "u": 198,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_ZOROASTRIANISM",
+      "IconMapping": 99,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 99,
+        "u": 220,
+        "v": 176,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_ORTHODOX",
+      "IconMapping": 100,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 100,
+        "u": 0,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION_PROTESTANT",
+      "IconMapping": 101,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 101,
+        "u": 22,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGION",
+      "IconMapping": 102,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 102,
+        "u": 44,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MISSIONARY",
+      "IconMapping": 103,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 103,
+        "u": 66,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PROPHET",
+      "IconMapping": 104,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 104,
+        "u": 88,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_INQUISITOR",
+      "IconMapping": 105,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 105,
+        "u": 110,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_SPY",
+      "IconMapping": 106,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 106,
+        "u": 132,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_VIEW_CITY",
+      "IconMapping": 107,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 107,
+        "u": 154,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_WORKER",
+      "IconMapping": 108,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 108,
+        "u": 176,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_DENOUNCE",
+      "IconMapping": 109,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 109,
+        "u": 198,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_INVEST",
+      "IconMapping": 110,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 110,
+        "u": 220,
+        "v": 198,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_SILVER_FIST",
+      "IconMapping": 111,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 111,
+        "u": 0,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CHECKBOX",
+      "IconMapping": 112,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 112,
+        "u": 22,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TOURISM",
+      "IconMapping": 113,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 113,
+        "u": 44,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_INTERNATIONAL_TRADE",
+      "IconMapping": 114,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 114,
+        "u": 66,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_WORK",
+      "IconMapping": 115,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 115,
+        "u": 88,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_ARROW_LEFT",
+      "IconMapping": 116,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 116,
+        "u": 110,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_ARROW_RIGHT",
+      "IconMapping": 7,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 7,
+        "u": 132,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_VICTORY_SPACE",
+      "IconMapping": 117,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 117,
+        "u": 132,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_VICTORY_CULTURE",
+      "IconMapping": 118,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 118,
+        "u": 154,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_VICTORY_DIPLOMACY",
+      "IconMapping": 119,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 119,
+        "u": 176,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_VICTORY_DOMINATION",
+      "IconMapping": 120,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 120,
+        "u": 198,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TURNS_REMAINING",
+      "IconMapping": 121,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DEFAULT",
+      "font_file": "FontIcons",
+      "glyph": {
+        "ch": 121,
+        "u": 220,
+        "v": 220,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_ENGINEER",
+      "IconMapping": 1,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 1,
+        "u": 0,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_GENERAL",
+      "IconMapping": 2,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 2,
+        "u": 22,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_SCIENTIST",
+      "IconMapping": 3,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 3,
+        "u": 44,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_MERCHANT",
+      "IconMapping": 4,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 4,
+        "u": 66,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_ARTIST",
+      "IconMapping": 5,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 5,
+        "u": 88,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_MUSICIAN",
+      "IconMapping": 6,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 6,
+        "u": 110,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_WRITER",
+      "IconMapping": 7,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 7,
+        "u": 132,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_ADMIRAL",
+      "IconMapping": 8,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 8,
+        "u": 154,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_MERCHANT_VENICE",
+      "IconMapping": 9,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 9,
+        "u": 176,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_EXPLORER",
+      "IconMapping": 10,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 10,
+        "u": 198,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_CLOVES",
+      "IconMapping": 11,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 11,
+        "u": 220,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_NUTMEG",
+      "IconMapping": 12,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 12,
+        "u": 0,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_PEPPER",
+      "IconMapping": 13,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 13,
+        "u": 22,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_DIPLOMAT",
+      "IconMapping": 14,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 14,
+        "u": 44,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_ARTIFACTS",
+      "IconMapping": 15,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 15,
+        "u": 66,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TROPHY_GOLD",
+      "IconMapping": 16,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 16,
+        "u": 88,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TROPHY_SILVER",
+      "IconMapping": 17,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 17,
+        "u": 110,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_TROPHY_BRONZE",
+      "IconMapping": 18,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 18,
+        "u": 132,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_MANPOWER",
+      "IconMapping": 19,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 19,
+        "u": 154,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_HIDDEN_ARTIFACTS",
+      "IconMapping": 20,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 20,
+        "u": 176,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_IDEOLOGY_ORDER",
+      "IconMapping": 21,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 21,
+        "u": 198,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_IDEOLOGY_FREEDOM",
+      "IconMapping": 22,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 22,
+        "u": 220,
+        "v": 22,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_IDEOLOGY_AUTOCRACY",
+      "IconMapping": 23,
+      "IconFontTexture": "ICON_FONT_TEXTURE_EXPANSION2",
+      "font_file": "FontIcons_Expansion2",
+      "glyph": {
+        "ch": 23,
+        "u": 0,
+        "v": 44,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COCOA",
+      "IconMapping": 1,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DLC_07",
+      "font_file": "FontIcons_DLC_07",
+      "glyph": {
+        "ch": 1,
+        "u": 0,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_BISON",
+      "IconMapping": 2,
+      "IconFontTexture": "ICON_FONT_TEXTURE_DLC_07",
+      "font_file": "FontIcons_DLC_07",
+      "glyph": {
+        "ch": 2,
+        "u": 22,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_AIRPORT",
+      "IconMapping": 1,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 1,
+        "u": 0,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_AIRSTRIKE_DEFENSE",
+      "IconMapping": 2,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 2,
+        "u": 22,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_MARRIAGE",
+      "IconMapping": 3,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 3,
+        "u": 44,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_AUTOMATED",
+      "IconMapping": 4,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 4,
+        "u": 66,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MINEFIELD",
+      "IconMapping": 5,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 5,
+        "u": 88,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_URBANIZATION",
+      "IconMapping": 6,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 6,
+        "u": 110,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_URBANIZATION_GREEN",
+      "IconMapping": 7,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 7,
+        "u": 132,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITIZEN_RED",
+      "IconMapping": 8,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 8,
+        "u": 154,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CARAVAN",
+      "IconMapping": 9,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 9,
+        "u": 176,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CARGO_SHIP",
+      "IconMapping": 10,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 10,
+        "u": 198,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_WONDER",
+      "IconMapping": 11,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 11,
+        "u": 220,
+        "v": 0,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_SAPPED",
+      "IconMapping": 12,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 12,
+        "u": 0,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_WRITER",
+      "IconMapping": 13,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 13,
+        "u": 22,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MUSICIAN",
+      "IconMapping": 14,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 14,
+        "u": 44,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CIVIL_SERVANT",
+      "IconMapping": 15,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 15,
+        "u": 66,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_SCIENTIST",
+      "IconMapping": 16,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 16,
+        "u": 88,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_ENGINEER",
+      "IconMapping": 17,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 17,
+        "u": 110,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MERCHANT",
+      "IconMapping": 18,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 18,
+        "u": 132,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_ARTIST",
+      "IconMapping": 19,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 19,
+        "u": 154,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_AUTOMATON",
+      "IconMapping": 20,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 20,
+        "u": 176,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_BORDER_OBSTRUCTION",
+      "IconMapping": 21,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 21,
+        "u": 198,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_NOINFLUENCE",
+      "IconMapping": 22,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 22,
+        "u": 220,
+        "v": 24,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GW_MUSIC",
+      "IconMapping": 23,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 23,
+        "u": 0,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GW_WRITING",
+      "IconMapping": 24,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 24,
+        "u": 22,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GW_ART",
+      "IconMapping": 25,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 25,
+        "u": 44,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_ARTIFACT",
+      "IconMapping": 26,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 26,
+        "u": 66,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_SPY_POINT",
+      "IconMapping": 27,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 27,
+        "u": 88,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_VISION",
+      "IconMapping": 28,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 28,
+        "u": 110,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_MONOPOLY",
+      "IconMapping": 29,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 29,
+        "u": 132,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_OFFICE",
+      "IconMapping": 30,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 30,
+        "u": 154,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_FRANCHISE",
+      "IconMapping": 31,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 31,
+        "u": 176,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_INDUSTRIAL_CONNECTED",
+      "IconMapping": 33,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 33,
+        "u": 198,
+        "v": 48,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_HAPPINESS_CONTENT",
+      "IconMapping": 34,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 34,
+        "u": 0,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_HAPPINESS_NEUTRAL",
+      "IconMapping": 35,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 35,
+        "u": 22,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_NAVAL_SUPPLY",
+      "IconMapping": 36,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 36,
+        "u": 44,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PANTHEON_TP",
+      "IconMapping": 37,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 37,
+        "u": 66,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_PROPHET_TP",
+      "IconMapping": 38,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 38,
+        "u": 88,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RELIGIOUS_BUILDING",
+      "IconMapping": 39,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 39,
+        "u": 110,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITIZEN_CONTENT",
+      "IconMapping": 40,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 40,
+        "u": 132,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITIZEN_NEUTRAL",
+      "IconMapping": 41,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 41,
+        "u": 154,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITIZEN_UNHAPPY",
+      "IconMapping": 42,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 42,
+        "u": 176,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITIZEN_VERY_UNHAPPY",
+      "IconMapping": 43,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 43,
+        "u": 198,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_STRENGTH_TP",
+      "IconMapping": 44,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 44,
+        "u": 220,
+        "v": 72,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_ENGINEER_GRAY",
+      "IconMapping": 45,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 45,
+        "u": 0,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_GENERAL_GRAY",
+      "IconMapping": 46,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 46,
+        "u": 22,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_SCIENTIST_GRAY",
+      "IconMapping": 47,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 47,
+        "u": 44,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_MERCHANT_GRAY",
+      "IconMapping": 48,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 48,
+        "u": 66,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_ARTIST_GRAY",
+      "IconMapping": 49,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 49,
+        "u": 88,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_MUSICIAN_GRAY",
+      "IconMapping": 50,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 50,
+        "u": 110,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_WRITER_GRAY",
+      "IconMapping": 51,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 51,
+        "u": 132,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_ADMIRAL_GRAY",
+      "IconMapping": 52,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 52,
+        "u": 154,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_GREAT_MERCHANT_VENICE_GRAY",
+      "IconMapping": 53,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 53,
+        "u": 176,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_DIPLOMAT_GRAY",
+      "IconMapping": 54,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 54,
+        "u": 198,
+        "v": 96,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COCOA_ALT",
+      "IconMapping": 55,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 55,
+        "u": 0,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_COFFEE",
+      "IconMapping": 56,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 56,
+        "u": 22,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_TEA",
+      "IconMapping": 57,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 57,
+        "u": 44,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_TOBACCO",
+      "IconMapping": 58,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 58,
+        "u": 66,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_AMBER",
+      "IconMapping": 59,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 59,
+        "u": 88,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_JADE",
+      "IconMapping": 60,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 60,
+        "u": 110,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_OLIVE",
+      "IconMapping": 61,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 61,
+        "u": 132,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_PERFUME",
+      "IconMapping": 62,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 62,
+        "u": 154,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_CORAL",
+      "IconMapping": 63,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 63,
+        "u": 176,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_LAPIS",
+      "IconMapping": 64,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 64,
+        "u": 198,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_GLASS",
+      "IconMapping": 65,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 65,
+        "u": 220,
+        "v": 120,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_BRAZILWOOD",
+      "IconMapping": 66,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 66,
+        "u": 0,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_MAIZE",
+      "IconMapping": 67,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 67,
+        "u": 22,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_RICE",
+      "IconMapping": 68,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 68,
+        "u": 44,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_FIGS",
+      "IconMapping": 69,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 69,
+        "u": 66,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_PAPER",
+      "IconMapping": 70,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 70,
+        "u": 88,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_CAMEL",
+      "IconMapping": 71,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 71,
+        "u": 110,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_FEATHERS",
+      "IconMapping": 72,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 72,
+        "u": 132,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_QUARTZ",
+      "IconMapping": 73,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 73,
+        "u": 154,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_ALPACA",
+      "IconMapping": 74,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 74,
+        "u": 176,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_RES_LAKE_FISH",
+      "IconMapping": 75,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 75,
+        "u": 198,
+        "v": 142,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CULTURE_LOCAL",
+      "IconMapping": 76,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 76,
+        "u": 0,
+        "v": 168,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    },
+    {
+      "IconName": "ICON_CITY_SECURITY",
+      "IconMapping": 77,
+      "IconFontTexture": "ICON_FONT_TEXTURE_CP",
+      "font_file": "CommunityFontIconAtlas",
+      "glyph": {
+        "ch": 77,
+        "u": 22,
+        "v": 168,
+        "width": 22,
+        "height": 22,
+        "a": 0,
+        "b": 22,
+        "c": 0,
+        "originx": 0,
+        "originy": 22
+      },
+      "advance": 22
+    }
+  ],
+  "missing_glyphs": [],
+  "colors": [
+    {
+      "ID": 0,
+      "Type": "COLOR_CLEAR",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 0.0
+    },
+    {
+      "ID": 1,
+      "Type": "COLOR_ALPHA_GREY",
+      "Red": 0.1,
+      "Green": 0.1,
+      "Blue": 0.1,
+      "Alpha": 0.45
+    },
+    {
+      "ID": 2,
+      "Type": "COLOR_WHITE",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 3,
+      "Type": "COLOR_BLACK",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 4,
+      "Type": "COLOR_DARK_GREY",
+      "Red": 0.25,
+      "Green": 0.25,
+      "Blue": 0.25,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 5,
+      "Type": "COLOR_GREY",
+      "Red": 0.5,
+      "Green": 0.5,
+      "Blue": 0.5,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 6,
+      "Type": "COLOR_LIGHT_GREY",
+      "Red": 0.75,
+      "Green": 0.75,
+      "Blue": 0.75,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 7,
+      "Type": "COLOR_GREEN",
+      "Red": 0.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 8,
+      "Type": "COLOR_BLUE",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 9,
+      "Type": "COLOR_XP_BLUE",
+      "Red": 0.0,
+      "Green": 0.47,
+      "Blue": 0.99,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 10,
+      "Type": "COLOR_CYAN",
+      "Red": 0.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 11,
+      "Type": "COLOR_YELLOW",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 12,
+      "Type": "COLOR_MAGENTA",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 13,
+      "Type": "COLOR_YIELD_FOOD",
+      "Red": 0.99,
+      "Green": 0.58,
+      "Blue": 0.16,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 14,
+      "Type": "COLOR_YIELD_PRODUCTION",
+      "Red": 0.44,
+      "Green": 0.56,
+      "Blue": 0.74,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 15,
+      "Type": "COLOR_YIELD_GOLD",
+      "Red": 1.0,
+      "Green": 0.94,
+      "Blue": 0.08,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 16,
+      "Type": "COLOR_CITY_BLUE",
+      "Red": 0.07,
+      "Green": 0.46,
+      "Blue": 0.8,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 17,
+      "Type": "COLOR_CITY_GREY",
+      "Red": 0.35,
+      "Green": 0.25,
+      "Blue": 0.25,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 18,
+      "Type": "COLOR_CITY_BROWN",
+      "Red": 0.7,
+      "Green": 0.45,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 19,
+      "Type": "COLOR_CITY_GREEN",
+      "Red": 0.18,
+      "Green": 0.53,
+      "Blue": 0.42,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 20,
+      "Type": "COLOR_FONT_RED",
+      "Red": 1.0,
+      "Green": 0.3,
+      "Blue": 0.15,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 21,
+      "Type": "COLOR_FONT_GREEN",
+      "Red": 0.1,
+      "Green": 0.95,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 22,
+      "Type": "COLOR_RESEARCH_STORED",
+      "Red": 0.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 23,
+      "Type": "COLOR_RESEARCH_RATE",
+      "Red": 0.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 0.6
+    },
+    {
+      "ID": 24,
+      "Type": "COLOR_CULTURE_STORED",
+      "Red": 0.6,
+      "Green": 0.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 25,
+      "Type": "COLOR_CULTURE_RATE",
+      "Red": 0.6,
+      "Green": 0.0,
+      "Blue": 1.0,
+      "Alpha": 0.6
+    },
+    {
+      "ID": 26,
+      "Type": "COLOR_GREAT_PEOPLE_STORED",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 27,
+      "Type": "COLOR_GREAT_PEOPLE_RATE",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 0.6
+    },
+    {
+      "ID": 28,
+      "Type": "COLOR_NEGATIVE_RATE",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 0.65
+    },
+    {
+      "ID": 29,
+      "Type": "COLOR_EMPTY",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 0.4
+    },
+    {
+      "ID": 30,
+      "Type": "COLOR_POPUP_TEXT",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 31,
+      "Type": "COLOR_POPUP_SELECTED",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 0.75
+    },
+    {
+      "ID": 32,
+      "Type": "COLOR_TECH_TEXT",
+      "Red": 0.5,
+      "Green": 1.0,
+      "Blue": 0.1,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 33,
+      "Type": "COLOR_UNIT_TEXT",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 34,
+      "Type": "COLOR_BUILDING_TEXT",
+      "Red": 0.8,
+      "Green": 0.8,
+      "Blue": 0.85,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 35,
+      "Type": "COLOR_PROJECT_TEXT",
+      "Red": 0.8,
+      "Green": 0.8,
+      "Blue": 0.85,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 36,
+      "Type": "COLOR_HIGHLIGHT_TEXT",
+      "Red": 0.4,
+      "Green": 0.9,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 37,
+      "Type": "COLOR_ALT_HIGHLIGHT_TEXT",
+      "Red": 0.5,
+      "Green": 1.0,
+      "Blue": 0.1,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 38,
+      "Type": "COLOR_WARNING_TEXT",
+      "Red": 1.0,
+      "Green": 0.3,
+      "Blue": 0.3,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 39,
+      "Type": "COLOR_POSITIVE_TEXT",
+      "Red": 0.5,
+      "Green": 1.0,
+      "Blue": 0.1,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 40,
+      "Type": "COLOR_NEGATIVE_TEXT",
+      "Red": 1.0,
+      "Green": 0.3,
+      "Blue": 0.3,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 41,
+      "Type": "COLOR_BROWN_TEXT",
+      "Red": 0.4,
+      "Green": 0.24,
+      "Blue": 0.16,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 42,
+      "Type": "COLOR_SELECTED_TEXT",
+      "Red": 1.0,
+      "Green": 0.82,
+      "Blue": 0.49,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 43,
+      "Type": "COLOR_WATER_TEXT",
+      "Red": 0.7,
+      "Green": 0.7,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 44,
+      "Type": "COLOR_MENU_BLUE",
+      "Red": 0.28,
+      "Green": 0.83,
+      "Blue": 0.95,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 45,
+      "Type": "COLOR_DAWN_OF_MAN_TEXT",
+      "Red": 0.22,
+      "Green": 0.09,
+      "Blue": 0.03,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 46,
+      "Type": "COLOR_ADVISOR_HIGHLIGHT_TEXT",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 47,
+      "Type": "COLOR_TECH_GREEN",
+      "Red": 0.16,
+      "Green": 0.7,
+      "Blue": 0.27,
+      "Alpha": 0.5
+    },
+    {
+      "ID": 48,
+      "Type": "COLOR_TECH_BLUE",
+      "Red": 0.21,
+      "Green": 0.23,
+      "Blue": 0.68,
+      "Alpha": 0.5
+    },
+    {
+      "ID": 49,
+      "Type": "COLOR_TECH_WORKING",
+      "Red": 0.21,
+      "Green": 0.23,
+      "Blue": 0.68,
+      "Alpha": 0.5
+    },
+    {
+      "ID": 50,
+      "Type": "COLOR_TECH_BLACK",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 0.5
+    },
+    {
+      "ID": 51,
+      "Type": "COLOR_TECH_RED",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 0.5
+    },
+    {
+      "ID": 52,
+      "Type": "COLOR_RED",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 53,
+      "Type": "COLOR_PLAYER_BLACK",
+      "Red": 0.13,
+      "Green": 0.13,
+      "Blue": 0.13,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 54,
+      "Type": "COLOR_PLAYER_BLACK_TEXT",
+      "Red": 0.8,
+      "Green": 0.808,
+      "Blue": 0.851,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 55,
+      "Type": "COLOR_PLAYER_BLUE",
+      "Red": 0.21,
+      "Green": 0.4,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 56,
+      "Type": "COLOR_PLAYER_LIGHT_BLUE_TEXT",
+      "Red": 0.7,
+      "Green": 0.8,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 57,
+      "Type": "COLOR_PLAYER_BROWN",
+      "Red": 0.39,
+      "Green": 0.24,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 58,
+      "Type": "COLOR_PLAYER_BROWN_TEXT",
+      "Red": 0.9,
+      "Green": 0.65,
+      "Blue": 0.3,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 59,
+      "Type": "COLOR_PLAYER_CYAN",
+      "Red": 0.07,
+      "Green": 0.8,
+      "Blue": 0.96,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 60,
+      "Type": "COLOR_PLAYER_CYAN_TEXT",
+      "Red": 0.6,
+      "Green": 1.0,
+      "Blue": 0.973,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 61,
+      "Type": "COLOR_PLAYER_DARK_BLUE",
+      "Red": 0.16,
+      "Green": 0.0,
+      "Blue": 0.64,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 62,
+      "Type": "COLOR_PLAYER_DARK_BLUE_TEXT",
+      "Red": 0.65,
+      "Green": 0.55,
+      "Blue": 0.9,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 63,
+      "Type": "COLOR_PLAYER_DARK_CYAN",
+      "Red": 0.0,
+      "Green": 0.54,
+      "Blue": 0.55,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 64,
+      "Type": "COLOR_PLAYER_DARK_CYAN_TEXT",
+      "Red": 0.0,
+      "Green": 0.831,
+      "Blue": 0.788,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 65,
+      "Type": "COLOR_PLAYER_DARK_GREEN",
+      "Red": 0.0,
+      "Green": 0.39,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 66,
+      "Type": "COLOR_PLAYER_DARK_DARK_GREEN",
+      "Red": 0.0,
+      "Green": 0.27,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 67,
+      "Type": "COLOR_PLAYER_DARK_GREEN_TEXT",
+      "Red": 0.561,
+      "Green": 0.8,
+      "Blue": 0.561,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 68,
+      "Type": "COLOR_PLAYER_DARK_PINK",
+      "Red": 0.69,
+      "Green": 0.0,
+      "Blue": 0.38,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 69,
+      "Type": "COLOR_PLAYER_DARK_PINK_TEXT",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 70,
+      "Type": "COLOR_PLAYER_DARK_PURPLE",
+      "Red": 0.45,
+      "Green": 0.0,
+      "Blue": 0.49,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 71,
+      "Type": "COLOR_PLAYER_DARK_PURPLE_TEXT",
+      "Red": 0.8,
+      "Green": 0.35,
+      "Blue": 0.85,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 72,
+      "Type": "COLOR_PLAYER_DARK_RED",
+      "Red": 0.62,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 73,
+      "Type": "COLOR_PLAYER_DARK_RED_TEXT",
+      "Red": 1.0,
+      "Green": 0.22,
+      "Blue": 0.22,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 74,
+      "Type": "COLOR_PLAYER_DARK_YELLOW",
+      "Red": 0.97,
+      "Green": 0.75,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 75,
+      "Type": "COLOR_PLAYER_DARK_YELLOW_TEXT",
+      "Red": 1.0,
+      "Green": 0.8,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 76,
+      "Type": "COLOR_PLAYER_GRAY",
+      "Red": 0.7,
+      "Green": 0.7,
+      "Blue": 0.7,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 77,
+      "Type": "COLOR_PLAYER_GRAY_TEXT",
+      "Red": 0.8,
+      "Green": 0.8,
+      "Blue": 0.8,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 78,
+      "Type": "COLOR_PLAYER_GREEN",
+      "Red": 0.49,
+      "Green": 0.88,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 79,
+      "Type": "COLOR_PLAYER_GREEN_TEXT",
+      "Red": 0.486,
+      "Green": 0.882,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 80,
+      "Type": "COLOR_PLAYER_ORANGE",
+      "Red": 0.99,
+      "Green": 0.35,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 81,
+      "Type": "COLOR_PLAYER_ORANGE_TEXT",
+      "Red": 0.996,
+      "Green": 0.459,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 82,
+      "Type": "COLOR_PLAYER_PEACH",
+      "Red": 1.0,
+      "Green": 0.85,
+      "Blue": 0.56,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 83,
+      "Type": "COLOR_PLAYER_PEACH_TEXT",
+      "Red": 0.761,
+      "Green": 0.698,
+      "Blue": 0.396,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 84,
+      "Type": "COLOR_PLAYER_PINK",
+      "Red": 0.98,
+      "Green": 0.67,
+      "Blue": 0.49,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 85,
+      "Type": "COLOR_PLAYER_PINK_TEXT",
+      "Red": 0.98,
+      "Green": 0.72,
+      "Blue": 0.57,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 86,
+      "Type": "COLOR_PLAYER_PURPLE",
+      "Red": 0.77,
+      "Green": 0.34,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 87,
+      "Type": "COLOR_PLAYER_PURPLE_TEXT",
+      "Red": 0.85,
+      "Green": 0.65,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 88,
+      "Type": "COLOR_PLAYER_RED",
+      "Red": 0.86,
+      "Green": 0.02,
+      "Blue": 0.02,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 89,
+      "Type": "COLOR_PLAYER_RED_TEXT",
+      "Red": 1.0,
+      "Green": 0.298,
+      "Blue": 0.416,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 90,
+      "Type": "COLOR_PLAYER_WHITE",
+      "Red": 0.9,
+      "Green": 0.9,
+      "Blue": 0.9,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 91,
+      "Type": "COLOR_PLAYER_WHITE_TEXT",
+      "Red": 1.0,
+      "Green": 0.95,
+      "Blue": 0.95,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 92,
+      "Type": "COLOR_PLAYER_YELLOW",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.17,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 93,
+      "Type": "COLOR_PLAYER_YELLOW_TEXT",
+      "Red": 0.996,
+      "Green": 1.0,
+      "Blue": 0.173,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 94,
+      "Type": "COLOR_PLAYER_LIGHT_GREEN",
+      "Red": 0.5,
+      "Green": 1.0,
+      "Blue": 0.5,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 95,
+      "Type": "COLOR_PLAYER_LIGHT_GREEN_TEXT",
+      "Red": 0.7,
+      "Green": 1.0,
+      "Blue": 0.7,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 96,
+      "Type": "COLOR_PLAYER_LIGHT_BLUE",
+      "Red": 0.5,
+      "Green": 0.7,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 97,
+      "Type": "COLOR_PLAYER_BLUE_TEXT",
+      "Red": 0.5,
+      "Green": 0.7,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 98,
+      "Type": "COLOR_PLAYER_LIGHT_YELLOW",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.5,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 99,
+      "Type": "COLOR_PLAYER_LIGHT_YELLOW_TEXT",
+      "Red": 0.9,
+      "Green": 1.0,
+      "Blue": 0.5,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 100,
+      "Type": "COLOR_PLAYER_LIGHT_PURPLE",
+      "Red": 0.7,
+      "Green": 0.6,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 101,
+      "Type": "COLOR_PLAYER_LIGHT_PURPLE_TEXT",
+      "Red": 0.7,
+      "Green": 0.6,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 102,
+      "Type": "COLOR_PLAYER_LIGHT_ORANGE",
+      "Red": 0.9,
+      "Green": 0.65,
+      "Blue": 0.32,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 103,
+      "Type": "COLOR_PLAYER_LIGHT_ORANGE_TEXT",
+      "Red": 1.0,
+      "Green": 0.75,
+      "Blue": 0.35,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 104,
+      "Type": "COLOR_PLAYER_MIDDLE_PURPLE",
+      "Red": 0.675,
+      "Green": 0.118,
+      "Blue": 0.725,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 105,
+      "Type": "COLOR_PLAYER_MIDDLE_PURPLE_TEXT",
+      "Red": 0.808,
+      "Green": 0.396,
+      "Blue": 0.631,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 106,
+      "Type": "COLOR_PLAYER_GOLDENROD",
+      "Red": 0.871,
+      "Green": 0.624,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 107,
+      "Type": "COLOR_PLAYER_DARK_GRAY",
+      "Red": 0.369,
+      "Green": 0.369,
+      "Blue": 0.369,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 108,
+      "Type": "COLOR_PLAYER_DARK_GRAY_TEXT",
+      "Red": 0.565,
+      "Green": 0.565,
+      "Blue": 0.565,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 109,
+      "Type": "COLOR_PLAYER_MIDDLE_GREEN",
+      "Red": 0.204,
+      "Green": 0.576,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 110,
+      "Type": "COLOR_PLAYER_MIDDLE_GREEN_TEXT",
+      "Red": 0.243,
+      "Green": 0.616,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 111,
+      "Type": "COLOR_PLAYER_DARK_LEMON",
+      "Red": 0.847,
+      "Green": 0.792,
+      "Blue": 0.039,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 112,
+      "Type": "COLOR_PLAYER_DARK_LEMON_TEXT",
+      "Red": 0.906,
+      "Green": 0.851,
+      "Blue": 0.098,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 113,
+      "Type": "COLOR_PLAYER_MIDDLE_BLUE",
+      "Red": 0.0,
+      "Green": 0.22,
+      "Blue": 0.914,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 114,
+      "Type": "COLOR_PLAYER_MIDDLE_BLUE_TEXT",
+      "Red": 0.504,
+      "Green": 0.725,
+      "Blue": 0.71,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 115,
+      "Type": "COLOR_PLAYER_MIDDLE_CYAN",
+      "Red": 0.0,
+      "Green": 0.639,
+      "Blue": 0.71,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 116,
+      "Type": "COLOR_PLAYER_MIDDLE_CYAN_TEXT",
+      "Red": 0.157,
+      "Green": 0.796,
+      "Blue": 0.867,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 117,
+      "Type": "COLOR_PLAYER_MAROON",
+      "Red": 0.514,
+      "Green": 0.2,
+      "Blue": 0.157,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 118,
+      "Type": "COLOR_PLAYER_LIGHT_BROWN",
+      "Red": 0.518,
+      "Green": 0.345,
+      "Blue": 0.075,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 119,
+      "Type": "COLOR_PLAYER_LIGHT_BROWN_TEXT",
+      "Red": 0.58,
+      "Green": 0.431,
+      "Blue": 0.204,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 120,
+      "Type": "COLOR_PLAYER_DARK_ORANGE",
+      "Red": 0.878,
+      "Green": 0.235,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 121,
+      "Type": "COLOR_PLAYER_DARK_ORANGE_TEXT",
+      "Red": 0.949,
+      "Green": 0.306,
+      "Blue": 0.071,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 122,
+      "Type": "COLOR_PLAYER_DARK_DARK_GREEN_TEXT",
+      "Red": 0.355,
+      "Green": 0.625,
+      "Blue": 0.355,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 123,
+      "Type": "COLOR_PLAYER_PALE_RED",
+      "Red": 0.78,
+      "Green": 0.282,
+      "Blue": 0.239,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 124,
+      "Type": "COLOR_PLAYER_DARK_INDIGO",
+      "Red": 0.306,
+      "Green": 0.02,
+      "Blue": 0.835,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 125,
+      "Type": "COLOR_PLAYER_DARK_INDIGO_TEXT",
+      "Red": 0.533,
+      "Green": 0.361,
+      "Blue": 0.859,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 126,
+      "Type": "COLOR_PLAYER_PALE_ORANGE",
+      "Red": 0.863,
+      "Green": 0.471,
+      "Blue": 0.149,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 127,
+      "Type": "COLOR_PLAYER_LIGHT_BLACK",
+      "Red": 0.251,
+      "Green": 0.251,
+      "Blue": 0.251,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 128,
+      "Type": "COLOR_PLAYER_LIGHT_BLACK_TEXT",
+      "Red": 0.392,
+      "Green": 0.392,
+      "Blue": 0.392,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 129,
+      "Type": "COLOR_PLAYER_MINOR_ICON",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 130,
+      "Type": "COLOR_PLAYER_BARBARIAN_ICON",
+      "Red": 0.721,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 131,
+      "Type": "COLOR_PLAYER_AMERICA_ICON",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 132,
+      "Type": "COLOR_PLAYER_ARABIA_ICON",
+      "Red": 0.573,
+      "Green": 0.867,
+      "Blue": 0.039,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 133,
+      "Type": "COLOR_PLAYER_AZTEC_ICON",
+      "Red": 0.537,
+      "Green": 0.937,
+      "Blue": 0.835,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 134,
+      "Type": "COLOR_PLAYER_CHINA_ICON",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 135,
+      "Type": "COLOR_PLAYER_EGYPT_ICON",
+      "Red": 0.325,
+      "Green": 0.0,
+      "Blue": 0.816,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 136,
+      "Type": "COLOR_PLAYER_ENGLAND_ICON",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 137,
+      "Type": "COLOR_PLAYER_FRANCE_ICON",
+      "Red": 0.922,
+      "Green": 0.922,
+      "Blue": 0.545,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 138,
+      "Type": "COLOR_PLAYER_GERMANY_ICON",
+      "Red": 0.145,
+      "Green": 0.169,
+      "Blue": 0.129,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 139,
+      "Type": "COLOR_PLAYER_GREECE_ICON",
+      "Red": 0.255,
+      "Green": 0.553,
+      "Blue": 0.996,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 140,
+      "Type": "COLOR_PLAYER_INDIA_ICON",
+      "Red": 1.0,
+      "Green": 0.6,
+      "Blue": 0.196,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 141,
+      "Type": "COLOR_PLAYER_IROQUOIS_ICON",
+      "Red": 0.988,
+      "Green": 0.792,
+      "Blue": 0.506,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 142,
+      "Type": "COLOR_PLAYER_JAPAN_ICON",
+      "Red": 0.722,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 143,
+      "Type": "COLOR_PLAYER_OTTOMAN_ICON",
+      "Red": 0.071,
+      "Green": 0.322,
+      "Blue": 0.118,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 144,
+      "Type": "COLOR_PLAYER_PERSIA_ICON",
+      "Red": 0.961,
+      "Green": 0.902,
+      "Blue": 0.216,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 145,
+      "Type": "COLOR_PLAYER_ROME_ICON",
+      "Red": 0.941,
+      "Green": 0.78,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 146,
+      "Type": "COLOR_PLAYER_RUSSIA_ICON",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 147,
+      "Type": "COLOR_PLAYER_SIAM_ICON",
+      "Red": 0.694,
+      "Green": 0.031,
+      "Blue": 0.012,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 148,
+      "Type": "COLOR_PLAYER_SONGHAI_ICON",
+      "Red": 0.353,
+      "Green": 0.0,
+      "Blue": 0.039,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 149,
+      "Type": "COLOR_PLAYER_BARBARIAN_BACKGROUND",
+      "Red": 0.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 150,
+      "Type": "COLOR_PLAYER_AMERICA_BACKGROUND",
+      "Red": 0.122,
+      "Green": 0.2,
+      "Blue": 0.471,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 151,
+      "Type": "COLOR_PLAYER_ARABIA_BACKGROUND",
+      "Red": 0.169,
+      "Green": 0.345,
+      "Blue": 0.18,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 152,
+      "Type": "COLOR_PLAYER_AZTEC_BACKGROUND",
+      "Red": 0.633,
+      "Green": 0.224,
+      "Blue": 0.137,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 153,
+      "Type": "COLOR_PLAYER_CHINA_BACKGROUND",
+      "Red": 0.0,
+      "Green": 0.584,
+      "Blue": 0.322,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 154,
+      "Type": "COLOR_PLAYER_EGYPT_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.988,
+      "Blue": 0.012,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 155,
+      "Type": "COLOR_PLAYER_ENGLAND_BACKGROUND",
+      "Red": 0.427,
+      "Green": 0.008,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 156,
+      "Type": "COLOR_PLAYER_FRANCE_BACKGROUND",
+      "Red": 0.255,
+      "Green": 0.553,
+      "Blue": 0.996,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 157,
+      "Type": "COLOR_PLAYER_GERMANY_BACKGROUND",
+      "Red": 0.702,
+      "Green": 0.698,
+      "Blue": 0.722,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 158,
+      "Type": "COLOR_PLAYER_GREECE_BACKGROUND",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 159,
+      "Type": "COLOR_PLAYER_INDIA_BACKGROUND",
+      "Red": 0.071,
+      "Green": 0.533,
+      "Blue": 0.027,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 160,
+      "Type": "COLOR_PLAYER_IROQUOIS_BACKGROUND",
+      "Red": 0.255,
+      "Green": 0.341,
+      "Blue": 0.341,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 161,
+      "Type": "COLOR_PLAYER_JAPAN_BACKGROUND",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 162,
+      "Type": "COLOR_PLAYER_OTTOMAN_BACKGROUND",
+      "Red": 0.969,
+      "Green": 0.976,
+      "Blue": 0.784,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 163,
+      "Type": "COLOR_PLAYER_PERSIA_BACKGROUND",
+      "Red": 0.694,
+      "Green": 0.031,
+      "Blue": 0.012,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 164,
+      "Type": "COLOR_PLAYER_ROME_BACKGROUND",
+      "Red": 0.275,
+      "Green": 0.0,
+      "Blue": 0.463,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 165,
+      "Type": "COLOR_PLAYER_RUSSIA_BACKGROUND",
+      "Red": 0.937,
+      "Green": 0.706,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 166,
+      "Type": "COLOR_PLAYER_SIAM_BACKGROUND",
+      "Red": 0.961,
+      "Green": 0.902,
+      "Blue": 0.216,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 167,
+      "Type": "COLOR_PLAYER_SONGHAI_BACKGROUND",
+      "Red": 0.839,
+      "Green": 0.569,
+      "Blue": 0.075,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 168,
+      "Type": "COLOR_PLAYER_MONGOL_ICON",
+      "Red": 1.0,
+      "Green": 0.471,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 169,
+      "Type": "COLOR_PLAYER_MONGOL_BACKGROUND",
+      "Red": 0.318,
+      "Green": 0.0,
+      "Blue": 0.035,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 170,
+      "Type": "COLOR_PLAYER_INCA_ICON",
+      "Red": 0.027,
+      "Green": 0.627,
+      "Blue": 0.467,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 171,
+      "Type": "COLOR_PLAYER_INCA_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.725,
+      "Blue": 0.133,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 172,
+      "Type": "COLOR_PLAYER_SPAIN_ICON",
+      "Red": 1.0,
+      "Green": 0.659,
+      "Blue": 0.659,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 173,
+      "Type": "COLOR_PLAYER_SPAIN_BACKGROUND",
+      "Red": 0.329,
+      "Green": 0.102,
+      "Blue": 0.102,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 174,
+      "Type": "COLOR_PLAYER_POLYNESIA_ICON",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.294,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 175,
+      "Type": "COLOR_PLAYER_POLYNESIA_BACKGROUND",
+      "Red": 0.851,
+      "Green": 0.349,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 176,
+      "Type": "COLOR_PLAYER_DENMARK_ICON",
+      "Red": 0.941,
+      "Green": 0.9059,
+      "Blue": 0.7058,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 177,
+      "Type": "COLOR_PLAYER_DENMARK_BACKGROUND",
+      "Red": 0.4274,
+      "Green": 0.1686,
+      "Blue": 0.08235,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 178,
+      "Type": "COLOR_PLAYER_KOREA_ICON",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 179,
+      "Type": "COLOR_PLAYER_KOREA_BACKGROUND",
+      "Red": 0.1058,
+      "Green": 0.1294,
+      "Blue": 0.3765,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 180,
+      "Type": "COLOR_PLAYER_NEBUCHADNEZZAR_ICON",
+      "Red": 0.788,
+      "Green": 0.973,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 181,
+      "Type": "COLOR_PLAYER_NEBUCHADNEZZAR_BACKGROUND",
+      "Red": 0.169,
+      "Green": 0.318,
+      "Blue": 0.384,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 182,
+      "Type": "COLOR_PLAYER_AUSTRIA_ICON",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 183,
+      "Type": "COLOR_PLAYER_AUSTRIA_BACKGROUND",
+      "Red": 0.9215,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 184,
+      "Type": "COLOR_PLAYER_BYZANTIUM_ICON",
+      "Red": 0.2392,
+      "Green": 0.0,
+      "Blue": 0.4274,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 185,
+      "Type": "COLOR_PLAYER_BYZANTIUM_BACKGROUND",
+      "Red": 0.447,
+      "Green": 0.6352,
+      "Blue": 0.9137,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 186,
+      "Type": "COLOR_PLAYER_CARTHAGE_ICON",
+      "Red": 0.3176,
+      "Green": 0.0,
+      "Blue": 0.5372,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 187,
+      "Type": "COLOR_PLAYER_CARTHAGE_BACKGROUND",
+      "Red": 0.8039,
+      "Green": 0.8039,
+      "Blue": 0.8039,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 188,
+      "Type": "COLOR_PLAYER_CELTS_ICON",
+      "Red": 0.5803,
+      "Green": 0.6666,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 189,
+      "Type": "COLOR_PLAYER_CELTS_BACKGROUND",
+      "Red": 0.0862,
+      "Green": 0.3607,
+      "Blue": 0.247,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 190,
+      "Type": "COLOR_PLAYER_HUNS_ICON",
+      "Red": 0.2745,
+      "Green": 0.0,
+      "Blue": 0.0156,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 191,
+      "Type": "COLOR_PLAYER_HUNS_BACKGROUND",
+      "Red": 0.7058,
+      "Green": 0.698,
+      "Blue": 0.6431,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 192,
+      "Type": "COLOR_PLAYER_MAYA_ICON",
+      "Red": 0.0941,
+      "Green": 0.247,
+      "Blue": 0.2588,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 193,
+      "Type": "COLOR_PLAYER_MAYA_BACKGROUND",
+      "Red": 0.7764,
+      "Green": 0.5529,
+      "Blue": 0.3882,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 194,
+      "Type": "COLOR_PLAYER_NETHERLANDS_ICON",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 195,
+      "Type": "COLOR_PLAYER_NETHERLANDS_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.5647,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 196,
+      "Type": "COLOR_PLAYER_SWEDEN_ICON",
+      "Red": 0.9764,
+      "Green": 0.9686,
+      "Blue": 0.0117,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 197,
+      "Type": "COLOR_PLAYER_SWEDEN_BACKGROUND",
+      "Red": 0.0313,
+      "Green": 0.0313,
+      "Blue": 0.6509,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 198,
+      "Type": "COLOR_FADING_POSITIVE_TEXT",
+      "Red": 0.2188,
+      "Green": 0.4784,
+      "Blue": 0.0118,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 199,
+      "Type": "COLOR_FADING_NEGATIVE_TEXT",
+      "Red": 0.5234,
+      "Green": 0.0625,
+      "Blue": 0.0625,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 200,
+      "Type": "COLOR_PLAYER_ETHIOPIA_ICON",
+      "Red": 1.0,
+      "Green": 0.1802,
+      "Blue": 0.1802,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 201,
+      "Type": "COLOR_PLAYER_ETHIOPIA_BACKGROUND",
+      "Red": 0.00664,
+      "Green": 0.1563,
+      "Blue": 0.0586,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 202,
+      "Type": "COLOR_PLAYER_ASSYRIA_ICON",
+      "Red": 1.0,
+      "Green": 0.6627450980392157,
+      "Blue": 0.0509803921568627,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 203,
+      "Type": "COLOR_PLAYER_ASSYRIA_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.9568627450980391,
+      "Blue": 0.6823529411764706,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 204,
+      "Type": "COLOR_PLAYER_BRAZIL_ICON",
+      "Red": 0.1647058823529412,
+      "Green": 0.3294117647058824,
+      "Blue": 0.1764705882352941,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 205,
+      "Type": "COLOR_PLAYER_BRAZIL_BACKGROUND",
+      "Red": 0.5882352941176471,
+      "Green": 0.8705882352941176,
+      "Blue": 0.0392156862745098,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 206,
+      "Type": "COLOR_PLAYER_INDONESIA_ICON",
+      "Red": 0.6235294117647059,
+      "Green": 0.1843137254901961,
+      "Blue": 0.1137254901960784,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 207,
+      "Type": "COLOR_PLAYER_INDONESIA_BACKGROUND",
+      "Red": 0.4352941176470588,
+      "Green": 0.8274509803921569,
+      "Blue": 0.8549019607843137,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 208,
+      "Type": "COLOR_PLAYER_MOROCCO_ICON",
+      "Red": 0.1568627450980392,
+      "Green": 0.7019607843137255,
+      "Blue": 0.3137254901960784,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 209,
+      "Type": "COLOR_PLAYER_MOROCCO_BACKGROUND",
+      "Red": 0.5686274509803922,
+      "Green": 0.007843137254902,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 210,
+      "Type": "COLOR_PLAYER_POLAND_ICON",
+      "Red": 0.2235294117647059,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 211,
+      "Type": "COLOR_PLAYER_POLAND_BACKGROUND",
+      "Red": 0.9607843137254902,
+      "Green": 0.0196078431372549,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 212,
+      "Type": "COLOR_PLAYER_PORTUGAL_ICON",
+      "Red": 0.0156862745098039,
+      "Green": 0.0784313725490196,
+      "Blue": 0.4901960784313725,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 213,
+      "Type": "COLOR_PLAYER_PORTUGAL_BACKGROUND",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 214,
+      "Type": "COLOR_PLAYER_SHOSHONE_ICON",
+      "Red": 0.0980392156862745,
+      "Green": 0.9411764705882353,
+      "Blue": 0.807843137254902,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 215,
+      "Type": "COLOR_PLAYER_SHOSHONE_BACKGROUND",
+      "Red": 0.2901960784313725,
+      "Green": 0.2313725490196078,
+      "Blue": 0.1803921568627451,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 216,
+      "Type": "COLOR_PLAYER_VENICE_ICON",
+      "Red": 1.0,
+      "Green": 0.996078431372549,
+      "Blue": 0.8470588235294118,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 217,
+      "Type": "COLOR_PLAYER_VENICE_BACKGROUND",
+      "Red": 0.4,
+      "Green": 0.1333333333333333,
+      "Blue": 0.6352941176470588,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 218,
+      "Type": "COLOR_PLAYER_ZULU_ICON",
+      "Red": 0.4196078431372549,
+      "Green": 0.196078431372549,
+      "Blue": 0.0980392156862745,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 219,
+      "Type": "COLOR_PLAYER_ZULU_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.9098039215686275,
+      "Blue": 0.8392156862745098,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 220,
+      "Type": "COLOR_INTENSE_POSITIVE_TEXT",
+      "Red": 0.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 221,
+      "Type": "COLOR_MODERATE_POSITIVE_TEXT",
+      "Red": 0.3594,
+      "Green": 0.7392,
+      "Blue": 0.0559,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 222,
+      "Type": "COLOR_MODERATE_NEGATIVE_TEXT",
+      "Red": 0.7617,
+      "Green": 0.18125,
+      "Blue": 0.18125,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 223,
+      "Type": "COLOR_INTENSE_NEGATIVE_TEXT",
+      "Red": 1.0,
+      "Green": 0.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 224,
+      "Type": "COLOR_PLAYER_AMERICA_MINOR_BACKGROUND",
+      "Red": 0.2078431373,
+      "Green": 0.3294117647,
+      "Blue": 0.8039215686,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 225,
+      "Type": "COLOR_PLAYER_ARABIA_MINOR_BACKGROUND",
+      "Red": 0.3921568627,
+      "Green": 0.8039215686,
+      "Blue": 0.4196078431,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 226,
+      "Type": "COLOR_PLAYER_BABYLON_MINOR_BACKGROUND",
+      "Red": 0.3529411765,
+      "Green": 0.6549019608,
+      "Blue": 0.8039215686,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 227,
+      "Type": "COLOR_PLAYER_CELTS_MINOR_BACKGROUND",
+      "Red": 0.1921568627,
+      "Green": 0.8039215686,
+      "Blue": 0.5607843137,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 228,
+      "Type": "COLOR_PLAYER_DENMARK_MINOR_BACKGROUND",
+      "Red": 0.6509803922,
+      "Green": 0.3764705882,
+      "Blue": 0.2,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 229,
+      "Type": "COLOR_PLAYER_ETHIOPIA_MINOR_BACKGROUND",
+      "Red": 0.0392156863,
+      "Green": 0.8039215686,
+      "Blue": 0.3215686275,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 230,
+      "Type": "COLOR_PLAYER_IROQUOIS_MINOR_BACKGROUND",
+      "Red": 0.6039215686,
+      "Green": 0.8039215686,
+      "Blue": 0.8039215686,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 231,
+      "Type": "COLOR_PLAYER_KOREA_MINOR_BACKGROUND",
+      "Red": 0.2549019608,
+      "Green": 0.2980392157,
+      "Blue": 0.9019607843,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 232,
+      "Type": "COLOR_PLAYER_ROME_MINOR_BACKGROUND",
+      "Red": 0.5411764706,
+      "Green": 0.0,
+      "Blue": 0.9019607843,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 233,
+      "Type": "COLOR_PLAYER_SPAIN_MINOR_BACKGROUND",
+      "Red": 0.8039215686,
+      "Green": 0.2470588235,
+      "Blue": 0.2470588235,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 234,
+      "Type": "COLOR_PLAYER_VENICE_MINOR_BACKGROUND",
+      "Red": 0.5058823529,
+      "Green": 0.168627451,
+      "Blue": 0.8039215686,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 235,
+      "Type": "COLOR_PLAYER_SWEDEN_MINOR_BACKGROUND",
+      "Red": 1.0,
+      "Green": 1.0,
+      "Blue": 0.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 236,
+      "Type": "COLOR_PLAYER_POLAND_MINOR_BACKGROUND",
+      "Red": 0.9023,
+      "Green": 0.5195,
+      "Blue": 0.5273,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 237,
+      "Type": "COLOR_PLAYER_AUSTRIA_MINOR_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.6823529412,
+      "Blue": 1.0,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 238,
+      "Type": "COLOR_PLAYER_PERSIA_MINOR_BACKGROUND",
+      "Red": 0.6549019608,
+      "Green": 0.368627451,
+      "Blue": 0.2392156863,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 239,
+      "Type": "COLOR_PLAYER_ENGLAND_MINOR_BACKGROUND",
+      "Red": 0.6901960784,
+      "Green": 0.4392156863,
+      "Blue": 0.4196078431,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 240,
+      "Type": "COLOR_PLAYER_MONGOL_MINOR_BACKGROUND",
+      "Red": 1.0,
+      "Green": 0.6274509804,
+      "Blue": 0.2509803922,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 241,
+      "Type": "COLOR_PLAYER_MOROCCO_MINOR_BACKGROUND",
+      "Red": 0.831372549,
+      "Green": 0.6862745098,
+      "Blue": 0.2156862745,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 242,
+      "Type": "COLOR_PLAYER_OVIEDO_BACKGROUND",
+      "Red": 0.2745098039,
+      "Green": 0.7647058824,
+      "Blue": 0.831372549,
+      "Alpha": 1.0
+    },
+    {
+      "ID": 243,
+      "Type": "COLOR_PLAYER_VELIGRAD_BACKGROUND",
+      "Red": 0.2235294118,
+      "Green": 0.5019607843,
+      "Blue": 0.2039215686,
+      "Alpha": 1.0
+    }
+  ],
+  "main_font_sample": {
+    "32": {
+      "ch": 32,
+      "u": 6,
+      "v": 6,
+      "width": 0,
+      "height": 0,
+      "a": 0,
+      "b": 6,
+      "c": 0,
+      "originx": 0,
+      "originy": 0
+    },
+    "46": {
+      "ch": 46,
+      "u": 482,
+      "v": 6,
+      "width": 3,
+      "height": 3,
+      "a": 1,
+      "b": 4,
+      "c": 0,
+      "originx": 1,
+      "originy": 3
+    },
+    "65": {
+      "ch": 65,
+      "u": 108,
+      "v": 74,
+      "width": 13,
+      "height": 15,
+      "a": 0,
+      "b": 13,
+      "c": 0,
+      "originx": 0,
+      "originy": 15
+    },
+    "86": {
+      "ch": 86,
+      "u": 312,
+      "v": 108,
+      "width": 13,
+      "height": 14,
+      "a": 0,
+      "b": 13,
+      "c": 0,
+      "originx": 0,
+      "originy": 14
+    },
+    "91": {
+      "ch": 91,
+      "u": 482,
+      "v": 108,
+      "width": 5,
+      "height": 18,
+      "a": 1,
+      "b": 5,
+      "c": 0,
+      "originx": 1,
+      "originy": 14
+    },
+    "93": {
+      "ch": 93,
+      "u": 40,
+      "v": 142,
+      "width": 5,
+      "height": 18,
+      "a": 0,
+      "b": 6,
+      "c": 0,
+      "originx": 0,
+      "originy": 14
+    },
+    "169": {
+      "ch": 169,
+      "u": 482,
+      "v": 210,
+      "width": 16,
+      "height": 16,
+      "a": 0,
+      "b": 16,
+      "c": 0,
+      "originx": 0,
+      "originy": 16
+    }
+  },
+  "limits": [
+    "Source selection is conditional on the C4j nine-mod profile.",
+    "No texture payload or native raster outcome is distributed."
+  ]
+}

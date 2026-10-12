@@ -1,0 +1,2735 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "profile": "owner-nine-active from vfs-winners.json",
+  "qualification": "DATA derivation after successful ordinary activation/rebuild; not a native IncludeFileList capture or tutorial-mode mount trace.",
+  "provenance": [
+    "BINARY UI-C4L-INCLUDE-IDENTITY",
+    "BINARY UI-C4L-INCLUDE-INSERT",
+    "BINARY UI-C4L-INCLUDE-ENUM",
+    "DATA C4j query and files independently rechecked"
+  ],
+  "inputs": {
+    "vfs_manifest_sha256": "21d6257d52eb1ac396f78109f4f88baad2a1fabd4dfa92eb8b07e2d8a4a8e6ea",
+    "mods_database_sha256": "2c955b0c34cb65d3fe8c3f16091d935697d4c2df37eec05c6429cb323dd71d44",
+    "sqlite_version": "3.7.17",
+    "sqlite_reader_sha256": "71243574d3e63688bdc36819205b51a0637a6b6c6bee003cf7afef2237af06d2",
+    "sqlite_reader_source_sha256": "454859180820c81c2214539faa4bda82eabcf853e8c15ba18dde63f40788996e",
+    "import_query_rows_sha256": "0f9e1c43571beb9899240d18c4466d8bf6a0aea06608235ff61c536d89dd36ff",
+    "mounted_lua_inventory_sha256": "afd911cd96577186402df8e3fdaf8fc96ee86f0232c39070b1539af9ed92afe2",
+    "consumer": {
+      "path": "game/Assets/Tutorial/lua/Tutorial_MainGame.lua",
+      "sha256": "3ef3b8d665ca9c453df250f5cc9bf6902314de98ccceb4a3504c69d16aed5e86",
+      "bytes": 3158
+    }
+  },
+  "query": {
+    "plan": [
+      [
+        0,
+        0,
+        1,
+        "SCAN TABLE Mods (~2 rows)"
+      ],
+      [
+        0,
+        1,
+        0,
+        "SEARCH TABLE ModFiles USING INDEX sqlite_autoindex_ModFiles_1 (ModID=? AND Version=?) (~11 rows)"
+      ]
+    ],
+    "provenance": "BINARY UI-C4J-VFS-MODS / UI-C4J-VFS-IMPORT; DATA pinned SQLite execution",
+    "sql": "Select EvaluatedPath from ModFiles natural join Mods where Mods.Activated = 1 and Import = 1;"
+  },
+  "identity": "The secondary application index is the same newly created Modding index registered with the global mount collection, named Modding, and populated from the active Import=1 query.",
+  "ordering": "Ascending native hash bucket; forward chains. Successful same-key replacement removes its old node and appends at the end of that bucket, so last successful query index orders surviving same-bucket names.",
+  "counts": {
+    "query_rows": 1868,
+    "existing_rows_verified": 1820,
+    "missing_rows_verified": 48,
+    "existing_unique_keys": 1793,
+    "secondary_lua_entries": 260,
+    "same_bucket_lua_groups": 2
+  },
+  "secondary_lua_sha256_canonical": "b9d4dd13f15c1127709160ef691af556521e50edb1711bac3ca77b8f5c241f19",
+  "secondary_lua": [
+    {
+      "bytes": 13730,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/PlotMouseoverInclude.lua",
+      "query_index": 1632,
+      "sha256": "861d0e15dd3b82182235832611de973abe389a6dadf83b3b1239b13bd83a8939",
+      "key": "plotmouseoverinclude.lua",
+      "bucket": 40
+    },
+    {
+      "bytes": 743,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Hashify.lua",
+      "query_index": 496,
+      "sha256": "ee0d36ed67536db9f0531fab98e5e5f4aa494a200a8f874a9ba18ff6f773334e",
+      "key": "cpk.table.hashify.lua",
+      "bucket": 246
+    },
+    {
+      "bytes": 156,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.TrimDirection.lua",
+      "query_index": 508,
+      "sha256": "3a13d973d87737d3b4cdff74ebedba0937afbdb064f6330470fed56e85909bff",
+      "key": "cpk.text.trimdirection.lua",
+      "bucket": 340
+    },
+    {
+      "bytes": 76533,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+      "query_index": 1613,
+      "sha256": "56179766d60d0bad08edbfa79e41cc1acf98db32edd04ced03608b963368bc54",
+      "key": "discussiondialog.lua",
+      "bucket": 507
+    },
+    {
+      "bytes": 484,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsNil.lua",
+      "query_index": 513,
+      "sha256": "483cebdb23b94e90a609413629a22d0fba4d38091bd0de9e33970bf1a954f71e",
+      "key": "cpk.type.isnil.lua",
+      "bucket": 786
+    },
+    {
+      "bytes": 310,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Args/CPK.Args.Empty.lua",
+      "query_index": 457,
+      "sha256": "a383598e1f75a2631cb59ba75b6e3790655b359307c50533be01aae33f5241dc",
+      "key": "cpk.args.empty.lua",
+      "bucket": 811
+    },
+    {
+      "bytes": 332,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsUserdata.lua",
+      "query_index": 519,
+      "sha256": "452a1224c83df8d0305ea61b0b80a56d1e343f3cade67249076628e23da7ae8f",
+      "key": "cpk.type.isuserdata.lua",
+      "bucket": 826
+    },
+    {
+      "bytes": 259,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsFunction.lua",
+      "query_index": 464,
+      "sha256": "632de7f222e5fbdc4d8ce9c56a93a4646436b55f4b785fda24c74290555412c9",
+      "key": "cpk.assert.isfunction.lua",
+      "bucket": 899
+    },
+    {
+      "bytes": 35414,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua",
+      "query_index": 415,
+      "sha256": "33b4725b6588fb46f8af3e39f05cbd0b731200c7affa22fb351d54ce4536287a",
+      "key": "techbuttoninclude.lua",
+      "bucket": 901
+    },
+    {
+      "bytes": 94915,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "query_index": 1729,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51",
+      "key": "unitpanel.lua",
+      "bucket": 951
+    },
+    {
+      "bytes": 1038,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsCallable.lua",
+      "query_index": 510,
+      "sha256": "c0a2cd20b77c1551fdc848af4bc0fabe1db4e76162a38169f1e5819b186d4c37",
+      "key": "cpk.type.iscallable.lua",
+      "bucket": 967
+    },
+    {
+      "bytes": 2788,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "query_index": 426,
+      "sha256": "61225073fcbac3492558e0c94f172fff901f8f3c0211540789fa680b27e0572a",
+      "key": "newerapopup.lua",
+      "bucket": 1036
+    },
+    {
+      "bytes": 5380,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/New UI/CityEventsInfo.lua",
+      "query_index": 377,
+      "sha256": "9795a0a0f7b70c5a9a3a73ef75f970d4f0d01cf8d0ad610cf33dc9ef441dfd1a",
+      "key": "cityeventsinfo.lua",
+      "bucket": 1130
+    },
+    {
+      "bytes": 26856,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/North_vs_South.lua",
+      "query_index": 1685,
+      "sha256": "3ee7f4a6fc6259f57dfec06546911bfb8b48c092461a1cc33acb7a225abe71b8",
+      "key": "north_vs_south.lua",
+      "bucket": 1169
+    },
+    {
+      "bytes": 1235,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Merge.lua",
+      "query_index": 498,
+      "sha256": "69471df351f2fe113142efdb9f6eefbe52aed07d8054ee2b8eded2bcc6ffdebf",
+      "key": "cpk.table.merge.lua",
+      "bucket": 1205
+    },
+    {
+      "bytes": 2196,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_MiniMap.lua",
+      "query_index": 1818,
+      "sha256": "347658df761edf39d65ce6c7f3aa71cdd6ebaee9d6e88e59b095c636ef84fd76",
+      "key": "ige_minimap.lua",
+      "bucket": 1429
+    },
+    {
+      "bytes": 10530,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/Bombardment.lua",
+      "query_index": 410,
+      "sha256": "ebe2cb27202145ebce250360794ce801e10e4429b690507dadc3c95aaf9b558b",
+      "key": "bombardment.lua",
+      "bucket": 1521
+    },
+    {
+      "bytes": 55230,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.lua",
+      "query_index": 1701,
+      "sha256": "6c98e5fd041a701cce61404bd6aca8082fc50f40c45817c14c1a8306fed5f14b",
+      "key": "citystatediplopopup.lua",
+      "bucket": 1618
+    },
+    {
+      "bytes": 33876,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Amazon_XP.lua",
+      "query_index": 1668,
+      "sha256": "2cbed21e3d95dfa69ad7243cdca98b19939176c412fd8021afe3d8231c722af4",
+      "key": "amazon_xp.lua",
+      "bucket": 1651
+    },
+    {
+      "bytes": 306,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsCallable.lua",
+      "query_index": 463,
+      "sha256": "66eb651f2a2ef232633efe2ed141dd3e3baf3d8822ab4730f59c21d2fe0ee75d",
+      "key": "cpk.assert.iscallable.lua",
+      "bucket": 1699
+    },
+    {
+      "bytes": 26715,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
+      "query_index": 1615,
+      "sha256": "a8bda280791e8720e8b369fcc67b38a6885b56d0ba8cc86eef839ae8831bc3bc",
+      "key": "economicgeneralinfo.lua",
+      "bucket": 1901
+    },
+    {
+      "bytes": 24801,
+      "exists": true,
+      "path": "mods/(4a) Squads for VP/ThirdParty/TableSaverLoader.lua",
+      "query_index": 1736,
+      "sha256": "4fa548725137198856aaf98917acb3001a1843552b6ba5effbbad256f637ebbd",
+      "key": "tablesaverloader.lua",
+      "bucket": 1967
+    },
+    {
+      "bytes": 417,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/String/CPK.String.PadStart.lua",
+      "query_index": 493,
+      "sha256": "8d8ebd53b4b8a228239d00e65221a7945dad618545e701917e81e2eca87d27b9",
+      "key": "cpk.string.padstart.lua",
+      "bucket": 1970
+    },
+    {
+      "bytes": 15019,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+      "query_index": 449,
+      "sha256": "68c9b086e7c5ec63f1c6cbb77307bb3110499f7590aefcd224c90c871cbb6a1c",
+      "key": "yieldiconmanager.lua",
+      "bucket": 2103
+    },
+    {
+      "bytes": 11649,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/ChooseTradeUnitNewHome.lua",
+      "query_index": 1599,
+      "sha256": "e8e0dc3e8faacd8590c0ad209c9f3091c2b78d999dfffe5f8ca96646fbf6df02",
+      "key": "choosetradeunitnewhome.lua",
+      "bucket": 2160
+    },
+    {
+      "bytes": 43987,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_API_Data.lua",
+      "query_index": 1831,
+      "sha256": "4dddc237c2b986ea588d64e7a39cccd0a30341f8fce5165308c32f1378d222fc",
+      "key": "ige_api_data.lua",
+      "bucket": 2161
+    },
+    {
+      "bytes": 3948,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/String/CPK.String.Distance.lua",
+      "query_index": 490,
+      "sha256": "ea82f669bfc305b46f828f967908c45ee926125a74e19ca3c6171fdca18dceaa",
+      "key": "cpk.string.distance.lua",
+      "bucket": 2339
+    },
+    {
+      "bytes": 19705,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_API_Terrain.lua",
+      "query_index": 1834,
+      "sha256": "1908b10da58daa97ea180537a9f05a4caa8c0f96f0c675dd6d48ab101efe4d28",
+      "key": "ige_api_terrain.lua",
+      "bucket": 2373
+    },
+    {
+      "bytes": 2633,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.Queue.lua",
+      "query_index": 537,
+      "sha256": "3c723b060218e3d767e80a018b7182f6a2756aa256d375c92839e259c2fccd11",
+      "key": "cpk.util.queue.lua",
+      "bucket": 2510
+    },
+    {
+      "bytes": 48077,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+      "query_index": 1727,
+      "sha256": "49020c65243c09988e8af2f554005a39640e8fbab35d8b020e156c2b927385c6",
+      "key": "unitflagmanager.lua",
+      "bucket": 2570
+    },
+    {
+      "bytes": 4033,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Controller_Fog.lua",
+      "query_index": 1840,
+      "sha256": "a40517e815efdda730868b788fdcc666ec06de0aafb98019afa55fa9283934a2",
+      "key": "ige_controller_fog.lua",
+      "bucket": 2748
+    },
+    {
+      "bytes": 953,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/Format/CPK.Util.Format.Duration.lua",
+      "query_index": 542,
+      "sha256": "1ee77d4a4b15d4beb1c049c4a385c389b8839cfe47a5d5b263c2a16f86c815b5",
+      "key": "cpk.util.format.duration.lua",
+      "bucket": 2759
+    },
+    {
+      "bytes": 6912,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/VPUI/VPUI_core.lua",
+      "query_index": 454,
+      "sha256": "7186b6bb6f4ef87b2e1f796944a61b25a634452f414fa14cd81d6c3839509588",
+      "key": "vpui_core.lua",
+      "bucket": 2832
+    },
+    {
+      "bytes": 544,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsTable.lua",
+      "query_index": 517,
+      "sha256": "5ca4e12e202d2a0f6926049b841f5af2eadf9b7e951e819370df9c0989263ad8",
+      "key": "cpk.type.istable.lua",
+      "bucket": 2908
+    },
+    {
+      "bytes": 24433,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictFactBook.lua",
+      "query_index": 1764,
+      "sha256": "5dc66796c4f1490b387b0ebdf6faca707b96e313435ffb61eb847e60af555252",
+      "key": "infoaddictfactbook.lua",
+      "bucket": 2913
+    },
+    {
+      "bytes": 4905,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Utils.lua",
+      "query_index": 1844,
+      "sha256": "a24b92b3aeab9f1a0402675a6b96bd0eec92e766f9441c226ea9f364772f6568",
+      "key": "ige_utils.lua",
+      "bucket": 2994
+    },
+    {
+      "bytes": 32666,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemLoading.lua",
+      "query_index": 1750,
+      "sha256": "f0e7dba0b4272048919dfdbdebe6024ee41b2a3505c4fecd333d08f4c35e18d6",
+      "key": "ynaemloading.lua",
+      "bucket": 3048
+    },
+    {
+      "bytes": 1046,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Misc/CPK.Misc.CustomModOptionEnabled.lua",
+      "query_index": 489,
+      "sha256": "4b01919bdb3e5e8821b61cb10f77db1e5bdf196f7e7df536847a3561e42de373",
+      "key": "cpk.misc.custommodoptionenabled.lua",
+      "bucket": 3175
+    },
+    {
+      "bytes": 23648,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/ChooseInternationalTradeRoutePopup.lua",
+      "query_index": 1596,
+      "sha256": "3dbd6f05c3b8edf336c9434a05e650866ea7c7b83b91d847b4de917af3d41b06",
+      "key": "chooseinternationaltraderoutepopup.lua",
+      "bucket": 3180
+    },
+    {
+      "bytes": 3195,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.Color.lua",
+      "query_index": 535,
+      "sha256": "609dc54ef199e04a1a3dbf581d0780df55f539de576504e40b8c292fefd58e41",
+      "key": "cpk.util.color.lua",
+      "bucket": 3200
+    },
+    {
+      "bytes": 241,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsInteger.lua",
+      "query_index": 465,
+      "sha256": "03c7f6d190c710ad6eefe0dea78ca713f57da7267e6d054731e48889ccb32511",
+      "key": "cpk.assert.isinteger.lua",
+      "bucket": 3345
+    },
+    {
+      "bytes": 658,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/New UI/OverlayAntiquities_MiniMapOverlayHook.lua",
+      "query_index": 1594,
+      "sha256": "fcfa6eadb8922f1b367ca1d6aff6a946b114a54fd7ec7a9e46f3bf29bec3bd17",
+      "key": "overlayantiquities_minimapoverlayhook.lua",
+      "bucket": 3407
+    },
+    {
+      "bytes": 1071,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Pipe.lua",
+      "query_index": 483,
+      "sha256": "6c957bf4d9d13db4ee0cea896abed2f767f70dc697eb67d44078604d758cb3af",
+      "key": "cpk.fp.pipe.lua",
+      "bucket": 3460
+    },
+    {
+      "bytes": 143,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemCityMap.lua",
+      "query_index": 1747,
+      "sha256": "1ab30195fcccfb30341e1956275c31371f4c56b0c4ad902e21730529ea09f420",
+      "key": "ynaemcitymap.lua",
+      "bucket": 3488
+    },
+    {
+      "bytes": 57328,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "query_index": 1641,
+      "sha256": "97289cd7d1a2098b89c543456b4574fe93e51aeba01d79287de2da7bb82f9071",
+      "key": "victoryprogress.lua",
+      "bucket": 3665
+    },
+    {
+      "bytes": 1316,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.IsKind.lua",
+      "query_index": 524,
+      "sha256": "74fea25a1a05afe9d7f4efe2c698e2bb37d42e0b5af0636f4e8bca5440437e0b",
+      "key": "cpk.ui.control.iskind.lua",
+      "bucket": 3734
+    },
+    {
+      "bytes": 1870,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictLogger.lua",
+      "query_index": 1769,
+      "sha256": "c0ee50e5bbfce0f6f79b6a4e7fee72f21cce1e44e9391c837c952239a927e083",
+      "key": "infoaddictlogger.lua",
+      "bucket": 3751
+    },
+    {
+      "bytes": 5427,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/PathHelpManager.lua",
+      "query_index": 429,
+      "sha256": "54311f9b12fafbddffcfc8ddc59acc8530556d3f0dcec4da2f0d1e12763a1a92",
+      "key": "pathhelpmanager.lua",
+      "bucket": 3843
+    },
+    {
+      "bytes": 2931,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "query_index": 440,
+      "sha256": "a94fc73165dabec5dffbc268c57fdd0cbdfa50ded2173674d003a36b29e5083b",
+      "key": "techawardpopup.lua",
+      "bucket": 3897
+    },
+    {
+      "bytes": 13281,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/Override/WorldBuilderRandomItems.lua",
+      "query_index": 1753,
+      "sha256": "f7116887dcdae412311ffdb497956adad9a3d7bf2dde52e8a9f8162b81c27cd0",
+      "key": "worldbuilderrandomitems.lua",
+      "bucket": 3900
+    },
+    {
+      "bytes": 111029,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua",
+      "query_index": 1605,
+      "sha256": "24cf1fc1ce3aab395413d4261d00247f294c5e7f4315ad2b45287c8686e482f8",
+      "key": "cultureoverview.lua",
+      "bucket": 3974
+    },
+    {
+      "bytes": 19656,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/West_vs_East.lua",
+      "query_index": 1691,
+      "sha256": "ea1cdd09bcb323659c5487ddff2eec1623f5f36c4e63d25c6b0e2aa0bf521967",
+      "key": "west_vs_east.lua",
+      "bucket": 3999
+    },
+    {
+      "bytes": 936,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/String/CPK.String.Escape.lua",
+      "query_index": 491,
+      "sha256": "9f132e767d98f76904823a1ed6d8c4c8d51c5ec43d2c46630d4ca84cd6532aa9",
+      "key": "cpk.string.escape.lua",
+      "bucket": 4086
+    },
+    {
+      "bytes": 116395,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+      "query_index": 1704,
+      "sha256": "29a8668f72619e0763d1f94b936f6c4b1d9e99f748ff3312d8855ef412e84db8",
+      "key": "cityview.lua",
+      "bucket": 4090
+    },
+    {
+      "bytes": 7152,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_PoliciesPanel.lua",
+      "query_index": 1854,
+      "sha256": "43c23773b8d9abda4bfad5d392ec2827a41999e15791a16323cf95ceec5f3953",
+      "key": "ige_policiespanel.lua",
+      "bucket": 4127
+    },
+    {
+      "bytes": 1108,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Compose.lua",
+      "query_index": 479,
+      "sha256": "4ac08be98b00e848c102865e09dfc7a7a072aee29928644b17f883d6e3753b95",
+      "key": "cpk.fp.compose.lua",
+      "bucket": 4129
+    },
+    {
+      "bytes": 4167,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemFunctions.lua",
+      "query_index": 1749,
+      "sha256": "8da791159d0ed4fad136cb0e26aeb6cc2fffe5507a51a4be90e70666aff7d6ae",
+      "key": "ynaemfunctions.lua",
+      "bucket": 4150
+    },
+    {
+      "bytes": 441,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsInteger.lua",
+      "query_index": 512,
+      "sha256": "eb73c9c14294d97e357808ed76d049d6ae8d9f7db5e1c56119a1eb613d9a688b",
+      "key": "cpk.type.isinteger.lua",
+      "bucket": 4172
+    },
+    {
+      "bytes": 19408,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua",
+      "query_index": 1763,
+      "sha256": "353236b33bff962051a4f9a9fe09aa2b7b34f0f4cdb64ef241e625d2c3d6faed",
+      "key": "infoaddictdatamanager.lua",
+      "bucket": 4196
+    },
+    {
+      "bytes": 18113,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Four_Corners.lua",
+      "query_index": 1678,
+      "sha256": "e909b34ccaa9c0868096694632b2abd339a8a83b9d52de750a954ecbdf053894",
+      "key": "four_corners.lua",
+      "bucket": 4204
+    },
+    {
+      "bytes": 82503,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+      "query_index": 1710,
+      "sha256": "215b685ed089a5a3eec46d46100e8fc8520576e0493b128cfb21cab3a0cab8e5",
+      "key": "eui_tooltip_library.lua",
+      "bucket": 4220
+    },
+    {
+      "bytes": 49138,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+      "query_index": 1703,
+      "sha256": "72d8ce60f5ebf28b360de59026f42375063d29c4f87ed238e451e0567330627a",
+      "key": "citystatestatushelper.lua",
+      "bucket": 4349
+    },
+    {
+      "bytes": 24783,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+      "query_index": 1709,
+      "sha256": "a266b75bc6413a21ff09fafa0cf30f0928029fe1da0cf7122ddc791b541fb708",
+      "key": "eui_core_library.lua",
+      "bucket": 4486
+    },
+    {
+      "bytes": 47643,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictHistoricalData.lua",
+      "query_index": 1765,
+      "sha256": "1da0c51733fa224245ad59c889f8415da54bb884ea14976a8b8b818f3940461c",
+      "key": "infoaddicthistoricaldata.lua",
+      "bucket": 4507
+    },
+    {
+      "bytes": 29654,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/MonopoliesInfo.lua",
+      "query_index": 1718,
+      "sha256": "d12c2a9e8586dca23375dcdd814dfd116219282a36c20daa712bd0dd0f6be1bb",
+      "key": "monopoliesinfo.lua",
+      "bucket": 4545
+    },
+    {
+      "bytes": 9253,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/PopulateUniques.lua",
+      "query_index": 1723,
+      "sha256": "ca51df45795786c311304a988719990a35e84aa8dc02f811329d47297dd74ef2",
+      "key": "populateuniques.lua",
+      "bucket": 4577
+    },
+    {
+      "bytes": 5308,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicOverview.lua",
+      "query_index": 1617,
+      "sha256": "46a61d89b8a5799f35da5d35542637efa2e0bcc86c3dddc9e0dd6475b7253f68",
+      "key": "economicoverview.lua",
+      "bucket": 4855
+    },
+    {
+      "bytes": 586,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsThread.lua",
+      "query_index": 518,
+      "sha256": "7bd3c72b4cb00a1513fbad87abb00d04564c7f28c57b82ace8b12264ff378007",
+      "key": "cpk.type.isthread.lua",
+      "bucket": 4913
+    },
+    {
+      "bytes": 4304,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictOptions.lua",
+      "query_index": 1770,
+      "sha256": "38c74072fe8190456ee682c8662a8004c78bd055142dd56dd7e0bfc1b2feabc2",
+      "key": "infoaddictoptions.lua",
+      "bucket": 4967
+    },
+    {
+      "bytes": 561,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsString.lua",
+      "query_index": 516,
+      "sha256": "7c4ed0f3a7fcf3278914e1479bcfc68180a9349561b1e5837dd0fe6a786a5c98",
+      "key": "cpk.type.isstring.lua",
+      "bucket": 4995
+    },
+    {
+      "bytes": 5323,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Controller_Core.lua",
+      "query_index": 1838,
+      "sha256": "085cd5a1c6c424b77dfefda3f4d3ea17f5953e6c29e575a664520778669ae053",
+      "key": "ige_controller_core.lua",
+      "bucket": 5088
+    },
+    {
+      "bytes": 13681,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/HappinessInfo.lua",
+      "query_index": 1711,
+      "sha256": "ffc2085c21fbd9c91b9aa5e2322b82a9ce2882154e25c3c0767d3a659b70e5a5",
+      "key": "happinessinfo.lua",
+      "bucket": 5114
+    },
+    {
+      "bytes": 898,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Empty.lua",
+      "query_index": 495,
+      "sha256": "2d31ce3c5a1d7e2f38a462382ad8c3d3eb1427dd053ee0b037d3f57aa5c6ba4f",
+      "key": "cpk.table.empty.lua",
+      "bucket": 5163
+    },
+    {
+      "bytes": 3131,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_AlertStack.lua",
+      "query_index": 1810,
+      "sha256": "02dca6a5c23994cc67fea7349221a8a517e6c05b55bcd40a4400c7d0258ca4ec",
+      "key": "ige_alertstack.lua",
+      "bucket": 5177
+    },
+    {
+      "bytes": 408,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Args/CPK.Args.Unpack.lua",
+      "query_index": 460,
+      "sha256": "59b423a08f3d75165fbfc32f13aca3234ac42c473c46b4bb84aefc70ab8143e3",
+      "key": "cpk.args.unpack.lua",
+      "bucket": 5225
+    },
+    {
+      "bytes": 482,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+      "query_index": 505,
+      "sha256": "8b2fb642352cfcc36d35a61b178a388df30ef6f323fed1048f13fd526fdffca0",
+      "key": "cpk.text.formatinteger.lua",
+      "bucket": 5287
+    },
+    {
+      "bytes": 17843,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/WhosWinningPopup.lua",
+      "query_index": 1643,
+      "sha256": "718a7dbe4716d8b5f535a2fe58774bafa960cc165394d08a2c21c269395414d9",
+      "key": "whoswinningpopup.lua",
+      "bucket": 5296
+    },
+    {
+      "bytes": 23246,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "query_index": 436,
+      "sha256": "221d4830c2952de9894c6e7d9f0e994fc623ab6691fc8eff38342872abbd3c2a",
+      "key": "savemenu.lua",
+      "bucket": 5313
+    },
+    {
+      "bytes": 9276,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.Benchmark.lua",
+      "query_index": 534,
+      "sha256": "bfaef0272a73ba607176b92a7f2e4d83615491f5e542c220235d90a0a23d061b",
+      "key": "cpk.util.benchmark.lua",
+      "bucket": 5321
+    },
+    {
+      "bytes": 49675,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+      "query_index": 1644,
+      "sha256": "50f79d0f54445499a531c541ae992ee614aedbfd209ef06f47c99e92209ae7f2",
+      "key": "worldview.lua",
+      "bucket": 5476
+    },
+    {
+      "bytes": 33189,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+      "query_index": 1714,
+      "sha256": "902088900558ce0a2251006c7eb93aa056173a5d32b7b9ed58ba446c6c0b6ecf",
+      "key": "leaderheadroot.lua",
+      "bucket": 5535
+    },
+    {
+      "bytes": 6065,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/New UI/CityRecentEventsInfo.lua",
+      "query_index": 379,
+      "sha256": "37f59e716e21418ba85632c457f4cc92169519d5a8fb78f003f52ab09b680430",
+      "key": "cityrecenteventsinfo.lua",
+      "bucket": 5556
+    },
+    {
+      "bytes": 584,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsFunction.lua",
+      "query_index": 511,
+      "sha256": "fc4720061ad1a189249e09210bf6c9152e6a51f384965b3c01a7eae7a343cde8",
+      "key": "cpk.type.isfunction.lua",
+      "bucket": 5627
+    },
+    {
+      "bytes": 36392,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/TradeRouteOverview.lua",
+      "query_index": 1638,
+      "sha256": "833c27431bd979c7c448ca2c433ea582855618a3ac58d01919857a4012e2413c",
+      "key": "traderouteoverview.lua",
+      "bucket": 5737
+    },
+    {
+      "bytes": 2423,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictHooks.lua",
+      "query_index": 1766,
+      "sha256": "58bd4b7be512e2ace186698dd196d68c613da7e4113a4a361ff9f645d5a3a955",
+      "key": "infoaddicthooks.lua",
+      "bucket": 5778
+    },
+    {
+      "bytes": 20373,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_StrategicMap.lua",
+      "query_index": 1826,
+      "sha256": "eed84e5bfdf1398c1443cf224b3af099b921e0db5f2ba02a8082ad235912d6dd",
+      "key": "ige_strategicmap.lua",
+      "bucket": 5778
+    },
+    {
+      "bytes": 598,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/Instance/CPK.UI.Control.Instance.Move.lua",
+      "query_index": 533,
+      "sha256": "1d0216d49b91f0b84c36e8e818c16f644763271f3b709f88e46cf4d0934a557d",
+      "key": "cpk.ui.control.instance.move.lua",
+      "bucket": 5915
+    },
+    {
+      "bytes": 259,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsUserdata.lua",
+      "query_index": 472,
+      "sha256": "aae96e1ebdc6409d626941a619efa67dbf2c90dffe5e85b7c15c6caa2506d9ac",
+      "key": "cpk.assert.isuserdata.lua",
+      "bucket": 5936
+    },
+    {
+      "bytes": 6406,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/ChooseMayaBonus.lua",
+      "query_index": 1598,
+      "sha256": "5a9cad69b03783de842d60024ad19287b9a6a5d6946795ca2bb86682c911abe1",
+      "key": "choosemayabonus.lua",
+      "bucket": 5994
+    },
+    {
+      "bytes": 2310,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/FLuaVector.lua",
+      "query_index": 411,
+      "sha256": "0ea8670d42ffe3ddfbdbe27115dc8015dc148162dcafd6bdeaf596c28960972e",
+      "key": "fluavector.lua",
+      "bucket": 6011
+    },
+    {
+      "bytes": 37320,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Great_Plains_XP.lua",
+      "query_index": 1680,
+      "sha256": "cc32687171987c305e22ecc163889a1322e5502b47ad612ca8782e8b12f6c7b5",
+      "key": "great_plains_xp.lua",
+      "bucket": 6015
+    },
+    {
+      "bytes": 277,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsNotNil.lua",
+      "query_index": 514,
+      "sha256": "98c2a60917a4fd4abef03bdbebd01383201944717d5675691b770cd4f2b05de7",
+      "key": "cpk.type.isnotnil.lua",
+      "bucket": 6020
+    },
+    {
+      "bytes": 27580,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/EMP/Sandstorm.lua",
+      "query_index": 1676,
+      "sha256": "ff06195543bb1544067759d561f9381b1b0b75853ace445b2fce9b0e9c38b827",
+      "key": "sandstorm.lua",
+      "bucket": 6123
+    },
+    {
+      "bytes": 5069,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "query_index": 1716,
+      "sha256": "b2b6c5ff21cd96a8c7117fef0c01624e46a5e0d397e71a18c3c28b48e19fb209",
+      "key": "loadscreen.lua",
+      "bucket": 6149
+    },
+    {
+      "bytes": 1005,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Resize.lua",
+      "query_index": 527,
+      "sha256": "302f24ecd063717d56be371f78e2b08d2badf94e127ac915534f850680dfa2b5",
+      "key": "cpk.ui.control.resize.lua",
+      "bucket": 6211
+    },
+    {
+      "bytes": 421175,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/AssignStartingPlots.lua",
+      "query_index": 1595,
+      "sha256": "1dde66859d35a909ee30367a6990f67700482f19f6840fcf7ca5d4c4e5cbd4fa",
+      "key": "assignstartingplots.lua",
+      "bucket": 6415
+    },
+    {
+      "bytes": 4842,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/New UI/OverlayAntiquities.lua",
+      "query_index": 1592,
+      "sha256": "afc589cdf66075c87d03477f00ce5f8d99284cfc733998cb90b203e54a0da55f",
+      "key": "overlayantiquities.lua",
+      "bucket": 6429
+    },
+    {
+      "bytes": 187881,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+      "query_index": 1726,
+      "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28",
+      "key": "tradelogic.lua",
+      "bucket": 6556
+    },
+    {
+      "bytes": 457,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Reverse.lua",
+      "query_index": 501,
+      "sha256": "eebf8c75a0063d2145b841631159b56e424879e13c79d48d112a74754c08e753",
+      "key": "cpk.table.reverse.lua",
+      "bucket": 6564
+    },
+    {
+      "bytes": 673,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Inspect.lua",
+      "query_index": 523,
+      "sha256": "a483b13c8e083e3b89c7b9a00050e8adf7fc3eced95584a7b3cc7ddfcfbee74c",
+      "key": "cpk.ui.control.inspect.lua",
+      "bucket": 6616
+    },
+    {
+      "bytes": 121,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Loader.lua",
+      "query_index": 1842,
+      "sha256": "7b4d65c11f9ebefc282c2dbcf6c29c5529f391ff97ade3a3c1c7416390a7a105",
+      "key": "ige_loader.lua",
+      "bucket": 6624
+    },
+    {
+      "bytes": 3619,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/Instance/CPK.UI.Control.Instance.Make.lua",
+      "query_index": 531,
+      "sha256": "b33b75b96084c97f196cc8126f0f52849fea579c04705310ac63ba34414b1549",
+      "key": "cpk.ui.control.instance.make.lua",
+      "bucket": 6675
+    },
+    {
+      "bytes": 662,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Enable.lua",
+      "query_index": 521,
+      "sha256": "71f60d078c1cceceb464dbcfeccc05578f8e75890ae8141bb474816da9deb1ca",
+      "key": "cpk.ui.control.enable.lua",
+      "bucket": 6740
+    },
+    {
+      "bytes": 21622,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/FeatureGenerator.lua",
+      "query_index": 1620,
+      "sha256": "702e736438a9169cd1d9dd09dda1567b463bf906fe0451d46280f62fe9cea127",
+      "key": "featuregenerator.lua",
+      "bucket": 6760
+    },
+    {
+      "bytes": 419,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimal.lua",
+      "query_index": 503,
+      "sha256": "b5459c0e8d33ba0b2e9030c5fcc5d43ecc65f540b9df1560de41a4f5799b0912",
+      "key": "cpk.text.formatdecimal.lua",
+      "bucket": 6783
+    },
+    {
+      "bytes": 442,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Keys.lua",
+      "query_index": 497,
+      "sha256": "92ebe4e6c424a6da3a3c42ce0e33b58830c56196d36e6f2f7e52fc75332369a5",
+      "key": "cpk.table.keys.lua",
+      "bucket": 7023
+    },
+    {
+      "bytes": 12827,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictLib.lua",
+      "query_index": 1768,
+      "sha256": "71c0f97ddc4dc03553655cd0bf5dc2c49fcccdec63b45b19e8756c7eb6efd692",
+      "key": "infoaddictlib.lua",
+      "bucket": 7190
+    },
+    {
+      "bytes": 44188,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Skirmish.lua",
+      "query_index": 1689,
+      "sha256": "3b6cdd03921a73fabf5f6f3c03e1e3863085421dcc471a41bb3940f15711d17f",
+      "key": "skirmish.lua",
+      "bucket": 7250
+    },
+    {
+      "bytes": 329,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Identity.lua",
+      "query_index": 481,
+      "sha256": "447ff7df2ef70f01e946abb0842b6e0d4f5a8453c41de1443d2185324a4d52f9",
+      "key": "cpk.fp.identity.lua",
+      "bucket": 7289
+    },
+    {
+      "bytes": 1190,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/Instance/CPK.UI.Control.Instance.Free.lua",
+      "query_index": 530,
+      "sha256": "9ff7496a17d6f28fd5420acf007d57025b7aee48079c127591811a8024f39497",
+      "key": "cpk.ui.control.instance.free.lua",
+      "bucket": 7323
+    },
+    {
+      "bytes": 50560,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+      "query_index": 1724,
+      "sha256": "23d2197949bd6fc5ee3bf3038e73dcb22d8136dc334ef8135a0d5fa6bc8ff4f7",
+      "key": "socialpolicypopup.lua",
+      "bucket": 7352
+    },
+    {
+      "bytes": 28514,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Rainforest.lua",
+      "query_index": 1686,
+      "sha256": "ab57ddb9ad05379d36498c539c333f8740688ee282a487c5f48922a616775f5f",
+      "key": "rainforest.lua",
+      "bucket": 7354
+    },
+    {
+      "bytes": 2498,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.StringBuilder.lua",
+      "query_index": 539,
+      "sha256": "d9d559284abc526301235176fd61330f108119d636d5593b140a5cf1b0971e04",
+      "key": "cpk.util.stringbuilder.lua",
+      "bucket": 7378
+    },
+    {
+      "bytes": 12541,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/NotificationLogPopup.lua",
+      "query_index": 427,
+      "sha256": "5f79b9a27285a2f5c868104bf85f714c37a6e2ccc954e883afc7bc40f2623498",
+      "key": "notificationlogpopup.lua",
+      "bucket": 7397
+    },
+    {
+      "bytes": 20358,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+      "query_index": 385,
+      "sha256": "f60c3de875f598ef1624e5171b70409ae162bcd1e0f84a687fee1776601657e1",
+      "key": "actioninfopanel.lua",
+      "bucket": 7402
+    },
+    {
+      "bytes": 70909,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+      "query_index": 400,
+      "sha256": "aea05e732dcb44eef69013b3e15fc22b816ee6e4e2d685be95c4978c6a47812a",
+      "key": "enemyunitpanel.lua",
+      "bucket": 7557
+    },
+    {
+      "bytes": 710,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Misc/CPK.Misc.AsPercentage.lua",
+      "query_index": 488,
+      "sha256": "b7b4448affdece4887e8cf52130c875efb50e0cd95cbac609735460cc6e1945d",
+      "key": "cpk.misc.aspercentage.lua",
+      "bucket": 7669
+    },
+    {
+      "bytes": 561,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsNumber.lua",
+      "query_index": 515,
+      "sha256": "b5b5977a116e19198f17ef43c439944fc14a5934af90930ad09e6ca96bf4a2f2",
+      "key": "cpk.type.isnumber.lua",
+      "bucket": 7779
+    },
+    {
+      "bytes": 247,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsThread.lua",
+      "query_index": 471,
+      "sha256": "b5adef4a45ba92a7e772e633289dcc298705be181fcea7cd0b204ef13b75f13a",
+      "key": "cpk.assert.isthread.lua",
+      "bucket": 7780
+    },
+    {
+      "bytes": 227,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsNil.lua",
+      "query_index": 466,
+      "sha256": "fe5aab224b9ba37feb6dbc8085e524c64da17909ac3adbd250e5de91d356c0ad",
+      "key": "cpk.assert.isnil.lua",
+      "bucket": 7783
+    },
+    {
+      "bytes": 5456,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "query_index": 1630,
+      "sha256": "6307a4752e48b3e03fa602b06db7d2d67a167363d60d28ed467a9d1f05b53707",
+      "key": "naturalwonderpopup.lua",
+      "bucket": 7829
+    },
+    {
+      "bytes": 15354,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.lua",
+      "query_index": 1601,
+      "sha256": "4ad444a58d6b00f8e12d7bd59c39ccf4caf993234ef2a10c58bce8636cf1fb9f",
+      "key": "citylist.lua",
+      "bucket": 7856
+    },
+    {
+      "bytes": 34088,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Europe.lua",
+      "query_index": 1677,
+      "sha256": "40cfa423efc8d8fd3a64330f9954e73337e59407259fac6ed3f0d7e718bb76d7",
+      "key": "europe.lua",
+      "bucket": 7871
+    },
+    {
+      "bytes": 2740,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_ActivePlayerSelection.lua",
+      "query_index": 1848,
+      "sha256": "049ec3eb576d719489bc0056840ae69b0c7b8b072e34082eb59dcd375d7fa01c",
+      "key": "ige_activeplayerselection.lua",
+      "bucket": 7936
+    },
+    {
+      "bytes": 61426,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+      "query_index": 1626,
+      "sha256": "d280fe83cf5d3e9ff027a1ee390432779fd2a9a84aa2db0e3842f8cc8450dc89",
+      "key": "leagueoverview.lua",
+      "bucket": 8168
+    },
+    {
+      "bytes": 7777,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Lakes.lua",
+      "query_index": 1683,
+      "sha256": "fef241647acdb236a63f6eb6c008062d6cf1c9302d71de838f87930137648754",
+      "key": "lakes.lua",
+      "bucket": 8307
+    },
+    {
+      "bytes": 648,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Show.lua",
+      "query_index": 528,
+      "sha256": "562d4c8554090f9f516207733067b797c1ce8f8f0ad4713f64ac567a5562323f",
+      "key": "cpk.ui.control.show.lua",
+      "bucket": 8383
+    },
+    {
+      "bytes": 29113,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+      "query_index": 1695,
+      "sha256": "7b51133df42561bec513a374132aeb1273aba7354e204bed42712ae3fac0ec3f",
+      "key": "techtree.lua",
+      "bucket": 8423
+    },
+    {
+      "bytes": 14433,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "query_index": 422,
+      "sha256": "e483d4032212297d3dae329a0d4270c787fdfe6793c2e26aa078e5d51e08f62e",
+      "key": "mpturnpanel.lua",
+      "bucket": 8437
+    },
+    {
+      "bytes": 440966,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+      "query_index": 1603,
+      "sha256": "5d2a62a82d7178644fa2c8bc5b4b4bf68fa83dcd0f192d9250529ab42dcff7ab",
+      "key": "civilopediascreen.lua",
+      "bucket": 8471
+    },
+    {
+      "bytes": 8023,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.Timer.lua",
+      "query_index": 540,
+      "sha256": "5e27860b2a952c4ed0648cbc6b2d7ef98e4e7920ae362b0939268be772d9902b",
+      "key": "cpk.util.timer.lua",
+      "bucket": 8582
+    },
+    {
+      "bytes": 21442,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.lua",
+      "query_index": 1845,
+      "sha256": "1fcdbbdecfdd79d74321b931b0f0fd5d1db2cd80cd6c0e22ee30ea53321389c4",
+      "key": "ige_window.lua",
+      "bucket": 8753
+    },
+    {
+      "bytes": 2178,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Copy.lua",
+      "query_index": 494,
+      "sha256": "9b574e388c3c2f1c7d17adde55db6ebf442dc0c2b7f7e8b4da1531e1db9ad02b",
+      "key": "cpk.table.copy.lua",
+      "bucket": 8755
+    },
+    {
+      "bytes": 7385,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+      "query_index": 386,
+      "sha256": "8841e238770a679bbc89c52e0684ea26b4e4a7cf04857d13ab5aa41c407ed6e7",
+      "key": "choosepantheonpopup.lua",
+      "bucket": 8807
+    },
+    {
+      "bytes": 40999,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.lua",
+      "query_index": 432,
+      "sha256": "31ca5fbadb459bd4111049c243c51a5de203a84474ccd43fec117b65f9b534a2",
+      "key": "religionoverview.lua",
+      "bucket": 8807
+    },
+    {
+      "bytes": 8982,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/EMP/Donut.lua",
+      "query_index": 1674,
+      "sha256": "5d00a2ab2d57c40ef4840c3de4cae45311d99dfac267d4f10e22f05928ca46ad",
+      "key": "donut.lua",
+      "bucket": 8859
+    },
+    {
+      "bytes": 5112,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/New UI/RecentEventsInfo.lua",
+      "query_index": 383,
+      "sha256": "528c75afd95b4fa4e63223d93c4b85cfc3df725bb4b5d361ac6091fb8f28d57c",
+      "key": "recenteventsinfo.lua",
+      "bucket": 8881
+    },
+    {
+      "bytes": 25092,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Script_Random_China.lua",
+      "query_index": 1688,
+      "sha256": "9de7852a1daf6f6f6d1e2b3c49b92cca5a019fba4d8028fb6f83f70e7bb73c2c",
+      "key": "script_random_china.lua",
+      "bucket": 8897
+    },
+    {
+      "bytes": 27319,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/TradeRouteHelpers.lua",
+      "query_index": 1637,
+      "sha256": "eb249d5b6e818258cc6156a926d384af4f75ab21035329aaa70f207067c0e228",
+      "key": "traderoutehelpers.lua",
+      "bucket": 9029
+    },
+    {
+      "bytes": 18085,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_Overlay.lua",
+      "query_index": 1822,
+      "sha256": "f883cf5f4bf59ddf3a8339232fda677e20372591d4340f6cc3e11b2707815dd6",
+      "key": "ige_overlay.lua",
+      "bucket": 9073
+    },
+    {
+      "bytes": 24373,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+      "query_index": 1707,
+      "sha256": "4ad27e04101883058e8b27792143ababb2f7052bdb81082a53fee6376fae4159",
+      "key": "diplocorner.lua",
+      "bucket": 9086
+    },
+    {
+      "bytes": 11332,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_TechsPanel.lua",
+      "query_index": 1856,
+      "sha256": "af943985d12420a474fd248988a8958e7eca47d9a7505c734f19e174fb333ef3",
+      "key": "ige_techspanel.lua",
+      "bucket": 9154
+    },
+    {
+      "bytes": 40264,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ProductionPopup.lua",
+      "query_index": 1824,
+      "sha256": "81ec541c74cd0645b50317c4cb4fdbd85bf881f2ea71f64db8ab456494a0422a",
+      "key": "ige_productionpopup.lua",
+      "bucket": 9362
+    },
+    {
+      "bytes": 88974,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.lua",
+      "query_index": 1618,
+      "sha256": "9c16b8d809d3bb0439fc60990cb13d2d8dd2e160a4394bbd9de79112734336cc",
+      "key": "espionageoverview.lua",
+      "bucket": 9393
+    },
+    {
+      "bytes": 591,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+      "query_index": 506,
+      "sha256": "e5d71868e59e49d4a24be54785e5e1efe637d1265c117fee223be78e2bf8e656",
+      "key": "cpk.text.formatintegertimes100.lua",
+      "bucket": 9532
+    },
+    {
+      "bytes": 8894,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/Utils/PlotIterators.lua",
+      "query_index": 1745,
+      "sha256": "264bf4513ec3cced16be2883ac6fc313db8cc0f97b259f4920b85209db8dbcba",
+      "key": "plotiterators.lua",
+      "bucket": 9702
+    },
+    {
+      "bytes": 356,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Always.lua",
+      "query_index": 478,
+      "sha256": "a12fe0eb41b649605585ac15025d3019a3d497492f0d34cbabccc3414cc7bb59",
+      "key": "cpk.fp.always.lua",
+      "bucket": 9716
+    },
+    {
+      "bytes": 2448,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemScenario.lua",
+      "query_index": 1751,
+      "sha256": "86af656e80df51c1beb2a7cd5f152578c1f5e8e9946c44eece25ef5216986de2",
+      "key": "ynaemscenario.lua",
+      "bucket": 9754
+    },
+    {
+      "bytes": 266058,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Communitu_79a.lua",
+      "query_index": 1671,
+      "sha256": "99b2b4063c689101b60e7b08f5aa7dde475f8cadd7fed742490532927134eb5d",
+      "key": "communitu_79a.lua",
+      "bucket": 9761
+    },
+    {
+      "bytes": 8769,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/Instance/CPK.UI.Control.Instance.Manager.lua",
+      "query_index": 532,
+      "sha256": "1392efaa63ecd2a5dc1d94478d8ba2e902c404a8ae49394be8c241196234c5af",
+      "key": "cpk.ui.control.instance.manager.lua",
+      "bucket": 9764
+    },
+    {
+      "bytes": 21998,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiploRelationships.lua",
+      "query_index": 1612,
+      "sha256": "44f7c72b20525a017f1383fd2c1db68d81551b3d9866607c6a5221fbca2d8535",
+      "key": "diplorelationships.lua",
+      "bucket": 9828
+    },
+    {
+      "bytes": 12041,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/InlandSea.lua",
+      "query_index": 1682,
+      "sha256": "d37cf5e21e16e28eeee6c1ffbfcd4f4ef0650845bdb630d85ffd30501af83a6b",
+      "key": "inlandsea.lua",
+      "bucket": 9885
+    },
+    {
+      "bytes": 23137,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+      "query_index": 388,
+      "sha256": "5923c565e8e8dc42104fe2953652c190ba6f54f28fd8d679f0f6742e9cf7cd34",
+      "key": "choosereligionpopup.lua",
+      "bucket": 9900
+    },
+    {
+      "bytes": 812,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/Instance/CPK.UI.Control.Instance.Error.lua",
+      "query_index": 529,
+      "sha256": "02f5bfd7057b131cb838b28a73e95f549b9ff6102d17e1fab3e0e24f05546752",
+      "key": "cpk.ui.control.instance.error.lua",
+      "bucket": 9957
+    },
+    {
+      "bytes": 27820,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Arborea.lua",
+      "query_index": 1669,
+      "sha256": "f579bd4f500c203b30c5732795bd3f4d846fd4139c30a1045f53214cd86a1624",
+      "key": "arborea.lua",
+      "bucket": 10027
+    },
+    {
+      "bytes": 8959,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWondersCustomMethods.lua",
+      "query_index": 1631,
+      "sha256": "d64a6de635246ef9adae6a001b4151a6a00eca062449e3f3e537f735e181f811",
+      "key": "naturalwonderscustommethods.lua",
+      "bucket": 10047
+    },
+    {
+      "bytes": 444,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Args/CPK.Args.Pack.lua",
+      "query_index": 458,
+      "sha256": "1f5c2e798cdff7ae3293df8a7be860ab9c8ab8c678d1e22c813c8490dfbfd8ca",
+      "key": "cpk.args.pack.lua",
+      "bucket": 10050
+    },
+    {
+      "bytes": 4651,
+      "exists": true,
+      "path": "mods/(4a) Squads for VP/UI/SquadsOptions.lua",
+      "query_index": 1739,
+      "sha256": "d81a36db4169e931d6b470bc99750cfc5595934894577c4ee64e1731f3d02d15",
+      "key": "squadsoptions.lua",
+      "bucket": 10112
+    },
+    {
+      "bytes": 570,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Type/CPK.Type.IsBoolean.lua",
+      "query_index": 509,
+      "sha256": "a46008fbccdd146ac5f13b934f8a95392cc802567390b09d13d2eda8bcf9b976",
+      "key": "cpk.type.isboolean.lua",
+      "bucket": 10360
+    },
+    {
+      "bytes": 1366,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.Prepare.lua",
+      "query_index": 473,
+      "sha256": "6103e384506ac533f6cc631b7081f28340cbac016896d6508e574e212671abca",
+      "key": "cpk.assert.prepare.lua",
+      "bucket": 10375
+    },
+    {
+      "bytes": 484,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_API_All.lua",
+      "query_index": 1830,
+      "sha256": "32e818103dc36eba50fbaaf4b55f72e9a2adf7bf689ee66c7bfecacf7712de27",
+      "key": "ige_api_all.lua",
+      "bucket": 10385
+    },
+    {
+      "bytes": 563,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Args/CPK.Args.Each.lua",
+      "query_index": 456,
+      "sha256": "47a24f7d72b178a09734b86ecc919361aa5b96a57ff2aac7d9de6798028ea0c1",
+      "key": "cpk.args.each.lua",
+      "bucket": 10436
+    },
+    {
+      "bytes": 50548,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/EMP/ContinentsPlus.lua",
+      "query_index": 1673,
+      "sha256": "0dea964beee777784bef4a2133c46b9d531a9f0a841599872d954c3a2674f328",
+      "key": "continentsplus.lua",
+      "bucket": 10453
+    },
+    {
+      "bytes": 655,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Math/CPK.Math.Clamp.lua",
+      "query_index": 485,
+      "sha256": "2cadca036cc38bea7fb6362d88e4030cb3f16141658b9d095ddb7329df8aaa25",
+      "key": "cpk.math.clamp.lua",
+      "bucket": 10487
+    },
+    {
+      "bytes": 24516,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_CitiesPanel.lua",
+      "query_index": 1850,
+      "sha256": "97a813c0256eae0e0b371d57abafebf40ba1fea7d97166c8948a406b14eca081",
+      "key": "ige_citiespanel.lua",
+      "bucket": 10548
+    },
+    {
+      "bytes": 10099,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/CPK.lua",
+      "query_index": 474,
+      "sha256": "2b8bbaff2b6198ba3b2b0f732ec99c636098334a641b0e83fd841f41a66a2a4a",
+      "key": "cpk.lua",
+      "bucket": 10631
+    },
+    {
+      "bytes": 5560,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "query_index": 445,
+      "sha256": "847ad862b59cc44a0a2e6225a43ef240d205690c72a095b66dc36b85b7e793bd",
+      "key": "wonderpopup.lua",
+      "bucket": 10688
+    },
+    {
+      "bytes": 22433,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Terra.lua",
+      "query_index": 1690,
+      "sha256": "99ec46bfb64388009e54d94ea31f7110fcef4e7fee0f337855d05c8f35f059e1",
+      "key": "terra.lua",
+      "bucket": 10702
+    },
+    {
+      "bytes": 677,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Prop.lua",
+      "query_index": 500,
+      "sha256": "cf8f0ba55e1aefe21764a01379633cc7ee0539706adf0daa0f45e5c710c45a68",
+      "key": "cpk.table.prop.lua",
+      "bucket": 10723
+    },
+    {
+      "bytes": 6544,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+      "query_index": 1633,
+      "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401",
+      "key": "puppetcitypopup.lua",
+      "bucket": 10766
+    },
+    {
+      "bytes": 247,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsNotNil.lua",
+      "query_index": 467,
+      "sha256": "902385437efd9ca322b38364dd523c452bec2cd73d222c218130738cab30f205",
+      "key": "cpk.assert.isnotnil.lua",
+      "bucket": 10785
+    },
+    {
+      "bytes": 415,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/String/CPK.String.PadEnd.lua",
+      "query_index": 492,
+      "sha256": "44bd18dcab2d680ddb19df390512ed16988564eadd80c52afc4c405007e689c3",
+      "key": "cpk.string.padend.lua",
+      "bucket": 10872
+    },
+    {
+      "bytes": 256,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/IconSupport.lua",
+      "query_index": 1713,
+      "sha256": "4ced4d553dc3eb8a051a8990abefd21f618a5e59b05a65b6e8868b027c05b8e5",
+      "key": "iconsupport.lua",
+      "bucket": 11042
+    },
+    {
+      "bytes": 545,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Math/CPK.Math.Round.lua",
+      "query_index": 487,
+      "sha256": "fac9b303a78401aabfce67e4bb2d1d3d739a392f45f5e742eb3b411578a24a26",
+      "key": "cpk.math.round.lua",
+      "bucket": 11067
+    },
+    {
+      "bytes": 3397,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Widgets/IGE_RiversElement.lua",
+      "query_index": 1864,
+      "sha256": "0f7396d45b8f1c39d0d53b62168472bdda21098aaff6769c3c1dc84a162c6cfb",
+      "key": "ige_riverselement.lua",
+      "bucket": 11139
+    },
+    {
+      "bytes": 325,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.FuzzyTrie.lua",
+      "query_index": 536,
+      "sha256": "f61dfb891192e7856f158f127a525497806dfff8946f685ab0eb4d65e8be9cbb",
+      "key": "cpk.util.fuzzytrie.lua",
+      "bucket": 11152
+    },
+    {
+      "bytes": 23684,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GPList.lua",
+      "query_index": 1621,
+      "sha256": "352be1ead0b81ec05b490b6300b915f13741991e9e80fa8505c7f7af23e6845b",
+      "key": "gplist.lua",
+      "bucket": 11197
+    },
+    {
+      "bytes": 2657,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.Trim.lua",
+      "query_index": 507,
+      "sha256": "12b5c72f87e4adf707a151173766458d2e51dcd160f47810f7254a3f5127e2ce",
+      "key": "cpk.text.trim.lua",
+      "bucket": 11206
+    },
+    {
+      "bytes": 26929,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/Override/MapGenerator.lua",
+      "query_index": 1752,
+      "sha256": "9dd75253f66160fb92839e5f032a0d3696c381de62acfad994c2a30e95b34a3c",
+      "key": "mapgenerator.lua",
+      "bucket": 11207
+    },
+    {
+      "bytes": 79755,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "query_index": 1720,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9",
+      "key": "notificationpanel.lua",
+      "bucket": 11379
+    },
+    {
+      "bytes": 16175,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_API_UI.lua",
+      "query_index": 1835,
+      "sha256": "14dd860195bf7a397a9bb5cfa69e7447b7d95c1f1d6b6c6451cc3062b5871f3d",
+      "key": "ige_api_ui.lua",
+      "bucket": 11393
+    },
+    {
+      "bytes": 5843,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ChoosePantheonPopup.lua",
+      "query_index": 1812,
+      "sha256": "a66a0f0eecd1de2791289f70fac5eb218d1e3f8e72290f935e4076ef0b12b473",
+      "key": "ige_choosepantheonpopup.lua",
+      "bucket": 11468
+    },
+    {
+      "bytes": 247,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsString.lua",
+      "query_index": 469,
+      "sha256": "42d7b95fa2c09639343b1d062fb6b27ef855a0c8ad87d5e471e8f54620807988",
+      "key": "cpk.assert.isstring.lua",
+      "bucket": 11538
+    },
+    {
+      "bytes": 833,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Cache/CPK.Cache.Memoize.lua",
+      "query_index": 475,
+      "sha256": "c626b8b03840644362404945d5ff751acaaa502e558616c7f02f79575cd01447",
+      "key": "cpk.cache.memoize.lua",
+      "bucket": 11560
+    },
+    {
+      "bytes": 39224,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ReplayViewer.lua",
+      "query_index": 434,
+      "sha256": "97a579834e395c8e966cd4b610792c4571cbba87a0d0ed7f50b8e722cafe8d09",
+      "key": "replayviewer.lua",
+      "bucket": 11613
+    },
+    {
+      "bytes": 3977,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/Utils/YnaemUtils.lua",
+      "query_index": 1746,
+      "sha256": "9afb95c4a5aff8674b56d679192c7106e907a63eb1cd4c92a081d975ca9f5b34",
+      "key": "ynaemutils.lua",
+      "bucket": 11715
+    },
+    {
+      "bytes": 6604,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "query_index": 442,
+      "sha256": "5efa549540384208614b172ef0c994dde35f025d25471947efd991f53c162769",
+      "key": "techpanel.lua",
+      "bucket": 11852
+    },
+    {
+      "bytes": 14812,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/UniqueBonuses.lua",
+      "query_index": 1640,
+      "sha256": "6948cbb7bb6bb53b9939916bad859cc96d00b05b912a993df5ccb6cb60615640",
+      "key": "uniquebonuses.lua",
+      "bucket": 11940
+    },
+    {
+      "bytes": 1080,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictInit.lua",
+      "query_index": 1767,
+      "sha256": "1d59f0e2578aa6b3cd61e9eefe129971d99cca2c18408e6425d28d2389861576",
+      "key": "infoaddictinit.lua",
+      "bucket": 11956
+    },
+    {
+      "bytes": 122,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Args/CPK.Args.Size.lua",
+      "query_index": 459,
+      "sha256": "c765544b47bdd5cc375ec5c97f4e99ce72edc82317da4f9042fd9c1caeb704df",
+      "key": "cpk.args.size.lua",
+      "bucket": 12005
+    },
+    {
+      "bytes": 27643,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+      "query_index": 423,
+      "sha256": "09707d3cb34e041eb0b74bb149acc879ad0f15c13a9fbf4bb6cedf7723a07529",
+      "key": "minimappanel.lua",
+      "bucket": 12060
+    },
+    {
+      "bytes": 669,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Disable.lua",
+      "query_index": 520,
+      "sha256": "7cd2be0bbcfd039349ec6aeaa7c5a566f9deb3a81769bbd9878d9c94c8331661",
+      "key": "cpk.ui.control.disable.lua",
+      "bucket": 12068
+    },
+    {
+      "bytes": 5902,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Widgets/IGE_TabsBar.lua",
+      "query_index": 1866,
+      "sha256": "d0dfe639398c57f19b2bbe3955908128cbfb8d79f97e157494166d741dfefae1",
+      "key": "ige_tabsbar.lua",
+      "bucket": 12085
+    },
+    {
+      "bytes": 23033,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+      "query_index": 421,
+      "sha256": "e6cebdc850f0007b543b290d70078722c30e59e86f7f3ffec1fa7192b1446455",
+      "key": "mplist.lua",
+      "bucket": 12117
+    },
+    {
+      "bytes": 9279,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+      "query_index": 1832,
+      "sha256": "d54fd8597effa3f236bfbb07cee1f2173c73adfb7deba36d6d50e23b6977e183",
+      "key": "ige_api_misc.lua",
+      "bucket": 12118
+    },
+    {
+      "bytes": 24067,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.lua",
+      "query_index": 1816,
+      "sha256": "0d6e48e856d1b17f952729e8d45e1256befdb0680a8d2c6fc2a9e416f8d5c219",
+      "key": "ige_citybanner.lua",
+      "bucket": 12166
+    },
+    {
+      "bytes": 242695,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+      "query_index": 412,
+      "sha256": "f06b1d81e1f0bb5e475fafef019b3a4a94d9a91d8507a25120cd858f584f4c88",
+      "key": "infotooltipinclude.lua",
+      "bucket": 12176
+    },
+    {
+      "bytes": 1084,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Table/CPK.Table.Pick.lua",
+      "query_index": 499,
+      "sha256": "f6bacf57bb19b2e3563da8fa2334c0d7f90f24245f854100c0538ba0b02a1fcf",
+      "key": "cpk.table.pick.lua",
+      "bucket": 12199
+    },
+    {
+      "bytes": 4807,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/New UI/PlayerEventsInfo.lua",
+      "query_index": 381,
+      "sha256": "decb7f04f8a166302a039d7f346c6f563dfc8d7e9335f6ad08f59b5dba3e71e7",
+      "key": "playereventsinfo.lua",
+      "bucket": 12248
+    },
+    {
+      "bytes": 1947,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Refresh.lua",
+      "query_index": 526,
+      "sha256": "e9492e503b46b5fc004c8da9336063ca7469bd311d8feb0614bbb5f1f1ea1f48",
+      "key": "cpk.ui.control.refresh.lua",
+      "bucket": 12267
+    },
+    {
+      "bytes": 587,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/VPUI/VPUI_common.lua",
+      "query_index": 451,
+      "sha256": "4cb6074cdfe84899d72d3e33f67883f355aa274243a3b742741d2ce7a607379d",
+      "key": "vpui_common.lua",
+      "bucket": 12308
+    },
+    {
+      "bytes": 944,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Widgets/IGE_ConfirmPopup.lua",
+      "query_index": 1862,
+      "sha256": "217faf64b74b9622c19a35dc487cd080645e91ee270299d88d8b07b98d488b20",
+      "key": "ige_confirmpopup.lua",
+      "bucket": 12326
+    },
+    {
+      "bytes": 3573,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictScreen.lua",
+      "query_index": 1771,
+      "sha256": "43cdea73d7acb3efa3b54753d9875883882117cbb1281eb6cfdf5e080628f2b2",
+      "key": "infoaddictscreen.lua",
+      "bucket": 12342
+    },
+    {
+      "bytes": 3000,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GoodyHutPopup.lua",
+      "query_index": 1625,
+      "sha256": "77c27e52095f573e1b809e13c7ff44bc12944c49fbbc17391012c42f906355ea",
+      "key": "goodyhutpopup.lua",
+      "bucket": 12352
+    },
+    {
+      "bytes": 1322,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.Color.lua",
+      "query_index": 502,
+      "sha256": "c694187fc23e8825f5a99793f56c7f08105b97f75577568bede42201f5631fa4",
+      "key": "cpk.text.color.lua",
+      "bucket": 12381
+    },
+    {
+      "bytes": 26726,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ChooseReligionPopup.lua",
+      "query_index": 1814,
+      "sha256": "e8e57c5b4740034abc4d67c7978f7297d5f09436b59051151d0b990dbe3561fd",
+      "key": "ige_choosereligionpopup.lua",
+      "bucket": 12402
+    },
+    {
+      "bytes": 34874,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/MapmakerUtilities.lua",
+      "query_index": 414,
+      "sha256": "6848ec089e908f2a489301206ae3fe17db2d71f7b9e62845c7929e185df304b7",
+      "key": "mapmakerutilities.lua",
+      "bucket": 12405
+    },
+    {
+      "bytes": 1570,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Curry.lua",
+      "query_index": 480,
+      "sha256": "9bc3eb9cf5e87506fb46d76c0d88f67c25eccf37997d8a71dc1ad7c525a6d13d",
+      "key": "cpk.fp.curry.lua",
+      "bucket": 12656
+    },
+    {
+      "bytes": 249,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsNumber.lua",
+      "query_index": 468,
+      "sha256": "594b2707dc8aac13ce78a535f888192bd871e8945b26391ffebad325cb19c3db",
+      "key": "cpk.assert.isnumber.lua",
+      "bucket": 12675
+    },
+    {
+      "bytes": 4493,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_WonderPopup.lua",
+      "query_index": 1828,
+      "sha256": "203c316a12cbd74bdfa6c8020864f38fc79c8a1f981df08565ecee47910b23fa",
+      "key": "ige_wonderpopup.lua",
+      "bucket": 12688
+    },
+    {
+      "bytes": 18550,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/TechHelpInclude.lua",
+      "query_index": 416,
+      "sha256": "f1cb8c9aca849cdf4adfbada1543feeb7f8ce2268a0b1a084f3bdc487f695565",
+      "key": "techhelpinclude.lua",
+      "bucket": 13129
+    },
+    {
+      "bytes": 735,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Cache/CPK.Cache.Memoize0.lua",
+      "query_index": 476,
+      "sha256": "aee62700eec88d4e5b015a5714d9c4f37a47801182a649e8719cbca3afb513cb",
+      "key": "cpk.cache.memoize0.lua",
+      "bucket": 13150
+    },
+    {
+      "bytes": 21042,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Highlands.lua",
+      "query_index": 1681,
+      "sha256": "f24d2a0cc8d3044e0f41381dc5ed31b80d96aae8145df7190372dd69f6a4c194",
+      "key": "highlands.lua",
+      "bucket": 13199
+    },
+    {
+      "bytes": 36693,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DeclareWarPopup.lua",
+      "query_index": 1607,
+      "sha256": "e11deb54064e31a68bf78c999735c0af276e85eb8df8b9c0ab80002d52c9eb22",
+      "key": "declarewarpopup.lua",
+      "bucket": 13556
+    },
+    {
+      "bytes": 10178,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/SelectCivilization.lua",
+      "query_index": 1635,
+      "sha256": "0b2775e366cdf02df4e39a4c50fcaf013deeaa70c9cae4fa355e6279305a6b07",
+      "key": "selectcivilization.lua",
+      "bucket": 13632
+    },
+    {
+      "bytes": 247179,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/YnaemDefines.lua",
+      "query_index": 1748,
+      "sha256": "7714eddcf8dd2281cb9ad90377f5d8a294c0151480bb44ae6792d0f583650bbf",
+      "key": "ynaemdefines.lua",
+      "bucket": 13646
+    },
+    {
+      "bytes": 24048,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_InfoToolTipInclude.lua",
+      "query_index": 1841,
+      "sha256": "6c2ff7ef0788642ad390ef9aa10eb98a6086dc7824c35c482b1f027495439845",
+      "key": "ige_infotooltipinclude.lua",
+      "bucket": 13756
+    },
+    {
+      "bytes": 109,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Void.lua",
+      "query_index": 484,
+      "sha256": "f8934eeefc9195157d38c4f9e6db16746c0dc10ec9c445b2a2a8a86ce33de2ee",
+      "key": "cpk.fp.void.lua",
+      "bucket": 13848
+    },
+    {
+      "bytes": 10385,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_UnitsPanel.lua",
+      "query_index": 1860,
+      "sha256": "65a5baa8fde66b4f272743585c96f720a027cab8b157ca5f3edc3ed4b6cf51a5",
+      "key": "ige_unitspanel.lua",
+      "bucket": 13884
+    },
+    {
+      "bytes": 2251,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua",
+      "query_index": 525,
+      "sha256": "0dd3d49576e9face39fa4029a09580355c401187bbb65b7b4da6abe88c2894b7",
+      "key": "cpk.ui.control.kind.lua",
+      "bucket": 13890
+    },
+    {
+      "bytes": 26587,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_NotificationPanel.lua",
+      "query_index": 1820,
+      "sha256": "29877b41e7c951fa2bdec4b634d4f304474c4f92bdb958c097b059e3e921d156",
+      "key": "ige_notificationpanel.lua",
+      "bucket": 13909
+    },
+    {
+      "bytes": 8036,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_API_Rivers.lua",
+      "query_index": 1833,
+      "sha256": "7dc052937e5127e7784ebc66d52fc89b6915620e1151bf084f899cb4c6605a4d",
+      "key": "ige_api_rivers.lua",
+      "bucket": 13913
+    },
+    {
+      "bytes": 883,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Cache/CPK.Cache.Memoize1.lua",
+      "query_index": 477,
+      "sha256": "28f73de46c5cba52138cf7c82f2ecdc9e437842bd01f538f8b5667633ec5b07a",
+      "key": "cpk.cache.memoize1.lua",
+      "bucket": 13945
+    },
+    {
+      "bytes": 80536,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/StagingRoom.lua",
+      "query_index": 439,
+      "sha256": "d4dccb653d8fcddc54b98e7eb9a87cb88779e580a5c54a11147dd4f9addc3c5c",
+      "key": "stagingroom.lua",
+      "bucket": 14002
+    },
+    {
+      "bytes": 29694,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Frontier.lua",
+      "query_index": 1679,
+      "sha256": "b1ee742fbbac4714c50a9b23388d4bb65bfdba8e9d0513771cac36295005c27a",
+      "key": "frontier.lua",
+      "bucket": 14068
+    },
+    {
+      "bytes": 23339,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Boreal.lua",
+      "query_index": 1670,
+      "sha256": "3b1cb3a5ed1722d906e23442dc0f16444137b6d61fde4bf51aa23a6d5474c81e",
+      "key": "boreal.lua",
+      "bucket": 14136
+    },
+    {
+      "bytes": 3605,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/ResourceTooltipGenerator.lua",
+      "query_index": 1634,
+      "sha256": "b102d555fcce0a319687f2c9361e7934c8a9c26ff169f9fbe676f708140f7b08",
+      "key": "resourcetooltipgenerator.lua",
+      "bucket": 14203
+    },
+    {
+      "bytes": 966,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/Format/CPK.Util.Format.ByteSize.lua",
+      "query_index": 541,
+      "sha256": "ddfc83f9e683d562bf67aa6db316fe44298ce8158b090ddbea97695db62a35c4",
+      "key": "cpk.util.format.bytesize.lua",
+      "bucket": 14245
+    },
+    {
+      "bytes": 21004,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/MilitaryOverview.lua",
+      "query_index": 1628,
+      "sha256": "603cf99402d8519af1439e370cee8959416a03cae1a2e6295504a9e6677c2c5c",
+      "key": "militaryoverview.lua",
+      "bucket": 14282
+    },
+    {
+      "bytes": 78090,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Continental_Drift.lua",
+      "query_index": 1672,
+      "sha256": "a0d07be21c2544b46eb243afafe6f55c48b3f522a8bd30e908c4d84be7b0c2be",
+      "key": "continental_drift.lua",
+      "bucket": 14329
+    },
+    {
+      "bytes": 32,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/Format/CPK.Util.Format.lua",
+      "query_index": 543,
+      "sha256": "58800fd99659be18e45d7aad7b2fbb9be96178ba24153c7cba5f4a2c2514714b",
+      "key": "cpk.util.format.lua",
+      "bucket": 14373
+    },
+    {
+      "bytes": 68485,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/GameSetup/ResourcesRules.lua",
+      "query_index": 1743,
+      "sha256": "58266be097c5c939dc39eea98b2da5c56b6d9a429b599e8f6202b4d6879065cb",
+      "key": "resourcesrules.lua",
+      "bucket": 14381
+    },
+    {
+      "bytes": 44669,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Large_Islands.lua",
+      "query_index": 1684,
+      "sha256": "0b024a8382f1e37d2077c408c1b6db95f19628a3d26d8672dbb23abcb7a39e9c",
+      "key": "large_islands.lua",
+      "bucket": 14473
+    },
+    {
+      "bytes": 992,
+      "exists": true,
+      "path": "mods/(4a) Squads for VP/UI/SquadsUtil.lua",
+      "query_index": 1740,
+      "sha256": "046a603f7c9ab31c9de552ab8412a8e193595251fc05a03be84c00661c5752d6",
+      "key": "squadsutil.lua",
+      "bucket": 14700
+    },
+    {
+      "bytes": 671,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Hide.lua",
+      "query_index": 522,
+      "sha256": "a28c24100dd86479ce1423e3de9713f3801c93819a7fbcc9492f892107255602",
+      "key": "cpk.ui.control.hide.lua",
+      "bucket": 14794
+    },
+    {
+      "bytes": 5636,
+      "exists": true,
+      "path": "mods/(4a) Squads for VP/UI/SquadNames.lua",
+      "query_index": 1737,
+      "sha256": "e912091955d364df5c3f7b7158b2ec86bbf5add8a2dc73d53f3f09c57782041f",
+      "key": "squadnames.lua",
+      "bucket": 14815
+    },
+    {
+      "bytes": 150868,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "query_index": 1697,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c",
+      "key": "toppanel.lua",
+      "bucket": 14894
+    },
+    {
+      "bytes": 765,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Math/CPK.Math.Lerp.lua",
+      "query_index": 486,
+      "sha256": "9f5417b53ab278db949507c8affd89a6aee9f19cc3d27dc6a97af936001ffd68",
+      "key": "cpk.math.lerp.lua",
+      "bucket": 14940
+    },
+    {
+      "bytes": 73554,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua",
+      "query_index": 1699,
+      "sha256": "27f983386914e27f052006e8f944a8890bf4d9515428d17f068a853bcc4bc763",
+      "key": "citybannermanager.lua",
+      "bucket": 14970
+    },
+    {
+      "bytes": 23108,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GameSetupScreen.lua",
+      "query_index": 1623,
+      "sha256": "467543129fd7584d0d983011b42fe68df4b09df0daea7322991867486e23ea72",
+      "key": "gamesetupscreen.lua",
+      "bucket": 14981
+    },
+    {
+      "bytes": 18635,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_TerrainPanel.lua",
+      "query_index": 1858,
+      "sha256": "636e89e141e728d4ebf589808a85101b707e5d748a52a17d44ef9fe3a194515f",
+      "key": "ige_terrainpanel.lua",
+      "bucket": 14999
+    },
+    {
+      "bytes": 17179,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiploGlobalRelationships.lua",
+      "query_index": 1610,
+      "sha256": "57e4c621ca1d8978b6c545f3671f7874e1b2941fa485e8288e4118ac21193008",
+      "key": "diploglobalrelationships.lua",
+      "bucket": 15099
+    },
+    {
+      "bytes": 830,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/FP/CPK.FP.Inverse.lua",
+      "query_index": 482,
+      "sha256": "397d9ede19f6dc9bcf86b2245f62c85972dea3702fe9fc76aac39994675dc11c",
+      "key": "cpk.fp.inverse.lua",
+      "bucket": 15177
+    },
+    {
+      "bytes": 50813,
+      "exists": true,
+      "path": "mods/(3b) 43 Civs Community Patch/AdvancedSetup.lua",
+      "query_index": 1732,
+      "sha256": "b1127581e09a7045270bf8732d39cc69a3e6e0df8436acd16c01f6bda6b9847c",
+      "key": "advancedsetup.lua",
+      "bucket": 15291
+    },
+    {
+      "bytes": 55798,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/EMP/PangaeaPlus.lua",
+      "query_index": 1675,
+      "sha256": "544eb522e120dd4633578cc94f6f25490aa97a73c2842e875adabd7616aad724",
+      "key": "pangaeaplus.lua",
+      "bucket": 15318
+    },
+    {
+      "bytes": 328,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Controller_All.lua",
+      "query_index": 1836,
+      "sha256": "7dbad15fdfb06157fed9405490e427d176fb20c48482b1b4299fd5b414437c81",
+      "key": "ige_controller_all.lua",
+      "bucket": 15481
+    },
+    {
+      "bytes": 50458,
+      "exists": true,
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua",
+      "query_index": 1722,
+      "sha256": "e2448609bd53b6642d7e02f3cc223132cbaf68535ed7efdbccb8204d92384354",
+      "key": "plothelpmanager.lua",
+      "bucket": 15526
+    },
+    {
+      "bytes": 21905,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+      "query_index": 1609,
+      "sha256": "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9",
+      "key": "demographics.lua",
+      "bucket": 15527
+    },
+    {
+      "bytes": 531,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua",
+      "query_index": 504,
+      "sha256": "1c29cd8e77060871d5017609a96d3ce46f9127c100491ecb758ad61e4d695e87",
+      "key": "cpk.text.formatdecimaltimes100.lua",
+      "bucket": 15591
+    },
+    {
+      "bytes": 18251,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/Panels/IGE_PlayersPanel.lua",
+      "query_index": 1852,
+      "sha256": "5023422ff7b970f2272c3af209cf623ac8e3589ba2079f4fa6e84be5701d1fae",
+      "key": "ige_playerspanel.lua",
+      "bucket": 15666
+    },
+    {
+      "bytes": 53339,
+      "exists": true,
+      "path": "mods/InfoAddict (v 22)/Lua/InfoAddictCivRelations.lua",
+      "query_index": 1762,
+      "sha256": "9a274a3025d7cdddfab04a98135449e8ea62835808e3a13f0862acb214d3fdcd",
+      "key": "infoaddictcivrelations.lua",
+      "bucket": 15719
+    },
+    {
+      "bytes": 255,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsBoolean.lua",
+      "query_index": 462,
+      "sha256": "dc1a7e3d3fba333371a4db7c131cfee885dbe3aebf7f5efb624bfbbb3e589ba9",
+      "key": "cpk.assert.isboolean.lua",
+      "bucket": 15810
+    },
+    {
+      "bytes": 7600,
+      "exists": true,
+      "path": "mods/Ingame Editor (v 39)/IGE_Controller_Debug.lua",
+      "query_index": 1839,
+      "sha256": "e34c58069d446c6669ee698dc8cae72465998c6b5565bc199cfe81992f5b6315",
+      "key": "ige_controller_debug.lua",
+      "bucket": 15865
+    },
+    {
+      "bytes": 241,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.IsTable.lua",
+      "query_index": 470,
+      "sha256": "6c654cd04412f7baa73ee36bd79b691c75334ebcc6b9717bb681b6bc49a24eac",
+      "key": "cpk.assert.istable.lua",
+      "bucket": 15886
+    },
+    {
+      "bytes": 47412,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "query_index": 408,
+      "sha256": "fe57b005816a10431f7c2569ce2076bccea5686fc129995aba374b0291517b0c",
+      "key": "ingame.lua",
+      "bucket": 15893
+    },
+    {
+      "bytes": 1664,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Util/CPK.Util.Stack.lua",
+      "query_index": 538,
+      "sha256": "73bc2c31a61f6d98a6402aff5a21f5a71562fb7207cf7c33962b69887f9b2765",
+      "key": "cpk.util.stack.lua",
+      "bucket": 15945
+    },
+    {
+      "bytes": 35927,
+      "exists": true,
+      "path": "mods/(4a) Squads for VP/UI/Squads.lua",
+      "query_index": 1738,
+      "sha256": "8f7727e55b3da57e3dbdcaae20173fe29f03fb4472b41319341ed384ee4d5315",
+      "key": "squads.lua",
+      "bucket": 16043
+    },
+    {
+      "bytes": 23825,
+      "exists": true,
+      "path": "mods/(2) Vox Populi/Mapscripts/Ring.lua",
+      "query_index": 1687,
+      "sha256": "199af30c4b3897b60ac09d7db943e079e8c1dc3c4120fbf874720984b8ebc983",
+      "key": "ring.lua",
+      "bucket": 16048
+    },
+    {
+      "bytes": 761,
+      "exists": true,
+      "path": "mods/(1) Community Patch/Kit/Assert/CPK.Assert.Error.lua",
+      "query_index": 461,
+      "sha256": "4fe0f38d2784d3297a5d0cc4e22c509877b88883b9f7843201a332ec122a48eb",
+      "key": "cpk.assert.error.lua",
+      "bucket": 16141
+    },
+    {
+      "bytes": 5996,
+      "exists": true,
+      "path": "mods/Gedemon's YnAEMP v25/LUA/ShareData.lua",
+      "query_index": 1744,
+      "sha256": "054e8b2dce660a3b3f2f68aefff5e09e128765448c09e2a5d0a713f2a98ec2a4",
+      "key": "sharedata.lua",
+      "bucket": 16327
+    }
+  ],
+  "same_bucket_lua_groups": {
+    "5778": [
+      "infoaddicthooks.lua",
+      "ige_strategicmap.lua"
+    ],
+    "8807": [
+      "choosepantheonpopup.lua",
+      "religionoverview.lua"
+    ]
+  },
+  "requests": [
+    {
+      "pattern": "InGame\\PopupsGeneric\\%w+Popup.lua",
+      "all": true,
+      "ordinary": [
+        {
+          "bucket": 52,
+          "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+            "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+          },
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+          "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+        },
+        {
+          "bucket": 6625,
+          "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+            "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+          },
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+          "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+        },
+        {
+          "bucket": 10766,
+          "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+          "opened_source": {
+            "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+            "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+          },
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/PuppetCityPopup.lua",
+          "sha256": "94b5f7862cc530caac37b054e3d978b7987c7f9fdf4e91481d4d2219c7ad0072"
+        },
+        {
+          "bucket": 11636,
+          "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+            "sha256": "5fa67b1d096192e03316aeef2c306eb7dd9a1c6f90a84e8ea3ec19a0e3e728b7"
+          },
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+          "sha256": "5fa67b1d096192e03316aeef2c306eb7dd9a1c6f90a84e8ea3ec19a0e3e728b7"
+        },
+        {
+          "bucket": 13407,
+          "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+            "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+          },
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+          "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+        },
+        {
+          "bucket": 52,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+            "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+          "sha256": "7d7b42f9d0ca46df610bb79147817917889a11bd226a750979e03928df707e72"
+        },
+        {
+          "bucket": 2156,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+            "sha256": "71a2c046a822382df79362f842e998ed5c016e9656f08a18a9a947f4071677e5"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+          "sha256": "71a2c046a822382df79362f842e998ed5c016e9656f08a18a9a947f4071677e5"
+        },
+        {
+          "bucket": 2475,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+            "sha256": "bd1e85e40dbfda9b4f4d8ad15438156b042f0637696073f7a1ca42b4a0c821e8"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+          "sha256": "bd1e85e40dbfda9b4f4d8ad15438156b042f0637696073f7a1ca42b4a0c821e8"
+        },
+        {
+          "bucket": 2530,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/DLC/UI_bc1/Improvements/ConfirmCommandPopup.lua",
+            "sha256": "fef0e26b54bd29cbc6008ee7b69fe442a2ba84742266d8cb3faf35f037213838"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmCommandPopup.lua",
+          "sha256": "66d76a688bfc6d635b89d1c796b90f7a854fc2adf38f49c82443b2b3ce4f28d0"
+        },
+        {
+          "bucket": 3354,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+            "sha256": "25ef9ac6d3ee5a22509975829e7f4ca55bb7da5a5ab84c146d4d52176d4a1691"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+          "sha256": "25ef9ac6d3ee5a22509975829e7f4ca55bb7da5a5ab84c146d4d52176d4a1691"
+        },
+        {
+          "bucket": 4139,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+            "sha256": "a15e368f2c0bdeccb164ff5970a7ff67646eec16c3f0a3a33fdc59115678a6f0"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+          "sha256": "a15e368f2c0bdeccb164ff5970a7ff67646eec16c3f0a3a33fdc59115678a6f0"
+        },
+        {
+          "bucket": 5586,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+            "sha256": "b3577627066bb5e55f128efcc7e3e64f300285b659d78e275ccffa2e664cef43"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+          "sha256": "b3577627066bb5e55f128efcc7e3e64f300285b659d78e275ccffa2e664cef43"
+        },
+        {
+          "bucket": 5849,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+            "sha256": "88220e619162a5ea484141d080a32a345511b66b36b73e7e0314152dce36b619"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+          "sha256": "88220e619162a5ea484141d080a32a345511b66b36b73e7e0314152dce36b619"
+        },
+        {
+          "bucket": 6625,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+            "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+          "sha256": "0f51ff59bea08b640ea7f3ab053d53efd34bc4ba43abc5b97286b388c54b9b5f"
+        },
+        {
+          "bucket": 7825,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+            "sha256": "52d1d63f95a152054fe4d51fb01b55cc4893db45fdd6bd01ee3a6fea51ba9a07"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+          "sha256": "52d1d63f95a152054fe4d51fb01b55cc4893db45fdd6bd01ee3a6fea51ba9a07"
+        },
+        {
+          "bucket": 9186,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+            "sha256": "d734af0fdf58a12722d9516dd7f7385e4f364659999f241ecf1c5465778e531c"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+          "sha256": "d734af0fdf58a12722d9516dd7f7385e4f364659999f241ecf1c5465778e531c"
+        },
+        {
+          "bucket": 9189,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+            "sha256": "a54ea311545032acc49962fb8b64ead37c2633133264058133ce0df4b290f2b2"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmCityTaskPopup.lua",
+          "sha256": "1915ff4f6b48d196263125e48857a2e360eabffbe808647c50d3d7e5b8a615dc"
+        },
+        {
+          "bucket": 10766,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+            "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/PuppetCityPopup.lua",
+          "sha256": "57ca10d40de96b971b9ee715a9954d45eeee00a5d9fc86e07f4f5b08bb68a181"
+        },
+        {
+          "bucket": 13407,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+            "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+          "sha256": "77e35e3a7bbbef7a0cc4a9f79b30d007459b436d7798f3f0eb2ded8bf728b5d4"
+        },
+        {
+          "bucket": 14965,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+            "sha256": "61fa8d4a8b5bf0c307ed92714174fb081f1fd77670eefccf151e1a1b067219b8"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+          "sha256": "61fa8d4a8b5bf0c307ed92714174fb081f1fd77670eefccf151e1a1b067219b8"
+        },
+        {
+          "bucket": 16276,
+          "mount": "Assets",
+          "opened_source": {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua",
+            "sha256": "3596d6ebc677ad9d2d5fed2876fd517f9a9ffe43c0ac16905ce5a073dbe612d6"
+          },
+          "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua",
+          "sha256": "3596d6ebc677ad9d2d5fed2876fd517f9a9ffe43c0ac16905ce5a073dbe612d6"
+        }
+      ],
+      "secondary": [],
+      "complete_match_count": 21,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "IntrigueHelper",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "RSD_Utils",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "Tutorial_1_MovementAndExploration",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "Tutorial_2_FoundCities",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "Tutorial_3_ImprovingCities",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "Tutorial_4_CombatAndConquest",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "Tutorial_5_Diplomacy",
+      "all": false,
+      "ordinary": [],
+      "secondary": [],
+      "complete_match_count": 0,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "TutorialInclude[%w_]+.lua",
+      "all": true,
+      "ordinary": [
+        {
+          "path": "game/Assets/DLC/Expansion2/Tutorial/Lua/TutorialInclude_Expansion2.lua",
+          "sha256": "13622632c7de03294bd46cae5d61679ea5943085da80364c2cd4b9f6ba360e07",
+          "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Gameplay",
+          "bucket": 11819,
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion2/Tutorial/Lua/TutorialInclude_Expansion2.lua",
+            "sha256": "13622632c7de03294bd46cae5d61679ea5943085da80364c2cd4b9f6ba360e07"
+          }
+        },
+        {
+          "path": "game/Assets/DLC/Expansion/Tutorial/lua/TutorialInclude_Expansion1.lua",
+          "sha256": "9b50f2ac6278875a339aa05752ad8a680c83be46d6647739e65967b9011273c2",
+          "mount": "game/Assets/DLC/Expansion/Expansion1.Civ5Pkg:Gameplay",
+          "bucket": 3505,
+          "opened_source": {
+            "path": "game/Assets/DLC/Expansion/Tutorial/lua/TutorialInclude_Expansion1.lua",
+            "sha256": "9b50f2ac6278875a339aa05752ad8a680c83be46d6647739e65967b9011273c2"
+          }
+        }
+      ],
+      "secondary": [],
+      "complete_match_count": 2,
+      "status": "DERIVED under owner-nine-active"
+    },
+    {
+      "pattern": "IconSupport",
+      "all": true,
+      "ordinary_qualification": "Use supplied ordinary prefix from C4j; second pass appends this path regardless of its presence in that prefix.",
+      "secondary": [
+        {
+          "bytes": 256,
+          "exists": true,
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/IconSupport.lua",
+          "query_index": 1713,
+          "sha256": "4ced4d553dc3eb8a051a8990abefd21f618a5e59b05a65b6e8868b027c05b8e5",
+          "key": "iconsupport.lua",
+          "bucket": 11042
+        }
+      ],
+      "status": "DERIVED secondary pass"
+    }
+  ],
+  "limits": [
+    "Current cache Activated=0; nine flags set only in the SQLite reader in-memory copy.",
+    "Do not extend this ordinary owner profile to explicit tutorial scenarios, failed/partial activation, different query plans, or hot reload without requalification.",
+    "This proves source selection and multiplicity, not successful execution of the selected chunks."
+  ]
+}

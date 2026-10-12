@@ -1821,5 +1821,9 @@
         }
       }
     }
+  ],
+  "changelog": [
+    "C4l addendum: C4-ARTREG.era-state-canonical is superseded by C4-ARTLABELS.era-state-canonical; original input/expected retained. See c4l-supersessions.json.",
+    "C4l addendum: C4-ARTREG.owner-landmark-registry-hashes is superseded by C4-ARTLABELS.owner-landmark-registry-hashes; original input/expected retained. See c4l-supersessions.json."
   ]
 }

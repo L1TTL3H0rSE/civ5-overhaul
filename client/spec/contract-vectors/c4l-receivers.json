@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "family": "C4-RECEIVERS",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-RECEIVERS.boxbutton-standalone",
+      "rules": [
+        "C4-RECEIVERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-BOXBUTTON-FACTORY; UI-C4L-BOXBUTTON-TYPE; DATA tag/constructor/type registration links",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "BoxButton",
+        "instance": false,
+        "id": "standalone"
+      },
+      "expected": {
+        "CTypeName": "ColorBoxButtonControl",
+        "RegisterCallback_owner": "ButtonControlBase",
+        "SetColor_owner": "ColorBoxButtonControl"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RECEIVERS.boxbutton-ClickEntry",
+      "rules": [
+        "C4-RECEIVERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-BOXBUTTON-FACTORY; UI-C4L-BOXBUTTON-TYPE; DATA tag/constructor/type registration links",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "BoxButton",
+        "instance": true,
+        "id": "ClickEntry"
+      },
+      "expected": {
+        "CTypeName": "ColorBoxButtonControl",
+        "RegisterCallback_owner": "ButtonControlBase",
+        "SetColor_owner": "ColorBoxButtonControl"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RECEIVERS.boxbutton-TeamClickEntry",
+      "rules": [
+        "C4-RECEIVERS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-BOXBUTTON-FACTORY; UI-C4L-BOXBUTTON-TYPE; DATA tag/constructor/type registration links",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "BoxButton",
+        "instance": true,
+        "id": "TeamClickEntry"
+      },
+      "expected": {
+        "CTypeName": "ColorBoxButtonControl",
+        "RegisterCallback_owner": "ButtonControlBase",
+        "SetColor_owner": "ColorBoxButtonControl"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RECEIVERS.metatable-boxbutton",
+      "rules": [
+        "C4-RECEIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-CONTROL-METATABLE; C4-HANDLES receiver model",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "BoxButton",
+        "receiver_kind": "native exposed control"
+      },
+      "expected": {
+        "getmetatable_type": "table",
+        "CTypeName": "ColorBoxButtonControl",
+        "boolean_metatable_lock": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RECEIVERS.metatable-button",
+      "rules": [
+        "C4-RECEIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-CONTROL-METATABLE; C4-HANDLES receiver model",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "Button",
+        "receiver_kind": "native exposed control"
+      },
+      "expected": {
+        "getmetatable_type": "table",
+        "CTypeName": "ButtonControl",
+        "boolean_metatable_lock": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RECEIVERS.metatable-label",
+      "rules": [
+        "C4-RECEIVERS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-CONTROL-METATABLE; C4-HANDLES receiver model",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "Label",
+        "receiver_kind": "native exposed control"
+      },
+      "expected": {
+        "getmetatable_type": "table",
+        "CTypeName": "TextControl",
+        "boolean_metatable_lock": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RECEIVERS.consumer-mplist-click",
+      "rules": [
+        "C4-RECEIVERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MPList.lua:371; base MPList.xml ClickEntry/TeamClickEntry; CPK.UI.Control.Kind.lua:55; C4j vfs-winners.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "MPList",
+        "instance": "ClickEntry",
+        "call": "RegisterCallback"
+      },
+      "expected": {
+        "receiver_type": "ColorBoxButtonControl",
+        "method_present": true
+      }
+    },
+    {
+      "id": "C4-RECEIVERS.consumer-mplist-team",
+      "rules": [
+        "C4-RECEIVERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MPList.lua:371; base MPList.xml ClickEntry/TeamClickEntry; CPK.UI.Control.Kind.lua:55; C4j vfs-winners.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "MPList",
+        "instance": "TeamClickEntry",
+        "call": "RegisterCallback"
+      },
+      "expected": {
+        "receiver_type": "ColorBoxButtonControl",
+        "method_present": true
+      }
+    },
+    {
+      "id": "C4-RECEIVERS.consumer-cpk-kind",
+      "rules": [
+        "C4-RECEIVERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MPList.lua:371; base MPList.xml ClickEntry/TeamClickEntry; CPK.UI.Control.Kind.lua:55; C4j vfs-winners.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "NotificationLogPopup",
+        "inspection": "getmetatable(control).CTypeName",
+        "control_type": "TextControl"
+      },
+      "expected": {
+        "result": "TextControl",
+        "boolean_index_error": false
+      }
+    },
+    {
+      "id": "C4-RECEIVERS.consumer-not-every-box",
+      "rules": [
+        "C4-RECEIVERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP MPList.lua:371; base MPList.xml ClickEntry/TeamClickEntry; CPK.UI.Control.Kind.lua:55; C4j vfs-winners.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "mods/(1) Community Patch/Kit/UI/Control/CPK.UI.Control.Kind.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "xml_tag": "Box",
+        "inspection": "RegisterCallback"
+      },
+      "expected": {
+        "granted_by_C4l_boxbutton_mapping": false
+      }
+    }
+  ]
+}

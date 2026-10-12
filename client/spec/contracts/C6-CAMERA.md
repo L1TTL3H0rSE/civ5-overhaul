@@ -31,3 +31,14 @@ candidate/tie order, not the restored native camera or texture phase.
 A diagnostic camera must remain labelled diagnostic, including for clicks.
 The existing A6-C6C-BASE/CAMERA request is shared by C6e; no second camera
 capture session is requested.
+
+## C4l addendum — strategic WorldAnchor composition
+
+[C4-WORLDHUD-04/05](c4l-world.md) follows the native GridToWorld/HexToWorld
+and anchor consumers. With supplied rule-04 calibration, the strategic anchor
+uses world XY, ignores Z for screen position, projects the supplied wrap
+images and rounds ordinary UI coordinates with halves away from zero.
+A grid-derived anchor plus a pure Z offset can therefore use the existing
+artwork projection as a composed result. The observable native world tuple,
+loaded basis/terrain height and restored camera remain qualified inputs;
+C4l does not replace them with an assumed identity transform.

@@ -23,3 +23,16 @@ Each resolved row is one rule group with at least three vectors.
 | C4-ARTREG-13 | UNKNOWN | MEASURE-C4J-ART-MODE | The preserved session's final unit graphics-mode branch is unrecorded. Later obtain the user UnitVisConfig source, actual member scale/count multiplier and registry capture in the same session. Normal absent-file defaults are 1/1; the distinct initialization branch supplies float32 0.95/2. Keep these explicit parameters until measured. Never infer them from the save's gameplay Units rows. |
 | C4-ARTREG-14 | UNKNOWN | MEASURE-C4J-ART-MALFORMED | Null Scale constructors, absent/invalid WonderArtState, non-ASCII or overlong identifiers and true type-key collisions outside the owner inputs need bounded authorized observations or further relevant static analysis. Do not silently map all invalid input to empty tables or zero scale. |
 | C4-ARTREG-15 | UNKNOWN | MEASURE-C4J-ART-REFRESH | Exact hot append/reload timing and native listener/consumer ordering are not captured. Later record outer/child table identities and ordered refresh notifications around an authorized ordinary reload without changing assets. Fresh deterministic construction and hash agreement do not establish this lifecycle. |
+
+## C4l addendum — state input and output spelling
+
+Rule 07's input `UnderConstruction` still maps to state key 2, but its Lua
+`StateName` is **`Under Construction`**. Apply
+[C4-ARTLABELS](c4l-artlabels.md) and [c4l-art-labels.json](../c4l-art-labels.json).
+The original rule/vector bodies and `art-registries.json` are retained as
+historical C4j evidence. `C4-ARTREG.era-state-canonical` and
+`C4-ARTREG.owner-landmark-registry-hashes` are explicitly **superseded** by
+their `C4-ARTLABELS` counterparts in the separate C4l suite. Their document
+changelog and [supersession map](../c4l-supersessions.json) record the change.
+Rule 12's corrected Improvements hash is in that additive artifact; other
+registry counts/hashes and rule 13's unresolved mode qualification are unchanged.

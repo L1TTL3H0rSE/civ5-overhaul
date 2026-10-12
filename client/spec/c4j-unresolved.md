@@ -49,3 +49,20 @@ engine regression gate green. Native ArtInfo parity, actual full include list,
 client behavior for the new vectors and owner M2 pixels are NOT RUN/NOT VERIFIED.
 All future runtime measurements remain subject to the project's Astra/Steam
 conditions. No monitor or waiting process was left by C4j.
+
+## C4l addendum — narrower remaining include measurement
+
+[C4l's include DATA](c4l-include-index.json) and
+[C4-LIFECYCLE-04/06/07](contracts/c4l-lifecycle.md) supersede the missing
+secondary-index identity and Modding tie-order questions **for the successful
+ordinary owner-nine-active rebuild**. The same registered Modding index is
+enumerated twice. Its 260 Lua entries add no matches to GenericPopup's 21
+paths or Tutorial_MainGame's two TutorialInclude matches (Expansion2 then
+Expansion1). The seven names above have no match in this ordinary profile.
+Do not carry that no-match conclusion into separately mounted tutorial modes.
+
+MEASURE-C4J-INCLUDE-SECOND-PASS remains for native capture correlation,
+different/partial activation and changed profiles, together with the existing
+activation proposal. It is no longer a reason to reject the two qualified
+ordinary all-match calls. Source selection is derived, execution is NOT RUN.
+Art-mode/refresh and physical FPK selection measurements remain open.

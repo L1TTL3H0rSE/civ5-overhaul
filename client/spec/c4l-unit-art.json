@@ -1,0 +1,182 @@
+{
+  "units": [
+    {
+      "ID": 0,
+      "Type": "UNIT_SETTLER",
+      "UnitArtInfo": "ART_DEF_UNIT__SETTLER",
+      "UnitArtInfoCulturalVariation": 1,
+      "UnitArtInfoEraVariation": 0,
+      "PortraitIndex": 0,
+      "IconAtlas": "UNIT_ATLAS_1",
+      "UnitFlagIconOffset": 0,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 83,
+      "Type": "UNIT_WARRIOR",
+      "UnitArtInfo": "ART_DEF_UNIT__WARRIOR",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 0,
+      "PortraitIndex": 3,
+      "IconAtlas": "UNIT_ATLAS_1",
+      "UnitFlagIconOffset": 3,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    }
+  ],
+  "civs": [
+    {
+      "ID": 27,
+      "Type": "CIVILIZATION_AUSTRIA",
+      "ArtStyleSuffix": "_EURO",
+      "ArtStylePrefix": "EUROPEAN"
+    },
+    {
+      "ID": 14,
+      "Type": "CIVILIZATION_ROME",
+      "ArtStyleSuffix": "_MED",
+      "ArtStylePrefix": "MEDITERRANEAN"
+    }
+  ],
+  "art": [
+    {
+      "Type": "ART_DEF_UNIT__WARRIOR",
+      "DamageStates": 1,
+      "Formation": "Warrior",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_U_IROQUOIAN_MOHAWKWARRIOR",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT__SETTLER",
+      "DamageStates": 1,
+      "Formation": "LooseCivilian",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT__SETTLER_ASIA",
+      "DamageStates": 1,
+      "Formation": "LooseCivilian",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT__SETTLER_AMER",
+      "DamageStates": 1,
+      "Formation": "LooseCivilian",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT__SETTLER_AFRI",
+      "DamageStates": 1,
+      "Formation": "LooseCivilian",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_U_POLYNESIAN_MAORI_WARRIOR",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_U_CELT_PICTISH_WARRIOR",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_U_ZULU_IMPI_WARRIOR",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    }
+  ],
+  "eras": [
+    {
+      "ID": 0,
+      "Type": "ERA_ANCIENT",
+      "ArtPrefix": "ANCIENT"
+    },
+    {
+      "ID": 1,
+      "Type": "ERA_CLASSICAL",
+      "ArtPrefix": "CLASSICAL"
+    },
+    {
+      "ID": 2,
+      "Type": "ERA_MEDIEVAL",
+      "ArtPrefix": "MEDIEVAL"
+    },
+    {
+      "ID": 3,
+      "Type": "ERA_RENAISSANCE",
+      "ArtPrefix": "RENAISSANCE"
+    },
+    {
+      "ID": 4,
+      "Type": "ERA_INDUSTRIAL",
+      "ArtPrefix": "INDUSTRIAL"
+    },
+    {
+      "ID": 5,
+      "Type": "ERA_MODERN",
+      "ArtPrefix": "MODERN"
+    },
+    {
+      "ID": 6,
+      "Type": "ERA_POSTMODERN",
+      "ArtPrefix": "POSTMODERN"
+    },
+    {
+      "ID": 7,
+      "Type": "ERA_FUTURE",
+      "ArtPrefix": "FUTURE"
+    }
+  ],
+  "art_columns": [
+    "Type",
+    "DamageStates",
+    "Formation",
+    "UnitFlagAtlas",
+    "UnitFlagIconOffset",
+    "IconAtlas",
+    "PortraitIndex"
+  ],
+  "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+  "qualification": "DATA from gameplay-loaded profile, not player 0 live readback",
+  "queries": {
+    "units": "SELECT ID,Type,UnitArtInfo,UnitArtInfoCulturalVariation,UnitArtInfoEraVariation,PortraitIndex,IconAtlas,UnitFlagIconOffset,UnitFlagAtlas FROM Units WHERE ID IN (0,83) ORDER BY ID",
+    "art": "SELECT * FROM ArtDefine_UnitInfos WHERE Type LIKE '%SETTLER%' OR Type LIKE '%__WARRIOR%'",
+    "civs": "SELECT ID,Type,ArtStyleSuffix,ArtStylePrefix FROM Civilizations WHERE Type IN ('CIVILIZATION_AUSTRIA','CIVILIZATION_ROME')",
+    "eras": "SELECT ID,Type,ArtPrefix FROM Eras"
+  }
+}
