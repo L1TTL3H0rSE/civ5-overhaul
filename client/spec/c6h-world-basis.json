@@ -1,0 +1,1687 @@
+{
+  "schema": "C6h-world-basis-1",
+  "role": "ANALYST under 14a; implementers receive client/spec only",
+  "base_commit": "d364e674b1357ba4468b960c7ca2ca47076b26c5",
+  "status": "PARTIAL",
+  "areas_settled": 2,
+  "areas_total": 5,
+  "evidence_classes": "CORPUS / CORPUS-public / DATA / BINARY area id / UNKNOWN with proposal",
+  "files": [
+    {
+      "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "bytes": 99240,
+      "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff"
+    },
+    {
+      "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "bytes": 190256,
+      "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+      "bytes": 5606,
+      "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f"
+    },
+    {
+      "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+      "bytes": 1418,
+      "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2"
+    },
+    {
+      "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+      "bytes": 4158,
+      "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339"
+    },
+    {
+      "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+      "bytes": 3437,
+      "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a"
+    },
+    {
+      "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "bytes": 14307,
+      "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8"
+    },
+    {
+      "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+      "bytes": 5225,
+      "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+      "bytes": 11430,
+      "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a"
+    },
+    {
+      "path": "data/modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "prior/c4i/T128/snapshot.json",
+      "bytes": 7081884,
+      "sha256": "045d016a8a279c8df6286d135d7951ed14ac41333d9c5811ee04f33de9eeca12"
+    },
+    {
+      "path": "prior/c4i/T128/observation.json",
+      "bytes": 5277104,
+      "sha256": "dd348882c8a027046d07372cde93c865813a635ef1d330d9a728b33c722d3454"
+    },
+    {
+      "path": "save/AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    {
+      "path": "mods/Gedemon's YnAEMP v25/EuroGiant.Civ5Map",
+      "bytes": 322258,
+      "sha256": "cef5c38ba72832794fc33b38c45a10e9d6cedbd336e81066f49eb0a0f5c6a033"
+    },
+    {
+      "path": "user/config.ini",
+      "bytes": 8476,
+      "sha256": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d"
+    },
+    {
+      "path": "user/UserSettings.ini",
+      "bytes": 1582,
+      "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+    },
+    {
+      "path": "user/GraphicsSettingsDX11.ini",
+      "bytes": 3845,
+      "sha256": "fa4b10732dc318152b15c43f8a47362897d04b22a96147d4cc836c41dd53d7f9"
+    },
+    {
+      "path": "vp-src/CvWorldBuilderMap/include/CvWorldBuilderMap.h",
+      "bytes": 23802,
+      "sha256": "1d7e25195fb5b3a781d2d6eef0ab3cf746a5c578d33438e6ff7575b766e8ad7d"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvMap.cpp",
+      "bytes": 91010,
+      "sha256": "5489a65affa9bd730cb593f14b4b4b90168c6928ce7d049553d27581d9719df4"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp",
+      "bytes": 66436,
+      "sha256": "8af5096d94df5db14e48a0ec52997dffb36dc8f0df73b5c03cb63f69d620f194"
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/GlobalDefines.xml",
+      "bytes": 38274,
+      "sha256": "3d2841dcbc89138c31b87275b7b1b63727dea3b1f2fc76b7758ab56db295e52e"
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/Terrain/CIV5Terrains.xml",
+      "bytes": 10224,
+      "sha256": "49a53956cf5c400ed850397993636593ca8727728c0c94f7d0ee5015640eb13b"
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/Terrain/CIV5Features.xml",
+      "bytes": 24189,
+      "sha256": "bc28f8f0381672d6bd0ec6d0b24f070d4ea85ec4230ad40d4c268211e34df38f"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/New UI/CameraView.lua",
+      "bytes": 13321,
+      "sha256": "41eb8a8ec9feeb2a0c1f0f26cf4b5c5506e353fa5e0b103b033cafee39c06dc3"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+      "bytes": 15019,
+      "sha256": "68c9b086e7c5ec63f1c6cbb77307bb3110499f7590aefcd224c90c871cbb6a1c"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "bytes": 47412,
+      "sha256": "fe57b005816a10431f7c2569ce2076bccea5686fc129995aba374b0291517b0c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua",
+      "bytes": 73554,
+      "sha256": "27f983386914e27f052006e8f944a8890bf4d9515428d17f068a853bcc4bc763"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+      "bytes": 48077,
+      "sha256": "49020c65243c09988e8af2f554005a39640e8fbab35d8b020e156c2b927385c6"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua",
+      "bytes": 50458,
+      "sha256": "e2448609bd53b6642d7e02f3cc223132cbaf68535ed7efdbccb8204d92384354"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+      "bytes": 282,
+      "sha256": "06d13f7c7502651e8ec595135190ac1ac74120e37c9ac8a2d2df116a7efd3444"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+      "bytes": 131200,
+      "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+      "bytes": 270,
+      "sha256": "4a98fd771d1d55eff149cdd2dc58481e3764e7e9982fa5564655dd2d02fd4a9f"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Plains/Europe/Plains 01_H.dds",
+      "bytes": 131200,
+      "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+      "bytes": 287,
+      "sha256": "7a326fa82e3486148fdebfcb2b66a1f85c019fb0c3c75dd12dc882be4cc4cd9a"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+      "bytes": 131200,
+      "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+      "bytes": 307,
+      "sha256": "b417982eaa470ecbf95ad67ae850d2b675647e4e60076a593a6b052432cca5b4"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01_H.dds",
+      "bytes": 131200,
+      "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+      "bytes": 288,
+      "sha256": "5c3c7285f1e2cdb51a2b3fa07294dcaafc649176c7af93cb084723675766c2fb"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1_H.dds",
+      "bytes": 174888,
+      "sha256": "a5f6015613bf4cbd07ac64bbb218137a6d2002447b6032a3d532588c708736da"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21.csv",
+      "bytes": 268,
+      "sha256": "a78d764b55f878dacff6eb786a2a51afe4f0cc5b9743405fdfa094cd59b02da4"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H.dds",
+      "bytes": 174888,
+      "sha256": "1c677cadc148293a1213b317179ad25ad2b1101ec20f0bc1ce0c8e24b14b9eed"
+    },
+    {
+      "path": "game/Resource/Common/TerrainModels.fpk",
+      "bytes": 12503036,
+      "sha256": "a44983d0e147e47068369573110942ad9f44604dd015bc8f0026c636b75fc934"
+    },
+    {
+      "path": "game/Resource/Common/TerrainModels.fpk::civ5coaststyleschema.xsd",
+      "bytes": 4021,
+      "sha256": "303e905ec46516a67c823d4632a77b703bf0679190bb73341bf57b1ba3f0a7df"
+    },
+    {
+      "path": "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+      "bytes": 5477,
+      "sha256": "ad0b9bba44ac98c8ab2f6fdabedb0438e3f7fb6544d74ce091ceed61c203a76f"
+    },
+    {
+      "path": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+      "bytes": 2905,
+      "sha256": "a293af18ecc5c96a4343a969f3cfd1692bdb4ef05ac68da772c6f4873c16fdc4"
+    },
+    {
+      "path": "binary/CivilizationV_DX11.exe",
+      "bytes": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+    }
+  ],
+  "mods": [
+    {
+      "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151
+    },
+    {
+      "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+      "id": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+      "version": 1
+    },
+    {
+      "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+      "id": "6521c02b-1c78-4826-a5b0-faed86235e98",
+      "version": 1
+    },
+    {
+      "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+      "id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+      "version": 1
+    },
+    {
+      "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+      "id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+      "version": 1
+    },
+    {
+      "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25
+    },
+    {
+      "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+      "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+      "version": 22
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+      "id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "version": 39
+    }
+  ],
+  "map_file": {
+    "version": 12,
+    "scenario": true,
+    "dimensions": [
+      166,
+      118
+    ],
+    "flags": 6,
+    "wrap_x": false,
+    "base_plots_sha256": "05ed0a2bd04277f85c185c57de4e9588e8c93ebb0f1d7713b57512c110c42fce"
+  },
+  "loaded_map": {
+    "dimensions": [
+      166,
+      118
+    ],
+    "land": 12032,
+    "owned": 1021,
+    "natural_wonders": 12,
+    "latitudes": [
+      90,
+      -90
+    ],
+    "wrap_x": false,
+    "wrap_y": false,
+    "generated": true,
+    "guid_bytes": "a3359690572103449e61fba3cfcbb1e2",
+    "chunk_count": 28,
+    "inflated_bytes": 50296743,
+    "inflated_sha256": "9bf6bf75063233a2b97b17833c2d7eed6b3be8c49702620de46767cb7248808d",
+    "extraction": "unique seven-field map record, public CvMap serialization, bounded chunk framing",
+    "full_save_decode": false
+  },
+  "config": {
+    "config.ini": {
+      "Minimum Zoom Level": "11.000000"
+    },
+    "UserSettings.ini": {
+      "StraightZoom": "0"
+    },
+    "GraphicsSettingsDX11.ini": {
+      "FullScreen": "0",
+      "WindowResX": "3840",
+      "WindowResY": "2160"
+    }
+  },
+  "owner_wrap_conflict": {
+    "brief": "X wrap",
+    "map_file": false,
+    "saved_map_x": false,
+    "saved_map_y": false,
+    "resolution": "Use verified no-wrap owner branch; hypothetical X-wrap vectors are labelled separately."
+  },
+  "constants": [
+    {
+      "name": "terrain scales",
+      "value": [
+        1,
+        0.8659999966621399,
+        0.20000000298023224
+      ],
+      "provenance": "BINARY UI-C6H-TERRAIN-SCALE",
+      "derivations": [
+        "terrain initialization argument assembly",
+        "terrain-provider setup and coordinate consumers"
+      ]
+    },
+    {
+      "name": "raster samples per grid interval",
+      "value": 64,
+      "provenance": "BINARY UI-C6H-BASIS",
+      "derivations": [
+        "loaded basis dimensions",
+        "terrain initialization raster dimensions"
+      ]
+    },
+    {
+      "name": "basis rotation radians",
+      "value": 0.5235987901687622,
+      "provenance": "BINARY UI-C6H-BASIS",
+      "derivations": [
+        "loaded basis matrix construction",
+        "independent piece-basis matrix construction"
+      ]
+    },
+    {
+      "name": "basis second scale",
+      "value": [
+        0.018042724579572678,
+        0.015625,
+        1
+      ],
+      "provenance": "BINARY UI-C6H-BASIS",
+      "derivations": [
+        "loaded basis matrix construction",
+        "independent piece-basis matrix construction"
+      ]
+    },
+    {
+      "name": "height sample factor",
+      "value": 0.003921568859368563,
+      "provenance": "BINARY UI-C6H-HEIGHT",
+      "derivations": [
+        "Ghidra11 height reader with raw constant reproduction",
+        "REA instruction-level reader and world caller"
+      ]
+    },
+    {
+      "name": "hover plane z",
+      "value": 12,
+      "provenance": "BINARY UI-C6H-PICK-PLANE",
+      "derivations": [
+        "normal 3D hover producer",
+        "independent camera drag plane"
+      ]
+    },
+    {
+      "name": "zoom",
+      "value": {
+        "step": 2,
+        "base_height": 50,
+        "min": 11,
+        "max": 20.5,
+        "power_base": 2.7182817459106445,
+        "exponent_scale": 0.15000000596046448
+      },
+      "provenance": "BINARY UI-C6H-CAMERA-ZOOM; DATA config.ini minimum",
+      "derivations": [
+        "controller constructor and reset",
+        "zoom input/clamp/exponential and inverse position paths"
+      ]
+    },
+    {
+      "name": "startup pitch and near",
+      "value": {
+        "pitch_radians": 0.7853981852531433,
+        "near": 50
+      },
+      "provenance": "BINARY UI-C6H-CAMERA-INIT",
+      "derivations": [
+        "Ghidra11 startup argument chain",
+        "REA startup assembly, rotation and clipping setters"
+      ]
+    },
+    {
+      "name": "coast style normalized waterlines",
+      "value": {
+        "ordinary": 0.19836,
+        "mountain": 0.19,
+        "shallows": 0.1
+      },
+      "provenance": "DATA game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+      "warning": "Shoreline-shaping inputs; not composed plot Z or a proven rendered water surface."
+    }
+  ],
+  "areas": [
+    {
+      "id": "WORLD",
+      "status": "SETTLED bounded static geometry",
+      "evidence": [
+        "UI-C6H-ADAPTER",
+        "UI-C6H-BASIS",
+        "UI-C6H-TERRAIN-SCALE"
+      ],
+      "limit": "Exact native floating-point last bits and loaded Z are not claimed."
+    },
+    {
+      "id": "HEIGHT",
+      "status": "PARTIAL",
+      "evidence": [
+        "UI-C6H-HEIGHT",
+        "DATA terrain pieces and coaststyles.xml"
+      ],
+      "unknown": "Loaded piece selection, blending and composed raster; seven named centre heights."
+    },
+    {
+      "id": "CAMERA3D",
+      "status": "PARTIAL",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT",
+        "UI-C6H-CAMERA-ZOOM",
+        "UI-C6H-CAMERA-BOUNDS",
+        "UI-C6H-PROJECT"
+      ],
+      "unknown": "Final startup FOV/far and post-load owner focus, actual viewport and complete owner matrix."
+    },
+    {
+      "id": "PICK3D",
+      "status": "SETTLED bounded normal-view hover",
+      "evidence": [
+        "UI-C6H-PICK-PLANE",
+        "UI-C6H-PICK-ROUND",
+        "UI-C6H-PICK-STORE"
+      ],
+      "limit": "Finite nonparallel line, supplied invertible matrices; actual window cursor conversion remains unmeasured."
+    },
+    {
+      "id": "OWNER",
+      "status": "PARTIAL",
+      "evidence": [
+        "DATA EuroGiant",
+        "DATA T128 map serialization",
+        "DATA preserved C4i observations",
+        "UI-C6H-BASIS"
+      ],
+      "unknown": "XY computed; loaded Z and owner camera unavailable; not a native captured sample."
+    }
+  ],
+  "terrain_piece_samples": [
+    {
+      "kind": "grass",
+      "descriptor": "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+      "heightmap": "Grass 01_H.dds",
+      "size": [
+        128,
+        128
+      ],
+      "red_min": 15300,
+      "red_max": 15300,
+      "red_center_2x2": [
+        15300,
+        15300,
+        15300,
+        15300
+      ],
+      "native_piece_selection": "UNKNOWN",
+      "samples_are_loaded_plot_heights": false
+    },
+    {
+      "kind": "plains",
+      "descriptor": "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+      "heightmap": "Plains 01_H.dds",
+      "size": [
+        128,
+        128
+      ],
+      "red_min": 15300,
+      "red_max": 15300,
+      "red_center_2x2": [
+        15300,
+        15300,
+        15300,
+        15300
+      ],
+      "native_piece_selection": "UNKNOWN",
+      "samples_are_loaded_plot_heights": false
+    },
+    {
+      "kind": "grass_hill",
+      "descriptor": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+      "heightmap": "Grass_Hill_01_H.dds",
+      "size": [
+        128,
+        128
+      ],
+      "red_min": 15163,
+      "red_max": 32639,
+      "red_center_2x2": [
+        23387,
+        23901,
+        23387,
+        23901
+      ],
+      "native_piece_selection": "UNKNOWN",
+      "samples_are_loaded_plot_heights": false
+    },
+    {
+      "kind": "plains_hill",
+      "descriptor": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+      "heightmap": "Plains Hill 01_H.dds",
+      "size": [
+        128,
+        128
+      ],
+      "red_min": 15163,
+      "red_max": 32639,
+      "red_center_2x2": [
+        23387,
+        23901,
+        23387,
+        23901
+      ],
+      "native_piece_selection": "UNKNOWN",
+      "samples_are_loaded_plot_heights": false
+    },
+    {
+      "kind": "mountain",
+      "descriptor": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+      "heightmap": "Euro_Moun_1_1_H.dds",
+      "size": [
+        128,
+        128
+      ],
+      "red_min": 15163,
+      "red_max": 62965,
+      "red_center_2x2": [
+        57311,
+        57568,
+        54998,
+        56283
+      ],
+      "native_piece_selection": "UNKNOWN",
+      "samples_are_loaded_plot_heights": false
+    },
+    {
+      "kind": "coast",
+      "descriptor": "game/Assets/terrain/pieces/Coast/Generic/Coast 21.csv",
+      "heightmap": "Coast 21_H.dds",
+      "size": [
+        128,
+        128
+      ],
+      "red_min": 9766,
+      "red_max": 9766,
+      "red_center_2x2": [
+        9766,
+        9766,
+        9766,
+        9766
+      ],
+      "native_piece_selection": "UNKNOWN",
+      "samples_are_loaded_plot_heights": false
+    }
+  ],
+  "coast_styles": [
+    {
+      "type": "Default",
+      "high_beach": {
+        "Height": "0.2244",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "Grass",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "GrassHill",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "Plains",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "PlainsHill",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "Snow",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "SnowHill",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "Desert",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "DesertHill",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "Tundra",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "TundraHill",
+      "high_beach": {
+        "Height": "0.2044",
+        "Offset": "1.5",
+        "Character": "2",
+        "TerrainType": "5"
+      },
+      "low_beach": {
+        "Height": "0.19226",
+        "Offset": "1.5",
+        "Character": "1",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.19836",
+        "Offset": "0",
+        "Character": "0"
+      }
+    },
+    {
+      "type": "Mountain",
+      "high_beach": {
+        "Height": "0.2400",
+        "Offset": "1.5",
+        "Character": "6",
+        "TerrainType": "65535"
+      },
+      "low_beach": {
+        "Height": "0.18",
+        "Offset": "1.5",
+        "Character": "6",
+        "TerrainType": "5"
+      },
+      "waterline": {
+        "Height": "0.1900",
+        "Offset": "0",
+        "Character": "6"
+      }
+    },
+    {
+      "type": "DefaultShallows",
+      "high_beach": {
+        "Height": "0.11",
+        "Offset": "1.5",
+        "Character": "65535",
+        "TerrainType": "65535"
+      },
+      "low_beach": {
+        "Height": "0.09",
+        "Offset": "1.5",
+        "Character": "65535",
+        "TerrainType": "65535"
+      },
+      "waterline": {
+        "Height": "0.1",
+        "Offset": "0",
+        "Character": "65535"
+      }
+    }
+  ],
+  "gameplay_camera_defines": {
+    "CITY_ZOOM_LEVEL_1": 500,
+    "CITY_ZOOM_LEVEL_2": 700,
+    "CITY_ZOOM_LEVEL_3": 800,
+    "CITY_ZOOM_OFFSET": 20
+  },
+  "terrain_data_limit": "Terrains table has no graphical centre-height column. Gameplay SeeFrom/SeeThrough and Water flags do not supply renderer height.",
+  "computed": {
+    "basis": {
+      "map": [
+        166,
+        118
+      ],
+      "wrap_x": false,
+      "mode": 0,
+      "padded_grid": [
+        170,
+        122
+      ],
+      "raster": [
+        10880,
+        7808
+      ],
+      "scales": [
+        1,
+        0.8659999966621399,
+        0.20000000298023224
+      ],
+      "origin": [
+        5440,
+        3380.864013671875
+      ],
+      "extent": [
+        10879,
+        6760.86181640625
+      ],
+      "bounds": [
+        [
+          -5439.5,
+          5439.5
+        ],
+        [
+          -3380.430908203125,
+          3380.430908203125
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "raster_to_cube": [
+        [
+          0.01562545821070671,
+          -2.2910535335540771e-07,
+          -0.015625229105353355,
+          0.0
+        ],
+        [
+          -0.007812499534338713,
+          0.015624656341969967,
+          -0.007812156807631254,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -2.0,
+          3.0,
+          1.0
+        ]
+      ],
+      "cube_to_raster": [
+        [
+          63.998592376708984,
+          0.00093841552734375,
+          0.0,
+          0.0
+        ],
+        [
+          31.999998092651367,
+          64.00187683105469,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          127.99858856201172,
+          128.00469970703125,
+          0.0,
+          1.0
+        ]
+      ],
+      "affine_before_cube_constraint": [
+        [
+          0.01562545821070671,
+          -2.2910535335540771e-07,
+          0.0,
+          0.0
+        ],
+        [
+          -0.007812499534338713,
+          0.015624656341969967,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -2.0,
+          3.0,
+          1.0
+        ]
+      ]
+    },
+    "three_noncollinear_samples": [
+      {
+        "grid": [
+          0,
+          0
+        ],
+        "hex": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          -5312.00146484375,
+          -3270.011962890625,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          127,
+          128
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "grid": [
+          1,
+          0
+        ],
+        "hex": [
+          1,
+          0,
+          -1
+        ],
+        "world": [
+          -5248.0029296875,
+          -3270.01123046875,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          191,
+          128
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "grid": [
+          0,
+          1
+        ],
+        "hex": [
+          0,
+          1,
+          -1
+        ],
+        "world": [
+          -5280.00146484375,
+          -3214.58642578125,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          159,
+          192
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      }
+    ],
+    "named_plots": [
+      {
+        "name": "Rome",
+        "grid": [
+          65,
+          33
+        ],
+        "plot_type": 2,
+        "terrain": "TERRAIN_PLAINS",
+        "feature": null,
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          49,
+          33,
+          -82
+        ],
+        "world": [
+          -1120.07080078125,
+          -1440.9263916015625,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4319,
+          2240
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "name": "Rome east",
+        "grid": [
+          66,
+          33
+        ],
+        "plot_type": 2,
+        "terrain": "TERRAIN_PLAINS",
+        "feature": null,
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          50,
+          33,
+          -83
+        ],
+        "world": [
+          -1056.07177734375,
+          -1440.9256591796875,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4383,
+          2240
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "name": "Rome northeast",
+        "grid": [
+          66,
+          34
+        ],
+        "plot_type": 2,
+        "terrain": "TERRAIN_GRASS",
+        "feature": "FEATURE_FOREST",
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          49,
+          34,
+          -83
+        ],
+        "world": [
+          -1088.07080078125,
+          -1385.5008544921875,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4351,
+          2304
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "name": "Rome northwest",
+        "grid": [
+          65,
+          34
+        ],
+        "plot_type": 1,
+        "terrain": "TERRAIN_GRASS",
+        "feature": null,
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          48,
+          34,
+          -82
+        ],
+        "world": [
+          -1152.0693359375,
+          -1385.501708984375,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4287,
+          2304
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "name": "Rome west",
+        "grid": [
+          64,
+          33
+        ],
+        "plot_type": 2,
+        "terrain": "TERRAIN_GRASS",
+        "feature": null,
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          48,
+          33,
+          -81
+        ],
+        "world": [
+          -1184.0693359375,
+          -1440.92724609375,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4255,
+          2240
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "name": "Rome southwest",
+        "grid": [
+          65,
+          32
+        ],
+        "plot_type": 3,
+        "terrain": "TERRAIN_COAST",
+        "feature": null,
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          49,
+          32,
+          -81
+        ],
+        "world": [
+          -1152.07080078125,
+          -1496.35205078125,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4287,
+          2176
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      },
+      {
+        "name": "Rome southeast",
+        "grid": [
+          66,
+          32
+        ],
+        "plot_type": 3,
+        "terrain": "TERRAIN_COAST",
+        "feature": null,
+        "loaded_height": null,
+        "loaded_height_status": "UNKNOWN: composed renderer raster unavailable",
+        "hex": [
+          50,
+          32,
+          -82
+        ],
+        "world": [
+          -1088.07177734375,
+          -1496.3514404296875,
+          null,
+          1
+        ],
+        "height_raster_index": [
+          4351,
+          2176
+        ],
+        "z_status": "UNKNOWN loaded composed sample; MEASURE-C6H-HEIGHT"
+      }
+    ],
+    "height_arithmetic": [
+      {
+        "raw16": 0,
+        "world_z": 0.0
+      },
+      {
+        "raw16": 9766,
+        "world_z": 7.659608364105225
+      },
+      {
+        "raw16": 15163,
+        "world_z": 11.892550468444824
+      },
+      {
+        "raw16": 15300,
+        "world_z": 12.000000953674316
+      },
+      {
+        "raw16": 23387,
+        "world_z": 18.34274673461914
+      },
+      {
+        "raw16": 23901,
+        "world_z": 18.74588394165039
+      },
+      {
+        "raw16": 32639,
+        "world_z": 25.599218368530273
+      },
+      {
+        "raw16": 57311,
+        "world_z": 44.94981002807617
+      },
+      {
+        "raw16": 57568,
+        "world_z": 45.1513786315918
+      },
+      {
+        "raw16": 62965,
+        "world_z": 49.38431930541992
+      },
+      {
+        "raw16": 65535,
+        "world_z": 51.400001525878906
+      }
+    ],
+    "constructor_camera": {
+      "scope": "base camera constructor only; not loaded owner camera",
+      "fov_y_degrees": 45,
+      "aspect": 1.3333333730697632,
+      "near": 1,
+      "far": 10000,
+      "view": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": [
+        [
+          1.8106601238250732,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.4142136573791504,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.000100016593933,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.000100016593933,
+          0.0
+        ]
+      ]
+    },
+    "startup_camera": {
+      "scope": "main-view startup before owner focus changes",
+      "pitch_radians": 0.7853981852531433,
+      "yaw_radians": 0,
+      "camera_to_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0
+        ],
+        [
+          0.0,
+          -0.7071067690849304,
+          0.7071067690849304,
+          0.0
+        ],
+        [
+          0,
+          -424.2640686035156,
+          424.2640686035156,
+          1.0
+        ]
+      ],
+      "view": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067690849304,
+          -0.7071067690849304,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -600.0,
+          1.0
+        ]
+      ],
+      "near": 50,
+      "projection": null,
+      "fov_y_degrees": null,
+      "far": null,
+      "focus": [
+        0,
+        0,
+        0
+      ],
+      "loaded_owner_camera": false
+    },
+    "loaded_owner_camera": {
+      "view": null,
+      "projection": null,
+      "view_projection": null,
+      "status": "UNKNOWN; constructor and startup are not the T128 loaded frame"
+    },
+    "zoom_heights": [
+      {
+        "u": 7,
+        "height": 142.8825573086935
+      },
+      {
+        "u": 11,
+        "height": 260.3489953835032
+      },
+      {
+        "u": 13,
+        "height": 351.4343854497171
+      },
+      {
+        "u": 15,
+        "height": 474.3868018176582
+      },
+      {
+        "u": 17,
+        "height": 640.3552044311413
+      },
+      {
+        "u": 19,
+        "height": 864.3891151079347
+      },
+      {
+        "u": 20.5,
+        "height": 1082.4941267604704
+      }
+    ],
+    "verification": {
+      "independent_scalar_xy_max_error": 0.0009699555030238116,
+      "grid_points_checked": 19588,
+      "numpy_inverse_max_error": 0.0,
+      "native_execution": false
+    },
+    "hashes": {
+      "basis": "77eae92eac51df478076e652a2426aa8c6f3f8fd4d57bb506fd80de0984e2449",
+      "three_noncollinear_samples": "64794697cf30c10280e113c54a3eb0c7591b659b663b292d4de3c8ff6b26d93a",
+      "named_plots": "10a5108c4e53072c5c5c8e833c9c7f2d2ca0a6ab645b305b4066bedf47679dc2",
+      "height_arithmetic": "3b41d163ebc33edebef9d8145c8e8522de1af0204b2f29809d046e5b142106c3",
+      "constructor_camera": "dde3aeda0b13087d117245ef6df00ce34b578ddccf3ca8994ab2aed26fd64866",
+      "startup_camera": "a372e703679fed49c7deb20a848c3213945cf3d202b4c2149ab6633da1cd54d2",
+      "loaded_owner_camera": "63da1eaea505f1626bfc6ddd77f0f9bbd9576a7153594e0bb393acede58aab8e",
+      "zoom_heights": "36e406bbcca35a7c28cce99e4fc4f5933eca2637ac719a2dfbc78044c84dc22b",
+      "verification": "a09af2c1b7df9b36ae4c0a5a52be02111174a1ccf83ce90c65bf4229a76c585b"
+    }
+  },
+  "numeric_profile": {
+    "name": "C6h-static-f32-model-1",
+    "native_execution": false,
+    "description": "Row vectors, matrix coefficients rounded to binary32; scalar/NumPy independent inversion comparison over all owner centres.",
+    "world_xy_tolerance": 0.003,
+    "source_height_arithmetic_tolerance": 1e-05,
+    "limitation": "Model hashes are reproducible analytical results, not observed native float bits. Raster indices at rounding boundaries remain model indices.",
+    "hash_encoding": "SHA-256 of UTF-8 JSON, sorted keys, separators comma and colon, no whitespace, no trailing newline; null is retained for UNKNOWN."
+  },
+  "runtime_conformance": "NOT RUN",
+  "coverage": "No context newly completed; no native pixels, camera load frame or renderer heights captured.",
+  "families": [
+    {
+      "family": "C6-WORLD",
+      "contract": "contracts/c6h-world.md",
+      "vectors": "contract-vectors/c6h-world.json",
+      "rules": [
+        {
+          "id": "C6-WORLD-01",
+          "provenance": "DATA",
+          "evidence": "EuroGiant hash; T128 save hash; public CvMap serialization; preserved C4i T128 map census",
+          "behavior": "Owner W=166,H=118,19588 plots. Installed map flags=6 have wrap bit 1 clear; saved map independently has wrapX=false,wrapY=false,land=12032,owned=1021. Select normal no-wrap mode for this owner. A hypothetical X-wrap test is not an owner-state observation."
+        },
+        {
+          "id": "C6-WORLD-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04",
+          "behavior": "Integer grid converts to q=x-floor(y/2),r=y,s=-q-r, then orientation; inverse orientation precedes x=q+floor(r/2),y=r. Audited loaded default orientation is identity. GridToWorld returns four numbers, ToHexFromGrid one x/y integer table, ToGridFromHex two numbers, HexToWorld one x/y/z/w number table. Loaded world w=1; explicit no-map world values are zeros. Preserve early Lua capture and SetHexPosition's grid inputs."
+        },
+        {
+          "id": "C6-WORLD-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE",
+          "behavior": "No-wrap padded grid=(W+4,H+4); X-wrap=(W,H+4). Raster=64*paddedGrid; scales=(1,f32(.866),f32(.2)); origin=(rasterWidth/2,f32(rasterHeight/2*sy)). Extents=(64*paddedWidth-1,f32((64*paddedHeight-1)*sy)), with centred XY bounds. Camera copy period is extentX; height wrap stride is rasterWidth. Never substitute core W/H for raster dimensions."
+        },
+        {
+          "id": "C6-WORLD-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE",
+          "behavior": "Use the row-vector construction M and inverse B in c6h-contract.md, translation=(-1,-2,3) for no wrap or (.5,-2,1.5) for X wrap. World XY comes from cube*B, then scales and origin subtraction. Keep the approximate .866 constant and matrix skew. Three owner non-collinear XY samples and seven named plot XY results are computed in c6h-world-basis.json; their null Z is an unresolved field, not an observable Lua return."
+        },
+        {
+          "id": "C6-WORLD-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-HEIGHT; C4-WORLDHUD-11",
+          "behavior": "Given valid scales and supplied composed sample, recover ix/iy by the binary32 add/divide then truncate sequence. Mode 1 replaces ix with signed remainder (100*stride+ix) mod stride; no Y wrap. Outside raster gives z=0; inside gives f32(f32((raw AND 65535)*f32(1/255))*sz). Loaded w=1. Require positive stride, finite conversion and no signed overflow; absence of a composed raster is unsupported, not an out-of-raster zero."
+        },
+        {
+          "id": "C6-WORLD-06",
+          "provenance": "DATA",
+          "evidence": "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml",
+          "behavior": "Source-piece unsigned red samples are the JSON values: flat grass/plains 15300, chosen hill range 15163..32639, mountain 15163..62965, Coast 21 9766. Normalized shoreline Waterline is .19836 for ordinary styles, .19 Mountain, .1 DefaultShallows. These observations do not select or compose a native loaded piece and do not supply a named plot's height or rendered water surface."
+        },
+        {
+          "id": "C6-WORLD-07",
+          "provenance": "CORPUS",
+          "evidence": "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632",
+          "behavior": "Keep Lua-owned anchor adjustments. Civ5 city banner adds 35 to ground Z; its strategic strike anchor uses ground Z. Ordinary unit flags add 35; airbase flags add 25 unless at a city, then 35. Yield acquisition forwards the supplied world tuple. Plot-help hex highlighting uses ToHexFromGrid. A source Z adjustment is not terrain elevation and affects 3D projection."
+        },
+        {
+          "id": "C6-WORLD-08",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-WATER; C4-WORLDHUD-06; UI-C6H-HEIGHT",
+          "behavior": "Water_SetFlowParameters integer-converts three values and stores f32(a*f32(.01)),f32(b*f32(.01)),f32(c). A known absent water resource skips GPU work after storing. These controls, the Z=12 hover plane, shoreline XML and raster height arithmetic are distinct quantities; none is a generic water-plot Z fallback."
+        },
+        {
+          "id": "C6-WORLD-09",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-HEIGHT",
+          "behavior": "Obtain the composed height raster samples for Rome and its six named neighbours, including piece identities/placement/blending and effective water-surface parameter. Reproduce the two coast, one hill and one forest cases; no passing vector may assign source-piece centre values to them."
+        },
+        {
+          "id": "C6-WORLD-10",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-BASIS; A6-C6C-BASE; C6-CAMERA-04",
+          "behavior": "Capture native three-point world tuples and the actual strategic calibration pairs in one loaded owner frame. Check finite-precision boundaries, orientation and world/artwork calibration. The present analytic XY basis narrows this gap but does not certify native float bits or replace componentwise C6 calibration with an invented exact-hex ratio."
+        }
+      ]
+    },
+    {
+      "family": "C6-CAMERA3D",
+      "contract": "contracts/c6h-camera3d.md",
+      "vectors": "contract-vectors/c6h-camera3d.json",
+      "rules": [
+        {
+          "id": "C6-CAMERA3D-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-INIT",
+          "behavior": "Base main-camera construction has FOVy=45 degrees, aspect=f32(4/3), near=1, far=10000 and identity pose. Reset restores near/far and identity pose. Main controller constructor/reset have zoom step 2, base height 50, min 11, max 20.5, reset u=7. Reset u=7 is not a loaded camera height or a clamped user zoom level."
+        },
+        {
+          "id": "C6-CAMERA3D-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS",
+          "behavior": "Main-view startup rotates identity by pitch=f32(pi/4), yaw=0, moves 600 backward along the normalized camera axis, sets near=50 and binds world bounds. Before subsequent focus changes, eye is approximately (0,-424.264,424.264) and focus is world origin. With supplied positive getter d and aspect a, final FOV expression is max(26.5,sqrt(d*d/(1+a*a))). Effective d and far getter result remain rule 08."
+        },
+        {
+          "id": "C6-CAMERA3D-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT",
+          "behavior": "For finite values use u'=clamp(u+step*delta,min,max), then target Z=50*2.7182817459106445**(u'*f32(.15)). Move along the supplied ray by (rayX/rayZ,rayY/rayZ,1)*(targetZ-currentZ), subject to native position acceptance. Position changes recover u through ln(Z/50)*f32(6.6666665). Cursor/StraightZoom selects the ray; failure may retry camera-axis movement. No uniform linear-height wheel step is allowed."
+        },
+        {
+          "id": "C6-CAMERA3D-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-BOUNDS",
+          "behavior": "For nonzero backwardAxisZ, correction=(eyeZ-worldMinZ)*(-1/backwardAxisZ)*backwardAxisY. First require eyeY within [worldYmin-correction,worldYmax-correction]. Then require focusY=eyeY+correction inside configured inclusive bounds, and X inside configured inclusive bounds. X-wrap mode tests canonical X in [worldXmin,worldXmax); no-wrap tests raw X. Position acceptance does not itself rewrite the eye. Drag clamp epsilon and tick-wrap endpoints are separate operations."
+        },
+        {
+          "id": "C6-CAMERA3D-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT",
+          "behavior": "V=inverse(cameraToWorld); P is right-handed perspective with camera forward -Z and NDC depth 0..1. Row-vector P rows are (xs,0,0,0),(0,ys,0,0),(0,0,f/(n-f),-1),(0,0,n*f/(n-f),0), ys=cot(FOVy/2),xs=ys/aspect. WorldAnchor uses identity world matrix, viewport origin 0, depth 0..1 and supplied renderer width/height. Divide clip xyz by w, then screen=((1+ndcX)*width/2,(1-ndcY)*height/2)."
+        },
+        {
+          "id": "C6-CAMERA3D-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PROJECT; C4-WORLDHUD-05",
+          "behavior": "Visit a nonempty supplied list of 3D camera images in order. An anchor is visible for a projected candidate iff sx+left<=width, sx+right>=0, sy+top<=height and sy+bottom>=0. Ordinary UI position is round-half-away XY from the last visible candidate; if none is visible, cull and store the last projected rounded XY. Render-in-world branch stores world position plus the last visible camera image's supplied translation, not screen coordinates; if none is visible, retain its prior stored world position. No depth/w-sign/terrain-occlusion test occurs in this anchor caller. GPU clipping and actual camera-image generation remain distinct qualifications."
+        },
+        {
+          "id": "C6-CAMERA3D-07",
+          "provenance": "DATA",
+          "evidence": "owner config.ini; UserSettings.ini; GraphicsSettingsDX11.ini; modded.db Defines hashes",
+          "behavior": "Owner Minimum Zoom Level=11 and StraightZoom=0. Windowed configured extent is 3840x2160; actual renderer/client viewport is unmeasured. CITY_ZOOM_LEVEL_1/2/3 are 500/700/800 and CITY_ZOOM_OFFSET=20, not main camera defaults or SV wheel limits. Keep each datum's role."
+        },
+        {
+          "id": "C6-CAMERA3D-08",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-CAMERA; A6-C6C-CAMERA",
+          "behavior": "Resolve effective startup getter values, default/load/re-entry focus, selected entity, zoom and final view/projection matrices. Protected getter boundaries were not followed. Never relabel constructor or diagnostic matrices as the loaded T128 default."
+        },
+        {
+          "id": "C6-CAMERA3D-09",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-PROJECTION; MEASURE-C4L-WORLD-3D",
+          "behavior": "Pair actual renderer viewport/window conversion and world anchors with near/behind-camera and wrap-copy cases; observe clipping/occlusion and depth behavior beyond the inspected caller. No native pixel or actual window-border result is claimed."
+        }
+      ]
+    },
+    {
+      "family": "C6-PICK3D",
+      "contract": "contracts/c6h-pick3d.md",
+      "vectors": "contract-vectors/c6h-pick3d.json",
+      "rules": [
+        {
+          "id": "C6-PICK3D-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-PLANE; independent camera-drag plane",
+          "behavior": "For supplied normalized cursor (nx,ny), unproject (nx,ny,0) and (nx,ny,1) through the supplied V/P, with identity world and no viewport remapping at this call. Intersect their line with Z=60*sz=12. Use t=(12-Az)/(Bz-Az) and hit=A+t*(B-A); the inspected path does not test a terrain mesh. This is an infinite-line operation, not a contracted positive-t ray rejection. Require distinct endpoint Z."
+        },
+        {
+          "id": "C6-PICK3D-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-PLANE; UI-C6H-BASIS",
+          "behavior": "Convert hit XY to raster ((ox+X)/sx,(oy+Y)/sy), supply raster z=0,w=1 and apply the forward matrix that enforces q+r+s=0. Cube rounding and inverse orientation then give grid x=q+floor(r/2),y=r. Height of the hit does not enter this XY-to-plot stage. Raw out-of-map coordinates survive this producer."
+        },
+        {
+          "id": "C6-PICK3D-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-ROUND",
+          "behavior": "Round each finite cube component with halves away from zero. If rounded sum is nonzero, let residual be input-rounded when sum>0, otherwise rounded-input. Pick the smallest residual, with tie priority q then r then s, and replace that rounded component by minus the other two. This is not the SV nearest-artwork-centre tie rule."
+        },
+        {
+          "id": "C6-PICK3D-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-STORE; C4-WORLDHUD-03",
+          "behavior": "Enabled normal-view updates compare oriented cube against prior cube. On change, inverse-orient/convert grid, narrow to signed16, store the pair before posting SerialEventMouseOverHex. Unchanged cube causes no new hover event; disabled updates retain previous state. This producer performs no core-map X wrap or Y rejection. UI.GetMouseOverHex reads the stored pair, not a fresh terrain query."
+        },
+        {
+          "id": "C6-PICK3D-05",
+          "provenance": "CORPUS",
+          "evidence": "selected CP InGame.lua:142,169,202,262,289; selected PlotHelpManager.lua; C5 INPUT/COMMAND separation",
+          "behavior": "Lua obtains a plot through Map.GetPlot(UI.GetMouseOverHex()) and branches on that result. Core lookup, reveal/visibility, command target and legality remain downstream. A geometrically chosen hover plot does not authorize a move, select a unit or bypass nil-plot checks. Preserve the existing C6 strategic and C5 command contracts."
+        },
+        {
+          "id": "C6-PICK3D-06",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-PICK; MEASURE-C4L-WORLD-3D",
+          "behavior": "Capture actual window-to-normalized cursor conversion, parallel/degenerate cases and tie/seam/outside-Y hover delivery in a single owner frame. Native behavior for singular matrices, nonfinite inputs and a parallel line is not replaced with an invented fallback."
+        }
+      ]
+    }
+  ],
+  "vector_count": 141,
+  "rule_count": 25,
+  "resolved_rule_count": 20
+}
