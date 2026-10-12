@@ -12,6 +12,15 @@ static void accepted(int result) {
     if (!result) throw std::runtime_error(bridge<decltype(&civ5core_last_error)>("civ5core_last_error")());
 }
 static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
+int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name) {
+    if (!host.coreHandle) return -1;
+    const char *key = name == "Network.GetSynchRandSeed" ? "sync_seed" :
+        name == "Network.GetMapRandSeed" ? "map_seed" : name == "getEndTurnTimerLength" ? "end_turn_timer_length" : NULL;
+    if (!key) return -1;
+    J pregame = copied(bridge<decltype(&civ5core_pregame)>("civ5core_pregame")(host.coreHandle));
+    require(pregame[key].type == J::Number, "CL6 PreGame numeric read unavailable");
+    lua_pushnumber(L, name == "getEndTurnTimerLength" ? (float)pregame[key].num() : pregame[key].num()); return 1;
+}
 J ordinaryResearchFields(const J &legal, const J &tuple) {
     require(tuple["discover"].num(-1) == 0 && tuple["stealFrom"].num() == -1 &&
         tuple["shift"].type == J::Bool && !tuple["shift"].boolean(), "R12-RESEARCH-TUPLE required for free/theft/queued research");
@@ -82,6 +91,7 @@ void LuaHost::refreshCoreUI() {
     J read = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
     providerState["cl5_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
     providerState["cl5_timer"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(coreHandle));
+    effects["cl6_hud_readback"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(coreHandle));
     J &loaded = providerState["loaded_state"];
     loaded["selected_unit"] = read["unit"]; loaded["selected_city"] = read["city"];
     const char *fields[] = {"interface_mode", "interface_mode_value", "city_screen_up"};
@@ -112,6 +122,82 @@ static J rootRead(LuaHost &host, const char *code) {
     std::string error = rc ? lua_tostring(L, -1) : "";
     J result = rc ? J() : host.get(L, -1); lua_settop(L, top);
     require(rc == 0, "CL4 client bridge check: " + error); return result;
+}
+void LuaHost::installCL6Providers() {
+    LuaHost &host = *this;
+    require(host.coreHandle && host.contexts.empty() && !host.services.count("PreGame"), "CL6 install before context capture");
+    lua_State *L = host.state;
+    lua_newtable(L); lua_newtable(L); host.closure(L, NULL, "PreGame", LuaHost::providerIndex);
+    lua_setfield(L, -2, "__index"); lua_setmetatable(L, -2);
+    lua_pushvalue(L, -1); host.services["PreGame"] = luaL_ref(L, LUA_REGISTRYINDEX); lua_setglobal(L, "PreGame");
+    accepted(bridge<decltype(&civ5core_lua_install_pregame)>("civ5core_lua_install_pregame")(host.coreHandle, L));
+    accepted(bridge<decltype(&civ5core_lua_install_hud_ui)>("civ5core_lua_install_hud_ui")(host.coreHandle, L));
+    host.coreGlobals.insert("PreGame");
+    J report = J::object();
+    report["pregame"] = copied(bridge<decltype(&civ5core_pregame)>("civ5core_pregame")(host.coreHandle));
+    report["combat_json"] = copied(bridge<decltype(&civ5core_unit_combat_infos)>("civ5core_unit_combat_infos")(host.coreHandle));
+    int top = lua_gettop(L);
+    accepted(bridge<decltype(&civ5core_lua_push_unit_combat_infos)>("civ5core_lua_push_unit_combat_infos")(host.coreHandle, L));
+    require(lua_gettop(L) == top + 1 && lua_istable(L, -1), "CL6 combat array stack contract");
+    host.providerState["cl6_unit_combat_infos"] = report["combat_lua"] = host.get(L, -1); lua_pop(L, 1);
+    report["art_diagnostics"] = copied(bridge<decltype(&civ5core_art_data)>("civ5core_art_data")(host.coreHandle));
+    report["engine_mod_registry"] = copied(bridge<decltype(&civ5core_mod_registry)>("civ5core_mod_registry")(host.coreHandle));
+    report["hud"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
+    report["pregame_methods"] = rootRead(host, "local t={} for k,v in pairs(PreGame) do if type(v)=='function' then t[#t+1]=k end end table.sort(t) return t");
+    report["boundary"] = "CL6-02 ArtDefine diagnostics are not ArtInfo; CL6-03 engine mods are not the nine-mod UI activation/include order";
+    host.providerState["engine_mod_registry"] = report["engine_mod_registry"];
+    writeText("client/out/m2-cl6-providers.json", report.dump() + "\n");
+}
+void setCoreCityScreen(LuaHost &host, bool up) {
+    int result = bridge<decltype(&civ5core_ui_set_city_screen)>("civ5core_ui_set_city_screen")(host.coreHandle, up ? 1 : 0);
+    accepted(result); require(result == 1 || result == 2, "CL6 city-screen result contract");
+    J row = J::object(); row["up"] = up; row["result"] = result;
+    row["native"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
+    row["timer"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(host.coreHandle));
+    if (!host.effects.has("cl6_city_requests")) host.effects["cl6_city_requests"] = J::array();
+    host.effects["cl6_city_requests"].add(row); host.refreshCoreUI();
+}
+void LuaHost::checkCL6Providers() {
+    LuaHost &host = *this;
+    J report = J::object(); report["scope"] = "disposable core-only copy; actual CL6 providers and city/popup transitions";
+    report["pregame_lua"] = rootRead(host, "local t={} for p=0,63 do t[#t+1]={slot=p,civ=PreGame.GetCivilization(p),claim=PreGame.GetSlotClaim(p),status=PreGame.GetSlotStatus(p),nickname=PreGame.GetNickName(p)} end return t");
+    report["invalid_slots"] = rootRead(host, "return {pcall(PreGame.GetCivilization,-1),pcall(PreGame.GetCivilization,64)}");
+    report["date"] = rootRead(host, "return Game.GetTurnString()");
+    report["seeds_timer"] = J::array();
+    const char *reads[] = {"Network.GetSynchRandSeed", "Network.GetMapRandSeed", "getEndTurnTimerLength"};
+    for (int i = 0; i < 3; ++i) {
+        host.closure(host.state, NULL, reads[i]);
+        if (lua_pcall(host.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(host.state, -1));
+        report["seeds_timer"].add(host.get(host.state, -1)); lua_pop(host.state, 1);
+    }
+    report["options"] = rootRead(host, "return {zero_count=select('#',PreGame.GetGameOption('GAMEOPTION_RAGING_BARBARIANS')),zero_value=PreGame.GetGameOption('GAMEOPTION_RAGING_BARBARIANS'),missing_count=select('#',PreGame.GetGameOption('C4I_ABSENT_OPTION'))}");
+    report["timer_before"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(host.coreHandle));
+    report["before"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
+    rootRead(host, "UI.incTurnTimerSemaphore(); UI.incTurnTimerSemaphore(); return UI.IsPopupUp()");
+    report["popup_two"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
+    report["timer_popup_two"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(host.coreHandle));
+    rootRead(host, "UI.decTurnTimerSemaphore(); UI.decTurnTimerSemaphore(); UI.decTurnTimerSemaphore(); return UI.IsPopupUp()");
+    report["popup_zero"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
+    report["timer_popup_zero"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(host.coreHandle));
+    rootRead(host, "UI.SetCityScreenUp(true); UI.SetCityScreenUp(true); UI.SetCityScreenUp(false); return true");
+    report["city_requests"] = host.effects["cl6_city_requests"];
+    report["callbacks"] = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(host.coreHandle));
+    typedef int (__cdecl *SelectionLab)(int);
+    SelectionLab lab = (SelectionLab)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"), "Civ5CL6SelectionLab");
+    require(lab && lab(1) == 1, "CL6 copied-session city-block laboratory unavailable");
+    rootRead(host, "UI.SetCityScreenUp(true); return true");
+    report["blocked_request"] = host.effects["cl6_city_requests"].a.back();
+    report["blocked_callbacks"] = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(host.coreHandle));
+    require(lab(0) == 1, "CL6 copied-session city-block reset failed");
+    J previous = host.providerState["loaded_state"];
+    host.providerState["loaded_state"]["native_overlay_mode"] = 6;
+    host.closure(host.state, NULL, "GetOverlayLegend");
+    if (lua_pcall(host.state, 0, 1, 0)) throw std::runtime_error(lua_tostring(host.state, -1));
+    report["mode6_legend"] = host.get(host.state, -1); lua_pop(host.state, 1);
+    host.providerState["loaded_state"] = previous;
+    report["after"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
+    report["timer_after"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(host.coreHandle));
+    writeText("client/out/m2-cl6-provider-check.json", report.dump() + "\n");
 }
 void LuaHost::checkCL5Commands() {
     J report = J::object(); report["scope"] = "disposable resumed T129 copy; actual Lua adapters and native replies; no HUD capture";
@@ -274,7 +360,8 @@ void LuaHost::syncCoreInput() {
     if (local.has("interface_mode_value")) input.interface_mode_value = (int)local["interface_mode_value"].num();
     input.focused = local["focused"].boolean(); input.focused_widget = ui.focus != NULL;
     input.alt = local["alt"].boolean(); input.shift = local["shift"].boolean(); input.ctrl = local["ctrl"].boolean();
-    input.popup_up = local["popup_counter"].num() > 0;
+    // CL6 owns city/popup transitions; raw input updates preserve both native flags.
+    input.popup_up = current["popup_up"].boolean();
     input.city_screen_up = current["city_screen_up"].boolean();
     accepted(bridge<decltype(&civ5core_ui_set_input)>("civ5core_ui_set_input")(coreHandle, &input));
     J after = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
@@ -325,6 +412,17 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                     try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
                     catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
                 }
+            } else if (name == "CL6.CityScreenChanged") {
+                J fields = J::object();
+                for (size_t j = 0; j < row["payload"].a.size(); ++j) fields[row["payload"][j]["name"].str()] = row["payload"][j]["value"];
+                require(fields["up"].type == J::Bool, "CL6 city transition boolean payload");
+                row["lua_event"] = fields["up"].boolean() ? "Events.SerialEventEnterCityScreen" : "Events.SerialEventExitCityScreen";
+                row["lua_args"] = J::array(); row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
+                dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered";
+            } else if (name == "ui.updateCityScreen") {
+                row["disposition"] = "native refresh request retained; city renderer NOT RUN";
+                if (!effects.has("cl6_city_refresh")) effects["cl6_city_refresh"] = J::array();
+                effects["cl6_city_refresh"].add(row);
             } else if (name == "CL4.RequestMinimapBroadcast") {
                 row["disposition"] = "pending renderer; no texture event";
                 effects["cl4_minimap"].add(row);

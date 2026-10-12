@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--core-only', action='store_true')
     parser.add_argument('--core-date-probe', action='store_true', help='isolated actual Game.GetTurnString audit on this core bundle')
     parser.add_argument('--cl5-command-check', action='store_true', help='isolated actual guarded Lua commands after T129 resume')
+    parser.add_argument('--cl6-provider-check', action='store_true', help='isolated actual PreGame/combat/city/popup checks')
     parser.add_argument('--no-core', action='store_true')
     parser.add_argument('--resume', action='store_true', help='resume the qualified T128 remainder, then capture M2 HUD at T129')
     parser.add_argument('--reuse-m1', help='reuse a completed M1 checkpoint for this exact executable; requires --no-build')
@@ -33,6 +34,8 @@ def main():
     large_directory(directory)
     commands = []
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0')
+    if args.cl6_provider_check:
+        env['CIV5_CL6_SELECTION_LAB'] = '1'
 
     def run(name, command, allowed=(0,), cwd=REPO):
         disk_gate(name)
@@ -84,6 +87,9 @@ def main():
     if args.cl5_command_check:
         assert args.core_only and args.resume, 'command audit requires its own resumed core-only copy'
         command.append('--cl5-command-check')
+    if args.cl6_provider_check:
+        assert args.core_only, 'CL6 provider check requires its own core-only copy'
+        command.append('--cl6-provider-check')
     core_started = time.time()
     try:
         run('core', command, (0, 2), root)

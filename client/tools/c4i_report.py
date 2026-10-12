@@ -28,12 +28,17 @@ def compact(run):
         id=r['manifest_id'], instance=r['instance'], complete=r['complete'],
         source_status=r['source_status'], chunk_completed=r.get('chunk_completed'),
         capture_complete=r.get('capture_complete'),
+        source_error=r.get('source_error'), deferred_reason=r.get('deferred_reason'),
+        first_failure=next((dict(api=f.get('api'), source=f.get('source'), line=f.get('line'),
+                                diagnostic=f.get('diagnostic', '')[:300]) for f in r.get('failures', [])), None),
+        diagnostics=list(dict.fromkeys(d.get('reason', '')[:200] for d in r.get('diagnostic_details', []))),
         phases={name: dict(executed=len(rows), completed=sum(bool(v.get('completed')) for v in rows)
             if any('completed' in v for v in rows) else None) for name, rows in r['phases'].items()})
         for r in run['contexts']['ledger']]
     result['addins'] = {k: v for k, v in run['addins'].items() if k != 'ledger'}
     result['addins']['ledger'] = [{k: r[k] for k in ('id', 'request', 'executed', 'completed', 'records')}
                                   for r in run['addins']['ledger']]
+    result['addins']['completion_basis'] = 'Unchanged C4h count: completed root chunks; full callback/teardown phases retained in raw c4h-observed.json'
     failures = Counter((r.get('api'), r.get('source'), r.get('line'), r.get('diagnostic')) for r in run['failures'])
     result['failures'] = [dict(api=k[0], source=k[1], line=k[2], diagnostic=k[3], occurrences=v)
                           for k, v in failures.items()]

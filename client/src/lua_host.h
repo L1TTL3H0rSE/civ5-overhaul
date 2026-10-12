@@ -127,6 +127,8 @@ class LuaHost : public Hooks {
     void syncCoreInput();
     void pumpCoreCallbacks(bool update);
     void checkCoreBridges();
+    void installCL6Providers();
+    void checkCL6Providers();
     void checkCL5Commands();
     void sendResearch(const J &tuple);
     void loadPreGameSettings(const std::string &phase);

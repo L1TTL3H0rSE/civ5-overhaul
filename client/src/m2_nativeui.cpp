@@ -1,5 +1,6 @@
 #include "lua_host.h"
 namespace c3 {
+void setCoreCityScreen(LuaHost &host, bool up);
 static void namedContexts(Node *node, const std::string &name, std::vector<Node *> &found) {
     if (!node || !node->alive) return;
     const std::string &source = node->source.empty() ? node->luaSource : node->source;
@@ -61,7 +62,12 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
     }
     if (name == "UI.IsDiploOrPopupWaiting") {
         int active = (int)field(local, "active_player").num();
-        lua_pushboolean(L, active != -1 && (field(local, "popup_counter").num() > 0 || field(loaded, "application_state").num() != 9 || field(local, "diplo_wait").boolean())); return 1;
+        bool popup = field(local, "popup_counter").num() > 0;
+        if (coreHandle) {
+            lua_getglobal(L, "UI"); lua_getfield(L, -1, "IsPopupUp"); lua_call(L, 0, 1);
+            popup = lua_toboolean(L, -1) != 0; lua_pop(L, 2);
+        }
+        lua_pushboolean(L, active != -1 && (popup || field(loaded, "application_state").num() != 9 || field(local, "diplo_wait").boolean())); return 1;
     }
     const char *empty[] = {"ChangePlotListColumn", "ClearEventMessages", "ExitingToMainMenu", "LookAtCityOffset", "ReleaseLockedCamera", "SetBusy", "SetDiplomacyLocked", "SetFlashing", "SetForcePopup", "SetInAdvancedStart", "VerifyPlotListColumn"};
     for (int i = 0; i < 11; ++i) if (name == std::string("UI.") + empty[i]) return 0;
@@ -121,7 +127,7 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
         return 0;
     }
     if (name == "UI.SetCityScreenUp") {
-        require(!coreHandle, "CL-C4G-UI-SELECTION: city blocking/semaphore/refresh mutation bridge unavailable");
+        if (coreHandle) { setCoreCityScreen(*this, lua_toboolean(L, 1) != 0); return 0; }
         if (field(local, "city_screen_blocked").boolean()) return 0;
         bool value = lua_toboolean(L, 1) != 0, old = field(loaded, "city_screen_up").boolean();
         if (value != old) {

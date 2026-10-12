@@ -1,6 +1,7 @@
 #include "lua_host.h"
 #include "m2_surface.h"
 namespace c3 {
+int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
@@ -782,6 +783,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (settings >= 0) return settings;
     int session = nativeSessionCall(L, name);
     if (session >= 0) return session;
+    int cl6 = cl6ProviderCall(*this, L, name);
+    if (cl6 >= 0) return cl6;
     int render = nativeRenderCall(L, n, name);
     if (render >= 0) return render;
     int yield = nativeYieldCall(L, n, name);

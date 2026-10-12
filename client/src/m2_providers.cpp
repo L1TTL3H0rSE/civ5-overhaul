@@ -20,17 +20,19 @@ int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
     J rows = J::array();
     if (mode != 6) rows = contract["fixed_rows"][J(mode).dump()];
     else {
-        const J &infos = loaded["unit_combat_class_infos"];
+        const J &infos = coreHandle ? providerState["cl6_unit_combat_infos"] : loaded["unit_combat_class_infos"];
         require(infos.type == J::Array, "UNKNOWN core UnitCombatClass info bridge");
         const J &palette = contract["palette_rgb_bytes"];
         require(palette.a.size() == 20, "C4e UnitCombat palette contract");
         float reciprocal = (float)contract["palette_reciprocal"].num();
         for (size_t i = 0; i < infos.a.size(); ++i) {
             if (infos[i].type == J::Null) continue;
-            require(infos[i].type == J::String, "UnitCombat info description must be string");
-            J row = J::object(); row["Name"] = infos[i];
+            J description = coreHandle ? infos[i]["Description"] : infos[i];
+            int index = coreHandle ? (int)infos[i]["ProviderIndex"].num(-1) : (int)i;
+            require(description.type == J::String && index >= 0, "UnitCombat description/provider index required");
+            J row = J::object(); row["Name"] = description;
             const char *components[] = {"R", "G", "B"};
-            for (int c = 0; c < 3; ++c) row["Color"][components[c]] = (float)((float)palette[i % 20][c].num() * reciprocal);
+            for (int c = 0; c < 3; ++c) row["Color"][components[c]] = (float)((float)palette[index % 20][c].num() * reciprocal);
             rows.add(row);
         }
     }
