@@ -136,6 +136,9 @@ def exercise(core,out,report,case):
                 entity=next(c['id'] for c in state['cities'] if c['capture_pending']) if case=='city_raze' else state['units'][0]['id']
                 refused=send(dict(type=case,unit=entity,x=-1,y=-1,symbol='-'),'rejected')
                 report['groups'].append(dict(name=case,status='NOT RUN',legal=None,refused=refused['id'],refusal_unchanged=True))
+                # A real existing command gives both hosts a nonempty journal; the missing action stays NOT RUN.
+                control=send(offered('production_pop'),'ok')
+                report['unreachable_replay_control']=dict(type='production_pop',id=control['id'],counts_as_legal_missing_action=False)
             raise
         if case in ('great_work','golden_age','discover','hurry','trade_mission','religion_spread','religion_remove','culture_bomb'):
             bad=dict(action,unit=1002)
@@ -153,6 +156,8 @@ def main():
     parser.add_argument('--only',nargs='+',choices=CASES)
     parser.add_argument('--worker',action='store_true')
     parser.add_argument('--stop-on-failure',action='store_true')
+    parser.add_argument('--resume',type=Path,help='Completed prior qualification on exactly these binaries; retain only PASS rows')
+    parser.add_argument('--resume-sources',type=Path,help='Pre-edit archive manifest of the prior five probe sources')
     args=parser.parse_args();out=args.out.resolve();bundle=args.bundle.resolve()
     cl3.require((ROOT/'host/work/cl7').resolve() in out.parents and not out.exists(),'fresh private CL7 output required')
     out.mkdir(parents=True)
@@ -161,8 +166,17 @@ def main():
         reports=[];binaries=[cl3.info(bundle/n) for n in ('civ5host64.exe','civ5core64.dll','CvGameCore_Expansion2.dll','r1_lua.dll')]
         sources=[cl3.info(ROOT/name) for name in ('host/cl7_probe/cases.py','host/cl7_probe/lab.cpp','host/cl3_probe/run.py','host/cl5_probe/run.py','host/cl5_probe/interactive.py')]
         summary=dict(status='RUNNING',completed=False,binaries=binaries,probe_sources=sources,results=reports)
+        if args.resume:
+            from host.cl7_probe.regressions import retained_cl7
+            cl3.require(args.resume_sources is not None,'resume requires a sealed source archive')
+            previous=cl3.read(args.resume/'summary.json')
+            cl3.require(not previous.get('retained_qualifications'),'one resume generation only')
+            accepted=retained_cl7(args.resume,None,binaries,cl3.read(args.resume_sources))
+            reports.extend(row for row in previous['results'] if accepted['cl7-case-'+row['case']]['status']=='PASS')
+            summary['retained_qualifications']=[dict(parent=cl3.info(args.resume/'summary.json'),sources=cl3.info(args.resume_sources),cases=[r['case'] for r in reports])]
         cl3.write(out/'summary.json',summary)
         for case in (args.only or ([args.case] if args.case else CASES)):
+            if any(row['case']==case for row in reports):continue
             target=out/case;start=time.perf_counter()
             with (out/(case+'.log')).open('wb') as log:
                 child=subprocess.Popen([sys.executable,__file__,'--bundle',str(bundle),'--out',str(target),'--case',case,'--worker'],stdout=log,stderr=subprocess.STDOUT)

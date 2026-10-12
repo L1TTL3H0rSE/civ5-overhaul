@@ -1702,6 +1702,7 @@ static bool activateHuman(ICvGameContext1* ctx, Engine& engine, std::string& err
 // active again; every living AI (and the barbarians) must have had its turn in between.
 static bool sessionDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err);
 #include "core/turn.h"
+#include "cl7_deadline.h"
 static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, bool autoSkip = true) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* human = game->GetPlayer(game->GetActivePlayer());
@@ -1711,6 +1712,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
     for (int p = 0; p < MAX_PLAYERS; ++p) { ICvPlayer1* pl = game->GetPlayer((PlayerTypes)p); aiAlive[p] = pl->IsAlive() && !pl->IsHuman(); }
     DWORD t0 = GetTickCount();
     DWORD began = t0, timeout = coreTurnControl ? coreTurnControl->timeout : 90000;
+    Cl7Deadline deadlineTelemetry;
     int frames = 0, presses = 0, skips = 0, unready0 = engine.unready;
     // The scripted human does what the UI lets a player do: every unit still awaiting orders gets the unit panel's
     // "Skip Turn" (MISSION_SKIP through the net message handler); once the DLL reports canEndTurn - computed by
@@ -1745,15 +1747,18 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
             else { t0 += coreTurnControl->suspendedMilliseconds; coreTurnControl->suspendedMilliseconds = 0; }
         }
         if (coreTurnControl && GetTickCount() - t0 >= timeout) {
+            deadlineTelemetry.sample(true,start,GetTickCount()-t0,timeout);
             err = "turn deadline exceeded after a native frame or progress callback";
             turnProgress(ctx, start, frames + 1, began, "incomplete");
             return false;
         }
+        deadlineTelemetry.sample(false,start,GetTickCount()-t0,timeout);
         if (game->GetGameTurn() > start && human->IsTurnActive()) break;
     }
     printf("turn: %d -> %d after %d frames, %lu ms; %d units skipped, end turn pressed %d times, %d cancelled by the game\n",
            start, game->GetGameTurn(), frames, GetTickCount() - t0, skips, presses, engine.unready - unready0);
     if (game->GetGameTurn() != start + 1 || !human->IsTurnActive()) {
+        if(GetTickCount()-t0>=timeout) deadlineTelemetry.sample(true,start,GetTickCount()-t0,timeout);
         turnProgress(ctx, start, frames, began, "incomplete");
         char q[200]; sprintf(q, "print('blocking', Players[%d]:GetEndTurnBlockingType(), 'busy', Players[%d]:HasBusyUnit())", human->GetID(), human->GetID());
         if (luaL_dostring(engine.script.state(), q)) printf("lua: %s\n", lua_tostring(engine.script.L, -1));
@@ -1776,6 +1781,7 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
     g.turn = game->GetGameTurn();
     turnProgress(ctx, start, frames + 1, began, "completed");
     if (coreTurnControl && GetTickCount() - t0 >= timeout) {
+        deadlineTelemetry.sample(true,start,GetTickCount()-t0,timeout);
         err = "turn deadline exceeded after the completion callback";
         turnProgress(ctx, start, frames + 1, began, "incomplete");
         return false;

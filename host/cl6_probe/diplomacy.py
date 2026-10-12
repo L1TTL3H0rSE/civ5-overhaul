@@ -12,11 +12,12 @@ from host.cl5_probe.interactive import Core,turn
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl6')
     args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl6').resolve() in out.parents and not out.exists()
     out.mkdir();setup=ROOT/'host/cl6_probe/two_introductions.lua'
     os.environ.update(cl3.ENVIRONMENT,CIV5_CL6_ROOT='D:/civ5-cl6-20261011',CIV5_R12_LAB_SCRIPT=str(setup),CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
-    bundle=(ROOT/'host/out/cl6').resolve();save=(cl3.WORK/cl3.SAVE).resolve();mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
+    bundle=args.bundle.resolve();save=(cl3.WORK/cl3.SAVE).resolve();mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
     report=dict(status='RUNNING',input=cl3.info(save),fixture=cl3.info(setup),
         binaries=[cl3.info(bundle/n) for n in ('civ5host64.exe','civ5core64.dll','CvGameCore_Expansion2.dll','r1_lua.dll')],
         core=dict(commands=[],pending_dialogs=[],query_pending_legal=True))

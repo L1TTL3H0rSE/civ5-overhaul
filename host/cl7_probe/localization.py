@@ -89,6 +89,9 @@ def main():
         check('{1:number #.##}',[12.5],'12.5',kind=2)
         check('{1}',[1234.375],'1234.375')
         check('{1:number "0.00"}',[0.0],'0.00')
+        for kind in (2,3):
+            check('{1:number}',[-0.0],'-0',kind=kind)
+            check('{1:number "\'+\'##;\'-\'##"}',[-0.0],'-0',kind=kind)
         check('{1:plural 0?none; 1?one; 2?two; other?{1} items;}',[0],'none')
         check('{1:plural 0?none; 1?one; 2?two; other?{1} items;}',[1],'one')
         check('{1:plural 0?none; 1?one; 2?two; other?{1} items;}',[2],'two')

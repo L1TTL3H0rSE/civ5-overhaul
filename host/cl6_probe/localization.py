@@ -29,6 +29,7 @@ def dates(core, source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--bundle', type=Path, default=ROOT/'host/out/cl6')
     args = parser.parse_args(); out = args.out.resolve()
     assert (ROOT/'host/work/cl6').resolve() in out.parents and not out.exists()
     out.mkdir()
@@ -38,7 +39,7 @@ def main():
     cl3.write(mods, cl3.registry(save))
     report = dict(status='RUNNING', input=cl3.info(save), source=cl3.info(source), core=dict(commands=[], pending_dialogs=[]))
     cl3.write(out/'run.json', report)
-    core = Core((ROOT/'host/out/cl6').resolve(), out)
+    core = Core(args.bundle.resolve(), out)
     try:
         report['load'] = core.open(out/'core', save, mods)
         report['t128'] = dates(core, source)
