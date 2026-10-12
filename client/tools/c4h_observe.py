@@ -41,7 +41,7 @@ def lifecycle(directory):
 
 def summarize(directory):
     run = observed(directory)
-    profile = read(directory / 'm2-profile.json', {})
+    profile = read(directory / 'm2-profile.json', read(directory / 'sv-profile.json', {}))
     declared = profile['context_manifest']['contexts']
     fixed = [r for r in declared if r['phase'] == 'XML eager' and r['id'] < 125]
     assert len(fixed) == 125 and {r['id'] for r in fixed} == set(range(125))

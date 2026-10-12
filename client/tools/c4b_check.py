@@ -25,8 +25,10 @@ def main():
     parser.add_argument('--no-core', action='store_true')
     parser.add_argument('--resume', action='store_true', help='resume the qualified T128 remainder, then capture M2 HUD at T129')
     parser.add_argument('--m3', action='store_true', help='drive original controls through messages to the client window after R129 capture')
+    parser.add_argument('--legend', action='store_true', help='explicit T128 MiniMapPanel unit-combat legend stimulus; no world overlay')
     parser.add_argument('--reuse-m1', help='reuse a completed M1 checkpoint for this exact executable; requires --no-build')
     args = parser.parse_args()
+    assert not args.legend or not (args.resume or args.m3 or args.core_only)
     assert not args.m3 or (args.resume and not args.core_only and not args.cl5_command_check and not args.cl6_provider_check)
     assert args.step.replace('-', '').isalnum(), 'simple unique checkpoint name required'
     if args.reuse_m1:
@@ -88,6 +90,8 @@ def main():
         command.append('--m2-resume')
     if args.m3:
         command.append('--m3')
+    if args.legend:
+        command += ['--hud-legend', '7']
     if args.cl5_command_check:
         assert args.core_only and args.resume, 'command audit requires its own resumed core-only copy'
         command.append('--cl5-command-check')

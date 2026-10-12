@@ -2,6 +2,7 @@
 namespace c3 {
 std::string m2Ownership(Node *node);
 bool m2DrawIncluded(Node *node);
+J m2DrawManifest(UI &ui);
 std::vector<std::string> tokens(const std::string &s) {
     std::vector<std::string> r;
     size_t p = 0;
@@ -1033,6 +1034,17 @@ void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opa
             Rect src((g.u - f.spacing) * double(t.w) / f.w, (g.v - f.spacing) * double(t.h) / f.h,
                      (g.w + 2 * f.spacing) * double(t.w) / f.w, (g.h + 2 * f.spacing) * double(t.h) / f.h);
             r.sprite(t, dest, src, c, clip);
+            Rect visible=intersect(dest,clip);
+            if(c.a>0 && visible.w>0 && visible.h>0) {
+                J &bounds=n->renderObservation["text_draw_bounds"];
+                if(bounds.type==J::Null) bounds=visible.json();
+                else {
+                    double left=std::min(bounds[0].num(),visible.x),top=std::min(bounds[1].num(),visible.y);
+                    double right=std::max(bounds[0].num()+bounds[2].num(),visible.x+visible.w),bottom=std::max(bounds[1].num()+bounds[3].num(),visible.y+visible.h);
+                    bounds=numbers(left,top,right-left,bottom-top);
+                }
+                n->renderObservation["text_draw_alpha"]=std::max(n->renderObservation["text_draw_alpha"].num(),c.a);
+            }
         }
     }
 }
@@ -1319,6 +1331,15 @@ void uiSelfTest() {
         void cleanup(Node *) { ++cleanups; }
     } hooks;
     Vfs v("", "", "client/spec");
+    {
+        UI capture(v,200,200,2,false);capture.root=new Node("Context");capture.root->source="TopPanel.xml";
+        Node *label=new Node("Label");label->parent=label->owner=capture.root;label->assigned=true;capture.root->children.push_back(label);
+        J empty=m2DrawManifest(capture);
+        require(empty.a.size()==1 && empty[0]["physical_draw_rect"].type==J::Null && empty[0]["effective_alpha"].num()==0,"unsubmitted caption has no measured glyph bounds");
+        label->renderObservation["text_draw_bounds"]=numbers(1,2,3,4);label->renderObservation["text_draw_alpha"]=.5;
+        J measured=m2DrawManifest(capture);
+        require(measured[0]["physical_draw_rect"].dump()=="[2,4,6,8]" && measured[0]["effective_alpha"].num()==.5,"draw report scales observed glyph bounds despite zero control rectangle");
+    }
     {
         // C2-LAYOUT-11–14: a generic NoClip removes inheritance, not a panel's own clip.
         UI clips(v, 100, 100, 1, false);

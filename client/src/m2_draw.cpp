@@ -45,6 +45,15 @@ J m2DrawManifest(UI &ui) {
         row["draw_error"] = n->renderObservation["draw_error"][part];
         row["rect"] = n->rect.json(); row["physical_rect"] = numbers(n->rect.x*ui.scale, n->rect.y*ui.scale, n->rect.w*ui.scale, n->rect.h*ui.scale);
         row["clip"] = items[i].clip.json(); row["text"] = n->assigned ? J(n->text) : J();
+        const Rect &clip=items[i].clip;row["physical_clip"]=numbers(clip.x*ui.scale,clip.y*ui.scale,clip.w*ui.scale,clip.h*ui.scale);
+        row["effective_alpha"]=items[i].caption ? n->renderObservation["text_draw_alpha"].num() : items[i].opacity*n->color.a;
+        row["display_text"]=n->assigned ? J(n->run.visible) : J();
+        J drawn=items[i].caption ? n->renderObservation["text_draw_bounds"] : n->rect.json();
+        row["physical_draw_rect"]=J();
+        if(drawn.type!=J::Null) {
+            require(drawn.a.size()==4,"observed draw rectangle");
+            row["physical_draw_rect"]=numbers(drawn[0].num()*ui.scale,drawn[1].num()*ui.scale,drawn[2].num()*ui.scale,drawn[3].num()*ui.scale);
+        }
         row["xml_line"] = (int)n->xml.sourceLine; row["xml_offset"] = (double)n->xml.sourceOffset;
         row["percent"] = n->percentAssigned ? J(n->percent) : J();
         row["checked"] = n->checked; row["value"] = n->value;

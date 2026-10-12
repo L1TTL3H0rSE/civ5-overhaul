@@ -201,6 +201,8 @@ static void lifecycle(LuaHost &lua, const std::string &name) {
     }
 }
 int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
+    require(!args.count("--sv-loaded") || (args.count("--sv") && !args.count("--m3") && !args.count("--sv-command-check") && !args.count("--sv-click-test") && !args.count("--sv-live")), "loaded T128 capture is read-only and strategic");
+    require(!args.count("--hud-legend") || (args.find("--hud-legend")->second=="7" && !args.count("--sv") && !args.count("--m3") && !args.count("--m2-resume")), "legend probe is an explicit T128 UI-only unit-combat overlay");
     require(profile["m2"].boolean(), "--m2 requires client/out/m2-profile.json");
     require(args.count("--save") && args.count("--core-output"), "M2 requires --save and fresh --core-output");
     const char *vars[] = {"CIV5_R1_JOURNAL_SUMMARY", "CIV5_R1_JOURNAL_PERSISTENT", "CIV5_R7_PERF"};
@@ -234,7 +236,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (strategicView || (args.count("--m2-resume") && !args.count("--m3"))) {
         require(strategicView ? profile["sv"].boolean() : profile["sv_resume_choices"].type == J::Array,
             "resume requires the qualified explicit CL3 choices");
-        strategic.start(core.handle, lua, profile, args.count("--cl5-command-check") != 0);
+        J sessionProfile=profile;sessionProfile["c4m_loaded_capture"]=args.count("--sv-loaded")!=0;
+        strategic.start(core.handle, lua, sessionProfile, args.count("--cl5-command-check") != 0);
         lua.refreshCoreUI();
         if (args.count("--sv-read-check")) { svCheckReads(strategic,lua);strategic.verifyReadOnly(); }
         if (args.count("--sv-command-check")) {
@@ -247,6 +250,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (strategic.active()) core.report["ui_state_basis"] = strategicView ?
         "human-active T129; explicit diagnostic strategic view; native restoration NOT VERIFIED" :
         "human-active T129; own renderer mode 1; native restoration NOT VERIFIED";
+    if(args.count("--sv-loaded")) core.report["ui_state_basis"]="loaded T128, no resume or command; declared diagnostic strategic camera; native restoration NOT VERIFIED";
     // Probe the real root without constructing or caching a context environment.
     const char *probe = "local p=Players[Game.GetActivePlayer()]; return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), "
         "width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize()), hud_values={"
@@ -317,6 +321,17 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     ui.layout(ui.root);
     diagnostics(ui, lua);
     SvScene scene;
+    if(args.count("--hud-legend")) {
+        J &probe=lua.effects["c4m_legend_probe"];probe["scope"]="explicit source callback stimulus; UI-only, no colored world overlay or context-completion claim";probe["selection"]=7;
+        try {
+            Node *mini=NULL;for(auto it=lua.contexts.begin();it!=lua.contexts.end();++it) if(basename(it->first->source)=="minimappanel.xml") { require(mini==NULL,"unique MiniMapPanel context");mini=it->first; }
+            require(mini!=NULL,"MiniMapPanel source environment unavailable");lua.providerState["sv"]["show_city_banners"]=false;
+            lua.evaluate(ui.root,"ToggleStrategicView(); return nil");lua.pump();
+            probe["rows"]=lua.evaluate(mini,"OnOverlaySelected(7); return GetOverlayLegend()");
+            require(mini->controls.count("LegendFrame"),"source legend frame absent");probe["hidden"]=mini->controls["LegendFrame"]->hidden;probe["status"]="executed";
+        } catch(const std::exception &e) { probe["status"]="NOT RUN";probe["error"]=e.what();ui.issue("C4m legend source callback",e.what(),ui.root); }
+        ui.layout(ui.root);
+    }
     if (strategicView) {
         require(args.count("--sv-camera"), "restored C6 camera UNKNOWN; provide explicit --sv-camera diagnostic stimulus");
         J camera=jsonFile(args.find("--sv-camera")->second);
@@ -341,15 +356,17 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);
-        writeText("client/out/m2-draw-ownership.json", m2DrawManifest(ui).dump() + "\n");
+        std::string controls=m2DrawManifest(ui).dump()+"\n",controlsPath="client/out/m2-controls-frame-"+J(i+1).dump()+".json";
+        writeText("client/out/m2-draw-ownership.json",controls);writeText(controlsPath,controls);
         std::string path = std::string(strategicView ? "client/out/sv-frame-" : "client/out/m2-frame-") + J(i+1).dump() + ".png";
         renderer.screenshot(path); renderer.present();
         J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;
+        frame["controls_path"]=controlsPath;frame["controls_sha256"]=hash(readFile(controlsPath));
         renderer.probe["frames"].add(frame);
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
         if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
-        diagnostics(ui, lua);
     }
+    diagnostics(ui, lua);
     if (args.count("--m3")) {
         require(!strategicView && args.count("--m2-resume"), "M3 requires an original-UI interactive resume");
         J resume = J::object(); resume["schema"] = "C5b-original-controls-1";
