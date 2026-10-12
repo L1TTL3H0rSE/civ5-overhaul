@@ -1,6 +1,7 @@
 #include "ui.h"
 namespace c3 {
 std::string m2Ownership(Node *node);
+bool m2DrawIncluded(Node *node);
 std::vector<std::string> tokens(const std::string &s) {
     std::vector<std::string> r;
     size_t p = 0;
@@ -705,6 +706,10 @@ void UI::layout(Node *n) {
     n->rect = Rect(at.x + anchor(parentSize.x, n->size.x, n->offset.x, n->anchorX, n->outsideX),
                    at.y + anchor(parentSize.y, n->size.y, n->offset.y, n->anchorY, n->outsideY), n->size.x,
                    n->size.y);
+    if (n->type == "WorldAnchor" && n->worldAnchor["qualified"].boolean()) {
+        n->rect.x = n->worldAnchor["screen_position"][0].num()/scale;
+        n->rect.y = n->worldAnchor["screen_position"][1].num()/scale;
+    }
     bool vertical = n->growth == "Bottom" || n->growth == "Top",
          reverse = n->growth == "Top" || n->growth == "Left";
     double cursor = reverse ? (vertical ? n->size.y : n->size.x) : 0;
@@ -1030,6 +1035,7 @@ void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opa
 void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, double opacity, bool popupPass, bool recordObservation) {
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
+    if (n->type == "WorldAnchor" && n->worldAnchor["culled"].boolean()) return;
     opacity *= n->alpha;
     if (recordObservation) {
         n->renderObservation = J::object();
@@ -1083,7 +1089,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
     std::set<Node *> failed;
     for (size_t item = 0; item < items.size(); ++item) {
         Node *n = items[item].node;
-        if (vfs.profile["m2"].boolean() && m2Ownership(n) != "screen-hud") continue;
+        if (vfs.profile["m2"].boolean() && !m2DrawIncluded(n)) continue;
         const char *part = items[item].caption ? "caption" : "geometry";
         if (items[item].caption && failed.count(n)) {
             n->renderObservation["draw_status"][part] = "SKIPPED after geometry failure"; continue;
@@ -1184,6 +1190,7 @@ J UI::dump(Node *n) const {
     }
     r["stretch"] = n->stretch;
     if (n->visible()) r["render_observation"] = n->renderObservation;
+    if (n->type == "WorldAnchor") r["world_anchor"] = n->worldAnchor;
     r["hidden"] = n->hidden;
     r["visible"] = n->visible();
     r["active_popup"] = n->popupActive;

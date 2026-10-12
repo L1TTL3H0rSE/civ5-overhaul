@@ -1,4 +1,5 @@
 #include "lua_host.h"
+#include "c6_world.h"
 namespace c3 {
 int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
     if (name != "GridToWorld" && name != "GetOverlayLegend") return -1;
@@ -9,6 +10,8 @@ int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
         J result = J::array();
         if (!loaded["native_map_provider_present"].boolean()) for (int i = 0; i < 4; ++i) result.add(0);
         else result = loaded["world_conversions"][J(x).dump() + "," + J(y).dump()];
+        if (result.type==J::Null && providerState.has("world_basis"))
+            result=c6WorldTuple(providerState["world_basis"],c6Cube(x,y),providerState["world_terrain"]);
         require(result.a.size() == 4, "UNKNOWN qualified C6 GridToWorld coordinate result");
         for (int i = 0; i < 4; ++i) { require(result[i].type == J::Number, "GridToWorld numeric component required"); push(L, result[i]); }
         return 4;

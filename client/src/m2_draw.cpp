@@ -22,6 +22,12 @@ std::string m2Ownership(Node *node) {
     for (int i = 0; i < sizeof(world)/sizeof(*world); ++i) if (source == world[i]) return "map-world";
     return "unresolved";
 }
+bool m2DrawIncluded(Node *node) {
+    if (m2Ownership(node) == "screen-hud") return true;
+    for (Node *n = node; n; n = n->parent) if (n->type == "WorldAnchor")
+        return n->worldAnchor["qualified"].boolean() && !n->worldAnchor["culled"].boolean() && !n->worldAnchor["render_in_world"].boolean();
+    return false;
+}
 J m2DrawManifest(UI &ui) {
     std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
     J rows = J::array();
@@ -33,7 +39,7 @@ J m2DrawManifest(UI &ui) {
         if (!primitive) continue;
         J row = J::object(); row["ordinal"] = (int)i; row["context"] = n->instance;
         row["id"] = n->id; row["type"] = n->type; row["caption"] = items[i].caption;
-        row["ownership"] = m2Ownership(n); row["included"] = m2Ownership(n) == "screen-hud";
+        row["ownership"] = m2Ownership(n); row["included"] = m2DrawIncluded(n);
         const char *part = items[i].caption ? "caption" : "geometry";
         row["draw_status"] = row["included"].boolean() ? n->renderObservation["draw_status"][part] : J("EXCLUDED by ownership");
         row["draw_error"] = n->renderObservation["draw_error"][part];

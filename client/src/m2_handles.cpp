@@ -1,5 +1,6 @@
 #include "lua_host.h"
 #include "m2_surface.h"
+#include "c6_world.h"
 #include <float.h>
 namespace c3 {
 static float number(lua_State *L, int at) {
@@ -70,6 +71,10 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
         if (method == "SetHexPosition") {
             J key = numbers((int)lua_tointeger(L, 2), (int)lua_tointeger(L, 3));
             position = host.providerState["world_anchor_conversions"][key.dump()];
+            if (position.type==J::Null && host.providerState.has("world_basis")) {
+                position=c6WorldTuple(host.providerState["world_basis"],c6Cube((int)key[0].num(),(int)key[1].num()),host.providerState["world_terrain"]);
+                position.a.resize(3);
+            }
             require(position.a.size() == 3, "CL-C4G-WORLD-C6: anchor grid-to-world conversion unavailable");
         } else {
             const char *keys[] = {"x", "y", "z"}; if (method == "SetWorldPosition") luaL_checktype(L, 2, LUA_TTABLE);
@@ -79,9 +84,16 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
             }
         }
         n->renderObservation["world_position"] = position;
+        n->worldAnchor["world_position"] = position;
         n->renderObservation["projection_requested"] = method != "SetHexPosition";
         if (method != "SetHexPosition") {
-            const J &projection = host.providerState["world_anchor_projections"][position.dump()];
+            J projection = host.providerState["world_anchor_projections"][position.dump()];
+            if (projection.type==J::Null && host.providerState["loaded_state"]["render_mode"].num()==2 && host.providerState.has("world_anchor_projection")) {
+                J projected=c6StrategicAnchor(position,host.providerState["world_anchor_projection"]);
+                n->renderObservation["anchor_projection"]=projected;projection=projected["screen_position"];
+                n->worldAnchor=projected;n->worldAnchor["qualified"]=true;n->worldAnchor["world_position"]=position;
+                n->worldAnchor["render_in_world"]=host.providerState["world_anchor_projection"]["render_in_world"].boolean();
+            }
             require(projection.a.size() == 2, "CL-C4G-WORLD-C6: world anchor stored; projection/visibility provider unavailable");
             n->renderObservation["projected_position"] = projection; ui.setControlOffset(n, Vec(projection[0].num(), projection[1].num()));
         }

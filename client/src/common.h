@@ -85,6 +85,7 @@ struct J {
 J parseJson(const std::string &text);
 J jsonFile(const std::string &path);
 J numbers(double a, double b);
+J numbers(double a, double b, double c);
 J numbers(double a, double b, double c, double d);
 
 struct Xml {

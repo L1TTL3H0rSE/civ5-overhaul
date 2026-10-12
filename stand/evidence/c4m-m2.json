@@ -547,6 +547,378 @@
         },
         "qualification": "Small top-right HUD region differs; exact three-frame equality is not claimed."
       }
+    },
+    {
+      "step": "c4m-world",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 9860096,
+        "sha256": "5cb3530fef1406cc70fec0565b8a7065b1a4ef0e95cf82c9c9b2a34599144001"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 213561,
+        "sha256": "38e88737ad65e6cf7024a40b13529d856316a43063446080d97b806becf35d96"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-world\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 301884587955,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-world\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 301901609616,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-world\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 301916294810,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 104,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-world\\c4m-observed.json",
+          "bytes": 936791,
+          "sha256": "bbabb6f3f97e5348e7261178874252f4735fd7e60ddc9cd9c165a46a13adfdcd"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-world-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-world-m3\\m3-ui-run.json",
+          "bytes": 3887680,
+          "sha256": "484cadbc34a560abd52641d2400d018f6522d55d7153c980f426f966792325b0"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 30409.2343414,
+          "sha256": "c28b1dadbe3a8a4656d3ca654d35986384919553a6b95f279c9be321136859b1"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 30463.6069557,
+          "sha256": "a7bc286b3ca4e0f914d8ec8f15b4e3e204a13f93ac38ee99590356f6f21c9e2b"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 30517.2985046,
+          "sha256": "c28b1dadbe3a8a4656d3ca654d35986384919553a6b95f279c9be321136859b1"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 223.68374514579773,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-world-build.log",
+            "bytes": 8745,
+            "sha256": "98bec37c2e192d9e88d995d578555fb6762c733d02650bbd11ab448b7692b649"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-world",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 550.140218257904,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-world-m2.log",
+            "bytes": 869,
+            "sha256": "d71a3d6db1ead1282eb0b3ab551b2c2ada7a1fc3c697a2a28d6c4d766f386f79"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.8055365085601807,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-world-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-world-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-world",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 446.39805269241333,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-world-m3.log",
+            "bytes": 837,
+            "sha256": "74e48033a1720c77c4864f6e6f81c763b5491b6a3db97dd4cf64a0c57728a90f"
+          }
+        }
+      ],
+      "storage_bytes_before": 7956919981,
+      "cause_group": "C4l world delivery and C6h supplied-basis geometry",
+      "new_complete_ids": [
+        2,
+        3,
+        6,
+        120
+      ],
+      "behavior": {
+        "c4l": {
+          "PASS": 85,
+          "FAIL": 0,
+          "NOT RUN": 137,
+          "families": {
+            "c4l-artlabels": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NOT RUN": 10
+            },
+            "c4l-gameevents": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NOT RUN": 53
+            },
+            "c4l-lifecycle": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NOT RUN": 20
+            },
+            "c4l-receivers": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NOT RUN": 10
+            },
+            "c4l-richtext": {
+              "PASS": 48,
+              "FAIL": 0,
+              "NOT RUN": 0
+            },
+            "c4l-session": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NOT RUN": 16
+            },
+            "c4l-uniticons": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NOT RUN": 15
+            },
+            "c4l-world": {
+              "PASS": 37,
+              "FAIL": 0,
+              "NOT RUN": 13
+            }
+          },
+          "artifact": {
+            "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-world\\c4l-vectors.json",
+            "bytes": 137129,
+            "sha256": "3226e7bfbdc0db6dd52a9f1000223888a12bcdd3cec8a925c3744277a80e1754"
+          }
+        },
+        "c6h": {
+          "PASS": 116,
+          "FAIL": 0,
+          "NOT RUN": 25,
+          "families": {
+            "c6h-camera3d": {
+              "PASS": 40,
+              "FAIL": 0,
+              "NOT RUN": 4
+            },
+            "c6h-pick3d": {
+              "PASS": 28,
+              "FAIL": 0,
+              "NOT RUN": 3
+            },
+            "c6h-world": {
+              "PASS": 48,
+              "FAIL": 0,
+              "NOT RUN": 18
+            }
+          },
+          "artifact": {
+            "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-world\\c6h-vectors.json",
+            "bytes": 85461,
+            "sha256": "934813850e0a218e90d738ae2e912d9e7ff47ceff25ff622a7f5c194ad1fa35f"
+          }
+        }
+      },
+      "limits": [
+        "Loaded ground Z/composed height raster and strategic world/artwork calibration unavailable; no invented anchors.",
+        "IDs 2 and 6 complete ordinary lifecycle, not proof of drawn anchors or movement.",
+        "ID 14 advances to unqualified Locale.GetHotKeyDescription.",
+        "Three frame hashes differ in the inherited top-right dynamic control; exact full-frame stability not claimed.",
+        "SV retains inherited 915 PASS / 22 FAIL / 131 NOT RUN, not 1068 PASS."
+      ]
     }
   ]
 }

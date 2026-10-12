@@ -6,6 +6,7 @@
 #include "sv_commands.h"
 #include "sv_gate.h"
 #include "sv_click.h"
+#include "c6_world.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
 namespace c3 {
@@ -221,6 +222,13 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lua.providerState["manager_input"] = parseJson("{\"ctrl\":false,\"alt\":false,\"shift\":false,\"num_pointers\":0}");
     m3InitializeSession(lua);
     lua.refreshCoreUI();
+    svInitialize(lua);
+    J mapBasis=svRoot(lua,"local w,h=Map.GetGridSize(); return {width=w,height=h,wrap_x=Map.IsWrapX(),wrap_y=Map.IsWrapY()}");
+    require(!mapBasis["wrap_y"].boolean(),"C6h loaded Y-wrap basis is outside the qualified domain");
+    lua.providerState["loaded_state"]["native_map_provider_present"]=true;
+    lua.providerState["world_basis"]=c6WorldBasis((int)mapBasis["width"].num(),(int)mapBasis["height"].num(),mapBasis["wrap_x"].boolean());
+    lua.effects["c6h_world_basis"]=lua.providerState["world_basis"];
+    lua.effects["c6h_world_basis"]["loaded_terrain"]="UNKNOWN MEASURE-C6H-HEIGHT; no composed raster supplied";
     SvSession strategic;
     bool strategicView = args.count("--sv") != 0;
     if (strategicView || (args.count("--m2-resume") && !args.count("--m3"))) {
@@ -228,11 +236,6 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
             "resume requires the qualified explicit CL3 choices");
         strategic.start(core.handle, lua, profile, args.count("--cl5-command-check") != 0);
         lua.refreshCoreUI();
-        if (!strategicView) {
-            lua.providerState.o.erase("sv");
-            lua.providerState["loaded_state"].o.erase("game_view_present");
-            lua.providerState["loaded_state"].o.erase("render_mode");
-        }
         if (args.count("--sv-read-check")) { svCheckReads(strategic,lua);strategic.verifyReadOnly(); }
         if (args.count("--sv-command-check")) {
             require(args.count("--core-only"),"command experiment must be separate from the static capture");
@@ -240,10 +243,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
     }
     startCoreTrace(lua);
-    core.report["ui_state_basis"] = "own synchronous loaded client, no selection and no world-view provider; native first-frame state NOT VERIFIED";
+    core.report["ui_state_basis"] = "own loaded renderer mode 1, initial hover service (0,0), known absent water resource; C6h XY basis, composed heights and native first-frame camera NOT VERIFIED";
     if (strategic.active()) core.report["ui_state_basis"] = strategicView ?
         "human-active T129; explicit diagnostic strategic view; native restoration NOT VERIFIED" :
-        "human-active T129; M2 HUD without world-view provider; native restoration NOT VERIFIED";
+        "human-active T129; own renderer mode 1; native restoration NOT VERIFIED";
     // Probe the real root without constructing or caching a context environment.
     const char *probe = "local p=Players[Game.GetActivePlayer()]; return {turn=Game.GetGameTurn(), active_player=Game.GetActivePlayer(), "
         "width=select(1,Map.GetGridSize()), height=select(2,Map.GetGridSize()), hud_values={"

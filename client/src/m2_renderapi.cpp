@@ -1,5 +1,6 @@
 #include "lua_host.h"
 #include "m2_surface.h"
+#include "c6_world.h"
 namespace c3 {
 int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name) {
     if (!nativeEnabled()) return -1;
@@ -18,7 +19,7 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
             water["spec"] = J::array(); for (int i = 1; i <= 2; ++i) water["spec"].add((float)pow(base, (int)lua_tointeger(L, i) / 4.)); return 0;
         }
         if (name == "Water_SetFlowParameters") {
-            water["flow"] = J::array(); for (int i = 1; i <= 3; ++i) water["flow"].add((float)((float)lua_tointeger(L, i) * (i == 3 ? 1.f : 0.01f)));
+            water["flow"] = c6Flow(numbers((int)lua_tointeger(L, 1), (int)lua_tointeger(L, 2), (int)lua_tointeger(L, 3)));
             require(providerState["water_resources_present"].type == J::Bool, "CL-C4G-WORLD-C6: water resource presence unavailable");
             require(!providerState["water_resources_present"].boolean(), "CL-C4G-WORLD-C6: flow resource refresh unavailable"); return 0;
         }
@@ -51,6 +52,13 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
         const J &loaded = providerState["loaded_state"]; J result;
         if (world && loaded["native_map_provider_present"].type == J::Bool && !loaded["native_map_provider_present"].boolean()) result = parseJson("{\"x\":0,\"y\":0,\"z\":0,\"w\":0}");
         else result = providerState["world_conversions"][name][key.dump()];
+        if (result.type==J::Null && providerState["world_basis"]["orientation"].str()=="identity") {
+            if (fromHex) result=c6Grid(key);
+            else if (world) {
+                J tuple=c6WorldTuple(providerState["world_basis"],key,providerState["world_terrain"]);
+                const char *fields[]={"x","y","z","w"};result=J::object();for(int i=0;i<4;++i) result[fields[i]]=tuple[i];
+            } else { J cube=c6Cube((int)key[0].num(),(int)key[1].num());result=J::object();result["x"]=cube[0];result["y"]=cube[1]; }
+        }
         require(result.type != J::Null, "CL-C4G-WORLD-C6: native orientation/terrain/projection conversion unavailable: " + name);
         if (fromHex) { require(result.a.size() == 2, "grid result pair required"); push(L, result[0]); push(L, result[1]); return 2; }
         push(L, result); return 1;

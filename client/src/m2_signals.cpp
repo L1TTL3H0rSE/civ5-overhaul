@@ -110,7 +110,9 @@ static J convertedPayload(LuaHost &host, lua_State *L, const std::string &event,
         if (mode >= 5 && mode <= 7) { x = (short)lua_tointeger(L, first + 1); y = (short)lua_tointeger(L, first + 2); }
         if (mode == 8) { radius = (int)lua_tointeger(L, first + 1); x = (short)lua_tointeger(L, first + 2); y = (short)lua_tointeger(L, first + 3); }
         request["mode"] = mode; request["radius"] = radius; request["grid"] = numbers(x, y);
-        request["coordinate_delivery_pending"] = true;
+        J grid=J::object();grid["x"]=x;grid["y"]=y;grid["z"]=-x-y;
+        args.add(mode);args.add(mode==8 ? radius : J(0));args.add(grid);
+        request["radius_qualification"]=mode==8 ? "supplied AREA radius" : "unspecified integer; not observed";
     } else if (name == "SerialEventCityDestroyed" || name == "HexFOWStateChanged") {
         J xy = vector(L, first, 2); request["grid"] = numbers((int)(short)(int)xy["x"].num(), (int)(short)(int)xy["y"].num());
         request["coordinate_delivery_pending"] = true;
@@ -124,7 +126,7 @@ void LuaHost::consumeNativeEvent(const PendingEvent &event) {
     J record = event.request; record["phase"] = "consume"; record["sequence"] = sequence++;
     if (event.name == "Events.RequestYieldDisplay") {
         J request = event.request; request["consumer_phase"] = "C6 queue drain";
-        request["status"] = "CL-C4G-WORLD-C6: yield render/coordinate delivery pending";
+        request["status"] = "C4-WORLDHUD: converted payload delivered; rendering belongs to the selected listener and C6 providers";
         if (!providerState.has("yield_requests")) providerState["yield_requests"] = J::array();
         providerState["yield_requests"].add(request);
     }

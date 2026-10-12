@@ -1,14 +1,26 @@
 #include "sv.h"
+#include "c6_world.h"
 namespace c3 {
 static const char *globals[] = {"ToggleStrategicView", "SetStrategicViewIconSetting",
     "StrategicViewShowFeatures", "StrategicViewShowFogOfWar", "SetStrategicViewOverlay",
     "MouseOverStrategicViewResource", "ProcessStrategicViewMouseClick", "SetGameViewRenderType"};
 void svInitialize(LuaHost &lua) {
     lua.providerState["sv"] = parseJson("{\"icons\":{\"units\":true,\"resources\":true,\"improvements\":true,\"split\":true},"
-        "\"features\":true,\"fog_drawing\":true,\"overlay\":1}");
+        "\"features\":true,\"fog_drawing\":true,\"overlay\":1,\"mouse_grid\":[0,0],\"mouse_cube\":[0,0,0]}");
     lua.providerState["loaded_state"]["game_view_present"] = true;
     lua.providerState["loaded_state"]["render_mode"] = 1;
     lua.providerState["loaded_state"]["native_overlay_mode"] = 0;
+    lua.providerState["water_resources_present"] = false; // This renderer creates no native water resource.
+}
+bool svHover(LuaHost &lua, const J &rawGrid, bool enabled) {
+    if (!enabled) return false;
+    require(rawGrid.a.size()==2,"C4-WORLDHUD raw picker coordinates required");
+    J cube=c6Cube((int)rawGrid[0].num(),(int)rawGrid[1].num()),&sv=lua.providerState["sv"];
+    if (cube.dump()==sv["mouse_cube"].dump()) return false;
+    sv["mouse_cube"]=cube;
+    sv["mouse_grid"]=numbers((int)(short)(int)rawGrid[0].num(),(int)(short)(int)rawGrid[1].num());
+    PendingEvent event;event.name="Events.SerialEventMouseOverHex";event.args=sv["mouse_grid"];lua.pending.push_back(event);
+    return true;
 }
 bool LuaHost::svProvider(const std::string &name) {
     for (int i = 0; i < sizeof(globals)/sizeof(*globals); ++i) if (name == globals[i]) return true;

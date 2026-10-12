@@ -52,7 +52,7 @@ class Input {
     }
     J act(Vec point,bool modifiers) {
         J row=J::object();row["screen"]=point.json();row["camera"]=camera;row["geometric"]=pick(point);row["input_owner"]=owner(point);row["action"]="none";
-        if(row["geometric"]["accepted"].boolean()) lua.providerState["sv"]["mouse_grid"]=row["geometric"]["plot"];else lua.providerState["sv"].o.erase("mouse_grid");
+        svHover(lua,row["geometric"]["raw_plot"],true);
         lua.providerState["sv"]["click_consumed"]=false;
         if(!svMapActionCandidate(true,row["input_owner"].str()) || modifiers || !row["geometric"]["accepted"].boolean()) { row["refusal"]=modifiers ? "modified/queued input is outside bounded CL3 routes" : "input owner or geometric rejection";return row; }
         J current=svRoot(lua,"local u=UI.GetHeadSelectedUnit(); return {player=Game.GetActivePlayer(),turn=Game.GetGameTurn(),active=Players[Game.GetActivePlayer()]:IsTurnActive(),id=u and u:GetID(),owner=u and u:GetOwner()} ");
@@ -99,7 +99,7 @@ class Input {
             else { row=J::object();row["screen"]=point.json();row["geometric"]=pick(point);row["input_owner"]=owner(point);row["action"]="none";row["refusal"]="no map-owned click press or drag"; }
             pressed=false;report["clicks"].add(row);writeText("client/out/sv-clicks.json",report.dump()+"\n");
         } else if(msg.message==WM_MOUSEMOVE) {
-            J hit=pick(point);if(hit["accepted"].boolean()) lua.providerState["sv"]["mouse_grid"]=hit["plot"];else lua.providerState["sv"].o.erase("mouse_grid");
+            J hit=pick(point);svHover(lua,hit["raw_plot"],true);
             PendingEvent over; over.name = "Events.WorldMouseOver"; over.args = J::array(); over.args.add(owner(point) == "map"); lua.pending.push_back(over);
             report["world_mouse_over_producer"] = "own Win32 mouse stream and C6 ownership; native timing NOT VERIFIED";
         }
