@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from host.cl8_probe.regressions import inputs, missing_inputs, priority
+from host.cl8_probe.regressions import inputs, missing_inputs, priority, timing_estimates
 
 
 class Preparation(unittest.TestCase):
@@ -30,6 +30,11 @@ class Preparation(unittest.TestCase):
     def test_required_native_order(self):
         names=['trade-edit-full','unit-move','cl7-case-gold_unit','cl6-diplomacy','cl5-canonical']
         self.assertEqual(sorted(names,key=lambda n:priority(dict(name=n))),list(reversed(names)))
+
+    def test_long_trade_reserve_uses_slowest_prior_measurement(self):
+        estimate=timing_estimates({'results':[{'name':'trade-gift','seconds':2153}]},
+                                 {'retained':[{'name':'trade-gift','seconds':1800}]})
+        self.assertEqual(estimate['trade-gift'],2153)
 
     def test_cl4_requires_files_referenced_by_inventory(self):
         inventory=dict(vpui_sources=[dict(source='source.lua',copy='copied.lua')],probe_sources=[],context_paths={'context':['context.lua']})

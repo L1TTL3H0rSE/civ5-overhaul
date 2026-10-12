@@ -9024,5 +9024,41 @@
       }
     ],
     "scope": "Tighten explicit top-level admission for two already-present tracked Lua fixtures. The running batch keeps its loaded earlier runner; completed CL6 had hashed its fixture before its native load. Engine bundle is unchanged."
+  },
+  "admission_timing_self_check": {
+    "status": "PASS",
+    "tests": 6,
+    "log": "test_cl4_requires_files_referenced_by_inventory (host.cl8_probe.test_regressions.Preparation.test_cl4_requires_files_referenced_by_inventory) ... ok\ntest_cl4_requires_ignored_inventory (host.cl8_probe.test_regressions.Preparation.test_cl4_requires_ignored_inventory) ... ok\ntest_long_trade_reserve_uses_slowest_prior_measurement (host.cl8_probe.test_regressions.Preparation.test_long_trade_reserve_uses_slowest_prior_measurement) ... ok\ntest_required_native_order (host.cl8_probe.test_regressions.Preparation.test_required_native_order) ... ok\ntest_source_lua_fixtures_are_required_before_native_start (host.cl8_probe.test_regressions.Preparation.test_source_lua_fixtures_are_required_before_native_start) ... ok\ntest_unit_requires_astra_before_native_start (host.cl8_probe.test_regressions.Preparation.test_unit_requires_astra_before_native_start) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n",
+    "prior": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl8\\stand\\evidence\\cl6-ledger-completion.json",
+      "bytes": 101991,
+      "sha256": "a0a20f4395c5299c3b9de40403a8b8c9ad5abcc479029554a2b4efd320240264"
+    },
+    "estimates": {
+      "trade-edit-full": 1857.930192232132,
+      "trade-accept-hostile": 1980.9594795703888,
+      "trade-t139-accept": 919.3115139007568,
+      "trade-gift": 2153.7504332065582,
+      "trade-counter": 304.21073174476624,
+      "trade-gold": 299.9088137149811,
+      "trade-gpt": 308.42065620422363,
+      "trade-editor": 368.2456843852997,
+      "trade-duplicate": 301.86230063438416,
+      "trade-edit": 320.3886168003082,
+      "trade-malformed": 327.351699590683,
+      "trade-embassy": 1109.70063996315,
+      "trade-embassy-duplicate": 1101.3779065608978
+    },
+    "running_batch_source": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\regressions-final-batch.py",
+      "bytes": 9481,
+      "sha256": "23cf2c0e435491464bed8ecfca350d6ddc8513df9effd97e34ab4f101940ac3e"
+    },
+    "updated_runner": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl8\\host\\cl8_probe\\regressions.py",
+      "bytes": 9824,
+      "sha256": "d2751cde154a553d6f4a8f17286ffd8132e42343a8616ea838555204653523d1"
+    },
+    "scope": "Future-run admission correction; already-running batch retains the archived prior runner and its 375-second fallback. Native bundle and historical validators unchanged."
   }
 }

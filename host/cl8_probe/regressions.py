@@ -75,6 +75,19 @@ def priority(task):
     return 6
 
 
+def timing_estimates(*reports):
+    estimates={}
+    def visit(value):
+        if isinstance(value,dict):
+            if 'name' in value and isinstance(value.get('seconds'),(int,float)):
+                estimates[value['name']]=max(30,value['seconds'],estimates.get(value['name'],0))
+            for child in value.values(): visit(child)
+        elif isinstance(value,list):
+            for child in value: visit(child)
+    for report in reports: visit(report)
+    return estimates
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
@@ -90,15 +103,8 @@ def main():
     source=ROOT/'host/work/cl8/r12-integration-tasks.json'
     matrix=sorted(tasks(bundle,out,cl3.read(source)),key=priority)
     binaries=[cl3.info(bundle/n) for n in ('civ5core64.dll','civ5host64.exe','CvGameCore_Expansion2.dll','r1_lua.dll')]
-    prior=cl3.read(ROOT/'stand/evidence/cl7-vocabulary.json')
-    estimates={}
-    def times(value):
-        if isinstance(value,dict):
-            if 'name' in value and 'seconds' in value: estimates[value['name']]=max(30,value['seconds'])
-            for child in value.values(): times(child)
-        elif isinstance(value,list):
-            for child in value: times(child)
-    times(prior)
+    estimates=timing_estimates(*[cl3.read(ROOT/'stand/evidence'/name) for name in
+        ('cl7-vocabulary.json','cl6-ledger-completion.json')])
     report=dict(status='RUNNING',workers=1,deadline_utc=args.deadline_utc,binaries=binaries,
                 results=[dict(name=t['name'],status='NOT RUN',reason='Not admitted yet') for t in matrix])
     # Preparation errors are visible for every row, before the first native load.
