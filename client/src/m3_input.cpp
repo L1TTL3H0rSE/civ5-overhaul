@@ -156,6 +156,11 @@ class M3Input {
         report["attempts"] = J::array(); report["input_path"] = "PostMessageW(own HWND) -> shared windowInput -> UI::mouse -> original registered Lua handler";
         report["real_game_reference"] = "NOT RUN"; report["native_cross_buffer_timing"] = "NOT VERIFIED";
         try {
+            ShowWindow(renderer.window, SW_SHOW);
+            SetWindowTextW(renderer.window, L"C5b original controls - own client, M3 verification");
+            SetForegroundWindow(renderer.window);
+            require(IsWindowVisible(renderer.window) && GetForegroundWindow() == renderer.window,
+                "C5b original-controls input requires the visible focused client window");
             J initial = checkpoint("R129"); frame("R129");
             require(initial["legal"]["turn"].num() == 129 && initial["legal"]["phase"].str() == "human_active", "C5b R129 checkpoint");
             J census = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; local c=assert(p:GetCapitalCity()); local us={}; for u in p:Units() do us[#us+1]={id=u:GetID(),owner=u:GetOwner(),x=u:GetX(),y=u:GetY(),type=GameInfo.Units[u:GetUnitType()].Type} end; local a; for id,v in pairs(GameInfoActions) do if v.Type=='MISSION_FORTIFY' then assert(not a); a=id end end; return {capital=c:GetID(),capital_name=c:GetName(),capital_x=c:GetX(),capital_y=c:GetY(),units=us,fortify=assert(a),library=GameInfo.Buildings.BUILDING_LIBRARY.ID,production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
@@ -170,6 +175,8 @@ class M3Input {
             }
             require(notification >= 0, "C5b native production notification missing");
             click("production-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
+            require(readCore(lua,"civ5core_ui_state")["selection"]["city"].dump() == census["capital"].dump(),
+                "C5b production notification did not select the recorded Rome city");
             click("library", find("cityview.xml", "Button",1,(int)census["library"].num(),true,true), "production_push", true);
             const int units[] = {1002,1003,1758};
             const char *types[] = {"UNIT_WARRIOR", "UNIT_SHOSHONE_PATHFINDER", "UNIT_WARRIOR"};
@@ -203,7 +210,8 @@ class M3Input {
             require(report["path_failures"].a.empty(), "C5b M3-path original HUD context/callback failures remain");
             report["status"] = "PASS";
         } catch (const std::exception &e) { report["status"] = "BLOCKED"; report["reason"] = e.what(); }
-        report["commands"] = lua.effects["cl5_commands"]; report["remaining_actions"] = 5-report["actions_completed"].num(); save();
+        report["commands"] = lua.effects["cl5_commands"]; report["remaining_actions"] = 5-report["actions_completed"].num();
+        lua.effects["m3_status"] = report["status"]; save();
     }
 };
 void m3Interact(UI &ui, LuaHost &lua, Renderer &renderer) { M3Input(ui,lua,renderer).run(); }

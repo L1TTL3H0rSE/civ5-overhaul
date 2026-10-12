@@ -1,4 +1,5 @@
 #include "lua_host.h"
+#include "m3.h"
 namespace c3 {
 int preGamePlayers(LuaHost &host, lua_State *L, const J &slots) {
     require(slots.type == J::Array && slots.a.size() == 64, "C4-SESSION-09: complete PreGame slots required");
@@ -152,6 +153,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
             type = values[0]; owner = values[1];
         }
         if (owner >= 0) {
+            if (coreHandle) return m3UnitIcon(*this, L, type, owner, name == "UI.GetUnitPortraitIcon");
             const J &overrides = providerState["unit_icon_overrides"];
             require(overrides.type == J::Object, "CL-C4G-UI-SELECTION: owner art override bridge missing; unit=" + J(type).dump() + " owner=" + J(owner).dump());
             const J &override = overrides[J(owner).dump()][J(type).dump()][name == "UI.GetUnitPortraitIcon" ? "portrait" : "flag"];

@@ -16,4 +16,7 @@ int m3ActionCall(LuaHost &host, lua_State *L, const std::string &name);
 void m3Interact(UI &ui, LuaHost &lua, Renderer &renderer);
 void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context);
 void m3PopupSelfTest(UI &ui);
+void m3InitializeSession(LuaHost &host);
+int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait);
+void m3ProviderSelfTest();
 }
