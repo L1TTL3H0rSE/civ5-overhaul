@@ -5763,5 +5763,169 @@
       }
     ],
     "resolution": "Named with a matching isolated reproduction. No hash normalization and no VP patch. The idle API retains native cache semantics; GetMilitaryMight is not admitted as a read-only pending operation. Full client admission must account for native getter side effects."
+  },
+  "providers": {
+    "status": "PASS",
+    "input": {
+      "path": "D:\\civ5-cl8-20261012\\cl3\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "binaries": [
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5core64.dll",
+        "bytes": 1603072,
+        "sha256": "4d556033275aed8d0efc827e85c2c607521fb5774f0ba9415126cfac8711b6c2"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\civ5host64.exe",
+        "bytes": 1336320,
+        "sha256": "108da60d0b3413ce85bc003be5a1074205b478fbeef061d6008db3e26993c0f8"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\CvGameCore_Expansion2.dll",
+        "bytes": 17362432,
+        "sha256": "f476a1ab4c03d3f2047ff3ecd902541530839bb4a17ee747e950f556e874caa4"
+      },
+      {
+        "path": "D:\\civ5-cl8-20261012\\out\\cl8\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      }
+    ],
+    "load": {
+      "open_seconds": 0.04522989999532001,
+      "load_seconds": 16.44704929999716,
+      "private_loaded_bytes": 211857408,
+      "cl4_ui_enabled": true
+    },
+    "victories": [
+      {
+        "index": 0,
+        "enabled": true
+      },
+      {
+        "index": 1,
+        "enabled": true
+      },
+      {
+        "index": 2,
+        "enabled": true
+      },
+      {
+        "index": 3,
+        "enabled": true
+      },
+      {
+        "index": 4,
+        "enabled": true
+      }
+    ],
+    "victory_refusals": [
+      {
+        "value": "-1",
+        "error": "PreGame victory outside loaded registry"
+      },
+      {
+        "value": "5",
+        "error": "PreGame victory outside loaded registry"
+      },
+      {
+        "value": "0.5",
+        "error": "PreGame victory outside loaded registry"
+      },
+      {
+        "value": "\"0\"",
+        "error": "PreGame victory outside loaded registry"
+      },
+      {
+        "value": "{}",
+        "error": "PreGame victory outside loaded registry"
+      },
+      {
+        "value": "nil",
+        "error": "PreGame victory outside loaded registry"
+      },
+      {
+        "value": "math.huge",
+        "error": "PreGame victory outside loaded registry"
+      }
+    ],
+    "numbers": [
+      {
+        "call": "Locale.ToNumber(0,\"#,##0\")",
+        "value": "0"
+      },
+      {
+        "call": "Locale.ToNumber(12,\"#,##0\")",
+        "value": "12"
+      },
+      {
+        "call": "Locale.ToNumber(1000,\"#,##0\")",
+        "value": "1,000"
+      },
+      {
+        "call": "Locale.ToNumber(1234567,\"#,##0\")",
+        "value": "1,234,567"
+      },
+      {
+        "call": "Locale.ToNumber(-1234567,\"#,##0\")",
+        "value": "-1,234,567"
+      },
+      {
+        "call": "Locale.ToNumber(1234.375,\"#,##0\")",
+        "value": "1,234"
+      },
+      {
+        "call": "Locale.ToNumber(1234.625,\"#,##0\")",
+        "value": "1,235"
+      },
+      {
+        "call": "Locale.ToNumber(1000000000000,\"#,##0\")",
+        "value": "1,000,000,000,000"
+      }
+    ],
+    "number_refusals": [
+      {
+        "arguments": "math.huge,\"#,##0\"",
+        "error": "native localization argument refused"
+      },
+      {
+        "arguments": "0/0,\"#,##0\"",
+        "error": "native localization argument refused"
+      },
+      {
+        "arguments": "\"1000\",\"#,##0\"",
+        "error": "ToNumber requires a number and optional pattern"
+      },
+      {
+        "arguments": "1,\"#,#\"",
+        "error": "unsupported ToNumber pattern; expected #/0/comma/decimal grammar"
+      },
+      {
+        "arguments": "1,\"0.0000000000\"",
+        "error": "unsupported ToNumber pattern; expected #/0/comma/decimal grammar"
+      },
+      {
+        "arguments": "1,\"{2}\"",
+        "error": "unsupported ToNumber pattern; expected #/0/comma/decimal grammar"
+      },
+      {
+        "arguments": "1,{}",
+        "error": "ToNumber pattern must be a string"
+      }
+    ],
+    "pending_locale": "PASS",
+    "legacy_idle_guards": "PASS",
+    "input_unchanged": true,
+    "record": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\providers-02\\run.json",
+      "bytes": 3773,
+      "sha256": "5572aad93786f2f83cf0a1eb6aa63ea4871d042ab1c6e00df4c5bdce7b504df5"
+    },
+    "limits": [
+      "ToNumber Lua adapter accepts only common numeric #/0/comma/decimal patterns, at most 9 decimal positions; CL7 advanced patterns remain available through its existing formatter API.",
+      "PreGame.IsVictory remains idle-only, as other CL6 PreGame getters."
+    ]
   }
 }

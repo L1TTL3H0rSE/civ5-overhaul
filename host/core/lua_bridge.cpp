@@ -106,3 +106,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 #include "lua_bridge_pending.cpp"
 #include "lua_bridge_gameevents.cpp"
 #include "lua_bridge_progress.cpp"
+#include "lua_bridge_locale.cpp"

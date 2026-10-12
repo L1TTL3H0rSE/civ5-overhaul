@@ -49,7 +49,7 @@ enum PgQuery {
 #define PG_ENUM(name, member, type, slot) PG_##name,
     CL6_PREGAME_READERS(PG_ENUM)
 #undef PG_ENUM
-    PG_GetGameOption, PG_GetMapOption, PG_GetPitbossTurnTime
+    PG_GetGameOption, PG_GetMapOption, PG_GetPitbossTurnTime, PG_IsVictory
 };
 int pregameQuery(lua_State* L) {
     int kind = (int)lua_tointeger(L, lua_upvalueindex(2));
@@ -75,6 +75,12 @@ int pregameQuery(lua_State* L) {
 #define PG_READ(name, member, field, slot) case PG_##name: field = pre->member; type = #field[0]; break;
             CL6_PREGAME_READERS(PG_READ)
 #undef PG_READ
+        case PG_IsVictory: {
+            int victory=lua_tointeger(L,1);
+            requireCore(lua_gettop(L)==1 && lua_type(L,1)==LUA_TNUMBER && lua_tonumber(L,1)==victory
+                && victory>=0 && victory<core->context->GetNumVictoryInfos(),"PreGame victory outside loaded registry");
+            boolean=pre->isVictory((VictoryTypes)victory); type='b'; break;
+        }
         case PG_GetGameOption:
             if (numericOption) {
                 requireCore(option >= 0 && option < core->context->GetNumGameOptionInfos(), "PreGame option enum outside loaded registry");
@@ -114,6 +120,7 @@ int installPregame(lua_State* L) {
     pregameMethod(L, "GetGameOption", PG_GetGameOption);
     pregameMethod(L, "GetMapOption", PG_GetMapOption);
     pregameMethod(L, "GetPitbossTurnTime", PG_GetPitbossTurnTime);
+    pregameMethod(L, "IsVictory", PG_IsVictory);
     return 0;
 }
 std::string pregameOptions(ICvPreGame1* pre, bool map) {
@@ -127,6 +134,12 @@ std::string pregameOptions(ICvPreGame1* pre, bool map) {
         result += "{\"index\":" + num(i) + ",\"name\":" + jstr(name) + ",\"value\":" + num(value) + "}";
     }
     return result + "]";
+}
+std::string pregameVictories(ICvPreGame1* pre) {
+    std::string result="[";
+    for(int i=0;i<core->context->GetNumVictoryInfos();++i)
+        result+=std::string(i?",":"")+"{\"index\":"+num(i)+",\"enabled\":"+cl3events::boolean(pre->isVictory((VictoryTypes)i))+"}";
+    return result+"]";
 }
 }
 
@@ -162,6 +175,7 @@ extern "C" const char* civ5core_pregame(civ5core_handle id) {
             + ",\"game_started\":" + cl3events::boolean(pre->gameStarted()) + ",\"turn_timer\":" + num(pre->turnTimer())
             + ",\"end_turn_timer_length\":" + num(pre->endTurnTimerLength())
             + ",\"game_options\":" + pregameOptions(pre.get(), false) + ",\"map_options\":" + pregameOptions(pre.get(), true)
+            + ",\"victories\":" + pregameVictories(pre.get())
             + ",\"slots\":[";
         for (int i = 0; i < MAX_PLAYERS; ++i) {
             PlayerTypes p = (PlayerTypes)i;
