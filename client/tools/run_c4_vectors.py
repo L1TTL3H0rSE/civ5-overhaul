@@ -27,6 +27,15 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if 'available_art' in value:
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute('CREATE TABLE ArtDefine_UnitInfos(Type TEXT, PortraitIndex INTEGER, IconAtlas TEXT, UnitFlagIconOffset INTEGER, UnitFlagAtlas TEXT)')
+            db.executemany('INSERT INTO ArtDefine_UnitInfos VALUES(?,NULL,\'\',NULL,\'\')', [(name,) for name in value['available_art']])
+            data = db.serialize()
+        target = out / (serial + '-unit-art.db'); target.write_bytes(data)
+        profile = json.loads((OUT / 'm2-profile.json').read_text(encoding='utf-8'))
+        value['prepared_unit_art'] = dict(path=str(target), sha256=hashlib.sha256(data).hexdigest(),
+            sqlite=profile['core']['bundle_files']['r1_sqlite.dll'])
     if 'mod_query_rows' in value or 'native_join_rows' in value:
         with closing(sqlite3.connect(':memory:')) as db:
             db.executescript('CREATE TABLE Mods(ModID TEXT, Version INTEGER, Enabled INTEGER, Activated INTEGER);'

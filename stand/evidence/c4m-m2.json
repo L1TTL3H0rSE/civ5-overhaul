@@ -2599,6 +2599,302 @@
         "Tutorial context 35 now reaches the exact guarded CL6-TUTORIAL-LEVEL dependency. Failed unguarded run retained with exit 78.",
         "The include order and duplicate execution are verified; no native activation chronology or changed package profile is certified."
       ]
+    },
+    {
+      "step": "c4m-uniticons",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 10169344,
+        "sha256": "fee0b0a767c8c03aeb9a2dfb4aa5f55fe4cb9b8c290cbee044846fdd34999a50"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 218088,
+        "sha256": "be37ae6e8fbad54d94f424d86f39213da247598c392e018cc0e223cb8c456550"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-uniticons\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 361869921510,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-uniticons\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 361886716154,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-uniticons\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 361901115615,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 106,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-uniticons\\c4m-observed.json",
+          "bytes": 1289530,
+          "sha256": "912d98a49a98014d6f5fba1a0dfb2c780514579a92ba7be800fddcdb0f81c21c"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-uniticons-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-uniticons-m3\\m3-ui-run.json",
+          "bytes": 3887579,
+          "sha256": "ac7033b50f834dd6f57d888f3ae50907c5bd52436251e426b06aa108dd571838"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 36409.685101,
+          "sha256": "6a630504ebbd8123dd64c17a8237c94f1326790aff5febc1c60caa4e0ecac354"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 36452.5307053,
+          "sha256": "397ae5028de9e0d4485982d8a56cd3dfa13cd81a1812d523788ba970e8391e1b"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 36495.0788199,
+          "sha256": "6a630504ebbd8123dd64c17a8237c94f1326790aff5febc1c60caa4e0ecac354"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 6.830693483352661,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-uniticons-build.log",
+            "bytes": 397,
+            "sha256": "a3e82e43c6b6a8758cd03c6d448039ee4afe6964956489745f895f6366c2602d"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-uniticons",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 516.07080078125,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-uniticons-m2.log",
+            "bytes": 881,
+            "sha256": "24a74006d379a1a60fec4e69f9e07cadac7c029da1674cb3a94f5cfa64650cbf"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.8128347396850586,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-uniticons-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-uniticons-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-uniticons",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 410.04467701911926,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-uniticons-m3.log",
+            "bytes": 849,
+            "sha256": "a40bf9bf42637b5dd4bec8473b4316c536997c4f90b70d6c103bca8486e1fd1d"
+          }
+        }
+      ],
+      "storage_bytes_before": 25363665547,
+      "cause_group": "C4l unit-art owner selection",
+      "newly_complete": [],
+      "c4l": {
+        "PASS": 180,
+        "FAIL": 0,
+        "NOT_RUN": 42,
+        "total": 222,
+        "artifact": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-uniticons\\c4l-vectors.json",
+          "bytes": 249597,
+          "sha256": "743f76f0cebe257add5128f1623ca302ca728f31281e6d99836bfd2f784073a2"
+        }
+      },
+      "limits": [
+        "Types 0/83 use live owner/civilization/minor identity, SQL null defaults and independent portrait/flag pairs. All 15 bounded vectors pass.",
+        "Contexts 19/37 retain later Button.SetColor and era-enabled lookup dependencies; no new complete context."
+      ]
     }
   ],
   "c6h_data_readback": {
