@@ -1,4 +1,5 @@
 #include "lua_host.h"
+#include "m3.h"
 namespace c3 {
 void setCoreCityScreen(LuaHost &host, bool up);
 static void namedContexts(Node *node, const std::string &name, std::vector<Node *> &found) {
@@ -12,11 +13,13 @@ static void namedContexts(Node *node, const std::string &name, std::vector<Node 
 static void queue(LuaHost &host, const std::string &name, const J &args = J::array()) {
     PendingEvent event; event.name = "Events." + name; event.args = args; host.pending.push_back(event);
 }
-static J field(J &state, const std::string &key) {
+static J field(const J &state, const std::string &key) {
     require(state.has(key), "CL-C4G-UI-SELECTION: state field unavailable: " + key); return state[key];
 }
 int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
     if (!nativeEnabled()) return -1;
+    int action = m3ActionCall(*this, L, name);
+    if (action >= 0) return action;
     J &local = providerState["native_ui"], &loaded = providerState["loaded_state"];
     if (name == "UIManager.GetNamedContextCount" || name == "UIManager.GetNamedContextByIndex" || name == "UIManager.GetVisibleNamedContext") {
         std::vector<Node *> matches; std::string query = luaL_checkstring(L, 2);
@@ -46,7 +49,10 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
     }
     const char *inputNames[] = {"UIManager.GetControl", "UIManager.GetAlt", "UIManager.GetShift", "UIManager.GetNumPointers", "UI.CtrlKeyDown", "UI.AltKeyDown", "UI.ShiftKeyDown", "UI.IsFocused"};
     const char *inputKeys[] = {"ctrl", "alt", "shift", "num_pointers", "ctrl", "alt", "shift", "focused"};
-    for (int i = 0; i < 8; ++i) if (name == inputNames[i]) { push(L, field(local, inputKeys[i])); return 1; }
+    for (int i = 0; i < 8; ++i) if (name == inputNames[i]) {
+        const J &input = coreHandle && i < 4 ? providerState["manager_input"] : local;
+        push(L, field(input, inputKeys[i])); return 1;
+    }
     if (name == "UIManager.GetMousePos" || name == "UIManager.GetMouseDelta") {
         J value = field(local, name == "UIManager.GetMousePos" ? "mouse_pos" : "mouse_delta");
         require(value.a.size() == 2, "CL-C4G-WORLD-C6: logical mouse pair unavailable");

@@ -314,11 +314,25 @@ void LuaHost::checkCoreBridges() {
 }
 void LuaHost::initializeCoreFramework() {
     require(coreHandle && contexts.empty(), "CL4 framework requires attached root before contexts");
+    providerState["core_owner_thread"] = (double)GetCurrentThreadId();
     // Public CvLuaGame tuples enter the same guarded human-command boundary as Network.
     lua_getglobal(state, "Game");
+    const char *gameMethods[] = {"CanHandleAction", "CanDoControl", "HandleAction", "DoControl"};
+    for (int i = 0; i < 4; ++i) {
+        std::string name = std::string("Game.") + gameMethods[i];
+        if (i < 2) {
+            lua_getfield(state, -1, gameMethods[i]); require(lua_isfunction(state, -1), "C5b native Game predicate missing");
+            services["C5b.native." + name] = luaL_ref(state, LUA_REGISTRYINDEX);
+        }
+        closure(state, NULL, name); lua_setfield(state, -2, gameMethods[i]);
+    }
     closure(state, NULL, "Game.CycleUnits"); lua_setfield(state, -2, "CycleUnits");
     closure(state, NULL, "Game.CityPushOrder"); lua_setfield(state, -2, "CityPushOrder");
     lua_pop(state, 1);
+    lua_getglobal(state, "LuaTypes"); lua_getfield(state, -1, "Player");
+    require(lua_istable(state, -1), "C5b native Player method table required");
+    closure(state, NULL, "Player.EndTurnsForReadyUnits"); lua_setfield(state, -2, "EndTurnsForReadyUnits");
+    lua_pop(state, 2);
     lua_getglobal(state, "UI");
     const char *clientSetters[] = {"SetInterfaceMode", "SetInterfaceModeValue", "SetCityScreenUp", "ActivateNotification", "RemoveNotification"};
     for (int i = 0; i < sizeof(clientSetters)/sizeof(*clientSetters); ++i) { closure(state, NULL, std::string("UI.") + clientSetters[i]); lua_setfield(state, -2, clientSetters[i]); }
