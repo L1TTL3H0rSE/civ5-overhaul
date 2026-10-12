@@ -38,6 +38,7 @@ std::string nativeControlType(const Node *n) {
     if (n->isContext()) return "LuaContext";
     if (n->type == "Label") return "TextControl";
     if (n->type == "Box" || n->type == "ColorBox") return "ColorBoxControl";
+    if (n->type == "BoxButton") return "ColorBoxButtonControl";
     if (n->type == "Container") return "ControlBase";
     if (n->animated()) return n->type;
     return n->type + "Control";

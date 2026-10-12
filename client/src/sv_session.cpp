@@ -86,6 +86,11 @@ void SvSession::start(civ5core_handle core, LuaHost &host, const J &profile, boo
     legal = copied(legalCommands(handle)); report["loaded_legal"] = legal;
     J state = svRoot(host, "return {turn=Game.GetGameTurn(),active=Game.GetActivePlayer(),ending=Players[Game.GetActivePlayer()]:IsTurnActive()}");
     require(state["turn"].num() == 128 && state["active"].num() == 0, "primary CL3 load checkpoint changed");
+    if(profile["c4m_loaded_capture"].boolean()) {
+        require(!commandExperiment,"loaded capture cannot submit commands");report["resume_reason"]="NONE: loaded T128 read-only capture";
+        report["resume_api"]="NOT CALLED";svInitialize(host);refresh();
+        require(plots["turn"].num()==128 && report["commands"].a.empty(),"loaded capture preserved T128 without commands");return;
+    }
     report["resume_reason"] = "owner-authorized CL3 probe recipe: Post T128 automatic remainder; no new T129 End Turn";
     svDiskGate("SV native resume audit snapshots");
     auto interactive = (decltype(&civ5core_end_turn_interactive))GetProcAddress(module, "civ5core_end_turn_interactive");

@@ -54,11 +54,15 @@ static void coreHook(lua_State *L, lua_Debug *where) {
         }
         std::string line = row.dump() + "\n";
         require(fwrite(line.data(), 1, line.size(), coreLog) == line.size() && fflush(coreLog) == 0, "core trace write");
-        if (where->event == LUA_HOOKCALL && lua_type(L, 2) == LUA_TNUMBER && lua_tointeger(L, 2) == 6 &&
+        if (where->event == LUA_HOOKCALL &&
             host->ui.vfs.profile["core"]["bundle_files"]["civ5core64.dll"]["sha256"].str() == "399c2bb6bdf26107debff9e5003a6b0b567a69de68754d3562685a539684b3c3") {
             const J &aliases = coreFunctions[function];
-            for (size_t i = 0; i < aliases.a.size(); ++i) require(aliases[i].str() != "LuaTypes.City.GetYieldRateTooltip",
-                "CL6-LOCALIZATION-FLOAT: City.GetYieldRateTooltip(6) terminates this CL6 bundle at PushArgument(float); C4i c4i-vfs exit 78 retained");
+            for (size_t i = 0; i < aliases.a.size(); ++i) {
+                require(top != 0 || aliases[i].str() != "Game.GetTutorialLevel",
+                    "CL6-TUTORIAL-LEVEL: Game.GetTutorialLevel() terminates this CL6 bundle at engine.GetTutorialLevel; C4m c4m-includes exit 78 retained");
+                if (lua_type(L, 2) == LUA_TNUMBER && lua_tointeger(L, 2) == 6) require(aliases[i].str() != "LuaTypes.City.GetYieldRateTooltip",
+                    "CL6-LOCALIZATION-FLOAT: City.GetYieldRateTooltip(6) terminates this CL6 bundle at PushArgument(float); C4i c4i-vfs exit 78 retained");
+            }
         }
     } catch (const std::exception &e) { lua_settop(L, top); luaL_error(L, "%s", e.what()); }
     lua_settop(L, top);

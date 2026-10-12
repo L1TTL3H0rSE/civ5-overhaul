@@ -17,6 +17,31 @@ static void sessionWait(J &session, bool requested) {
     session["waiting"] = requested && session["present"].boolean() &&
         (int)session["members"].a.size() - (int)session["excluded"].a.size() > 1;
 }
+bool m3IsPlayerKicked(const J &session, int player) {
+    require(session["kicked"].a.size() == 64, "C4l explicit session kick state required");
+    return player >= 0 && player < 64 && session["kicked"][player].boolean();
+}
+J c4lSessionVector(const J &in) {
+    if (in.has("victory_vector")) throw std::runtime_error("NOT RUN: loaded PreGame identity/victory provider unavailable in pinned CL6");
+    J session, out = J::object(); sessionReset(session, 0);
+    if (in.has("request")) {
+        session["present"] = in["session_present"]; session["members"] = J::array(); session["excluded"] = J::array();
+        for (int i=0; i<in["member_count"].num(); ++i) session["members"].add(i);
+        for (int i=0; i<in["excluded_count"].num(); ++i) session["excluded"].add(i);
+        sessionWait(session, in["request"].boolean()); out["WaitingForRemotePlayers"] = session["waiting"];
+    } else if (in.has("player")) {
+        require(in["session_initialized"].boolean(), "C4l declared session initialization required");
+        for (size_t i=0; i<in["kicked_indices"].a.size(); ++i) session["kicked"][(int)in["kicked_indices"][i].num()] = true;
+        out["IsPlayerKicked"] = m3IsPlayerKicked(session, (int)in["player"].num());
+    } else if (in["operation"].str() == "session reset") {
+        session["waiting"] = in["previous_waiting"];
+        for (size_t i=0; i<in["previous_kicked_indices"].a.size(); ++i) session["kicked"][(int)in["previous_kicked_indices"][i].num()] = true;
+        sessionReset(session, 0); out["WaitingForRemotePlayers"] = session["waiting"];
+        out["kicked_indices"] = J::array(); out["flag_count"] = (int)session["kicked"].a.size();
+        for (int i=0; i<64; ++i) if (m3IsPlayerKicked(session,i)) out["kicked_indices"].add(i);
+    } else throw std::runtime_error("NOT RUN: C4l session stimulus unavailable");
+    return out;
+}
 void m3InitializeSession(LuaHost &host) {
     require(host.coreHandle && host.coreFailure.empty(), "C5b session requires a healthy loaded core");
     J native = nativeRead(host, host.state,
@@ -31,6 +56,26 @@ void m3InitializeSession(LuaHost &host) {
     session["initialization"] = "C4-SPSESSION-01/02: new local single-player session; one connected client participant; reset wait and all 64 kick flags";
     host.effects["c5b_session_reset"] = session;
 }
+static J unitArtCandidates(const std::string &base,bool cultural,const J &suffix) {
+    J candidates=J::array();
+    if(cultural) { require(suffix.type==J::String,"C4l owner art suffix provider missing");candidates.add(base+suffix.str()); }
+    candidates.add(base);candidates.add("ART_DEF_UNIT_SPEARMAN");return candidates;
+}
+static J unitArtRow(J row) {
+    const char *indices[]={"PortraitIndex","UnitFlagIconOffset"},*atlases[]={"IconAtlas","UnitFlagAtlas"};
+    for(int i=0;i<2;++i) {
+        if(row[indices[i]].type==J::Null) row[indices[i]]=-1;
+        if(row[atlases[i]].type==J::Null) row[atlases[i]]="";
+        require(row[indices[i]].type==J::Number && row[atlases[i]].type==J::String,"C4l art icon field types");
+    }return row;
+}
+static J findUnitArt(Database &db,const J &candidates) {
+    for(size_t i=0;i<candidates.a.size();++i) {
+        J args=J::array();args.add(candidates[i]);J rows=db.query("SELECT * FROM ArtDefine_UnitInfos WHERE Type=? COLLATE BINARY ORDER BY rowid",args);
+        if(!rows.a.empty()) return unitArtRow(rows[0]);
+    }
+    throw std::runtime_error("MEASURE-C4L-UNIT-ART-ERA: no requested or fallback art record");
+}
 static J iconPair(const J &unit, const J &art, bool portrait) {
     const char *index = portrait ? "PortraitIndex" : "UnitFlagIconOffset";
     const char *atlas = portrait ? "IconAtlas" : "UnitFlagAtlas";
@@ -39,6 +84,26 @@ static J iconPair(const J &unit, const J &art, bool portrait) {
     const J &source = override >= 0 ? art : unit;
     require(source[index].type == J::Number && source[atlas].type == J::String, "C4l icon pair unavailable");
     J result = J::array(); result.add(source[index]); result.add(source[atlas]); return result;
+}
+J c4lUnitIconsVector(Vfs &base,const J &in) {
+    J out=J::object(),unit,art;
+    if(in.has("SQL_PortraitIndex")) {
+        art["PortraitIndex"]=in["SQL_PortraitIndex"];art["UnitFlagIconOffset"]=in["SQL_UnitFlagIconOffset"];art["IconAtlas"]=in["IconAtlas"];art["UnitFlagAtlas"]=in["UnitFlagAtlas"];art=unitArtRow(art);
+        out["portrait_index"]=art["PortraitIndex"];out["flag_offset"]=art["UnitFlagIconOffset"];out["portrait_atlas"]=art["IconAtlas"];out["flag_atlas"]=art["UnitFlagAtlas"];return out;
+    }
+    if(in.has("resolved_art")) { unit=in["Units"];art=unitArtRow(in["resolved_art"]); }
+    else if(in.has("available_art")) {
+        const J &prepared=in["prepared_unit_art"];requireOutputPath(prepared["path"].str());require(hash(readFile(prepared["path"].str()))==prepared["sha256"].str(),"C4l unit-art fixture identity");
+        Database db(prepared["path"].str(),false,false,prepared["sqlite"]);require(!in["era_variation"].boolean(),"C4l era variation unavailable");
+        art=findUnitArt(db,unitArtCandidates(in["base_art"].str(),in["cultural_variation"].boolean(),in["owner_art_suffix"]));out["selected_art"]=art["Type"];return out;
+    } else {
+        J profile=jsonFile(in["runtime_profile_file"].str());require(profile["database"]["sha256"].str()==in["database_sha256"].str(),"C4l owner DATA identity");
+        Vfs v(base.install,base.mods,"client/spec",profile);UI ui(v,1920,1080,1,false);LuaHost host(ui);unit=host.dataRow("Units",in["unit_type"]);
+        require(unit.type==J::Object && unit["UnitArtInfoEraVariation"].num(-1)==0,"C4l no-era owner DATA required");
+        art=findUnitArt(host.dataView(),unitArtCandidates(unit["UnitArtInfo"].str(),unit["UnitArtInfoCulturalVariation"].num()!=0,in["supplied_owner_art_suffix"]));
+        out["era_query_required"]=false;out["resolved_art"]=art["Type"];out["owner_identity_scope"]="supplied test suffix, not a live owner observation";
+    }
+    out["portrait_returns"]=iconPair(unit,art,true);out["flag_returns"]=iconPair(unit,art,false);return out;
 }
 int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait) {
     require(host.coreHandle && host.coreFailure.empty() && owner >= 0 && owner < 64, "C4l icon requires a live owner");
@@ -49,21 +114,14 @@ int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait) 
     require(native["civilization"].type == J::Number && native["minor"].type == J::Bool, "C4l real owner identity missing");
     require(unit["UnitArtInfoCulturalVariation"].type == J::Number && unit["UnitArtInfo"].type == J::String,
         "C4l loaded unit art metadata missing");
-    J candidates = J::array(); std::string base = unit["UnitArtInfo"].str();
     if (unit["UnitArtInfoCulturalVariation"].num() != 0) {
         J civ = host.dataRow(native["minor"].boolean() ? "MinorCivilizations" : "Civilizations",
             native[native["minor"].boolean() ? "minor_type" : "civilization"]);
         require(civ["ArtStyleSuffix"].type == J::String, "C4l owner art suffix provider missing");
-        native["art_suffix"] = civ["ArtStyleSuffix"]; candidates.add(base+civ["ArtStyleSuffix"].str());
+        native["art_suffix"] = civ["ArtStyleSuffix"];
     }
-    candidates.add(base); candidates.add("ART_DEF_UNIT_SPEARMAN");
-    J art;
-    for (size_t i = 0; i < candidates.a.size(); ++i) {
-        J args = J::array(); args.add(candidates[i]);
-        J rows = host.dataView().query("SELECT * FROM ArtDefine_UnitInfos WHERE Type=? COLLATE BINARY ORDER BY rowid", args);
-        if (!rows.a.empty()) { art = rows[0]; break; }
-    }
-    require(art.type == J::Object, "MEASURE-C4L-UNIT-ART-ERA: no requested or fallback art record");
+    J candidates = unitArtCandidates(unit["UnitArtInfo"].str(), unit["UnitArtInfoCulturalVariation"].num()!=0, native["art_suffix"]);
+    J art = findUnitArt(host.dataView(), candidates);
     J result = iconPair(unit, art, portrait), trace = J::object();
     trace["unit_type"] = type; trace["owner"] = owner; trace["native_owner"] = native;
     trace["candidates"] = candidates; trace["resolved_art"] = art; trace["portrait"] = portrait; trace["result"] = result;

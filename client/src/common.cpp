@@ -339,6 +339,9 @@ J numbers(double a, double b) {
     v.add(b);
     return v;
 }
+J numbers(double a, double b, double c) {
+    J result = numbers(a, b); result.add(c); return result;
+}
 J numbers(double a, double b, double c, double d) {
     J v = numbers(a, b);
     v.add(c);

@@ -4,7 +4,7 @@
 namespace c3 {
 void svDiskGate(const char *operation) {
     for (;;) {
-        FILE *pipe=_popen("powershell -NoProfile -Command \"[math]::Round((Get-PSDrive C).Free/1GB,1); [math]::Round((Get-PSDrive D).Free/1GB,1)\"","r");
+        FILE *pipe=_popen("powershell -NoProfile -Command \"(Get-PSDrive C).Free/1GB; (Get-PSDrive D).Free/1GB\"","r");
         require(pipe!=NULL,"C6 disk gate query start");
         char buffer[256]={0};bool read=fgets(buffer,sizeof(buffer),pipe)!=NULL;
         char diskD[256]={0}; bool readD=fgets(diskD,sizeof(diskD),pipe)!=NULL;

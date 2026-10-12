@@ -22,23 +22,38 @@ std::string m2Ownership(Node *node) {
     for (int i = 0; i < sizeof(world)/sizeof(*world); ++i) if (source == world[i]) return "map-world";
     return "unresolved";
 }
+bool m2DrawIncluded(Node *node) {
+    if (m2Ownership(node) == "screen-hud") return true;
+    for (Node *n = node; n; n = n->parent) if (n->type == "WorldAnchor")
+        return n->worldAnchor["qualified"].boolean() && !n->worldAnchor["culled"].boolean() && !n->worldAnchor["render_in_world"].boolean();
+    return false;
+}
 J m2DrawManifest(UI &ui) {
     std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
     J rows = J::array();
     for (size_t i = 0; i < items.size(); ++i) {
         Node *n = items[i].node;
         std::string texture = n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
-        bool primitive = items[i].caption || !texture.empty() || ((n->type == "Box" || n->type == "ColorBox") && !flag(n->xml.get("HideBox"))) ||
+        bool primitive = items[i].caption || !texture.empty() || ((n->type == "Box" || n->type == "ColorBox" || n->type == "BoxButton") && !flag(n->xml.get("HideBox"))) ||
                          n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter";
         if (!primitive) continue;
         J row = J::object(); row["ordinal"] = (int)i; row["context"] = n->instance;
         row["id"] = n->id; row["type"] = n->type; row["caption"] = items[i].caption;
-        row["ownership"] = m2Ownership(n); row["included"] = m2Ownership(n) == "screen-hud";
+        row["ownership"] = m2Ownership(n); row["included"] = m2DrawIncluded(n);
         const char *part = items[i].caption ? "caption" : "geometry";
         row["draw_status"] = row["included"].boolean() ? n->renderObservation["draw_status"][part] : J("EXCLUDED by ownership");
         row["draw_error"] = n->renderObservation["draw_error"][part];
         row["rect"] = n->rect.json(); row["physical_rect"] = numbers(n->rect.x*ui.scale, n->rect.y*ui.scale, n->rect.w*ui.scale, n->rect.h*ui.scale);
         row["clip"] = items[i].clip.json(); row["text"] = n->assigned ? J(n->text) : J();
+        const Rect &clip=items[i].clip;row["physical_clip"]=numbers(clip.x*ui.scale,clip.y*ui.scale,clip.w*ui.scale,clip.h*ui.scale);
+        row["effective_alpha"]=items[i].caption ? n->renderObservation["text_draw_alpha"].num() : items[i].opacity*n->color.a;
+        row["display_text"]=n->assigned ? J(n->run.visible) : J();
+        J drawn=items[i].caption ? n->renderObservation["text_draw_bounds"] : n->rect.json();
+        row["physical_draw_rect"]=J();
+        if(drawn.type!=J::Null) {
+            require(drawn.a.size()==4,"observed draw rectangle");
+            row["physical_draw_rect"]=numbers(drawn[0].num()*ui.scale,drawn[1].num()*ui.scale,drawn[2].num()*ui.scale,drawn[3].num()*ui.scale);
+        }
         row["xml_line"] = (int)n->xml.sourceLine; row["xml_offset"] = (double)n->xml.sourceOffset;
         row["percent"] = n->percentAssigned ? J(n->percent) : J();
         row["checked"] = n->checked; row["value"] = n->value;

@@ -1,0 +1,18 @@
+#pragma once
+#include "common.h"
+namespace c3 {
+J c6Cube(int x, int y);
+J c6Grid(const J &cube);
+J c6RoundCube(const J &cube);
+J c6WorldBasis(int width, int height, bool wrap);
+J c6WorldXY(const J &basis, const J &cube);
+J c6WorldCube(const J &basis, const J &xy);
+J c6Height(int x, int y, const J &raster, int mode, int stride, const J &sample, double scale);
+J c6WorldTuple(const J &basis, const J &cube, const J &terrain);
+J c6Anchor(const J &candidates, const J &viewport, const J &extents);
+J c6StrategicAnchor(const J &world, const J &projection);
+J c6Project(const J &world, const J &view, const J &projection, const J &viewport);
+J c6Unproject(const J &point, const J &view, const J &projection);
+J c6HoverPlane(const J &nearPoint, const J &farPoint, double scale);
+J c6Flow(const J &values);
+}

@@ -44,6 +44,7 @@ J svPick(const J &in) {
     require(found,"pick winner unavailable");
     if(wrap) { bestX%=w;if(bestX<0) bestX+=w; }
     bool accepted=bestX>=0 && bestX<w && bestY>=0 && bestY<h;
-    out["accepted"]=accepted;out["plot"]=accepted ? numbers(bestX,bestY) : J();return out;
+    out["accepted"]=accepted;out["plot"]=accepted ? numbers(bestX,bestY) : J();
+    out["raw_plot"]=numbers(bestX,bestY);return out;
 }
 }
