@@ -1,6 +1,9 @@
 // Preserve actual lookup inputs without changing the public Localization::String layout.
 #include <deque>
 #include <map>
+#include <iomanip>
+#include <locale>
+#include <sstream>
 struct Cl5Lookup { std::string key; bool resolved; Cl5Lookup(const char* k="",bool r=false):key(k),resolved(r) {} };
 static std::map<const Localization::String*,Cl5Lookup> cl5Lookups;
 static std::deque<std::pair<std::string,std::string> > cl5RenderedText;
@@ -21,6 +24,13 @@ static void cl5RememberText(const Localization::String* value,const char* text,c
         const Localization::ParameterArgument& arg=arguments[i];
         if(arg.m_type==Localization::ParameterArgument::ARGTYPE_INT) {
             char number[48]; sprintf(number,"%d",arg.m_value.i); json+="{\"type\":\"int\",\"value\":"+std::string(number)+"}";
+        } else if(arg.m_type==Localization::ParameterArgument::ARGTYPE_INT64) {
+            char number[48]; sprintf(number,"%I64d",arg.m_value.i64);
+            json+="{\"type\":\"int64\",\"encoding\":\"decimal\",\"value\":"+r1_quote(number)+"}";
+        } else if(arg.m_type==Localization::ParameterArgument::ARGTYPE_FLOAT || arg.m_type==Localization::ParameterArgument::ARGTYPE_DOUBLE) {
+            bool single=arg.m_type==Localization::ParameterArgument::ARGTYPE_FLOAT;
+            std::ostringstream number; number.imbue(std::locale::classic()); number << std::setprecision(single?9:17) << (single?arg.m_value.f:arg.m_value.d);
+            json+="{\"type\":"+r1_quote(single?"float":"double")+",\"value\":"+number.str()+"}";
         } else if(arg.m_type==Localization::ParameterArgument::ARGTYPE_STRING && arg.m_str) {
             size_t bytes=0; const char* base=arg.m_str->GetBaseString(bytes);
             std::map<const Localization::String*,Cl5Lookup>::const_iterator key=cl5Lookups.find(arg.m_str.get());

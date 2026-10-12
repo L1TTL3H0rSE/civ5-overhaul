@@ -3,6 +3,24 @@
 #include "r1_journal.h"
 #include "r1_localization_trace.h"
 #include "cl5_text_provenance.h"
+#include "core/civ5core64.h"
+#include <iomanip>
+#include <locale>
+#include <float.h>
+
+static std::vector<Localization::SingleFormString> localizationForms(const Localization::SharedString& base) {
+    size_t bytes; const char* text=base.GetString(bytes); std::vector<Localization::SingleFormString> forms;
+    const char* start=text; int braces=0;
+    for(const char* p=text;;++p) {
+        if(*p=='{') ++braces; else if(*p=='}') --braces;
+        if(!*p || (*p=='|' && !braces)) {
+            forms.push_back(Localization::SingleFormString(Localization::SharedString(start,p-start),bytes?1:size_t(-1)));
+            if(!*p) break;
+            start=p+1;
+        }
+    }
+    return forms;
+}
 
 static const char* lookupOrigin = "DLL caller buffer (borrowed)";
 struct LookupOrigin {
@@ -88,12 +106,37 @@ const char* Localization::String::GetBaseString(size_t& bytes) const {
 Localization::SingleFormString::SingleFormString(const SharedString& text, size_t plurality, Gender gender)
     : m_BaseString(text), m_Plurality(plurality), m_Gender(gender), m_Composed(false), m_Parsed(false) {}
 Localization::SingleFormString::~SingleFormString() {}
+const Localization::SharedString& Localization::SingleFormString::GetBaseString() const { return m_BaseString; }
 size_t Localization::SingleFormString::GetPlurality() const { return m_Plurality; }
 bool Localization::String::SetPlurality(size_t plurality) {
-    m_Forms.clear(); m_Forms.push_back(SingleFormString(m_BaseString, plurality));
+    if(m_Forms.empty()) m_Forms=localizationForms(m_BaseString);
+    for(size_t i=0;i<m_Forms.size();++i) m_Forms[i].m_Plurality=plurality;
     m_ComposedNullTerminated = SharedString();
     return true;
 }
+bool Localization::String::SetPlurality(const char* text,size_t length) {
+    if(!text || !length) return false;
+    if(m_Forms.empty()) m_Forms=localizationForms(m_BaseString);
+    std::string value(text,length); std::vector<size_t> values; size_t start=0;
+    for(;;) {
+        size_t end=value.find('|',start); std::string part=value.substr(start,end==std::string::npos?end:end-start);
+        if(part.empty() || part.find_first_not_of("0123456789")!=std::string::npos) return false;
+        values.push_back((size_t)strtoul(part.c_str(),NULL,10));
+        if(end==std::string::npos) break;
+        start=end+1;
+    }
+    if(values.size()!=1 && values.size()!=m_Forms.size()) return false;
+    for(size_t i=0;i<m_Forms.size();++i) m_Forms[i].m_Plurality=values[values.size()==1?0:i];
+    m_ComposedNullTerminated=SharedString(); return true;
+}
+size_t Localization::String::GetNumForms() const { return m_Forms.empty()?localizationForms(m_BaseString).size():m_Forms.size(); }
+bool Localization::String::HasForm(int form) const { return form>0 && (size_t)form<=GetNumForms(); }
+size_t Localization::String::GetFormByPlurality(int plurality,int offset) const {
+    if(offset<0) return 0;
+    for(size_t i=1;i<=GetNumForms();++i) if(GetPlurality(i)==(size_t)plurality && offset--==0) return i;
+    return 0;
+}
+bool Localization::String::HasFormByPlurality(int plurality,int offset) const { return GetFormByPlurality(plurality,offset)!=0; }
 
 __declspec(dllexport) bool Localization::Shutdown() {
     r1_call("Localization::Shutdown");
@@ -103,38 +146,73 @@ __declspec(dllexport) bool Localization::Shutdown() {
     return initialized;
 }
 bool Localization::String::SetGender(const char* text, size_t length) {
+    if(!text) return false;
+    if(m_Forms.empty()) m_Forms=localizationForms(m_BaseString);
+    std::string value(text,length); size_t start=0,form=1;
+    if(value.find('|')==std::string::npos) {
+        for(size_t i=1;i<=m_Forms.size();++i) if(!SetGender(i,text,length)) return false;
+        return true;
+    }
+    for(;;) {
+        size_t end=value.find('|',start); std::string part=value.substr(start,end==std::string::npos?end:end-start);
+        if(!SetGender(form++,part.c_str(),part.size())) return false;
+        if(end==std::string::npos) break;
+        start=end+1;
+    }
+    return form==m_Forms.size()+1;
+}
+bool Localization::String::SetGender(size_t form,const char* text,size_t length) {
+    if(m_Forms.empty()) m_Forms=localizationForms(m_BaseString);
+    if(!text || !form || form>m_Forms.size()) return false;
     std::string value(text, length);
     size_t colon = value.find(':');
     std::string gender = value.substr(0, colon);
     if (gender != "neuter" && gender != "masculine" && gender != "feminine")
         r1_unsupported("Localization::String::SetGender.gender", r1_quote(value.c_str()).c_str());
-    if (m_Forms.empty()) m_Forms.push_back(SingleFormString(m_BaseString, GetPlurality()));
-    m_Forms[0].m_Gender = gender == "masculine" ? GENDER_MASCULINE : gender == "feminine" ? GENDER_FEMININE : GENDER_NEUTER;
-    m_Forms[0].m_Traits.clear();
+    m_Forms[form-1].m_Gender = gender == "masculine" ? GENDER_MASCULINE : gender == "feminine" ? GENDER_FEMININE : GENDER_NEUTER;
+    m_Forms[form-1].m_Traits.clear();
     if (colon != std::string::npos) {
         std::string trait = value.substr(colon + 1);
         if (trait != "an" && trait != "the" && trait != "no_article")
             r1_unsupported("Localization::String::SetGender.trait", r1_quote(value.c_str()).c_str());
-        m_Forms[0].m_Traits.push_back(trait);
+        m_Forms[form-1].m_Traits.push_back(trait);
     }
     m_ComposedNullTerminated = SharedString();
     return true;
 }
 bool Localization::String::HasFormByGender(const char* text, size_t length, int offset) const {
+    return GetFormByGender(text,length,offset)!=0;
+}
+Localization::Gender Localization::String::GetGender(size_t form) const {
+    if(!form || form>GetNumForms()) r1_unsupported("Localization::String::GetGender.form");
+    return m_Forms.empty()?GENDER_NEUTER:(Gender)m_Forms[form-1].m_Gender;
+}
+size_t Localization::String::GetFormByGender(const char* text,size_t length,int offset) const {
+    if(!text || offset<0) return 0;
     std::string value(text, length);
-    if (offset || (value != "*:an" && value != "*:the" && value != "*:no_article"))
+    size_t colon=value.find(':'); std::string gender=value.substr(0,colon);
+    if(gender!="*" && gender!="neuter" && gender!="masculine" && gender!="feminine")
         r1_unsupported("Localization::String::HasFormByGender.profile", r1_quote(value.c_str()).c_str());
-    return !m_Forms.empty() && !m_Forms[0].m_Traits.empty() && m_Forms[0].m_Traits[0] == value.substr(2);
+    for(size_t i=1;i<=GetNumForms();++i) {
+        Gender actual=GetGender(i);
+        bool match=gender=="*" || actual==(gender=="masculine"?GENDER_MASCULINE:gender=="feminine"?GENDER_FEMININE:GENDER_NEUTER);
+        if(colon!=std::string::npos) match=match && !m_Forms.empty() && std::find(m_Forms[i-1].m_Traits.begin(),m_Forms[i-1].m_Traits.end(),value.substr(colon+1))!=m_Forms[i-1].m_Traits.end();
+        if(match && offset--==0) return i;
+    }
+    return 0;
 }
 size_t Localization::String::GetPlurality(size_t form) const {
-    if (form != 1) r1_unsupported("Localization::String::GetPlurality.form");
-    return m_Forms.empty() ? (IsEmpty() ? size_t(-1) : 1) : m_Forms[0].GetPlurality();
+    if(!form || form>GetNumForms()) r1_unsupported("Localization::String::GetPlurality.form");
+    return m_Forms.empty() ? (IsEmpty() ? size_t(-1) : 1) : m_Forms[form-1].GetPlurality();
 }
 Localization::ParameterArgument::ParameterArgument(const ParameterArgument& other)
     : m_str(other.m_str), m_type(other.m_type) { m_value = other.m_value; }
 Localization::ParameterArgument::ParameterArgument(const String& value)
     : m_str(new String(value)), m_type(ARGTYPE_STRING) { m_value.i64 = 0; }
 Localization::ParameterArgument::ParameterArgument(const int value) : m_type(ARGTYPE_INT) { m_value.i64 = value; }
+Localization::ParameterArgument::ParameterArgument(const __int64 value) : m_type(ARGTYPE_INT64) { m_value.i64=value; }
+Localization::ParameterArgument::ParameterArgument(const float value) : m_type(ARGTYPE_FLOAT) { m_value.f=value; }
+Localization::ParameterArgument::ParameterArgument(const double value) : m_type(ARGTYPE_DOUBLE) { m_value.d=value; }
 bool Localization::String::PushArgument(const char* text) {
     if (!text) r1_unsupported("Localization::String::PushArgument.null");
     return PushArgument(text, strlen(text));
@@ -151,6 +229,9 @@ bool Localization::String::PushArgument(int value) {
     char args[48]; sprintf(args, "[%d]", value); r1_call("Localization::String::PushArgument.int", args);
     return PushArgument(ParameterArgument(value));
 }
+bool Localization::String::PushArgument(__int64 value) { return PushArgument(ParameterArgument(value)); }
+bool Localization::String::PushArgument(float value) { return PushArgument(ParameterArgument(value)); }
+bool Localization::String::PushArgument(double value) { return PushArgument(ParameterArgument(value)); }
 bool Localization::String::PushArgument(const ParameterArgument& value) {
     m_arguments.push_back(value); m_ComposedNullTerminated = SharedString(); return true;
 }
@@ -158,39 +239,16 @@ static std::string trimText(const std::string& text) {
     size_t begin = text.find_first_not_of(" \t\r\n"), end = text.find_last_not_of(" \t\r\n");
     return begin == std::string::npos ? "" : text.substr(begin, end - begin + 1);
 }
+#include "cl7_localization.h"
 static std::string argumentText(const Localization::ParameterArgument& arg, const std::string& transform) {
-    bool upperArticle = transform == "gender *:an?An {1}; *:the?The {1}; *:no_article?{1}; other?A {1};";
-    if ((upperArticle || transform == "gender *:an?an {1}; *:the?the {1}; *:no_article?{1}; other?a {1};") &&
-        arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING) {
-        const char* article = arg.m_str->HasFormByGender("*:an", 4, 0) ? (upperArticle ? "An " : "an ") :
-            arg.m_str->HasFormByGender("*:the", 5, 0) ? (upperArticle ? "The " : "the ") :
-            arg.m_str->HasFormByGender("*:no_article", 12, 0) ? "" : (upperArticle ? "A " : "a ");
-        return std::string(article) + arg.m_str->toUTF8();
-    }
-    if (transform.compare(0, 7, "plural ") == 0) {
-        size_t plurality = arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING ? arg.m_str->GetPlurality() :
-            arg.m_type == Localization::ParameterArgument::ARGTYPE_INT ? (arg.m_value.i == 1 ? 1 : 2) : 0;
-        if (transform == "plural 1?has; 2?have;") return plurality == 1 ? "has" : plurality == 2 ? "have" : "";
-        if (transform == "plural 1?is; 2?are;") return plurality == 1 ? "is" : plurality == 2 ? "are" : "";
-        size_t split = transform.find("; other?"), last = transform.rfind(';');
-        if (transform.compare(0, 9, "plural 1?") || split == std::string::npos || last != transform.size() - 1)
-            r1_unsupported("Localization::String::toUTF8.plural", r1_quote(transform.c_str()).c_str());
-        return plurality == 1 ? transform.substr(9, split - 9) : transform.substr(split + 8, last - split - 8);
-    }
+    if(transform.compare(0,7,"plural ")==0 || transform.compare(0,7,"gender ")==0) return cl7Choice(arg,transform);
     if (arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform == "textkey")) return arg.m_str->toUTF8();
-    if (arg.m_type == Localization::ParameterArgument::ARGTYPE_INT && (transform.empty() || transform == "number" || transform == "number #")) {
-        char number[48]; sprintf(number, "%d", arg.m_value.i);
-        std::string value(number);
-        if (transform == "number") for (int i = (int)value.size() - 3; i > (value[0] == '-' ? 1 : 0); i -= 3) value.insert(i, ",");
-        return value;
-    }
+    if(arg.m_type!=Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform=="number" || transform.compare(0,7,"number ")==0))
+        return cl7Number(arg,transform.size()>6?trimText(transform.substr(7)):"",transform.empty());
     r1_unsupported("Localization::String::toUTF8.transform", r1_quote(transform.c_str()).c_str());
 }
 static std::string composeReferences(const char* text, unsigned depth, const std::vector<Localization::ParameterArgument>& arguments) {
     if (depth == 32) r1_unsupported("Localization::String::toUTF8.reference_depth");
-    const char* separator = strchr(text, '|');
-    std::string firstForm = separator ? std::string(text, separator) : text;
-    text = firstForm.c_str();
     std::string composed;
     for (const char* p = text; *p;) {
         if (*p == '}') r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
@@ -213,7 +271,9 @@ static std::string composeReferences(const char* text, unsigned depth, const std
             if (!index || index > arguments.size() || (*suffix && *suffix != '_' && *suffix != ':') ||
                 label.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos)
                 r1_unsupported("Localization::String::toUTF8.argument", r1_quote(key.c_str()).c_str());
-            composed += argumentText(arguments[index - 1], colon == std::string::npos ? "" : trimText(key.substr(colon + 1)));
+            std::string transform=colon==std::string::npos?"":trimText(key.substr(colon+1));
+            std::string value=argumentText(arguments[index-1],transform);
+            composed += transform.compare(0,7,"plural ")==0 || transform.compare(0,7,"gender ")==0 ? composeReferences(value.c_str(),depth+1,arguments):value;
             if (composed.size() > 1024 * 1024) r1_unsupported("Localization::String::toUTF8.reference_size");
             p = end + 1; continue;
         }
@@ -232,8 +292,9 @@ static std::string composeReferences(const char* text, unsigned depth, const std
             LookupOrigin origin("adapter composeReferences local name");
             Localization::String nested = Localization::Lookup(name.c_str());
             std::vector<Localization::ParameterArgument> forwarded(1, arguments[index - 1]);
-            size_t bytes;
-            composed += composeReferences(nested.GetBaseString(bytes), depth + 1, forwarded);
+            size_t bytes; const char* base=nested.GetBaseString(bytes);
+            std::vector<Localization::SingleFormString> forms=localizationForms(Localization::SharedString(base,bytes));
+            composed += composeReferences(forms[0].GetBaseString().GetString(bytes), depth + 1, forwarded);
             if (composed.size() > 1024 * 1024) r1_unsupported("Localization::String::toUTF8.reference_size");
             p = end + 1; continue;
         }
@@ -241,8 +302,8 @@ static std::string composeReferences(const char* text, unsigned depth, const std
             r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
         LookupOrigin origin("adapter composeReferences local key");
         Localization::String nested = Localization::Lookup(key.c_str());
-        size_t bytes;
-        composed += composeReferences(nested.GetBaseString(bytes), depth + 1, arguments);
+        size_t bytes; const char* base=nested.GetBaseString(bytes); std::vector<Localization::SingleFormString> forms=localizationForms(Localization::SharedString(base,bytes));
+        composed += composeReferences(forms[0].GetBaseString().GetString(bytes), depth + 1, arguments);
         if (composed.size() > 1024 * 1024) r1_unsupported("Localization::String::toUTF8.reference_size");
         p = end + 1;
     }
@@ -253,17 +314,19 @@ const char* Localization::String::toUTF8() { size_t bytes; return toUTF8(bytes);
 const char* Localization::String::toUTF8(size_t& bytes, int form) {
     r1_call("Localization::String::toUTF8");
     const char* text = m_BaseString.GetString(bytes);
-    // shortcut: measured form-1 references, textkey, text/int arguments, plural 1/other and measured article grammar only; extend on a measured core refusal.
-    if (form != 1)
+    if (!HasForm(form))
         r1_unsupported("Localization::String::toUTF8.composition", ("[" + r1_quote(text) + "]").c_str());
+    if(m_Forms.empty()) m_Forms=localizationForms(m_BaseString);
+    text=m_Forms[form-1].m_BaseString.GetString(bytes);
     const char* separator = strchr(text, '|');
     if (!separator && !strchr(text, '{') && !strchr(text, '}')) { cl5RememberText(this,text,m_arguments); return text; }
     const char* cached = m_ComposedNullTerminated.GetString(bytes);
-    if (bytes) { cl5RememberText(this,cached,m_arguments); return cached; }
+    if (form==1 && bytes) { cl5RememberText(this,cached,m_arguments); return cached; }
     std::string composed = composeReferences(text, 0, m_arguments);
-    m_ComposedNullTerminated = SharedString(composed.c_str(), composed.size());
+    SharedString& storage=form==1?m_ComposedNullTerminated:m_Forms[form-1].m_ComposedString;
+    storage = SharedString(composed.c_str(), composed.size());
     r1_call("Localization::String::toUTF8.composed", ("[" + r1_quote(text) + "," + r1_quote(composed.c_str()) + "]").c_str());
-    const char* result=m_ComposedNullTerminated.GetString(bytes); cl5RememberText(this,result,m_arguments); return result;
+    const char* result=storage.GetString(bytes); cl5RememberText(this,result,m_arguments); return result;
 }
 Localization::String::~String() { cl5Lookups.erase(this); r1_call("Localization::String::~String"); }
 Localization::String Localization::String::Empty;
@@ -294,10 +357,27 @@ Localization::String Localization::Lookup(const char* key) {
     cl5Lookups[&result]=Cl5Lookup(key,true);
     const char* plurality = row.GetText(1);
     if (plurality && *plurality) {
-        if (strcmp(plurality, "1|2") && strspn(plurality, "0123456789") != strlen(plurality)) r1_unsupported("Localization::Lookup.plurality", args.c_str());
-        result.SetPlurality((size_t)strtoul(plurality, NULL, 10));
+        if(!result.SetPlurality(plurality,strlen(plurality))) r1_unsupported("Localization::Lookup.plurality",args.c_str());
     }
     const char* gender = row.GetText(2);
     if (gender && *gender) result.SetGender(gender, strlen(gender));
     return result;
+}
+
+extern "C" __declspec(dllexport) const char* Civ5CL7Localize(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
+    static std::string result;
+    if(!key || count>32 || (count && !args) || form<1) return NULL;
+    Localization::String text=Localization::Lookup(key);
+    if(!text.HasForm(form)) return NULL;
+    for(uint32_t i=0;i<count;++i) {
+        const civ5core_text_argument& arg=args[i];
+        if(arg.type==0) { if(arg.integer<INT_MIN || arg.integer>INT_MAX) return NULL; text.PushArgument((int)arg.integer); }
+        else if(arg.type==1) text.PushArgument((__int64)arg.integer);
+        else if(arg.type==2 || arg.type==3) {
+            if(!_finite(arg.decimal) || (arg.type==2 && !_finite((float)arg.decimal))) return NULL;
+            if(arg.type==2) text.PushArgument((float)arg.decimal); else text.PushArgument(arg.decimal);
+        } else if(arg.type==4) { if(!arg.text) return NULL; text.PushArgument(arg.text); }
+        else return NULL;
+    }
+    size_t bytes; const char* value=text.toUTF8(bytes,form); result.assign(value,bytes); return result.c_str();
 }

@@ -178,6 +178,19 @@ CIV5CORE_API const char* civ5core_hud_ui(civ5core_handle handle);
  * Readback includes citizens/purchases, unit religion, own routes and spies.
  */
 CIV5CORE_API const char* civ5core_player_state(civ5core_handle handle);
+/* CL7 loaded en_US formatter. Types: 0 int32, 1 int64, 2 float, 3 double,
+ * 4 UTF-8 text/text key. At most 32 arguments; form is a 1-based string form.
+ * Returns borrowed UTF-8 (not JSON), NULL plus last_error for invalid arguments.
+ * Unsupported grammar retains the native explicit exit-78 policy.
+ */
+typedef struct civ5core_text_argument {
+    uint32_t type;
+    int64_t integer;
+    double decimal;
+    const char* text;
+} civ5core_text_argument;
+CIV5CORE_API const char* civ5core_localize(civ5core_handle handle,const char* key,
+    const civ5core_text_argument* arguments,uint32_t count,int form);
 #ifdef __cplusplus
 }
 #endif
