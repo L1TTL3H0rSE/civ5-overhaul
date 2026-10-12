@@ -816,6 +816,37 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 #endif
 
 struct Engine : EngineStubs {
+    bool unavailableBullyStat(const char* operation, ESteamStat stat, int32 value) const {
+        FILE* log=fopen((std::string(g.arg("out"))+"\\steam_stat_unavailable.jsonl").c_str(),"a");
+        if(!log) { fail("cannot journal unavailable Steam statistic"); return false; }
+        std::ostringstream requested; if(strcmp(operation,"set")==0) requested<<value; else requested<<"null";
+        int wrote=fprintf(log,"{\"operation\":\"%s\",\"stat\":%d,\"requested_value\":%s,\"available\":false,\"returned\":false,\"persisted\":false}\n",operation,(int)stat,requested.str().c_str());
+        if(fclose(log) || wrote<0) fail("unavailable Steam statistic journal write failed");
+        return false;
+    }
+    bool GetSteamStat(ESteamStat stat, int32* value) const override {
+        R1_ICV("engine.GetSteamStat")
+        if(stat!=ESTEAMSTAT_BULLIEDGOLD || !value) { engineUnsupported("engine.GetSteamStat.arguments"); return false; }
+        // No external provider exists: failure leaves the caller's value untouched.
+        return unavailableBullyStat("get",stat,0);
+    }
+    bool SetSteamStat(ESteamStat stat, int32 value) override {
+        R1_ICV("engine.SetSteamStat")
+        if(stat!=ESTEAMSTAT_BULLIEDGOLD) { engineUnsupported("engine.SetSteamStat.arguments"); return false; }
+        return unavailableBullyStat("set",stat,value);
+    }
+    void GameplayUnitResetAnimationState(ICvUnit1* unit) override {
+        R1_ICV("engine.GameplayUnitResetAnimationState")
+        if(!unit) { fail("animation-reset callback omitted the unit"); return; }
+        cl3events::Event cl3_event("engine", "engine.GameplayUnitResetAnimationState");
+        cl3_event.arg("pThisUnit", "ICvUnit1*", cl3events::unit(unit)); cl3_event.emit();
+        // This publishes a renderer request; gameplay has already consumed the spread.
+        FILE* log=fopen((std::string(g.arg("out"))+"\\animation_resets.jsonl").c_str(),"a");
+        if(!log) { fail("cannot journal animation-reset request"); return; }
+        int wrote=fprintf(log,"{\"turn\":%d,\"player\":%d,\"unit\":%d,\"status\":\"pending_renderer\"}\n",
+            CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetGameTurn(),unit->GetOwner(),unit->GetID());
+        if(fclose(log) || wrote<0) fail("animation-reset request journal write failed");
+    }
     void GameplayUnitMissionEnd(ICvUnit1* unit) override {
         if (cl3events::active()) {
             cl3events::Event cl3_event("engine", "engine.GameplayUnitMissionEnd");

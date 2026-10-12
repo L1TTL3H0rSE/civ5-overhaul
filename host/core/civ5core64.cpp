@@ -547,6 +547,11 @@ extern "C" const char* civ5core_ui_state(civ5core_handle id) {
     try { checkLoaded(id,true); CoreOperation operation; coreJson=cl5UiState(core->engine); return coreJson.c_str(); }
     catch(const std::exception& error) { coreError=error.what(); return NULL; }
 }
+extern "C" const char* civ5core_player_state(civ5core_handle id) {
+    coreError.clear();
+    try { checkLoaded(id,true); CoreOperation operation; coreJson=cl7PlayerState(core->engine); return coreJson.c_str(); }
+    catch(const std::exception& error) { coreError=error.what(); return NULL; }
+}
 extern "C" const char* civ5core_turn_timer(civ5core_handle id) {
     coreError.clear();
     try { checkLoaded(id,true); CoreOperation operation; coreJson=cl5Timer(); return coreJson.c_str(); }

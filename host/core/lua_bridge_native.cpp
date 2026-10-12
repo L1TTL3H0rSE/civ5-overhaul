@@ -6,6 +6,9 @@
 #include "../cl5_native.cpp"
 #include "../cl5_lab.cpp"
 #include "../cl5_readback.cpp"
+#include "../cl7_native.cpp"
+#include "../cl7_readback.cpp"
+#include "../cl7_probe/lab.cpp"
 #include "../cl6_probe/selection_lab.cpp"
 
 extern "C" __declspec(dllexport) void Civ5CL4UpdateNotifications(int player) {

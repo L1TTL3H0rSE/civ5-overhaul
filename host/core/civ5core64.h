@@ -173,6 +173,11 @@ CIV5CORE_API const char* civ5core_mod_registry(civ5core_handle handle);
 CIV5CORE_API int civ5core_lua_install_hud_ui(civ5core_handle handle, lua_State* root);
 CIV5CORE_API int civ5core_ui_set_city_screen(civ5core_handle handle, int up);
 CIV5CORE_API const char* civ5core_hud_ui(civ5core_handle handle);
+/* CL7 owned player action state. Borrowed JSON; owner thread, healthy loaded
+ * core, including a returned pending decision. Does not consume command IDs.
+ * Readback includes citizens/purchases, unit religion, own routes and spies.
+ */
+CIV5CORE_API const char* civ5core_player_state(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

@@ -4,6 +4,7 @@ struct Action {
     std::string phase, type, checkpoint;
 };
 #include "cl5_commands.h"
+#include "cl7_commands.h"
 #include "player_move.h"
 #include "city_attack.h"
 
@@ -39,11 +40,11 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "continue_mission" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
-         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal" && !unitOrderAction(a.type) && !playerMoveAction(a.type) && !cityAttackAction(a.type) && !cl5Action(a.type))) {
+         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal" && !unitOrderAction(a.type) && !playerMoveAction(a.type) && !cityAttackAction(a.type) && !cl5Action(a.type) && !cl7Action(a.type))) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
-    if(cl5Action(a.type)) parameters=a.checkpoint.size()<=(a.type=="religion_found"?320:96) && a.checkpoint.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_:@-")==std::string::npos;
+    if(cl5Action(a.type) || cl7Action(a.type)) parameters=a.checkpoint.size()<=(a.type=="religion_found"?320:96) && a.checkpoint.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_:@-")==std::string::npos;
     else if(playerMoveAction(a.type)) parameters=a.unit>=0 && a.x>=0 && a.y>=0 && a.checkpoint=="-";
     else if (a.type == "league_enact" || a.type == "league_repeal") parameters = a.unit == -1 && a.x >= 0 && (a.type == "league_enact" ? a.y >= -1 : a.y == -1) && a.checkpoint == "-";
     else if (a.type == "event_choice") parameters = a.unit == -1 && a.x >= 0 && a.y >= 0 && a.checkpoint == "-";
@@ -169,6 +170,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
     }
     if(a.type=="group_move_to" && !checkPlayerMove(ctx,engine,a,err,paths)) return false;
     if(cl5Action(a.type)) return cl5Command(a,false,err);
+    if(cl7Action(a.type)) return cl7Command(a,false,err);
     std::string lp = "Players[" + num(a.player) + "]";
     if(playerMoveAction(a.type) && !checkPlayerMove(ctx,engine,a,err,paths)) return false;
     if(a.type=="move" && paths && !checkPlayerMove(ctx,engine,a,err,paths)) return false;
@@ -329,10 +331,19 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
 static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& err) {
     ICvGame1* game = ctx->GetGame();
     ICvPlayer1* pl = game->GetPlayer((PlayerTypes)a.player);
-    if (cl5Action(a.type)) {
+    if (cl5Action(a.type) || cl7Action(a.type)) {
+        bool trackedUnit=false;
+        if(cl7Action(a.type) && g.movedUnit==a.unit) {
+            CvInterfacePtr<ICvUnit1> unit(pl->GetUnit(a.unit));
+            trackedUnit=unit && !unit->IsDelayedDeathExported();
+        }
         if(!journal(ctx,a.phase.c_str(),a.player,a.unit,a.type.c_str(),"{\"x\":"+num(a.x)+",\"y\":"+num(a.y)+",\"symbol\":"+jstr(a.checkpoint)+"}")) return false;
-        if(!cl5Command(a,true,err)) return false;
+        if(!(cl7Action(a.type)?cl7Command(a,true,err):cl5Command(a,true,err))) return false;
         engine.update(game);
+        if(trackedUnit) {
+            CvInterfacePtr<ICvUnit1> unit(pl->GetUnit(a.unit));
+            if(!unit || unit->IsDelayedDeathExported()) { g.movedUnit=-1; g.movesAfterCommand=-1; }
+        }
     } else if (a.type == "checkpoint") {
         if (!journal(ctx, a.phase.c_str(), a.player, -1, "checkpoint", "{\"name\":" + jstr(a.checkpoint) + "}")) return false;
         if (!snapshot(ctx, a.checkpoint.c_str())) { err = "checkpoint write failed"; return false; }
