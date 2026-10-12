@@ -2,10 +2,17 @@
 #include "c6_world.h"
 #include "sv.h"
 namespace c3 {
+J c4mAnchorVector(Vfs &,const J &,bool);
 static J rawC6(const J &values) { J a=J::array();for(size_t i=0;i<values.a.size();++i) a.add(values[i]["value"]);return a; }
 J c6hVector(Vfs &v,const std::string &family,const J &in) {
     J out=J::object();
     if(family=="C6-WORLD") {
+        if(in["source"].str()=="installed EuroGiant") {
+            const J &source=in["map_source"];Bytes data=v.read(source["path"].str());
+            require(data.size()==source["bytes"].num() && hash(data)==source["sha256"].str(),"C6h owner map DATA identity");
+            J header=decodeMapHeader(data);out["wrap_x"]=((int)header["flags"].num()&1)!=0;
+            out["plots"]=header["width"].num()*header["height"].num();out["data_sha256"]=hash(data);return out;
+        }
         if(in.has("source") || in.has("source_piece") || in.has("coast_style") || in.has("consumer"))
             throw std::runtime_error("NOT RUN: C6h source/DATA behavior requires the source-owned loader/consumer stimulus");
         if(in.has("operation") || in["operation"].str()=="grid_hex_round_trip") {
@@ -31,17 +38,7 @@ J c6hVector(Vfs &v,const std::string &family,const J &in) {
     }
     if(family=="C6-CAMERA3D") {
         if(in.has("setting")) throw std::runtime_error("NOT RUN: C6h owner configuration DATA is not a loaded camera observation");
-        if(in.has("phase")) {
-            std::string phase=in["phase"].str();
-            if(phase=="controller reset") return parseJson("{\"step\":2,\"base_height\":50,\"min\":11,\"max\":20.5,\"reset_u\":7,\"loaded_camera\":false}");
-            J view=J::array();for(int y=0;y<4;++y) { J row=J::array();for(int x=0;x<4;++x) row.add(x==y ? 1 : 0);view.add(row); }
-            out["view"]=view;out["near"]=1;out["far"]=10000;
-            if(phase=="base main-camera constructor") { out["fov_y"]=45;out["aspect"]=(float)(4./3); }
-            if(phase=="startup before focus") {
-                float c=(float)cos(in["pitch"].num()),s=(float)sin(in["pitch"].num());out["view"][1][1]=c;out["view"][1][2]=-s;out["view"][2][1]=s;out["view"][2][2]=c;out["view"][3][2]=-in["backward_distance"].num();
-                out["near"]=50;out["focus"]=numbers(0,0,0);out["loaded_owner_camera"]=false;
-            }return out;
-        }
+        if(in.has("phase")) throw std::runtime_error("NOT RUN: native camera/controller construction phase has no connected client lifecycle; constants alone are not execution");
         if(in.has("supplied_diagonal_degrees")) { double d=in["supplied_diagonal_degrees"].num(),a=in["supplied_aspect"].num();require(d>0 && a>0,"C6 supplied FOV getter/aspect");out["fov_y"]=std::max(26.5,sqrt(d*d/(1+a*a)));out["owner_getter_observed"]=false;return out; }
         if(in.has("u")) {
             double u=std::max(in["min"].num(),std::min(in["max"].num(),in["u"].num()+in["step"].num()*in["delta"].num()));
@@ -58,7 +55,7 @@ J c6hVector(Vfs &v,const std::string &family,const J &in) {
             out=c6Anchor(in["projected_candidates"],in["viewport"],in["extents"]);out["position"]=out["screen_position"];out["caller_has_depth_test"]=false;
             if(in["render_in_world"].boolean()) { out["stored_world"]=in["old_stored_world"];if(!out["culled"].boolean()) { out["stored_world"]=J::array();for(int i=0;i<3;++i) out["stored_world"].add(in["world"][i].num()+in["copy_translation"][i].num()); } }return out;
         }
-        if(in.has("projection")) { out["screen_depth"]=c6Project(in["world"],in["view"],in["projection"],in["viewport"]);out["tolerance"]=.00001;return out; }
+        if(in.has("projection")) { J anchor=c4mAnchorVector(v,in,false);out["screen_depth"]=anchor["visited_screen_positions"][0];out["tolerance"]=.00001;return out; }
     }
     if(family=="C6-PICK3D") {
         if(in.has("unprojected_near")) return c6HoverPlane(in["unprojected_near"],in["unprojected_far"],in["sz"].num());

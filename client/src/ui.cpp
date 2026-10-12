@@ -600,7 +600,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
                                   "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
                                   "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter",
-                                  "FlipAnim", "RadioButton", "ReplayMap", "ColorBox", "BoxButton"};
+                                  "FlipAnim", "RadioButton", "ReplayMap", "ColorBox", "BoxButton", "WorldAnchor"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])

@@ -3503,6 +3503,310 @@
         "Two focused self-test cases cover fitting multiline text and second-line truncation. All 48 rich-text vectors and the unchanged M1/P2 frame pass.",
         "Standalone TextButton sizing and TopPanel numeric formatting remain separately unqualified; no generic autosize or number formatter was introduced."
       ]
+    },
+    {
+      "step": "c4m-anchors",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 10260480,
+        "sha256": "9d4b042142210ca0d9c4e967254dca8379b50a35de66575503a2c37666f4af2b"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 220440,
+        "sha256": "1921e0f813e2f8d0963cd7ce77ab19e0b22762b034bc32fa53c63abb82f966d5"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-anchors\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 392535992702,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-anchors\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 392553504520,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-anchors\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 392568576582,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 106,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-anchors\\c4m-observed.json",
+          "bytes": 1289502,
+          "sha256": "27133be4cfb840afb0416227f7b1c886a27143d747742abe8f0754ca77923eb3"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-anchors-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-anchors-m3\\m3-ui-run.json",
+          "bytes": 3887579,
+          "sha256": "4f6516fa26777bb1695450984bfe758629215b668b09341effd74d4cdd0c2c79"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 39469.103847,
+          "sha256": "6ea3f4515c6e7b1f196b0675be65b25b1aceb9f6a101de1f8fca1e09691aa640"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 39513.5779218,
+          "sha256": "cad3916d09bba9c0b3d00d35d15613fac7b1486cb87c98b48828d43ad9127171"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 39557.5133307,
+          "sha256": "6ea3f4515c6e7b1f196b0675be65b25b1aceb9f6a101de1f8fca1e09691aa640"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 13.855734586715698,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-anchors-build.log",
+            "bytes": 571,
+            "sha256": "55395097a0352593cbedd37657e5cf8d496b273d58d02eb9907aebbca72ac6e0"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-anchors",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 519.2512471675873,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-anchors-m2.log",
+            "bytes": 875,
+            "sha256": "3fe97b099d5e32f1eb387daecdf107b82d31f9b778124701f7238c72c014e390"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.8724584579467773,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-anchors-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-anchors-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-anchors",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 402.1666476726532,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-anchors-m3.log",
+            "bytes": 843,
+            "sha256": "c09f68c7a2af41ce1ff978a0699805fce03346c2e8b98af29380a1a153e27dc9"
+          }
+        }
+      ],
+      "storage_bytes_before": 35470614129,
+      "cause_group": "Connect supplied 3D/strategic projection to real WorldAnchor setter, layout and draw ownership",
+      "limits": [
+        "Loaded composed ground Z and owner camera/artwork calibration still absent; no loaded banner/flag success claimed.",
+        "Actual owner EuroGiant DATA header verified with own loader: 19588 plots, no X wrap.",
+        "Qualification correction: four camera constructor/reset/startup vectors no longer claim constant-only PASS; connected lifecycle remains NOT RUN."
+      ],
+      "behavior": {
+        "c4l": {
+          "PASS": 193,
+          "FAIL": 0,
+          "NOT RUN": 29,
+          "total": 222,
+          "path": "client\\out\\m2-c4m-anchors\\c4l-vectors.json",
+          "sha256": "a54925c194310c17ea8f0c76e12b41e5211d3a784bd57909c2c60f67c02988fb"
+        },
+        "c6h": {
+          "PASS": 126,
+          "FAIL": 0,
+          "NOT RUN": 15,
+          "total": 141,
+          "path": "client\\out\\m2-c4m-anchors\\c6h-vectors.json",
+          "sha256": "61f70645a868c86ed4594af6b5ed4fafa600f3e32f7c4f2b3fd6126f6e68ca48",
+          "source_data_checks": 13
+        }
+      }
     }
   ],
   "c6h_data_readback": {

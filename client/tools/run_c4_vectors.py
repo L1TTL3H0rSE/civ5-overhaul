@@ -27,6 +27,9 @@ def stimulus(document):
 
 
 def prepare(value, out, serial):
+    if value.get('source') == 'installed EuroGiant':
+        basis = json.loads((REPO / 'client/spec/c6h-world-basis.json').read_text(encoding='utf-8'))
+        value['map_source'] = next(row for row in basis['files'] if row['path'] == "mods/Gedemon's YnAEMP v25/EuroGiant.Civ5Map")
     if 'available_art' in value:
         with closing(sqlite3.connect(':memory:')) as db:
             db.execute('CREATE TABLE ArtDefine_UnitInfos(Type TEXT, PortraitIndex INTEGER, IconAtlas TEXT, UnitFlagIconOffset INTEGER, UnitFlagAtlas TEXT)')
