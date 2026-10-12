@@ -1,0 +1,904 @@
+{
+  "schema": 1,
+  "family": "C5-MODE",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C5-MODE.mode-change",
+      "rules": [
+        "C5-MODE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Transition"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old": "SELECTION",
+          "requested": "MOVE_TO",
+          "mode_value": 4
+        }
+      },
+      "expected": {
+        "mode": "MOVE_TO",
+        "mode_value": -1,
+        "event": [
+          "SELECTION",
+          "MOVE_TO"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.mode-toggle",
+      "rules": [
+        "C5-MODE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Transition"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old": "MOVE_TO",
+          "requested": "MOVE_TO",
+          "mode_value": 4
+        }
+      },
+      "expected": {
+        "mode": "SELECTION",
+        "mode_value": -1,
+        "event": [
+          "MOVE_TO",
+          "SELECTION"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.selection-no-op",
+      "rules": [
+        "C5-MODE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Transition"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old": "SELECTION",
+          "requested": "SELECTION",
+          "mode_value": 4
+        }
+      },
+      "expected": {
+        "mode": "SELECTION",
+        "mode_value": 4,
+        "event": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.no-mode",
+      "rules": [
+        "C5-MODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/CanDoMode"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode": -1
+        }
+      },
+      "expected": {
+        "allowed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.nonmission-mode",
+      "rules": [
+        "C5-MODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/CanDoMode"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode_info_valid": true,
+          "mission": -1
+        }
+      },
+      "expected": {
+        "native_mission_gate": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.mission-denied",
+      "rules": [
+        "C5-MODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/CanDoMode"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode_info_valid": true,
+          "mission": 0,
+          "head_selected_unit": true,
+          "unit_can_do": false
+        }
+      },
+      "expected": {
+        "allowed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.mission-allowed",
+      "rules": [
+        "C5-MODE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/CanDoMode"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "mode_info_valid": true,
+          "mission": 0,
+          "head_selected_unit": true,
+          "unit_can_do": true
+        }
+      },
+      "expected": {
+        "allowed": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.control-before-city",
+      "rules": [
+        "C5-MODE-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3178-3252"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_valid": true,
+          "control_can_do": true,
+          "city_selection": true
+        }
+      },
+      "expected": {
+        "allowed": true,
+        "unit_gate_reached": false
+      }
+    },
+    {
+      "id": "C5-MODE.unit-city-guard",
+      "rules": [
+        "C5-MODE-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3178-3252"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_valid": true,
+          "control_can_do": false,
+          "city_selection": true
+        }
+      },
+      "expected": {
+        "allowed": false
+      }
+    },
+    {
+      "id": "C5-MODE.shift-target",
+      "rules": [
+        "C5-MODE-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3178-3252"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_valid": true,
+          "unit_gate": true,
+          "explicit_plot": null,
+          "shift": true,
+          "last_mission_plot": "P",
+          "last_mission_plot_visible": true,
+          "current_plot": "Q"
+        }
+      },
+      "expected": {
+        "predicate_plot": "P"
+      }
+    },
+    {
+      "id": "C5-MODE.invisible-target",
+      "rules": [
+        "C5-MODE-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3178-3252"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "action_valid": true,
+          "unit_gate": true,
+          "explicit_plot": "P",
+          "explicit_plot_visible": false,
+          "current_plot": "Q"
+        }
+      },
+      "expected": {
+        "predicate_plot": "Q"
+      }
+    },
+    {
+      "id": "C5-MODE.denied-button",
+      "rules": [
+        "C5-MODE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3257-3440"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "can_handle": false,
+          "action": "FORTIFY"
+        }
+      },
+      "expected": {
+        "send": false
+      }
+    },
+    {
+      "id": "C5-MODE.button-mission",
+      "rules": [
+        "C5-MODE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3257-3440"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "can_handle": true,
+          "action": "SLEEP",
+          "native_alt": true,
+          "shift_down": true,
+          "confirmation_required": false
+        }
+      },
+      "expected": {
+        "mission_alt": false,
+        "mission_shift": false,
+        "then_mode": "SELECTION"
+      }
+    },
+    {
+      "id": "C5-MODE.build-confirmation",
+      "rules": [
+        "C5-MODE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3257-3440"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "can_handle": true,
+          "action_id": 32,
+          "build_id": 8,
+          "native_alt": true,
+          "confirmation_required": true
+        }
+      },
+      "expected": {
+        "popup_payload": {
+          "Data1": 32,
+          "Data2": 8,
+          "Option1": true
+        },
+        "original_mutation_sent": false
+      }
+    },
+    {
+      "id": "C5-MODE.fortify-resolved",
+      "rules": [
+        "C5-MODE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:3257-3440"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "can_handle": true,
+          "action": "FORTIFY",
+          "confirmation_required": false
+        }
+      },
+      "expected": {
+        "mission_from": "resolved GameInfo action",
+        "then_mode": "SELECTION"
+      }
+    },
+    {
+      "id": "C5-MODE.move-click",
+      "rules": [
+        "C5-MODE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.World:364-382; VP.World:459-471"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "plot_valid": true,
+          "can_do_mode": true,
+          "mode_mission": "MOVE_TO",
+          "manager_shift": true
+        }
+      },
+      "expected": {
+        "send": {
+          "mission": "MOVE_TO",
+          "shift": true
+        },
+        "then_mode": "SELECTION",
+        "consumed": true
+      }
+    },
+    {
+      "id": "C5-MODE.invalid-target",
+      "rules": [
+        "C5-MODE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.World:364-382; VP.World:459-471"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "plot_valid": false,
+          "manager_shift": false
+        }
+      },
+      "expected": {
+        "send": false,
+        "then_mode": "SELECTION",
+        "consumed": true
+      }
+    },
+    {
+      "id": "C5-MODE.mode-gate-fails",
+      "rules": [
+        "C5-MODE-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.World:364-382; VP.World:459-471"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WorldView.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "plot_valid": true,
+          "can_do_mode": false
+        }
+      },
+      "expected": {
+        "send": false,
+        "then_mode": "SELECTION",
+        "consumed": true
+      }
+    },
+    {
+      "id": "C5-MODE.manager-control",
+      "rules": [
+        "C5-MODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Modifiers"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "provider": "UIManager",
+          "mask": 1
+        }
+      },
+      "expected": {
+        "control": true,
+        "alt": false,
+        "shift": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.manager-alt-shift",
+      "rules": [
+        "C5-MODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Modifiers"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "provider": "UIManager",
+          "mask": 6
+        }
+      },
+      "expected": {
+        "control": false,
+        "alt": true,
+        "shift": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.manager-clear",
+      "rules": [
+        "C5-MODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Modifiers"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "provider": "UIManager",
+          "mask": 0
+        }
+      },
+      "expected": {
+        "control": false,
+        "alt": false,
+        "shift": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.native-provider",
+      "rules": [
+        "C5-MODE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-MODE/Modifiers"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.AltKeyDown"
+        }
+      },
+      "expected": {
+        "provider": "engine input interface",
+        "substitute_manager_mask": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-MODE.research-close",
+      "rules": [
+        "C5-MODE-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:202-219"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "tech": 7,
+          "free_count": 0,
+          "shift": false,
+          "auto_close": true,
+          "popup_type": "CHOOSETECH"
+        }
+      },
+      "expected": {
+        "send_args": [
+          7,
+          0,
+          -1,
+          false
+        ],
+        "close": true
+      }
+    },
+    {
+      "id": "C5-MODE.research-queue",
+      "rules": [
+        "C5-MODE-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:202-219"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "tech": 7,
+          "free_count": 0,
+          "shift": true,
+          "auto_close": true,
+          "popup_type": "CHOOSETECH"
+        }
+      },
+      "expected": {
+        "send_args": [
+          7,
+          0,
+          -1,
+          true
+        ],
+        "close": false
+      }
+    },
+    {
+      "id": "C5-MODE.research-free",
+      "rules": [
+        "C5-MODE-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:202-219"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "tech": 8,
+          "free_count": 1,
+          "shift": false,
+          "auto_close": false,
+          "popup_type": "CHOOSETECH"
+        }
+      },
+      "expected": {
+        "send_args": [
+          8,
+          1,
+          -1,
+          false
+        ],
+        "close": false
+      }
+    },
+    {
+      "id": "C5-MODE.production-default",
+      "rules": [
+        "C5-MODE-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City:1088-1094,1111-1132"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "city": 3,
+          "order": "TRAIN",
+          "item": 4,
+          "alt": false,
+          "shift": false,
+          "control": false
+        }
+      },
+      "expected": {
+        "tail_flags": [
+          false,
+          false,
+          true
+        ],
+        "after_send": [
+          "city banner dirty",
+          "production UI dirty"
+        ],
+        "modifier_provider": "UI native key queries"
+      }
+    },
+    {
+      "id": "C5-MODE.production-queue",
+      "rules": [
+        "C5-MODE-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City:1088-1094,1111-1132"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "city": 3,
+          "order": "CONSTRUCT",
+          "item": 9,
+          "alt": false,
+          "shift": true,
+          "control": false,
+          "branch": "ordinary"
+        }
+      },
+      "expected": {
+        "tail_flags": [
+          false,
+          true,
+          true
+        ],
+        "modifier_provider": "UI native key queries"
+      }
+    },
+    {
+      "id": "C5-MODE.production-control",
+      "rules": [
+        "C5-MODE-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.City:1088-1094,1111-1132"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "city": 3,
+          "order": "CONSTRUCT",
+          "item": 9,
+          "alt": false,
+          "shift": false,
+          "control": true
+        }
+      },
+      "expected": {
+        "tail_flags": [
+          false,
+          false,
+          false
+        ],
+        "modifier_provider": "UI native key queries"
+      }
+    }
+  ]
+}

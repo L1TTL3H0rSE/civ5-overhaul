@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "family": "C7-TURNCLOCK",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C7-TURNCLOCK.popup-inc",
+      "rules": [
+        "C7-TURNCLOCK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-TIMER/SemaphoreBridge; C7-TIMER-01/02"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "inc",
+          "ui_count": 2,
+          "game_count": 2
+        }
+      },
+      "expected": {
+        "ui_count": 3,
+        "game_count": 3,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TURNCLOCK.popup-dec-floor",
+      "rules": [
+        "C7-TURNCLOCK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-TIMER/SemaphoreBridge; C7-TIMER-01/02"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "dec",
+          "ui_count": 0,
+          "game_count": 0
+        }
+      },
+      "expected": {
+        "ui_count": 0,
+        "game_count": 0,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TURNCLOCK.interrupt-distinct",
+      "rules": [
+        "C7-TURNCLOCK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-TIMER/SemaphoreBridge; C7-TIMER-01/02"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "interrupt",
+          "ui_count": 0,
+          "game_count": 1
+        }
+      },
+      "expected": {
+        "ui_count": 0,
+        "game_count": 2,
+        "lua_results": 0,
+        "end_turn": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-TURNCLOCK.native-dec-positive",
+      "rules": [
+        "C7-TURNCLOCK-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:11769-11789,2329-2365"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "decrement",
+          "count": 2
+        }
+      },
+      "expected": {
+        "count": 1,
+        "restart_endturn_tick": false
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.native-dec-zero",
+      "rules": [
+        "C7-TURNCLOCK-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:11769-11789,2329-2365"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "decrement",
+          "count": 1
+        }
+      },
+      "expected": {
+        "count": 0,
+        "restart_endturn_tick": true
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.native-reset",
+      "rules": [
+        "C7-TURNCLOCK-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:11769-11789,2329-2365"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "operation": "reset",
+          "count": 3
+        }
+      },
+      "expected": {
+        "count": 0,
+        "restart_endturn_tick": true
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.popup-clock-distinction",
+      "rules": [
+        "C7-TURNCLOCK-02"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:11769-11789,2329-2365"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "popup_semaphore": 1,
+          "question": "countdown frozen by this fact alone?"
+        }
+      },
+      "expected": {
+        "established": false
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.disabled",
+      "rules": [
+        "C7-TURNCLOCK-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2056-2075,2149-2174"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "enabled": false,
+          "paused": false,
+          "game_on": true
+        }
+      },
+      "expected": {
+        "expired": false,
+        "progress_update": false
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.paused",
+      "rules": [
+        "C7-TURNCLOCK-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2056-2075,2149-2174"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "enabled": true,
+          "paused": true,
+          "game_on": true
+        }
+      },
+      "expected": {
+        "expired": false,
+        "progress_update": false
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.first-turn",
+      "rules": [
+        "C7-TURNCLOCK-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2056-2075,2149-2174"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "enabled": true,
+          "paused": false,
+          "game_on": true,
+          "local": true,
+          "elapsed_game_turns": 0
+        }
+      },
+      "expected": {
+        "expired": false,
+        "length": 0,
+        "fraction": 0
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.ai-hold",
+      "rules": [
+        "C7-TURNCLOCK-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2056-2075,2149-2174"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "enabled": true,
+          "paused": false,
+          "game_on": true,
+          "local": true,
+          "elapsed_game_turns": 1,
+          "all_ai_processed": false
+        }
+      },
+      "expected": {
+        "expired": false,
+        "reset_clocks": true,
+        "length": 0,
+        "fraction": 0
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.equal-not-expired",
+      "rules": [
+        "C7-TURNCLOCK-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2084-2107,2142-2145"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "elapsed": 60,
+          "maximum": 60,
+          "move_slice": 0
+        }
+      },
+      "expected": {
+        "expired": false,
+        "fraction": 1
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.over-no-movement",
+      "rules": [
+        "C7-TURNCLOCK-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2084-2107,2142-2145"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "elapsed": 61,
+          "maximum": 60,
+          "move_slice": 0
+        }
+      },
+      "expected": {
+        "expired": true,
+        "fraction": 1.0166666507720947
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.slice-equal-boundary",
+      "rules": [
+        "C7-TURNCLOCK-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2084-2107,2142-2145"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "elapsed": 61,
+          "maximum": 60,
+          "move_slice": 100,
+          "current_slice": 110
+        }
+      },
+      "expected": {
+        "expired": false
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.slice-after-boundary",
+      "rules": [
+        "C7-TURNCLOCK-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2084-2107,2142-2145"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "active": true,
+          "elapsed": 61,
+          "maximum": 60,
+          "move_slice": 100,
+          "current_slice": 111
+        }
+      },
+      "expected": {
+        "expired": true
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.sequential-clock",
+      "rules": [
+        "C7-TURNCLOCK-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:2084-2107,2142-2145"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "simultaneous": false,
+          "current_turn_clock": 20,
+          "game_turn_clock": 90,
+          "pause_delta": -5,
+          "maximum": 60
+        }
+      },
+      "expected": {
+        "elapsed": 15,
+        "fraction": 0.25
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.manual-seconds",
+      "rules": [
+        "C7-TURNCLOCK-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:5021-5063"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "manual_time": 90,
+          "pitboss": false
+        }
+      },
+      "expected": {
+        "maximum_seconds": 90
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.manual-hours",
+      "rules": [
+        "C7-TURNCLOCK-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:5021-5063"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "manual_time": 2,
+          "pitboss": true
+        }
+      },
+      "expected": {
+        "maximum_seconds": 7200
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.independent-maxima",
+      "rules": [
+        "C7-TURNCLOCK-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:5021-5063"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "manual_time": 0,
+          "base": 30,
+          "city_coefficient": 2,
+          "unit_coefficient": 1,
+          "living_players": [
+            {
+              "cities": 5,
+              "units": 3
+            },
+            {
+              "cities": 2,
+              "units": 9
+            }
+          ]
+        }
+      },
+      "expected": {
+        "maximum_seconds": 49
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.no-living-resources",
+      "rules": [
+        "C7-TURNCLOCK-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:5021-5063"
+      ],
+      "assets": [
+        "vp/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "manual_time": 0,
+          "base": 30,
+          "city_coefficient": 2,
+          "unit_coefficient": 1,
+          "living_players": []
+        }
+      },
+      "expected": {
+        "maximum_seconds": 30
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.round-up",
+      "rules": [
+        "C7-TURNCLOCK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,271-310,361-395; C7-TIMER-04/05"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 60,
+          "fraction": 0.001,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "seconds_left": 60,
+        "units": {
+          "minutes": 1,
+          "seconds": 0
+        },
+        "meter": "active",
+        "meter_fraction": 0.001
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.over-limit",
+      "rules": [
+        "C7-TURNCLOCK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,271-310,361-395; C7-TIMER-04/05"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 60,
+          "fraction": 1.25,
+          "turn_ended": true
+        }
+      },
+      "expected": {
+        "seconds_left": 0,
+        "units": {
+          "seconds": 0
+        },
+        "meter": "waiting",
+        "meter_fraction": 1.25
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.hours-format",
+      "rules": [
+        "C7-TURNCLOCK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,271-310,361-395; C7-TIMER-04/05"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "length": 3661,
+          "fraction": 0,
+          "turn_ended": false
+        }
+      },
+      "expected": {
+        "seconds_left": 3661,
+        "units": {
+          "hours": 1,
+          "minutes": 1
+        }
+      }
+    },
+    {
+      "id": "C7-TURNCLOCK.option-off",
+      "rules": [
+        "C7-TURNCLOCK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.TimerPanel:242-244,271-310,361-395; C7-TIMER-04/05"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "timer_enabled": false
+        }
+      },
+      "expected": {
+        "timer_visible": false
+      }
+    }
+  ]
+}

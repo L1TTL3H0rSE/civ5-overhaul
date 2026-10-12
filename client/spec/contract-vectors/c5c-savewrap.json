@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "family": "C7-SAVEWRAP",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C7-SAVEWRAP.save-basename",
+      "rules": [
+        "C7-SAVEWRAP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/SaveBinding; C7-SAVE-03/11"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.SaveGame",
+          "name": "test"
+        }
+      },
+      "expected": {
+        "filename": "test.Civ5Save",
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.save-double-suffix",
+      "rules": [
+        "C7-SAVEWRAP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/SaveBinding; C7-SAVE-03/11"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.SaveGame",
+          "name": "test.Civ5Save"
+        }
+      },
+      "expected": {
+        "filename": "test.Civ5Save.Civ5Save",
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.save-empty",
+      "rules": [
+        "C7-SAVEWRAP-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/SaveBinding; C7-SAVE-03/11"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.SaveGame",
+          "name": ""
+        }
+      },
+      "expected": {
+        "save_invoked": false,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.open-failure",
+      "rules": [
+        "C7-SAVEWRAP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/SaveResult; C7-SAVE-03"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "nonnetwork writer",
+          "file_open_success": false
+        }
+      },
+      "expected": {
+        "write_body_called": false,
+        "lua_success_value": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.open-success",
+      "rules": [
+        "C7-SAVEWRAP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/SaveResult; C7-SAVE-03"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "nonnetwork writer",
+          "file_open_success": true
+        }
+      },
+      "expected": {
+        "write_body_called": true,
+        "outer_return_distinguishes_open_failure": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.quick-result",
+      "rules": [
+        "C7-SAVEWRAP-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/SaveResult; C7-SAVE-03"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "UI.QuickSave"
+        }
+      },
+      "expected": {
+        "lua_results": 0,
+        "persistence_proven_by_return": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.new-local-save",
+      "rules": [
+        "C7-SAVEWRAP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-73,481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "single_player": true,
+          "name": "alpha",
+          "existing_display_names": []
+        }
+      },
+      "expected": {
+        "calls": [
+          "UI.SaveGame alpha",
+          "clear name",
+          "rebuild list",
+          "back"
+        ],
+        "native_success_test": false
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.case-collision",
+      "rules": [
+        "C7-SAVEWRAP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-73,481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "single_player": true,
+          "name": "ALPHA",
+          "existing_display_names": [
+            "alpha"
+          ]
+        }
+      },
+      "expected": {
+        "show_overwrite_confirmation": true,
+        "write_before_confirmation": false
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.all-space-name",
+      "rules": [
+        "C7-SAVEWRAP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-73,481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "validation_text": "   "
+        }
+      },
+      "expected": {
+        "source_validation": false
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.legal-spaces",
+      "rules": [
+        "C7-SAVEWRAP-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Save:22-73,481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "validation_text": " alpha "
+        }
+      },
+      "expected": {
+        "source_validation": true,
+        "trim_implied": false
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.private-save-failure",
+      "rules": [
+        "C7-SAVEWRAP-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C7-SAVE-04/05/06; EngineContract:CL5 checkpoint boundary"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "old_checkpoint_exists": true,
+          "host_save_success": false
+        }
+      },
+      "expected": {
+        "preserve_old": true,
+        "show_failure": true,
+        "publish_new": false
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.private-save-healthy",
+      "rules": [
+        "C7-SAVEWRAP-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C7-SAVE-04/05/06; EngineContract:CL5 checkpoint boundary"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "phase": "healthy human mandatory choice",
+          "new_target": true,
+          "host_save_success": true,
+          "verification_success": true
+        }
+      },
+      "expected": {
+        "publish_new": true
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.private-save-pending",
+      "rules": [
+        "C7-SAVEWRAP-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C7-SAVE-04/05/06; EngineContract:CL5 checkpoint boundary"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "phase": "pending_decision",
+          "new_target": true
+        }
+      },
+      "expected": {
+        "save_allowed": false,
+        "automatic_answer": false
+      }
+    },
+    {
+      "id": "C7-SAVEWRAP.quick-default",
+      "rules": [
+        "C7-SAVEWRAP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/QuickSave; VP.Interfaces:709; game/Assets/Gameplay/XML/GlobalDefines.xml:245-247; game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml:266-268"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h",
+        "game/Assets/Gameplay/XML/GlobalDefines.xml",
+        "game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "disabled": false,
+          "network": false,
+          "loaded_define": "QuickSave"
+        }
+      },
+      "expected": {
+        "filename": "QuickSave.Civ5Save",
+        "directory_class": "quick",
+        "save_mode": 2,
+        "lua_results": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.quick-custom",
+      "rules": [
+        "C7-SAVEWRAP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/QuickSave; VP.Interfaces:709; game/Assets/Gameplay/XML/GlobalDefines.xml:245-247; game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml:266-268"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h",
+        "game/Assets/Gameplay/XML/GlobalDefines.xml",
+        "game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "disabled": false,
+          "network": false,
+          "loaded_define": "CustomQuick"
+        }
+      },
+      "expected": {
+        "filename": "CustomQuick.Civ5Save",
+        "save_mode": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.quick-disabled",
+      "rules": [
+        "C7-SAVEWRAP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/QuickSave; VP.Interfaces:709; game/Assets/Gameplay/XML/GlobalDefines.xml:245-247; game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml:266-268"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h",
+        "game/Assets/Gameplay/XML/GlobalDefines.xml",
+        "game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "disabled": true,
+          "network": false
+        }
+      },
+      "expected": {
+        "save_invoked": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEWRAP.quick-network",
+      "rules": [
+        "C7-SAVEWRAP-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/QuickSave; VP.Interfaces:709; game/Assets/Gameplay/XML/GlobalDefines.xml:245-247; game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml:266-268"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvDllInterfaces.h",
+        "game/Assets/Gameplay/XML/GlobalDefines.xml",
+        "game/Assets/DLC/Expansion2/Gameplay/XML/GlobalDefines.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "disabled": false,
+          "network": true
+        }
+      },
+      "expected": {
+        "save_invoked": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -32,6 +32,12 @@ COMPUTATION |= {"C4-" + x for x in ("SURFACE", "HANDLES", "MOTION", "UNICODE", "
 COMPUTATION |= {"C5-COMMAND", "C5-TURN", "C5-DIRTY", "C5-NOTIFY"}
 RULE_ROW = r"^\| (C[245]-[A-Z]+(?:-(?:menu|exposure))?-\d+) \| (CORPUS-public|CORPUS|DATA|BINARY|UNKNOWN) \|"
 LIMIT = 1 << 20
+# C5c addendum: isolated suite, preserving the existing suite inventories.
+C5C_FILES = {
+    "c5c-popupq": "C5-POPUPQ", "c5c-endturn": "C5-ENDTURN", "c5c-mode": "C5-MODE",
+    "c5c-turnclock": "C7-TURNCLOCK", "c5c-autosave": "C7-AUTOSAVE",
+    "c5c-savewrap": "C7-SAVEWRAP", "c5c-loadflow": "C7-LOADFLOW",
+}
 
 
 def require(condition, message):
@@ -122,7 +128,7 @@ def validate_document(doc, known_rules, known_assets):
         serialized = json.dumps(vector, ensure_ascii=False)
         require(not re.search(r"host[/\\]+work[/\\]+analysis|(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}", serialized),
                 ident + ": private analysis reference/address")
-    if family.startswith("C7-"):
+    if family.startswith("C7-") or family in C5C_FILES.values():
         # C7a requires coverage per resolved rule group, not only per family.
         for rule, provenance in known_rules.items():
             if rule.startswith(family + "-") and provenance != "UNKNOWN":
@@ -195,7 +201,7 @@ def self_test():
         extra_rejections += 1
     else:
         raise AssertionError("passing vector references UNKNOWN rule")
-    if documents[0]["family"].startswith("C7-"):
+    if documents[0]["family"].startswith("C7-") or documents[0]["family"] in C5C_FILES.values():
         group = documents[0]["family"] + "-02"
         group_rules = dict(rules, **{group: "BINARY"})
         for count in (0, 1, 2):
@@ -230,7 +236,7 @@ def self_test():
     public["vectors"][0].update(provenance="CORPUS-public", evidence=["https://example.org/spec section 1"])
     public["vectors"][0].pop("confidence")
     public_rules = rules
-    if public["family"].startswith("C7-"):
+    if public["family"].startswith("C7-") or public["family"] in C5C_FILES.values():
         # C7 groups use one evidence class consistently in all their vectors.
         public_rules = dict(rules, **{public["family"] + "-01": "CORPUS-public"})
         for vector in public["vectors"]:
@@ -245,7 +251,7 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -266,19 +272,26 @@ def main():
         FAMILIES = {"C7-" + x for x in ("CHOICE", "POPUP", "DIPLO", "TURN", "NOTIFY", "UNIT", "SAVE", "RELOAD", "TIMER")}
         COMPUTATION = {"C7-" + x for x in ("POPUP", "TURN", "NOTIFY", "SAVE", "TIMER")}
         RULE_ROW = RULE_ROW.replace("C[245]-", "C[2457]-")
+    elif args.suite == "c5c":
+        FAMILIES = set(C5C_FILES.values())
+        COMPUTATION = FAMILIES.copy()
+        RULE_ROW = RULE_ROW.replace("C[245]-", "C[2457]-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7"}[args.suite]
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json"}[args.suite]
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
+    if args.suite == "c5c":
+        require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
+                "C5c manifest/contract rule mismatch")
     if args.suite == "sv":
         assets |= {row["path"] for row in manifest["inputs"]}
         source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
@@ -292,13 +305,13 @@ def main():
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         m2_assets = {row["path"] for row in m2_manifest["files"]}
     paths = sorted((spec / "contract-vectors").glob(f"{prefix}-*.json"))
-    require({p.stem for p in paths} == FAMILIES, "missing/unexpected family file")
+    require({p.stem for p in paths} == (set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
     total = 0
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         count = validate_document(doc, rules, m2_assets if path.stem.startswith(("C4-", "C5-")) else assets)
-        require(doc["family"] == path.stem, "family/filename mismatch")
+        require(doc["family"] == (C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")
     print(f"PASS: {len(paths)} families, {total} vectors. Schema/references only; UI behavior NOT RUN.")

@@ -1,0 +1,698 @@
+{
+  "schema": 1,
+  "family": "C7-AUTOSAVE",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C7-AUTOSAVE.absolute-even",
+      "rules": [
+        "C7-AUTOSAVE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": false,
+          "network": false,
+          "pbem": false,
+          "disabled": false,
+          "turn": 128,
+          "interval": 2
+        }
+      },
+      "expected": {
+        "save": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.absolute-odd",
+      "rules": [
+        "C7-AUTOSAVE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": false,
+          "network": false,
+          "pbem": false,
+          "disabled": false,
+          "turn": 129,
+          "interval": 2
+        }
+      },
+      "expected": {
+        "save": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.zero-interval",
+      "rules": [
+        "C7-AUTOSAVE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": false,
+          "network": false,
+          "pbem": false,
+          "disabled": false,
+          "turn": 128,
+          "interval": 0
+        }
+      },
+      "expected": {
+        "save": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.disabled-initial",
+      "rules": [
+        "C7-AUTOSAVE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": true,
+          "disabled": true,
+          "interval": 0
+        }
+      },
+      "expected": {
+        "initial_branch": true,
+        "normal_gate_applied": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.pbem-normal",
+      "rules": [
+        "C7-AUTOSAVE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": false,
+          "network": false,
+          "pbem": true,
+          "disabled": false,
+          "turn": 128,
+          "interval": 2
+        }
+      },
+      "expected": {
+        "save": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.initial-name",
+      "rules": [
+        "C7-AUTOSAVE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoName"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp/CvDllGame.cpp",
+        "vp/CvGameTextMgr.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": true,
+          "post": true,
+          "save_time_string": "0128 BC-0800"
+        }
+      },
+      "expected": {
+        "filename": "AutoSave_Initial_0128 BC-0800.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.post-name",
+      "rules": [
+        "C7-AUTOSAVE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoName"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp/CvDllGame.cpp",
+        "vp/CvGameTextMgr.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": false,
+          "post": true,
+          "save_time_string": "0128 BC-0800"
+        }
+      },
+      "expected": {
+        "filename": "AutoSave_Post_0128 BC-0800.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.pre-name",
+      "rules": [
+        "C7-AUTOSAVE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoName"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp/CvDllGame.cpp",
+        "vp/CvGameTextMgr.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "initial": false,
+          "post": false,
+          "save_time_string": "0130 BC-0750"
+        }
+      },
+      "expected": {
+        "filename": "AutoSave_0130 BC-0750.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.post-retention",
+      "rules": [
+        "C7-AUTOSAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "turn": 128,
+          "interval": 2,
+          "kept": 20,
+          "post": true
+        }
+      },
+      "expected": {
+        "delete_turn": 88,
+        "delete_prefix": "AutoSave_Post_",
+        "delete_before_write": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.zero-boundary",
+      "rules": [
+        "C7-AUTOSAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "turn": 40,
+          "interval": 2,
+          "kept": 20,
+          "post": true
+        }
+      },
+      "expected": {
+        "delete_turn": null,
+        "write_current": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.positive-boundary",
+      "rules": [
+        "C7-AUTOSAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "turn": 42,
+          "interval": 2,
+          "kept": 20,
+          "post": false
+        }
+      },
+      "expected": {
+        "delete_turn": 2,
+        "delete_prefix": "AutoSave_"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.missing-old",
+      "rules": [
+        "C7-AUTOSAVE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "turn": 128,
+          "interval": 2,
+          "kept": 20,
+          "post": true,
+          "old_target_exists": false,
+          "other_files": 25
+        }
+      },
+      "expected": {
+        "attempt_only_turn": 88,
+        "extra_mtime_eviction": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.initial-rotation",
+      "rules": [
+        "C7-AUTOSAVE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/InitialRotation"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "prev": [
+            "0ldAutoSave_A.Civ5Save",
+            "note.txt"
+          ],
+          "current": [
+            "AutoSave_B.Civ5Save",
+            "manual.Civ5Save"
+          ]
+        }
+      },
+      "expected": {
+        "order": [
+          "delete prev/0ldAutoSave_A.Civ5Save",
+          "copy AutoSave_B.Civ5Save to prev/0ldAutoSave_B.Civ5Save",
+          "delete AutoSave_B.Civ5Save",
+          "write new Initial"
+        ],
+        "untouched": [
+          "prev/note.txt",
+          "manual.Civ5Save"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.empty-rotation",
+      "rules": [
+        "C7-AUTOSAVE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/InitialRotation"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "prev": [],
+          "current": []
+        }
+      },
+      "expected": {
+        "order": [
+          "write new Initial"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.copy-failure",
+      "rules": [
+        "C7-AUTOSAVE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/InitialRotation"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "copy_success": false,
+          "current": [
+            "AutoSave_B.Civ5Save"
+          ]
+        }
+      },
+      "expected": {
+        "native_delete_phase_still_reached": true,
+        "atomic_success_claim": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-AUTOSAVE.sp-first-alive-end",
+      "rules": [
+        "C7-AUTOSAVE-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:1037,1664,8673-8676; VP.Player:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "network": false,
+          "first_alive_player": true,
+          "becoming_active": false
+        }
+      },
+      "expected": {
+        "request": {
+          "initial": false,
+          "post": true
+        },
+        "healthy_human_return_implied": false
+      }
+    },
+    {
+      "id": "C7-AUTOSAVE.sp-other-end",
+      "rules": [
+        "C7-AUTOSAVE-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:1037,1664,8673-8676; VP.Player:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "network": false,
+          "first_alive_player": false,
+          "becoming_active": false
+        }
+      },
+      "expected": {
+        "request_at_this_site": false
+      }
+    },
+    {
+      "id": "C7-AUTOSAVE.network-postprocessing",
+      "rules": [
+        "C7-AUTOSAVE-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:1037,1664,8673-8676; VP.Player:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "network": true,
+          "site": "game postprocessing"
+        }
+      },
+      "expected": {
+        "request": {
+          "initial": false,
+          "post": false
+        }
+      }
+    },
+    {
+      "id": "C7-AUTOSAVE.sp-postprocessing",
+      "rules": [
+        "C7-AUTOSAVE-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Game:1037,1664,8673-8676; VP.Player:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "network": false,
+          "site": "game postprocessing"
+        }
+      },
+      "expected": {
+        "request_at_this_site": false
+      }
+    },
+    {
+      "id": "C7-AUTOSAVE.private-round-one",
+      "rules": [
+        "C7-AUTOSAVE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20; C7-SAVE-10; m4-ten-turns-contract.md"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/client/spec/m4-command-map.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 1,
+          "healthy_human_return": true
+        }
+      },
+      "expected": {
+        "private_autosave_due": false
+      }
+    },
+    {
+      "id": "C7-AUTOSAVE.private-round-two",
+      "rules": [
+        "C7-AUTOSAVE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20; C7-SAVE-10; m4-ten-turns-contract.md"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/client/spec/m4-command-map.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 2,
+          "healthy_human_return": true
+        }
+      },
+      "expected": {
+        "private_autosave_due": true,
+        "phase": "healthy human return",
+        "retention_limit": 20
+      }
+    },
+    {
+      "id": "C7-AUTOSAVE.private-pending-round-two",
+      "rules": [
+        "C7-AUTOSAVE-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Settings:TurnsBetweenAutosave=2,NumAutosavesKept=20; C7-SAVE-10; m4-ten-turns-contract.md"
+      ],
+      "assets": [
+        "profile/UserSettings.ini",
+        "repo/client/spec/m4-command-map.json"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "completed_round": 2,
+          "healthy_human_return": false,
+          "phase": "pending_decision"
+        }
+      },
+      "expected": {
+        "publish_now": false,
+        "force_decision": false
+      }
+    }
+  ]
+}

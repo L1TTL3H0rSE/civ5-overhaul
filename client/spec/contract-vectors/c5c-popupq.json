@@ -1,0 +1,1494 @@
+{
+  "schema": 1,
+  "family": "C5-POPUPQ",
+  "profile": "C5c M3/M4 SP; bounded isolated synthetic stimuli; original UI/engine NOT RUN; source candidates hash-bound in c5c-turnflow.json",
+  "vectors": [
+    {
+      "id": "C5-POPUPQ.payload-values",
+      "rules": [
+        "C5-POPUPQ-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/RequestPayload"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/ICvDLLUserInterface.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "CvPopupInfo",
+          "Type": 16,
+          "Text": "choose",
+          "Data1": 7,
+          "Data2": 8,
+          "Data3": 9,
+          "Flags": 64,
+          "Option1": true,
+          "Option2": false
+        }
+      },
+      "expected": {
+        "Type": 16,
+        "Text": "choose",
+        "Data1": 7,
+        "Data2": 8,
+        "Data3": 9,
+        "Data4": 64,
+        "Data5": 0,
+        "Option1": true,
+        "Option2": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.payload-zero",
+      "rules": [
+        "C5-POPUPQ-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/RequestPayload"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/ICvDLLUserInterface.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "CvPopupInfo",
+          "Type": 11,
+          "Text": "",
+          "Data1": 0,
+          "Data2": 0,
+          "Data3": 0,
+          "Flags": 0,
+          "Option1": false,
+          "Option2": false
+        }
+      },
+      "expected": {
+        "Data4": 0,
+        "Data5": 0,
+        "priority_from_Flags": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.extended-slice",
+      "rules": [
+        "C5-POPUPQ-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/RequestPayload"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/ICvDLLUserInterface.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "route": "extended",
+          "integers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "booleans": [
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      "expected": {
+        "lua_data": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lua_options": [
+          true,
+          false
+        ],
+        "text": "UNSPECIFIED",
+        "choices": "UNSPECIFIED"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.first-request",
+      "rules": [
+        "C5-POPUPQ-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Admission"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [],
+          "request": "A",
+          "bypass": false
+        }
+      },
+      "expected": {
+        "open": [
+          "A"
+        ],
+        "posted": [
+          "A"
+        ],
+        "duplicates": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.duplicate-type",
+      "rules": [
+        "C5-POPUPQ-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Admission"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "A"
+          ],
+          "request": "A",
+          "bypass": false
+        }
+      },
+      "expected": {
+        "open": [
+          "A"
+        ],
+        "posted": [],
+        "duplicates": [
+          "A"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.different-type",
+      "rules": [
+        "C5-POPUPQ-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Admission"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "A"
+          ],
+          "request": "B",
+          "bypass": false
+        }
+      },
+      "expected": {
+        "open": [
+          "A",
+          "B"
+        ],
+        "posted": [
+          "B"
+        ],
+        "is_any_up": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.bypass-repeat",
+      "rules": [
+        "C5-POPUPQ-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Admission"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "A"
+          ],
+          "request": "A",
+          "bypass": true
+        }
+      },
+      "expected": {
+        "open": [
+          "A"
+        ],
+        "posted": [
+          "A"
+        ],
+        "duplicates": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.suppressed",
+      "rules": [
+        "C5-POPUPQ-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/SuppressionDrain"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "explicit_suppression": false,
+          "paused": true,
+          "request": "A"
+        }
+      },
+      "expected": {
+        "post": false,
+        "deferred_append": "A"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.drain-idle",
+      "rules": [
+        "C5-POPUPQ-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/SuppressionDrain"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [],
+          "deferred": [
+            {
+              "type": "A",
+              "bypass": false
+            },
+            {
+              "type": "B",
+              "bypass": false
+            },
+            {
+              "type": "X",
+              "bypass": true
+            }
+          ]
+        }
+      },
+      "expected": {
+        "posted": [
+          "A",
+          "X"
+        ],
+        "remaining": [
+          "B"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.drain-busy",
+      "rules": [
+        "C5-POPUPQ-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/SuppressionDrain"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "Z"
+          ],
+          "deferred": [
+            {
+              "type": "A",
+              "bypass": false
+            },
+            {
+              "type": "X",
+              "bypass": true
+            },
+            {
+              "type": "Y",
+              "bypass": true
+            }
+          ]
+        }
+      },
+      "expected": {
+        "posted": [
+          "X",
+          "Y"
+        ],
+        "remaining": [
+          "A"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.ack-replay",
+      "rules": [
+        "C5-POPUPQ-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Acknowledge"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "A",
+            "B"
+          ],
+          "duplicates": [
+            "B",
+            "A",
+            "A"
+          ],
+          "processed": {
+            "type": "A",
+            "result": 0
+          }
+        }
+      },
+      "expected": {
+        "open": [
+          "A",
+          "B"
+        ],
+        "duplicates": [
+          "B",
+          "A"
+        ],
+        "posted": [
+          "A"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.ack-release",
+      "rules": [
+        "C5-POPUPQ-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Acknowledge"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "A",
+            "B"
+          ],
+          "duplicates": [
+            "B"
+          ],
+          "processed": {
+            "type": "A",
+            "result": 1
+          }
+        }
+      },
+      "expected": {
+        "open": [
+          "B"
+        ],
+        "duplicates": [
+          "B"
+        ],
+        "posted": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.ack-absent",
+      "rules": [
+        "C5-POPUPQ-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/Acknowledge"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "open": [
+            "B"
+          ],
+          "duplicates": [],
+          "processed": {
+            "type": "A",
+            "result": -1
+          }
+        }
+      },
+      "expected": {
+        "open": [
+          "B"
+        ],
+        "duplicates": [],
+        "posted": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.immediate-ack",
+      "rules": [
+        "C5-POPUPQ-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/EventDispatch"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "Processed.CallImmediate",
+          "duplicate_available": true
+        }
+      },
+      "expected": {
+        "processed_delivery": "synchronous",
+        "replacement_popup_delivery": "queued"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.queued-ack",
+      "rules": [
+        "C5-POPUPQ-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/EventDispatch"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "Processed.Call",
+          "duplicate_available": true
+        }
+      },
+      "expected": {
+        "processed_delivery": "queued",
+        "replacement_after_consumer": "queued"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.request-only",
+      "rules": [
+        "C5-POPUPQ-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/EventDispatch"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "call": "native addPopup",
+          "suppressed": false,
+          "already_open": false
+        }
+      },
+      "expected": {
+        "posted_events": [
+          "SerialEventGameMessagePopup"
+        ],
+        "automatic_shown": false,
+        "automatic_processed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.default-priority",
+      "rules": [
+        "C5-POPUPQ-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 2
+            }
+          ],
+          "queue": {
+            "id": "b",
+            "priority": 10000
+          }
+        }
+      },
+      "expected": {
+        "order": [
+          "a",
+          "b"
+        ],
+        "resolved_priority": 0,
+        "head_changes": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.equal-priority",
+      "rules": [
+        "C5-POPUPQ-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 2
+            }
+          ],
+          "queue": {
+            "id": "b",
+            "priority": 2
+          }
+        }
+      },
+      "expected": {
+        "order": [
+          "b",
+          "a"
+        ],
+        "head_changes": [
+          "hide:a",
+          "show:b"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.current-empty",
+      "rules": [
+        "C5-POPUPQ-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [],
+          "queue": {
+            "id": "b",
+            "priority": 9999
+          }
+        }
+      },
+      "expected": {
+        "order": [
+          "b"
+        ],
+        "resolved_priority": 0,
+        "head_changes": [
+          "show:b"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.current-head",
+      "rules": [
+        "C5-POPUPQ-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextPriority"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 24
+            }
+          ],
+          "queue": {
+            "id": "b",
+            "priority": 9999
+          }
+        }
+      },
+      "expected": {
+        "order": [
+          "b",
+          "a"
+        ],
+        "resolved_priority": 24
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.lower-requeue",
+      "rules": [
+        "C5-POPUPQ-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextReplacement"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 5
+            },
+            {
+              "id": "b",
+              "priority": 2
+            }
+          ],
+          "queue": {
+            "id": "a",
+            "priority": 1
+          }
+        }
+      },
+      "expected": {
+        "order": [
+          "a",
+          "b"
+        ],
+        "ignored": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.raise-requeue",
+      "rules": [
+        "C5-POPUPQ-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextReplacement"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 5
+            },
+            {
+              "id": "b",
+              "priority": 2
+            }
+          ],
+          "queue": {
+            "id": "b",
+            "priority": 5
+          }
+        }
+      },
+      "expected": {
+        "order": [
+          "b",
+          "a"
+        ],
+        "head_changes": [
+          "hide:a",
+          "show:b"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.dequeue-head",
+      "rules": [
+        "C5-POPUPQ-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextReplacement"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 5
+            },
+            {
+              "id": "b",
+              "priority": 2
+            }
+          ],
+          "dequeue": "a"
+        }
+      },
+      "expected": {
+        "order": [
+          "b"
+        ],
+        "head_changes": [
+          "hide:a",
+          "show:b"
+        ],
+        "automatic_native_ack": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.equal-visible-requeue",
+      "rules": [
+        "C5-POPUPQ-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/ContextReplacement"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "contexts": [
+            {
+              "id": "a",
+              "priority": 5
+            }
+          ],
+          "queue": {
+            "id": "a",
+            "priority": 5
+          },
+          "callbacks_mutate_queue": false
+        }
+      },
+      "expected": {
+        "order": [
+          "a"
+        ],
+        "steps": [
+          "insert replacement",
+          "hide:a",
+          "show:a",
+          "remove old entry"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.known-choice-bypass",
+      "rules": [
+        "C5-POPUPQ-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/BypassTypes"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "BUTTONPOPUP_CHOOSETECH",
+          "already_open": true
+        }
+      },
+      "expected": {
+        "bypass": true,
+        "post_again": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.registered-non-bypass",
+      "rules": [
+        "C5-POPUPQ-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/BypassTypes"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "type": "BUTTONPOPUP_LEAGUE_PROJECT_COMPLETED",
+          "already_open": true
+        }
+      },
+      "expected": {
+        "bypass": false,
+        "post_again": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.false-no-removal",
+      "rules": [
+        "C5-POPUPQ-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/BypassTypes"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "name": "synthetic-custom",
+          "previously_bypass": true,
+          "register_flag": false
+        }
+      },
+      "expected": {
+        "still_bypass": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.empty-registration",
+      "rules": [
+        "C5-POPUPQ-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-POPUP/BypassTypes"
+      ],
+      "assets": [
+        "target/CivilizationV_DX11.exe",
+        "vp-util/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "name": "",
+          "register_flag": true
+        }
+      },
+      "expected": {
+        "return_value": -1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-POPUPQ.return-nested",
+      "rules": [
+        "C5-POPUPQ-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:40-63,169-179"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "key": "Return",
+          "confirmation_visible": true
+        }
+      },
+      "expected": {
+        "consumed": true,
+        "confirmation_visible": false,
+        "outer_open": true,
+        "gameplay_send": false
+      }
+    },
+    {
+      "id": "C5-POPUPQ.escape-outer",
+      "rules": [
+        "C5-POPUPQ-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:40-63,169-179"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "key": "Escape",
+          "confirmation_visible": false
+        }
+      },
+      "expected": {
+        "consumed": true,
+        "outer_closed": true,
+        "gameplay_send": false
+      }
+    },
+    {
+      "id": "C5-POPUPQ.yes-choice",
+      "rules": [
+        "C5-POPUPQ-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:40-63,169-179"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "button": "Yes",
+          "selected_belief": 7
+        }
+      },
+      "expected": {
+        "send": {
+          "name": "FoundPantheon",
+          "belief": 7
+        },
+        "then": "close"
+      }
+    },
+    {
+      "id": "C5-POPUPQ.no-choice",
+      "rules": [
+        "C5-POPUPQ-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:40-63,169-179"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "button": "No",
+          "confirmation_visible": true
+        }
+      },
+      "expected": {
+        "confirmation_visible": false,
+        "outer_open": true,
+        "gameplay_send": false
+      }
+    },
+    {
+      "id": "C5-POPUPQ.pantheon-show",
+      "rules": [
+        "C5-POPUPQ-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:30-37,181-200"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "callback": "ShowHide",
+          "initial": false,
+          "hidden": false
+        }
+      },
+      "expected": {
+        "calls": [
+          "incTurnTimerSemaphore",
+          "SerialEventGameMessagePopupShown",
+          "refresh"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUPQ.pantheon-hide",
+      "rules": [
+        "C5-POPUPQ-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:30-37,181-200"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "callback": "ShowHide",
+          "initial": false,
+          "hidden": true,
+          "stored_popup_info": true
+        }
+      },
+      "expected": {
+        "calls": [
+          "SerialEventGameMessagePopupProcessed.CallImmediate",
+          "decTurnTimerSemaphore"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUPQ.pantheon-init",
+      "rules": [
+        "C5-POPUPQ-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CP.Pantheon:30-37,181-200"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "callback": "ShowHide",
+          "initial": true,
+          "hidden": false
+        }
+      },
+      "expected": {
+        "semaphore_increment": false,
+        "shown_event": false
+      }
+    },
+    {
+      "id": "C5-POPUPQ.tech-open",
+      "rules": [
+        "C5-POPUPQ-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:649-706"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "supported_request": true,
+          "already_open": false
+        }
+      },
+      "expected": {
+        "calls": [
+          "Shown",
+          "store Type",
+          "QueuePopup InGameUtmost",
+          "incTurnTimerSemaphore"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUPQ.tech-toggle",
+      "rules": [
+        "C5-POPUPQ-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:649-706"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "supported_request": true,
+          "already_open": true
+        }
+      },
+      "expected": {
+        "calls": [
+          "Shown",
+          "Processed.CallImmediate",
+          "clear Type",
+          "decTurnTimerSemaphore",
+          "DequeuePopup"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUPQ.tech-close",
+      "rules": [
+        "C5-POPUPQ-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Tech:649-706"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "stored_type": true,
+          "operation": "Close"
+        }
+      },
+      "expected": {
+        "calls": [
+          "Processed.CallImmediate",
+          "clear Type",
+          "decTurnTimerSemaphore",
+          "DequeuePopup"
+        ]
+      }
+    },
+    {
+      "id": "C5-POPUPQ.close-mandatory",
+      "rules": [
+        "C5-POPUPQ-12"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EngineContract:CL5 pending decisions and v2 UI state; CL6 popup/city-screen transitions",
+        "C7-CHOICE; C7-RELOAD"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "native_blocker": "RESEARCH",
+          "popup_closed": true,
+          "gameplay_answer_sent": false
+        }
+      },
+      "expected": {
+        "native_blocker": "RESEARCH",
+        "turn_unblocked": false
+      }
+    },
+    {
+      "id": "C5-POPUPQ.reload-mandatory",
+      "rules": [
+        "C5-POPUPQ-12"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EngineContract:CL5 pending decisions and v2 UI state; CL6 popup/city-screen transitions",
+        "C7-CHOICE; C7-RELOAD"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "v2_checkpoint": "healthy human",
+          "native_choice": "PRODUCTION",
+          "old_context_handle": "old-generation"
+        }
+      },
+      "expected": {
+        "choice_source": "fresh native state",
+        "reuse_old_handle": false
+      }
+    },
+    {
+      "id": "C5-POPUPQ.pending-diplomacy",
+      "rules": [
+        "C5-POPUPQ-12"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EngineContract:CL5 pending decisions and v2 UI state; CL6 popup/city-screen transitions",
+        "C7-CHOICE; C7-RELOAD"
+      ],
+      "assets": [
+        "repo/host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": {
+          "engine_phase": "pending_decision",
+          "operation": "save"
+        }
+      },
+      "expected": {
+        "healthy_checkpoint": false,
+        "force_answer": false
+      }
+    }
+  ]
+}
