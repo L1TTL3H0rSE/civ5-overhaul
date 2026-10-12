@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "family": "C4-ARTLABELS",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-ARTLABELS.input-canonical",
+      "rules": [
+        "C4-ARTLABELS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-STATE-INPUT; DATA case-sensitive state strings",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "states": [
+          "UnderConstruction",
+          "Constructed",
+          "Pillaged"
+        ]
+      },
+      "expected": {
+        "state_keys": [
+          2,
+          4,
+          8
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.input-spaced",
+      "rules": [
+        "C4-ARTLABELS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-STATE-INPUT; DATA case-sensitive state strings",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "states": [
+          "Under Construction"
+        ]
+      },
+      "expected": {
+        "state_keys": [
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.input-case",
+      "rules": [
+        "C4-ARTLABELS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-STATE-INPUT; DATA case-sensitive state strings",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "states": [
+          "underconstruction",
+          "UNDERCONSTRUCTION",
+          "AnyState"
+        ]
+      },
+      "expected": {
+        "state_keys": [
+          1,
+          1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.output-under-construction",
+      "rules": [
+        "C4-ARTLABELS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-LABEL; DATA exporter string table; C4-RENDERAPI-15",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state_keys": [
+          2
+        ]
+      },
+      "expected": {
+        "state_names": [
+          "Under Construction"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.output-built-pillaged",
+      "rules": [
+        "C4-ARTLABELS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-LABEL; DATA exporter string table; C4-RENDERAPI-15",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state_keys": [
+          4,
+          8
+        ]
+      },
+      "expected": {
+        "state_names": [
+          "Constructed",
+          "Pillaged"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.output-other",
+      "rules": [
+        "C4-ARTLABELS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-LABEL; DATA exporter string table; C4-RENDERAPI-15",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state_keys": [
+          1,
+          0,
+          3
+        ]
+      },
+      "expected": {
+        "state_names": [
+          "AnyState",
+          "AnyState",
+          "AnyState"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.era-state-canonical",
+      "rules": [
+        "C4-ARTLABELS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-ART-LABEL; DATA exporter string table; C4-RENDERAPI-15",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eras": [
+          "Ancient",
+          "Modern"
+        ],
+        "states": [
+          "UnderConstruction",
+          "Pillaged"
+        ]
+      },
+      "expected": {
+        "era_keys": [
+          1,
+          4
+        ],
+        "era_names": [
+          "Ancient",
+          "Modern"
+        ],
+        "state_keys": [
+          2,
+          8
+        ],
+        "state_names": [
+          "Under Construction",
+          "Pillaged"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-ARTLABELS.owner-landmark-registry-hashes",
+      "rules": [
+        "C4-ARTLABELS-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-art-labels.json; original art-registries.json; c4l-supersessions.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-art-profile-1",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+        "parameters": {
+          "member_scale": 1,
+          "member_count_multiplier": 1
+        },
+        "registries": [
+          "Resources",
+          "Improvements"
+        ]
+      },
+      "expected": {
+        "registries": {
+          "Resources": {
+            "count": 92,
+            "key_type": "integer",
+            "dense_zero_based": false,
+            "sha256_canonical_rows": "7f463d34e44323bcd07e6be83797107a7130f35d62e71b39772eab45b02b261c",
+            "provenance": [
+              "BINARY UI-C4J-ART-LANDMARKS",
+              "DATA owner-art-profile-1"
+            ]
+          },
+          "Improvements": {
+            "count": 56,
+            "key_type": "integer",
+            "dense_zero_based": false,
+            "sha256_canonical_rows": "1913db1df04007f090ebe018b097dc173905f797993bf336150e4ac5abd7338d",
+            "provenance": [
+              "BINARY UI-C4L-ART-LABEL",
+              "DATA owner-art-profile-1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C4-ARTLABELS.correction-delta",
+      "rules": [
+        "C4-ARTLABELS-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-art-labels.json; original art-registries.json; c4l-supersessions.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base_artifact": "art-registries.json",
+        "correction": "c4l-art-labels.json"
+      },
+      "expected": {
+        "changed_values": 141,
+        "changed_field": "StateName",
+        "changed_registry": "Improvements",
+        "registry_count": 56,
+        "input_data_changed": false
+      }
+    },
+    {
+      "id": "C4-ARTLABELS.other-registry-hashes",
+      "rules": [
+        "C4-ARTLABELS-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-art-labels.json; original art-registries.json; c4l-supersessions.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/DebugMode.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base_artifact": "art-registries.json",
+        "correction": "c4l-art-labels.json"
+      },
+      "expected": {
+        "unchanged_registry_hashes": {
+          "Units": "fd381c7e020e07f7619581814be3a26f2a575422db05766a8ad224a580727450",
+          "UniqueUnits": "0ce88338f807938fbef58e917306843baf266bb77e421c5ad33e424715d461d5",
+          "UnitMembers": "898d0142a14435b659be2bcca5fa409c82581b545db7671b573906c629ceb17e",
+          "Resources": "7f463d34e44323bcd07e6be83797107a7130f35d62e71b39772eab45b02b261c",
+          "Wonders": "de578383ff70134cc30c9b7c383708b6a80b060d779f9eb909164504e61e2c60"
+        }
+      }
+    }
+  ]
+}

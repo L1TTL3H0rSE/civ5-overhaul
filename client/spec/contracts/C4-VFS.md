@@ -25,3 +25,20 @@ observation into a passing example.
 | C4-VFS-15 | UNKNOWN | MEASURE-C4J-INCLUDE-SECOND-PASS; MEASURE-C4J-INCLUDE-ORDER | Capture the full IncludeFileList and additional index before ordinary HUD and tutorial contexts. Settle GenericPopup all-match suffix/multiplicity, IntrigueHelper, RSD_Utils and Tutorial_1 through Tutorial_5 individually, logging returned path and actually opened hash. Do not treat a no-match in the ordinary prefix as a proven empty native return. |
 | C4-VFS-16 | UNKNOWN | MEASURE-C4J-PACKED-PATH | Four DDS names in eight M2 profile rows have byte-identical FPK candidates but unqualified physical container precedence. Record their selected container/entry plus flags and package state. Keep the existing candidate hashes; equality does not select an FPK. |
 | C4-VFS-17 | UNKNOWN | MEASURE-C4J-VFS-EDGE | Non-ASCII case folding, true CRC-name collisions, invalid/overlong path handling, arbitrary dependency cycles and unqualified same-bucket directory-discovery ties need bounded observations or further area-specific static work. ASCII owner winners and schema-valid vectors do not establish these edge behaviors. |
+
+## C4l addendum — owner secondary index resolved
+
+[C4-LIFECYCLE-04/06/07](c4l-lifecycle.md) and
+[c4l-include-index.json](../c4l-include-index.json) establish that successful
+ordinary mod activation stores the same Modding index for the second pass.
+The 260 ordered Lua entries are derived from the independently repeated
+SQLite 3.7.17 query and verified file identities. GenericPopup has 21 total
+matches; Tutorial_MainGame's all-match TutorialInclude pattern has two,
+Expansion2 then Expansion1. Both have empty *matched* secondary suffixes.
+Imported paths matching other patterns can occur in both passes.
+
+This supersedes rule 15's missing-index boundary for the stated ordinary
+owner profile only; rules 12/13 and their original vectors remain historical.
+The null branch, actual native activation correlation, explicit tutorial
+mounts and changed-profile requalification remain distinct. No old vector
+expectation is changed.

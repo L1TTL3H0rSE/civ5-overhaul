@@ -109,3 +109,27 @@ C4j did not bypass it, launch the game or change assets to force a source winner
 - The following handoff commit contains this file, the unresolved/provenance
   ledgers and the requested HANDOFF/REPORT addenda. Its final ID is recorded in
   the external pipeline status after the commit is created.
+
+## C4l addendum — apply before accepting landmark vectors
+
+C4l separately verifies the DATA input spelling `UnderConstruction` and the
+native Lua output label `Under Construction`. Apply
+[c4l-art-labels.json](c4l-art-labels.json) and
+[C4-ARTLABELS](contracts/c4l-artlabels.md). Both C4j vectors named in
+[c4l-supersessions.json](c4l-supersessions.json) retain their old bodies and
+are marked superseded in the vector document changelog. The default suite
+still validates 1840 historical vectors; the corrected behavioral expectations
+are in `--suite c4l`. No original-client execution or graphics-mode capture
+is implied by the correction.
+
+## C4l addendum — ordinary all-match includes
+
+Consume [c4l-include-index.json](c4l-include-index.json) with
+[C4-LIFECYCLE](contracts/c4l-lifecycle.md). The successful ordinary mod rebuild
+stores the same Modding index that global enumeration already visits. Its
+260 ordered Lua paths are therefore appended again. Neither GenericPopup's
+pattern nor Tutorial_MainGame's TutorialInclude pattern matches that suffix;
+their complete results are 21 and two paths respectively. The two tutorial
+includes execute in Expansion2, Expansion1 order. Pinned SQL/file reproduction
+settles the owner Modding ties; native activation correlation and other modes
+remain separate measurements. Existing C4j vectors and artifact stay intact.

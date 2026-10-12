@@ -2726,14 +2726,417 @@
       "path": "repository/client/spec/art-registries.json",
       "sha256": "60d8b59b775dc12d0d6dd48f7447e3e51c416b203be8b338244af791fe13c9fc",
       "bytes": 471394
+    },
+    {
+      "path": "game/lua51_Win32.dll",
+      "sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+      "bytes": 151040,
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Assets/Tutorial/lua/Tutorial_MainGame.lua",
+      "sha256": "3ef3b8d665ca9c453df250f5cc9bf6902314de98ccceb4a3504c69d16aed5e86",
+      "bytes": 3158
     }
   ],
-  "families": [],
+  "families": [
+    {
+      "file": "c4l-richtext",
+      "family": "C4-RICHTEXT",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-RICHTEXT-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-PARSE",
+          "vector_count": 9
+        },
+        {
+          "id": "C4-RICHTEXT-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-PARSE; UI-C4L-COLOR-LOOKUP",
+          "vector_count": 5
+        },
+        {
+          "id": "C4-RICHTEXT-03",
+          "provenance": "DATA",
+          "evidence": "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+          "vector_count": 6
+        },
+        {
+          "id": "C4-RICHTEXT-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-LAYOUT; UI-C4C-INLINE-GLYPHS; C4-GLYPHS-02/03/04",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-RICHTEXT-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+          "vector_count": 8
+        },
+        {
+          "id": "C4-RICHTEXT-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+          "vector_count": 8
+        },
+        {
+          "id": "C4-RICHTEXT-07",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+          "vector_count": 6
+        },
+        {
+          "id": "C4-RICHTEXT-08",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-TEXT-SET; UI-C4L-TEXT-PARSE",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-RICHTEXT-09",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4C-INLINE; MEASURE-C4C-TEXTBUTTON; MEASURE-C4L-TEXT-EDGE",
+          "vector_count": 0
+        }
+      ],
+      "vector_count": 48
+    },
+    {
+      "file": "c4l-world",
+      "family": "C4-WORLDHUD",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-WORLDHUD-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-YIELD-DELIVERY; C4-SIGNALS-08",
+          "vector_count": 5
+        },
+        {
+          "id": "C4-WORLDHUD-02",
+          "provenance": "CORPUS",
+          "evidence": "selected CP YieldIconManager.lua:519-594; C4j vfs-winners.json; C4-EXPORTS-03",
+          "vector_count": 6
+        },
+        {
+          "id": "C4-WORLDHUD-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-MOUSE-PRODUCER; UI-C4L-MOUSE-STORE; UI-C4L-MOUSE-SV; C6-PICK",
+          "vector_count": 8
+        },
+        {
+          "id": "C4-WORLDHUD-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-WORLD-GRID; UI-C4L-WORLD-HEX; UI-C4L-WORLD-BASIS",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-WORLDHUD-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-WORLD-ANCHOR; UI-C6C-WORLD-CALIBRATION; C6-CAMERA-02/04",
+          "vector_count": 8
+        },
+        {
+          "id": "C4-WORLDHUD-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-STRATEGIC-PREDICATE; UI-C4L-WATER",
+          "vector_count": 7
+        },
+        {
+          "id": "C4-WORLDHUD-07",
+          "provenance": "CORPUS",
+          "evidence": "selected EUI UnitFlagManager.lua and CityBannerManager.lua; C6-UNITS-08; C6-CITIES-05",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-WORLDHUD-08",
+          "provenance": "DATA",
+          "evidence": "C6-CAMERA-01; C6-HEX-02; c6c-source-profile.json",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-WORLDHUD-09",
+          "provenance": "UNKNOWN",
+          "evidence": "A6-C6C-BASE; A6-C6C-CAMERA; MEASURE-C4L-WORLD-BASIS",
+          "vector_count": 0
+        },
+        {
+          "id": "C4-WORLDHUD-10",
+          "provenance": "UNKNOWN",
+          "evidence": "A6-C6E-PICK; MEASURE-C4L-WORLD-3D",
+          "vector_count": 0
+        },
+        {
+          "id": "C4-WORLDHUD-11",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-WORLD-HEX; UI-C4L-WORLD-HEIGHT; DATA native binary32 factor and c4l-data-reproduction.json",
+          "vector_count": 5
+        }
+      ],
+      "vector_count": 50
+    },
+    {
+      "file": "c4l-gameevents",
+      "family": "C4-GAMEEVENTS",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-GAMEEVENTS-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-FACTORY; UI-C4L-GAMEEVENT-CONTEXT; UI-C4L-GAMEEVENT-METHODS",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-GAMEEVENTS-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-LIST",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-GAMEEVENTS-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-REMOVE",
+          "vector_count": 5
+        },
+        {
+          "id": "C4-GAMEEVENTS-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-DISPATCH; UI-C4L-PROTECTED-CALLBACK",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-GAMEEVENTS-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-TESTS",
+          "vector_count": 10
+        },
+        {
+          "id": "C4-GAMEEVENTS-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-CALL; assembly branch check",
+          "vector_count": 5
+        },
+        {
+          "id": "C4-GAMEEVENTS-07",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-ACCUMULATE",
+          "vector_count": 5
+        },
+        {
+          "id": "C4-GAMEEVENTS-08",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-ACCUMULATEINT; UI-C4L-LUA-INTEGER",
+          "vector_count": 5
+        },
+        {
+          "id": "C4-GAMEEVENTS-09",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+          "vector_count": 9
+        },
+        {
+          "id": "C4-GAMEEVENTS-10",
+          "provenance": "CORPUS-public",
+          "evidence": "ICvDLLScriptSystem.h ICvEngineScriptSystem1; CvLuaSupport.cpp CallHook/CallTestAll/CallTestAny/CallAccumulator",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-GAMEEVENTS-11",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4L-GAMEEVENTS-ORDER; MEASURE-C4L-LUA-ROUNDING; MEASURE-C4G-EVENT-PHASE",
+          "vector_count": 0
+        }
+      ],
+      "vector_count": 53
+    },
+    {
+      "file": "c4l-session",
+      "family": "C4-SPSESSION",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-SPSESSION-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+          "vector_count": 6
+        },
+        {
+          "id": "C4-SPSESSION-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+          "vector_count": 6
+        },
+        {
+          "id": "C4-SPSESSION-03",
+          "provenance": "CORPUS-public",
+          "evidence": "CvDllInterfaces.h ICvPreGame1; CvPreGame.cpp isVictory; UI-C4L-PREGAME wrapper cross-check",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-SPSESSION-04",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4L-SESSION-PROFILE; CL-C4G-PREGAME",
+          "vector_count": 0
+        }
+      ],
+      "vector_count": 16
+    },
+    {
+      "file": "c4l-receivers",
+      "family": "C4-RECEIVERS",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-RECEIVERS-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-BOXBUTTON-FACTORY; UI-C4L-BOXBUTTON-TYPE; DATA tag/constructor/type registration links",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-RECEIVERS-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-CONTROL-METATABLE; C4-HANDLES receiver model",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-RECEIVERS-03",
+          "provenance": "CORPUS",
+          "evidence": "CP MPList.lua:371; base MPList.xml ClickEntry/TeamClickEntry; CPK.UI.Control.Kind.lua:55; C4j vfs-winners.json",
+          "vector_count": 4
+        }
+      ],
+      "vector_count": 10
+    },
+    {
+      "file": "c4l-uniticons",
+      "family": "C4-UNITICONS",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-UNITICONS-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-UNIT-OWNER-ART; no-era branch assembly; C4j unit dictionary DATA",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-UNITICONS-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-UNIT-ART-DEFAULTS; UI-C4L-UNIT-ART-ROW",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-UNITICONS-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-UNIT-PORTRAIT; UI-C4L-UNIT-FLAG",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-UNITICONS-04",
+          "provenance": "DATA",
+          "evidence": "c4l-unit-art.json; loaded Units/ArtDefine_UnitInfos/Civilizations",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-UNITICONS-05",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4L-UNIT-ART-ERA; A6-C6E-UNITS; CL-C4G-UI-SELECTION",
+          "vector_count": 0
+        }
+      ],
+      "vector_count": 15
+    },
+    {
+      "file": "c4l-lifecycle",
+      "family": "C4-LIFECYCLE",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-LIFECYCLE-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-INCLUDE-REFRESH; UI-C4L-INCLUDE-ENUM; C4-VFS",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-LIFECYCLE-02",
+          "provenance": "CORPUS",
+          "evidence": "EndGameMenu.xml/Lua OnReplay; GameMenu.xml/Lua OnTouchHelpButton; C4j selected companions; C2-LOAD/C2-LIFETIME",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-LIFECYCLE-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4J-VFS-INCLUDE/OPEN; C4-VFS-09/11; GenericPopup and Tutorial_MainGame selected consumers",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-LIFECYCLE-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-INCLUDE-IDENTITY; UI-C4J-VFS-IMPORT; DATA c4l-include-index.json",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-LIFECYCLE-05",
+          "provenance": "UNKNOWN",
+          "evidence": "C4i-DEFERRED-CONTEXTS; MEASURE-C4L-DEFERRED-ACTIVATION",
+          "vector_count": 0
+        },
+        {
+          "id": "C4-LIFECYCLE-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-INCLUDE-INSERT; UI-C4J-VFS-INCLUDE; DATA c4l-include-index.json",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-LIFECYCLE-07",
+          "provenance": "DATA",
+          "evidence": "c4l-include-index.json; SQLite 3.7.17 read-only source/in-memory activation; all 1868 rows and file identities rechecked",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-LIFECYCLE-08",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4J-ACTIVATION; MEASURE-C4J-INCLUDE-SECOND-PASS; MEASURE-C4J-INCLUDE-ORDER",
+          "vector_count": 0
+        }
+      ],
+      "vector_count": 20
+    },
+    {
+      "file": "c4l-artlabels",
+      "family": "C4-ARTLABELS",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-ARTLABELS-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-ART-STATE-INPUT; DATA case-sensitive state strings",
+          "vector_count": 3
+        },
+        {
+          "id": "C4-ARTLABELS-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-ART-LABEL; DATA exporter string table; C4-RENDERAPI-15",
+          "vector_count": 4
+        },
+        {
+          "id": "C4-ARTLABELS-03",
+          "provenance": "DATA",
+          "evidence": "c4l-art-labels.json; original art-registries.json; c4l-supersessions.json",
+          "vector_count": 3
+        }
+      ],
+      "vector_count": 10
+    }
+  ],
   "data_reproduction": {
-    "source_hashes_verified": 455,
+    "source_hashes_verified": 457,
     "font_join_mappings": 224,
     "font_join_missing": 0,
     "art_corrected_values": 141,
     "five_other_registry_hashes_unchanged": true
-  }
+  },
+  "vector_count": 222,
+  "resolved_rule_count": 46,
+  "unknown_rule_count": 8
 }

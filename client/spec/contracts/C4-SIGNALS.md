@@ -32,3 +32,14 @@ and GameEvents are separate protocols, not extra fixed EXE producer names.
 | C4-SIGNALS-23 | BINARY | UI-C4G-EVENT-PAYLOAD; CL-C4G-AUDIO | AudioPlay2DSound converts argument 1 to a native string and resolves that name through the real audio script/resource provider. A negative resolved identifier raises a Lua error. A nonnegative identifier enters the native sound request with the examined auxiliary float value -1. Call versus CallImmediate retains rule 03. Native-to-Lua delivery remains the explicitly rejected route in rule 11; no synthetic Lua sound-complete event follows. |
 | C4-SIGNALS-24 | BINARY | UI-C4G-EVENT-PAYLOAD; CL-C4G-WORLD-C6 | In the bounded UnitDataEdited route, table argument 1 supplies string keys and finite numeric values converted to float32; use non-NUL keys of at most 11 bytes. Integer arguments 2/3, truth argument 4 and integer argument 5 are retained, and the final native edit flag is true. Native delivery has six arguments: the string-to-float table, integers 2/3, boolean 4, integer 5, and true. Key enumeration follows the supplied Lua table; the rule makes no ordering promise. Actual editing of the render-unit data belongs to C6, not a fabricated core Unit. Oversized keys/counts remain rule 17. |
 | C4-SIGNALS-25 | BINARY | UI-C4G-EVENT-PAYLOAD | SerialEventCameraSetCenterAndZoom checks table argument 1 and reads x/y/z numerically into float32, delivering one three-component vector. ParticleEffectStatsResponse reads its six manifest-named table fields through the native unsigned-number helper; within nonnegative representable integer inputs it preserves the values and delivers one object. Missing/nonnumeric fields yield zero on that helper's examined path; negative values report a diagnostic and yield zero. Fractional rounding and out-of-range values remain unqualified. |
+
+## C4l addendum — yield delivery and dynamic GameEvents
+
+[C4-WORLDHUD-01/02](c4l-world.md) resolves rule 08's delivered coordinates:
+stored signed16 x/y are delivered directly, with z=-(x+y); the selected
+YieldIconManager consumes x/y as grid. Radius outside mode 8 stays
+unspecified, and the selected non-AREA consumers do not read it.
+[C4-GAMEEVENTS](c4l-gameevents.md) supplies rule 13's separate dynamic factory,
+method set, return arity/aggregation and precise synchronous
+CL-C4G-GAMECORE-SURFACE / ICvEngineScriptSystem1 dependency. Neither addendum
+qualifies all native Events emission phases or cross-context ordering.

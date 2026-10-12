@@ -1,0 +1,485 @@
+{
+  "schema": 1,
+  "family": "C4-SPSESSION",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-SPSESSION.wait-sp-start",
+      "rules": [
+        "C4-SPSESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": true,
+        "session_present": true,
+        "member_count": 1,
+        "excluded_count": 0
+      },
+      "expected": {
+        "WaitingForRemotePlayers": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.wait-absent",
+      "rules": [
+        "C4-SPSESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": true,
+        "session_present": false,
+        "member_count": 0,
+        "excluded_count": 0
+      },
+      "expected": {
+        "WaitingForRemotePlayers": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.wait-two-peers",
+      "rules": [
+        "C4-SPSESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": true,
+        "session_present": true,
+        "member_count": 2,
+        "excluded_count": 0
+      },
+      "expected": {
+        "WaitingForRemotePlayers": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.wait-excluded-peer",
+      "rules": [
+        "C4-SPSESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": true,
+        "session_present": true,
+        "member_count": 2,
+        "excluded_count": 1
+      },
+      "expected": {
+        "WaitingForRemotePlayers": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.wait-stop",
+      "rules": [
+        "C4-SPSESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "request": false,
+        "session_present": true,
+        "member_count": 2,
+        "excluded_count": 0
+      },
+      "expected": {
+        "WaitingForRemotePlayers": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.wait-reset",
+      "rules": [
+        "C4-SPSESSION-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-REMOTE-WAIT; UI-C4L-SESSION-RESET; setter assembly",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "session reset",
+        "previous_waiting": true
+      },
+      "expected": {
+        "WaitingForRemotePlayers": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.kicked-sp-zero",
+      "rules": [
+        "C4-SPSESSION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "player": 0,
+        "session_initialized": true,
+        "kicked_indices": []
+      },
+      "expected": {
+        "IsPlayerKicked": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.kicked-sp-last",
+      "rules": [
+        "C4-SPSESSION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "player": 63,
+        "session_initialized": true,
+        "kicked_indices": []
+      },
+      "expected": {
+        "IsPlayerKicked": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.kicked-negative",
+      "rules": [
+        "C4-SPSESSION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "player": -1,
+        "session_initialized": true,
+        "kicked_indices": [
+          0
+        ]
+      },
+      "expected": {
+        "IsPlayerKicked": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.kicked-upper-bound",
+      "rules": [
+        "C4-SPSESSION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "player": 64,
+        "session_initialized": true,
+        "kicked_indices": [
+          0
+        ]
+      },
+      "expected": {
+        "IsPlayerKicked": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.kicked-recorded-kick",
+      "rules": [
+        "C4-SPSESSION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "player": 7,
+        "session_initialized": true,
+        "kicked_indices": [
+          7
+        ]
+      },
+      "expected": {
+        "IsPlayerKicked": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.kicked-reset",
+      "rules": [
+        "C4-SPSESSION-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-KICKED; UI-C4L-SESSION-RESET",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "session reset",
+        "previous_kicked_indices": [
+          0,
+          7,
+          63
+        ]
+      },
+      "expected": {
+        "kicked_indices": [],
+        "flag_count": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPSESSION.victory-0",
+      "rules": [
+        "C4-SPSESSION-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvDllInterfaces.h ICvPreGame1; CvPreGame.cpp isVictory; UI-C4L-PREGAME wrapper cross-check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "loaded_PreGame_identity": "same-engine-session",
+        "victory_vector": [
+          true,
+          false,
+          true
+        ],
+        "victory_index": 0
+      },
+      "expected": {
+        "IsVictory": true,
+        "provider_identity": "same-engine-session"
+      }
+    },
+    {
+      "id": "C4-SPSESSION.victory-1",
+      "rules": [
+        "C4-SPSESSION-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvDllInterfaces.h ICvPreGame1; CvPreGame.cpp isVictory; UI-C4L-PREGAME wrapper cross-check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "loaded_PreGame_identity": "same-engine-session",
+        "victory_vector": [
+          true,
+          false,
+          true
+        ],
+        "victory_index": 1
+      },
+      "expected": {
+        "IsVictory": false,
+        "provider_identity": "same-engine-session"
+      }
+    },
+    {
+      "id": "C4-SPSESSION.victory-2",
+      "rules": [
+        "C4-SPSESSION-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvDllInterfaces.h ICvPreGame1; CvPreGame.cpp isVictory; UI-C4L-PREGAME wrapper cross-check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "loaded_PreGame_identity": "same-engine-session",
+        "victory_vector": [
+          true,
+          false,
+          true
+        ],
+        "victory_index": 2
+      },
+      "expected": {
+        "IsVictory": true,
+        "provider_identity": "same-engine-session"
+      }
+    },
+    {
+      "id": "C4-SPSESSION.victory-3",
+      "rules": [
+        "C4-SPSESSION-03"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvDllInterfaces.h ICvPreGame1; CvPreGame.cpp isVictory; UI-C4L-PREGAME wrapper cross-check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "loaded_PreGame_identity": "same-engine-session",
+        "victory_vector": [
+          true,
+          false,
+          true
+        ],
+        "victory_index": 3
+      },
+      "expected": {
+        "IsVictory": false,
+        "provider_identity": "same-engine-session"
+      }
+    }
+  ]
+}

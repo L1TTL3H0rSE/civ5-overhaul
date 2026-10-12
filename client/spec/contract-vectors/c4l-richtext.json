@@ -1,0 +1,1922 @@
+{
+  "schema": 1,
+  "family": "C4-RICHTEXT",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-RICHTEXT.unknown-tab",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[TAB]V",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "AV",
+        "line_widths": [
+          26
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.unknown-style",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[STYLE]V[STYLE=Title]A",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "AVA",
+        "line_widths": [
+          39
+        ],
+        "font_changes": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.unknown-links",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[LINK=CONCEPT_MOVEMENT]AV[ENDLINK]",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "AV",
+        "line_widths": [
+          26
+        ],
+        "created_link_targets": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.escaped-bracket",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[[ICON_GOLD]",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "[ICON_GOLD]",
+        "icon_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.ordinary-close",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A]V",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "A]V",
+        "line_widths": [
+          32
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.explicit-newline",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[NEWLINE]V",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_lines": [
+          "A",
+          "V"
+        ],
+        "line_widths": [
+          13,
+          13
+        ],
+        "line_y": [
+          0,
+          30
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.case-sensitive",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[tab][newline][Icon_GOLD]V",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "AV",
+        "line_widths": [
+          26
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.missing-icon",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_RES_ALUMINNUM]V",
+        "markup": true,
+        "font": "TwCenMT22"
+      },
+      "expected": {
+        "visible_text": "AV",
+        "line_widths": [
+          26
+        ],
+        "icon_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.markup-disabled",
+      "rules": [
+        "C4-RICHTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[TAB]",
+        "markup": false
+      },
+      "expected": {
+        "visible_text": "A[TAB]",
+        "token_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.color-nesting",
+      "rules": [
+        "C4-RICHTEXT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE; UI-C4L-COLOR-LOOKUP",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[COLOR:255:0:0:255]V[COLOR:0:0:255:255]A[/COLOR]V[/COLOR]A",
+        "initial_palette": {
+          "primary": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "secondary": [
+            10,
+            20,
+            30,
+            255
+          ],
+          "tertiary": [
+            50,
+            60,
+            70,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "glyph_primary_rgba8": [
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            0,
+            0,
+            255,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "final_stack_depth": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.endcolor-retains-depth",
+      "rules": [
+        "C4-RICHTEXT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE; UI-C4L-COLOR-LOOKUP",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[COLOR:255:0:0:255]A[COLOR:0:0:255:255]V[ENDCOLOR]A[/COLOR]V",
+        "initial_palette": {
+          "primary": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "secondary": [
+            10,
+            20,
+            30,
+            255
+          ],
+          "tertiary": [
+            50,
+            60,
+            70,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "glyph_primary_rgba8": [
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            0,
+            0,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ]
+        ],
+        "final_stack_depth": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.unknown-color",
+      "rules": [
+        "C4-RICHTEXT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE; UI-C4L-COLOR-LOOKUP",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[COLOR_C4L_ABSENT]V[/COLOR]A",
+        "initial_palette": {
+          "primary": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "secondary": [
+            10,
+            20,
+            30,
+            255
+          ],
+          "tertiary": [
+            50,
+            60,
+            70,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "glyph_primary_rgba8": [
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "final_stack_depth": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.direct-primary",
+      "rules": [
+        "C4-RICHTEXT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE; UI-C4L-COLOR-LOOKUP",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[COLOR0:255:0:0:255]A[/COLOR]V",
+        "initial_palette": {
+          "primary": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "secondary": [
+            10,
+            20,
+            30,
+            255
+          ],
+          "tertiary": [
+            50,
+            60,
+            70,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "glyph_primary_rgba8": [
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "final_stack_depth": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.direct-secondary",
+      "rules": [
+        "C4-RICHTEXT-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-PARSE; UI-C4L-COLOR-LOOKUP",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[COLOR1:1:2:3:4]A[ENDCOLOR]V",
+        "initial_palette": {
+          "primary": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "secondary": [
+            10,
+            20,
+            30,
+            255
+          ],
+          "tertiary": [
+            50,
+            60,
+            70,
+            255
+          ]
+        }
+      },
+      "expected": {
+        "glyph_primary_rgba8": [
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "glyph_secondary_rgba8": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            10,
+            20,
+            30,
+            255
+          ]
+        ],
+        "final_stack_depth": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.mapping-icon_gold",
+      "rules": [
+        "C4-RICHTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "icon_name": "ICON_GOLD",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "texture_key": "ICON_FONT_TEXTURE_DEFAULT",
+        "font_file": "FontIcons",
+        "glyph_id": 3,
+        "advance": 22,
+        "metric_extent": [
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "id": "C4-RICHTEXT.mapping-icon_res_aluminum",
+      "rules": [
+        "C4-RICHTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "icon_name": "ICON_RES_ALUMINUM",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "texture_key": "ICON_FONT_TEXTURE_DEFAULT",
+        "font_file": "FontIcons",
+        "glyph_id": 14,
+        "advance": 22,
+        "metric_extent": [
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "id": "C4-RICHTEXT.mapping-icon_font_texture_dlc_07",
+      "rules": [
+        "C4-RICHTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "icon_name": "ICON_RES_COCOA",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "texture_key": "ICON_FONT_TEXTURE_DLC_07",
+        "font_file": "FontIcons_DLC_07",
+        "glyph_id": 1,
+        "metric_extent": [
+          44,
+          22
+        ]
+      }
+    },
+    {
+      "id": "C4-RICHTEXT.mapping-icon_font_texture_cp",
+      "rules": [
+        "C4-RICHTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "icon_name": "ICON_AIRPORT",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "texture_key": "ICON_FONT_TEXTURE_CP",
+        "font_file": "CommunityFontIconAtlas",
+        "glyph_id": 1,
+        "metric_extent": [
+          256,
+          192
+        ]
+      }
+    },
+    {
+      "id": "C4-RICHTEXT.mapping-typo-absent",
+      "rules": [
+        "C4-RICHTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "icon_name": "ICON_RES_ALUMINNUM",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "mapping": null,
+        "emitted_glyphs": 0
+      }
+    },
+    {
+      "id": "C4-RICHTEXT.mapping-inventory",
+      "rules": [
+        "C4-RICHTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-font-icons.json; loaded IconFontMapping/IconFontTextures/Colors; hashed GGXML",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "mappings": 224,
+        "texture_keys": 4,
+        "missing_glyphs": 0,
+        "named_colors": 244
+      }
+    },
+    {
+      "id": "C4-RICHTEXT.icon-placement-main22",
+      "rules": [
+        "C4-RICHTEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-LAYOUT; UI-C4C-INLINE-GLYPHS; C4-GLYPHS-02/03/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pen": [
+          0,
+          0
+        ],
+        "main_baseline": 15,
+        "icon": {
+          "baseline": 6,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originy": 22,
+          "width": 22,
+          "height": 22,
+          "spacing": 0,
+          "metric_extent": [
+            256,
+            256
+          ],
+          "uv_origin": [
+            0,
+            0
+          ]
+        },
+        "main_line_step": 30
+      },
+      "expected": {
+        "quad": [
+          0,
+          -1,
+          22,
+          22
+        ],
+        "uv_rect_xywh": [
+          0.0,
+          0.0,
+          0.0859375,
+          0.0859375
+        ],
+        "advance": 22,
+        "line_step": 30
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.icon-placement-main16",
+      "rules": [
+        "C4-RICHTEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-LAYOUT; UI-C4C-INLINE-GLYPHS; C4-GLYPHS-02/03/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pen": [
+          13,
+          30
+        ],
+        "main_baseline": 12,
+        "icon": {
+          "baseline": 6,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originy": 22,
+          "width": 22,
+          "height": 22,
+          "spacing": 0,
+          "metric_extent": [
+            256,
+            256
+          ],
+          "uv_origin": [
+            22,
+            0
+          ]
+        },
+        "main_line_step": 30
+      },
+      "expected": {
+        "quad": [
+          13,
+          26,
+          22,
+          22
+        ],
+        "uv_rect_xywh": [
+          0.0859375,
+          0.0,
+          0.0859375,
+          0.0859375
+        ],
+        "advance": 22,
+        "line_step": 30
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.icon-placement-declared-padding",
+      "rules": [
+        "C4-RICHTEXT-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-LAYOUT; UI-C4C-INLINE-GLYPHS; C4-GLYPHS-02/03/04",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pen": [
+          5,
+          40
+        ],
+        "main_baseline": 15,
+        "icon": {
+          "baseline": 6,
+          "a": 2,
+          "b": 18,
+          "c": 0,
+          "originy": 20,
+          "width": 18,
+          "height": 20,
+          "spacing": 1,
+          "metric_extent": [
+            64,
+            32
+          ],
+          "uv_origin": [
+            20,
+            2
+          ]
+        },
+        "main_line_step": 30
+      },
+      "expected": {
+        "quad": [
+          6,
+          40,
+          20,
+          22
+        ],
+        "uv_rect_xywh": [
+          0.296875,
+          0.03125,
+          0.3125,
+          0.6875
+        ],
+        "advance": 20,
+        "line_step": 30
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-equal",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "wrap_width": 35,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          35
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-overflow",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "wrap_width": 34,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          13,
+          22
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-larger",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "wrap_width": 36,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          35
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-two-icons-equal",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[ICON_GOLD][ICON_GOLD]",
+        "wrap_width": 44,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          44
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-two-icons-overflow",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[ICON_GOLD][ICON_GOLD]",
+        "wrap_width": 43,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          22,
+          22
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-long-word",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "AAA",
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          13,
+          13,
+          13
+        ],
+        "line_count": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-explicit-preserves-space",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[NEWLINE] V",
+        "wrap_width": 50,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          13,
+          19
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.wrap-wrap-suppresses-space",
+      "rules": [
+        "C4-RICHTEXT-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A V",
+        "wrap_width": 13,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          13,
+          13
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-icon-word-equal",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A [ICON_GOLD]",
+        "wrap_width": 41,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          19,
+          22
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-icon-word-fits",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A [ICON_GOLD]",
+        "wrap_width": 42,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          41
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-icon-word-overflow",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A [ICON_GOLD]",
+        "wrap_width": 35,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          19,
+          22
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-color-word-equal",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A [COLOR:255:0:0:255]A[/COLOR]A",
+        "wrap_width": 45,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          19,
+          26
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-color-word-fits",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A [COLOR:255:0:0:255]A[/COLOR]A",
+        "wrap_width": 46,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          45
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-text-after-icon",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[ICON_GOLD] A",
+        "wrap_width": 41,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          28,
+          13
+        ],
+        "line_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-text-after-icon-fits",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[ICON_GOLD] A",
+        "wrap_width": 42,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          41
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.word-source-leading-space-quirk",
+      "rules": [
+        "C4-RICHTEXT-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-WRAP; UI-C4L-TEXT-BREAK-DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": " A [ICON_GOLD]",
+        "wrap_width": 47,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons",
+        "default_breaks": [
+          " "
+        ]
+      },
+      "expected": {
+        "line_widths": [
+          47
+        ],
+        "line_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.truncate-untruncated-equality",
+      "rules": [
+        "C4-RICHTEXT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "truncate_width": 35,
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons"
+      },
+      "expected": {
+        "display_markup": "A[ICON_GOLD]",
+        "display_width": 35,
+        "truncation_active": false,
+        "automatic_wrap_count": 0,
+        "stored_text": "A[ICON_GOLD]"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.truncate-drop-atomic-icon",
+      "rules": [
+        "C4-RICHTEXT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "truncate_width": 34,
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons"
+      },
+      "expected": {
+        "display_markup": "A...",
+        "display_width": 28,
+        "truncation_active": true,
+        "automatic_wrap_count": 0,
+        "stored_text": "A[ICON_GOLD]"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.truncate-drop-everything",
+      "rules": [
+        "C4-RICHTEXT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "truncate_width": 27,
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons"
+      },
+      "expected": {
+        "display_markup": "...",
+        "display_width": 15,
+        "truncation_active": true,
+        "automatic_wrap_count": 0,
+        "stored_text": "A[ICON_GOLD]"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.truncate-marker-exceeds-bound",
+      "rules": [
+        "C4-RICHTEXT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "A[ICON_GOLD]",
+        "truncate_width": 10,
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons"
+      },
+      "expected": {
+        "display_markup": "...",
+        "display_width": 15,
+        "truncation_active": true,
+        "automatic_wrap_count": 0,
+        "stored_text": "A[ICON_GOLD]"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.truncate-icon-first",
+      "rules": [
+        "C4-RICHTEXT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[ICON_GOLD]A",
+        "truncate_width": 34,
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons"
+      },
+      "expected": {
+        "display_markup": "...",
+        "display_width": 15,
+        "truncation_active": true,
+        "automatic_wrap_count": 0,
+        "stored_text": "[ICON_GOLD]A"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.truncate-retain-icon",
+      "rules": [
+        "C4-RICHTEXT-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-TRUNCATE; UI-C4L-TEXT-LAYOUT",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "text": "[ICON_GOLD]AA",
+        "truncate_width": 37,
+        "wrap_width": 20,
+        "font": "TwCenMT22",
+        "icon_font": "FontIcons"
+      },
+      "expected": {
+        "display_markup": "[ICON_GOLD]...",
+        "display_width": 37,
+        "truncation_active": true,
+        "automatic_wrap_count": 0,
+        "stored_text": "[ICON_GOLD]AA"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.get-text-literal-key",
+      "rules": [
+        "C4-RICHTEXT-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-SET; UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetText",
+        "text": "TXT_KEY_C4L",
+        "truncate_width": null
+      },
+      "expected": {
+        "GetText": "TXT_KEY_C4L",
+        "implicit_localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.get-text-skipped-token",
+      "rules": [
+        "C4-RICHTEXT-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-SET; UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetText",
+        "text": "A[TAB]V",
+        "truncate_width": null
+      },
+      "expected": {
+        "GetText": "A[TAB]V",
+        "implicit_localization_calls": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-RICHTEXT.get-text-truncated",
+      "rules": [
+        "C4-RICHTEXT-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-SET; UI-C4L-TEXT-PARSE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+        "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "SetText",
+        "text": "A[ICON_GOLD]",
+        "truncate_width": 27
+      },
+      "expected": {
+        "GetText": "A[ICON_GOLD]",
+        "implicit_localization_calls": 0
+      },
+      "confidence": "high"
+    }
+  ]
+}

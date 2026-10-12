@@ -1,0 +1,865 @@
+{
+  "schema": 1,
+  "family": "C4-LIFECYCLE",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-LIFECYCLE.refresh-null-repeats",
+      "rules": [
+        "C4-LIFECYCLE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-REFRESH; UI-C4L-INCLUDE-ENUM; C4-VFS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_list": [
+          "stale.lua"
+        ],
+        "global_enumeration": [
+          "a.lua",
+          "b.lua"
+        ],
+        "secondary_index_enumeration": null,
+        "null_secondary_means_global": true
+      },
+      "expected": {
+        "IncludeFileList": [
+          "a.lua",
+          "b.lua",
+          "a.lua",
+          "b.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.refresh-empty-secondary",
+      "rules": [
+        "C4-LIFECYCLE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-REFRESH; UI-C4L-INCLUDE-ENUM; C4-VFS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_list": [
+          "stale.lua"
+        ],
+        "global_enumeration": [
+          "a.lua",
+          "b.lua"
+        ],
+        "secondary_index_enumeration": [],
+        "null_secondary_means_global": true
+      },
+      "expected": {
+        "IncludeFileList": [
+          "a.lua",
+          "b.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.refresh-preserve-duplicates",
+      "rules": [
+        "C4-LIFECYCLE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-REFRESH; UI-C4L-INCLUDE-ENUM; C4-VFS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "previous_list": [
+          "stale.lua"
+        ],
+        "global_enumeration": [
+          "a.lua"
+        ],
+        "secondary_index_enumeration": [
+          "a.lua",
+          "c.lua"
+        ],
+        "null_secondary_means_global": true
+      },
+      "expected": {
+        "IncludeFileList": [
+          "a.lua",
+          "a.lua",
+          "c.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.deferred-replay-hidden",
+      "rules": [
+        "C4-LIFECYCLE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EndGameMenu.xml/Lua OnReplay; GameMenu.xml/Lua OnTouchHelpButton; C4j selected companions; C2-LOAD/C2-LIFETIME",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "child": "EndGameReplay",
+        "DeferLoad": true,
+        "already_constructed": false,
+        "source_owned_show_request": false,
+        "touch_enabled": false,
+        "other_action_prerequisites_met": true
+      },
+      "expected": {
+        "initial_chunk_runs": 0,
+        "qualification": "NOT RUN; no show request"
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.deferred-replay-shown",
+      "rules": [
+        "C4-LIFECYCLE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EndGameMenu.xml/Lua OnReplay; GameMenu.xml/Lua OnTouchHelpButton; C4j selected companions; C2-LOAD/C2-LIFETIME",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "child": "EndGameReplay",
+        "DeferLoad": true,
+        "already_constructed": false,
+        "source_owned_show_request": true,
+        "touch_enabled": false,
+        "other_action_prerequisites_met": true
+      },
+      "expected": {
+        "initial_chunk_runs": 1,
+        "constructed": true,
+        "hidden": false
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.deferred-touch-shown",
+      "rules": [
+        "C4-LIFECYCLE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EndGameMenu.xml/Lua OnReplay; GameMenu.xml/Lua OnTouchHelpButton; C4j selected companions; C2-LOAD/C2-LIFETIME",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "child": "TouchControlsMenu",
+        "DeferLoad": true,
+        "already_constructed": false,
+        "source_owned_show_request": true,
+        "touch_enabled": true,
+        "other_action_prerequisites_met": true
+      },
+      "expected": {
+        "initial_chunk_runs": 1,
+        "constructed": true,
+        "hidden": false
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.deferred-replay-reshown",
+      "rules": [
+        "C4-LIFECYCLE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EndGameMenu.xml/Lua OnReplay; GameMenu.xml/Lua OnTouchHelpButton; C4j selected companions; C2-LOAD/C2-LIFETIME",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "child": "EndGameReplay",
+        "DeferLoad": true,
+        "already_constructed": true,
+        "source_owned_show_request": true,
+        "touch_enabled": false,
+        "other_action_prerequisites_met": true
+      },
+      "expected": {
+        "initial_chunk_runs": 0,
+        "constructed": true,
+        "hidden": false
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.allmatch-repeated",
+      "rules": [
+        "C4-LIFECYCLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE/OPEN; C4-VFS-09/11; GenericPopup and Tutorial_MainGame selected consumers",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matched_paths": [
+          "a.lua",
+          "a.lua"
+        ],
+        "VFS_open_winners": {
+          "a.lua": "mod/a.lua"
+        }
+      },
+      "expected": {
+        "returned_paths": [
+          "a.lua",
+          "a.lua"
+        ],
+        "executed_sources": [
+          "mod/a.lua",
+          "mod/a.lua"
+        ],
+        "execution_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.allmatch-ordered",
+      "rules": [
+        "C4-LIFECYCLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE/OPEN; C4-VFS-09/11; GenericPopup and Tutorial_MainGame selected consumers",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matched_paths": [
+          "b.lua",
+          "a.lua"
+        ],
+        "VFS_open_winners": {
+          "a.lua": "mod/a.lua",
+          "b.lua": "base/b.lua"
+        }
+      },
+      "expected": {
+        "returned_paths": [
+          "b.lua",
+          "a.lua"
+        ],
+        "executed_sources": [
+          "base/b.lua",
+          "mod/a.lua"
+        ],
+        "execution_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.allmatch-two-paths-one-winner",
+      "rules": [
+        "C4-LIFECYCLE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS-INCLUDE/OPEN; C4-VFS-09/11; GenericPopup and Tutorial_MainGame selected consumers",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "matched_paths": [
+          "base/a.lua",
+          "dlc/a.lua"
+        ],
+        "VFS_open_winners": {
+          "base/a.lua": "mod/a.lua",
+          "dlc/a.lua": "mod/a.lua"
+        }
+      },
+      "expected": {
+        "returned_paths": [
+          "base/a.lua",
+          "dlc/a.lua"
+        ],
+        "executed_sources": [
+          "mod/a.lua",
+          "mod/a.lua"
+        ],
+        "execution_count": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.index-identity-empty-success",
+      "rules": [
+        "C4-LIFECYCLE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-IDENTITY; UI-C4J-VFS-IMPORT; DATA c4l-include-index.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "activation_rebuild": "successful",
+        "active_import_query": []
+      },
+      "expected": {
+        "secondary_nonnull": true,
+        "global_contains_same_index": true,
+        "secondary_lua": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.index-identity-lua-success",
+      "rules": [
+        "C4-LIFECYCLE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-IDENTITY; UI-C4J-VFS-IMPORT; DATA c4l-include-index.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "activation_rebuild": "successful",
+        "active_import_query": [
+          {
+            "path": "mods/A/x.lua",
+            "exists": true
+          }
+        ]
+      },
+      "expected": {
+        "secondary_nonnull": true,
+        "global_contains_same_index": true,
+        "secondary_lua": [
+          "mods/A/x.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.index-identity-missing-skipped",
+      "rules": [
+        "C4-LIFECYCLE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-IDENTITY; UI-C4J-VFS-IMPORT; DATA c4l-include-index.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "activation_rebuild": "successful",
+        "active_import_query": [
+          {
+            "path": "mods/A/x.lua",
+            "exists": false
+          }
+        ]
+      },
+      "expected": {
+        "secondary_nonnull": true,
+        "global_contains_same_index": true,
+        "secondary_lua": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.chain-same-bucket",
+      "rules": [
+        "C4-LIFECYCLE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-INSERT; UI-C4J-VFS-INCLUDE; DATA c4l-include-index.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "query_rows": [
+          {
+            "name": "infoaddicthooks.lua",
+            "exists": true
+          },
+          {
+            "name": "ige_strategicmap.lua",
+            "exists": true
+          }
+        ],
+        "bucket": 5778
+      },
+      "expected": {
+        "enumerated_keys": [
+          "infoaddicthooks.lua",
+          "ige_strategicmap.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.chain-replacement-reappends",
+      "rules": [
+        "C4-LIFECYCLE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-INSERT; UI-C4J-VFS-INCLUDE; DATA c4l-include-index.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "query_rows": [
+          {
+            "name": "infoaddicthooks.lua",
+            "exists": true
+          },
+          {
+            "name": "ige_strategicmap.lua",
+            "exists": true
+          },
+          {
+            "name": "infoaddicthooks.lua",
+            "exists": true
+          }
+        ],
+        "bucket": 5778
+      },
+      "expected": {
+        "enumerated_keys": [
+          "ige_strategicmap.lua",
+          "infoaddicthooks.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.chain-missing-retains",
+      "rules": [
+        "C4-LIFECYCLE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-INCLUDE-INSERT; UI-C4J-VFS-INCLUDE; DATA c4l-include-index.json",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "query_rows": [
+          {
+            "name": "infoaddicthooks.lua",
+            "exists": true
+          },
+          {
+            "name": "ige_strategicmap.lua",
+            "exists": true
+          },
+          {
+            "name": "infoaddicthooks.lua",
+            "exists": false
+          }
+        ],
+        "bucket": 5778
+      },
+      "expected": {
+        "enumerated_keys": [
+          "infoaddicthooks.lua",
+          "ige_strategicmap.lua"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LIFECYCLE.owner-secondary",
+      "rules": [
+        "C4-LIFECYCLE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-include-index.json; SQLite 3.7.17 read-only source/in-memory activation; all 1868 rows and file identities rechecked",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active from vfs-winners.json",
+        "input_manifest": "c4l-include-index.json"
+      },
+      "expected": {
+        "lua_count": 260,
+        "secondary_lua_sha256_canonical": "b9d4dd13f15c1127709160ef691af556521e50edb1711bac3ca77b8f5c241f19",
+        "same_bucket_groups": {
+          "5778": [
+            "infoaddicthooks.lua",
+            "ige_strategicmap.lua"
+          ],
+          "8807": [
+            "choosepantheonpopup.lua",
+            "religionoverview.lua"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.owner-generic-popup",
+      "rules": [
+        "C4-LIFECYCLE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-include-index.json; SQLite 3.7.17 read-only source/in-memory activation; all 1868 rows and file identities rechecked",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active from vfs-winners.json",
+        "pattern": "InGame\\PopupsGeneric\\%w+Popup.lua",
+        "all": true,
+        "activation_rebuild": "successful"
+      },
+      "expected": {
+        "matched_paths": [
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/PuppetCityPopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmCommandPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmCityTaskPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/PuppetCityPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua"
+        ],
+        "opened_sources": [
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+            "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+            "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+          },
+          {
+            "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+            "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+            "sha256": "5fa67b1d096192e03316aeef2c306eb7dd9a1c6f90a84e8ea3ec19a0e3e728b7"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+            "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+            "sha256": "0accad73130731ee16edd458d00bf970b79660ee5555faf4b1e78a275ac4fb88"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+            "sha256": "71a2c046a822382df79362f842e998ed5c016e9656f08a18a9a947f4071677e5"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+            "sha256": "bd1e85e40dbfda9b4f4d8ad15438156b042f0637696073f7a1ca42b4a0c821e8"
+          },
+          {
+            "path": "game/Assets/DLC/UI_bc1/Improvements/ConfirmCommandPopup.lua",
+            "sha256": "fef0e26b54bd29cbc6008ee7b69fe442a2ba84742266d8cb3faf35f037213838"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+            "sha256": "25ef9ac6d3ee5a22509975829e7f4ca55bb7da5a5ab84c146d4d52176d4a1691"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+            "sha256": "a15e368f2c0bdeccb164ff5970a7ff67646eec16c3f0a3a33fdc59115678a6f0"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+            "sha256": "b3577627066bb5e55f128efcc7e3e64f300285b659d78e275ccffa2e664cef43"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+            "sha256": "88220e619162a5ea484141d080a32a345511b66b36b73e7e0314152dce36b619"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+            "sha256": "2e345e0607dffe8008cd8d15aeb7afdafad4eb4cc69dbc8e36a731fea7e1ba67"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+            "sha256": "52d1d63f95a152054fe4d51fb01b55cc4893db45fdd6bd01ee3a6fea51ba9a07"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+            "sha256": "d734af0fdf58a12722d9516dd7f7385e4f364659999f241ecf1c5465778e531c"
+          },
+          {
+            "path": "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+            "sha256": "a54ea311545032acc49962fb8b64ead37c2633133264058133ce0df4b290f2b2"
+          },
+          {
+            "path": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+            "sha256": "144cc033a8cbba7e48df1e927f5d47be0453da774f08b5f516b10fad24e53401"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+            "sha256": "41864dcaae1b9826fc934d5ed8504b59bcd3e8960a59aff0bc72ebe6fae052b0"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+            "sha256": "61fa8d4a8b5bf0c307ed92714174fb081f1fd77670eefccf151e1a1b067219b8"
+          },
+          {
+            "path": "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua",
+            "sha256": "3596d6ebc677ad9d2d5fed2876fd517f9a9ffe43c0ac16905ce5a073dbe612d6"
+          }
+        ],
+        "secondary_matches": [],
+        "match_count": 21
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.owner-tutorial-includes",
+      "rules": [
+        "C4-LIFECYCLE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-include-index.json; SQLite 3.7.17 read-only source/in-memory activation; all 1868 rows and file identities rechecked",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active from vfs-winners.json",
+        "pattern": "TutorialInclude[%w_]+.lua",
+        "all": true,
+        "activation_rebuild": "successful"
+      },
+      "expected": {
+        "matched_paths": [
+          "game/Assets/DLC/Expansion2/Tutorial/Lua/TutorialInclude_Expansion2.lua",
+          "game/Assets/DLC/Expansion/Tutorial/lua/TutorialInclude_Expansion1.lua"
+        ],
+        "opened_sources": [
+          {
+            "path": "game/Assets/DLC/Expansion2/Tutorial/Lua/TutorialInclude_Expansion2.lua",
+            "sha256": "13622632c7de03294bd46cae5d61679ea5943085da80364c2cd4b9f6ba360e07"
+          },
+          {
+            "path": "game/Assets/DLC/Expansion/Tutorial/lua/TutorialInclude_Expansion1.lua",
+            "sha256": "9b50f2ac6278875a339aa05752ad8a680c83be46d6647739e65967b9011273c2"
+          }
+        ],
+        "secondary_matches": [],
+        "match_count": 2
+      }
+    },
+    {
+      "id": "C4-LIFECYCLE.owner-absent-module",
+      "rules": [
+        "C4-LIFECYCLE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-include-index.json; SQLite 3.7.17 read-only source/in-memory activation; all 1868 rows and file identities rechecked",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua",
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "profile": "owner-nine-active from vfs-winners.json",
+        "pattern": "IntrigueHelper",
+        "all": false,
+        "activation_rebuild": "successful"
+      },
+      "expected": {
+        "matched_paths": [],
+        "opened_sources": [],
+        "secondary_matches": [],
+        "match_count": 0
+      }
+    }
+  ]
+}

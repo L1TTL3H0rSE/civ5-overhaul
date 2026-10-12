@@ -17,3 +17,12 @@ Rule 03 intentionally adds **both** baseline contributions: the icon's
 loaded quad already contains I, and the icon draw branch adds B. Applying
 only the surrounding baseline would shift the FontIcons case upward by six
 logical units. Ordinary text glyphs continue to use C2-TEXT-03.
+
+## C4l addendum — bounded mixed-run closure
+
+[C4-RICHTEXT](c4l-richtext.md) closes bitmap markup parsing, missing-token
+behavior and mixed wrapping/truncation with supplied metrics. Its DATA joins
+all 224 loaded icon names through four texture keys. This narrows
+MEASURE-C4C-INLINE in rule 06, without changing old vectors or qualifying
+selected native font resources, ReduceOnTruncate, tint/state, final pixels or
+all 256 historical diagnostics. Rule 03's two-baseline icon placement remains.

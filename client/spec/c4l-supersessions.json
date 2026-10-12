@@ -1,0 +1,27 @@
+{
+  "schema": "C4l-supersessions-1",
+  "heading": "C4l addendum",
+  "convention": "Historical vector bodies remain unchanged; document changelog marks these expectations superseded.",
+  "vectors": [
+    {
+      "old_file": "contract-vectors/C4-ARTREG.json",
+      "old_id": "C4-ARTREG.era-state-canonical",
+      "old_vector_sha256_canonical": "c7054b0199682658a0a0fb1d05b9f67d52764bcd80c549d34928406e3d6cc50c",
+      "replacement_file": "contract-vectors/c4l-artlabels.json",
+      "replacement_id": "C4-ARTLABELS.era-state-canonical"
+    },
+    {
+      "old_file": "contract-vectors/C4-ARTREG.json",
+      "old_id": "C4-ARTREG.owner-landmark-registry-hashes",
+      "old_vector_sha256_canonical": "6af25e18a3f84254ec37f06dcbdf017023cdfab1a2ac45434a47fba536e0b270",
+      "replacement_file": "contract-vectors/c4l-artlabels.json",
+      "replacement_id": "C4-ARTLABELS.owner-landmark-registry-hashes"
+    }
+  ],
+  "artifact": {
+    "old": "art-registries.json",
+    "addendum": "c4l-art-labels.json",
+    "changed_registry": "Improvements",
+    "changed_value_count": 141
+  }
+}

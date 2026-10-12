@@ -1,0 +1,2350 @@
+{
+  "schema": 1,
+  "family": "C4-GAMEEVENTS",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-GAMEEVENTS.factory-PlayerDoTurn",
+      "rules": [
+        "C4-GAMEEVENTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-FACTORY; UI-C4L-GAMEEVENT-CONTEXT; UI-C4L-GAMEEVENT-METHODS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespace": "A",
+        "lookup_sequence": [
+          "PlayerDoTurn",
+          "PlayerDoTurn"
+        ]
+      },
+      "expected": {
+        "same_wrapper_on_repeat": true,
+        "method_names": [
+          "Add",
+          "Count",
+          "Remove",
+          "RemoveAll",
+          "Call",
+          "TestAll",
+          "TestAny",
+          "Accumulate",
+          "AccumulateINT"
+        ],
+        "local_count": 0,
+        "callable_as_function": false,
+        "protected_metatable": {}
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.factory-CityCanConstruct",
+      "rules": [
+        "C4-GAMEEVENTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-FACTORY; UI-C4L-GAMEEVENT-CONTEXT; UI-C4L-GAMEEVENT-METHODS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespace": "A",
+        "lookup_sequence": [
+          "CityCanConstruct",
+          "CityCanConstruct"
+        ]
+      },
+      "expected": {
+        "same_wrapper_on_repeat": true,
+        "method_names": [
+          "Add",
+          "Count",
+          "Remove",
+          "RemoveAll",
+          "Call",
+          "TestAll",
+          "TestAny",
+          "Accumulate",
+          "AccumulateINT"
+        ],
+        "local_count": 0,
+        "callable_as_function": false,
+        "protected_metatable": {}
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.factory-C4lSyntheticName",
+      "rules": [
+        "C4-GAMEEVENTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-FACTORY; UI-C4L-GAMEEVENT-CONTEXT; UI-C4L-GAMEEVENT-METHODS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespace": "A",
+        "lookup_sequence": [
+          "C4lSyntheticName",
+          "C4lSyntheticName"
+        ]
+      },
+      "expected": {
+        "same_wrapper_on_repeat": true,
+        "method_names": [
+          "Add",
+          "Count",
+          "Remove",
+          "RemoveAll",
+          "Call",
+          "TestAll",
+          "TestAny",
+          "Accumulate",
+          "AccumulateINT"
+        ],
+        "local_count": 0,
+        "callable_as_function": false,
+        "protected_metatable": {}
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.context-local-wrappers",
+      "rules": [
+        "C4-GAMEEVENTS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-FACTORY; UI-C4L-GAMEEVENT-CONTEXT; UI-C4L-GAMEEVENT-METHODS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "namespaces": [
+          "context A",
+          "context B",
+          "engine registry"
+        ],
+        "event_name": "PlayerDoTurn"
+      },
+      "expected": {
+        "namespace_tables_distinct": true,
+        "event_wrappers_distinct": true,
+        "shared_name_bus": true,
+        "initial_local_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.add-one",
+      "rules": [
+        "C4-GAMEEVENTS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-LIST",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_callbacks": [],
+        "last_argument": "f",
+        "other_wrapper_count": 7
+      },
+      "expected": {
+        "local_callbacks": [
+          "f"
+        ],
+        "Count": 1,
+        "returns": [
+          "f"
+        ],
+        "other_wrapper_count": 7
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.add-duplicate",
+      "rules": [
+        "C4-GAMEEVENTS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-LIST",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_callbacks": [
+          "f"
+        ],
+        "last_argument": "f",
+        "other_wrapper_count": 7
+      },
+      "expected": {
+        "local_callbacks": [
+          "f",
+          "f"
+        ],
+        "Count": 2,
+        "returns": [
+          "f"
+        ],
+        "other_wrapper_count": 7
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.add-nil",
+      "rules": [
+        "C4-GAMEEVENTS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-LIST",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_callbacks": [
+          "f"
+        ],
+        "last_argument": null,
+        "other_wrapper_count": 7
+      },
+      "expected": {
+        "local_callbacks": [
+          "f"
+        ],
+        "Count": 1,
+        "returns": [
+          null
+        ],
+        "other_wrapper_count": 7
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.add-unchecked-nonfunction",
+      "rules": [
+        "C4-GAMEEVENTS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-LIST",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "local_callbacks": [],
+        "last_argument": 17,
+        "other_wrapper_count": 7
+      },
+      "expected": {
+        "local_callbacks": [
+          17
+        ],
+        "Count": 1,
+        "returns": [
+          17
+        ],
+        "other_wrapper_count": 7
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.remove-single",
+      "rules": [
+        "C4-GAMEEVENTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-REMOVE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Remove",
+        "local_callbacks": [
+          "a",
+          "b",
+          "c"
+        ],
+        "last_argument": "b"
+      },
+      "expected": {
+        "local_callbacks": [
+          "a",
+          "c"
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.remove-adjacent",
+      "rules": [
+        "C4-GAMEEVENTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-REMOVE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Remove",
+        "local_callbacks": [
+          "a",
+          "a",
+          "b"
+        ],
+        "last_argument": "a"
+      },
+      "expected": {
+        "local_callbacks": [
+          "a",
+          "b"
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.remove-separated",
+      "rules": [
+        "C4-GAMEEVENTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-REMOVE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Remove",
+        "local_callbacks": [
+          "a",
+          "b",
+          "a"
+        ],
+        "last_argument": "a"
+      },
+      "expected": {
+        "local_callbacks": [
+          "b"
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.remove-absent",
+      "rules": [
+        "C4-GAMEEVENTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-REMOVE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Remove",
+        "local_callbacks": [
+          "a"
+        ],
+        "last_argument": "z"
+      },
+      "expected": {
+        "local_callbacks": [
+          "a"
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.remove-all",
+      "rules": [
+        "C4-GAMEEVENTS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-REMOVE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "RemoveAll",
+        "local_callbacks": [
+          "a",
+          "a",
+          "b"
+        ],
+        "other_wrapper_callbacks": [
+          "z"
+        ]
+      },
+      "expected": {
+        "local_callbacks": [],
+        "other_wrapper_callbacks": [
+          "z"
+        ],
+        "returns": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.dispatch-continues-after-error",
+      "rules": [
+        "C4-GAMEEVENTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-DISPATCH; UI-C4L-PROTECTED-CALLBACK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Call",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                true
+              ]
+            },
+            {
+              "id": "b",
+              "error": "synthetic"
+            },
+            {
+              "id": "c",
+              "returns": [
+                true
+              ]
+            }
+          ]
+        ],
+        "arguments": [
+          12,
+          "x"
+        ]
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a",
+          "b",
+          "c"
+        ],
+        "error_callbacks": [
+          "b"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.dispatch-keeps-index-order",
+      "rules": [
+        "C4-GAMEEVENTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-DISPATCH; UI-C4L-PROTECTED-CALLBACK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAll",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                false
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                true
+              ]
+            },
+            {
+              "id": "c",
+              "returns": [
+                true
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a",
+          "b",
+          "c"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.dispatch-first-result",
+      "rules": [
+        "C4-GAMEEVENTS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-DISPATCH; UI-C4L-PROTECTED-CALLBACK",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAny",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                false,
+                true
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                false
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testall-empty",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAll",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          []
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "trace": [],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testall-lua-truth",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAll",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                ""
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testall-nil-false",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAll",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                null
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                false
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testall-all-errors",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAll",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "error": "synthetic"
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a"
+        ],
+        "error_callbacks": [
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testall-mixed",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAll",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                false
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                true
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testany-empty",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAny",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          []
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "trace": [],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testany-lua-truth",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAny",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                0
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                ""
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testany-nil-false",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAny",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                null
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                false
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testany-all-errors",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAny",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "error": "synthetic"
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a"
+        ],
+        "error_callbacks": [
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.testany-mixed",
+      "rules": [
+        "C4-GAMEEVENTS-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-TESTS",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "TestAny",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                false
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                true
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.call-local-and",
+      "rules": [
+        "C4-GAMEEVENTS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-CALL; assembly branch check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Call",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                true
+              ]
+            },
+            {
+              "id": "b",
+              "returns": [
+                false
+              ]
+            },
+            {
+              "id": "c",
+              "returns": [
+                true
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a",
+          "b",
+          "c"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.call-last-wrapper",
+      "rules": [
+        "C4-GAMEEVENTS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-CALL; assembly branch check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Call",
+        "wrapper_order": [
+          0,
+          1
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                false
+              ]
+            }
+          ],
+          [
+            {
+              "id": "b",
+              "returns": [
+                true
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a",
+          "b"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.call-last-empty-wrapper",
+      "rules": [
+        "C4-GAMEEVENTS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-CALL; assembly branch check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Call",
+        "wrapper_order": [
+          0,
+          1
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "returns": [
+                true
+              ]
+            }
+          ],
+          []
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "trace": [
+          "a"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.call-no-handlers",
+      "rules": [
+        "C4-GAMEEVENTS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-CALL; assembly branch check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Call",
+        "wrapper_order": [
+          0,
+          1
+        ],
+        "wrappers": [
+          [],
+          []
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "trace": [],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.call-all-errors",
+      "rules": [
+        "C4-GAMEEVENTS-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-CALL; assembly branch check",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Call",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "error": "synthetic"
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ],
+        "trace": [
+          "a"
+        ],
+        "error_callbacks": [
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-fractional",
+      "rules": [
+        "C4-GAMEEVENTS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Accumulate",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                1.25
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                2.5
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          3.75
+        ],
+        "trace": [
+          "0",
+          "1"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-conversion",
+      "rules": [
+        "C4-GAMEEVENTS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Accumulate",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                null
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                false
+              ]
+            },
+            {
+              "id": "2",
+              "returns": [
+                "3.5"
+              ]
+            },
+            {
+              "id": "3",
+              "returns": [
+                "bad"
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          3.5
+        ],
+        "trace": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-f32-order-a",
+      "rules": [
+        "C4-GAMEEVENTS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Accumulate",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                16777216
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                1
+              ]
+            },
+            {
+              "id": "2",
+              "returns": [
+                -16777216
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          0.0
+        ],
+        "trace": [
+          "0",
+          "1",
+          "2"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-f32-order-b",
+      "rules": [
+        "C4-GAMEEVENTS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Accumulate",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                16777216
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                -16777216
+              ]
+            },
+            {
+              "id": "2",
+              "returns": [
+                1
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          1.0
+        ],
+        "trace": [
+          "0",
+          "1",
+          "2"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-empty",
+      "rules": [
+        "C4-GAMEEVENTS-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATE",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "Accumulate",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          []
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "trace": [],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-int-integral",
+      "rules": [
+        "C4-GAMEEVENTS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATEINT; UI-C4L-LUA-INTEGER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "AccumulateINT",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                1
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                -2
+              ]
+            },
+            {
+              "id": "2",
+              "returns": [
+                4
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          3
+        ],
+        "trace": [
+          "0",
+          "1",
+          "2"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-int-conversion",
+      "rules": [
+        "C4-GAMEEVENTS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATEINT; UI-C4L-LUA-INTEGER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "AccumulateINT",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                null
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                false
+              ]
+            },
+            {
+              "id": "2",
+              "returns": [
+                "3"
+              ]
+            },
+            {
+              "id": "3",
+              "returns": [
+                "bad"
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          3
+        ],
+        "trace": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-int-signed",
+      "rules": [
+        "C4-GAMEEVENTS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATEINT; UI-C4L-LUA-INTEGER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "AccumulateINT",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "0",
+              "returns": [
+                -7
+              ]
+            },
+            {
+              "id": "1",
+              "returns": [
+                2
+              ]
+            },
+            {
+              "id": "2",
+              "returns": [
+                1
+              ]
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          -4
+        ],
+        "trace": [
+          "0",
+          "1",
+          "2"
+        ],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-int-all-errors",
+      "rules": [
+        "C4-GAMEEVENTS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATEINT; UI-C4L-LUA-INTEGER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "AccumulateINT",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "a",
+              "error": "synthetic"
+            }
+          ]
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "trace": [
+          "a"
+        ],
+        "error_callbacks": [
+          "a"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.accumulate-int-empty",
+      "rules": [
+        "C4-GAMEEVENTS-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ACCUMULATEINT; UI-C4L-LUA-INTEGER",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "method": "AccumulateINT",
+        "wrapper_order": [
+          0
+        ],
+        "wrappers": [
+          []
+        ],
+        "arguments": []
+      },
+      "expected": {
+        "returns": [
+          null
+        ],
+        "trace": [],
+        "error_callbacks": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-hook-empty",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallHook",
+        "incoming_output": true,
+        "lua_aggregate_result": null,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": false,
+        "native_output": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-all-empty",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallTestAll",
+        "incoming_output": true,
+        "lua_aggregate_result": null,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": false,
+        "native_output": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-any-empty",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallTestAny",
+        "incoming_output": true,
+        "lua_aggregate_result": null,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": false,
+        "native_output": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-hook-false",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallHook",
+        "incoming_output": true,
+        "lua_aggregate_result": false,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": true,
+        "native_output": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-all-true",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallTestAll",
+        "incoming_output": false,
+        "lua_aggregate_result": 0,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": true,
+        "native_output": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-int-seed",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallAccumulator(int)",
+        "incoming_output": 5,
+        "lua_aggregate_result": 7,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": true,
+        "native_output": 12
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-float-seed",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallAccumulator(float)",
+        "incoming_output": 1.5,
+        "lua_aggregate_result": 0.5,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": true,
+        "native_output": 2.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-float-unhandled",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallAccumulator(float)",
+        "incoming_output": 1.5,
+        "lua_aggregate_result": null,
+        "protected_call_success": true
+      },
+      "expected": {
+        "handled": false,
+        "native_output": 1.5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.bridge-hook-empty-registry-wrapper-last",
+      "rules": [
+        "C4-GAMEEVENTS-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-GAMEEVENT-ENGINE-BRIDGE; native worker and caller assembly checks",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_method": "CallHook",
+        "incoming_output": true,
+        "protected_call_success": true,
+        "wrapper_order": [
+          "UI",
+          "engine registry"
+        ],
+        "wrappers": [
+          [
+            {
+              "id": "UI callback",
+              "returns": [
+                true
+              ]
+            }
+          ],
+          []
+        ]
+      },
+      "expected": {
+        "trace": [
+          "UI callback"
+        ],
+        "lua_aggregate_result": false,
+        "handled": true,
+        "native_output": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-GAMEEVENTS.ownership-call",
+      "rules": [
+        "C4-GAMEEVENTS-10"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "ICvDLLScriptSystem.h ICvEngineScriptSystem1; CvLuaSupport.cpp CallHook/CallTestAll/CallTestAny/CallAccumulator",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_entry": "CallHook",
+        "runtime_identity": "loaded-shared-runtime",
+        "callback_context": "UI-context-A"
+      },
+      "expected": {
+        "lua_method": "Call",
+        "runtime_identity": "loaded-shared-runtime",
+        "synchronous": true,
+        "core_lock_sequence": [
+          "release",
+          "script call",
+          "reacquire"
+        ],
+        "client_local_replacement_qualifies": false
+      }
+    },
+    {
+      "id": "C4-GAMEEVENTS.ownership-testall",
+      "rules": [
+        "C4-GAMEEVENTS-10"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "ICvDLLScriptSystem.h ICvEngineScriptSystem1; CvLuaSupport.cpp CallHook/CallTestAll/CallTestAny/CallAccumulator",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_entry": "CallTestAll",
+        "runtime_identity": "loaded-shared-runtime",
+        "callback_context": "UI-context-A"
+      },
+      "expected": {
+        "lua_method": "TestAll",
+        "runtime_identity": "loaded-shared-runtime",
+        "synchronous": true,
+        "core_lock_sequence": [
+          "release",
+          "script call",
+          "reacquire"
+        ],
+        "client_local_replacement_qualifies": false
+      }
+    },
+    {
+      "id": "C4-GAMEEVENTS.ownership-accumulateint",
+      "rules": [
+        "C4-GAMEEVENTS-10"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "ICvDLLScriptSystem.h ICvEngineScriptSystem1; CvLuaSupport.cpp CallHook/CallTestAll/CallTestAny/CallAccumulator",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLScriptSystem.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "native_entry": "CallAccumulator(int)",
+        "runtime_identity": "loaded-shared-runtime",
+        "callback_context": "UI-context-A"
+      },
+      "expected": {
+        "lua_method": "AccumulateINT",
+        "runtime_identity": "loaded-shared-runtime",
+        "synchronous": true,
+        "core_lock_sequence": [
+          "release",
+          "script call",
+          "reacquire"
+        ],
+        "client_local_replacement_qualifies": false
+      }
+    }
+  ]
+}

@@ -172,5 +172,11 @@
     "PortraitIndex"
   ],
   "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
-  "qualification": "DATA from gameplay-loaded profile, not player 0 live readback"
+  "qualification": "DATA from gameplay-loaded profile, not player 0 live readback",
+  "queries": {
+    "units": "SELECT ID,Type,UnitArtInfo,UnitArtInfoCulturalVariation,UnitArtInfoEraVariation,PortraitIndex,IconAtlas,UnitFlagIconOffset,UnitFlagAtlas FROM Units WHERE ID IN (0,83) ORDER BY ID",
+    "art": "SELECT * FROM ArtDefine_UnitInfos WHERE Type LIKE '%SETTLER%' OR Type LIKE '%__WARRIOR%'",
+    "civs": "SELECT ID,Type,ArtStyleSuffix,ArtStylePrefix FROM Civilizations WHERE Type IN ('CIVILIZATION_AUSTRIA','CIVILIZATION_ROME')",
+    "eras": "SELECT ID,Type,ArtPrefix FROM Eras"
+  }
 }

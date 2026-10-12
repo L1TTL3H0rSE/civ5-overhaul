@@ -116,3 +116,21 @@ Seven patterns retain **UNKNOWN** final outcomes: IntrigueHelper, RSD_Utils, and
 ## Consumer boundary
 
 Implement the rules in new C4-ARTREG/C4-VFS families and consume this artifact only after checking its DATA/profile identity. Preserve unknown outcomes and the additional include-index input. Recompute against a changed ModsDB, package set or query plan; do not hardcode “VP always wins”, descriptor order, or a global recursive file search. Measurement proposals and remaining qualification limits are collected in `c4j-unresolved.md`. C4j did not run the game, any engine, the client HUD or an original DLL.
+
+## C4l addendum — secondary index and complete ordinary matches
+
+[c4l-include-index.json](c4l-include-index.json) resolves the application's
+secondary index as the same Modding index registered during successful
+ordinary activation. It includes 260 ordered Lua entries, two settled
+same-bucket groups and repeat checks of all 1,868 import rows. The entire
+second pass is retained; its matches for GenericPopup and Tutorial_MainGame's
+TutorialInclude pattern are empty. Their complete sequences have 21 and two
+matches respectively; the latter is Expansion2 then Expansion1.
+
+The seven previously unresolved names have zero matches in this ordinary
+owner profile. Explicit tutorial-mode mounts, changed query/profile inputs,
+native activation chronology and chunk execution are not qualified by that
+result. C4j's original artifact stays unchanged; consume the C4l addendum
+under the exact identified inputs. The static identity and insertion areas
+are UI-C4L-INCLUDE-IDENTITY/INSERT; ordering is independently reproduced from
+DATA, not inferred solely from decompiler output.

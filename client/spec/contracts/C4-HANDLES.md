@@ -41,3 +41,12 @@ not replace existing layout, text, texture or lifetime rules.
 
 Native identity comparisons are useful for ownership tests. They do not
 authorize exposing native addresses in logs, fixtures, specs or vectors.
+
+## C4l addendum — two qualified receiver sites
+
+[C4-RECEIVERS](c4l-receivers.md) proves XML BoxButton maps to
+ColorBoxButtonControl and inherits ButtonControlBase.RegisterCallback.
+It also qualifies exposed control metatables with actual CTypeName for CPK
+inspection. This closes MPList and NotificationLogPopup's concrete receiver
+gaps; it does not grant methods to arbitrary handles or change environment
+protection. [C4-WORLDHUD](c4l-world.md) supplies the bounded C6 anchor path.

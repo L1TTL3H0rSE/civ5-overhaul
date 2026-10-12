@@ -134,11 +134,32 @@ query is resolved, but context 104 also needs CL localization of a
 whitespace-prefixed `upper` modifier. Deferred contexts stay unexecuted until
 their real show request; their existing NOT RUN is not an initialization bug.
 
-All-match include refresh still appends a second application-index pass.
-A null second index repeats the global enumeration; it does not mean an
-empty suffix. Its loaded membership/identity is not established here, so the
-Tutorial and GenericPopup gaps remain explicit. C4j's ordinary prefix and
-VFS opening rules are preserved.
+All-match include refresh appends a second application-index pass. A null
+second index repeats the global enumeration; it does not mean an empty suffix.
+The additional identity/ordering analysis below closes the ordinary owner
+profile for Tutorial and GenericPopup. C4j's VFS opening rules are preserved.
+
+## C4l addendum — secondary include-index identity
+
+The successful active-mod rebuild stores the very same **Modding** index
+that it registers in the ordinary mount list. It populates that index from
+the active `Import = 1` query. Its second enumeration therefore repeats
+imported Lua paths, even though the first pass already visited Modding.
+Replacement removes the old same-key node and appends the new node; surviving
+query positions settle the two same-bucket Lua groups in this DATA set.
+
+[c4l-include-index.json](c4l-include-index.json) reproduces all **1,868** query
+rows using SQLite **3.7.17**, verifies **1,820** existing file identities and
+**48** missing rows, and gives all **260** ordered secondary Lua paths.
+GenericPopup matches **21** paths in total. Tutorial_MainGame's
+`TutorialInclude[%w_]+.lua` matches **Expansion2 then Expansion1**. Neither
+pattern matches the secondary pass. The ordinary owner profile also has no
+match for IntrigueHelper, RSD_Utils or Tutorial_1 through Tutorial_5; this does
+not qualify explicitly mounted tutorial scenarios. Source selection is now
+derived; actual chunk execution and native activation correlation remain
+unmeasured. Areas: **UI-C4L-INCLUDE-IDENTITY / INSERT / ENUM**, plus independently
+rechecked **DATA**. The old C4j UNKNOWN remains historical and is superseded
+only for this stated profile.
 
 ## C4l addendum — Under Construction correction
 

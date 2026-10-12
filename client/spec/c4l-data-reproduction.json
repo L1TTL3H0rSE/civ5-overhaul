@@ -1,0 +1,97 @@
+{
+  "schema": "C4l-data-reproduction-1",
+  "qualification": "Read-only DATA re-derivation and synthetic arithmetic checks; no original-client, client or engine execution.",
+  "source_hashes_verified": 457,
+  "binary_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+  "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+  "font_joins": 224,
+  "font_join_sha256_canonical": "13e14477736579cc4dd4747f0b264e309258c7b406f65a8aa4080e9ea8912eb6",
+  "font_missing_glyphs": 0,
+  "state_input_row_counts": [
+    {
+      "State": "Any",
+      "count": 164
+    },
+    {
+      "State": "Constructed",
+      "count": 175
+    },
+    {
+      "State": "Pillaged",
+      "count": 170
+    },
+    {
+      "State": "UnderConstruction",
+      "count": 158
+    }
+  ],
+  "corrected_state_names": 141,
+  "corrected_improvements_count": 56,
+  "five_other_registries_unchanged": true,
+  "historical_artreg_vector_bodies_unchanged": 36,
+  "explicit_supersessions": 2,
+  "unit_types_checked": [
+    0,
+    83
+  ],
+  "binary_data": {
+    "markup_literals": [
+      "NEWLINE]",
+      "COLOR",
+      "ENDCOLOR]",
+      "/COLOR]",
+      "ICON"
+    ],
+    "GameEvents_registration_names": [
+      "Add",
+      "Count",
+      "Remove",
+      "RemoveAll",
+      "Call",
+      "Accumulate",
+      "AccumulateINT",
+      "TestAny",
+      "TestAll"
+    ],
+    "state_input_literals": [
+      "UnderConstruction",
+      "Constructed",
+      "Pillaged"
+    ],
+    "state_output_literals": [
+      "Under Construction",
+      "Constructed",
+      "Pillaged",
+      "AnyState"
+    ],
+    "water_multiplier_float32": 0.009999999776482582,
+    "terrain_height_factor_float32": 0.003921568859368563,
+    "secondary_include_name": "Modding",
+    "both_include_filters": "*.lua"
+  },
+  "arithmetic_checks": [
+    "dense callback removal with adjacent/nonadjacent duplicates",
+    "float32 accumulator order pair",
+    "two-pass include concatenation",
+    "C6 declared center and calibrated projection",
+    "terrain low-word height and recovered index"
+  ],
+  "secondary_index": {
+    "artifact": "c4l-include-index.json",
+    "artifact_sha256": "303193fa7e811b601f687b3004102acd21321470e0492da5c0178d40a3136f66",
+    "counts": {
+      "query_rows": 1868,
+      "existing_rows_verified": 1820,
+      "missing_rows_verified": 48,
+      "existing_unique_keys": 1793,
+      "secondary_lua_entries": 260,
+      "same_bucket_lua_groups": 2
+    }
+  },
+  "limits": [
+    "No loaded include-index observation.",
+    "No cross-wrapper Lua table-order observation.",
+    "No native resource bind or pixels.",
+    "Binary strings identify data; branch interpretation also requires the separately retained assembly checks."
+  ]
+}

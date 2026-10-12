@@ -1,0 +1,553 @@
+{
+  "schema": 1,
+  "family": "C4-UNITICONS",
+  "profile": "C4l bounded static contracts; owner DATA identities and expressly supplied synthetic state; no native execution",
+  "vectors": [
+    {
+      "id": "C4-UNITICONS.selection-culture-hit",
+      "rules": [
+        "C4-UNITICONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-OWNER-ART; no-era branch assembly; C4j unit dictionary DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base_art": "ART_DEF_UNIT__SETTLER",
+        "cultural_variation": true,
+        "era_variation": false,
+        "owner_art_suffix": "_ASIA",
+        "available_art": [
+          "ART_DEF_UNIT__SETTLER",
+          "ART_DEF_UNIT__SETTLER_ASIA"
+        ]
+      },
+      "expected": {
+        "selected_art": "ART_DEF_UNIT__SETTLER_ASIA"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.selection-culture-miss",
+      "rules": [
+        "C4-UNITICONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-OWNER-ART; no-era branch assembly; C4j unit dictionary DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base_art": "ART_DEF_UNIT__SETTLER",
+        "cultural_variation": true,
+        "era_variation": false,
+        "owner_art_suffix": "_EURO",
+        "available_art": [
+          "ART_DEF_UNIT__SETTLER"
+        ]
+      },
+      "expected": {
+        "selected_art": "ART_DEF_UNIT__SETTLER"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.selection-culture-off",
+      "rules": [
+        "C4-UNITICONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-OWNER-ART; no-era branch assembly; C4j unit dictionary DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base_art": "ART_DEF_UNIT__WARRIOR",
+        "cultural_variation": false,
+        "era_variation": false,
+        "owner_art_suffix": "_ASIA",
+        "available_art": [
+          "ART_DEF_UNIT__WARRIOR",
+          "ART_DEF_UNIT__WARRIOR_ASIA"
+        ]
+      },
+      "expected": {
+        "selected_art": "ART_DEF_UNIT__WARRIOR"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.selection-fallback",
+      "rules": [
+        "C4-UNITICONS-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-OWNER-ART; no-era branch assembly; C4j unit dictionary DATA",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base_art": "ART_DEF_UNIT_C4L_MISSING",
+        "cultural_variation": false,
+        "era_variation": false,
+        "owner_art_suffix": "_MED",
+        "available_art": [
+          "ART_DEF_UNIT_SPEARMAN"
+        ]
+      },
+      "expected": {
+        "selected_art": "ART_DEF_UNIT_SPEARMAN"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.row-null",
+      "rules": [
+        "C4-UNITICONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-ART-DEFAULTS; UI-C4L-UNIT-ART-ROW",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "SQL_PortraitIndex": null,
+        "SQL_UnitFlagIconOffset": null,
+        "IconAtlas": "",
+        "UnitFlagAtlas": ""
+      },
+      "expected": {
+        "portrait_index": -1,
+        "flag_offset": -1,
+        "portrait_atlas": "",
+        "flag_atlas": ""
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.row-zero",
+      "rules": [
+        "C4-UNITICONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-ART-DEFAULTS; UI-C4L-UNIT-ART-ROW",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "SQL_PortraitIndex": 0,
+        "SQL_UnitFlagIconOffset": 0,
+        "IconAtlas": "",
+        "UnitFlagAtlas": ""
+      },
+      "expected": {
+        "portrait_index": 0,
+        "flag_offset": 0,
+        "portrait_atlas": "",
+        "flag_atlas": ""
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.row-independent",
+      "rules": [
+        "C4-UNITICONS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-ART-DEFAULTS; UI-C4L-UNIT-ART-ROW",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "SQL_PortraitIndex": 4,
+        "SQL_UnitFlagIconOffset": null,
+        "IconAtlas": "",
+        "UnitFlagAtlas": ""
+      },
+      "expected": {
+        "portrait_index": 4,
+        "flag_offset": -1,
+        "portrait_atlas": "",
+        "flag_atlas": ""
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.icon-pair-fallback",
+      "rules": [
+        "C4-UNITICONS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-PORTRAIT; UI-C4L-UNIT-FLAG",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_art": {
+          "PortraitIndex": -1,
+          "IconAtlas": "",
+          "UnitFlagIconOffset": -1,
+          "UnitFlagAtlas": ""
+        },
+        "Units": {
+          "PortraitIndex": 3,
+          "IconAtlas": "UNIT_ATLAS_1",
+          "UnitFlagIconOffset": 3,
+          "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+        }
+      },
+      "expected": {
+        "portrait_returns": [
+          3,
+          "UNIT_ATLAS_1"
+        ],
+        "flag_returns": [
+          3,
+          "UNIT_FLAG_ATLAS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.icon-pair-override",
+      "rules": [
+        "C4-UNITICONS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-PORTRAIT; UI-C4L-UNIT-FLAG",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_art": {
+          "PortraitIndex": 4,
+          "IconAtlas": "ART_ATLAS",
+          "UnitFlagIconOffset": 7,
+          "UnitFlagAtlas": "ART_FLAGS"
+        },
+        "Units": {
+          "PortraitIndex": 3,
+          "IconAtlas": "UNIT_ATLAS_1",
+          "UnitFlagIconOffset": 3,
+          "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+        }
+      },
+      "expected": {
+        "portrait_returns": [
+          4,
+          "ART_ATLAS"
+        ],
+        "flag_returns": [
+          7,
+          "ART_FLAGS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.icon-pair-empty-atlas-valid",
+      "rules": [
+        "C4-UNITICONS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-PORTRAIT; UI-C4L-UNIT-FLAG",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_art": {
+          "PortraitIndex": 0,
+          "IconAtlas": "",
+          "UnitFlagIconOffset": -1,
+          "UnitFlagAtlas": ""
+        },
+        "Units": {
+          "PortraitIndex": 3,
+          "IconAtlas": "UNIT_ATLAS_1",
+          "UnitFlagIconOffset": 3,
+          "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+        }
+      },
+      "expected": {
+        "portrait_returns": [
+          0,
+          ""
+        ],
+        "flag_returns": [
+          3,
+          "UNIT_FLAG_ATLAS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.icon-pair-independent",
+      "rules": [
+        "C4-UNITICONS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-UNIT-PORTRAIT; UI-C4L-UNIT-FLAG",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_art": {
+          "PortraitIndex": -1,
+          "IconAtlas": "ignored",
+          "UnitFlagIconOffset": 2,
+          "UnitFlagAtlas": "FLAGS"
+        },
+        "Units": {
+          "PortraitIndex": 3,
+          "IconAtlas": "UNIT_ATLAS_1",
+          "UnitFlagIconOffset": 3,
+          "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+        }
+      },
+      "expected": {
+        "portrait_returns": [
+          3,
+          "UNIT_ATLAS_1"
+        ],
+        "flag_returns": [
+          2,
+          "FLAGS"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITICONS.owner-data-0-euro",
+      "rules": [
+        "C4-UNITICONS-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-unit-art.json; loaded Units/ArtDefine_UnitInfos/Civilizations",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 0,
+        "owner_id": 0,
+        "supplied_owner_art_suffix": "_EURO",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "portrait_returns": [
+          0,
+          "UNIT_ATLAS_1"
+        ],
+        "flag_returns": [
+          0,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "era_query_required": false
+      }
+    },
+    {
+      "id": "C4-UNITICONS.owner-data-0-med",
+      "rules": [
+        "C4-UNITICONS-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-unit-art.json; loaded Units/ArtDefine_UnitInfos/Civilizations",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 0,
+        "owner_id": 0,
+        "supplied_owner_art_suffix": "_MED",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "portrait_returns": [
+          0,
+          "UNIT_ATLAS_1"
+        ],
+        "flag_returns": [
+          0,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "era_query_required": false
+      }
+    },
+    {
+      "id": "C4-UNITICONS.owner-data-0-asia",
+      "rules": [
+        "C4-UNITICONS-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-unit-art.json; loaded Units/ArtDefine_UnitInfos/Civilizations",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 0,
+        "owner_id": 0,
+        "supplied_owner_art_suffix": "_ASIA",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "portrait_returns": [
+          0,
+          "UNIT_ATLAS_1"
+        ],
+        "flag_returns": [
+          0,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "era_query_required": false
+      }
+    },
+    {
+      "id": "C4-UNITICONS.owner-data-83-euro",
+      "rules": [
+        "C4-UNITICONS-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4l-unit-art.json; loaded Units/ArtDefine_UnitInfos/Civilizations",
+        "c4l-contract.md"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_type": 83,
+        "owner_id": 0,
+        "supplied_owner_art_suffix": "_EURO",
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "portrait_returns": [
+          3,
+          "UNIT_ATLAS_1"
+        ],
+        "flag_returns": [
+          3,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "era_query_required": false
+      }
+    }
+  ]
+}
