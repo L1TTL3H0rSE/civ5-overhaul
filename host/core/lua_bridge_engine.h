@@ -38,8 +38,10 @@ struct Cl4Engine : Engine {
     Cl8ScriptSystem hooks;
     bool frameworkActive;
     bool pendingLuaEnabled, leaderRootUp;
+    bool progressExecuting;
+    int progressRef;
     std::deque<Cl8LeaderMessage> leaderMessages;
-    Cl4Engine() : frameworkActive(false), pendingLuaEnabled(false), leaderRootUp(false) {}
+    Cl4Engine() : frameworkActive(false), pendingLuaEnabled(false), leaderRootUp(false), progressExecuting(false), progressRef(LUA_NOREF) {}
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message,
                                          LeaderheadAnimationTypes animation, int data) override {
         Engine::GameplayDiplomacyAILeaderMessage(player, state, message, animation, data);

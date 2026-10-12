@@ -47,7 +47,7 @@ void requireCore(bool condition, const char* message) {
 void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
-    requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && core->engine.hooks.executing), "core calls cannot reenter an engine operation");
+    requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && (core->engine.hooks.executing || core->engine.progressExecuting)), "core calls cannot reenter an engine operation");
 }
 void checkLoaded(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
     checkHandle(id, allowPending, allowHook);
@@ -212,10 +212,11 @@ bool corePendingDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err
     return true;
 }
 
+void cl8AiProgress(void*,const char*);
 void WINAPI interactiveTurnFiber(void*) {
     try {
         CoreOperation operation;
-        CoreTurnControl control(core->interactiveTimeout, NULL, NULL);
+        CoreTurnControl control(core->interactiveTimeout, core->engine.progressRef==LUA_NOREF?NULL:cl8AiProgress, NULL);
         control.diplomacy = corePendingDiplomacy;
         coreTurnControl = &control;
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
@@ -323,6 +324,7 @@ int releaseAttachment(lua_State* L) {
     civ5core_handle id = *(civ5core_handle*)lua_touserdata(L, 1);
     if (core && core->id == id) {
         core->engine.hooks.disconnect(true);
+        core->engine.progressRef=LUA_NOREF;
         core->attached = NULL; core->attachmentReady = false;
     }
     return 0;

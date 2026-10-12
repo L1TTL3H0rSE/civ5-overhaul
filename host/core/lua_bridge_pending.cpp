@@ -101,7 +101,10 @@ int cl8NativeCall(lua_State* L) {
         checkClientLua(bridgeHandle(L),L,true);
         const char* type=lua_tostring(L,lua_upvalueindex(3));
         const char* name=lua_tostring(L,lua_upvalueindex(4));
-        if(core->engine.hooks.executing) {
+        if(core->engine.progressExecuting) {
+            requireCore(cl8ReadAllowed(type,name) || (!strcmp(type,"Game") && !strcmp(name,"GetNumGameTurnActive")),
+                        "CL8 operation refused inside an AI-progress callback");
+        } else if(core->engine.hooks.executing) {
             requireCore(cl8HookRead(type,name),"CL8 operation refused inside a synchronous GameEvents hook");
         } else if(core->busy) {
             requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");

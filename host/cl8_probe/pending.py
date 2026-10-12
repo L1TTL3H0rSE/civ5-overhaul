@@ -96,6 +96,7 @@ def original_calls(core):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--ai-progress', action='store_true')
     args = parser.parse_args()
     out = args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
@@ -115,6 +116,21 @@ def main():
         core.checked(core.dll.civ5core_lua_install_pending(core.handle,core.state))
         report['operations'] = core.json('pending_lua_operations')
         report['sources'] = original_calls(core)
+        if args.ai_progress:
+            cl3.signature(core.dll,'civ5core_lua_set_ai_progress',c.c_int,[c.c_uint64,c.c_void_p,c.c_int])
+            core.execute('''CL8Progress={}; CL8BudgetExercise=true
+              function CL8ProgressUI(json)
+                if CL8BudgetExercise then CL8BudgetExercise=false; while true do end end
+                local turn=Game.GetGameTurn(); local active=Game.GetNumGameTurnActive()
+                local name=Players[Game.GetActivePlayer()]:GetName()
+                for _,f in ipairs({function() Players[0]:ChangeGold(1) end,
+                    function() Game.DoControl(0) end, function() UI.RebroadcastNotifications() end}) do
+                  local ok,err=pcall(f); assert(not ok and type(err)=='string') end
+                CL8Progress[#CL8Progress+1]={json=json,turn=turn,active=active,name=name}
+              end''')
+            core.lua.lua_getfield(core.state,-10002,b'CL8ProgressUI')
+            core.checked(core.dll.civ5core_lua_set_ai_progress(core.handle,core.state,-1))
+            core.lua.lua_settop(core.state,0)
         core.execute('''CL8Messages={}; function CL8Receive(p,s,text,a,d)
           CL8Messages[#CL8Messages+1]={player=p,state=s,text=text,animation=a,data=d}
           local human=Players[Game.GetActivePlayer()]; local other=Players[p]
@@ -137,6 +153,14 @@ def main():
             report['core']['pending_dialogs'].append(pending)
             outer['pending'].append(index)
             if not index:
+                if args.ai_progress:
+                    count=core.execute('return #CL8Progress',1)[0]
+                    assert count>0
+                    core.lua.lua_getfield(core.state,-10002,b'CL8ProgressUI')
+                    assert not core.dll.civ5core_lua_set_ai_progress(core.handle,core.state,-1)
+                    core.lua.lua_settop(core.state,0)
+                    report['progress_pending_set_refusal']=core.dll.civ5core_last_error().decode()
+                    assert core.execute('return #CL8Progress',1)[0]==count
                 report['native_refusals'] = native_refusals(core,report['operations'])
                 report['abi_refusals'] = abi_refusals(core,out)
                 assert core.json('observe') == observation and core.json('legal_commands') == legal
@@ -176,6 +200,20 @@ def main():
         report['messages'] = core.execute('return CL8Messages',1)[0]
         assert [(m['player'],m['state']) for m in report['messages']] == [(9,12),(16,4)]
         report['private_final_bytes'] = cl3.private_bytes()
+        if args.ai_progress:
+            progress=core.execute('return CL8Progress',1)[0]
+            for row in progress:
+                row['native']=json.loads(row.pop('json'))
+                assert row['turn']==row['native']['turn']
+            assert len(progress)>20 and any(p['native']['active_players']!=[0] for p in progress)
+            errors=[]
+            while True:
+                batch=core.json('drain_events')
+                if not batch: break
+                errors.extend(r for r in batch if r.get('name')=='CL8.AIProgressError')
+            assert len(errors)==1 and '100000 Lua instructions' in str(errors),errors
+            report['ai_progress']=dict(status='PASS',callbacks=progress,expected_budget_errors=errors,
+                gameplay_mutation_refusals=3*len(progress),human_wait_has_no_callbacks=True)
         core.close()
         report['host'] = cl3.replay(bundle/'civ5host64.exe',out,save,mods,report['core'])
         canonical = Path('D:/civ5-cl5-20261011/work/guarded-canonical/core')

@@ -209,6 +209,14 @@ CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle)
  */
 CIV5CORE_API int civ5core_lua_connect_gameevents(civ5core_handle handle,lua_State* root);
 CIV5CORE_API int civ5core_lua_disconnect_gameevents(civ5core_handle handle);
+/* Opt-in attached Lua callback between interactive-turn native frames. Receives
+ * one immutable progress JSON string. Set a function stack index, or nil to
+ * disable, while idle. Read-only CL8 native queries are admitted; all commands
+ * and ordinary CL4 operations remain refused. Each callback has a deterministic
+ * 100000-instruction budget, and errors are copied as CL8.AIProgressError events.
+ * Human decision waits invoke no progress callback and retain CL5's no-deadline rule.
+ */
+CIV5CORE_API int civ5core_lua_set_ai_progress(civ5core_handle handle,lua_State* root,int callback_index);
 #ifdef __cplusplus
 }
 #endif
