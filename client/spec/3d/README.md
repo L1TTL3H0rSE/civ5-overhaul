@@ -62,3 +62,29 @@ pass. The unchanged default suite remains the C2/M1 vector suite.
 
 All files in this directory are below 1 MiB. Rendered game images, imported
 meshes, texture caches and measurement build outputs must remain outside Git.
+
+## C6h addendum — later native world geometry
+
+[C6h](../c6h-contract.md) supplies a renderer-independent native world basis for
+the later loaded map, with [hashed matrices/results](../c6h-world-basis.json),
+[camera and picking families](../c6h-vectors.md), and [remaining measurements](../c6h-unresolved.md).
+Role remains **ANALYST 14a; implementers receive `client/spec` only**.
+
+Native coordinates use world Z up, odd-row grid parity, a padded raster basis
+with native .866/.2 scales and terrain-sampled height. This differs from S1's
+declared radius-1, Y-up scene and its fixed 50-degree camera. Keep S1-3D-v1 and
+all 303 benchmark vectors unchanged so the paired stack measurement remains
+comparable. Adopt the C6h basis only for an explicitly qualified native-map path;
+do not silently change S1's workload or call its height approximation native.
+
+The owner EuroGiant/T128 profile is 166×118 with both wraps false. C6h computes
+three non-collinear XY samples and Rome/neighbour XY, but cannot supply their
+loaded ground Z or the completed owner camera matrix. Constructor/startup matrix
+examples are labelled by phase. Normal 3D hover uses a Z=12 flat plane; it is
+separate from a future renderer's terrain collision feature and from strategic
+C6 picking. Ground Z, water surface, feature mesh height and Lua anchor Z offsets
+must retain separate meanings.
+
+C6h's 141 vectors pass schema/reference validation with explicit static-model
+tolerances. No 3D renderer, engine or game ran during this analysis. S1 terrain
+piece composition and native owner visual acceptance remain unqualified.

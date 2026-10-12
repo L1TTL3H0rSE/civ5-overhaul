@@ -1,3 +1,47 @@
+# C6h
+
+**STATUS: PARTIAL — ANALYST under 14a, `codex/C6h`. Implementers receive `client/spec` only.**
+[Contract](../client/spec/c6h-contract.md), [hashed native basis and owner results](../client/spec/c6h-world-basis.json),
+[141 vectors](../client/spec/c6h-vectors.md), [UNKNOWN ledger](../client/spec/c6h-unresolved.md),
+[provenance](../client/spec/c6h-provenance.md). **2 of 5 areas settled; 25 rules,
+20 resolved / five UNKNOWN.** This is bounded static/data analysis, not renderer execution.
+
+| Area | Result | Qualification |
+|---|---|---|
+| 1. World basis | SETTLED, bounded static geometry | Integer grid/hex shapes, identity default orientation, odd-row parity, native padded basis, scales/origin, no-wrap and X-wrap paths. Native last-bit precision remains unmeasured. |
+| 2. Terrain height | PARTIAL | Unsigned raster arithmetic, bounds and X stride; six source height pieces and coast XML values reproduced. Loaded piece composition, seven named centre Z values and water-surface parameter remain unknown. |
+| 3. Camera/anchors | PARTIAL | Constructor defaults, startup 45-degree pitch/near 50, nonlinear zoom, focus-based pan bounds and RH perspective/anchor extent rules. Protected getter boundaries left untouched; complete loaded FOV/far/focus/matrix/viewport not observed. |
+| 4. 3D hover | SETTLED, bounded normal-view path | Unproject line, intersect fixed world Z=12, inverse world basis, cube rounding with q/r/s tie priority, signed16 store before event. Actual window conversion and degenerate rays remain measurement boundaries. C6 strategic picking is unchanged. |
+| 5. Owner computations | PARTIAL | Verified 166×118 and **wrapX=false,wrapY=false**, three non-collinear XY samples and Rome plus six neighbours, hashed constructor/startup matrices. Named ground Z and complete owner camera are null, not fabricated values. |
+
+The installed EuroGiant flags and saved T128 map independently contradict the
+brief's X-wrap assumption. Owner calculations use no wrap; generic wrap vectors
+are explicitly supplied profiles. Rome (65,33) computes approximately
+(-1120.070801,-1440.926392,Z unknown,1). Static-model tolerance is 0.003 world units;
+independent scalar reproduction across 19,588 centres has maximum difference
+0.0009699555030238116. This is not a native sampled tuple.
+
+Contexts 2/6/7 receive the [C6h handoff addendum](../client/spec/c4l-handoff.md).
+Context 7 still needs real ground Z and the current camera; later yield/unit
+anchors retain those dependencies. No C4i/C4l lifecycle count is raised. S1's
+Y-up benchmark geometry/camera and all historical C6 vectors remain unchanged.
+
+All seven suite and self-tests pass: inherited **1840 / 303 / 1068 / 191 / 200 /
+222**, new C6h **141**. All 117 inherited vector files retain SHA-256. Validation
+is schema/reference and separate analytical arithmetic, not native behavior.
+First commits: **83b2bf8** basis/owner results; **6917b88** families/vectors/additive
+validator. The third handoff/report commit hash is in the requested pipeline status.
+
+18 Ghidra11 passes (3 GiB heap), one REA static session / 107 unique evidence
+records; complete evidence bundle saved before successful close. All 21 gate
+samples passed; zero waits. No monitor, kill, deletion, game/engine/client launch,
+live-memory read, dynamic REA, protection bypass, download, npm/npx or registration.
+Installed inputs, saves, fixtures, pins, reference bundle, vp-src and concurrent
+C5b/CL7 implementation files were untouched. The explicit external pipeline status
+is the sole write in the read-only main worktree. No push or merge.
+
+---
+
 # C4l
 
 **STATUS: PARTIAL — ANALYST under 14a, `codex/C4l`. Implementers receive `client/spec` only.**

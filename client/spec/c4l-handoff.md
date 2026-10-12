@@ -122,3 +122,38 @@ All 21 gate samples passed; zero waits, no monitor. All new files are below
 reference bundle, vp-src, main and other worktrees were unchanged, apart
 from the explicitly requested external pipeline status file. No `.env` read,
 download, npm/npx, REA registration, CEG, live memory or dynamic analysis.
+
+## C6h addendum — native world basis and the remaining loaded provider
+
+**PARTIAL; ANALYST 14a. Implementers receive `client/spec` only.**
+[C6h contract](c6h-contract.md), [hashed world basis](c6h-world-basis.json),
+[new families/vectors](c6h-vectors.md) and [UNKNOWN proposals](c6h-unresolved.md)
+refine C4-WORLDHUD-09/10. The integer grid/hex orientation, padded native XY
+matrix, terrain scales/sampling arithmetic, 3D perspective anchor path and
+normal-view fixed-plane hover are established. The complete observable loaded
+GridToWorld result is still conditional on the composed height raster.
+
+| Context / consumer | What C6h supplies | Still required for acceptance |
+|---|---|---|
+| 7 — CityBannerManager | GridToWorld's four-number shape; computed owner XY, loaded w=1; source banner +35 Z and strike ground Z; native 3D anchor projection/cull/rounding. | Real ground Z for the loaded plot, qualified current camera/viewport and fresh lifecycle/callback execution. Install the global before local capture. No context-7 completion is claimed. |
+| 2 — YieldIconManager downstream calls | The same grid provider and unadjusted supplied world tuple for yield anchors; explicit separation from C4l's mode/radius payload rules. | Loaded raster Z and camera/calibration. C4l's resolved delivery cause remains resolved, but it does not certify a later renderer call. |
+| 6 — UnitFlagManager downstream calls | The same world provider; unit +35 Z, airbase +25 or +35 at a city; source-owned mode/visibility and native projection. | Real renderer mode, terrain Z, movement position provider and current camera. No flat-height or absent-view substitute. |
+| Plot help / hover consumers | Normal 3D unprojection to Z=12, cube tie repair and signed16 store-before-event; Map.GetPlot stays downstream. | Actual window/cursor conversion and invalid-ray disposition. Strategic C6 picking and C5 legality stay unchanged. |
+
+Owner identity is **166×118, wrapX=false, wrapY=false**: the installed EuroGiant
+flags and the serialized T128 map agree, contrary to the brief's X-wrap phrase.
+Generic X-wrap formulas/vectors are separate profiles. Seven owner XY results
+and three non-collinear samples are calculated, with hashes; all seven ground Z
+values remain null. The base-constructor camera matrix and startup view matrix
+are supplied with phase labels; neither is the completed owner load camera.
+
+This addendum narrows the numerical dependency, and supersedes only the earlier
+statement that every loaded XY constant is unavailable. C4-WORLDHUD-09 remains
+UNKNOWN for the full world tuple/calibration; rule 10 retains owner viewport,
+camera and clipping measurements. C4l's 222 vectors and recorded context outcomes
+are untouched. Do not raise its 22-of-32 disposition count from static analysis.
+
+C6h adds **25 rules (20 resolved, five UNKNOWN) and 141 isolated vectors**.
+All seven suite/self-tests pass; inherited counts remain
+1840/303/1068/191/200/222. This is schema/reference and analytical verification,
+not adapter execution, native pixels or a new 125-context lifecycle run.
