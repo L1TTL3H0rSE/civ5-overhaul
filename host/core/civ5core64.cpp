@@ -477,7 +477,9 @@ extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) 
     coreError.clear();
     bool entered = false;
     try {
-        checkLoaded(id, true); entered = true;
+        checkLoaded(id, true);
+        requireCore(!core->engine.response.active, "submit is unavailable inside a pending response handler");
+        entered = true;
         bool diplomacy = core->pendingDiplomacy && g.diplomacyFrom >= 0;
         bool held=core->turnFiber && core->pendingDiplomacy;
         CoreOperation operation;
@@ -580,6 +582,7 @@ extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_
     coreError.clear();
     try {
         checkLoaded(id, true);
+        requireCore(!core->engine.response.active, "resume is unavailable inside a pending response handler");
         requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms of engine execution");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume must use the original caller fiber");

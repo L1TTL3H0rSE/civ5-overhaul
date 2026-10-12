@@ -2,7 +2,7 @@
 namespace {
 struct Cl8ReadList { const char* type; const char* names; };
 const Cl8ReadList cl8Reads[] = {
-    {"Game", " GetActivePlayer GetActiveTeam GetGameTurn GetGameState GetGameSpeed GetDealDuration GetPeaceDuration GetNumActiveLeagues GetActiveLeague GetSpyThreshold GetVassalageEnabledEra IsGameMultiPlayer IsHotSeat IsInternetGame IsOption IsUnitedNationsActive IsVictory GetMinimumVassalTurns GetMinimumVoluntaryVassalTurns GetResearchAgreementCost "},
+    {"Game", " GetActivePlayer GetActiveTeam GetGameTurn GetGameState GetGameSpeedType GetDealDuration GetPeaceDuration GetNumActiveLeagues GetActiveLeague GetSpyThreshold GetVassalageEnabledEra IsGameMultiPlayer IsHotSeat IsInternetGame IsOption IsUnitedNationsActive IsVictoryValid GetMinimumVassalTurns GetMinimumVoluntaryVassalTurns GetResearchAgreementCost "},
     {"Player", " GetID GetTeam GetName GetNameKey GetNickName GetCivilizationType GetCivilizationShortDescription GetCivilizationShortDescriptionKey GetCivilizationDescription GetCivilizationAdjective GetLeaderType GetPlayerColor GetCurrentEra GetApproachTowardsUsGuess GetMilitaryStrengthComparedToUs GetEconomicStrengthComparedToUs GetNumTurnsLockedIntoWar GetTreatyWillingToOffer GetWarDamageValue GetWarDuration GetWarScore GetWarWearinessPercent GetHighestWarWearinessPercent GetNumUnassignedSpies GetSpyPoints GetGold GetGoldPerTurn CalculateGoldRate GetNumResourceAvailable GetResourceExport GetResourceImport GetAlly IsAlive IsEverAlive IsHuman IsMajorCiv IsMinorCiv IsBarbarian IsDenouncingPlayer IsDenouncedPlayer IsDoF IsWantsPeaceWithPlayer IsAITeammateOfHuman WasResurrectedThisTurnBy CalculateDefensivePactLimit GetCachedValueOfPeaceWithHuman GetDealMyValue GetWLTKDResourceTT GetDiplomacyOpinionTable GetDiplomacyOpinion GetApproachTowardsUsGuess CanCommitVote GetNumCities GetNumUnits GetScore "},
     {"Team", " GetID GetName GetMaster IsAtWar IsHasMet IsForcePeace IsWarBlockedByPeaceTreaty IsVassal IsVassalOfSomeone IsVassalLockedIntoWar CanChangeWarPeace CanDeclareWar CanSetVassalTax HasEmbassyAtTeam IsResearch IsTechTrading IsDefensivePactTradingAllowed IsAllowsOpenBordersToTeam "},
     {"Deal", " GetFromPlayer GetToPlayer GetOtherPlayer GetStartTurn GetDuration GetEndTurn GetNumItems ResetIterator GetNextItem GetGoldAvailable GetReasonsItemUntradeable GetSurrenderingPlayer GetTotalValueToMe GetTotalValueToMeNormal IsPossibleToTradeItem IsTradeItemValuedImpossible IsTradeSanctioned IsCurrentDealOfferChanged "},
@@ -38,6 +38,7 @@ bool cl8AnswerName(const std::string& type, const char* name) {
 }
 void cl8Answer(const char* type, int choice, int giver = -1) {
     requireCore(cl8Suspended() && g.diplomacyFrom>=0, "CL8 answer requires returned interactive diplomacy");
+    if(cl8StageAnswer(type,choice,giver)) return;
     const std::string request="1 "+num(core->sequence+1)+" "+num(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetGameTurn())
         +" diplomacy "+num(core->player)+" -1 "+type+" "+num(g.diplomacyFrom)+" "+num(choice)+" "+(giver<0?"-":num(giver));
     const char* reply=civ5core_submit(core->id,request.c_str());
@@ -112,10 +113,17 @@ int cl8NativeCall(lua_State* L) {
                 "CL8 operation refused during a mandatory human choice");
         } else if(core->busy) {
             requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");
+            if(cl8StageClear(L,type,name)) return 0;
+            if(core->engine.response.active && core->engine.response.clear)
+                requireCore(!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"),
+                    "a staged ClearItems permits only the matching offer-refusal call");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             requireCore(cl8ReadAllowed(type,name),"CL8 operation refused while pending");
         }
-    } catch(const std::exception& error) { coreError=error.what(); failed=true; }
+    } catch(const std::exception& error) {
+        if(core && core->engine.response.active) core->engine.response.invalid=true;
+        coreError=error.what(); failed=true;
+    }
     if(failed) return luaL_error(L,"%s",coreError.c_str());
     int count=lua_gettop(L);
     lua_pushvalue(L,lua_upvalueindex(2)); lua_insert(L,1);
@@ -156,6 +164,7 @@ int cl8UiAnswer(lua_State* L) {
         const char* name=lua_tostring(L,lua_upvalueindex(2));
         requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 UI answer requires returned interactive diplomacy");
         if(!strcmp(name,"RequestLeaveLeader")) {
+            if(cl8FollowupLeave()) return 0;
             requireCore(g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION || g.diplomacyIntroduction
                 || g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN,"leave cannot answer this pending decision");
             cl8Answer("diplomacy_choice",g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN?1:0);
@@ -165,7 +174,10 @@ int cl8UiAnswer(lua_State* L) {
                 "deal answer is not offered by this pending decision");
             cl8Answer("diplomacy_choice",!strcmp(name,"DoEqualizeDealWithHuman")?2:1);
         }
-    } catch(const std::exception& error) { coreError=error.what(); failed=true; }
+    } catch(const std::exception& error) {
+        if(core && core->engine.response.active) core->engine.response.invalid=true;
+        coreError=error.what(); failed=true;
+    }
     if(failed) return luaL_error(L,"%s",coreError.c_str());
     return 0;
 }
@@ -190,6 +202,7 @@ int cl8InstallPending(lua_State* L) {
     }
     cl8WrapTypes(L);
     lua_getglobal(L,"UI");
+    cl8InstallResponseUi(L);
     const char* answers[]={"RequestLeaveLeader","DoEqualizeDealWithHuman","DoProposeDeal"};
     for(unsigned i=0;i<sizeof answers/sizeof *answers;++i) {
         civ5core_handle* id=(civ5core_handle*)lua_newuserdata(L,sizeof(civ5core_handle)); *id=core->id;
@@ -243,7 +256,7 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
             std::istringstream names(cl8Reads[i].names); std::string name;
             while(names>>name) { if(coreJson[coreJson.size()-1]!='[') coreJson+=","; coreJson+=jstr(std::string(cl8Reads[i].type)+"."+name); }
         }
-        coreJson+="],\"answers\":[\"UI.RequestLeaveLeader\",\"Game.DoFromUIDiploEvent\",\"Player.DoTradeScreenClosed\",\"UI.DoProposeDeal\",\"UI.DoEqualizeDealWithHuman\",\"Deal.AddGoldTrade\",\"Deal.ChangeGoldTrade\",\"Deal.AddGoldPerTurnTrade\",\"Deal.ChangeGoldPerTurnTrade\",\"Deal.AddAllowEmbassy\",\"Deal.AddOpenBorders\",\"Deal.RemoveByType\"],\"ui\":[\"UI.GetScratchDeal\",\"UI.GetLeaderHeadRootUp\",\"UI.SetLeaderHeadRootUp\"]}";
+        coreJson+="],\"answers\":[\"UI.RequestLeaveLeader\",\"Game.DoFromUIDiploEvent\",\"Player.DoTradeScreenClosed\",\"UI.DoProposeDeal\",\"UI.DoEqualizeDealWithHuman\",\"Deal.AddGoldTrade\",\"Deal.ChangeGoldTrade\",\"Deal.AddGoldPerTurnTrade\",\"Deal.ChangeGoldPerTurnTrade\",\"Deal.AddAllowEmbassy\",\"Deal.AddOpenBorders\",\"Deal.RemoveByType\"],\"ui\":[\"UI.GetScratchDeal\",\"UI.GetLeaderHeadRootUp\",\"UI.SetLeaderHeadRootUp\",\"UI.GetOfferTradeRepeatCount\"],\"response_only\":[\"Deal.ClearItems\",\"UI.SetOfferTradeRepeatCount(0)\",\"UI.RequestLeaveLeader after offer refusal\"],\"locale_if_installed\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\"],\"mandatory_choice\":[\"Player.GetCityByID\",\"City.Plot\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\"]}";
         return coreJson.c_str();
     } catch(const std::exception& error) { coreError=error.what(); return NULL; }
 }

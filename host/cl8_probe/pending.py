@@ -18,6 +18,7 @@ class Client(Core):
         super().__init__(bundle, out)
         cl3.signature(self.dll, 'civ5core_lua_install_pending', c.c_int, [c.c_uint64, c.c_void_p])
         cl3.signature(self.dll, 'civ5core_lua_dispatch_pending', c.c_int, [c.c_uint64, c.c_void_p, c.c_int])
+        cl3.signature(self.dll, 'civ5core_lua_pending_response', c.c_int, [c.c_uint64, c.c_void_p, c.c_int])
         cl3.signature(self.dll, 'civ5core_pending_lua_operations', c.c_char_p, [c.c_uint64])
         cl3.signature(self.lua, 'lua_getfield', None, [c.c_void_p, c.c_int, c.c_char_p])
 
@@ -31,6 +32,17 @@ class Client(Core):
             return result
         finally:
             self.lua.lua_settop(self.state, top)
+
+    def respond(self, function):
+        top=self.lua.lua_gettop(self.state)
+        self.lua.lua_getfield(self.state,-10002,function.encode())
+        try:
+            result=self.dll.civ5core_lua_pending_response(self.handle,self.state,-1)
+            error=self.dll.civ5core_last_error().decode()
+            assert self.lua.lua_gettop(self.state)==top+1
+            return result,error
+        finally:
+            self.lua.lua_settop(self.state,top)
 
 
 def native_refusals(core, operations):
@@ -75,7 +87,7 @@ def abi_refusals(core, out):
     return result
 
 
-def original_calls(core):
+def original_calls(core, full=False):
     source_root = Path.home()/"Documents/My Games/Sid Meier's Civilization 5/MODS/(3a) VP - EUI Compatibility Files/LUA"
     leader = source_root/'LeaderHeadRoot.lua'
     trade = source_root/'TradeLogic.lua'
@@ -83,20 +95,29 @@ def original_calls(core):
     start = text.index('function OnClose()')
     stop = text.index('Controls.BackButton:RegisterCallback', start)
     close = text[start:stop]
-    core.execute('''InStrategicView=function() end; UIManager={DequeuePopup=function() end}; ContextPtr={}
+    core.execute('''InStrategicView=function() return false end; ContextPtr={}
+      UIManager={closed=0}; function UIManager:DequeuePopup(context)
+        assert(self.current==context); self.current=nil; self.closed=self.closed+1 end
       local civ5_mode=true
     '''+close)
     line = next(line.strip() for line in trade.read_bytes().decode('latin-1').splitlines()
                 if 'Players[g_iThem]:DoTradeScreenClosed(g_bAIMakingOffer);' in line)
     core.execute('function CL8TradeRefuse(g_iThem,g_bAIMakingOffer) '+line+' end')
+    if full:
+        text=trade.read_bytes().decode('latin-1')
+        start=text.index('function OnBack( iType )')
+        line=text[start:text.index('Controls.CancelButton:RegisterCallback',start)]
+        core.execute(line)
     return dict(leader=cl3.info(leader), trade=cl3.info(trade), leader_source=close, trade_source=line,
-                scope='Original LeaderHeadRoot.OnClose body and the TradeLogic refusal call site; no rendered client or full TradeLogic handler is claimed.')
+                scope=('Original LeaderHeadRoot.OnClose and full TradeLogic.OnBack bodies, actual state-4 branch, in an atomic answer call. Client popup queue is probe-owned; full rendered contexts are NOT RUN.' if full else
+                    'Original LeaderHeadRoot.OnClose body and the TradeLogic refusal call site; no rendered client or full TradeLogic handler is claimed.'))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ai-progress', action='store_true')
+    parser.add_argument('--full-handlers', action='store_true')
     args = parser.parse_args()
     out = args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
@@ -115,7 +136,7 @@ def main():
         report['load'] = core.open(out/'core',save,mods)
         core.checked(core.dll.civ5core_lua_install_pending(core.handle,core.state))
         report['operations'] = core.json('pending_lua_operations')
-        report['sources'] = original_calls(core)
+        report['sources'] = original_calls(core,args.full_handlers)
         if args.ai_progress:
             cl3.signature(core.dll,'civ5core_lua_set_ai_progress',c.c_int,[c.c_uint64,c.c_void_p,c.c_int])
             core.execute('''CL8Progress={}; CL8BudgetExercise=true
@@ -132,6 +153,7 @@ def main():
             core.checked(core.dll.civ5core_lua_set_ai_progress(core.handle,core.state,-1))
             core.lua.lua_settop(core.state,0)
         core.execute('''CL8Messages={}; function CL8Receive(p,s,text,a,d)
+          UIManager.current=ContextPtr
           CL8Messages[#CL8Messages+1]={player=p,state=s,text=text,animation=a,data=d}
           local human=Players[Game.GetActivePlayer()]; local other=Players[p]
           CL8Reads={turn=Game.GetGameTurn(),human=human:GetID(),team=other:GetTeam(),name=other:GetName(),
@@ -182,7 +204,32 @@ def main():
             pending['readback'] = core.execute('return CL8Reads',1)[0]
             assert core.json('observe') == observation and core.json('legal_commands') == legal
             expected = cl3.diplomacy_answer(legal,observation)
-            if state == 12: core.execute('OnClose()')
+            if args.full_handlers:
+                if state==4:
+                    core.execute('''g_bPVPTrade=false; g_bTradeReview=false; g_Deal=CL5Deal; g_iThem=16; g_iUs=0
+                      g_bAIMakingOffer=true; g_iDiploUIState=4; g_iConcessionsPreviousDiploUIState=-1; g_bMessageFromDiploAI=true''')
+                    report['atomic_refusals']=[]
+                    before=(out/'core/core_requests.jsonl').read_bytes()
+                    items=core.execute('return CL5Deal:GetNumItems()',1)
+                    for expression in (
+                        'CL5Deal:ClearItems()',
+                        'CL5Deal:ClearItems(); error("aborted original handler")',
+                        'CL5Deal:ClearItems(); pcall(function() Players[0]:ChangeGold(1) end); Players[16]:DoTradeScreenClosed(true)',
+                        'CL5Deal:ClearItems(); CL5Deal:GetNumItems()',
+                        'CL5Deal:ClearItems(); Players[9]:DoTradeScreenClosed(true)',
+                        'CL5Deal:ClearItems(); Players[16]:DoTradeScreenClosed(true); Players[16]:DoTradeScreenClosed(true)',
+                        'CL5Deal:ClearItems(); Players[16]:DoTradeScreenClosed(true); UI.SetOfferTradeRepeatCount(1)',
+                        'UI.RequestLeaveLeader()',
+                    ):
+                        core.execute('function CL8InvalidResponse() '+expression+' end')
+                        ok,error=core.respond('CL8InvalidResponse'); assert not ok and error,expression
+                        assert (out/'core/core_requests.jsonl').read_bytes()==before
+                        assert core.json('observe')==observation and core.json('legal_commands')==legal
+                        assert core.execute('return CL5Deal:GetNumItems()',1)==items
+                        report['atomic_refusals'].append(dict(call=expression,error=error))
+                ok,error=core.respond('OnClose' if state==12 else 'OnBack'); assert ok,error
+                assert core.execute('return UIManager.closed,UIManager.current==nil',2)==[index+1,True]
+            elif state == 12: core.execute('OnClose()')
             else: core.execute('CL8TradeRefuse(16,true)')
             rows = [json.loads(line) for line in (out/'core/core_requests.jsonl').read_text().splitlines()]
             actual = rows[-1]

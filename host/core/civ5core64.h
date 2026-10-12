@@ -200,6 +200,9 @@ CIV5CORE_API const char* civ5core_localize(civ5core_handle handle,const char* ke
  */
 CIV5CORE_API int civ5core_lua_install_pending(civ5core_handle handle, lua_State* root);
 CIV5CORE_API int civ5core_lua_dispatch_pending(civ5core_handle handle, lua_State* state, int callback_index);
+// Execute an original button handler atomically: one staged player_v1 answer on success.
+// Scratch ClearItems is permitted only as offer-refusal preparation in this call.
+CIV5CORE_API int civ5core_lua_pending_response(civ5core_handle handle, lua_State* state, int callback_index);
 CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle);
 /* Connect the client's existing C4l GameEvents namespace to native synchronous
  * dispatch. Its methods return ONE aggregate (nil means no handlers).

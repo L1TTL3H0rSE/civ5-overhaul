@@ -1,5 +1,6 @@
 #pragma once
 #include "lua_gameevents.h"
+#include "lua_response_state.h"
 
 struct Cl4FrameworkScript : ScriptSystem {
     lua_State* root;
@@ -36,6 +37,7 @@ struct Cl8LeaderMessage {
 struct Cl4Engine : Engine {
     Cl4FrameworkScript framework;
     Cl8ScriptSystem hooks;
+    Cl8PendingResponse response;
     bool frameworkActive;
     bool pendingLuaEnabled, leaderRootUp;
     bool progressExecuting;
