@@ -284,6 +284,25 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
     diagnostics(ui, lua);
+    J boundary = J::object(); boundary["schema"] = "C4-init-boundary-1";
+    boundary["stage"] = "paired chunks completed; SequenceGameInitComplete not delivered";
+    boundary["core_attached"] = lua.coreHandle != NULL;
+    const char *panels[] = {"TopPanel", "NotificationPanel", "UnitPanel"};
+    for (int i = 0; i < 3; ++i) {
+        J row = J::object(); std::string source = v.resolve(std::string(panels[i]) + ".lua");
+        row["source"] = source; row["source_sha256"] = hash(v.read(source));
+        row["chunks"] = J::array(); row["callback_executions"] = 0;
+        for (size_t j = 0; j < lua.executed.a.size(); ++j) {
+            const J &chunk = lua.executed[j];
+            if (chunk["include"].boolean() || chunk["path"].str() != source) continue;
+            row["chunks"].add(chunk);
+            for (size_t k = 0; k < lua.calls.a.size(); ++k)
+                if (lua.calls[k]["api"].str() == "Lua.callback" && lua.calls[k]["context"].str() == chunk["context"].str())
+                    row["callback_executions"] = row["callback_executions"].num() + 1;
+        }
+        boundary["panels"][panels[i]] = row;
+    }
+    writeText("client/out/m2-init-boundary.json", boundary.dump() + "\n");
     lifecycle(lua, "Events.SequenceGameInitComplete");
     lifecycle(lua, "Events.LoadScreenClose");
     lua.pumpCoreCallbacks(true);

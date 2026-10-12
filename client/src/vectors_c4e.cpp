@@ -11,6 +11,11 @@ static J childIds(Node *n) {
 }
 J c4eVector(Vfs &v, const std::string &family, const J &in) {
     if (family == "C4-ANIMATION") return c4eAnimationVector(v, in);
+    if (in.has("prepared_localization")) {
+        J profile = v.profile; profile["localization"] = in["prepared_localization"];
+        Vfs fixture(v.install, v.mods, "client/spec", profile); J input = in; input.o.erase("prepared_localization");
+        return c4eVector(fixture, family, input);
+    }
     if (in.has("prepared_texture")) {
         J profile = v.profile; const J &asset = in["prepared_texture"];
         profile["root_entries"].add(asset["path"]); profile["source_hashes"][asset["path"].str()] = asset["sha256"];
@@ -245,6 +250,26 @@ J c4eVector(Vfs &v, const std::string &family, const J &in) {
             out["command_sent_in_analyst"] = false; return out;
         }
         std::string call = in["call"].str();
+        if (call == "Matchmaking.GetPlayerList()") {
+            require(in["valid_pregame"].boolean() && in["all_other_slots_unassigned"].boolean(), "stipulated complete PreGame required");
+            J &provider = p.lua.providerState["pregame_provider"]; provider["available"] = true; provider["slots"] = J::array();
+            for (int i = 0; i < 64; ++i) { J slot = J::object(); slot["player"] = i; slot["claim"] = 0; provider["slots"].add(slot); }
+            for (size_t i = 0; i < in["slots"].a.size(); ++i) {
+                J slot = in["slots"][i]; int id = (int)slot["id"].num(-1); require(id >= 0 && id < 64, "stipulated PreGame slot range");
+                slot["player"] = id; provider["slots"][id] = slot;
+            }
+            if (in.has("localization")) ui.locale.load(v);
+            p.start(); out["returns"] = values(p.run(call)); out["localization_calls"] = p.lua.effects["matchmaking_localization_calls"]; return out;
+        }
+        if (call == "PreGame.GetSlotClaim(player)") {
+            require(in["valid_pregame"].boolean(), "stipulated PreGame required");
+            p.lua.providerState["native_surface"] = true;
+            p.lua.providerState["pregame_provider"]["available"] = true;
+            p.lua.providerState["pregame_provider"]["result"] = in["provider_slot_claim"];
+            J args = J::array(); args.add(in["player"]); p.start();
+            out["returns"] = values(p.call("PreGame.GetSlotClaim", args));
+            out["temporary_interface_released"] = p.lua.effects["pregame_interface_released"]; return out;
+        }
         if (in.has("prepared_mods")) p.lua.providerState["mods_database"] = in["prepared_mods"];
         if (in.has("provider_waiting")) p.lua.providerState["loaded_state"]["waiting_for_remote_players"] = in["provider_waiting"];
         if (in.has("stored_coordinates")) p.lua.providerState["loaded_state"]["mouse_over_hex"] = in["stored_coordinates"];

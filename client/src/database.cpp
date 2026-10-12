@@ -14,12 +14,25 @@ void requireOutputPath(const std::string &path) {
                     "writable database cannot traverse a reparse point");
         }
 }
-Database::Database(const std::string &path, bool write, bool create) : library(NULL), db(NULL) {
+Database::Database(const std::string &path, bool write, bool create, const J &engine) : library(NULL), db(NULL) {
     if (write || create) requireOutputPath(path);
     wchar_t system[MAX_PATH];
     GetSystemDirectoryW(system, MAX_PATH);
-    library = LoadLibraryW((std::wstring(system) + L"\\winsqlite3.dll").c_str());
+    if (engine.type != J::Null) {
+        require(engine["path"].type == J::String && engine["sha256"].type == J::String &&
+                hash(readFile(engine["path"].str())) == engine["sha256"].str(), "qualified SQLite library identity mismatch");
+        library = LoadLibraryW(wide(engine["path"].str()).c_str());
+    } else library = LoadLibraryW((std::wstring(system) + L"\\winsqlite3.dll").c_str());
     require(library != NULL, "system SQLite unavailable");
+    if (engine.type != J::Null) {
+        typedef const char *(__cdecl *Version)();
+        Version version = (Version)GetProcAddress(library, "sqlite3_libversion");
+        if (!version || std::string(version()) != "3.7.17") { FreeLibrary(library); throw std::runtime_error("C4j requires SQLite 3.7.17"); }
+        typedef int(__cdecl *Initialize)();
+        Initialize initialize = (Initialize)GetProcAddress(library, "sqlite3_initialize");
+        // The pinned reader is built with SQLITE_OMIT_AUTOINIT, including outside a loaded core.
+        if (!initialize || initialize() != 0) { FreeLibrary(library); throw std::runtime_error("qualified SQLite initialization failed"); }
+    }
     typedef int(__cdecl *Open)(const char *, void **, int, const char *);
     Open open = (Open)GetProcAddress(library, "sqlite3_open_v2");
     int rc = open ? open(path.c_str(), &db, (write ? 2 : 1) | (create ? 4 : 0), NULL) : -1;

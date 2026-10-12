@@ -49,6 +49,8 @@ J c4eAnimationVector(Vfs &v, const J &in) {
         out["returns"] = plain(p.run("Controls." + call));
     }
     J after = state(n); for (auto i = after.o.begin(); i != after.o.end(); ++i) out[i->first] = i->second;
+    out["animation_failure"] = n->animationFailure;
+    std::vector<DrawItem> draws; ui.collectDraw(n, draws); out["draw_items"] = (int)draws.size();
     out["state_changed"] = before.dump() != after.dump();
     out["callbacks"] = out["callback_calls"] = out["invocations"] = p.run("invocations")[0]["value"];
     if (child) { out["child_progress"] = child->animationProgress; out["child_delta"] = p.lua.evaluate(p.context, "return child_delta"); }

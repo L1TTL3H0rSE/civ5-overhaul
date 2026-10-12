@@ -31,8 +31,13 @@ int LuaHost::nativeApplicationCall(lua_State *L, Node *node, const std::string &
     if (name == "RefreshIncludeFileList") {
         J paths = J::array();
         if (providerState.has("ordinary_includes")) {
-            paths = providerState["ordinary_includes"]; for (size_t i = 0; i < providerState["active_includes"].a.size(); ++i) paths.add(providerState["active_includes"][i]);
+            paths = providerState["ordinary_includes"];
+            J extra = providerState.has("additional_include_index") ? providerState["additional_include_index"] : providerState["active_includes"];
+            if (providerState.has("additional_include_index") && extra.type == J::Null) extra = paths;
+            for (size_t i = 0; i < extra.a.size(); ++i) paths.add(extra[i]);
         } else { ui.vfs.refreshIncludes(); for (size_t i = 0; i < ui.vfs.includeList.size(); ++i) paths.add(ui.vfs.includeList[i]); }
+        if (ui.vfs.profile.has("c4j_vfs") && !providerState.has("additional_include_index"))
+            effects["include_refresh_status"] = "PARTIAL: ordinary prefix supplied; MEASURE-C4J-INCLUDE-SECOND-PASS remains UNKNOWN";
         int top = lua_gettop(state); lua_getglobal(state, "IncludeFileList");
         if (lua_isnil(state, -1)) { lua_pop(state, 1); lua_newtable(state); lua_pushvalue(state, -1); lua_setglobal(state, "IncludeFileList"); }
         require(lua_istable(state, -1), "IncludeFileList shared table required"); size_t length = lua_objlen(state, -1);

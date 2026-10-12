@@ -3,6 +3,7 @@
 #include "../../host/core/civ5core64.h"
 namespace c3 {
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
+int preGamePlayers(LuaHost &host, lua_State *L, const J &slots);
 template<class T> static T bridge(const char *name) {
     T result = (T)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name);
     require(result != NULL, std::string("CL4 export missing: ") + name);
@@ -16,8 +17,9 @@ int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name) {
     if (!host.coreHandle) return -1;
     const char *key = name == "Network.GetSynchRandSeed" ? "sync_seed" :
         name == "Network.GetMapRandSeed" ? "map_seed" : name == "getEndTurnTimerLength" ? "end_turn_timer_length" : NULL;
-    if (!key) return -1;
+    if (!key && name != "Matchmaking.GetPlayerList") return -1;
     J pregame = copied(bridge<decltype(&civ5core_pregame)>("civ5core_pregame")(host.coreHandle));
+    if (name == "Matchmaking.GetPlayerList") return preGamePlayers(host, L, pregame["slots"]);
     require(pregame[key].type == J::Number, "CL6 PreGame numeric read unavailable");
     lua_pushnumber(L, name == "getEndTurnTimerLength" ? (float)pregame[key].num() : pregame[key].num()); return 1;
 }
@@ -197,6 +199,10 @@ void LuaHost::checkCL6Providers() {
     host.providerState["loaded_state"] = previous;
     report["after"] = copied(bridge<decltype(&civ5core_hud_ui)>("civ5core_hud_ui")(host.coreHandle));
     report["timer_after"] = copied(bridge<decltype(&civ5core_turn_timer)>("civ5core_turn_timer")(host.coreHandle));
+    host.ui.bootstrapTooltips();
+    report["players"] = host.evaluate(host.ui.tooltipContext, "return Matchmaking.GetPlayerList()");
+    report["context_slots"] = host.evaluate(host.ui.tooltipContext, "return {SlotClaim.SLOTCLAIM_UNASSIGNED,SlotClaim.SLOTCLAIM_RESERVED,SlotClaim.SLOTCLAIM_ASSIGNED,SlotStatus.SS_OPEN,SlotStatus.SS_COMPUTER,SlotStatus.SS_CLOSED,SlotStatus.SS_TAKEN,SlotStatus.SS_OBSERVER,PreGame.GetCivilization(0),PreGame.GetSlotClaim(0)}");
+    host.ui.destroy(host.ui.tooltipContext);
     writeText("client/out/m2-cl6-provider-check.json", report.dump() + "\n");
 }
 void LuaHost::checkCL5Commands() {

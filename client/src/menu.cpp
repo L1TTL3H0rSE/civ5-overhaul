@@ -38,7 +38,7 @@ J LuaHost::modRows(const std::string &sql, const J &args) {
     std::string path = providerState["mods_database"].str();
     require(!path.empty(), "UNKNOWN local mod database: declare mods_database profile input");
     requireOutputPath(path);
-    Database db(path);
+    Database db(path, false, false, ui.vfs.profile.has("c4j_vfs") ? ui.vfs.profile["core"]["bundle_files"]["r1_sqlite.dll"] : J());
     return db.query(sql, args);
 }
 static Node *visibleContext(Node *n, const std::string &name) {

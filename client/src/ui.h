@@ -77,7 +77,7 @@ struct Node {
     float animationApplied;
     float animationPause, animationStartPause, animationSpeed, alphaStart, alphaEnd;
     bool animationReady, animationStopped, animationReverse;
-    std::string animationCycle;
+    std::string animationCycle, animationFailure;
     Rect rect;
     Color color;
     Color palette[4];

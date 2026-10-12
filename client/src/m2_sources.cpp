@@ -1,5 +1,41 @@
 #include "ui.h"
 namespace c3 {
+std::string openedSource(const std::string &matched, bool indexed, bool physicalExists, const std::string &winner) {
+    if ((indexed || !physicalExists) && !winner.empty()) return winner;
+    require(physicalExists, "VFS and physical source unavailable: " + matched); return matched;
+}
+unsigned luaIndexBucket(const std::string &path) {
+    std::string key = basename(path); unsigned crc = ~0u;
+    for (size_t i = 0; i < key.size(); ++i) {
+        require((unsigned char)key[i] < 128, "MEASURE-C4J-VFS-EDGE: ASCII index keys required");
+        crc ^= (unsigned char)key[i];
+        for (int bit = 0; bit < 8; ++bit) crc = (crc >> 1) ^ ((crc & 1) ? 0xedb88320u : 0);
+    }
+    return (crc * 127u) % 16383u;
+}
+J bucketLuaEntries(const J &entries) {
+    J result = J::array();
+    for (size_t i = 0; i < entries.a.size(); ++i) {
+        std::string path = entries[i].type == J::String ? entries[i].str() : entries[i]["path"].str();
+        std::string key = basename(path); if (key.size() >= 4 && key.substr(key.size()-4) == ".lua") result.add(path);
+    }
+    std::stable_sort(result.a.begin(), result.a.end(), [](const J &a, const J &b) { return luaIndexBucket(a.str()) < luaIndexBucket(b.str()); });
+    return result;
+}
+J modActionOrder(const J &original, const J &closures) {
+    J result = J::array(); std::map<std::string, int> counts; std::set<std::string> appended;
+    for (size_t i = 0; i < original.a.size(); ++i) {
+        std::string id = original[i].str(); require(closures[id].type == J::Array, "qualified finite dependency closure required");
+        counts[id] = (int)closures[id].a.size();
+        if (!counts[id]) { result.add(id); appended.insert(id); }
+    }
+    for (size_t i = 0; i < original.a.size(); ++i) for (size_t j = 0; j < closures[original[i].str()].a.size(); ++j) {
+        std::string id = closures[original[i].str()][j].str(); require(counts.count(id), "dependency outside active query rows");
+        if (--counts[id] == 0 && appended.insert(id).second) result.add(id);
+    }
+    for (size_t i = 0; i < original.a.size(); ++i) if (appended.insert(original[i].str()).second) result.add(original[i]);
+    return result;
+}
 int namedStyleIndex(const std::vector<std::string> &names, const std::string &requested) {
     require(!names.empty(), "UNKNOWN font with no styles");
     for (size_t i = 0; i < names.size(); ++i) if (names[i] == requested) return (int)i;
@@ -36,8 +72,10 @@ J commonPackageIndex(const J &in) {
             excluded |= key.substr(0, prefix.size()) == prefix;
         }
         if (excluded) continue;
+        if (in["c4j_common"].boolean() && (key.substr(0, 10) == "scenarios/" || key.find("/scenarios/") != std::string::npos ||
+            key.substr(0, 7) == "speech/" || key.find("/speech/") != std::string::npos)) continue;
         // shortcut: C4-SOURCES supplies the UI subtree; other native exclusion patterns still need a contract.
-        require(key.substr(0, 3) == "ui/", "UNKNOWN native Common speech/scenario exclusion outside supplied UI subtree");
+        require(in["c4j_common"].boolean() || key.substr(0, 3) == "ui/", "UNKNOWN native Common speech/scenario exclusion outside supplied UI subtree");
         out.add(in.has("package_root") ? in["package_root"].str() + "/" + path : path);
     }
     return out;

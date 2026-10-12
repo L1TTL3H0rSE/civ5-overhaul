@@ -882,7 +882,10 @@ Node *UI::lookup(Node *n, const std::string &path) const {
 void UI::tick(Node *n, double delta) {
     if (!n->visible())
         return;
-    if (n->animated() && n->animationReady) stepAnimation(n, (float)delta);
+    if (n->animated() && n->animationReady) {
+        try { stepAnimation(n, (float)delta); n->animationFailure.clear(); }
+        catch (const std::exception &e) { n->animationFailure = e.what(); issue("animation step", e.what(), n); }
+    }
     if (!n->luaFailed && hooks && n->handlers.count("update")) {
         J a = J::array();
         a.add(delta);
@@ -1000,6 +1003,13 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
         n->renderObservation = J::object();
         n->renderObservation["incoming_clip"] = clip ? clip->json() : J();
         n->renderObservation["branch_opacity"] = opacity;
+    }
+    if (!n->animationFailure.empty()) {
+        if (recordObservation) {
+            n->renderObservation["draw_status"]["branch"] = "NOT RUN: unsupported animation";
+            n->renderObservation["draw_error"]["branch"] = n->animationFailure;
+        }
+        return;
     }
     Rect viewport(0, 0, screen.x, screen.y), primitiveClip = clip ? *clip : viewport;
     // C2-STYLE-12: grid/image first; GridButton caption follows ordinary children.

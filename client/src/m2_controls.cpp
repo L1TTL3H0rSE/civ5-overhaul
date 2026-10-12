@@ -15,8 +15,8 @@ static Color vectorColor(lua_State *L, int at) {
 void UI::normalizeTexture(Node *n) {
     if (n->texture.empty()) return;
     Texture &t = vfs.texture(n->texture); require(t.w && t.h, "positive bound texture dimensions required");
-    n->normalizedExtent = Vec((float)(n->textureExtent.x/t.w), (float)(n->textureExtent.y/t.h));
-    n->normalizedOrigin = Vec((float)(n->textureOffset.x/t.w), (float)(n->textureOffset.y/t.h));
+    n->normalizedExtent = Vec(n->textureExtent.x/t.w, n->textureExtent.y/t.h);
+    n->normalizedOrigin = Vec(n->textureOffset.x/t.w, n->textureOffset.y/t.h);
     n->textureNormalized = true;
 }
 int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {

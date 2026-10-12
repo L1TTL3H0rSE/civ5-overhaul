@@ -9,11 +9,12 @@ from c4h_observe import summarize
 from c3g_check import BASELINE
 from sv_storage import write
 
-ROLE = ('14a COMPLIED: no host/work/analysis anywhere, no Firaxis DLL/EXE inspection, '
-        'original game, x86 engine, Computer Use, .env, downloads, installed inputs, '
-        'fixtures/pins/reference changes, host implementation/client-bevy/vp-src edits, push or merge. '
+ROLE = ('14a COMPLIED: did not read host/work/analysis anywhere or .env, and did not open, disassemble or inspect Firaxis DLL/EXE. '
+        'No original game, x86 engine or Computer Use run; no downloads. '
+        'Installed game/mods/saves, fixtures, pins, reference bundle and vp-src unchanged. '
+        'No host implementation, client-bevy or existing client/spec edits; only the explicitly requested report/document exceptions. '
         'Game DATA used through own loaders; one exact CL6 r1_lua.dll per process. '
-        'Local codex/C4i work only; the requested main-worktree C4i/impl-status.md is the sole external write.')
+        'Local codex/C4i commits only, no push/merge; requested main-worktree C4i/impl-status.md is the sole external write.')
 
 
 def counts(value):
@@ -39,6 +40,15 @@ def compact(run):
     result['addins']['ledger'] = [{k: r[k] for k in ('id', 'request', 'executed', 'completed', 'records')}
                                   for r in run['addins']['ledger']]
     result['addins']['completion_basis'] = 'Unchanged C4h count: completed root chunks; full callback/teardown phases retained in raw c4h-observed.json'
+    for raw_addin, addin in zip(run['addins']['ledger'], result['addins']['ledger']):
+        roots = [row['context'] for row in raw_addin['records']]
+        failures = [row for row in run['failures'] if any(row.get('context', '') == root or
+                    row.get('context', '').startswith(root + '/') for root in roots)]
+        addin['root_or_descendant_failures'] = list(dict.fromkeys(row['diagnostic'] for row in failures))
+        addin['observed_failure_count'] = len(failures)
+    result['addins']['completed_roots_without_observed_descendant_failures'] = sum(
+        bool(row['completed']) and not row['observed_failure_count'] for row in result['addins']['ledger'])
+    result['addins']['full_lifecycle_acceptance'] = 'NOT VERIFIED: root/descendant observations do not exercise every possible callback'
     failures = Counter((r.get('api'), r.get('source'), r.get('line'), r.get('diagnostic')) for r in run['failures'])
     result['failures'] = [dict(api=k[0], source=k[1], line=k[2], diagnostic=k[3], occurrences=v)
                           for k, v in failures.items()]
@@ -50,13 +60,17 @@ def compact(run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=('baseline', 'bound', 'final', 'repeat', 't129'))
+    parser.add_argument('--checkpoint', help='retain a later, uniquely named run under the requested comparison stage')
     args = parser.parse_args()
-    directory = OUT / ('m2-c4i-' + args.stage)
+    checkpoint = args.checkpoint or 'c4i-' + args.stage
+    assert checkpoint.replace('-', '').isalnum()
+    directory = OUT / ('m2-' + checkpoint)
     raw = directory / 'c4h-observed.json'
     run = json.loads(raw.read_text(encoding='utf-8')) if raw.exists() else summarize(directory)
     if not raw.exists():
         write(raw, run)
     section = compact(run)
+    section['checkpoint'] = checkpoint
     section['m1'] = json.loads((directory / 'm1.json').read_text(encoding='utf-8'))
     assert section['m1']['vectors']['PASS'] == 707 and section['m1']['vectors']['FAIL'] == 0
     assert section['m1']['self_test_exit'] == 0 and all(r['sha256'] == BASELINE for r in section['m1']['frames'])
@@ -65,9 +79,16 @@ def main():
         if not path.exists():
             continue
         vectors = json.loads(path.read_text(encoding='utf-8'))
+        if name == 'c4-vectors' and vectors.get('c4j_contract_revision'):
+            total += 75
         section[name] = dict(counts(vectors), total=len(vectors['vectors']), artifact=identity(path),
             failures=[dict(id=r['id'], errors=r['errors']) for r in vectors['vectors'] if r['status'] == 'FAIL'])
         assert sum(counts(vectors).values()) == len(vectors['vectors']) == total
+        if name == 'c4-vectors' and total == 1840:
+            section[name]['launch_families'] = dict(Counter(r['status'] for r in vectors['vectors']
+                if not r['id'].startswith(('C4-ARTREG.', 'C4-VFS.'))))
+            section[name]['c4j_families'] = dict(Counter(r['status'] for r in vectors['vectors']
+                if r['id'].startswith(('C4-ARTREG.', 'C4-VFS.'))))
     section['artifacts'] = [identity(p) for p in directory.iterdir() if p.is_file()]
     target = REPO / 'stand/evidence/c4i-m2.json'
     evidence = json.loads(target.read_text(encoding='utf-8')) if target.exists() else dict(

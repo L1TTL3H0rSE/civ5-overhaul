@@ -58,6 +58,7 @@ class Vfs {
     std::string physical(const std::string &path) const;
     Bytes read(const std::string &path);
     std::string resolve(const std::string &request);
+    std::string includeSource(const std::string &path);
     void refreshIncludes();
     void configureMounts(const J &state);
     J mountReport() const;
@@ -70,6 +71,10 @@ J orderMounts(const J &registered);
 int namedStyleIndex(const std::vector<std::string> &names, const std::string &requested);
 J importIndex(const J &rows);
 J commonPackageIndex(const J &input);
+unsigned luaIndexBucket(const std::string &path);
+J bucketLuaEntries(const J &entries);
+J modActionOrder(const J &original, const J &closures);
+std::string openedSource(const std::string &matched, bool indexed, bool physicalExists, const std::string &winner);
 bool eligibleSkin(const J &attributes, const std::string &selectedSet, const std::string &platform,
                   const J &criteria = J());
 J eligibleMounts(const J &registered, const J &profile);

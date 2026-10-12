@@ -109,12 +109,27 @@ J LuaHost::mapPreview(const std::string &file) {
     J header;
     if (providerState["map_header_fixtures"].has(file)) header = providerState["map_header_fixtures"][file];
     else {
-        std::string physical = ui.vfs.physical(file); WIN32_FILE_ATTRIBUTE_DATA attrs;
+        std::string source = file;
+        if (file.size() > 2 && file[1] == ':') {
+            std::replace(source.begin(), source.end(), '\\', '/');
+            require(source.find("..") == std::string::npos, "map preview parent path forbidden");
+            const std::string roots[] = {ui.vfs.install, ui.vfs.mods, ui.vfs.user};
+            const char *names[] = {"game/", "mods/", "user/"}; bool found = false;
+            for (int i = 0; i < 3 && !found; ++i) {
+                std::string root = roots[i]; std::replace(root.begin(), root.end(), '\\', '/');
+                if (root.empty()) continue;
+                if (root[root.size()-1] != '/') root += '/';
+                if (lower(source).find(lower(root)) == 0) { source = names[i] + source.substr(root.size()); found = true; }
+            }
+            require(found, "map preview outside declared DATA roots");
+        }
+        effects["map_reads"][index]["source"] = source;
+        std::string physical = ui.vfs.physical(source); WIN32_FILE_ATTRIBUTE_DATA attrs;
         if (!GetFileAttributesExW(wide(physical).c_str(), GetFileExInfoStandard, &attrs)) return J();
         require(!(attrs.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && !attrs.nFileSizeHigh && attrs.nFileSizeLow <= 16*1024*1024,
                 "unsupported Civ5Map file size/structure");
         Bytes bytes;
-        try { bytes = ui.vfs.read(file); }
+        try { bytes = ui.vfs.read(source); }
         catch (const std::exception &e) {
             if (std::string(e.what()).find("cannot read ") == 0 || std::string(e.what()).find("short read ") == 0) return J();
             throw;
