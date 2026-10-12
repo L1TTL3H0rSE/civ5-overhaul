@@ -3817,7 +3817,7 @@
   ],
   "real_game_reference": "NOT RUN: elevated Steam; original game launch prohibited",
   "role_boundary": "IMPLEMENTER 14a: no host/work/analysis or Firaxis EXE/DLL inspection; no Computer Use, original game or x86 engine; game DATA only via own loaders.",
-  "recorded_utc": "2026-10-12T06:44:25.103643+00:00",
+  "recorded_utc": "2026-10-12T06:48:05.411003+00:00",
   "frame_deliverables": {
     "actual": [
       {
@@ -7429,5 +7429,17 @@
     "05d39871799afe80a9a3481c257c9a67d7574315 C5b slice 6: drive rendered controls through own-window input and stop on unresolved resume",
     "425c3a6e930e217f2c8e5b680de6e51c84590f4a C5b slices 1 and 3: bind explicit SP state and no-era owner icons from C4l"
   ],
-  "elapsed_seconds_at_recording": 10027.103662967682
+  "elapsed_seconds_at_recording": 10027.103662967682,
+  "local_commits_before_final_report": [
+    "1a44440b27efe0b120a545144cd1002fbf4a824c C5b slice 1: reproduce C4i M2 and preserve pinned CL6 baseline",
+    "c55ad1646334eda1f71898a3e6971c7926a8f38a C5b slice 2: guard one native command envelope and classify refusals",
+    "aeaf7a7658fcb0b0d8d03fb8cbdca0a5996fe079 C5b slice 3: connect native action predicates and canonical action providers",
+    "e04e1e2eca3eecad4898379bc1798f54c96f5fc9 C5b slice 4: preserve popup replacement order and trace original Lua handlers",
+    "a55c4d2a4d38d85010ab9537e8c9b0fb88a2447e C5b slice 5: use one interactive end turn on the opening thread",
+    "05d39871799afe80a9a3481c257c9a67d7574315 C5b slice 6: drive rendered controls through own-window input and stop on unresolved resume",
+    "425c3a6e930e217f2c8e5b680de6e51c84590f4a C5b slices 1 and 3: bind explicit SP state and no-era owner icons from C4l",
+    "db74b8e10ce76e822b78e5aa73ad963383bbf860 C5b slice 7: compare blocked UI repetitions with admitted CL5 replays"
+  ],
+  "final_report_commit": "The commit containing this evidence revision; complete commit list is in the external impl-status.md to avoid a self-referential hash.",
+  "completion": "BLOCKED: the original M3 goal remains incomplete. Bounded implementation and available verification are delivered; unimplemented and NOT RUN work remains listed per slice."
 }
