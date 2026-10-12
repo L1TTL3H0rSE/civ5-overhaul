@@ -1,0 +1,3009 @@
+{
+  "task": "CL6 ledger completion by CL7",
+  "status": "PASS",
+  "workers": 1,
+  "original": {
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\stand\\evidence\\cl6-hud-providers.json",
+    "bytes": 348623,
+    "sha256": "307b2d117f444e20e9d0f5fe12738e70eb8808f50b76276795fefc7d5b7f98f5"
+  },
+  "fable": {
+    "path": "D:\\civ5-cl6-20261011\\cl6\\fable-notrun\\summary.json",
+    "bytes": 9245,
+    "sha256": "6f9f23d320b591b4eff3dae328f8009e4ad16a87fa077e49ad40e6245ff657ec"
+  },
+  "binaries": [
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\civ5host64.exe",
+      "bytes": 1320960,
+      "sha256": "2a8a3038bed29d1cbcd15630be68f2a1a02a7123e10861f3329b53a553c72595"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\civ5core64.dll",
+      "bytes": 1543680,
+      "sha256": "399c2bb6bdf26107debff9e5003a6b0b567a69de68754d3562685a539684b3c3"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\CvGameCore_Expansion2.dll",
+      "bytes": 17318912,
+      "sha256": "8879d8937ab33439317ab88de1bec0084356166b3d359b3289fbdf2339832e9b"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "retained": [
+    {
+      "name": "cl2",
+      "argv": [
+        "python",
+        "host/cl3_probe/regression.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl3\\final-regressions-cl2"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 614.7757136821747,
+      "started_utc": "2026-10-11T15:02:52.677722+00:00",
+      "exit": 0,
+      "pid": 27268,
+      "seconds": 202.0233654975891,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl3\\final-regressions-cl2\\regression.json",
+        "bytes": 41232,
+        "sha256": "154cb0b3db45cb86ef9f6654dd4aa0e2680594e2c38a1a51754dc53c11185125"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl3\\final-regressions-cl2\\regression.json",
+          "bytes": 41232,
+          "sha256": "154cb0b3db45cb86ef9f6654dd4aa0e2680594e2c38a1a51754dc53c11185125"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl4-a",
+      "argv": [
+        "python",
+        "host/cl4_probe/run.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl4\\final-regressions-cl4-a"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 805.5093322992325,
+      "started_utc": "2026-10-11T15:06:15.585676+00:00",
+      "exit": 0,
+      "pid": 23612,
+      "seconds": 266.4846444129944,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl4\\final-regressions-cl4-a\\run.json",
+        "bytes": 69921,
+        "sha256": "b3b16fc1c5aaddd637f6af194e8313168419a85f230c7df943cfb0d68dbb22ef"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl4\\final-regressions-cl4-a\\run.json",
+          "bytes": 69921,
+          "sha256": "b3b16fc1c5aaddd637f6af194e8313168419a85f230c7df943cfb0d68dbb22ef"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl3-t129",
+      "argv": [
+        "python",
+        "host/cl3_probe/run.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl3\\final-regressions-cl3-t129"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 857.9871779680252,
+      "started_utc": "2026-10-11T15:10:42.949374+00:00",
+      "exit": 0,
+      "pid": 28304,
+      "seconds": 294.0506284236908,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl3\\final-regressions-cl3-t129\\run.json",
+        "bytes": 65519,
+        "sha256": "b1c74d423b1b5dabb08b3fd53f4e8ca383cec30f19135dcf00bcdf74c41495f8"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl3\\final-regressions-cl3-t129\\run.json",
+          "bytes": 65519,
+          "sha256": "b1c74d423b1b5dabb08b3fd53f4e8ca383cec30f19135dcf00bcdf74c41495f8"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl3-t130",
+      "argv": [
+        "python",
+        "host/cl3_probe/run.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl3\\final-regressions-cl3-t130",
+        "--finish-edited-turn"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 885.2076122760773,
+      "started_utc": "2026-10-11T15:15:37.905799+00:00",
+      "exit": 0,
+      "pid": 26660,
+      "seconds": 321.8568534851074,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl3\\final-regressions-cl3-t130\\run.json",
+        "bytes": 69952,
+        "sha256": "9b70375059cbdfcbff56c52b330bef8f01942e017535cce675031c68da20c61f"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl3\\final-regressions-cl3-t130\\run.json",
+          "bytes": 69952,
+          "sha256": "9b70375059cbdfcbff56c52b330bef8f01942e017535cce675031c68da20c61f"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl4-b",
+      "argv": [
+        "python",
+        "host/cl4_probe/run.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl4\\final-regressions-cl4-b"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 688.1171010732651,
+      "started_utc": "2026-10-11T15:21:00.669027+00:00",
+      "exit": 0,
+      "pid": 26792,
+      "seconds": 279.69001388549805,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl4\\final-regressions-cl4-b\\run.json",
+        "bytes": 69920,
+        "sha256": "801c09e6c4342edc1eefc021642962d0749baf75eaeb05e1d9fa7f6ce2d90ec2"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl4\\final-regressions-cl4-b\\run.json",
+          "bytes": 69920,
+          "sha256": "801c09e6c4342edc1eefc021642962d0749baf75eaeb05e1d9fa7f6ce2d90ec2"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-edit-full",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-trade-edit-full",
+        "--trade",
+        "edit",
+        "--turns",
+        "6",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 1579.0774458646774,
+      "started_utc": "2026-10-11T15:25:41.290952+00:00",
+      "exit": 0,
+      "pid": 28468,
+      "seconds": 1857.930192232132,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-edit-full\\run.json",
+        "bytes": 18384686,
+        "sha256": "7fc0f892c7045c55ac29cd9a60d52862579b447cbcd42fd87737eef343e9670e"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-edit-full\\run.json",
+          "bytes": 18384686,
+          "sha256": "7fc0f892c7045c55ac29cd9a60d52862579b447cbcd42fd87737eef343e9670e"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-canonical",
+      "argv": [
+        "python",
+        "host/cl5_probe/run.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\final-regressions-cl5-canonical",
+        "--turns",
+        "10"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 2700.0,
+      "started_utc": "2026-10-11T15:56:40.312101+00:00",
+      "exit": 0,
+      "pid": 27148,
+      "seconds": 1098.8151078224182,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-canonical\\run.json",
+        "bytes": 3883327,
+        "sha256": "eaf5c56171798e472333419f4a61f6308b9eed464186b5b6e1ad9b15e00be956"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-canonical\\run.json",
+          "bytes": 3883327,
+          "sha256": "eaf5c56171798e472333419f4a61f6308b9eed464186b5b6e1ad9b15e00be956"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-fresh-reload",
+      "argv": [
+        "python",
+        "host/cl5_probe/reload.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\final-regressions-cl5-fresh-reload",
+        "--source",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\final-regressions-cl5-canonical"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 900.0,
+      "started_utc": "2026-10-11T16:15:00.207928+00:00",
+      "exit": 0,
+      "pid": 29616,
+      "seconds": 161.6853928565979,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-fresh-reload\\run.json",
+        "bytes": 373397,
+        "sha256": "444309c723eb08a021354dee4348f64b2f5611a71a8778ff4c1acd4dca44804e"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-fresh-reload\\run.json",
+          "bytes": 373397,
+          "sha256": "444309c723eb08a021354dee4348f64b2f5611a71a8778ff4c1acd4dca44804e"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-interactive",
+      "argv": [
+        "python",
+        "host/cl5_probe/interactive.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\final-regressions-cl5-interactive",
+        "--delay",
+        "95"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 900.0,
+      "started_utc": "2026-10-11T16:17:43.005262+00:00",
+      "exit": 0,
+      "pid": 28572,
+      "seconds": 373.21667528152466,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-interactive\\run.json",
+        "bytes": 37644,
+        "sha256": "2188bb8afd5d00d1cc3e4f2f2f3a2cc1703df207783c419c80573146cee497d2"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-interactive\\run.json",
+          "bytes": 37644,
+          "sha256": "2188bb8afd5d00d1cc3e4f2f2f3a2cc1703df207783c419c80573146cee497d2"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-cancel",
+      "argv": [
+        "python",
+        "host/cl5_probe/interactive.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\final-regressions-cl5-cancel",
+        "--cancel"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 900.0,
+      "started_utc": "2026-10-11T16:23:57.275461+00:00",
+      "exit": 0,
+      "pid": 13704,
+      "seconds": 90.45417976379395,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-cancel\\run.json",
+        "bytes": 706,
+        "sha256": "519648a47d09666a2fde71f387eb1f0820571349af2be98246eb904452858ce5"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\final-regressions-cl5-cancel\\run.json",
+          "bytes": 706,
+          "sha256": "519648a47d09666a2fde71f387eb1f0820571349af2be98246eb904452858ce5"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-accept-hostile",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-trade-accept-hostile",
+        "--trade",
+        "accept",
+        "--hostile",
+        "--turns",
+        "6",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 1614.0290604829788,
+      "started_utc": "2026-10-11T16:25:28.844026+00:00",
+      "exit": 0,
+      "pid": 29208,
+      "seconds": 1980.9594795703888,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-accept-hostile\\run.json",
+        "bytes": 18351917,
+        "sha256": "61a4fb9509e48967986e847353cb2dc925f484188386af117d1c510499697aec"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-accept-hostile\\run.json",
+          "bytes": 18351917,
+          "sha256": "61a4fb9509e48967986e847353cb2dc925f484188386af117d1c510499697aec"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-t139-accept",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-trade-t139-accept",
+        "--save",
+        "astra-cl0-20261010.Civ5Save",
+        "--trade",
+        "accept",
+        "--turns",
+        "9",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 1092.7301062345505,
+      "started_utc": "2026-10-11T16:58:30.985705+00:00",
+      "exit": 0,
+      "pid": 28908,
+      "seconds": 919.3115139007568,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-t139-accept\\run.json",
+        "bytes": 700305,
+        "sha256": "de3d9183d82a1509db8356401a0fdf6150fb1f85c92271a426d0a031b049df73"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-t139-accept\\run.json",
+          "bytes": 700305,
+          "sha256": "de3d9183d82a1509db8356401a0fdf6150fb1f85c92271a426d0a031b049df73"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-gift",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-trade-gift",
+        "--save",
+        "astra-cl0-20261010.Civ5Save",
+        "--trade",
+        "gift",
+        "--turns",
+        "28",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 2635.515612602234,
+      "started_utc": "2026-10-11T17:13:51.405367+00:00",
+      "exit": 0,
+      "pid": 23756,
+      "seconds": 2153.7504332065582,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-gift\\run.json",
+        "bytes": 1732024,
+        "sha256": "3fcb4665ada1dd8400be6b29764014ad9aa047d37696cd589841a13bad2184ab"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-gift\\run.json",
+          "bytes": 1732024,
+          "sha256": "3fcb4665ada1dd8400be6b29764014ad9aa047d37696cd589841a13bad2184ab"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-fortify",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-fortify",
+        "--case",
+        "fortify",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T17:49:46.266564+00:00",
+      "exit": 0,
+      "pid": 15088,
+      "seconds": 127.46213006973267,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-fortify\\run.json",
+        "bytes": 109332,
+        "sha256": "6a0717c604aa2b77d75757af3132a040926b942749a1a404eb0e29137c5d4e0e"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-fortify\\run.json",
+          "bytes": 109332,
+          "sha256": "6a0717c604aa2b77d75757af3132a040926b942749a1a404eb0e29137c5d4e0e"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-sleep",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-sleep",
+        "--case",
+        "sleep",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T17:51:54.870824+00:00",
+      "exit": 0,
+      "pid": 20420,
+      "seconds": 123.31852912902832,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-sleep\\run.json",
+        "bytes": 109274,
+        "sha256": "fa1b263a2af92e86618c6af2cc4928ef8ee310a70d8ddf81e7aad0b9c47b2209"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-sleep\\run.json",
+          "bytes": 109274,
+          "sha256": "fa1b263a2af92e86618c6af2cc4928ef8ee310a70d8ddf81e7aad0b9c47b2209"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-alert",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-alert",
+        "--case",
+        "alert",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T17:53:59.324703+00:00",
+      "exit": 0,
+      "pid": 28416,
+      "seconds": 122.99993658065796,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-alert\\run.json",
+        "bytes": 109271,
+        "sha256": "87c5faeaff18c931dee674730e55bef0d02475a583ccb0780d212458266b1ae0"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-alert\\run.json",
+          "bytes": 109271,
+          "sha256": "87c5faeaff18c931dee674730e55bef0d02475a583ccb0780d212458266b1ae0"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-wake",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-wake",
+        "--case",
+        "wake",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T17:56:03.440370+00:00",
+      "exit": 0,
+      "pid": 25564,
+      "seconds": 124.61808705329895,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-wake\\run.json",
+        "bytes": 109252,
+        "sha256": "b7ab959b0187b7203dff42f29199280a3425a1c580c2559fd71969923f5a4bf0"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-wake\\run.json",
+          "bytes": 109252,
+          "sha256": "b7ab959b0187b7203dff42f29199280a3425a1c580c2559fd71969923f5a4bf0"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-heal",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-heal",
+        "--case",
+        "heal",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T17:58:09.249249+00:00",
+      "exit": 0,
+      "pid": 24028,
+      "seconds": 123.3304615020752,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-heal\\run.json",
+        "bytes": 593534,
+        "sha256": "516ade93f0f0a28f53f6815dc9b15b3873c1554d27c499b13b47bc3ae6a5347f"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-heal\\run.json",
+          "bytes": 593534,
+          "sha256": "516ade93f0f0a28f53f6815dc9b15b3873c1554d27c499b13b47bc3ae6a5347f"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-upgrade",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-upgrade",
+        "--case",
+        "upgrade",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:00:13.693826+00:00",
+      "exit": 0,
+      "pid": 26496,
+      "seconds": 124.77902269363403,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-upgrade\\run.json",
+        "bytes": 592647,
+        "sha256": "e2b7db4ce77f23725437813bcc682c8b13bd138f23166d5e6b35388373819c3e"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-upgrade\\run.json",
+          "bytes": 592647,
+          "sha256": "e2b7db4ce77f23725437813bcc682c8b13bd138f23166d5e6b35388373819c3e"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_farm",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_farm",
+        "--case",
+        "build_farm",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:02:19.602066+00:00",
+      "exit": 0,
+      "pid": 25532,
+      "seconds": 123.6550030708313,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_farm\\run.json",
+        "bytes": 594042,
+        "sha256": "4ecf579ffb75f84c6311e8540f2b2cb0486eeb0bc2734fccded068a3e79cac31"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_farm\\run.json",
+          "bytes": 594042,
+          "sha256": "4ecf579ffb75f84c6311e8540f2b2cb0486eeb0bc2734fccded068a3e79cac31"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_road",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_road",
+        "--case",
+        "build_road",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:04:24.371495+00:00",
+      "exit": 0,
+      "pid": 21144,
+      "seconds": 124.14797401428223,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_road\\run.json",
+        "bytes": 594042,
+        "sha256": "1d0326e8e6eef0c9326870d696cc4bf9c54751e2212c63632a06b2d148df58be"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_road\\run.json",
+          "bytes": 594042,
+          "sha256": "1d0326e8e6eef0c9326870d696cc4bf9c54751e2212c63632a06b2d148df58be"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_remove",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_remove",
+        "--case",
+        "build_remove",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:06:29.653758+00:00",
+      "exit": 0,
+      "pid": 29440,
+      "seconds": 125.0515763759613,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove\\run.json",
+        "bytes": 594150,
+        "sha256": "a51b84d44f22c5785af9a83d7d6b8db078e3d0c8b0ff58cb428d0c9fc129041b"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove\\run.json",
+          "bytes": 594150,
+          "sha256": "a51b84d44f22c5785af9a83d7d6b8db078e3d0c8b0ff58cb428d0c9fc129041b"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_repair",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_repair",
+        "--case",
+        "build_repair",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:08:35.849398+00:00",
+      "exit": 0,
+      "pid": 26376,
+      "seconds": 124.25255060195923,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_repair\\run.json",
+        "bytes": 594109,
+        "sha256": "8c086904014c8c8cf49cd0923ebf93294358601335a2c5a1fc0a9b5a557608b3"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_repair\\run.json",
+          "bytes": 594109,
+          "sha256": "8c086904014c8c8cf49cd0923ebf93294358601335a2c5a1fc0a9b5a557608b3"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-move_to",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-move_to",
+        "--case",
+        "move_to",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:10:41.243040+00:00",
+      "exit": 0,
+      "pid": 14484,
+      "seconds": 124.55523490905762,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-move_to\\run.json",
+        "bytes": 595827,
+        "sha256": "d0cbe567b64506ed31e41debf646499cbf6f39065ce8e939d7e1549e63a3daa9"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-move_to\\run.json",
+          "bytes": 595827,
+          "sha256": "d0cbe567b64506ed31e41debf646499cbf6f39065ce8e939d7e1549e63a3daa9"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-embark",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-embark",
+        "--case",
+        "embark",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:12:46.946142+00:00",
+      "exit": 0,
+      "pid": 26432,
+      "seconds": 122.71230101585388,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-embark\\run.json",
+        "bytes": 504211,
+        "sha256": "71ad06d52066cea4c49e4ff313e75eb11329c8ece23d333f188e1f495f6f775c"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-embark\\run.json",
+          "bytes": 504211,
+          "sha256": "71ad06d52066cea4c49e4ff313e75eb11329c8ece23d333f188e1f495f6f775c"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-disembark",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-disembark",
+        "--case",
+        "disembark",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:14:50.824433+00:00",
+      "exit": 0,
+      "pid": 4552,
+      "seconds": 123.5487470626831,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-disembark\\run.json",
+        "bytes": 506108,
+        "sha256": "cbe1794541d82d76933647fe318cf74c7e08b3044806c4303c244c4fc9468803"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-disembark\\run.json",
+          "bytes": 506108,
+          "sha256": "cbe1794541d82d76933647fe318cf74c7e08b3044806c4303c244c4fc9468803"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-found",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-found",
+        "--case",
+        "found",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:16:55.518965+00:00",
+      "exit": 0,
+      "pid": 20656,
+      "seconds": 123.22204089164734,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-found\\run.json",
+        "bytes": 502611,
+        "sha256": "6bfd2aec97cc8b8e7e828ab2b995f087c909918bae64f37c195e04200bd130ea"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-found\\run.json",
+          "bytes": 502611,
+          "sha256": "6bfd2aec97cc8b8e7e828ab2b995f087c909918bae64f37c195e04200bd130ea"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-pillage",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-pillage",
+        "--case",
+        "pillage",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:18:59.918207+00:00",
+      "exit": 0,
+      "pid": 16580,
+      "seconds": 123.48558282852173,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-pillage\\run.json",
+        "bytes": 593537,
+        "sha256": "f0c6412021d2ee9d17090b87e492ad582bcc19dcfbec7a26638aa68271318af9"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-pillage\\run.json",
+          "bytes": 593537,
+          "sha256": "f0c6412021d2ee9d17090b87e492ad582bcc19dcfbec7a26638aa68271318af9"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-ranged_attack",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-ranged_attack",
+        "--case",
+        "ranged_attack",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:21:04.592364+00:00",
+      "exit": 0,
+      "pid": 16436,
+      "seconds": 124.60821199417114,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-ranged_attack\\run.json",
+        "bytes": 700423,
+        "sha256": "b782cebf604c92ba31afa33373439f1c36a72c8fb04a58a13918e9dafd10bf8d"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-ranged_attack\\run.json",
+          "bytes": 700423,
+          "sha256": "b782cebf604c92ba31afa33373439f1c36a72c8fb04a58a13918e9dafd10bf8d"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-attack_city",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-attack_city",
+        "--case",
+        "attack_city",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:23:10.426288+00:00",
+      "exit": 0,
+      "pid": 1772,
+      "seconds": 143.03332686424255,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-attack_city\\run.json",
+        "bytes": 614201,
+        "sha256": "049b51f9c15d9f18cc1a64004eb2172307486f93bbef03ad6ed731fd216acb6b"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-attack_city\\run.json",
+          "bytes": 614201,
+          "sha256": "049b51f9c15d9f18cc1a64004eb2172307486f93bbef03ad6ed731fd216acb6b"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-ranged_attack_city",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-ranged_attack_city",
+        "--case",
+        "ranged_attack_city",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:25:34.692538+00:00",
+      "exit": 0,
+      "pid": 27900,
+      "seconds": 143.71865010261536,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-ranged_attack_city\\run.json",
+        "bytes": 614467,
+        "sha256": "cfbc6d99e628bca24baafceac4ff84bccc58059677cca3fb7729bd8dd1fe5939"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-ranged_attack_city\\run.json",
+          "bytes": 614467,
+          "sha256": "cfbc6d99e628bca24baafceac4ff84bccc58059677cca3fb7729bd8dd1fe5939"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-city_ranged_attack",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-city_ranged_attack",
+        "--case",
+        "city_ranged_attack",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:27:59.630230+00:00",
+      "exit": 0,
+      "pid": 25008,
+      "seconds": 140.20751452445984,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-city_ranged_attack\\run.json",
+        "bytes": 595089,
+        "sha256": "3cc201a7742f9d5d392bfce067afe9fd907c937a76d4a6a7681b9f3d4be1cb64"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-city_ranged_attack\\run.json",
+          "bytes": 595089,
+          "sha256": "3cc201a7742f9d5d392bfce067afe9fd907c937a76d4a6a7681b9f3d4be1cb64"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_railroad",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_railroad",
+        "--case",
+        "build_railroad",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:30:21.031595+00:00",
+      "exit": 0,
+      "pid": 13896,
+      "seconds": 124.540598154068,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_railroad\\run.json",
+        "bytes": 604183,
+        "sha256": "d587d6bd4d5b11df4ea8447f115702a09d0ac244466e910919f80aeffab4bb56"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_railroad\\run.json",
+          "bytes": 604183,
+          "sha256": "d587d6bd4d5b11df4ea8447f115702a09d0ac244466e910919f80aeffab4bb56"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_mine",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_mine",
+        "--case",
+        "build_mine",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:32:26.812332+00:00",
+      "exit": 0,
+      "pid": 28976,
+      "seconds": 123.8556296825409,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_mine\\run.json",
+        "bytes": 594039,
+        "sha256": "52856f73bb1611691eb139d83e097bba8ad40259d46751ccc1aff7a51b3ea037"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_mine\\run.json",
+          "bytes": 594039,
+          "sha256": "52856f73bb1611691eb139d83e097bba8ad40259d46751ccc1aff7a51b3ea037"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_trading_post",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_trading_post",
+        "--case",
+        "build_trading_post",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:34:31.867419+00:00",
+      "exit": 0,
+      "pid": 29628,
+      "seconds": 124.5126805305481,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_trading_post\\run.json",
+        "bytes": 597703,
+        "sha256": "6db3c1411dc6f0a7f51dceb08852ab23db0b92054a8ec0eee588826b2583f802"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_trading_post\\run.json",
+          "bytes": 597703,
+          "sha256": "6db3c1411dc6f0a7f51dceb08852ab23db0b92054a8ec0eee588826b2583f802"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_lumbermill",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_lumbermill",
+        "--case",
+        "build_lumbermill",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:36:37.589748+00:00",
+      "exit": 0,
+      "pid": 26404,
+      "seconds": 122.95541262626648,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_lumbermill\\run.json",
+        "bytes": 598548,
+        "sha256": "f41f67c0e41342666252c7634cba9fa0c0c52a40076c01f0d244f4853eef555a"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_lumbermill\\run.json",
+          "bytes": 598548,
+          "sha256": "f41f67c0e41342666252c7634cba9fa0c0c52a40076c01f0d244f4853eef555a"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_pasture",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_pasture",
+        "--case",
+        "build_pasture",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:38:41.776855+00:00",
+      "exit": 0,
+      "pid": 7608,
+      "seconds": 124.37548232078552,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_pasture\\run.json",
+        "bytes": 594138,
+        "sha256": "101bafa875077403b6c51e64718fab15ed437dfd4046c55f70d2dd0d36eb4b43"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_pasture\\run.json",
+          "bytes": 594138,
+          "sha256": "101bafa875077403b6c51e64718fab15ed437dfd4046c55f70d2dd0d36eb4b43"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_camp",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_camp",
+        "--case",
+        "build_camp",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:40:47.380110+00:00",
+      "exit": 0,
+      "pid": 13244,
+      "seconds": 124.47930955886841,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_camp\\run.json",
+        "bytes": 594042,
+        "sha256": "1e59cbb3ff300b2bd155bfdf27da3b92c2da41341306c12ebbbcee71ed59862c"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_camp\\run.json",
+          "bytes": 594042,
+          "sha256": "1e59cbb3ff300b2bd155bfdf27da3b92c2da41341306c12ebbbcee71ed59862c"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_plantation",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_plantation",
+        "--case",
+        "build_plantation",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:42:53.079434+00:00",
+      "exit": 0,
+      "pid": 28712,
+      "seconds": 123.97725820541382,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_plantation\\run.json",
+        "bytes": 594238,
+        "sha256": "67b7cbcd52d660297d1771316bc016970e6385a87818ef687955cb8714da7695"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_plantation\\run.json",
+          "bytes": 594238,
+          "sha256": "67b7cbcd52d660297d1771316bc016970e6385a87818ef687955cb8714da7695"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_quarry",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_quarry",
+        "--case",
+        "build_quarry",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:44:58.314890+00:00",
+      "exit": 0,
+      "pid": 28056,
+      "seconds": 124.05594992637634,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_quarry\\run.json",
+        "bytes": 594108,
+        "sha256": "4e58943bc8e0ca13d23c755ba47c7501f252eea6e32872ca10ba0382f91f445c"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_quarry\\run.json",
+          "bytes": 594108,
+          "sha256": "4e58943bc8e0ca13d23c755ba47c7501f252eea6e32872ca10ba0382f91f445c"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_well",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_well",
+        "--case",
+        "build_well",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:47:03.617221+00:00",
+      "exit": 0,
+      "pid": 9516,
+      "seconds": 124.19509887695312,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_well\\run.json",
+        "bytes": 600551,
+        "sha256": "aaa7ee6f6328a7f5b3d870984aec180764a42fc8945191ef59cd1b4b11d77cee"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_well\\run.json",
+          "bytes": 600551,
+          "sha256": "aaa7ee6f6328a7f5b3d870984aec180764a42fc8945191ef59cd1b4b11d77cee"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_fort",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_fort",
+        "--case",
+        "build_fort",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:49:09.031891+00:00",
+      "exit": 0,
+      "pid": 27828,
+      "seconds": 124.56416034698486,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_fort\\run.json",
+        "bytes": 598428,
+        "sha256": "4daae1b5cc12609fc6d386fba8c820a01cde2311be64befe191bbc5424d69ad1"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_fort\\run.json",
+          "bytes": 598428,
+          "sha256": "4daae1b5cc12609fc6d386fba8c820a01cde2311be64befe191bbc5424d69ad1"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_remove_jungle",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_remove_jungle",
+        "--case",
+        "build_remove_jungle",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:51:14.852907+00:00",
+      "exit": 0,
+      "pid": 28292,
+      "seconds": 124.43260216712952,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove_jungle\\run.json",
+        "bytes": 594821,
+        "sha256": "5f5b9b11301993fde2c6aa3a35de9a457f312c2dea401ed2dc97de8e8d80ae20"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove_jungle\\run.json",
+          "bytes": 594821,
+          "sha256": "5f5b9b11301993fde2c6aa3a35de9a457f312c2dea401ed2dc97de8e8d80ae20"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_remove_marsh",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_remove_marsh",
+        "--case",
+        "build_remove_marsh",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:53:20.550445+00:00",
+      "exit": 0,
+      "pid": 27248,
+      "seconds": 123.8485062122345,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove_marsh\\run.json",
+        "bytes": 594783,
+        "sha256": "529c0a4e8e88dbf755c29c6caeeb3a8bac5d2afbf65f7adde1725dd7bfba2285"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove_marsh\\run.json",
+          "bytes": 594783,
+          "sha256": "529c0a4e8e88dbf755c29c6caeeb3a8bac5d2afbf65f7adde1725dd7bfba2285"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_remove_forest",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_remove_forest",
+        "--case",
+        "build_remove_forest",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:55:25.638433+00:00",
+      "exit": 0,
+      "pid": 28268,
+      "seconds": 124.22692131996155,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove_forest\\run.json",
+        "bytes": 594820,
+        "sha256": "e50adddffa049e6c75f723e12c1067e3bc87a8689c51c56943070349a6bec8be"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_remove_forest\\run.json",
+          "bytes": 594820,
+          "sha256": "e50adddffa049e6c75f723e12c1067e3bc87a8689c51c56943070349a6bec8be"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_scrub_fallout",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_scrub_fallout",
+        "--case",
+        "build_scrub_fallout",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:57:31.143416+00:00",
+      "exit": 0,
+      "pid": 27404,
+      "seconds": 125.89142346382141,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_scrub_fallout\\run.json",
+        "bytes": 594333,
+        "sha256": "b3342b4d177637d4ad4bad3ea5e8bdf97a84c0a1412acd18257569aa648e0f03"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_scrub_fallout\\run.json",
+          "bytes": 594333,
+          "sha256": "b3342b4d177637d4ad4bad3ea5e8bdf97a84c0a1412acd18257569aa648e0f03"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "unit-build_villa",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_units.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-unit-build_villa",
+        "--case",
+        "build_villa",
+        "--query-legal",
+        "--lab"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T18:59:38.306431+00:00",
+      "exit": 0,
+      "pid": 28364,
+      "seconds": 124.36282253265381,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_villa\\run.json",
+        "bytes": 511699,
+        "sha256": "3d1a5943bf99a993b34f6567e1d626a34cb3b3b8ad989ed8aa22db23dd5c9273"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-unit-build_villa\\run.json",
+          "bytes": 511699,
+          "sha256": "3d1a5943bf99a993b34f6567e1d626a34cb3b3b8ad989ed8aa22db23dd5c9273"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-counter",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-trade-counter",
+        "--trade",
+        "counter",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:01:44.020777+00:00",
+      "exit": 0,
+      "pid": 22000,
+      "seconds": 304.21073174476624,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-counter\\run.json",
+        "bytes": 67307,
+        "sha256": "56a3bdc0904c31a783663582fbef07005ae2ce025419665b61ddf2aa54201136"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-counter\\run.json",
+          "bytes": 67307,
+          "sha256": "56a3bdc0904c31a783663582fbef07005ae2ce025419665b61ddf2aa54201136"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-gold",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\final-regressions-trade-gold",
+        "--trade",
+        "gold",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:06:49.520748+00:00",
+      "exit": 0,
+      "pid": 1212,
+      "seconds": 299.9088137149811,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-gold\\run.json",
+        "bytes": 69032,
+        "sha256": "7ffaa7464a3ba9cd41d47de1cd419b5c3414b731a6e339aa6b7d6deaee07ca52"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\final-regressions-trade-gold\\run.json",
+          "bytes": 69032,
+          "sha256": "7ffaa7464a3ba9cd41d47de1cd419b5c3414b731a6e339aa6b7d6deaee07ca52"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-gpt",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-gpt",
+        "--trade",
+        "gpt",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:17:15.860027+00:00",
+      "exit": 0,
+      "pid": 29016,
+      "seconds": 308.42065620422363,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-gpt\\run.json",
+        "bytes": 68623,
+        "sha256": "48bddb8be7a0975be585d51f625d20fd79dd9991a1041c50d47d12d446dcf364"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-gpt\\run.json",
+          "bytes": 68623,
+          "sha256": "48bddb8be7a0975be585d51f625d20fd79dd9991a1041c50d47d12d446dcf364"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-editor",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-editor",
+        "--trade",
+        "editor",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:22:25.851305+00:00",
+      "exit": 0,
+      "pid": 2460,
+      "seconds": 368.2456843852997,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-editor\\run.json",
+        "bytes": 67169,
+        "sha256": "826e9dd34fc728688892b07e9eaad5611bd58ae6035c19d5d340db7cee2051e3"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-editor\\run.json",
+          "bytes": 67169,
+          "sha256": "826e9dd34fc728688892b07e9eaad5611bd58ae6035c19d5d340db7cee2051e3"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-duplicate",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-duplicate",
+        "--trade",
+        "duplicate",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:28:35.572178+00:00",
+      "exit": 0,
+      "pid": 29640,
+      "seconds": 301.86230063438416,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-duplicate\\run.json",
+        "bytes": 54642,
+        "sha256": "98af047a18f552c3efd08444218b197cbeb6e79e4cd7d21fbdaa1435cae1eaa4"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-duplicate\\run.json",
+          "bytes": 54642,
+          "sha256": "98af047a18f552c3efd08444218b197cbeb6e79e4cd7d21fbdaa1435cae1eaa4"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-edit",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-edit",
+        "--trade",
+        "edit",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:33:38.970060+00:00",
+      "exit": 0,
+      "pid": 2068,
+      "seconds": 320.3886168003082,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-edit\\run.json",
+        "bytes": 67411,
+        "sha256": "6956b9160aaba1801fddfd345d7b9e017bdfd762ac54976915c005098029b5fc"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-edit\\run.json",
+          "bytes": 67411,
+          "sha256": "6956b9160aaba1801fddfd345d7b9e017bdfd762ac54976915c005098029b5fc"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-malformed",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-malformed",
+        "--trade",
+        "malformed",
+        "--turns",
+        "1",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 600,
+      "started_utc": "2026-10-11T19:39:00.899538+00:00",
+      "exit": 0,
+      "pid": 7944,
+      "seconds": 327.351699590683,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-malformed\\run.json",
+        "bytes": 54722,
+        "sha256": "0acb0eb0412613d627ea1fa081d75834d879ffaeed91806a8cb493ced699f496"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-malformed\\run.json",
+          "bytes": 54722,
+          "sha256": "0acb0eb0412613d627ea1fa081d75834d879ffaeed91806a8cb493ced699f496"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-embassy",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-embassy",
+        "--save",
+        "astra-cl0-20261010.Civ5Save",
+        "--trade",
+        "embassy",
+        "--turns",
+        "9",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 1000.732496380806,
+      "started_utc": "2026-10-11T19:44:29.775712+00:00",
+      "exit": 0,
+      "pid": 10808,
+      "seconds": 1109.70063996315,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-embassy\\run.json",
+        "bytes": 731049,
+        "sha256": "3f2c044c33be07fb2dde4599f9158bb55dfcc93f82733e5f29908a75466bab91"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-embassy\\run.json",
+          "bytes": 731049,
+          "sha256": "3f2c044c33be07fb2dde4599f9158bb55dfcc93f82733e5f29908a75466bab91"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "trade-embassy-duplicate",
+      "argv": [
+        "python",
+        "host/r12_cl4_probe.py",
+        "host/r12_probe.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\r12\\fable-notrun-trade-embassy-duplicate",
+        "--save",
+        "astra-cl0-20261010.Civ5Save",
+        "--trade",
+        "embassy-duplicate",
+        "--turns",
+        "9",
+        "--query-legal"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 958.5193330049515,
+      "started_utc": "2026-10-11T20:03:01.054879+00:00",
+      "exit": 0,
+      "pid": 2868,
+      "seconds": 1101.3779065608978,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-embassy-duplicate\\run.json",
+        "bytes": 709821,
+        "sha256": "28eebaf71088693fb2a09a291cf061ad369f8f3cc86c6ff37dfeeb93e6cdd181"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\r12\\fable-notrun-trade-embassy-duplicate\\run.json",
+          "bytes": 709821,
+          "sha256": "28eebaf71088693fb2a09a291cf061ad369f8f3cc86c6ff37dfeeb93e6cdd181"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-case-notifications",
+      "argv": [
+        "python",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\fable-notrun-cl5-case-notifications",
+        "--case",
+        "notifications"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 900.0,
+      "started_utc": "2026-10-11T20:21:24.023960+00:00",
+      "exit": 0,
+      "pid": 3944,
+      "seconds": 204.84764695167542,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-notifications\\summary.json",
+        "bytes": 131,
+        "sha256": "24d972664be43d6157a40040d8c9e9e4ff244d6a15ec790f97ebc7c814e2fa3b"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-notifications\\summary.json",
+          "bytes": 131,
+          "sha256": "24d972664be43d6157a40040d8c9e9e4ff244d6a15ec790f97ebc7c814e2fa3b"
+        },
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-notifications\\notifications\\run.json",
+          "bytes": 915222,
+          "sha256": "b7c3bd7f54d7126e6e3f9a2b715439475cc80107b644b127b98f4472f53afcd5"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-case-research_queue",
+      "argv": [
+        "python",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\fable-notrun-cl5-case-research_queue",
+        "--case",
+        "research_queue"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 900.0,
+      "started_utc": "2026-10-11T20:24:50.474588+00:00",
+      "exit": 0,
+      "pid": 21396,
+      "seconds": 209.5207576751709,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-research_queue\\summary.json",
+        "bytes": 132,
+        "sha256": "ad56ce3a767377dcbf044509d06c0f1cf18737415dd4724ee0247e798c0701ed"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-research_queue\\summary.json",
+          "bytes": 132,
+          "sha256": "ad56ce3a767377dcbf044509d06c0f1cf18737415dd4724ee0247e798c0701ed"
+        },
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-research_queue\\research_queue\\run.json",
+          "bytes": 1278144,
+          "sha256": "c7458a66b486ec39947a99c28ea3ed152f85cb6bc250218a3c94b45098b69b99"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    },
+    {
+      "name": "cl5-case-research_free",
+      "argv": [
+        "python",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl6\\host\\work\\cl5\\fable-notrun-cl5-case-research_free",
+        "--case",
+        "research_free"
+      ],
+      "status": "PASS",
+      "admission_reserve_seconds": 900.0,
+      "started_utc": "2026-10-11T20:28:21.589536+00:00",
+      "exit": 0,
+      "pid": 27668,
+      "seconds": 136.06929802894592,
+      "report": {
+        "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-research_free\\summary.json",
+        "bytes": 131,
+        "sha256": "b6a80126281206c300ec39cdd85d4c31b2f6928a4548133f313fdb6a32c83b2c"
+      },
+      "error": null,
+      "reports": [
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-research_free\\summary.json",
+          "bytes": 131,
+          "sha256": "b6a80126281206c300ec39cdd85d4c31b2f6928a4548133f313fdb6a32c83b2c"
+        },
+        {
+          "path": "D:\\civ5-cl6-20261011\\cl5\\fable-notrun-cl5-case-research_free\\research_free\\run.json",
+          "bytes": 550983,
+          "sha256": "4bcb38b249f35cd3de04229f5235df5c328db9fff5e4c0637f69d08d256b415c"
+        }
+      ],
+      "execution": "retained receipt verified; not rerun"
+    }
+  ],
+  "results": [
+    {
+      "name": "cl5-case-research_steal",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-research_steal",
+        "--case",
+        "research_steal"
+      ],
+      "status": "PASS",
+      "started": 1791765800.700626,
+      "exit": 0,
+      "pid": 23948,
+      "seconds": 151.64025449752808,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-research_steal\\summary.json",
+        "bytes": 124,
+        "sha256": "fca18e5fd1c600f7a497c674b1bc08234fcaf660dd86bc5bfb475cf49d655ff1"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-research_steal\\summary.json",
+          "bytes": 124,
+          "sha256": "fca18e5fd1c600f7a497c674b1bc08234fcaf660dd86bc5bfb475cf49d655ff1"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-research_steal\\research_steal\\run.json",
+          "bytes": 550730,
+          "sha256": "9d0c6059b99b63c87d1a9a3b6e374bf6f2dc443ac498741088864e1afcbf7f74"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-production",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-production",
+        "--case",
+        "production"
+      ],
+      "status": "PASS",
+      "started": 1791765953.1857219,
+      "exit": 0,
+      "pid": 3624,
+      "seconds": 635.4391915798187,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production\\summary.json",
+        "bytes": 127,
+        "sha256": "26395d72dacc8aae541c2f7058a4bdcb0da2cfc7eefb757b2535cb19fbe81518"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production\\summary.json",
+          "bytes": 127,
+          "sha256": "26395d72dacc8aae541c2f7058a4bdcb0da2cfc7eefb757b2535cb19fbe81518"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production\\production\\run.json",
+          "bytes": 4193571,
+          "sha256": "4759cc38d75cbc57c1269a1018638c4c21903dbc83846913019796f0e1675c08"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-units",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-units",
+        "--case",
+        "units"
+      ],
+      "status": "PASS",
+      "started": 1791766589.3916032,
+      "exit": 0,
+      "pid": 18272,
+      "seconds": 422.8417408466339,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-units\\summary.json",
+        "bytes": 122,
+        "sha256": "86ff2660bd74f9d60c073847758bd504c5401c7d41b7144244a94fcb1bbdec7e"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-units\\summary.json",
+          "bytes": 122,
+          "sha256": "86ff2660bd74f9d60c073847758bd504c5401c7d41b7144244a94fcb1bbdec7e"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-units\\units\\run.json",
+          "bytes": 3099425,
+          "sha256": "a1193887fd452de8c93ee33351053535d6108e8e99f49337ac2d047442d329d5"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-policy",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-policy",
+        "--case",
+        "policy"
+      ],
+      "status": "PASS",
+      "started": 1791767013.0066822,
+      "exit": 0,
+      "pid": 22816,
+      "seconds": 180.15382027626038,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-policy\\summary.json",
+        "bytes": 123,
+        "sha256": "c00b75d4e7028ed60601a1c78d8d60874656cdb7c9d919917112a33741f2ddd2"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-policy\\summary.json",
+          "bytes": 123,
+          "sha256": "c00b75d4e7028ed60601a1c78d8d60874656cdb7c9d919917112a33741f2ddd2"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-policy\\policy\\run.json",
+          "bytes": 732270,
+          "sha256": "a6c41e6f2d9d3b74d4494b75bcd0550bc499d85fca2d7eac1bb4eb1d006bb838"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-policy_branch",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-policy_branch",
+        "--case",
+        "policy_branch"
+      ],
+      "status": "PASS",
+      "started": 1791767194.0903661,
+      "exit": 0,
+      "pid": 10660,
+      "seconds": 179.34736919403076,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-policy_branch\\summary.json",
+        "bytes": 131,
+        "sha256": "4bdc4366519133704e4c0b550da058396a20abece3d47ccddcdff79ec0207e50"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-policy_branch\\summary.json",
+          "bytes": 131,
+          "sha256": "4bdc4366519133704e4c0b550da058396a20abece3d47ccddcdff79ec0207e50"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-policy_branch\\policy_branch\\run.json",
+          "bytes": 732899,
+          "sha256": "413bfa5bf016e286dc157d5f33c0ab1e2064b8ef1cc9bf239d35da1515711804"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-promotion",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-promotion",
+        "--case",
+        "promotion"
+      ],
+      "status": "PASS",
+      "started": 1791767374.3501732,
+      "exit": 0,
+      "pid": 17032,
+      "seconds": 170.0151538848877,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-promotion\\summary.json",
+        "bytes": 127,
+        "sha256": "15414bbf3c1267a5cd61df1a9d838e7efb2755cf70ae13ab126fc2ec2e539e1d"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-promotion\\summary.json",
+          "bytes": 127,
+          "sha256": "15414bbf3c1267a5cd61df1a9d838e7efb2755cf70ae13ab126fc2ec2e539e1d"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-promotion\\promotion\\run.json",
+          "bytes": 732439,
+          "sha256": "7908adf66973cd6c119b6db19cd857feca914ff6f4983c3a614a8853018d1d54"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-ideology",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-ideology",
+        "--case",
+        "ideology"
+      ],
+      "status": "PASS",
+      "started": 1791767545.1542666,
+      "exit": 0,
+      "pid": 19760,
+      "seconds": 176.0559196472168,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-ideology\\summary.json",
+        "bytes": 125,
+        "sha256": "87fadf513e3547fed8c310e650c25288c152ab96353d8211c0e804cc4414e6eb"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-ideology\\summary.json",
+          "bytes": 125,
+          "sha256": "87fadf513e3547fed8c310e650c25288c152ab96353d8211c0e804cc4414e6eb"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-ideology\\ideology\\run.json",
+          "bytes": 733716,
+          "sha256": "9b3f7725e56be13d65985c4994ed0aa149152d9cd263a85877a2e9289f6dfdf4"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-ideology_switch",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-ideology_switch",
+        "--case",
+        "ideology_switch"
+      ],
+      "status": "PASS",
+      "started": 1791767721.9873216,
+      "exit": 0,
+      "pid": 4180,
+      "seconds": 178.78329825401306,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-ideology_switch\\summary.json",
+        "bytes": 133,
+        "sha256": "98f9fbf6172ba526a4a43a51c11ae8347b63073080deba7d23c5174558ee5a72"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-ideology_switch\\summary.json",
+          "bytes": 133,
+          "sha256": "98f9fbf6172ba526a4a43a51c11ae8347b63073080deba7d23c5174558ee5a72"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-ideology_switch\\ideology_switch\\run.json",
+          "bytes": 734221,
+          "sha256": "deece522632e60bde35de86103dcf55807269ca369be3412d0edcafcbb806450"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-pantheon",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-pantheon",
+        "--case",
+        "pantheon"
+      ],
+      "status": "PASS",
+      "started": 1791767901.570967,
+      "exit": 0,
+      "pid": 23996,
+      "seconds": 161.4457197189331,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-pantheon\\summary.json",
+        "bytes": 126,
+        "sha256": "46db221cae477080be38366084a2ce24e2075bdffc9b770f24e6fe05e7e7e023"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-pantheon\\summary.json",
+          "bytes": 126,
+          "sha256": "46db221cae477080be38366084a2ce24e2075bdffc9b770f24e6fe05e7e7e023"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-pantheon\\pantheon\\run.json",
+          "bytes": 733533,
+          "sha256": "98f8f5f46915fc97ebce2dbd639e01538fcc27174ec89ead9b6ab9caacf4ce4f"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-religion_found",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-religion_found",
+        "--case",
+        "religion_found"
+      ],
+      "status": "PASS",
+      "started": 1791768063.8833542,
+      "exit": 0,
+      "pid": 12088,
+      "seconds": 163.09298372268677,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-religion_found\\summary.json",
+        "bytes": 132,
+        "sha256": "7dd8eb30add9007384ff98e69d4893ea6975f776dd5e40b373eb4edc70217d5b"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-religion_found\\summary.json",
+          "bytes": 132,
+          "sha256": "7dd8eb30add9007384ff98e69d4893ea6975f776dd5e40b373eb4edc70217d5b"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-religion_found\\religion_found\\run.json",
+          "bytes": 733937,
+          "sha256": "3c7a5be4d8b13e6ff9f600f5accb2d993b48c4d11e57a715a579d7ba1fc6a9fd"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-religion_enhance",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-religion_enhance",
+        "--case",
+        "religion_enhance"
+      ],
+      "status": "PASS",
+      "started": 1791768227.8733048,
+      "exit": 0,
+      "pid": 21560,
+      "seconds": 189.99640655517578,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-religion_enhance\\summary.json",
+        "bytes": 134,
+        "sha256": "c97ca7fa7308c04384db14284b00535c2c5e0a854f128852280a4e4f759e4341"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-religion_enhance\\summary.json",
+          "bytes": 134,
+          "sha256": "c97ca7fa7308c04384db14284b00535c2c5e0a854f128852280a4e4f759e4341"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-religion_enhance\\religion_enhance\\run.json",
+          "bytes": 734983,
+          "sha256": "e9f01d9073ad7658e7af70ab74d1ec26536f28c4c2ac9d45f6ed18c097d248fd"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-reformation",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-reformation",
+        "--case",
+        "reformation"
+      ],
+      "status": "PASS",
+      "started": 1791768418.804458,
+      "exit": 0,
+      "pid": 24512,
+      "seconds": 169.74130201339722,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-reformation\\summary.json",
+        "bytes": 128,
+        "sha256": "ddba1db17a043607d363fb146197cf8d1f0af7e6308265ed2e67b192bb4e9bee"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-reformation\\summary.json",
+          "bytes": 128,
+          "sha256": "ddba1db17a043607d363fb146197cf8d1f0af7e6308265ed2e67b192bb4e9bee"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-reformation\\reformation\\run.json",
+          "bytes": 734941,
+          "sha256": "84f76b6d6a20d236cec1d1a104cc8489190091c0d9b415c0d8a418301e1d9720"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-league_proposal",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-league_proposal",
+        "--case",
+        "league_proposal"
+      ],
+      "status": "PASS",
+      "started": 1791768589.4178164,
+      "exit": 0,
+      "pid": 15020,
+      "seconds": 145.92216658592224,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_proposal\\summary.json",
+        "bytes": 133,
+        "sha256": "265d4253ed3f2facead66728fcc90d8c56861680163165128af9feff8b9190d0"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_proposal\\summary.json",
+          "bytes": 133,
+          "sha256": "265d4253ed3f2facead66728fcc90d8c56861680163165128af9feff8b9190d0"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_proposal\\league_proposal\\run.json",
+          "bytes": 551910,
+          "sha256": "45e52d306bea899a3185bd7687f4660fd81574969de223484d61d6f693e0b0cf"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-league_proposal_repeal",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-league_proposal_repeal",
+        "--case",
+        "league_proposal_repeal"
+      ],
+      "status": "PASS",
+      "started": 1791768736.1824567,
+      "exit": 0,
+      "pid": 26316,
+      "seconds": 138.58356618881226,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_proposal_repeal\\summary.json",
+        "bytes": 139,
+        "sha256": "f2e1b359ed82d01e130f0cc80a5dd7147a2a4a7ff1c120d74f07bd6a5f57ef72"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_proposal_repeal\\summary.json",
+          "bytes": 139,
+          "sha256": "f2e1b359ed82d01e130f0cc80a5dd7147a2a4a7ff1c120d74f07bd6a5f57ef72"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_proposal_repeal\\league_proposal_repeal\\run.json",
+          "bytes": 552076,
+          "sha256": "de8673e6907028d0acdd5217cdcc17eb8ad4168272396d75083831230cc46f48"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-league_vote",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-league_vote",
+        "--case",
+        "league_vote"
+      ],
+      "status": "PASS",
+      "started": 1791768875.6264913,
+      "exit": 0,
+      "pid": 11060,
+      "seconds": 200.4922432899475,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_vote\\summary.json",
+        "bytes": 129,
+        "sha256": "0455c8edda41e145cc7d423ca3cf871c150768a54a18baefe761e650e176be41"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_vote\\summary.json",
+          "bytes": 129,
+          "sha256": "0455c8edda41e145cc7d423ca3cf871c150768a54a18baefe761e650e176be41"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_vote\\league_vote\\run.json",
+          "bytes": 916200,
+          "sha256": "684d3b475018b79f850ba9b2001c292d54dcab05c12908974d473f698209b981"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-league_repeal",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-league_repeal",
+        "--case",
+        "league_repeal"
+      ],
+      "status": "PASS",
+      "started": 1791769077.0175974,
+      "exit": 0,
+      "pid": 22116,
+      "seconds": 154.2451491355896,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_repeal\\summary.json",
+        "bytes": 130,
+        "sha256": "cc29e0441dc21a2b5147a2861e83180ab1334134614fa6b7c8148fe6d6f6fbc6"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_repeal\\summary.json",
+          "bytes": 130,
+          "sha256": "cc29e0441dc21a2b5147a2861e83180ab1334134614fa6b7c8148fe6d6f6fbc6"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-league_repeal\\league_repeal\\run.json",
+          "bytes": 551762,
+          "sha256": "03904aebd3139882250fc90a12626f67a5a3908a714ebb8c17e445245a7e7055"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-group_move_to",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-group_move_to",
+        "--case",
+        "group_move_to"
+      ],
+      "status": "PASS",
+      "started": 1791769232.099992,
+      "exit": 0,
+      "pid": 16116,
+      "seconds": 142.9484260082245,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-group_move_to\\summary.json",
+        "bytes": 131,
+        "sha256": "5944e145c0750d4a2a2213763f5c23b299a7a3299ff62f1e4b66aa96a60faf9d"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-group_move_to\\summary.json",
+          "bytes": 131,
+          "sha256": "5944e145c0750d4a2a2213763f5c23b299a7a3299ff62f1e4b66aa96a60faf9d"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-group_move_to\\group_move_to\\run.json",
+          "bytes": 552073,
+          "sha256": "636501d1ac900d8704b3a08bd1267ce406eb2de2c0c6736f7e9e5be65ed44a23"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-build_append",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-build_append",
+        "--case",
+        "build_append"
+      ],
+      "status": "PASS",
+      "started": 1791769375.9737766,
+      "exit": 0,
+      "pid": 3208,
+      "seconds": 144.42313313484192,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-build_append\\summary.json",
+        "bytes": 130,
+        "sha256": "fde88d6d7ef5bfd148626f8106a9a74832de2ebcfcca7f57858ef44e24314ad5"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-build_append\\summary.json",
+          "bytes": 130,
+          "sha256": "fde88d6d7ef5bfd148626f8106a9a74832de2ebcfcca7f57858ef44e24314ad5"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-build_append\\build_append\\run.json",
+          "bytes": 550891,
+          "sha256": "63b45e28908fd7b1da1692023a34c99d330e5d4e8f8db8c6f233c1ff25080589"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-skip_append",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-skip_append",
+        "--case",
+        "skip_append"
+      ],
+      "status": "PASS",
+      "started": 1791769521.2631183,
+      "exit": 0,
+      "pid": 9488,
+      "seconds": 126.7480058670044,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-skip_append\\summary.json",
+        "bytes": 129,
+        "sha256": "aaa78d10a697db0aa93347594eaa1b3c8295741c5c93df3c7c7b37ac429fc4a1"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-skip_append\\summary.json",
+          "bytes": 129,
+          "sha256": "aaa78d10a697db0aa93347594eaa1b3c8295741c5c93df3c7c7b37ac429fc4a1"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-skip_append\\skip_append\\run.json",
+          "bytes": 550807,
+          "sha256": "54c37308d828d34b96e55b8c52ffc2ce8af40c47ea78f0827a16f78d236e1cb4"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-mission_cancel",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-mission_cancel",
+        "--case",
+        "mission_cancel"
+      ],
+      "status": "PASS",
+      "started": 1791769648.9041212,
+      "exit": 0,
+      "pid": 25632,
+      "seconds": 181.52062010765076,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-mission_cancel\\summary.json",
+        "bytes": 132,
+        "sha256": "db62217f5eb4082212ec2d322d2d21514bf743d751a0c8755b9cc1f30c7966d3"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-mission_cancel\\summary.json",
+          "bytes": 132,
+          "sha256": "db62217f5eb4082212ec2d322d2d21514bf743d751a0c8755b9cc1f30c7966d3"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-mission_cancel\\mission_cancel\\run.json",
+          "bytes": 733109,
+          "sha256": "b3ef2efd4cbf1bde452511748614341d596c420d59959683af89479a3e1c3c76"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-mission_cancel_all",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-mission_cancel_all",
+        "--case",
+        "mission_cancel_all"
+      ],
+      "status": "PASS",
+      "started": 1791769831.3285997,
+      "exit": 0,
+      "pid": 22640,
+      "seconds": 160.49142909049988,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-mission_cancel_all\\summary.json",
+        "bytes": 136,
+        "sha256": "abf3fbd54a04c28d5edb5a3d0808f074ce4ce2df67702a6555b97cb56de0e35f"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-mission_cancel_all\\summary.json",
+          "bytes": 136,
+          "sha256": "abf3fbd54a04c28d5edb5a3d0808f074ce4ce2df67702a6555b97cb56de0e35f"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-mission_cancel_all\\mission_cancel_all\\run.json",
+          "bytes": 733325,
+          "sha256": "240193a6129953e99bf8daf5134d7d9b83f7cec745d57eb7629b4fb136472326"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-production_project",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-production_project",
+        "--case",
+        "production_project"
+      ],
+      "status": "PASS",
+      "started": 1791769992.7249641,
+      "exit": 0,
+      "pid": 5168,
+      "seconds": 147.41194796562195,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production_project\\summary.json",
+        "bytes": 135,
+        "sha256": "01122824d0a830e744a8853159c1e6462782c4ae837b28b1215fa6fc16a371da"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production_project\\summary.json",
+          "bytes": 135,
+          "sha256": "01122824d0a830e744a8853159c1e6462782c4ae837b28b1215fa6fc16a371da"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production_project\\production_project\\run.json",
+          "bytes": 551170,
+          "sha256": "120399faa5d6df9cd220dfb69b752e6dd1fc91f2980e6124b59943802e98c5d3"
+        }
+      ]
+    },
+    {
+      "name": "cl5-case-production_process",
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "host/cl5_probe/cases.py",
+        "--bundle",
+        "D:\\civ5-cl6-20261011\\out\\cl6",
+        "--out",
+        "C:\\Dev\\_Personal\\_Mods\\civ5-cl7\\host\\work\\cl5\\cl7-cl6-production_process",
+        "--case",
+        "production_process"
+      ],
+      "status": "PASS",
+      "started": 1791770141.0933728,
+      "exit": 0,
+      "pid": 6056,
+      "seconds": 144.06639981269836,
+      "error": null,
+      "report": {
+        "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production_process\\summary.json",
+        "bytes": 135,
+        "sha256": "f6e484198c1c649447f054266aff9ba6082223b30a216502cbbc9b4ad33e7ecc"
+      },
+      "reports": [
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production_process\\summary.json",
+          "bytes": 135,
+          "sha256": "f6e484198c1c649447f054266aff9ba6082223b30a216502cbbc9b4ad33e7ecc"
+        },
+        {
+          "path": "D:\\civ5-cl7-20261012\\cl5\\cl7-cl6-production_process\\production_process\\run.json",
+          "bytes": 550957,
+          "sha256": "f44395d826dd600a1680907583a12c618372ef69d2da7164a3831bda652731d3"
+        }
+      ]
+    }
+  ],
+  "started": 1791765795.9641623,
+  "binaries_after": [
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\civ5host64.exe",
+      "bytes": 1320960,
+      "sha256": "2a8a3038bed29d1cbcd15630be68f2a1a02a7123e10861f3329b53a553c72595"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\civ5core64.dll",
+      "bytes": 1543680,
+      "sha256": "399c2bb6bdf26107debff9e5003a6b0b567a69de68754d3562685a539684b3c3"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\CvGameCore_Expansion2.dll",
+      "bytes": 17318912,
+      "sha256": "8879d8937ab33439317ab88de1bec0084356166b3d359b3289fbdf2339832e9b"
+    },
+    {
+      "path": "D:\\civ5-cl6-20261011\\out\\cl6\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "counts": {
+    "PASS": 82,
+    "FAIL": 0,
+    "NOT RUN": 0
+  },
+  "seconds": 4489.228026866913
+}
