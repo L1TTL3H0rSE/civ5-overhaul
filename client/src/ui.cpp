@@ -953,6 +953,14 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
     }
     return inside && (msg == 512 ? n->consumeOver : n->consumeButton);
 }
+void windowInput(UI &ui, const MSG &message) {
+    Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
+    if (message.message == WM_MOUSEMOVE || message.message == WM_LBUTTONDOWN || message.message == WM_LBUTTONUP)
+        ui.mouse(receiver, message.message, mousePoint(Vec((short)LOWORD(message.lParam), (short)HIWORD(message.lParam)), ui.scale),
+            Rect(0, 0, ui.screen.x, ui.screen.y));
+    else if (message.message == WM_KEYDOWN || message.message == WM_KEYUP)
+        ui.input(receiver, message.message, (int)message.wParam, (int)message.lParam);
+}
 // C2-TEXT-27–29: TextRun is the measured built-in label; its anchor basis is its button.
 Rect captionRect(const Node &n) {
     return Rect(n.rect.x + anchor(n.size.x, n.run.size.x, floor(n.textOffset.x), 'C', false),

@@ -3,6 +3,7 @@
 #include "database.h"
 namespace c3 {
 class UI;
+void windowInput(UI &ui, const MSG &message);
 std::vector<std::string> tokens(const std::string &value);
 Vec pair(const std::string &text, Vec screen);
 double anchor(double parent, double size, double offset, char anchor, bool outside);

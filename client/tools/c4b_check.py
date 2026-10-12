@@ -24,8 +24,10 @@ def main():
     parser.add_argument('--cl6-provider-check', action='store_true', help='isolated actual PreGame/combat/city/popup checks')
     parser.add_argument('--no-core', action='store_true')
     parser.add_argument('--resume', action='store_true', help='resume the qualified T128 remainder, then capture M2 HUD at T129')
+    parser.add_argument('--m3', action='store_true', help='drive original controls through messages to the client window after R129 capture')
     parser.add_argument('--reuse-m1', help='reuse a completed M1 checkpoint for this exact executable; requires --no-build')
     args = parser.parse_args()
+    assert not args.m3 or (args.resume and not args.core_only and not args.cl5_command_check and not args.cl6_provider_check)
     assert args.step.replace('-', '').isalnum(), 'simple unique checkpoint name required'
     if args.reuse_m1:
         assert args.no_build and args.reuse_m1.replace('-', '').isalnum(), 'M1 reuse requires an existing build and simple checkpoint name'
@@ -84,6 +86,8 @@ def main():
         command.append('--core-date-probe')
     if args.resume:
         command.append('--m2-resume')
+    if args.m3:
+        command.append('--m3')
     if args.cl5_command_check:
         assert args.core_only and args.resume, 'command audit requires its own resumed core-only copy'
         command.append('--cl5-command-check')
@@ -98,7 +102,7 @@ def main():
         after = identity(Path(before['path']))
         write(directory / 'save-identity.json', dict(before=before, after=after, unchanged=before == after))
         write(directory / 'core-artifacts.json', [identity(p) for p in core_out.iterdir() if p.is_file()])
-        for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'sv-*.json', 'sv-*.jsonl', 'memory-gates.jsonl', 'disk-gates.jsonl'):
+        for pattern in ('m2-*.json', 'm2-*.jsonl', 'm2-frame-*.png', 'm3-*.json', 'm3-*.jsonl', 'm3-frame-*.png', 'sv-*.json', 'sv-*.jsonl', 'memory-gates.jsonl', 'disk-gates.jsonl'):
             for path in runtime_out.glob(pattern):
                 if path.stat().st_mtime >= core_started:
                     copy_file(path, directory / path.name)

@@ -44,6 +44,7 @@ int main(int argc, char **argv) {
             Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
             m3PopupSelfTest(ui);
+            m3InputSelfTest(ui, lua, a);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
                     "MapModData missing field is nil");
             require(lua.evaluate(b, profile["provider_state"]["cold_frontend"].boolean() ?
@@ -191,17 +192,7 @@ int main(int argc, char **argv) {
                         running = false;
                         break;
                     }
-                    if (msg.hwnd == render.window && !capture) {
-                        if (msg.message == WM_MOUSEMOVE || msg.message == WM_LBUTTONDOWN ||
-                            msg.message == WM_LBUTTONUP) {
-                            Vec point =
-                                mousePoint(Vec((short)LOWORD(msg.lParam), (short)HIWORD(msg.lParam)), 2);
-                            Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
-                            ui.mouse(receiver, msg.message, point, Rect(0, 0, ui.screen.x, ui.screen.y));
-                        } else if (msg.message == WM_KEYDOWN || msg.message == WM_KEYUP)
-                            ui.input(ui.popups.empty() ? ui.root : ui.popups[0].first, msg.message,
-                                     (int)msg.wParam, (int)msg.lParam);
-                    }
+                    if (msg.hwnd == render.window && !capture) windowInput(ui, msg);
                     TranslateMessage(&msg);
                     DispatchMessageW(&msg);
                 }

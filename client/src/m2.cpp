@@ -1,4 +1,5 @@
 #include "m2.h"
+#include "m3.h"
 #include "sv_session.h"
 #include "sv_draw.h"
 #include "sv_path.h"
@@ -221,7 +222,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lua.refreshCoreUI();
     SvSession strategic;
     bool strategicView = args.count("--sv") != 0;
-    if (strategicView || args.count("--m2-resume")) {
+    if (strategicView || (args.count("--m2-resume") && !args.count("--m3"))) {
         require(strategicView ? profile["sv"].boolean() : profile["sv_resume_choices"].type == J::Array,
             "resume requires the qualified explicit CL3 choices");
         strategic.start(core.handle, lua, profile, args.count("--cl5-command-check") != 0);
@@ -345,7 +346,48 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
         diagnostics(ui, lua);
     }
-    if (strategic.active()) {
+    if (args.count("--m3")) {
+        require(!strategicView && args.count("--m2-resume"), "M3 requires an original-UI interactive resume");
+        J resume = J::object(); resume["schema"] = "C5b-original-controls-1";
+        resume["phase"] = "L128 loader resume, outside the five human actions";
+        resume["actions_completed"] = 0; resume["attempts"] = J::array();
+        resume["frames"]["L128"] = renderer.probe["frames"].a.back();
+        resume["scripted_resume_choices_not_submitted"] = profile["sv_resume_choices"];
+        resume["real_game_reference"] = "NOT RUN";
+        lua.providerState["command_origin"] = "production loader: Post-T128 interactive resume";
+        try {
+            lua.coreCommand("end_turn", -1, -1, -1, "-");
+            resume["status"] = "PASS";
+        } catch (const std::exception &e) { resume["status"] = "BLOCKED"; resume["reason"] = e.what(); }
+        lua.providerState.o.erase("command_origin");
+        resume["commands"] = lua.effects["cl5_commands"];
+        resume["raw_core_events"] = J::array(); resume["raw_ui_callbacks"] = J::array();
+        const char *drains[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
+        const char *streams[] = {"raw_core_events", "raw_ui_callbacks"};
+        for (int stream = 0; stream < 2 && lua.coreFailure.empty(); ++stream) {
+            typedef const char *(__cdecl *Drain)(civ5core_handle);
+            Drain drain = (Drain)GetProcAddress(GetModuleHandleA("civ5core64.dll"), drains[stream]);
+            require(drain != NULL, "M3 raw drain export missing");
+            for (;;) {
+                const char *raw = drain(core.handle); require(raw != NULL, "M3 raw callback drain failed");
+                J records = parseJson(std::string(raw)); require(records.type == J::Array, "M3 raw callback array");
+                if (records.a.empty()) break;
+                for (size_t i = 0; i < records.a.size(); ++i) resume[streams[stream]].add(records[i]);
+            }
+        }
+        resume["delivery"] = "Raw streams kept separate; no invented cross-buffer order or synchronous GameEvents replay";
+        writeText("client/out/m3-resume.json", resume.dump()+"\n");
+        if (resume["status"].str() != "PASS") {
+            resume["original_popup"] = "NOT RUN: C5B-RESUME-UI / G12; attached-client synchronous script and pending-popup delivery are not connected by the pinned CL6 ABI";
+            resume["R129"] = "NOT RUN"; resume["H130"] = "NOT RUN";
+            writeText("client/out/m3-ui-run.json", resume.dump()+"\n");
+            diagnostics(ui, lua);
+            return 2; // Close attached Lua before cancelling the native continuation; no idle-only hide callbacks.
+        }
+        lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump();
+        m3Interact(ui, lua, renderer); diagnostics(ui, lua);
+    } else if (strategic.active()) {
+        strategic.verifyReadOnly();
         svInteract(args,ui,lua,strategic,scene,renderer);
         strategic.verifyReadOnly();
     }
