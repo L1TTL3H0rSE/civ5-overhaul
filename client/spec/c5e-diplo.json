@@ -1,0 +1,2116 @@
+{
+  "schema": 1,
+  "task": "C5e",
+  "role": "ANALYST",
+  "implementer_boundary": "client/spec only",
+  "branch": "codex/C5e",
+  "launch_head": "2df6c05071749a609c34d2eeb99a9ffe81f6a3a5",
+  "date_utc": "2026-10-12",
+  "profile": "owner-nine-active, BNW/EUI/VP, single player; C4j reconstruction",
+  "qualification": "Corpus and retained host DATA plus bounded static executable areas. Original game, engine, attached Lua and client NOT RUN.",
+  "source_line_convention": "Raw file SHA256; line references normalize CRCRLF then CRLF then CR to LF and decode UTF-8-sig.",
+  "aliases": {
+    "EUI.Root": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+    "EUI.RootXML": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+    "VP.Discussion": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+    "VP.DiscussionXML": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+    "EUI.Trade": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+    "EUI.DiploTrade": "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+    "CP.DiploTradeXML": "mods/(1) Community Patch/Core Files/Overrides/DiploTrade.xml",
+    "EUI.DiploCorner": "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+    "EUI.Notification": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+    "EUI.SimpleTrade": "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+    "CP.Action": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+    "CP.InGame": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+    "EUI.Package": "game/Assets/DLC/UI_bc1/EUI_2.Civ5Pkg",
+    "VP.Enums": "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+    "VP.Engine": "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h",
+    "VP.Interfaces": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+    "VP.Requests": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+    "VP.RequestsHeader": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.h",
+    "VP.DiploAI": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+    "VP.DealAI": "vp-src/CvGameCoreDLL_Expansion2/CvDealAI.cpp",
+    "VP.DealTypes": "vp-src/CvGameCoreDLL_Expansion2/CvDealClasses.h",
+    "VP.LuaPlayer": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp",
+    "VP.Game": "vp-src/CvGameCoreDLL_Expansion2/CvGame.cpp",
+    "VP.LuaGame": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp",
+    "HOST.Session": "host/session.h",
+    "HOST.Trade": "host/trade.h",
+    "HOST.Coop": "host/coop_war.h",
+    "HOST.Engine": "host/host.cpp",
+    "CL5.README": "host/core/README.md",
+    "DATA.C5b": "stand/evidence/c5b-m3.json",
+    "DATA.CL5": "stand/evidence/cl5-interactive-turn.json",
+    "DATA.R12": "stand/evidence/r12-owner-game.json",
+    "DATA.VFS": "client/spec/vfs-winners.json"
+  },
+  "files": [
+    {
+      "alias": "EUI.Root",
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+      "bytes": 33189,
+      "sha256": "902088900558ce0a2251006c7eb93aa056173a5d32b7b9ed58ba446c6c0b6ecf"
+    },
+    {
+      "alias": "EUI.RootXML",
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+      "bytes": 5427,
+      "sha256": "00ce61099740820ec2b229c06271c1d09b90e8e64f04b8424c8d0067dfe3df70"
+    },
+    {
+      "alias": "VP.Discussion",
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+      "bytes": 76533,
+      "sha256": "56179766d60d0bad08edbfa79e41cc1acf98db32edd04ced03608b963368bc54"
+    },
+    {
+      "alias": "VP.DiscussionXML",
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+      "bytes": 11928,
+      "sha256": "a66418bb961700cfe8725b3fe344dc6d0943b7917f2b4989835e2bd7815f8e5f"
+    },
+    {
+      "alias": "EUI.Trade",
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+      "bytes": 187881,
+      "sha256": "14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28"
+    },
+    {
+      "alias": "EUI.DiploTrade",
+      "path": "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+      "bytes": 2049,
+      "sha256": "c99d910a8667dda880e2906800159e65b0c92971585991331d390e63184f8617"
+    },
+    {
+      "alias": "CP.DiploTradeXML",
+      "path": "mods/(1) Community Patch/Core Files/Overrides/DiploTrade.xml",
+      "bytes": 24001,
+      "sha256": "004f3f7f42838c63d17d717f0c9e5d4225078ba03fb0a3ae694a7c7ec2046a62"
+    },
+    {
+      "alias": "EUI.DiploCorner",
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+      "bytes": 24373,
+      "sha256": "4ad27e04101883058e8b27792143ababb2f7052bdb81082a53fee6376fae4159"
+    },
+    {
+      "alias": "EUI.Notification",
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "bytes": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    {
+      "alias": "EUI.SimpleTrade",
+      "path": "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+      "bytes": 1657,
+      "sha256": "10fc7a8c4fcdc07a6dd0358b1425bd7144f618f97006cb021a5395b4fcddc99d"
+    },
+    {
+      "alias": "CP.Action",
+      "path": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+      "bytes": 20358,
+      "sha256": "f60c3de875f598ef1624e5171b70409ae162bcd1e0f84a687fee1776601657e1"
+    },
+    {
+      "alias": "CP.InGame",
+      "path": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "bytes": 47412,
+      "sha256": "fe57b005816a10431f7c2569ce2076bccea5686fc129995aba374b0291517b0c"
+    },
+    {
+      "alias": "EUI.Package",
+      "path": "game/Assets/DLC/UI_bc1/EUI_2.Civ5Pkg",
+      "bytes": 1198,
+      "sha256": "f168447b85dc3eba9f098c8c34152ba84c42aef313045c6119081d8965f45190"
+    },
+    {
+      "alias": "VP.Enums",
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+      "bytes": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239"
+    },
+    {
+      "alias": "VP.Engine",
+      "path": "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h",
+      "bytes": 21971,
+      "sha256": "bca13a1a01a5c6387d9793e0b548b1e5b0a7fdf732f0904fb2915cbf3f2bd803"
+    },
+    {
+      "alias": "VP.Interfaces",
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd"
+    },
+    {
+      "alias": "VP.Requests",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+      "bytes": 25217,
+      "sha256": "9d00c99168f245514db1d3355096c38fb25e4f9fa66ef80cf73eadf8512b779d"
+    },
+    {
+      "alias": "VP.RequestsHeader",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.h",
+      "bytes": 4570,
+      "sha256": "2ab39a72e9430f4fb533b1baa424f2b4863fa9be7ed6f5954abd2dcb16ebcf03"
+    },
+    {
+      "alias": "VP.DiploAI",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+      "bytes": 2119024,
+      "sha256": "faefccb6740629ae78ead60829fb6f60cd40a79866eb52dad744384942796d47"
+    },
+    {
+      "alias": "VP.DealAI",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDealAI.cpp",
+      "bytes": 270675,
+      "sha256": "cf9eb773aca713bcc3e87130a972f7681cf2eb9833e30c8b66b3d1d98c436136"
+    },
+    {
+      "alias": "VP.DealTypes",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvDealClasses.h",
+      "bytes": 16132,
+      "sha256": "b2d39a698ffe9af297cbe96a8ff3caf22a7ae4de64b897189428f3ce8c457f26"
+    },
+    {
+      "alias": "VP.LuaPlayer",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp",
+      "bytes": 673157,
+      "sha256": "92ea0aa294bf94104a7aec3ccd54eaea851621a34f9fb13ce9439324e0e47097"
+    },
+    {
+      "alias": "VP.Game",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/CvGame.cpp",
+      "bytes": 467813,
+      "sha256": "b895606c0d053cb3919ca30bc33f3c011672b194b39885ad6e5eea77c42a8037"
+    },
+    {
+      "alias": "VP.LuaGame",
+      "path": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp",
+      "bytes": 143736,
+      "sha256": "d76765d5d282f6cc58cf0b5325422898e8fb499253cde91b124d03ee368b0496"
+    },
+    {
+      "alias": "HOST.Session",
+      "path": "host/session.h",
+      "bytes": 16143,
+      "sha256": "909cb6661d2175cff9657a8d61a37a2299f19f986145322a14b5a29249408073"
+    },
+    {
+      "alias": "HOST.Trade",
+      "path": "host/trade.h",
+      "bytes": 8475,
+      "sha256": "edd97b6694e564c67942a69e8edfe2b217dcc85d859b490d318a9f08777a1816"
+    },
+    {
+      "alias": "HOST.Coop",
+      "path": "host/coop_war.h",
+      "bytes": 3019,
+      "sha256": "cb8359bf9d3972d18ed1aa5b0b7faa9dd1f1f548db0d4d1393d96c93bbffa512"
+    },
+    {
+      "alias": "HOST.Engine",
+      "path": "host/host.cpp",
+      "bytes": 145132,
+      "sha256": "b409326a8d5ec67fea33e6bfb157c58058a0b057da5a26ea426366948d88c78a"
+    },
+    {
+      "alias": "CL5.README",
+      "path": "host/core/README.md",
+      "bytes": 61608,
+      "sha256": "b39dcda795a2e0bdfff231641982a1a161c6587b0a17678f5f306eb17fa55d21"
+    },
+    {
+      "alias": "DATA.C5b",
+      "path": "stand/evidence/c5b-m3.json",
+      "bytes": 296278,
+      "sha256": "e8550b114c3b41938ed00b22b5febdde249d3aaa4409d6e2ac7468fc03add2da"
+    },
+    {
+      "alias": "DATA.CL5",
+      "path": "stand/evidence/cl5-interactive-turn.json",
+      "bytes": 906974,
+      "sha256": "3c15434abc4d228749362fcd7db7b796f091b011e0983db165699a3ffe8cf9ed"
+    },
+    {
+      "alias": "DATA.R12",
+      "path": "stand/evidence/r12-owner-game.json",
+      "bytes": 935718,
+      "sha256": "e3d141b0c35f93ff07191fc4e9d9b1ba24b7f069314219de363ac72657d4e0cb"
+    },
+    {
+      "alias": "DATA.VFS",
+      "path": "client/spec/vfs-winners.json",
+      "bytes": 712792,
+      "sha256": "21d6257d52eb1ac396f78109f4f88baad2a1fabd4dfa92eb8b07e2d8a4a8e6ea"
+    },
+    {
+      "alias": "MOD.0",
+      "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "bytes": 99240,
+      "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff"
+    },
+    {
+      "alias": "MOD.4",
+      "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "bytes": 190256,
+      "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0"
+    },
+    {
+      "alias": "MOD.5",
+      "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+      "bytes": 5606,
+      "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f"
+    },
+    {
+      "alias": "MOD.6",
+      "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+      "bytes": 1418,
+      "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2"
+    },
+    {
+      "alias": "MOD.7",
+      "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+      "bytes": 4158,
+      "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339"
+    },
+    {
+      "alias": "MOD.8",
+      "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+      "bytes": 3437,
+      "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a"
+    },
+    {
+      "alias": "MOD.1",
+      "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "bytes": 14307,
+      "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8"
+    },
+    {
+      "alias": "MOD.2",
+      "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+      "bytes": 5225,
+      "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b"
+    },
+    {
+      "alias": "MOD.3",
+      "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+      "bytes": 11430,
+      "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a"
+    }
+  ],
+  "mods": [
+    {
+      "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+      "version": 151,
+      "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+      "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff",
+      "action_index": 0
+    },
+    {
+      "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+      "version": 17,
+      "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+      "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0",
+      "action_index": 4
+    },
+    {
+      "id": "24923240-e4fb-4bf6-8f0e-6e5b6cf4d3c2",
+      "version": 1,
+      "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+      "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f",
+      "action_index": 5
+    },
+    {
+      "id": "6521c02b-1c78-4826-a5b0-faed86235e98",
+      "version": 1,
+      "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+      "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2",
+      "action_index": 6
+    },
+    {
+      "id": "3645dbca-bdfb-4d86-bdc5-46cb5a426cc2",
+      "version": 1,
+      "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+      "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339",
+      "action_index": 7
+    },
+    {
+      "id": "eb8f6ed3-109d-4f2f-a81d-516c8d2f91c1",
+      "version": 1,
+      "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+      "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a",
+      "action_index": 8
+    },
+    {
+      "id": "36e88483-48fe-4545-b85f-bafc50dde315",
+      "version": 25,
+      "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+      "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8",
+      "action_index": 1
+    },
+    {
+      "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+      "version": 22,
+      "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+      "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b",
+      "action_index": 2
+    },
+    {
+      "id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "version": 39,
+      "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+      "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a",
+      "action_index": 3
+    }
+  ],
+  "source_selection": [
+    {
+      "alias": "EUI.Root",
+      "lookup": "leaderheadroot.lua",
+      "winner": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "EUI.RootXML",
+      "lookup": "leaderheadroot.xml",
+      "winner": "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "VP.Discussion",
+      "lookup": "discussiondialog.lua",
+      "winner": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "VP.DiscussionXML",
+      "lookup": "discussiondialog.xml",
+      "winner": "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "EUI.Trade",
+      "lookup": "tradelogic.lua",
+      "winner": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "EUI.DiploCorner",
+      "lookup": "diplocorner.lua",
+      "winner": "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "EUI.Notification",
+      "lookup": "notificationpanel.lua",
+      "winner": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS collisions"
+    },
+    {
+      "alias": "CP.DiploTradeXML",
+      "winner": "mods/(1) Community Patch/Core Files/Overrides/DiploTrade.xml",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS import_rows; no competing existing import in owner profile"
+    },
+    {
+      "alias": "CP.Action",
+      "winner": "mods/(1) Community Patch/Core Files/Overrides/ActionInfoPanel.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS import_rows; no competing existing import in owner profile"
+    },
+    {
+      "alias": "CP.InGame",
+      "winner": "mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS import_rows; no competing existing import in owner profile"
+    },
+    {
+      "alias": "EUI.DiploTrade",
+      "winner": "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+      "qualification": "DERIVED",
+      "evidence": "DATA.VFS mount_inputs; EUI.Package Improvements skin directory; no DiploTrade.lua mod import; C4j mount precedence",
+      "limit": "Leader context was not a live C4j capture."
+    }
+  ],
+  "executable": {
+    "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "scope": "static UI areas only; no execution"
+  },
+  "enum_inventory": {
+    "DiploUIStateTypes": {
+      "NO_DIPLO_UI_STATE": -1,
+      "DIPLO_UI_STATE_DEFAULT_ROOT": 0,
+      "DIPLO_UI_STATE_WAR_DECLARED_BY_HUMAN": 1,
+      "DIPLO_UI_STATE_PEACE_MADE_BY_HUMAN": 2,
+      "DIPLO_UI_STATE_TRADE": 3,
+      "DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER": 4,
+      "DIPLO_UI_STATE_TRADE_AI_ACCEPTS_OFFER": 5,
+      "DIPLO_UI_STATE_TRADE_AI_REJECTS_OFFER": 6,
+      "DIPLO_UI_STATE_TRADE_AI_MAKES_DEMAND": 7,
+      "DIPLO_UI_STATE_TRADE_AI_MAKES_REQUEST": 8,
+      "DIPLO_UI_STATE_TRADE_HUMAN_OFFERS_CONCESSIONS": 9,
+      "DIPLO_UI_STATE_HUMAN_DEMAND": 10,
+      "DIPLO_UI_STATE_BLANK_DISCUSSION_RETURN_TO_ROOT": 11,
+      "DIPLO_UI_STATE_BLANK_DISCUSSION": 12,
+      "DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN": 13,
+      "DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_AI": 14,
+      "DIPLO_UI_STATE_AI_DECLARED_WAR": 15,
+      "DIPLO_UI_STATE_DISCUSS_HUMAN_INVOKED": 16,
+      "DIPLO_UI_STATE_DISCUSS_AGGRESSIVE_MILITARY_WARNING": 17,
+      "DIPLO_UI_STATE_DISCUSS_I_ATTACKED_YOUR_MINOR_CIV": 18,
+      "DIPLO_UI_STATE_DISCUSS_I_BULLIED_YOUR_MINOR_CIV": 19,
+      "DIPLO_UI_STATE_DISCUSS_YOU_ATTACKED_MINOR_CIV": 20,
+      "DIPLO_UI_STATE_DISCUSS_YOU_KILLED_MINOR_CIV": 21,
+      "DIPLO_UI_STATE_DISCUSS_YOU_BULLIED_MINOR_CIV": 22,
+      "DIPLO_UI_STATE_DISCUSS_PROTECT_MINOR_CIV": 23,
+      "DIPLO_UI_STATE_DISCUSS_YOU_EXPANSION_SERIOUS_WARNING": 24,
+      "DIPLO_UI_STATE_DISCUSS_YOU_EXPANSION_WARNING": 25,
+      "DIPLO_UI_STATE_DISCUSS_YOU_PLOT_BUYING_SERIOUS_WARNING": 26,
+      "DIPLO_UI_STATE_DISCUSS_YOU_PLOT_BUYING_WARNING": 27,
+      "DIPLO_UI_STATE_DISCUSS_WORK_WITH_US": 28,
+      "DIPLO_UI_STATE_DISCUSS_WORK_AGAINST_SOMEONE": 29,
+      "DIPLO_UI_STATE_DISCUSS_COOP_WAR": 30,
+      "DIPLO_UI_STATE_DISCUSS_COOP_WAR_TIME": 31,
+      "DIPLO_UI_STATE_DISCUSS_PLAN_RESEARCH_AGREEMENT": 32,
+      "DIPLO_UI_STATE_DISCUSS_AI_REQUEST_DENOUNCE": 33,
+      "DIPLO_UI_STATE_CAUGHT_YOUR_SPY": 34,
+      "DIPLO_UI_STATE_KILLED_YOUR_SPY": 35,
+      "DIPLO_UI_STATE_KILLED_MY_SPY": 36,
+      "DIPLO_UI_STATE_CONFRONT_YOU_KILLED_MY_SPY": 37,
+      "DIPLO_UI_STATE_STOP_CONVERSIONS": 38,
+      "DIPLO_UI_STATE_STOP_DIGGING": 39,
+      "DIPLO_UI_STATE_HUMAN_REQUEST": 40,
+      "DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER": 41,
+      "DIPLO_UI_STATE_DISCUSS_AI_REVOKE_VASSALAGE": 42,
+      "DIPLO_UI_STATE_DISCUSS_END_WORK_WITH_US": 43,
+      "NUM_DIPLO_UI_STATES": 44
+    },
+    "FromUIDiploEventTypes": {
+      "NO_FROM_UI_DIPLO_EVENT": -1,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DECLARES_WAR": 0,
+      "FROM_UI_DIPLO_EVENT_HUMAN_NEGOTIATE_PEACE": 1,
+      "FROM_UI_DIPLO_EVENT_HUMAN_WANTS_DISCUSSION": 2,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_DONT_SETTLE": 3,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_WORK_WITH_US": 4,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_END_WORK_WITH_US": 5,
+      "FROM_UI_DIPLO_EVENT_DEMAND_HUMAN_REFUSAL": 6,
+      "FROM_UI_DIPLO_EVENT_REQUEST_HUMAN_REFUSAL": 7,
+      "FROM_UI_DIPLO_EVENT_AGGRESSIVE_MILITARY_WARNING_RESPONSE": 8,
+      "FROM_UI_DIPLO_EVENT_I_ATTACKED_YOUR_MINOR_CIV_RESPONSE": 9,
+      "FROM_UI_DIPLO_EVENT_I_BULLIED_YOUR_MINOR_CIV_RESPONSE": 10,
+      "FROM_UI_DIPLO_EVENT_ATTACKED_MINOR_RESPONSE": 11,
+      "FROM_UI_DIPLO_EVENT_KILLED_MINOR_RESPONSE": 12,
+      "FROM_UI_DIPLO_EVENT_BULLIED_MINOR_RESPONSE": 13,
+      "FROM_UI_DIPLO_EVENT_EXPANSION_SERIOUS_WARNING_RESPONSE": 14,
+      "FROM_UI_DIPLO_EVENT_EXPANSION_WARNING_RESPONSE": 15,
+      "FROM_UI_DIPLO_EVENT_PLOT_BUYING_SERIOUS_WARNING_RESPONSE": 16,
+      "FROM_UI_DIPLO_EVENT_PLOT_BUYING_WARNING_RESPONSE": 17,
+      "FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE": 18,
+      "FROM_UI_DIPLO_EVENT_WORK_AGAINST_SOMEONE_RESPONSE": 19,
+      "FROM_UI_DIPLO_EVENT_DENOUNCE": 20,
+      "FROM_UI_DIPLO_EVENT_COOP_WAR_OFFER": 21,
+      "FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE": 22,
+      "FROM_UI_DIPLO_EVENT_COOP_WAR_NOW_RESPONSE": 23,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DEMAND": 24,
+      "FROM_UI_DIPLO_EVENT_PLAN_RA_RESPONSE": 25,
+      "FROM_UI_DIPLO_EVENT_AI_REQUEST_DENOUNCE_RESPONSE": 26,
+      "FROM_UI_DIPLO_EVENT_CAUGHT_YOUR_SPY_RESPONSE": 27,
+      "FROM_UI_DIPLO_EVENT_KILLED_MY_SPY_RESPONSE": 28,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_STOP_SPYING": 29,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_SHARE_INTRIGUE": 30,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_STOP_SPREADING_RELIGION": 31,
+      "FROM_UI_DIPLO_EVENT_STOP_CONVERSIONS": 32,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_STOP_DIGGING": 33,
+      "FROM_UI_DIPLO_EVENT_STOP_DIGGING": 34,
+      "FROM_UI_DIPLO_EVENT_HUMAN_DISCUSSION_SHARE_APPROACH": 35,
+      "FROM_UI_DIPLO_EVENT_HUMAN_REQUEST": 36,
+      "FROM_UI_DIPLO_EVENT_HUMAN_ENDS_VASSALAGE": 37,
+      "FROM_UI_DIPLO_EVENT_HUMAN_MOVE_TROOPS_RESPONSE": 38,
+      "FROM_UI_DIPLO_EVENT_HUMAN_END_WORK_WITH_US_RESPONSE": 39,
+      "FROM_UI_DIPLO_EVENT_MEAN_RESPONSE": 40,
+      "NUM_FROM_UI_DIPLO_EVENTS": 41
+    },
+    "LeaderheadAnimationTypes": {
+      "NO_LEADERHEAD_ANIM": -1,
+      "LEADERHEAD_ANIM_INTRO": 1,
+      "LEADERHEAD_ANIM_NEUTRAL_HELLO": 2,
+      "LEADERHEAD_ANIM_PEACEFUL": 3,
+      "LEADERHEAD_ANIM_OPENING_GLOAT": 4,
+      "LEADERHEAD_ANIM_DECLARE_WAR": 5,
+      "LEADERHEAD_ANIM_ATTACKED": 6,
+      "LEADERHEAD_ANIM_HATE_HELLO": 7,
+      "LEADERHEAD_ANIM_DEFEATED": 8,
+      "LEADERHEAD_ANIM_REQUEST": 9,
+      "LEADERHEAD_ANIM_DEMAND": 10,
+      "LEADERHEAD_ANIM_NEUTRAL_IDLE": 11,
+      "LEADERHEAD_ANIM_HATE_IDLE": 12,
+      "LEADERHEAD_ANIM_LETS_HEAR_IT": 15,
+      "LEADERHEAD_ANIM_YES": 16,
+      "LEADERHEAD_ANIM_NO": 17,
+      "LEADERHEAD_ANIM_POSITIVE": 30,
+      "LEADERHEAD_ANIM_NEGATIVE": 31,
+      "LEADERHEAD_ANIM_HATE_POSITIVE": 40,
+      "LEADERHEAD_ANIM_HATE_NEGATIVE": 41
+    },
+    "TradeableItems": {
+      "TRADE_ITEM_NONE": -1,
+      "TRADE_ITEM_GOLD": 0,
+      "TRADE_ITEM_GOLD_PER_TURN": 1,
+      "TRADE_ITEM_MAPS": 2,
+      "TRADE_ITEM_RESOURCES": 3,
+      "TRADE_ITEM_CITIES": 4,
+      "TRADE_ITEM_OPEN_BORDERS": 5,
+      "TRADE_ITEM_DEFENSIVE_PACT": 6,
+      "TRADE_ITEM_RESEARCH_AGREEMENT": 7,
+      "TRADE_ITEM_PEACE_TREATY": 8,
+      "TRADE_ITEM_THIRD_PARTY_PEACE": 9,
+      "TRADE_ITEM_THIRD_PARTY_WAR": 10,
+      "TRADE_ITEM_ALLOW_EMBASSY": 11,
+      "TRADE_ITEM_DECLARATION_OF_FRIENDSHIP": 12,
+      "TRADE_ITEM_VOTE_COMMITMENT": 13,
+      "TRADE_ITEM_TECHS": 14,
+      "TRADE_ITEM_VASSALAGE": 15,
+      "TRADE_ITEM_VASSALAGE_REVOKE": 16,
+      "NUM_TRADEABLE_ITEMS": 17
+    }
+  },
+  "popup_priorities": {
+    "LeaderHead": 63,
+    "LeaderDiscuss": 64,
+    "LeaderTrade": 65,
+    "evidence": "BINARY UI-C5E-DISPATCH/PriorityRegistration"
+  },
+  "observed_pending_states": [
+    0,
+    4,
+    12,
+    13,
+    28,
+    30,
+    41
+  ],
+  "observed_states_limit": "Union of recorded CL5/R12 pending states, not every state the owner game can ever reach. Source callbacks can produce other acknowledgement states.",
+  "retained_receipts": [
+    {
+      "id": "CL5.canonical",
+      "path_alias": "CL5 canonical run.json",
+      "sha256": "17acc0450e8ddb252daee199e5da34e5a28de8850dbeac9bfebd56e23b27cfd2",
+      "bytes": 3881717,
+      "json_pointer": "/core/pending_dialogs",
+      "verified_current": true
+    },
+    {
+      "id": "CL5.localization",
+      "path_alias": "CL5 canonical core/localization.db",
+      "sha256": "2e8ea5e0e3bf8ea664de5c71d6c9b8f4a419c929d9d6dda1986070db6f68ec4e",
+      "bytes": 53306368,
+      "access": "SQLite URI mode=ro; SELECT only"
+    },
+    {
+      "id": "CL5.diplomacy.jsonl",
+      "path_alias": "CL5 canonical core/diplomacy.jsonl",
+      "sha256": "43871c922549f4c47cef515626bbab89cd57e90cddcbca27817f5fbfd344cad1",
+      "bytes": 407,
+      "first_record": {
+        "turn": 128,
+        "from": 9,
+        "state": 12,
+        "choice": 0,
+        "friendship_before": [
+          1,
+          1
+        ],
+        "friendship_after": [
+          1,
+          1
+        ],
+        "message": "Your friendship with TXT_KEY_CIV_NETHERLANDS_SHORT_DESC is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation."
+      }
+    },
+    {
+      "id": "CL5.trade_offers.jsonl",
+      "path_alias": "CL5 canonical core/trade_offers.jsonl",
+      "sha256": "36b99e23dd4c2dd53197a7d0580ff3a9a4b945ab7e465cf998c8aebceeb91c04",
+      "bytes": 664,
+      "first_record": {
+        "turn": 128,
+        "from": 16,
+        "to": 0,
+        "state": 4,
+        "items": [
+          {
+            "type": 5,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 0,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 16
+          },
+          {
+            "type": 5,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 0,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 0
+          },
+          {
+            "type": 1,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 1,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "CL5.trade_actions.jsonl",
+      "path_alias": "CL5 canonical core/trade_actions.jsonl",
+      "sha256": "a0a6e1f24487a2c7218bf8e5ca96a9299a25046c8849bdf0b77509ec3a78c425",
+      "bytes": 856,
+      "first_record": {
+        "turn": 128,
+        "from": 16,
+        "command": "diplomacy_choice",
+        "choice": 0,
+        "before": [
+          {
+            "index": 0,
+            "type": 5,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 0,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 16
+          },
+          {
+            "index": 1,
+            "type": 5,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 0,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 0
+          },
+          {
+            "index": 2,
+            "type": 1,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 1,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 16
+          }
+        ],
+        "after": [],
+        "result": {
+          "status": "declined"
+        }
+      }
+    }
+  ],
+  "labels_en_US": {
+    "provenance": "DATA",
+    "evidence": "CL5.localization Language_en_US",
+    "values": {
+      "TXT_KEY_BACK_BUTTON": "Back",
+      "TXT_KEY_GOODBYE_BUTTON": "Goodbye",
+      "TXT_KEY_DIPLO_ACCEPT": "ACCEPT",
+      "TXT_KEY_DIPLO_REFUSE": "REFUSE",
+      "TXT_KEY_DIPLO_PROPOSE": "PROPOSE",
+      "TXT_KEY_DIPLO_CANCEL": "BACK",
+      "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY": "We're sorry this has caused a divide between us.",
+      "TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL": "Get over it.",
+      "TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER": "Yes, let us work together.",
+      "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE": "Sorry, we prefer to go it alone.",
+      "TXT_KEY_DIPLO_DISCUSS_SORRY_NO_INTEREST": "Sorry, we have no interest in this arrangement.",
+      "TXT_KEY_DIPLO_DISCUSS_HOW_DARE_YOU": "Impossible. You go too far.",
+      "TXT_KEY_DIPLO_DISCUSS_COOP_WAR_SOON": "Give us 10 turns to prepare.",
+      "TXT_KEY_DIPLO_DISCUSS_COOP_WAR_YES": "Yes, let's get this started. (Declares War)"
+    },
+    "limit": "Retained database values; no rendered label capture."
+  },
+  "t128": [
+    {
+      "id": "T128-1",
+      "provenance": "DATA",
+      "evidence": "CL5 canonical retained receipt /core/pending_dialogs/0",
+      "turn": 128,
+      "speaker": 9,
+      "state": 12,
+      "native_message": "Your friendship with TXT_KEY_CIV_NETHERLANDS_SHORT_DESC is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "message_provenance": {
+        "source": "native_localization_lookup",
+        "text_key": "TXT_KEY_HUMAN_DOF_SO_AI_DOF_4",
+        "resolved": true,
+        "arguments": [
+          {
+            "type": "string",
+            "base_text": "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC",
+            "lookup_input": null
+          },
+          {
+            "type": "string",
+            "base_text": "",
+            "lookup_input": null
+          }
+        ]
+      },
+      "legal_commands": [
+        {
+          "type": "diplomacy_choice",
+          "unit": -1,
+          "x": 9,
+          "y": 0,
+          "symbol": "-",
+          "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+        }
+      ],
+      "recorded_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "answer": {
+        "version": 1,
+        "id": 2,
+        "status": "ok",
+        "pid": 23352,
+        "turn": 128,
+        "active_player": 0,
+        "phase": "initial",
+        "snapshot": "snap_step_2.json",
+        "error": null
+      },
+      "trade": null,
+      "timer": {
+        "enabled": false,
+        "max_turn_seconds": 630,
+        "current_turn_seconds": 15.090251,
+        "since_turn_start_seconds": 50.5918655,
+        "owner": "DLL",
+        "semaphore": 0,
+        "pause_delta_seconds": 0,
+        "held_for_human": true
+      },
+      "animation_recorded": null,
+      "data_recorded": null,
+      "source_inference": {
+        "animation": 30,
+        "data": -1,
+        "provenance": "CORPUS-public",
+        "evidence": "VP.DiploAI:34875-34885",
+        "qualification": "Matching producer branch; not a retained five-argument callback measurement."
+      },
+      "ui_observed": false,
+      "expected_ui": {
+        "provenance": "CORPUS",
+        "rules": [
+          "C5-DIPLOANS-01",
+          "C5-DIPLOANS-08"
+        ],
+        "context": "DiscussionDialog",
+        "controls": [
+          "BackButton"
+        ],
+        "label_keys": [
+          "TXT_KEY_BACK_BUTTON"
+        ],
+        "original_calls": [
+          "UIManager:DequeuePopup(Discussion)",
+          "LeaderPanel:SetHide(true)",
+          "UI.RequestLeaveLeader()"
+        ],
+        "original_from_ui_event": null
+      }
+    },
+    {
+      "id": "T128-2",
+      "provenance": "DATA",
+      "evidence": "CL5 canonical retained receipt /core/pending_dialogs/1",
+      "turn": 128,
+      "speaker": 16,
+      "state": 4,
+      "native_message": "Come, let us open our borders as a sign of goodwill and faith.",
+      "message_provenance": {
+        "source": "native_localization_lookup",
+        "text_key": "TXT_KEY_GENERIC_OPEN_BORDERS_EXCHANGE_4",
+        "resolved": true,
+        "arguments": [
+          {
+            "type": "string",
+            "base_text": "",
+            "lookup_input": null
+          },
+          {
+            "type": "string",
+            "base_text": "",
+            "lookup_input": null
+          }
+        ]
+      },
+      "legal_commands": [
+        {
+          "type": "diplomacy_choice",
+          "unit": -1,
+          "x": 16,
+          "y": 0,
+          "symbol": "-",
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -"
+        },
+        {
+          "type": "diplomacy_choice",
+          "unit": -1,
+          "x": 16,
+          "y": 1,
+          "symbol": "-",
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 1 -"
+        },
+        {
+          "type": "diplomacy_choice",
+          "unit": -1,
+          "x": 16,
+          "y": 2,
+          "symbol": "-",
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 2 -"
+        },
+        {
+          "type": "deal_remove",
+          "unit": -1,
+          "x": 16,
+          "y": 0,
+          "symbol": "-",
+          "request": "1 3 128 diplomacy 0 -1 deal_remove 16 0 -"
+        },
+        {
+          "type": "deal_remove",
+          "unit": -1,
+          "x": 16,
+          "y": 1,
+          "symbol": "-",
+          "request": "1 3 128 diplomacy 0 -1 deal_remove 16 1 -"
+        },
+        {
+          "type": "deal_remove",
+          "unit": -1,
+          "x": 16,
+          "y": 2,
+          "symbol": "-",
+          "request": "1 3 128 diplomacy 0 -1 deal_remove 16 2 -"
+        },
+        {
+          "type": "deal_gpt",
+          "unit": -1,
+          "x": 16,
+          "y": 1,
+          "symbol": "0",
+          "request": "1 3 128 diplomacy 0 -1 deal_gpt 16 1 0"
+        },
+        {
+          "type": "deal_gold",
+          "unit": -1,
+          "x": 16,
+          "y": 1,
+          "symbol": "0",
+          "request": "1 3 128 diplomacy 0 -1 deal_gold 16 1 0"
+        },
+        {
+          "type": "deal_gpt",
+          "unit": -1,
+          "x": 16,
+          "y": 2,
+          "symbol": "0",
+          "request": "1 3 128 diplomacy 0 -1 deal_gpt 16 2 0"
+        },
+        {
+          "type": "deal_gold",
+          "unit": -1,
+          "x": 16,
+          "y": 2,
+          "symbol": "0",
+          "request": "1 3 128 diplomacy 0 -1 deal_gold 16 2 0"
+        },
+        {
+          "type": "deal_gpt",
+          "unit": -1,
+          "x": 16,
+          "y": 1,
+          "symbol": "16",
+          "request": "1 3 128 diplomacy 0 -1 deal_gpt 16 1 16"
+        },
+        {
+          "type": "deal_gpt",
+          "unit": -1,
+          "x": 16,
+          "y": 2,
+          "symbol": "16",
+          "request": "1 3 128 diplomacy 0 -1 deal_gpt 16 2 16"
+        }
+      ],
+      "recorded_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "answer": {
+        "version": 1,
+        "id": 3,
+        "status": "ok",
+        "pid": 23352,
+        "turn": 128,
+        "active_player": 0,
+        "phase": "initial",
+        "snapshot": "snap_step_3.json",
+        "error": null,
+        "native_result": {
+          "status": "declined"
+        }
+      },
+      "trade": {
+        "items": [
+          {
+            "index": 0,
+            "type": 5,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 0,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 16
+          },
+          {
+            "index": 1,
+            "type": 5,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 0,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 0
+          },
+          {
+            "index": 2,
+            "type": 1,
+            "duration": 70,
+            "final_turn": -1,
+            "data1": 1,
+            "data2": 0,
+            "data3": 0,
+            "flag": false,
+            "from": 16
+          }
+        ],
+        "last_result": null,
+        "amount_input": {
+          "types": [
+            "deal_gold",
+            "deal_gpt"
+          ],
+          "min": 1,
+          "max": 2147483647,
+          "validation": "native IsPossibleToTradeItem on submit; listed amounts are examples"
+        }
+      },
+      "timer": {
+        "enabled": false,
+        "max_turn_seconds": 630,
+        "current_turn_seconds": 11.865591,
+        "since_turn_start_seconds": 76.3637924,
+        "owner": "DLL",
+        "semaphore": 0,
+        "pause_delta_seconds": 0,
+        "held_for_human": true
+      },
+      "animation_recorded": null,
+      "data_recorded": null,
+      "source_inference": {
+        "animation": 9,
+        "data": -1,
+        "provenance": "CORPUS-public",
+        "evidence": "VP.DiploAI:34418-34424; VP.Requests:579-581",
+        "qualification": "Matching producer branch; not a retained five-argument callback measurement."
+      },
+      "ui_observed": false,
+      "expected_ui": {
+        "provenance": "CORPUS",
+        "rules": [
+          "C5-DIPLOANS-04",
+          "C5-DIPLOANS-05",
+          "C5-DIPLOANS-08"
+        ],
+        "context": "DiploTrade",
+        "refuse_control": "CancelButton",
+        "refuse_label": "TXT_KEY_DIPLO_REFUSE",
+        "propose_control": "ProposeButton",
+        "propose_label_if_normalized_value_zero": "TXT_KEY_DIPLO_ACCEPT",
+        "propose_label_if_nonzero": "TXT_KEY_DIPLO_PROPOSE",
+        "equalize_control_if_nonzero": "WhatWillMakeThisWorkButton",
+        "native_normalized_value": null,
+        "qualification": "At-peace offer branch with no concessions. Actual value/visible optional controls not retained.",
+        "recorded_original_calls": [
+          "scratch:ClearItems()",
+          "Players[pending_speaker]:DoTradeScreenClosed(true)",
+          "UI.SetOfferTradeRepeatCount(0)",
+          "UIManager:DequeuePopup(Trade)",
+          "UI.RequestLeaveLeader()"
+        ]
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "UI-C5E-DISPATCH",
+      "area": 1,
+      "status": "PARTIAL",
+      "settled": "Five-argument delivery, ingress producer order, current-speaker versus FIFO queue, source-selected 2D context routes, priorities.",
+      "unknowns": [
+        "Q-C5E-DISPATCH"
+      ]
+    },
+    {
+      "id": "UI-C5E-ANS",
+      "area": 2,
+      "status": "PARTIAL",
+      "settled": "Seven observed pending-state response calls and bounded wire mapping; conditional trade labels and exact edit domains.",
+      "unknowns": [
+        "Q-C5E-ANSWER-SURFACE",
+        "Q-C5E-VALUE"
+      ]
+    },
+    {
+      "id": "UI-C5E-EXIT",
+      "area": 3,
+      "status": "PARTIAL",
+      "settled": "RootUp leave gates, queued advance/final completion, Escape handlers, CL5 continuation ownership.",
+      "unknowns": [
+        "Q-C5E-RESUME"
+      ]
+    },
+    {
+      "id": "UI-C5E-TEXT",
+      "area": 4,
+      "status": "SETTLED_BOUNDED",
+      "settled": "Prelocalized native speech, direct Lua text assignment, original label keys and retained en_US values.",
+      "unknowns": [
+        "Q-C5E-TEXT: outside bounded two-decision text domain"
+      ]
+    },
+    {
+      "id": "UI-C5E-T128",
+      "area": 5,
+      "status": "PARTIAL",
+      "settled": "Both recorded T128 decisions and answer tuples mapped; required Refuse/Back calls known. Exact optional second-screen controls remain conditional.",
+      "unknowns": [
+        "Q-C5E-T128-VISUAL: optional controls and original runtime remain unqualified"
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "C5-DIPLOUI",
+      "file": "c5e-diploui",
+      "title": "Native dispatch and original 2D contexts",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-DIPLOUI-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5E-DISPATCH/Payload",
+            "VP.Engine:276"
+          ],
+          "requirement": "The engine ingress and Lua AILeaderMessage bridge carry exactly five arguments: speaker, DiploUIState, already formatted speech, animation and data. The Lua bridge pushes integers/string/integers in that order. Preserve signed sentinels and UTF-8 text. The ingress copies into a fixed 1024-byte text field; only NUL-terminated payloads shorter than 1024 bytes are covered. Longer input is UNKNOWN, not a specified truncation rule."
+        },
+        {
+          "id": "C5-DIPLOUI-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5E-DISPATCH/IngressQueue"
+          ],
+          "requirement": "Ingress ignores a game not finally initialized, or a game with a victory and GAMESTATE_OVER. On first speaker in SP it posts the leader application-state request before posting AILeaderMessage. A message from the current speaker is posted immediately to the serial channel; a different speaker is appended to the pending leader queue. This is producer order, not a measured total Lua/frame delivery order."
+        },
+        {
+          "id": "C5-DIPLOUI-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5E-ROOT/Flag"
+          ],
+          "requirement": "UI.SetLeaderHeadRootUp uses Lua truth conversion, stores a boolean and returns zero Lua results. UI.GetLeaderHeadRootUp returns that flag. The inspected owner corpus and registration use GetLeaderHeadRootUp; IsLeaderHeadRootUp is not an established alias. RootUp is independent of current speaker, native diplomacy-active state and 3D presentation; changing it alone neither completes a DLL request nor emits an answer."
+        },
+        {
+          "id": "C5-DIPLOUI-04",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Root:319-351,485-510",
+            "EUI.RootXML:83-84",
+            "VP.Discussion:189-272",
+            "EUI.Trade:276-410",
+            "EUI.DiploTrade:6-13"
+          ],
+          "requirement": "Root handles every AILeaderMessage and queues itself. State0 sets RootUp=true and shows the actual speech; nonroot states seed the root speech with the localized anything-else prompt without setting RootUp=false. Original XML loads hidden DiscussionDialog and DiploTrade children. States12/13/28/30 show DiscussionDialog; states4/41 show DiploTrade via its winning TradeLogic include. Child handlers queue only when hidden. Do not select a base-game DiscussionDialog or the unmodified EUI TradeLogic."
+        },
+        {
+          "id": "C5-DIPLOUI-05",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Root:121-156",
+            "VP.Discussion:1-189",
+            "EUI.Trade:180-273"
+          ],
+          "requirement": "Leader titles, speech, mood, tables, labels, buttons and BackupTexture are ordinary 2D controls. The inspected backup branch uses still-image lookup for player IDs greater than21 and otherwise hides/unloads BackupTexture. The five-argument event must reach 2D contexts even when the separate animated leader scene is unavailable. This source threshold is not a civilization-ID or mod-presence test."
+        },
+        {
+          "id": "C5-DIPLOUI-06",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Root:485-510,624-738",
+            "EUI.DiploTrade:22-44",
+            "EUI.DiploCorner"
+          ],
+          "requirement": "On a noninitial root show the source emits LuaEvents.EUILeaderHeadRoot and hides RootOptions according to GetLeaderHeadRootUp. On a noninitial DiploTrade show its TradeLogic OnShowHide runs before LuaEvents.OpenAILeaderDiploTrade. OpenSimpleDiploTrade dequeues visible DiploTrade. The owner DiploCorner has no AILeaderMessage/LeavingLeaderViewMode listener; no extra DiploCorner event is required by these handlers. LeaderheadPopupClosed/LeaderheadRootShow animation code in this Root file is civBE-only, not the BNW owner path."
+        },
+        {
+          "id": "C5-DIPLOUI-07",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5E-DISPATCH/PriorityRegistration",
+            "UI-C5E-ROOT/WaitingPredicates"
+          ],
+          "requirement": "PopupPriority.LeaderHead=63, LeaderDiscuss=64 and LeaderTrade=65 in the inspected executable. Reuse the existing C5-POPUPQ queue/focus contract; priority is not a gameplay choice ID. Native isDiploOrPopupWaiting requires an active game/player and combines popup, application-state and diplomacy-active conditions; it is not GetLeaderHeadRootUp. Original handler source supplies no universal SetInterfaceMode-on-entry rule."
+        },
+        {
+          "id": "C5-DIPLOUI-08",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Notification:1886-1931",
+            "EUI.SimpleTrade:28-45",
+            "EUI.DiploTrade:33-44"
+          ],
+          "requirement": "When its leader controls exist, NotificationPanel registers AILeaderMessage, LeavingLeaderViewMode and EUILeaderHeadRoot listeners. AILeaderMessage stores the speaker then selects the first nonhidden context in the source order Root, DiploTrade, DiscussionDialog and reparents CivPanel there with offsetY=0. EUILeaderHeadRoot forces root parenting when not already there. Leaving restores the original parent/offset and clears leader mode/ID, then refreshes the civ list. OpenAILeaderDiploTrade calls OnBack on a visible SimpleDiploTrade; do not emit redundant show events or assume these handlers commute with scratch operations."
+        },
+        {
+          "id": "C5-DIPLOUI-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5E-DISPATCH",
+            "MEASURE-C5E-ORDER"
+          ],
+          "requirement": "Global event flush/listener order, leader application-state Begin/End effects, RootUp reset on native entry, actual focused context and interface-mode transition are not fully settled. Proposal: after elevated Steam no longer blocks Astra, trace first/same/queued speaker callbacks, context show/hide, focus, mode/value, RootUp, popup queue and frame boundaries in three authorized repetitions. Do not infer this order from enqueue order or XML child order."
+        }
+      ],
+      "vector_count": 27
+    },
+    {
+      "id": "C5-DIPLOANS",
+      "file": "c5e-diploans",
+      "title": "Original answer calls and bounded player_v1 mapping",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-DIPLOANS-01",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Root:357-378",
+            "VP.Discussion:783-794,903-907",
+            "HOST.Session:50-76,98-162"
+          ],
+          "requirement": "State0 Back calls root OnClose (dequeue, SetLeaderHeadRootUp(false), RequestLeaveLeader). State12 Back calls Discussion OnBack (dequeue, hide LeaderPanel, RequestLeaveLeader). State13 Button1 forces that same discussion Back. None calls Game.DoFromUIDiploEvent. For the current AI-initiated pending request with discussion RootUp=false, their bounded player_v1 choice values are respectively0,0,1, with the pending speaker in X and UNIT=-1. A human-opened discussion with RootUp=true only returns toward root; it must not submit a completion choice."
+        },
+        {
+          "id": "C5-DIPLOANS-02",
+          "provenance": "CORPUS",
+          "evidence": [
+            "VP.Discussion:958-959,1074-1082,1139-1141",
+            "VP.Enums:2778-2840",
+            "HOST.Session:121-126"
+          ],
+          "requirement": "Game.DoFromUIDiploEvent argument order is event,speaker,data1,data2. State13 Button2 calls MEAN_RESPONSE(speaker,2,0); state28 Button1/2 call WORK_WITH_US_RESPONSE(speaker,1/2,0). The native numeric enum values in this public VP header are40 and18. Map to exactly one diplomacy_choice with the same button number; a displayed sentence is not the event identifier."
+        },
+        {
+          "id": "C5-DIPLOANS-03",
+          "provenance": "CORPUS",
+          "evidence": [
+            "VP.Discussion:966-969,1148-1151,1230-1233,1278-1281",
+            "HOST.Coop:17-25"
+          ],
+          "requirement": "State30 buttons1..4 call COOP_WAR_RESPONSE (native enum22), pending speaker, button, g_iDiploData from the fifth inbound argument. Map to choice1..4; the command does not carry a replacement target. Require the copied pending target to equal the offered target and remain a valid distinct major player. Button0, a fabricated target, and generic Back are not answers."
+        },
+        {
+          "id": "C5-DIPLOANS-04",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Trade:1123-1175,1191-1198,984-1006",
+            "HOST.Trade:60-78",
+            "UI-C5E-ANS/ProposeEqualize"
+          ],
+          "requirement": "AI ProposeButton returns immediately for an empty scratch deal; otherwise sets From=human, To=speaker then UI.DoProposeDeal() with no arguments, resets the message flag and calls DoDemandState(false), which dequeues DiploTrade. The inspected native AI proposal branch additionally requires no deal in transit; keep that gate before mapping a mutation. State4/41 map this to choice1 once. State4 WhatWillMakeThisWorkButton calls UI.DoEqualizeDealWithHuman() and maps to choice2. Native AI acceptance is authoritative; submission success alone is not acceptance. The exe proposal route calls native DealAI, not a synthesized FromUIDiploEvent."
+        },
+        {
+          "id": "C5-DIPLOANS-05",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Trade:517-614,984-1006",
+            "HOST.Trade:38-57"
+          ],
+          "requirement": "For the bounded fresh AI offer outside PVP/review and with no previous concessions subflow, state4 Refuse clears scratch items before Players[speaker]:DoTradeScreenClosed(true), resets OfferTradeRepeatCount to0, dequeues and requests leave: one choice0, no FromUIDiploEvent. State41 Refuse clears scratch first, leaves demand layout (dequeue), evaluates speaker:GetDealMyValue on the now-empty scratch and calls REQUEST_HUMAN_REFUSAL (enum7),speaker,value,0. It maps to choice0 and can open mandatory state13; it is not a generic exit. Do not price the original gift before clearing."
+        },
+        {
+          "id": "C5-DIPLOANS-06",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Trade:3082-3403,758-769",
+            "HOST.Trade:1-37",
+            "HOST.Session:68-76"
+          ],
+          "requirement": "Bounded state4 edits map Add/ChangeGoldTrade(giver,amount) to deal_gold, Add/ChangeGoldPerTurnTrade(giver,amount,duration) to deal_gpt, AddAllowEmbassy(giver) to deal_embassy and AddOpenBorders(giver,duration) to deal_open_borders. Positive amount domain is1..2147483647; flag edits useY=0; SYMBOL is decimal giver, human or speaker. Duration must equal Game.GetDealDuration (70 in the retained T128 offer). RemoveByType(type,giver) maps to the unique current zero-based scratch item index in deal_remove; ambiguous duplicates are unavailable. One original edit is one op, not host remove-plus-add commands. Original Lua changes its local display state to TRADE after an edit while the host pending authority remains state4."
+        },
+        {
+          "id": "C5-DIPLOANS-07",
+          "provenance": "DATA",
+          "evidence": [
+            "HOST.Session:50-76",
+            "CL5.README:524-555",
+            "C5e adapter contract"
+          ],
+          "requirement": "The transport envelope is version1, next sequence, current turn, diplomacy, active human, UNIT=-1, command, pending speaker, choice/amount/index, symbol. Copy borrowed records before another ABI call. Before submit revalidate generation, decision identity, phase, turn, human, speaker, target, command domain and native legal/provider predicates. A listed amount1/2 is an example, not the full domain. Hidden/unoffered original buttons must not become choices merely because the wire accepts them. Refused commands consume sequence and preserve pending; stale or duplicate input must not create another mutation. Interception must replace original mutating providers atomically, not execute Lua side effects first and then submit the same operation."
+        },
+        {
+          "id": "C5-DIPLOANS-08",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Trade:825-849,890-977",
+            "VP.Discussion:272-307,461-467,561-583,765-772"
+          ],
+          "requirement": "State12 exposes only Back; state13 exposes Sorry/Get over it; state28 exposes two friendship choices; state30 exposes four coop-war choices. Mandatory discussion states hide Back. State4/41 initially label ProposeButton ACCEPT and CancelButton REFUSE. At peace in state4, a nonzero speaker:GetTotalValueToMeNormal(scratch) exposes WhatWillMakeThisWork and changes ACCEPT to PROPOSE; zero leaves the original pair. Other at-war/concessions branches remain source-driven. State41 hides editable panels and covers tables. Never equate the host legal set with the actually visible controls."
+        },
+        {
+          "id": "C5-DIPLOANS-09",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.LuaPlayer:16877-16894",
+            "VP.DealAI:105-119,832-901,905-912"
+          ],
+          "requirement": "GetTotalValueToMeNormal calls native GetDealValue, maps positive/negative INT_MAX sentinels to -999999, and maps values WithinAcceptableRange to0. With G=GetOneGPTValue(false), the latter accepts 2*abs(value)<G or 2*value==G, using wide arithmetic and rejecting INT_MAX. G is max(1,floor(duration*100/(100+max(interest,0)))). Thus the positive half-G tie passes and the negative tie does not. GetDealValue also writes deal duration/value metadata; this apparent read needs CL8 qualification. The actual retained T128 value is not known."
+        },
+        {
+          "id": "C5-DIPLOANS-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5E-ANSWER-SURFACE",
+            "Q-C5E-VALUE",
+            "MEASURE-C5E-BUTTONS"
+          ],
+          "requirement": "No existing one-op pending mapping was established for root Discuss/Trade/Demand/War/Peace navigation, nonqualified trade commodities, WhatDoesAIWant/WhatWillAIGive after edits, or all UI-side hook/acknowledgement effects. Full native read closure and actual T128 valuation are not measured. The contract catalogs the exact source calls and refuses invented mappings. Proposal: CL8 qualify original callbacks with one-mutation journals, scratch before/after, UiDiploEvent hooks, returned leader callbacks and visible-control traces; obtain native value and all visibility predicates before claiming the complete T128 offered-button set."
+        }
+      ],
+      "vector_count": 39
+    },
+    {
+      "id": "C5-DIPLOEXIT",
+      "file": "c5e-diploexit",
+      "title": "Completion, escape and continuation ownership",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-DIPLOEXIT-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C5E-EXIT/RequestLeave",
+            "UI-C5E-EXIT/LeavingPayload",
+            "UI-C5E-DISPATCH/IngressQueue"
+          ],
+          "requirement": "RequestLeaveLeader returns zero Lua values. With RootUp=true it does nothing. With RootUp=false and queued messages it removes the oldest queued message, installs its speaker and posts AILeaderMessage without ActiveDiplomacyRequestComplete or leaving the leader view. With an empty queue it clears the current speaker, schedules the SP return application state, clears native diplo-active and calls the active player ActiveDiplomacyRequestComplete if available. This method does not wait for a 3D-scene acknowledgement. The separately decoded LeavingLeaderViewMode Lua payload has zero arguments; its emission point is not proved here."
+        },
+        {
+          "id": "C5-DIPLOEXIT-02",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Root:357-378",
+            "VP.Discussion:783-794,1674-1678",
+            "EUI.DiploTrade:22-28",
+            "EUI.Trade:984-1006,1014-1018"
+          ],
+          "requirement": "On LeavingLeaderViewMode the root handler clears RootUp and dequeues, discussion and trade handlers dequeue. These listeners do not send an answer. ClearDiplomacyTradeTable clears the real scratch and redraws its table; it is distinct from completing a diplomacy request. Propose and gift-refusal call DoDemandState(false), which dequeues DiploTrade even when the native decision remains pending. Hiding a context is not native completion."
+        },
+        {
+          "id": "C5-DIPLOEXIT-03",
+          "provenance": "CORPUS",
+          "evidence": [
+            "EUI.Root:516-529",
+            "VP.Discussion:868-890",
+            "EUI.Trade:736-753"
+          ],
+          "requirement": "Focused root consumes input; KeyDown Escape/Return closes on the BNW path. Discussion KeyDown Escape/Return first dismisses nested war/denounce/leader-choice UI; otherwise it invokes OnBack, which is ineffective when Back is forbidden. Discussion returns true. Trade consumes Escape, invokes Back only outside AI demand/request/generous states, and returns false for Return and other unmatched input. Do not fall through from a consumed mandatory-dialog Escape to root/world controls; modal routing of an unconsumed Return still needs qualification."
+        },
+        {
+          "id": "C5-DIPLOEXIT-04",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.Requests:424-429,531-537,579-581,659-663"
+          ],
+          "requirement": "CvDiplomacyRequests::Send calls the executable leader callback before marking its request active. SendDealRequest installs scratch before sending. ActiveRequestComplete only clears active/from fields; it does not recursively run Update. A client must wait for the returned pending boundary before answering; completing synchronously inside the ingress callback can be overwritten by Send afterwards. DLL requests, the exe presentation queue and the CL5 continuation are separate owners."
+        },
+        {
+          "id": "C5-DIPLOEXIT-05",
+          "provenance": "DATA",
+          "evidence": [
+            "CL5.README:524-555",
+            "DATA.CL5 interactive",
+            "HOST.Session:147-162"
+          ],
+          "requirement": "CL5 interactive pending_decision suspends the native stack on the opening OS thread. Human waiting is excluded from the engine timeout. After a completed answer, resume the same continuation with the original timeout; after an edit or incomplete answer, the same call returns pending again. Another decision can follow without a new end_turn command. CL6 queued INTRO0 handling is a separately bounded same-Update cohort, not proof that the complete exe queue is implemented. Existing idle-only Lua guards remain until CL8 qualifies them."
+        },
+        {
+          "id": "C5-DIPLOEXIT-06",
+          "provenance": "DATA",
+          "evidence": [
+            "HOST.Session:121-162",
+            "HOST.Coop:17-45",
+            "HOST.Trade:44-97",
+            "VP.Game:5640-5661",
+            "C5e compatibility boundary"
+          ],
+          "requirement": "The existing host completes state28/30 and state13 hostile answers after collecting native acknowledgement text, while source Lua can receive another AILeaderMessage and wait for Back. Host accepted trades also complete inside applyTradeChoice. These are current bridge semantics, not complete original UI conformance. Game.DoFromUIDiploEvent invokes the enabled UiDiploEvent hook before engine sendFromUIDiploEvent; direct host ResponseDiplomacyFromUI bypasses that wrapper. CL8 must qualify hook-once and acknowledgement presentation; do not double-dispatch mutation/completion or invent a new wire answer for a presentation-only acknowledgement."
+        },
+        {
+          "id": "C5-DIPLOEXIT-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5E-RESUME",
+            "MEASURE-C5E-ORDER",
+            "MEASURE-C5E-HOOKS"
+          ],
+          "requirement": "The exact original LeavingLeaderViewMode emission point relative to app-state transition, queued callbacks, scene exit and resumed DLL work is not proven by the examined leave function. The native RootUp entry reset and original acknowledgement dwell are also unmeasured. Proposal: record these boundaries plus ActiveDiplomacyRequestComplete counts for Back, propose accepted/refused, gift refusal, queued two-speaker and Escape scenarios. CL8 must separately test same-thread pending Lua and no double completion. No automatic answer or fake 3D acknowledgement closes this gap."
+        }
+      ],
+      "vector_count": 24
+    },
+    {
+      "id": "C5-DIPLOTEXT",
+      "file": "c5e-diplotext",
+      "title": "Speech and response label provenance",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-DIPLOTEXT-01",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.DiploAI:34875-34885,38025-38028,41942-41950",
+            "VP.Requests:424-429",
+            "VP.Engine:276"
+          ],
+          "requirement": "The DLL resolves a diplomatic response before calling the executable: GetDiploTextFromTag obtains a localized String through Game.GetDiploResponse and passes its toUTF8 text. The callback API is const char* speech plus animation/data, not a key-and-arguments tuple. Optional diagnostic key/argument provenance is separate metadata. Embedded unresolved TXT_KEY fragments must not be reinterpreted or replaced in the client."
+        },
+        {
+          "id": "C5-DIPLOTEXT-02",
+          "provenance": "CORPUS",
+          "evidence": [
+            "VP.Discussion:265,461-467,561-583",
+            "VP.DiscussionXML:8-12",
+            "EUI.RootXML:28",
+            "EUI.Trade:356,380,825-849,964-966"
+          ],
+          "requirement": "For the observed discussion states the speech control receives the callback text directly; trade DiscussionText does likewise. Response labels use the original Locale.ConvertTextKey calls or XML String localization. State12 Back is TXT_KEY_BACK_BUTTON; root Back is TXT_KEY_GOODBYE_BUTTON. State13/28/30 label keys and order are cataloged in c5e-contract. Do not derive labels from choice numbers or use the XML placeholder response labels after the Lua handler has hidden/reset them."
+        },
+        {
+          "id": "C5-DIPLOTEXT-03",
+          "provenance": "DATA",
+          "evidence": [
+            "DATA.CL5 canonical.dialogs",
+            "CL5.canonical /core/pending_dialogs",
+            "CL5.localization"
+          ],
+          "requirement": "Use descriptor.native_message for the two recorded T128 speeches. legal.diplomacy.message on trade includes a host-added Offered items suffix, which is not original leader speech. The first recorded formatted message retains TXT_KEY_CIV_NETHERLANDS_SHORT_DESC inside the sentence; resolved=true means the response lookup succeeded, not that every inserted argument was separately localized. The retained en_US response labels are snapshot data, not a rendered reference."
+        },
+        {
+          "id": "C5-DIPLOTEXT-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5E-TEXT",
+            "MEASURE-C5E-TEXT"
+          ],
+          "requirement": "Native behavior for overlong/unterminated callback strings, other locales, live rendered fonts/wrapping and unresolved argument substitution is not qualified. Proposal: compare copied callback UTF-8, descriptor provenance and original rendered speech/labels using bounded authorized text fixtures and the actual loaded locale. Never repair the recorded sentence by guessing a civilization name."
+        }
+      ],
+      "vector_count": 10
+    },
+    {
+      "id": "C5-DIPLOCASE",
+      "file": "c5e-diplocase",
+      "title": "Owner T128 replay and retained outcomes",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C5-DIPLOCASE-01",
+          "provenance": "DATA",
+          "evidence": [
+            "DATA.C5b canonical_human_action_trace",
+            "DATA.CL5 canonical.dialogs[0]",
+            "CL5.canonical /core/pending_dialogs/0",
+            "CL5.diplomacy.jsonl",
+            "VP.Discussion:783-794"
+          ],
+          "requirement": "Post T128 first end_turn reaches speaker9, state12 BLANK_DISCUSSION. Recorded response is version1 sequence2 turn128 diplomacy human0 UNIT=-1 diplomacy_choice X=9 Y=0 SYMBOL=-. This is Back with no FromUIDiploEvent, not state28 friendship acceptance. Both friendship flags remain1 in the retained native journal. C5b itself did not run the original leader screen."
+        },
+        {
+          "id": "C5-DIPLOCASE-02",
+          "provenance": "DATA",
+          "evidence": [
+            "DATA.CL5 canonical.dialogs[1]",
+            "CL5.canonical /core/pending_dialogs/1",
+            "CL5.trade_actions.jsonl",
+            "EUI.Trade:517-608"
+          ],
+          "requirement": "The second retained T128 decision is speaker16, state4 TRADE_AI_MAKES_OFFER. Scratch offers open borders from16, open borders from0, then1 GPT from16; all duration70, final_turn=-1. Legal choices are0/1/2. Recorded Refuse sends sequence3 diplomacy_choice16,0, clears the three items and returns native_result.status=declined. Accept and Equalize are source/contract alternatives, not executed T128 alternatives in this receipt."
+        },
+        {
+          "id": "C5-DIPLOCASE-03",
+          "provenance": "DATA",
+          "evidence": [
+            "CL5.canonical /core/pending_dialogs/0-1",
+            "CL5.README:533-552",
+            "C5e replay boundary"
+          ],
+          "requirement": "The two recorded answers belong to separate pending decisions of the same T128 continuation. After the first completes, query/resume to obtain the second decision and its next sequence; do not assume speaker, state, scratch or labels are unchanged. Repeated painting/reads are not additional events or answers. The receipt does not establish that both messages were already in the executable queue."
+        },
+        {
+          "id": "C5-DIPLOCASE-04",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "VP.DiploAI:34875-34885,34418-34424",
+            "VP.Requests:579-581",
+            "VP.Enums:2846-2865"
+          ],
+          "requirement": "Matching public producer branches predict state12 friendship-information animation POSITIVE=30 and default data=-1; the open-borders exchange predicts state4 animation REQUEST=9 and data=-1. These values are source-derived expectations. The retained pending descriptors omit animation/data; do not relabel the predictions as observed callback fields or manufacture a captured event."
+        },
+        {
+          "id": "C5-DIPLOCASE-99",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "Q-C5E-T128-VISUAL",
+            "MEASURE-C5E-T128"
+          ],
+          "requirement": "The actual optional Equalize visibility, ACCEPT-versus-PROPOSE label, full five-argument callback capture, original screenshot and delivered-frame sequence for the two T128 decisions are NOT RUN/unavailable. Proposal: once CL8 is qualified, repeat the preserved input with the two explicit recorded answers; capture exact loaded sources, all visibility predicates, scratch and callback arguments before each click, native receipts and continuation boundaries. Then repeat in authorized Astra. Current mapped tuples do not establish original-client UI conformance."
+        }
+      ],
+      "vector_count": 12
+    }
+  ],
+  "unknowns": [
+    "Q-C5E-ANSWER-SURFACE",
+    "Q-C5E-DISPATCH",
+    "Q-C5E-RESUME",
+    "Q-C5E-T128-VISUAL",
+    "Q-C5E-TEXT",
+    "Q-C5E-VALUE"
+  ],
+  "validation": {
+    "kind": "schema/references/coverage only",
+    "original_runtime": "NOT RUN",
+    "attached_lua": "NOT RUN",
+    "engine": "NOT RUN",
+    "legacy_vectors": {
+      "launch_inventory_files": 112,
+      "all_inherited_vector_files": 120,
+      "byte_identical": true,
+      "comparison": "112 launch SHA256s plus all 120 launch git objects with checkout filters, including eight 3D files",
+      "launch_head": "2df6c05071749a609c34d2eeb99a9ffe81f6a3a5"
+    }
+  },
+  "observed_state_evidence": {
+    "0": {
+      "json_pointer": "/trade_cases/1/diplomacy/2",
+      "turn": 145,
+      "speaker": 19,
+      "evidence": "DATA.R12"
+    },
+    "4": {
+      "json_pointer": "/trade_cases/0/offers/0",
+      "turn": 128,
+      "speaker": 16,
+      "evidence": "DATA.R12"
+    },
+    "12": {
+      "json_pointer": "/trade_cases/0/diplomacy/0",
+      "turn": 128,
+      "speaker": 9,
+      "evidence": "DATA.R12"
+    },
+    "13": {
+      "json_pointer": "/trade_cases/0/diplomacy/2",
+      "turn": 133,
+      "speaker": 14,
+      "evidence": "DATA.R12"
+    },
+    "28": {
+      "json_pointer": "/trade_cases/0/diplomacy/1",
+      "turn": 131,
+      "speaker": 16,
+      "evidence": "DATA.R12"
+    },
+    "30": {
+      "json_pointer": "/trade_cases/10/diplomacy/8",
+      "turn": 162,
+      "speaker": 12,
+      "evidence": "DATA.R12"
+    },
+    "41": {
+      "json_pointer": "/trade_cases/10/offers/11",
+      "turn": 166,
+      "speaker": 8,
+      "evidence": "DATA.R12"
+    }
+  },
+  "counts": {
+    "families": 5,
+    "rules": 35,
+    "resolved_rules": 30,
+    "vectors": 112
+  },
+  "binary_areas": [
+    {
+      "id": "UI-C5E-DISPATCH",
+      "slices": [
+        "Payload",
+        "IngressQueue",
+        "PriorityRegistration",
+        "ContextStartup",
+        "SceneConsumers"
+      ],
+      "qualification": "Ghidra11 static output; REA static payload/branch cross-checks; no total listener/frame order"
+    },
+    {
+      "id": "UI-C5E-ROOT",
+      "slices": [
+        "Flag",
+        "WaitingPredicates"
+      ],
+      "qualification": "Ghidra11 static output and instruction branch checks; getter is GetLeaderHeadRootUp"
+    },
+    {
+      "id": "UI-C5E-ANS",
+      "slices": [
+        "ProposeEqualize"
+      ],
+      "qualification": "Ghidra11 native wrapper/AI path and REA instruction checks; source/host semantic gaps retained"
+    },
+    {
+      "id": "UI-C5E-EXIT",
+      "slices": [
+        "RequestLeave",
+        "LeavingPayload"
+      ],
+      "qualification": "Ghidra11 and REA branch checks; zero-argument leaving payload; actual application-state End emission ordering unresolved"
+    }
+  ],
+  "answer_mapping": [
+    {
+      "state": 0,
+      "control": "BackButton",
+      "label_key": "TXT_KEY_GOODBYE_BUTTON",
+      "original_calls": [
+        "UIManager:DequeuePopup(Root)",
+        "UI.SetLeaderHeadRootUp(false)",
+        "UI.RequestLeaveLeader()"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 0,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-01"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ]
+    },
+    {
+      "state": 12,
+      "control": "BackButton",
+      "label_key": "TXT_KEY_BACK_BUTTON",
+      "original_calls": [
+        "UIManager:DequeuePopup(Discussion)",
+        "LeaderPanel:SetHide(true)",
+        "UI.RequestLeaveLeader()"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 0,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-01"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "precondition": "AI pending and RootUp=false"
+    },
+    {
+      "state": 13,
+      "control": "Button1",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY",
+      "original_calls": [
+        "OnBack(true) -> DequeuePopup, hide LeaderPanel, UI.RequestLeaveLeader()"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 1,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-01"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "precondition": "AI pending and RootUp=false"
+    },
+    {
+      "state": 13,
+      "control": "Button2",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_DEAL",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_MEAN_RESPONSE",
+            "pending_speaker",
+            2,
+            0
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 2,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-02"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 40
+    },
+    {
+      "state": 28,
+      "control": "Button1",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_YES_WORK_TOGETHER",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE",
+            "pending_speaker",
+            1,
+            0
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 1,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-02"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 18
+    },
+    {
+      "state": 28,
+      "control": "Button2",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE",
+            "pending_speaker",
+            2,
+            0
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 2,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-02"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 18
+    },
+    {
+      "state": 30,
+      "control": "Button1",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_SORRY_NO_INTEREST",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE",
+            "pending_speaker",
+            1,
+            "pending_target"
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 1,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-03"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 22
+    },
+    {
+      "state": 30,
+      "control": "Button2",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_HOW_DARE_YOU",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE",
+            "pending_speaker",
+            2,
+            "pending_target"
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 2,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-03"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 22
+    },
+    {
+      "state": 30,
+      "control": "Button3",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_COOP_WAR_SOON",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE",
+            "pending_speaker",
+            3,
+            "pending_target"
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 3,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-03"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 22
+    },
+    {
+      "state": 30,
+      "control": "Button4",
+      "label_key": "TXT_KEY_DIPLO_DISCUSS_COOP_WAR_YES",
+      "original_calls": [
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE",
+            "pending_speaker",
+            4,
+            "pending_target"
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 4,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-03"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "event_value": 22
+    },
+    {
+      "state": 4,
+      "control": "ProposeButton",
+      "label_key": "TXT_KEY_DIPLO_ACCEPT",
+      "original_calls": [
+        "scratch:SetFromPlayer(active_human)",
+        "scratch:SetToPlayer(pending_speaker)",
+        "UI.DoProposeDeal()",
+        "DoDemandState(false) -> dequeue trade"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 1,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-04"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "precondition": "nonempty scratch and original control enabled/visible",
+      "label_variant": "TXT_KEY_DIPLO_PROPOSE if state4 at peace and native normalized value != 0"
+    },
+    {
+      "state": 41,
+      "control": "ProposeButton",
+      "label_key": "TXT_KEY_DIPLO_ACCEPT",
+      "original_calls": [
+        "scratch:SetFromPlayer(active_human)",
+        "scratch:SetToPlayer(pending_speaker)",
+        "UI.DoProposeDeal()",
+        "DoDemandState(false) -> dequeue trade"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 1,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-04"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "precondition": "nonempty scratch and original control enabled/visible",
+      "label_variant": "TXT_KEY_DIPLO_PROPOSE if state4 at peace and native normalized value != 0"
+    },
+    {
+      "state": 4,
+      "control": "CancelButton",
+      "label_key": "TXT_KEY_DIPLO_REFUSE",
+      "original_calls": [
+        "scratch:ClearItems()",
+        "Players[pending_speaker]:DoTradeScreenClosed(true)",
+        "UI.SetOfferTradeRepeatCount(0)",
+        "UIManager:DequeuePopup(Trade)",
+        "UI.RequestLeaveLeader()"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 0,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-05"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ]
+    },
+    {
+      "state": 4,
+      "control": "WhatWillMakeThisWorkButton",
+      "label_key": null,
+      "original_calls": [
+        "UI.DoEqualizeDealWithHuman()"
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 2,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-04"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "label_source": "CP.DiploTradeXML",
+      "precondition": "source-visible control, not merely host legal choice2"
+    },
+    {
+      "state": 41,
+      "control": "CancelButton",
+      "label_key": "TXT_KEY_DIPLO_REFUSE",
+      "original_calls": [
+        "scratch:ClearItems()",
+        "DoDemandState(false) -> dequeue trade",
+        "DoClearTable(); ResetDisplay()",
+        "value=Players[pending_speaker]:GetDealMyValue(empty scratch)",
+        {
+          "call": "Game.DoFromUIDiploEvent",
+          "args": [
+            "FROM_UI_DIPLO_EVENT_REQUEST_HUMAN_REFUSAL",
+            "pending_speaker",
+            "native_empty_deal_value",
+            0
+          ]
+        }
+      ],
+      "player_v1": {
+        "type": "diplomacy_choice",
+        "unit": -1,
+        "x": "pending_speaker",
+        "y": 0,
+        "symbol": "-"
+      },
+      "provenance": [
+        {
+          "kind": "CORPUS",
+          "rule": "C5-DIPLOANS-05"
+        },
+        {
+          "kind": "DATA",
+          "rule": "C5-DIPLOANS-07"
+        }
+      ],
+      "next_pending_state": 13
+    }
+  ],
+  "mapping_domain": {
+    "generation": "current live core generation",
+    "phase": "diplomacy",
+    "human": "current active native human",
+    "speaker": "current pending AI",
+    "sequence": "next legal sequence",
+    "unmapped": "explicit unavailable; no raw mutation fallback",
+    "source_vs_wire_state": "Original TradeLogic can switch its local display state to TRADE=3 while native pending state remains4.",
+    "one_submit": "One original decision/edit becomes one qualified op. No additional raw native mutation, duplicate hook or completion."
+  },
+  "tool_evidence": {
+    "ghidra11_runs": 8,
+    "ghidra11_target_exports": 37,
+    "ghidra11_maxmem": "3G",
+    "rea_retained_evidence_records": 29,
+    "rea_provider": "Ghidra 12.1.4 static server; distinct from Ghidra11",
+    "rea_closed": true,
+    "gate_waits": 0,
+    "limits": "No original executable or engine executed; static evidence bundles retained privately, no implementation code exported."
+  }
+}

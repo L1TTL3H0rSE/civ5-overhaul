@@ -1,0 +1,784 @@
+{
+  "schema": 1,
+  "family": "C5-DIPLOEXIT",
+  "profile": "owner-nine-active, BNW/EUI/VP, single player; C4j reconstruction",
+  "vectors": [
+    {
+      "id": "C5-DIPLOEXIT.leave-root-held",
+      "rules": [
+        "C5-DIPLOEXIT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-EXIT/RequestLeave",
+        "UI-C5E-EXIT/LeavingPayload",
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "root_up": true,
+        "current": 9,
+        "queue": [
+          16
+        ]
+      },
+      "expected": {
+        "current": 9,
+        "queue": [
+          16
+        ],
+        "completion_count": 0,
+        "posts": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOEXIT.leave-next",
+      "rules": [
+        "C5-DIPLOEXIT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-EXIT/RequestLeave",
+        "UI-C5E-EXIT/LeavingPayload",
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "root_up": false,
+        "current": 9,
+        "queue": [
+          16,
+          18
+        ]
+      },
+      "expected": {
+        "current": 16,
+        "queue": [
+          18
+        ],
+        "completion_count": 0,
+        "posts": [
+          "AILeaderMessage"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOEXIT.leave-final",
+      "rules": [
+        "C5-DIPLOEXIT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-EXIT/RequestLeave",
+        "UI-C5E-EXIT/LeavingPayload",
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "root_up": false,
+        "current": 18,
+        "queue": [],
+        "active_player_available": true
+      },
+      "expected": {
+        "current": -1,
+        "completion_count": 1,
+        "return_state_scheduled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOEXIT.leaving-root",
+      "rules": [
+        "C5-DIPLOEXIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:357-378",
+        "VP.Discussion:783-794,1674-1678",
+        "EUI.DiploTrade:22-28",
+        "EUI.Trade:984-1006,1014-1018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "LeavingLeaderViewMode",
+        "context": "LeaderHeadRoot",
+        "root_up": true
+      },
+      "expected": {
+        "root_up": false,
+        "dequeue": true,
+        "answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.leaving-child",
+      "rules": [
+        "C5-DIPLOEXIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:357-378",
+        "VP.Discussion:783-794,1674-1678",
+        "EUI.DiploTrade:22-28",
+        "EUI.Trade:984-1006,1014-1018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "LeavingLeaderViewMode",
+        "context": "DiscussionDialog"
+      },
+      "expected": {
+        "dequeue": true,
+        "answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.leaving-trade",
+      "rules": [
+        "C5-DIPLOEXIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:357-378",
+        "VP.Discussion:783-794,1674-1678",
+        "EUI.DiploTrade:22-28",
+        "EUI.Trade:984-1006,1014-1018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "LeavingLeaderViewMode",
+        "context": "DiploTrade"
+      },
+      "expected": {
+        "dequeue": true,
+        "answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.clear-table",
+      "rules": [
+        "C5-DIPLOEXIT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:357-378",
+        "VP.Discussion:783-794,1674-1678",
+        "EUI.DiploTrade:22-28",
+        "EUI.Trade:984-1006,1014-1018"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "ClearDiplomacyTradeTable",
+        "items": 3
+      },
+      "expected": {
+        "items_after": 0,
+        "answer_count": 0,
+        "completion_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.escape-root",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Root",
+        "state": 0,
+        "key": "Escape",
+        "event": "KeyDown",
+        "bnw": true
+      },
+      "expected": {
+        "consumed": true,
+        "choice": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.return-blank",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Discussion",
+        "state": 12,
+        "key": "Return",
+        "event": "KeyDown",
+        "nested": false
+      },
+      "expected": {
+        "consumed": true,
+        "choice": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.escape-mandatory",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Discussion",
+        "state": 28,
+        "key": "Escape",
+        "event": "KeyDown",
+        "nested": false
+      },
+      "expected": {
+        "consumed": true,
+        "answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.escape-nested",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Discussion",
+        "state": 13,
+        "key": "Escape",
+        "event": "KeyDown",
+        "nested": "WarConfirm"
+      },
+      "expected": {
+        "consumed": true,
+        "nested_hidden": true,
+        "answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.escape-offer",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Trade",
+        "state": 4,
+        "key": "Escape",
+        "event": "KeyDown"
+      },
+      "expected": {
+        "consumed": true,
+        "choice": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.escape-gift",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Trade",
+        "state": 41,
+        "key": "Escape",
+        "event": "KeyDown"
+      },
+      "expected": {
+        "consumed": true,
+        "answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.return-trade",
+      "rules": [
+        "C5-DIPLOEXIT-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:516-529",
+        "VP.Discussion:868-890",
+        "EUI.Trade:736-753"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "Trade",
+        "state": 4,
+        "key": "Return",
+        "event": "KeyDown"
+      },
+      "expected": {
+        "consumed": false,
+        "handler_answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.send-order",
+      "rules": [
+        "C5-DIPLOEXIT-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Requests:424-429,531-537,579-581,659-663"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "Send"
+      },
+      "expected": {
+        "order": [
+          "engine_leader_callback",
+          "set_active_from",
+          "set_active_true"
+        ]
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.deal-send-order",
+      "rules": [
+        "C5-DIPLOEXIT-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Requests:424-429,531-537,579-581,659-663"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "SendDealRequest",
+        "active_target": true,
+        "items": 3
+      },
+      "expected": {
+        "order": [
+          "SetScratchDeal",
+          "SendRequest"
+        ]
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.dll-complete",
+      "rules": [
+        "C5-DIPLOEXIT-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.Requests:424-429,531-537,579-581,659-663"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ActiveRequestComplete",
+        "active": true,
+        "from_player": 16
+      },
+      "expected": {
+        "active": false,
+        "from_player": -1,
+        "update_calls": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.wait-human",
+      "rules": [
+        "C5-DIPLOEXIT-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.README:524-555",
+        "DATA.CL5 interactive",
+        "HOST.Session:147-162"
+      ],
+      "assets": [
+        "host/core/README.md",
+        "host/session.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": "pending_decision",
+        "human_wait_ms": 120000,
+        "engine_budget_ms": 90000
+      },
+      "expected": {
+        "background_updates": 0,
+        "human_wait_charged_ms": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.resume-edit",
+      "rules": [
+        "C5-DIPLOEXIT-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.README:524-555",
+        "DATA.CL5 interactive",
+        "HOST.Session:147-162"
+      ],
+      "assets": [
+        "host/core/README.md",
+        "host/session.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "answer_complete": false,
+        "timeout_unchanged": true
+      },
+      "expected": {
+        "result": "pending_decision",
+        "new_end_turn_commands": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.resume-next",
+      "rules": [
+        "C5-DIPLOEXIT-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.README:524-555",
+        "DATA.CL5 interactive",
+        "HOST.Session:147-162"
+      ],
+      "assets": [
+        "host/core/README.md",
+        "host/session.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "answer_complete": true,
+        "next_native_decision": true,
+        "timeout_unchanged": true
+      },
+      "expected": {
+        "result": "pending_decision",
+        "same_continuation": true
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.resume-finish",
+      "rules": [
+        "C5-DIPLOEXIT-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.README:524-555",
+        "DATA.CL5 interactive",
+        "HOST.Session:147-162"
+      ],
+      "assets": [
+        "host/core/README.md",
+        "host/session.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "answer_complete": true,
+        "next_native_decision": false,
+        "human_ready": true,
+        "timeout_unchanged": true
+      },
+      "expected": {
+        "result": "ok",
+        "same_continuation": true
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.work-host-completes",
+      "rules": [
+        "C5-DIPLOEXIT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "HOST.Session:121-162",
+        "HOST.Coop:17-45",
+        "HOST.Trade:44-97",
+        "VP.Game:5640-5661",
+        "C5e compatibility boundary"
+      ],
+      "assets": [
+        "host/session.h",
+        "host/coop_war.h",
+        "host/trade.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 28,
+        "choice": 1,
+        "host_native_ack": true
+      },
+      "expected": {
+        "host_completes": true,
+        "original_ack_ui_qualified": false,
+        "second_submit_allowed": false
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.coop-host-completes",
+      "rules": [
+        "C5-DIPLOEXIT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "HOST.Session:121-162",
+        "HOST.Coop:17-45",
+        "HOST.Trade:44-97",
+        "VP.Game:5640-5661",
+        "C5e compatibility boundary"
+      ],
+      "assets": [
+        "host/session.h",
+        "host/coop_war.h",
+        "host/trade.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 30,
+        "choice": 3,
+        "host_native_ack": true
+      },
+      "expected": {
+        "host_completes": true,
+        "original_ack_ui_qualified": false,
+        "second_submit_allowed": false
+      }
+    },
+    {
+      "id": "C5-DIPLOEXIT.gift-host-retains",
+      "rules": [
+        "C5-DIPLOEXIT-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "HOST.Session:121-162",
+        "HOST.Coop:17-45",
+        "HOST.Trade:44-97",
+        "VP.Game:5640-5661",
+        "C5e compatibility boundary"
+      ],
+      "assets": [
+        "host/session.h",
+        "host/coop_war.h",
+        "host/trade.h",
+        "vp-src/CvGameCoreDLL_Expansion2/CvGame.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 41,
+        "choice": 0,
+        "host_native_ack_state": 13
+      },
+      "expected": {
+        "host_completes": false,
+        "next_pending_state": 13,
+        "explicit_next_answer_required": true
+      }
+    }
+  ]
+}

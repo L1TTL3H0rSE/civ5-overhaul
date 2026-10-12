@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "family": "C5-DIPLOCASE",
+  "profile": "owner-nine-active, BNW/EUI/VP, single player; C4j reconstruction",
+  "vectors": [
+    {
+      "id": "C5-DIPLOCASE.case-one-state",
+      "rules": [
+        "C5-DIPLOCASE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.C5b canonical_human_action_trace",
+        "DATA.CL5 canonical.dialogs[0]",
+        "CL5.canonical /core/pending_dialogs/0",
+        "CL5.diplomacy.jsonl",
+        "VP.Discussion:783-794"
+      ],
+      "assets": [
+        "stand/evidence/c5b-m3.json",
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-1",
+        "source": "CL5"
+      },
+      "expected": {
+        "speaker": 9,
+        "state": 12,
+        "context": "DiscussionDialog"
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-one-answer",
+      "rules": [
+        "C5-DIPLOCASE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.C5b canonical_human_action_trace",
+        "DATA.CL5 canonical.dialogs[0]",
+        "CL5.canonical /core/pending_dialogs/0",
+        "CL5.diplomacy.jsonl",
+        "VP.Discussion:783-794"
+      ],
+      "assets": [
+        "stand/evidence/c5b-m3.json",
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-1",
+        "button": "BackButton"
+      },
+      "expected": {
+        "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "event": null
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-one-outcome",
+      "rules": [
+        "C5-DIPLOCASE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.C5b canonical_human_action_trace",
+        "DATA.CL5 canonical.dialogs[0]",
+        "CL5.canonical /core/pending_dialogs/0",
+        "CL5.diplomacy.jsonl",
+        "VP.Discussion:783-794"
+      ],
+      "assets": [
+        "stand/evidence/c5b-m3.json",
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-1",
+        "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+      },
+      "expected": {
+        "status": "ok",
+        "friendship_before": [
+          1,
+          1
+        ],
+        "friendship_after": [
+          1,
+          1
+        ],
+        "original_ui_run": false
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-two-state",
+      "rules": [
+        "C5-DIPLOCASE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.CL5 canonical.dialogs[1]",
+        "CL5.canonical /core/pending_dialogs/1",
+        "CL5.trade_actions.jsonl",
+        "EUI.Trade:517-608"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-2"
+      },
+      "expected": {
+        "speaker": 16,
+        "state": 4,
+        "context": "DiploTrade",
+        "legal_choices": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-two-items",
+      "rules": [
+        "C5-DIPLOCASE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.CL5 canonical.dialogs[1]",
+        "CL5.canonical /core/pending_dialogs/1",
+        "CL5.trade_actions.jsonl",
+        "EUI.Trade:517-608"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-2"
+      },
+      "expected": {
+        "items": [
+          {
+            "index": 0,
+            "type": 5,
+            "giver": 16,
+            "duration": 70
+          },
+          {
+            "index": 1,
+            "type": 5,
+            "giver": 0,
+            "duration": 70
+          },
+          {
+            "index": 2,
+            "type": 1,
+            "giver": 16,
+            "amount": 1,
+            "duration": 70
+          }
+        ]
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-two-answer",
+      "rules": [
+        "C5-DIPLOCASE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.CL5 canonical.dialogs[1]",
+        "CL5.canonical /core/pending_dialogs/1",
+        "CL5.trade_actions.jsonl",
+        "EUI.Trade:517-608"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-2",
+        "button": "CancelButton"
+      },
+      "expected": {
+        "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "status": "ok",
+        "native_result": "declined",
+        "items_after": []
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-sequence",
+      "rules": [
+        "C5-DIPLOCASE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.canonical /core/pending_dialogs/0-1",
+        "CL5.README:533-552",
+        "C5e replay boundary"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json",
+        "host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "answered_case": "T128-1",
+        "previous_sequence": 2,
+        "next_pending": true
+      },
+      "expected": {
+        "next_case": "T128-2",
+        "next_sequence": 3,
+        "new_end_turn_command": false
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-old-click",
+      "rules": [
+        "C5-DIPLOCASE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.canonical /core/pending_dialogs/0-1",
+        "CL5.README:533-552",
+        "C5e replay boundary"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json",
+        "host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "current_case": "T128-2",
+        "queued_click_case": "T128-1"
+      },
+      "expected": {
+        "submit_count": 0,
+        "reason": "decision changed"
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-repaint",
+      "rules": [
+        "C5-DIPLOCASE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CL5.canonical /core/pending_dialogs/0-1",
+        "CL5.README:533-552",
+        "C5e replay boundary"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json",
+        "host/core/README.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-1",
+        "repaints": 3
+      },
+      "expected": {
+        "extra_answers": 0,
+        "extra_native_messages": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-one-animation",
+      "rules": [
+        "C5-DIPLOCASE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.DiploAI:34875-34885,34418-34424",
+        "VP.Requests:579-581",
+        "VP.Enums:2846-2865"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "producer": "FYI_BEFRIEND_HUMAN_FRIEND"
+      },
+      "expected": {
+        "state": 12,
+        "animation": 30,
+        "data": -1,
+        "qualification": "source-derived"
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.case-two-animation",
+      "rules": [
+        "C5-DIPLOCASE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.DiploAI:34875-34885,34418-34424",
+        "VP.Requests:579-581",
+        "VP.Enums:2846-2865"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "producer": "OPEN_BORDERS_EXCHANGE"
+      },
+      "expected": {
+        "state": 4,
+        "animation": 9,
+        "data": -1,
+        "qualification": "source-derived"
+      }
+    },
+    {
+      "id": "C5-DIPLOCASE.deal-extra-sentinel",
+      "rules": [
+        "C5-DIPLOCASE-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.DiploAI:34875-34885,34418-34424",
+        "VP.Requests:579-581",
+        "VP.Enums:2846-2865"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "producer": "SendDealRequest",
+        "active_target": true,
+        "nonempty": true
+      },
+      "expected": {
+        "data": -1,
+        "qualification": "source-derived"
+      }
+    }
+  ]
+}

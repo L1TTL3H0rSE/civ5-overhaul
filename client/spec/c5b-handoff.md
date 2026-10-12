@@ -151,3 +151,51 @@ is selected by C5a.
 CL5/CL6 now supply pending_decision, notification activation/dismissal/rebroadcast, expanded legal gameplay commands, native ui_state, turn_timer and city-screen transitions. Use those providers instead of reproducing core blocker/clock logic. CL6's adapter popup count/boolean is separate from the original exe Type set; a count alone cannot answer IsPopupUp(Type). City-screen transition semaphore effects must not be duplicated through raw input flags. Keep selection/mode/focus/modifier state synchronized before core predicates. A pending native stack resumes on its owning thread after the explicit answer; UI callback dispatch must not recursively call Update.
 
 Run the new isolated --suite c5c and its --self-test. Current default/3d/sv/m4 totals are 1765/303/1068/191; the earlier 947 total above describes C5a's historical baseline. C5c adds 200 vectors and preserves every old vector. Schema PASS is not a behavior-driver PASS; report unimplemented/new rules as NOT RUN. [Unresolved proposals](c5c-unresolved.md) retain source precedence, original timing and runtime acceptance. No launch/instrumentation authority is conveyed by this handoff.
+
+## C5e addendum — C5B-RESUME-UI and the two T128 decisions (12 October 2026)
+
+**PARTIAL; ANALYST under 14a. Implementers receive client/spec only.** Read the
+[original diplomacy contract](c5e-contract.md), [source/answer manifest](c5e-diplo.json),
+[unresolved proposals](c5e-unresolved.md) and [validation receipt](c5e-validation.json).
+This supplies the exe-owned 2D behavior after CL8 qualifies attached Lua at
+pending; it does not change the current C5b 0/5 human-action result.
+
+| Pending decision | Original control and terminal path | Recorded request |
+|---|---|---|
+| T128 speaker9, state12 BLANK_DISCUSSION | Discussion Back; dequeue/hide nested leader panel, RequestLeaveLeader; no FromUIDiploEvent | `1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -` |
+| Next T128 speaker16, state4 TRADE_AI_MAKES_OFFER | Trade Refuse; clear scratch, DoTradeScreenClosed(true), reset repeat count, dequeue, RequestLeaveLeader | `1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -` |
+
+The first sentence describes an existing friendship; do not render state28's
+Yes/No choices. Show its retained native text, including the unresolved embedded
+civilization key. The second offer contains open borders in both directions and
+1 GPT from speaker16 for70 turns. Refuse is established; Equalize visibility and
+ACCEPT versus PROPOSE require native valuation, absent from the retained receipt.
+The host's explanatory “Offered items” suffix is not native speech.
+
+Use C4j-selected Root, Discussion and Trade sources. Root always queues at63;
+Discussion and Trade queue at64/65 when hidden. Preserve original source handlers,
+NotificationPanel parenting and SimpleDiploTrade overlap. The actual getter is
+GetLeaderHeadRootUp; numeric0 passed to its setter is truthy. RootUp, popup queue,
+native active request and 3D scene are separate state. Exact frame/event order
+remains Q-C5E-DISPATCH; source registration order is not a reference trace.
+
+CL8 must qualify original read/hook calls and atomic mutation interception.
+One source answer/edit becomes one guarded player_v1 operation. Do not first run
+raw mutators and then submit a duplicate command. Preserve source consumption
+of Escape; a mandatory hidden Back is not a fallback answer. Completion follows
+the native leave/queue rules and must not be inferred from a panel being hidden.
+
+For the CL5 **interactive** path, human wait is excluded from the engine timeout.
+After a completed answer, resume the same continuation on the opening OS thread
+with its original timeout; another pending decision may follow. Do not issue a
+second end_turn gameplay command. This narrows older broad human-wait warnings;
+it does not change the separate synchronous callback deadline contract. Preserve
+the UiDiploEvent hook and acknowledgement screens before claiming parity.
+
+New families are [C5-DIPLOUI](contracts/c5e-diploui.md),
+[C5-DIPLOANS](contracts/c5e-diploans.md), [C5-DIPLOEXIT](contracts/c5e-diploexit.md),
+[C5-DIPLOTEXT](contracts/c5e-diplotext.md) and [C5-DIPLOCASE](contracts/c5e-diplocase.md).
+Run `python client/tools/contract_vectors.py --suite c5e` and `--self-test`:
+112 vectors, 30 resolved groups/five UNKNOWN groups. All eight suites pass
+schema/reference checks, with all120 inherited files unchanged. Game, engine,
+client, attached Lua, original frames and end-to-end UI resume remain NOT RUN.

@@ -219,3 +219,52 @@ running and list exact commits, protected input hashes, gate waits and limits.
 CL5 has already supplied the owner-thread pending-decision continuation and expanded research/production/religion/event/notification commands, ui_state and turn_timer. CL6 supplies city-screen transitions and separate popup count. The old missing-core-provider premise in Q-ABI/Q-HUMAN-WAIT must not be treated as an instruction to rebuild these. Keep unknown/simultaneous diplomacy limits and use fresh legal readback. A healthy human mandatory-choice checkpoint can be saved; pending diplomacy/executing AI cannot. v2 reload has fresh sequences and native mandatory state, not the old popup stack, selection, camera, focus or modifier state. Rebroadcast delivery flags intentionally reset and are not save-equality fields.
 
 The new suite is python client/tools/contract_vectors.py --suite c5c (and --self-test): seven families, 200 vectors, 56 resolved groups plus seven UNKNOWN rows. All original m4 191 vectors remain intact; default/3d/sv remain 1765/303/1068. Record execution, repeatability, bounded conformance and coverage separately. No engine/game run, original-save write, fixture/pin change or altered M4 policy is authorized by C5c.
+
+## C5e addendum — Q-DIPLO and Q-HUMAN-WAIT (12 October 2026)
+
+**PARTIAL; ANALYST under 14a. C7b receives client/spec only.** The
+[contract](c5e-contract.md), [hashed manifest and mappings](c5e-diplo.json),
+[five families](contracts/c5e-diploui.md), [validation](c5e-validation.json) and
+[UNKNOWN ledger](c5e-unresolved.md) narrow Q-DIPLO without claiming original UI
+execution. The manifest links all five family files and their vectors.
+
+The retained CL5/R12 union reaches states0,4,12,13,28,30,41. State12 uses only
+Back; state13 Sorry/Get over it; state28 two friendship answers; state30 four
+coop-war answers carrying the fifth inbound target. Trade state4 uses Refuse,
+Accept/Propose and conditional Equalize; state41 uses Accept/Refuse with covered
+tables. Mandatory discussion Back is hidden. Exact calls, numeric event enums,
+source labels, legal domains and one-operation mappings are in C5-DIPLOANS.
+Other root navigation/commodities retain explicit gaps; this state union is not
+proof of campaign-wide reachability coverage.
+
+T128's speaker9 state12 is an informational friendship sentence, answered by
+`1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -` through original Discussion Back.
+The next speaker16 state4 is an open-borders offer, answered by
+`1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -` through original Trade Refuse.
+Both mappings are established; second-screen optional controls remain conditional
+on native valuation. Keep native speech separate from the host's offer summary.
+
+Q-HUMAN-WAIT / C7-DIPLO-06 correction is limited to the CL5 interactive API:
+the engine deadline excludes returned pending human wait. Submit on the same
+opening thread, then resume the suspended continuation with its original timeout
+after completion. An edit remains pending; a subsequent dialog is not another
+end_turn gameplay command. The older synchronous callback deadline is distinct.
+CL6's introduction cohort is not the full exe queue contract.
+
+Native RequestLeave with RootUp=true does nothing; with queued messages it
+advances presentation without DLL completion; the final empty-queue path calls
+ActiveDiplomacyRequestComplete. LeavingLeaderViewMode has zero arguments, but
+its exact emission timing is unmeasured. Preserve focused Escape consumption
+and distinguish acknowledgement Back from answering the next request.
+
+CL8 owns pending-safe source reads and synchronous hook behavior. Current host
+direct responses differ from Game.DoFromUIDiploEvent's enabled UiDiploEvent hook,
+and host completion may precede presentation of original acknowledgement text.
+Require one intercepted operation, one native mutation and the correct request
+identity across these transitions; never execute both raw and wire mutation.
+Q-C5E-RESUME supplies the hook/acknowledgement measurement proposal.
+
+All eight suite/self-tests pass: inherited1840/303/1068/191/200/222/141, new112;
+all120 inherited vector files are byte-identical. This is schema/reference
+validation only. M4 execution, repeatability, original UI/scene/pixel conformance
+and additional-state coverage stay separately reported and NOT RUN by C5e.

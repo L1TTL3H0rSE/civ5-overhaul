@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "family": "C5-DIPLOTEXT",
+  "profile": "owner-nine-active, BNW/EUI/VP, single player; C4j reconstruction",
+  "vectors": [
+    {
+      "id": "C5-DIPLOTEXT.text-plain",
+      "rules": [
+        "C5-DIPLOTEXT-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.DiploAI:34875-34885,38025-38028,41942-41950",
+        "VP.Requests:424-429",
+        "VP.Engine:276"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "callback_speech": "Come, let us open our borders."
+      },
+      "expected": {
+        "lua_speech": "Come, let us open our borders.",
+        "second_localization": false
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.text-fragment",
+      "rules": [
+        "C5-DIPLOTEXT-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.DiploAI:34875-34885,38025-38028,41942-41950",
+        "VP.Requests:424-429",
+        "VP.Engine:276"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "callback_speech": "Your friendship with TXT_KEY_CIV_NETHERLANDS_SHORT_DESC"
+      },
+      "expected": {
+        "lua_speech": "Your friendship with TXT_KEY_CIV_NETHERLANDS_SHORT_DESC",
+        "second_localization": false
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.text-markup",
+      "rules": [
+        "C5-DIPLOTEXT-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "VP.DiploAI:34875-34885,38025-38028,41942-41950",
+        "VP.Requests:424-429",
+        "VP.Engine:276"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp",
+        "vp-src/CvGameCoreDLL_Expansion2/CvDiplomacyRequests.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "callback_speech": "[COLOR_POSITIVE_TEXT]Peace[ENDCOLOR][NEWLINE]Welcome"
+      },
+      "expected": {
+        "lua_speech": "[COLOR_POSITIVE_TEXT]Peace[ENDCOLOR][NEWLINE]Welcome",
+        "second_localization": false
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.label-blank",
+      "rules": [
+        "C5-DIPLOTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discussion:265,461-467,561-583",
+        "VP.DiscussionXML:8-12",
+        "EUI.RootXML:28",
+        "EUI.Trade:356,380,825-849,964-966"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 12,
+        "control": "BackButton"
+      },
+      "expected": {
+        "label_key": "TXT_KEY_BACK_BUTTON"
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.label-root",
+      "rules": [
+        "C5-DIPLOTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discussion:265,461-467,561-583",
+        "VP.DiscussionXML:8-12",
+        "EUI.RootXML:28",
+        "EUI.Trade:356,380,825-849,964-966"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 0,
+        "control": "BackButton"
+      },
+      "expected": {
+        "label_key": "TXT_KEY_GOODBYE_BUTTON"
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.label-sorry",
+      "rules": [
+        "C5-DIPLOTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discussion:265,461-467,561-583",
+        "VP.DiscussionXML:8-12",
+        "EUI.RootXML:28",
+        "EUI.Trade:356,380,825-849,964-966"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 13,
+        "control": "Button1"
+      },
+      "expected": {
+        "label_key": "TXT_KEY_DIPLO_DISCUSS_MESSAGE_SORRY"
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.label-work",
+      "rules": [
+        "C5-DIPLOTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "VP.Discussion:265,461-467,561-583",
+        "VP.DiscussionXML:8-12",
+        "EUI.RootXML:28",
+        "EUI.Trade:356,380,825-849,964-966"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 28,
+        "control": "Button2"
+      },
+      "expected": {
+        "label_key": "TXT_KEY_DIPLO_DISCUSS_NO_GO_IT_ALONE"
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.recorded-raw",
+      "rules": [
+        "C5-DIPLOTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.CL5 canonical.dialogs",
+        "CL5.canonical /core/pending_dialogs",
+        "CL5.localization"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-1",
+        "resolved": true,
+        "argument_base_text": "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC",
+        "lookup_input": null
+      },
+      "expected": {
+        "preserve_fragment": true
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.recorded-trade-text",
+      "rules": [
+        "C5-DIPLOTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.CL5 canonical.dialogs",
+        "CL5.canonical /core/pending_dialogs",
+        "CL5.localization"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "case": "T128-2",
+        "field": "descriptor.native_message"
+      },
+      "expected": {
+        "text": "Come, let us open our borders as a sign of goodwill and faith.",
+        "host_items_suffix": false
+      }
+    },
+    {
+      "id": "C5-DIPLOTEXT.recorded-label",
+      "rules": [
+        "C5-DIPLOTEXT-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "DATA.CL5 canonical.dialogs",
+        "CL5.canonical /core/pending_dialogs",
+        "CL5.localization"
+      ],
+      "assets": [
+        "stand/evidence/cl5-interactive-turn.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "locale": "en_US",
+        "key": "TXT_KEY_DIPLO_REFUSE"
+      },
+      "expected": {
+        "text": "REFUSE",
+        "qualification": "retained database"
+      }
+    }
+  ]
+}

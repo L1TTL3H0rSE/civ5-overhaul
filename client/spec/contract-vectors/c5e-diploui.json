@@ -1,0 +1,879 @@
+{
+  "schema": 1,
+  "family": "C5-DIPLOUI",
+  "profile": "owner-nine-active, BNW/EUI/VP, single player; C4j reconstruction",
+  "vectors": [
+    {
+      "id": "C5-DIPLOUI.payload-blank",
+      "rules": [
+        "C5-DIPLOUI-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/Payload",
+        "VP.Engine:276"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "callback": [
+          9,
+          12,
+          "hello",
+          30,
+          -1
+        ]
+      },
+      "expected": {
+        "event": "AILeaderMessage",
+        "args": [
+          9,
+          12,
+          "hello",
+          30,
+          -1
+        ],
+        "arity": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.payload-target",
+      "rules": [
+        "C5-DIPLOUI-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/Payload",
+        "VP.Engine:276"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "callback": [
+          16,
+          30,
+          "target?",
+          30,
+          18
+        ]
+      },
+      "expected": {
+        "event": "AILeaderMessage",
+        "args": [
+          16,
+          30,
+          "target?",
+          30,
+          18
+        ],
+        "arity": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.payload-sentinel",
+      "rules": [
+        "C5-DIPLOUI-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/Payload",
+        "VP.Engine:276"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "callback": [
+          18,
+          0,
+          "Привет [NEWLINE]Rome",
+          -1,
+          -1
+        ]
+      },
+      "expected": {
+        "event": "AILeaderMessage",
+        "args": [
+          18,
+          0,
+          "Привет [NEWLINE]Rome",
+          -1,
+          -1
+        ],
+        "arity": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.first-speaker",
+      "rules": [
+        "C5-DIPLOUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "over": false,
+        "current": -1,
+        "incoming": 9,
+        "queue": []
+      },
+      "expected": {
+        "current": 9,
+        "posts": [
+          "leader_application_state",
+          "AILeaderMessage"
+        ],
+        "queue": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.same-speaker",
+      "rules": [
+        "C5-DIPLOUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "over": false,
+        "current": 9,
+        "incoming": 9,
+        "queue": [
+          16
+        ]
+      },
+      "expected": {
+        "current": 9,
+        "posts": [
+          "AILeaderMessage"
+        ],
+        "queue": [
+          16
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.other-speaker",
+      "rules": [
+        "C5-DIPLOUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "over": false,
+        "current": 9,
+        "incoming": 18,
+        "queue": [
+          16
+        ]
+      },
+      "expected": {
+        "current": 9,
+        "posts": [],
+        "queue": [
+          16,
+          18
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.not-initialized",
+      "rules": [
+        "C5-DIPLOUI-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/IngressQueue"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": false,
+        "current": -1,
+        "incoming": 9,
+        "queue": []
+      },
+      "expected": {
+        "posts": [],
+        "queue": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.root-true",
+      "rules": [
+        "C5-DIPLOUI-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-ROOT/Flag"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_value": true
+      },
+      "expected": {
+        "root_up": true,
+        "return_count": 0,
+        "answer_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.root-false",
+      "rules": [
+        "C5-DIPLOUI-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-ROOT/Flag"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_value": false
+      },
+      "expected": {
+        "root_up": false,
+        "return_count": 0,
+        "answer_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.root-zero-truthy",
+      "rules": [
+        "C5-DIPLOUI-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-ROOT/Flag"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "lua_value": 0
+      },
+      "expected": {
+        "root_up": true,
+        "return_count": 0,
+        "answer_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.route-root",
+      "rules": [
+        "C5-DIPLOUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:319-351,485-510",
+        "EUI.RootXML:83-84",
+        "VP.Discussion:189-272",
+        "EUI.Trade:276-410",
+        "EUI.DiploTrade:6-13"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 0,
+        "root_up": false
+      },
+      "expected": {
+        "context": "LeaderHeadRoot",
+        "root_up": true,
+        "child": null
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.route-discuss",
+      "rules": [
+        "C5-DIPLOUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:319-351,485-510",
+        "EUI.RootXML:83-84",
+        "VP.Discussion:189-272",
+        "EUI.Trade:276-410",
+        "EUI.DiploTrade:6-13"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 12,
+        "root_up": false,
+        "discussion_hidden": true
+      },
+      "expected": {
+        "root_queued": true,
+        "child": "DiscussionDialog",
+        "child_queued": true
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.route-trade",
+      "rules": [
+        "C5-DIPLOUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:319-351,485-510",
+        "EUI.RootXML:83-84",
+        "VP.Discussion:189-272",
+        "EUI.Trade:276-410",
+        "EUI.DiploTrade:6-13"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 4,
+        "root_up": false,
+        "trade_hidden": true
+      },
+      "expected": {
+        "root_queued": true,
+        "child": "DiploTrade",
+        "child_queued": true
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.root-retained",
+      "rules": [
+        "C5-DIPLOUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:319-351,485-510",
+        "EUI.RootXML:83-84",
+        "VP.Discussion:189-272",
+        "EUI.Trade:276-410",
+        "EUI.DiploTrade:6-13"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.xml",
+        "mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "state": 13,
+        "root_up": true,
+        "discussion_hidden": false
+      },
+      "expected": {
+        "root_up": true,
+        "root_queued": true,
+        "child": "DiscussionDialog",
+        "child_queued": false
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.backup-9",
+      "rules": [
+        "C5-DIPLOUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:121-156",
+        "VP.Discussion:1-189",
+        "EUI.Trade:180-273"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "speaker": 9
+      },
+      "expected": {
+        "backup_branch": false,
+        "two_dimensional_ui": true
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.backup-21",
+      "rules": [
+        "C5-DIPLOUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:121-156",
+        "VP.Discussion:1-189",
+        "EUI.Trade:180-273"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "speaker": 21
+      },
+      "expected": {
+        "backup_branch": false,
+        "two_dimensional_ui": true
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.backup-22",
+      "rules": [
+        "C5-DIPLOUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:121-156",
+        "VP.Discussion:1-189",
+        "EUI.Trade:180-273"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "speaker": 22
+      },
+      "expected": {
+        "backup_branch": true,
+        "two_dimensional_ui": true
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.root-show",
+      "rules": [
+        "C5-DIPLOUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:485-510,624-738",
+        "EUI.DiploTrade:22-44",
+        "EUI.DiploCorner"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "LeaderHeadRoot",
+        "is_hide": false,
+        "is_init": false,
+        "root_up": false
+      },
+      "expected": {
+        "lua_event": "EUILeaderHeadRoot",
+        "root_options_hidden": true
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.trade-show",
+      "rules": [
+        "C5-DIPLOUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:485-510,624-738",
+        "EUI.DiploTrade:22-44",
+        "EUI.DiploCorner"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "context": "DiploTrade",
+        "is_hide": false,
+        "is_init": false
+      },
+      "expected": {
+        "order": [
+          "TradeLogic.OnShowHide",
+          "LuaEvents.OpenAILeaderDiploTrade"
+        ]
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.simple-open",
+      "rules": [
+        "C5-DIPLOUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Root:485-510,624-738",
+        "EUI.DiploTrade:22-44",
+        "EUI.DiploCorner"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "OpenSimpleDiploTrade",
+        "trade_hidden": false
+      },
+      "expected": {
+        "dequeue": "DiploTrade",
+        "diplomacy_answer_count": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.priority-root",
+      "rules": [
+        "C5-DIPLOUI-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/PriorityRegistration",
+        "UI-C5E-ROOT/WaitingPredicates"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "symbol": "LeaderHead"
+      },
+      "expected": {
+        "priority": 63
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.priority-discuss",
+      "rules": [
+        "C5-DIPLOUI-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/PriorityRegistration",
+        "UI-C5E-ROOT/WaitingPredicates"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "symbol": "LeaderDiscuss"
+      },
+      "expected": {
+        "priority": 64
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.priority-trade",
+      "rules": [
+        "C5-DIPLOUI-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5E-DISPATCH/PriorityRegistration",
+        "UI-C5E-ROOT/WaitingPredicates"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "symbol": "LeaderTrade"
+      },
+      "expected": {
+        "priority": 65
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C5-DIPLOUI.civpanel-first-visible",
+      "rules": [
+        "C5-DIPLOUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notification:1886-1931",
+        "EUI.SimpleTrade:28-45",
+        "EUI.DiploTrade:33-44"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "AILeaderMessage",
+        "speaker": 9,
+        "hidden": [
+          false,
+          false,
+          false
+        ],
+        "previous_mode": false
+      },
+      "expected": {
+        "parent": "LeaderHeadRoot",
+        "offset_y": 0,
+        "leader_id": 9
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.civpanel-trade",
+      "rules": [
+        "C5-DIPLOUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notification:1886-1931",
+        "EUI.SimpleTrade:28-45",
+        "EUI.DiploTrade:33-44"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "AILeaderMessage",
+        "speaker": 16,
+        "hidden": [
+          true,
+          false,
+          false
+        ],
+        "previous_mode": false
+      },
+      "expected": {
+        "parent": "DiploTrade",
+        "offset_y": 0,
+        "leader_id": 16
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.civpanel-root-show",
+      "rules": [
+        "C5-DIPLOUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notification:1886-1931",
+        "EUI.SimpleTrade:28-45",
+        "EUI.DiploTrade:33-44"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "EUILeaderHeadRoot",
+        "previous_mode": 3
+      },
+      "expected": {
+        "parent": "LeaderHeadRoot",
+        "offset_y": 0
+      }
+    },
+    {
+      "id": "C5-DIPLOUI.civpanel-leave",
+      "rules": [
+        "C5-DIPLOUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "EUI.Notification:1886-1931",
+        "EUI.SimpleTrade:28-45",
+        "EUI.DiploTrade:33-44"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+        "game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "event": "LeavingLeaderViewMode",
+        "previous_mode": 2,
+        "original_offset_y": 40
+      },
+      "expected": {
+        "parent": "NotificationPanel",
+        "offset_y": 40,
+        "leader_mode": false,
+        "leader_id": false
+      }
+    }
+  ]
+}
