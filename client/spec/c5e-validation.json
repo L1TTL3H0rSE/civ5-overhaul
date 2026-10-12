@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "task": "C5e",
+  "role": "ANALYST",
+  "date_utc": "2026-10-12",
+  "launch_head": "2df6c05071749a609c34d2eeb99a9ffe81f6a3a5",
+  "suites": [
+    {
+      "suite": "c2",
+      "families": 67,
+      "vectors": 1840,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 67,
+      "self_test_rejections": 68,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "3d",
+      "families": 8,
+      "vectors": 303,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 8,
+      "self_test_rejections": 27,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "sv",
+      "families": 18,
+      "vectors": 1068,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 18,
+      "self_test_rejections": 34,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "m4",
+      "families": 9,
+      "vectors": 191,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 9,
+      "self_test_rejections": 28,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "c5c",
+      "families": 7,
+      "vectors": 200,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 7,
+      "self_test_rejections": 30,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "c4l",
+      "families": 8,
+      "vectors": 222,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 8,
+      "self_test_rejections": 59,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "c6h",
+      "families": 3,
+      "vectors": 141,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 3,
+      "self_test_rejections": 34,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    },
+    {
+      "suite": "c5e",
+      "families": 5,
+      "vectors": 112,
+      "validation": "PASS",
+      "self_test": "PASS",
+      "self_test_families": 5,
+      "self_test_rejections": 44,
+      "scope": "Schema/references only; UI behavior NOT RUN"
+    }
+  ],
+  "totals": {
+    "families": 125,
+    "vectors": 4077
+  },
+  "c5e": {
+    "rules": 35,
+    "resolved_groups": 30,
+    "unknown_groups": 5,
+    "vectors": 112,
+    "minimum_per_resolved_group": 3,
+    "minimum_per_computational_family": 10
+  },
+  "legacy": {
+    "files": 120,
+    "root_launch_sha256_files": 112,
+    "unchanged": true,
+    "method": "Launch SHA256 inventory and launch Git objects with checkout filters; no inherited vectors replaced or removed."
+  },
+  "checks": {
+    "self_tests": "all eight suites PASS",
+    "git_diff_check": "PASS",
+    "new_file_limit_bytes": 1048576,
+    "private_analysis_leak_scan": "PASS",
+    "original_game": "NOT RUN",
+    "engine": "NOT RUN",
+    "attached_lua": "NOT RUN",
+    "client": "NOT RUN"
+  },
+  "qualification": "Document validation, not execution, repeatability or original-client conformance."
+}
