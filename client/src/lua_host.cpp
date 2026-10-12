@@ -5,6 +5,7 @@ int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
+void c4lGameEventsNamespace(LuaHost &host, lua_State *L);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 static void callsite(lua_State *L, J &record) {
     lua_Debug where;
@@ -280,14 +281,6 @@ int LuaHost::eventIndex(lua_State *L) {
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     std::string prefix = lua_tostring(L, lua_upvalueindex(3));
     std::string name = prefix + "." + luaL_checkstring(L, 2);
-    if (h->nativeEnabled() && prefix == "GameEvents") {
-        lua_newtable(L); const J &methods = nativeEntry("GameEvents.*")["operations"];
-        for (size_t i = 0; i < methods.a.size(); ++i) if (methods[i].str().substr(0, 2) != "__") {
-            h->closure(L, n, name + "." + methods[i].str()); lua_setfield(L, -2, methods[i].str().c_str());
-        }
-        lua_newtable(L); h->closure(L, n, name + ".__call"); lua_setfield(L, -2, "__call"); lua_setmetatable(L, -2);
-        lua_pushvalue(L, -1); lua_setfield(L, 1, lua_tostring(L, 2)); return 1;
-    }
     if (h->nativeEnabled() && prefix == "Events") {
         if (nativeEntry(name).type == J::Null) { lua_pushnil(L); return 1; }
         lua_newtable(L);
@@ -410,6 +403,7 @@ void LuaHost::environment(Node *n) {
     lua_setfield(L, -2, "MapModData");
     const char *events[] = {"Events", "LuaEvents", "GameEvents"};
     for (int i = 0; i < 3; ++i) {
+        if (i == 2 && nativeEnabled()) { c4lGameEventsNamespace(*this, L); lua_setfield(L, -2, events[i]); continue; }
         lua_newtable(L);
         lua_newtable(L);
         closure(L, n, events[i], eventIndex);
