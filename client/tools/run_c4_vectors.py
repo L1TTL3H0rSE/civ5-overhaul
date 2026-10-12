@@ -9,6 +9,7 @@ import time
 import argparse
 import sys
 import struct
+import math
 from contextlib import closing
 
 from asset_inventory import GAME, MODS
@@ -151,7 +152,7 @@ def prepare(value, out, serial):
             target = out / f'fixture-mods-{serial}.db'
             target.write_bytes(db.serialize())
         value['prepared_mods'] = str(target)
-    if 'Units' in value:
+    if isinstance(value.get('Units'), list):
         with closing(sqlite3.connect(':memory:')) as db:
             columns = ('ID', 'IconAtlas', 'PortraitIndex', 'UnitFlagAtlas', 'UnitFlagIconOffset')
             db.execute('CREATE TABLE Units(ID INTEGER, IconAtlas TEXT, PortraitIndex INTEGER, UnitFlagAtlas TEXT, UnitFlagIconOffset INTEGER)')
@@ -161,10 +162,26 @@ def prepare(value, out, serial):
         value['prepared_database'] = dict(file=str(target), sha256=hashlib.sha256(target.read_bytes()).hexdigest())
 
 
-def outcome(response, expected):
+def bounded_differences(actual, expected, family, path='actual'):
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        return [error for key, value in expected.items() for error in
+                ([f'{path}.{key}: absent'] if key not in actual else
+                 bounded_differences(actual[key], value, family, f'{path}.{key}'))]
+    if isinstance(expected, list) and isinstance(actual, list) and len(actual) == len(expected):
+        return [error for i, value in enumerate(expected) for error in
+                bounded_differences(actual[i], value, family, f'{path}[{i}]')]
+    if family.startswith('C6-') and type(expected) is float and type(actual) in (int, float):
+        field = path.split('.')[1].split('[')[0]
+        tolerance = .003 if field in ('world_xy', 'hit', 'target_z') else .00001
+        if math.isclose(actual, expected, rel_tol=0, abs_tol=tolerance):
+            return []
+    return differences(actual, expected, path)
+
+
+def outcome(response, expected, family=''):
     if 'not_run' in response:
         return 'NOT RUN', [response['not_run']]
-    errors = [response['error']] if 'error' in response else differences(response.get('actual'), expected)
+    errors = [response['error']] if 'error' in response else bounded_differences(response.get('actual'), expected, family)
     return ('FAIL' if errors else 'PASS'), errors
 
 
@@ -174,8 +191,9 @@ def main():
     parser.add_argument('--all', action='store_true', help='entire default contract suite, including C2 and C5; 1765 vectors')
     parser.add_argument('--loaded-checkpoint', help='evaluate the init-boundary observation from this exact-build M2 checkpoint')
     parser.add_argument('--c4j', action='store_true', help='also execute the two published C4j families without changing client/spec')
+    parser.add_argument('--suite', choices=('default', 'c4l', 'c6h'), default='default')
     args = parser.parse_args()
-    out = OUT / 'c4-vectors'
+    out = OUT / ('c4-vectors' if args.suite == 'default' else args.suite + '-vectors')
     out.mkdir(exist_ok=True)
     executable = hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest()
     summary = dict(PASS=0, FAIL=0, **{'NOT RUN': 0}, families={}, vectors=[],
@@ -197,7 +215,12 @@ def main():
             source_path=str(path.resolve()),
             basis='actual same-build M2 execution; C4 runner evaluates the retained pre-init observation')
     assert not (args.all and args.baseline), 'all and baseline are mutually exclusive'
-    documents = {path.name: path.read_bytes() for path in sorted((REPO / 'client/spec/contract-vectors').glob('C[45]-*.json' if args.all else 'C4-*.json'))}
+    assert args.suite == 'default' or not (args.all or args.baseline or args.c4j)
+    pattern = ('C[45]-*.json' if args.all else 'C4-*.json') if args.suite == 'default' else args.suite + '-*.json'
+    documents = {path.name: path.read_bytes() for path in sorted((REPO / 'client/spec/contract-vectors').glob(pattern))}
+    supersessions = json.loads((REPO / 'client/spec/c4l-supersessions.json').read_text())['vectors']
+    superseded = {r['old_id']: r for r in supersessions}
+    summary['superseded'] = []
     if args.c4j:
         for family in ('C4-ARTREG', 'C4-VFS'):
             documents[family + '.json'] = subprocess.check_output(['git', 'show', '9effd50:client/spec/contract-vectors/' + family + '.json'], cwd=REPO)
@@ -211,6 +234,8 @@ def main():
         inputs = stimulus(doc)
         for serial, row in enumerate(inputs['vectors']):
             prepare(row['input'], out, path.stem + '-' + str(serial))
+            if args.suite in ('c4l', 'c6h'):
+                row['input']['runtime_profile_file'] = str(OUT / 'm2-profile.json')
             if observation and path.stem == 'C4-EVENT' and 'stage' in row['input']:
                 row['input']['loaded_observation'] = observation
         write_json(target, inputs)
@@ -231,7 +256,7 @@ def main():
         rows = []
         for vector in doc['vectors']:
             response = actual.get(vector['id'], dict(error=f'no valid runtime response; exit={result.returncode}'))
-            if path.stem == 'C4-ARTREG' and 'constructed_registries' in response.get('actual', {}):
+            if doc['family'] in ('C4-ARTREG', 'C4-ARTLABELS') and 'constructed_registries' in response.get('actual', {}):
                 built = response['actual']['constructed_registries']
                 metadata = {}
                 for name, registry in built.items():
@@ -241,11 +266,18 @@ def main():
                     canonical = json.dumps(registry, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
                     area = 'UNITS' if name in ('Units', 'UniqueUnits', 'UnitMembers') else 'WONDERS' if name == 'Wonders' else 'LANDMARKS'
                     indices = None if name == 'UnitMembers' else sorted(int(key) for key in registry)
+                    provenance = 'BINARY UI-C4L-ART-LABEL' if doc['family'] == 'C4-ARTLABELS' and name == 'Improvements' else 'BINARY UI-C4J-ART-' + area
                     metadata[name] = dict(count=len(registry), key_type='string' if name == 'UnitMembers' else 'integer',
                         dense_zero_based=indices == list(range(len(registry))), sha256_canonical_rows=hashlib.sha256(canonical).hexdigest(),
-                        provenance=['BINARY UI-C4J-ART-' + area, 'DATA owner-art-profile-1'])
+                        provenance=[provenance, 'DATA owner-art-profile-1'])
                 response['actual']['registries'] = metadata
-            status, errors = outcome(response, vector['expected'])
+            status, errors = outcome(response, vector['expected'], doc['family'] if args.suite == 'c6h' else '')
+            if vector['id'] in superseded:
+                replacement = superseded[vector['id']]
+                canonical = json.dumps(vector, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+                assert hashlib.sha256(canonical).hexdigest() == replacement['old_vector_sha256_canonical']
+                summary['superseded'].append(dict(**replacement, historical_expectation_outcome=status))
+                status, errors = 'NOT RUN', ['SUPERSEDED by ' + replacement['replacement_id'] + '; historical response retained']
             counts[status] += 1
             row = dict(id=vector['id'], status=status, errors=errors, response=response)
             rows.append(row)
@@ -272,10 +304,10 @@ def main():
                 for name in summary['inputs'])
     assert len(summary['vectors']) == total and sum(summary[s] for s in ('PASS', 'FAIL', 'NOT RUN')) == total
     if args.all:
-        assert total == 1765 + (75 if args.c4j else 0) and len(summary['families']) == 65 + (2 if args.c4j else 0)
+        assert total == 1840 and len(summary['families']) == 67
     assert hashlib.sha256((OUT / 'client.exe').read_bytes()).hexdigest() == executable
     summary['completed'] = time.time()
-    write_json(OUT / 'm2-c4-vectors.json', summary)
+    write_json(OUT / ('m2-c4-vectors.json' if args.suite == 'default' else args.suite + '-vectors.json'), summary)
     return int(summary['FAIL'] != 0)
 
 

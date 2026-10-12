@@ -6,11 +6,14 @@ J c4cVector(Vfs &vfs, const std::string &family, const J &input);
 J c4eVector(Vfs &vfs, const std::string &family, const J &input);
 J c4gVector(Vfs &vfs, const std::string &family, const std::string &id, const J &input);
 J c4jVector(Vfs &vfs, const std::string &family, const J &input);
+J c4lVector(Vfs &vfs, const std::string &family, const J &input);
 J notificationArgs(const J &row);
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
 static J c4Vector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C4-RICHTEXT" || family == "C4-WORLDHUD" || family == "C4-GAMEEVENTS" || family == "C4-SPSESSION" ||
+        family == "C4-RECEIVERS" || family == "C4-LIFECYCLE" || family == "C4-UNITICONS" || family == "C4-ARTLABELS") return c4lVector(v, family, in);
     if (family == "C4-ARTREG" || family == "C4-VFS") return c4jVector(v, family, in);
     if (family == "C4-STATE" && in["native_state"]["selected_unit"].type == J::Object &&
         !in["native_state"]["selected_unit"]["delayed_death"].boolean())

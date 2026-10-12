@@ -20,6 +20,8 @@ struct TextGlyph {
     const Font *font;
     bool icon;
     Color primary;
+    Color secondary, tertiary;
+    std::string markup;
     double x, y;
 };
 struct TextRun {
@@ -28,9 +30,12 @@ struct TextRun {
     std::vector<TextGlyph> glyphs;
     std::string visible;
     bool mixedFonts;
+    bool truncated;
+    int stackDepth, tokenCount, automaticWraps;
+    std::vector<double> lineWidths;
 };
 TextRun measure(const Font &font, const std::string &text, double wrap = -1, double truncate = -1,
-                double leading = 0, UI *ui = NULL, Color primary = Color());
+                double leading = 0, UI *ui = NULL, Color primary = Color(), const Color *palette = NULL, bool markup = true);
 struct ImageRegions {
     Rect source, dest;
 };
@@ -192,7 +197,7 @@ class UI {
     void setControlOffset(Node *node, Vec offset);
     std::string localize(const std::string &text, const J &args, Node *node = NULL);
     J inlineIcon(const std::string &name);
-    Color inlineColor(const std::string &name);
+    bool inlineColor(const std::string &name, Color &result);
     Database &textData();
     void setHide(Node *node, bool hide);
     void queue(Node *node, unsigned priority);

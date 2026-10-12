@@ -240,6 +240,313 @@
         }
       ],
       "storage_bytes_before": 3031657210
+    },
+    {
+      "step": "c4m-rich",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 9435136,
+        "sha256": "47123f2ba044c2ba144dca8e10953868f3a83b49bf412e5f9900ba3fe4a89829"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 206743,
+        "sha256": "2ca83b041b0871c4beec87e3a5b9d70bddcbe977df6a3643b5f7044a8eaa7f05"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-rich\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 289536140526,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-rich\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 289552705337,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-rich\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 289567025342,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 100,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-rich\\c4m-observed.json",
+          "bytes": 942210,
+          "sha256": "c7fc04da4bbf9257f57b7ab3e3039a52b8649495552186fd4d01da7c959897e6"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-rich-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-rich-m3\\m3-ui-run.json",
+          "bytes": 3887675,
+          "sha256": "574fee72c3f62b6cd508732dd30d84d99d6231ff6e351f155f90c948a4c8bcd1"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 29161.9124579,
+          "sha256": "a7bc286b3ca4e0f914d8ec8f15b4e3e204a13f93ac38ee99590356f6f21c9e2b"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 29203.119134,
+          "sha256": "c28b1dadbe3a8a4656d3ca654d35986384919553a6b95f279c9be321136859b1"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 29242.7225621,
+          "sha256": "a7bc286b3ca4e0f914d8ec8f15b4e3e204a13f93ac38ee99590356f6f21c9e2b"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 205.47127962112427,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-build.log",
+            "bytes": 8463,
+            "sha256": "f793e12e2f7509357f2bf1942f6b19dd84e1a85fd3bef7ff2f4a8dc065eca380"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-rich",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 495.49722933769226,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-m2.log",
+            "bytes": 866,
+            "sha256": "6440cc309b68b0c84c5ab1300c6ead2bd1f55dad0847750e2f770b058232aa03"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.7886147499084473,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-rich-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-rich",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 386.97554087638855,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-rich-m3.log",
+            "bytes": 834,
+            "sha256": "869be72e0dbf536176605ccba04ae4bb24369367787203256dd655456424c386"
+          }
+        }
+      ],
+      "storage_bytes_before": 4629143751,
+      "cause_group": "C4-RICHTEXT",
+      "newly_complete_ids": [
+        1,
+        46,
+        73,
+        85,
+        102
+      ],
+      "behavior": {
+        "PASS": 48,
+        "FAIL": 0,
+        "NOT RUN": 174,
+        "total": 222,
+        "artifact": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-rich\\c4l-vectors.json",
+          "bytes": 133647,
+          "sha256": "d69a85f94e10a2435ccba4b624b0147cfdd68287e1c4b13c7172d5cfc0f8756a"
+        }
+      },
+      "frame_stability_detail": {
+        "1_vs_2": {
+          "physical_bbox": [
+            3798,
+            2,
+            3830,
+            24
+          ],
+          "changed_pixels": 299
+        },
+        "1_vs_3": {
+          "changed_pixels": 0
+        },
+        "qualification": "Small top-right HUD region differs; exact three-frame equality is not claimed."
+      }
     }
   ]
 }
