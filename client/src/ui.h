@@ -112,7 +112,7 @@ struct Node {
     explicit Node(const std::string &tag);
     ~Node();
     bool isContext() const { return type == "Context" || type == "LuaContext"; }
-    bool button() const { return type == "Button" || type == "GridButton" || type == "TextButton"; }
+    bool button() const { return type == "Button" || type == "GridButton" || type == "TextButton" || type == "BoxButton"; }
     bool animated() const { return type == "AlphaAnim" || type == "SlideAnim" || type == "ScrollAnim" || type == "FlipAnim"; }
     bool visible() const;
     double opacity() const;

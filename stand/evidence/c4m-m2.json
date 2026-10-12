@@ -1912,6 +1912,345 @@
         "12 session behavior vectors PASS through production reset/wait/kick helpers; four victory identity vectors NOT RUN.",
         "Contexts 0 and 15 were already complete in the C5b baseline; no new context completion claimed."
       ]
+    },
+    {
+      "step": "c4m-receivers",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\client.exe",
+        "bytes": 9965056,
+        "sha256": "2d28e4fddd314eca1786275d90b78ef76b415ce5d1e6ef4c7a34aeff09ae1e34"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\build.json",
+        "bytes": 220400,
+        "sha256": "ca1b5ad14366443f12b602065e646a583acf80c5bfc01d7b240808644566816b"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-receivers\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 338093781944,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-receivers\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 338110347003,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c3g\\c4b-c4m-receivers\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 338125983263,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 105,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-receivers\\c4m-observed.json",
+          "bytes": 1293225,
+          "sha256": "e9cb1f4b3f6fd919d86b88c5cde8d8df2dc185238a5ba8cfce74f5e45d64e123"
+        }
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m3": {
+        "boundary": "kept",
+        "observation": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\core\\runs\\c4m-receivers-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "reply": {
+          "status": "pending_decision",
+          "turn": 128,
+          "phase": "diplomacy",
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "id": 1
+        },
+        "evidence": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-receivers-m3\\m3-ui-run.json",
+          "bytes": 3887579,
+          "sha256": "2d54e47752a26b27c82d12a36fc09605b533d13be75cb560855e571c7c3daae3"
+        }
+      },
+      "frames": [
+        {
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 34021.7301342,
+          "sha256": "046e4002d3cd016f1edfc7df3c794204276eee53fd1d5ae791667fc961eed7e2"
+        },
+        {
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 34065.2489682,
+          "sha256": "558c83a22c3237664e246afa59f701a31664f43fdc6b6af106087deb13475bf0"
+        },
+        {
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 34113.6788687,
+          "sha256": "046e4002d3cd016f1edfc7df3c794204276eee53fd1d5ae791667fc961eed7e2"
+        }
+      ],
+      "commands": [
+        {
+          "name": "build",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/build.py",
+            "--lua-dir",
+            "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\core",
+            "--incremental"
+          ],
+          "exit": 0,
+          "seconds": 220.04528164863586,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-receivers-build.log",
+            "bytes": 9059,
+            "sha256": "59b9926ed7768005afb520a3da068d7e6a899d78b6e954773a14278ffa26a615"
+          }
+        },
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-receivers",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 516.9476525783539,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-receivers-m2.log",
+            "bytes": 881,
+            "sha256": "197a6d2d916231509e369fc30e15296a4532760fb847e3b2a9a99b7944557030"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 3.994115114212036,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-receivers-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "c4m-receivers-m3",
+            "--no-build",
+            "--reuse-m1",
+            "c4m-receivers",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 396.93474292755127,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c4m\\client\\out\\c4m-c4m-receivers-m3.log",
+            "bytes": 849,
+            "sha256": "6bfdec11beeea392fe39cc02484224f7689560e42c846d0819981ad16648030f"
+          }
+        }
+      ],
+      "storage_bytes_before": 17969460208,
+      "cause_group": "C4l BoxButton receivers and native CTypeName metatables",
+      "newly_complete": [
+        49
+      ],
+      "c4l": {
+        "PASS": 148,
+        "FAIL": 0,
+        "NOT RUN": 74,
+        "families": {
+          "c4l-artlabels": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 10
+          },
+          "c4l-gameevents": {
+            "PASS": 41,
+            "FAIL": 0,
+            "NOT RUN": 12
+          },
+          "c4l-lifecycle": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 20
+          },
+          "c4l-receivers": {
+            "PASS": 10,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "c4l-richtext": {
+            "PASS": 48,
+            "FAIL": 0,
+            "NOT RUN": 0
+          },
+          "c4l-session": {
+            "PASS": 12,
+            "FAIL": 0,
+            "NOT RUN": 4
+          },
+          "c4l-uniticons": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NOT RUN": 15
+          },
+          "c4l-world": {
+            "PASS": 37,
+            "FAIL": 0,
+            "NOT RUN": 13
+          }
+        },
+        "artifact": {
+          "path": "D:\\civ5-c4m-20261012\\runs\\m2-c4m-receivers\\c4l-vectors.json",
+          "bytes": 142383,
+          "sha256": "7452a38842cca11daa928259e8e4b69e94a461ab6d3cb17f76a86090579640fa"
+        }
+      },
+      "limits": [
+        "10/10 receiver vectors PASS, including actual selected MPList XML instances and callback invocation.",
+        "Context 20 passes its BoxButton boundary, then stops at unqualified SetColorByName(White), CP MPList.lua:219.",
+        "Native control metatables are inspectable; M1 environment and event protections retained."
+      ]
     }
   ],
   "c6h_data_readback": {

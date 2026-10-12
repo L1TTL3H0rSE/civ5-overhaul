@@ -210,8 +210,8 @@ void LuaHost::control(lua_State *L, Node *n) {
     }
     closure(L, n, "control", controlIndex);
     lua_setfield(L, -2, "__index");
-    lua_pushboolean(L, 0);
-    lua_setfield(L, -2, "__metatable");
+    if (nativeEnabled()) { lua_pushstring(L, nativeControlType(n).c_str()); lua_setfield(L, -2, "CTypeName"); }
+    else { lua_pushboolean(L, 0); lua_setfield(L, -2, "__metatable"); }
     lua_setmetatable(L, -2);
     lua_pushvalue(L, -1);
     handles[n] = luaL_ref(L, LUA_REGISTRYINDEX);

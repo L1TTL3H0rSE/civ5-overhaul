@@ -60,7 +60,7 @@ int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
             n->palette[index] = value; ui.calculate(n);
         } else {
             require(lua_gettop(L) == 2, "drawable SetColor arity");
-            require(n->type == "Image" || n->type == "Box" || n->type == "ColorBox" || n->type == "Container", "UNKNOWN SetColor receiver " + n->type);
+            require(n->type == "Image" || n->type == "Box" || n->type == "ColorBox" || n->type == "BoxButton" || n->type == "Container", "UNKNOWN SetColor receiver " + n->type);
             if (n->type != "Container") n->color = value;
         }
         return 0;

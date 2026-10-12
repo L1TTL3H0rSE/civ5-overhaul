@@ -596,7 +596,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
                                   "Label",     "Button",      "GridButton", "TextButton", "Stack",
                                   "Container", "ScrollPanel", "AlphaAnim", "SlideAnim", "ScrollAnim",
                                   "CheckBox", "EditBox", "Slider", "PullDown", "Bar", "TextureBar", "Meter",
-                                  "FlipAnim", "RadioButton", "ReplayMap", "ColorBox"};
+                                  "FlipAnim", "RadioButton", "ReplayMap", "ColorBox", "BoxButton"};
     bool supported = false;
     for (size_t i = 0; i < sizeof(known) / sizeof(*known); ++i)
         if (n->type == known[i])
@@ -1126,7 +1126,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                 continue;
             }
             if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
-            if ((n->type == "Box" || n->type == "ColorBox") && !flag(n->xml.get("HideBox")))
+            if ((n->type == "Box" || n->type == "ColorBox" || n->type == "BoxButton") && !flag(n->xml.get("HideBox")))
                 r.box(n->rect, c, clip);
             std::string texture =
                 n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
