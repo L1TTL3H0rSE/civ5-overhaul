@@ -820,19 +820,23 @@ void UI::queue(Node *n, unsigned p) {
     while (pos < popups.size() && popups[pos].second > p)
         ++pos;
     bool newHead = pos == 0;
+    size_t originalSize = popups.size();
+    bool replacement = old < originalSize;
+    popups.insert(popups.begin() + pos, std::make_pair(n, p));
+    if (old < originalSize && pos <= old) ++old;
     if (newHead && previous) {
         previous->popupActive = false;
         setHide(previous, true);
     }
-    if (old < popups.size())
-        popups.erase(popups.begin() + old);
-    pos = 0;
-    while (pos < popups.size() && popups[pos].second > p)
-        ++pos;
-    popups.insert(popups.begin() + pos, std::make_pair(n, p));
     if (newHead) {
         n->popupActive = true;
         setHide(n, false);
+    }
+    require(popups.size() == originalSize+1 && pos < popups.size() && popups[pos].first == n,
+        "C5B-POPUP: reentrant context queue mutation is not qualified");
+    if (replacement) {
+        require(popups[old].first == n, "C5B-POPUP: replacement entry changed during callbacks");
+        popups.erase(popups.begin() + old);
     }
 }
 void UI::dequeue(Node *n) {

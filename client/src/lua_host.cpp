@@ -516,6 +516,7 @@ void LuaHost::initialize(Node *n) {
 }
 J LuaHost::invoke(Node *n, int ref, const J &args) {
     J trace = J::object(); trace["api"] = "Lua.callback"; trace["context"] = n->instance;
+    trace["control"] = n->id; trace["control_source"] = n->source;
     trace["enter_sequence"] = sequence++;
     trace["args"] = args; trace["diagnostic"] = J(); trace["phase"] = "callback";
     for (std::map<std::string, int>::const_iterator i = n->handlers.begin(); i != n->handlers.end(); ++i)
@@ -529,6 +530,11 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     lua_State *L = contexts[owner].thread;
     int base = lua_gettop(L);
     lua_rawgeti(L, LUA_REGISTRYINDEX, ref);
+    lua_pushvalue(L, -1); lua_Debug source;
+    if (lua_getinfo(L, ">S", &source)) {
+        calls[index]["handler_source"] = source.source ? source.source : "";
+        calls[index]["handler_line"] = source.linedefined;
+    }
     for (size_t i = 0; i < args.a.size(); ++i) {
         if (args[i].has("control"))
             control(L, n);
@@ -734,6 +740,7 @@ int LuaHost::call(lua_State *L) {
             if (i->second.thread == L) { n = i->first; break; }
     J record = J::object();
     record["api"] = name; record["context"] = n ? n->instance : "";
+    if (h->coreHandle) callsite(L, record);
     record["enter_sequence"] = h->sequence++;
     record["args"] = J::array(); record["results"] = J::array(); record["diagnostic"] = J();
     for (int i = 1; i <= lua_gettop(L); ++i) {

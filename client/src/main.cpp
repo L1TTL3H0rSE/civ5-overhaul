@@ -43,6 +43,7 @@ int main(int argc, char **argv) {
                 "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);
             Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
+            m3PopupSelfTest(ui);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),
                     "MapModData missing field is nil");
             require(lua.evaluate(b, profile["provider_state"]["cold_frontend"].boolean() ?
