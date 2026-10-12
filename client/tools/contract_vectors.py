@@ -49,6 +49,10 @@ C4L_FILES = {
     "c4l-receivers": "C4-RECEIVERS", "c4l-uniticons": "C4-UNITICONS",
     "c4l-lifecycle": "C4-LIFECYCLE", "c4l-artlabels": "C4-ARTLABELS",
 }
+# C6h addendum: isolated native-world suite; no inherited inventory changes.
+C6H_FILES = {
+    "c6h-world": "C6-WORLD", "c6h-camera3d": "C6-CAMERA3D", "c6h-pick3d": "C6-PICK3D",
+}
 
 
 def require(condition, message):
@@ -139,7 +143,7 @@ def validate_document(doc, known_rules, known_assets):
         serialized = json.dumps(vector, ensure_ascii=False)
         require(not re.search(r"host[/\\]+work[/\\]+analysis|(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}", serialized),
                 ident + ": private analysis reference/address")
-    if family in C4J_FAMILIES or family in C4L_FILES.values():
+    if family in C4J_FAMILIES or family in C4L_FILES.values() or family in C6H_FILES.values():
         for rule, provenance in known_rules.items():
             if rule.startswith(family + "-") and provenance != "UNKNOWN":
                 covered = [v for v in vectors if rule in v["rules"]]
@@ -245,7 +249,8 @@ def self_test():
         else:
             raise AssertionError("C7 vector provenance differs from its rule")
     for doc in documents:
-        if doc["family"] not in C4J_FAMILIES and doc["family"] not in C4L_FILES.values():
+        if (doc["family"] not in C4J_FAMILIES and doc["family"] not in C4L_FILES.values()
+                and doc["family"] not in C6H_FILES.values()):
             continue
         group = doc["family"] + "-02"
         group_rules = dict(rules, **{group: "BINARY"})
@@ -272,7 +277,8 @@ def self_test():
     public["vectors"][0].update(provenance="CORPUS-public", evidence=["https://example.org/spec section 1"])
     public["vectors"][0].pop("confidence")
     public_rules = rules
-    if public["family"].startswith("C7-") or public["family"] in C5C_FILES.values() or public["family"] in C4L_FILES.values():
+    if (public["family"].startswith("C7-") or public["family"] in C5C_FILES.values()
+            or public["family"] in C4L_FILES.values() or public["family"] in C6H_FILES.values()):
         # C7 groups use one evidence class consistently in all their vectors.
         public_rules = dict(rules, **{public["family"] + "-01": "CORPUS-public"})
         for vector in public["vectors"]:
@@ -287,7 +293,7 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -315,17 +321,21 @@ def main():
     elif args.suite == "c4l":
         FAMILIES = set(C4L_FILES.values())
         COMPUTATION = FAMILIES.copy()
+    elif args.suite == "c6h":
+        FAMILIES = set(C6H_FILES.values())
+        COMPUTATION = FAMILIES.copy()
+        RULE_ROW = RULE_ROW.replace("C[245]-[A-Z]+", "(?:C[245]-[A-Z]+|C6-(?:WORLD|CAMERA3D|PICK3D))")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l"}[args.suite]
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l", "c6h": "c6h"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json", "c4l": "c4l-sources.json"}[args.suite]
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json", "c4l": "c4l-sources.json", "c6h": "c6h-world-basis.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
     if args.suite == "c5c":
@@ -334,6 +344,9 @@ def main():
     if args.suite == "c4l":
         require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
                 "C4l manifest/contract rule mismatch")
+    if args.suite == "c6h":
+        require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
+                "C6h manifest/contract rule mismatch")
     if args.suite == "sv":
         assets |= {row["path"] for row in manifest["inputs"]}
         source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
@@ -347,13 +360,13 @@ def main():
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         m2_assets = {row["path"] for row in m2_manifest["files"]}
     paths = sorted((spec / "contract-vectors").glob(f"{prefix}-*.json"))
-    require({p.stem for p in paths} == (set(C4L_FILES) if args.suite == "c4l" else set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
+    require({p.stem for p in paths} == (set(C6H_FILES) if args.suite == "c6h" else set(C4L_FILES) if args.suite == "c4l" else set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
     total = 0
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         count = validate_document(doc, rules, m2_assets if path.stem.startswith(("C4-", "C5-")) else assets)
-        require(doc["family"] == (C4L_FILES[path.stem] if args.suite == "c4l" else C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
+        require(doc["family"] == (C6H_FILES[path.stem] if args.suite == "c6h" else C4L_FILES[path.stem] if args.suite == "c4l" else C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")
     print(f"PASS: {len(paths)} families, {total} vectors. Schema/references only; UI behavior NOT RUN.")

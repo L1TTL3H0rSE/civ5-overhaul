@@ -1,0 +1,2567 @@
+{
+  "schema": 1,
+  "family": "C6-WORLD",
+  "profile": "C6h-static-f32-model-1; finite supplied inputs; viewport is an explicit test value, never the owner window",
+  "vectors": [
+    {
+      "id": "C6-WORLD.owner-map-header",
+      "rules": [
+        "C6-WORLD-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EuroGiant hash; T128 save hash; public CvMap serialization; preserved C4i T128 map census"
+      ],
+      "assets": [
+        "mods/Gedemon's YnAEMP v25/EuroGiant.Civ5Map"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source": "installed EuroGiant",
+        "dimensions": [
+          166,
+          118
+        ],
+        "flags": 6
+      },
+      "expected": {
+        "wrap_x": false,
+        "plots": 19588
+      }
+    },
+    {
+      "id": "C6-WORLD.owner-save-map",
+      "rules": [
+        "C6-WORLD-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EuroGiant hash; T128 save hash; public CvMap serialization; preserved C4i T128 map census"
+      ],
+      "assets": [
+        "save/AutoSave_Post_0128 BC-0800.Civ5Save"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source": "T128 unique public-serializer map record",
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap": [
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "wrap_x": false,
+        "wrap_y": false,
+        "mode": 0
+      }
+    },
+    {
+      "id": "C6-WORLD.owner-census",
+      "rules": [
+        "C6-WORLD-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "EuroGiant hash; T128 save hash; public CvMap serialization; preserved C4i T128 map census"
+      ],
+      "assets": [
+        "save/AutoSave_Post_0128 BC-0800.Civ5Save"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source": "T128 saved map and preserved C4i census",
+        "land": 12032,
+        "owned": 1021,
+        "width": 166,
+        "height": 118
+      },
+      "expected": {
+        "plots": 19588,
+        "census_matches": true,
+        "full_save_decode": false
+      }
+    },
+    {
+      "id": "C6-WORLD.grid-3",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          0,
+          0
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": 0,
+          "y": 0
+        },
+        "grid_returns": [
+          0,
+          0
+        ],
+        "cube": [
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-4",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          1,
+          0
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": 1,
+          "y": 0
+        },
+        "grid_returns": [
+          1,
+          0
+        ],
+        "cube": [
+          1,
+          0,
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-5",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          0,
+          1
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": 0,
+          "y": 1
+        },
+        "grid_returns": [
+          0,
+          1
+        ],
+        "cube": [
+          0,
+          1,
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-6",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          65,
+          33
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": 49,
+          "y": 33
+        },
+        "grid_returns": [
+          65,
+          33
+        ],
+        "cube": [
+          49,
+          33,
+          -82
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-7",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          65,
+          34
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": 48,
+          "y": 34
+        },
+        "grid_returns": [
+          65,
+          34
+        ],
+        "cube": [
+          48,
+          34,
+          -82
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-8",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          0,
+          -1
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": 1,
+          "y": -1
+        },
+        "grid_returns": [
+          0,
+          -1
+        ],
+        "cube": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-9",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          -2,
+          -2
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": -1,
+          "y": -2
+        },
+        "grid_returns": [
+          -2,
+          -2
+        ],
+        "cube": [
+          -1,
+          -2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.grid-10",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "grid": [
+          -1,
+          3
+        ],
+        "orientation": "identity",
+        "operation": "grid_hex_round_trip"
+      },
+      "expected": {
+        "hex_table": {
+          "x": -2,
+          "y": 3
+        },
+        "grid_returns": [
+          -1,
+          3
+        ],
+        "cube": [
+          -2,
+          3,
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.shape-GridToWorld",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "GridToWorld",
+        "loaded_map": false,
+        "grid": [
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "result_count": 4,
+        "result_values": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.shape-HexToWorld",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "HexToWorld",
+        "loaded_map": false,
+        "grid": [
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "result_table": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 0
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.shape-ToHexFromGrid",
+      "rules": [
+        "C6-WORLD-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ToHexFromGrid",
+        "loaded_map": true,
+        "grid": [
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "result_count": 1,
+        "result_table": {
+          "x": 49,
+          "y": 33
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.dimensions-166-118-False",
+      "rules": [
+        "C6-WORLD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "owner_profile": true
+      },
+      "expected": {
+        "mode": 0,
+        "padded_grid": [
+          170,
+          122
+        ],
+        "raster": [
+          10880,
+          7808
+        ],
+        "scales": [
+          1,
+          0.8659999966621399,
+          0.20000000298023224
+        ],
+        "origin": [
+          5440,
+          3380.864013671875
+        ],
+        "extent": [
+          10879,
+          6760.86181640625
+        ],
+        "bounds": [
+          [
+            -5439.5,
+            5439.5
+          ],
+          [
+            -3380.430908203125,
+            3380.430908203125
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.dimensions-166-118-True",
+      "rules": [
+        "C6-WORLD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": true,
+        "owner_profile": false
+      },
+      "expected": {
+        "mode": 1,
+        "padded_grid": [
+          166,
+          122
+        ],
+        "raster": [
+          10624,
+          7808
+        ],
+        "scales": [
+          1,
+          0.8659999966621399,
+          0.20000000298023224
+        ],
+        "origin": [
+          5312,
+          3380.864013671875
+        ],
+        "extent": [
+          10623,
+          6760.86181640625
+        ],
+        "bounds": [
+          [
+            -5311.5,
+            5311.5
+          ],
+          [
+            -3380.430908203125,
+            3380.430908203125
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.dimensions-10-8-False",
+      "rules": [
+        "C6-WORLD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          10,
+          8
+        ],
+        "wrap_x": false,
+        "owner_profile": false
+      },
+      "expected": {
+        "mode": 0,
+        "padded_grid": [
+          14,
+          12
+        ],
+        "raster": [
+          896,
+          768
+        ],
+        "scales": [
+          1,
+          0.8659999966621399,
+          0.20000000298023224
+        ],
+        "origin": [
+          448,
+          332.54400634765625
+        ],
+        "extent": [
+          895,
+          664.2219848632812
+        ],
+        "bounds": [
+          [
+            -447.5,
+            447.5
+          ],
+          [
+            -332.1109924316406,
+            332.1109924316406
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.dimensions-10-8-True",
+      "rules": [
+        "C6-WORLD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          10,
+          8
+        ],
+        "wrap_x": true,
+        "owner_profile": false
+      },
+      "expected": {
+        "mode": 1,
+        "padded_grid": [
+          10,
+          12
+        ],
+        "raster": [
+          640,
+          768
+        ],
+        "scales": [
+          1,
+          0.8659999966621399,
+          0.20000000298023224
+        ],
+        "origin": [
+          320,
+          332.54400634765625
+        ],
+        "extent": [
+          639,
+          664.2219848632812
+        ],
+        "bounds": [
+          [
+            -319.5,
+            319.5
+          ],
+          [
+            -332.1109924316406,
+            332.1109924316406
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.dimensions-1-1-False",
+      "rules": [
+        "C6-WORLD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          1,
+          1
+        ],
+        "wrap_x": false,
+        "owner_profile": false
+      },
+      "expected": {
+        "mode": 0,
+        "padded_grid": [
+          5,
+          5
+        ],
+        "raster": [
+          320,
+          320
+        ],
+        "scales": [
+          1,
+          0.8659999966621399,
+          0.20000000298023224
+        ],
+        "origin": [
+          160,
+          138.55999755859375
+        ],
+        "extent": [
+          319,
+          276.2539978027344
+        ],
+        "bounds": [
+          [
+            -159.5,
+            159.5
+          ],
+          [
+            -138.1269989013672,
+            138.1269989013672
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.dimensions-1-1-True",
+      "rules": [
+        "C6-WORLD-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          1,
+          1
+        ],
+        "wrap_x": true,
+        "owner_profile": false
+      },
+      "expected": {
+        "mode": 1,
+        "padded_grid": [
+          1,
+          5
+        ],
+        "raster": [
+          64,
+          320
+        ],
+        "scales": [
+          1,
+          0.8659999966621399,
+          0.20000000298023224
+        ],
+        "origin": [
+          32,
+          138.55999755859375
+        ],
+        "extent": [
+          63,
+          276.2539978027344
+        ],
+        "bounds": [
+          [
+            -31.5,
+            31.5
+          ],
+          [
+            -138.1269989013672,
+            138.1269989013672
+          ],
+          [
+            0,
+            255
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-20",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          0,
+          0
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -5312.00146484375,
+          -3270.011962890625
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-21",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          1,
+          0
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -5248.0029296875,
+          -3270.01123046875
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-22",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          0,
+          1
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -5280.00146484375,
+          -3214.58642578125
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-23",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          65,
+          33
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1120.07080078125,
+          -1440.9263916015625
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-24",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          66,
+          33
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1056.07177734375,
+          -1440.9256591796875
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-25",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          66,
+          34
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1088.07080078125,
+          -1385.5008544921875
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-26",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          65,
+          34
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1152.0693359375,
+          -1385.501708984375
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-27",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          64,
+          33
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1184.0693359375,
+          -1440.92724609375
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-28",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          65,
+          32
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1152.07080078125,
+          -1496.35205078125
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.xy-29",
+      "rules": [
+        "C6-WORLD-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap_x": false,
+        "grid": [
+          66,
+          32
+        ],
+        "model": "C6h-static-f32-model-1"
+      },
+      "expected": {
+        "world_xy": [
+          -1088.07177734375,
+          -1496.3514404296875
+        ],
+        "w": 1,
+        "loaded_z_known": false,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-0",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 0,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.0,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-1",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 1,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.0007843137718737125,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-255",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 255,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.20000000298023224,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-9766",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 9766,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 7.659608364105225,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-15300",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 15300,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 12.000000953674316,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-23387",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 23387,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 18.34274673461914,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-32639",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 32639,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 25.599218368530273,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-62965",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 62965,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 49.38431930541992,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-65535",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 65535,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 51.400001525878906,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-65536",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 65536,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.0,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.height-80836",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "raw_sample": 80836,
+        "index": [
+          10,
+          10
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "mode": 0,
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "z": 12.000000953674316,
+        "w": 1,
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.raster--1-0-False",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "index": [
+          -1,
+          0
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "wrap_stride": 64,
+        "mode": 0,
+        "raw_sample": 15300
+      },
+      "expected": {
+        "sample_index": [
+          -1,
+          0
+        ],
+        "in_raster": false,
+        "z": 0,
+        "w": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.raster-64-0-False",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "index": [
+          64,
+          0
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "wrap_stride": 64,
+        "mode": 0,
+        "raw_sample": 15300
+      },
+      "expected": {
+        "sample_index": [
+          64,
+          0
+        ],
+        "in_raster": false,
+        "z": 0,
+        "w": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.raster-0--1-True",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "index": [
+          0,
+          -1
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "wrap_stride": 64,
+        "mode": 1,
+        "raw_sample": 15300
+      },
+      "expected": {
+        "sample_index": [
+          0,
+          -1
+        ],
+        "in_raster": false,
+        "z": 0,
+        "w": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.raster-64-1-True",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "index": [
+          64,
+          1
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "wrap_stride": 64,
+        "mode": 1,
+        "raw_sample": 15300
+      },
+      "expected": {
+        "sample_index": [
+          0,
+          1
+        ],
+        "in_raster": true,
+        "z": 12.000000953674316,
+        "w": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.raster--1-1-True",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "index": [
+          -1,
+          1
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "wrap_stride": 64,
+        "mode": 1,
+        "raw_sample": 15300
+      },
+      "expected": {
+        "sample_index": [
+          63,
+          1
+        ],
+        "in_raster": true,
+        "z": 12.000000953674316,
+        "w": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.raster--6401-1-True",
+      "rules": [
+        "C6-WORLD-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-HEIGHT; C4-WORLDHUD-11"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "index": [
+          -6401,
+          1
+        ],
+        "raster": [
+          64,
+          64
+        ],
+        "wrap_stride": 64,
+        "mode": 1,
+        "raw_sample": 15300
+      },
+      "expected": {
+        "sample_index": [
+          -1,
+          1
+        ],
+        "in_raster": false,
+        "z": 0,
+        "w": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.source-grass",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source_piece": "game/Assets/terrain/pieces/Grass/Europe/Grass 01.csv",
+        "operation": "read source unsigned-red range"
+      },
+      "expected": {
+        "red_min": 15300,
+        "red_max": 15300,
+        "loaded_plot_height": false
+      }
+    },
+    {
+      "id": "C6-WORLD.source-plains",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source_piece": "game/Assets/terrain/pieces/Plains/Europe/Plains 01.csv",
+        "operation": "read source unsigned-red range"
+      },
+      "expected": {
+        "red_min": 15300,
+        "red_max": 15300,
+        "loaded_plot_height": false
+      }
+    },
+    {
+      "id": "C6-WORLD.source-grass_hill",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source_piece": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01.csv",
+        "operation": "read source unsigned-red range"
+      },
+      "expected": {
+        "red_min": 15163,
+        "red_max": 32639,
+        "loaded_plot_height": false
+      }
+    },
+    {
+      "id": "C6-WORLD.source-plains_hill",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source_piece": "game/Assets/terrain/pieces/Plains Hill/Europe/Plains Hill 01.csv",
+        "operation": "read source unsigned-red range"
+      },
+      "expected": {
+        "red_min": 15163,
+        "red_max": 32639,
+        "loaded_plot_height": false
+      }
+    },
+    {
+      "id": "C6-WORLD.source-mountain",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source_piece": "game/Assets/terrain/pieces/Mountain/Europe/Euro_Moun_1_1.csv",
+        "operation": "read source unsigned-red range"
+      },
+      "expected": {
+        "red_min": 15163,
+        "red_max": 62965,
+        "loaded_plot_height": false
+      }
+    },
+    {
+      "id": "C6-WORLD.source-coast",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Coast/Generic/Coast 21.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "source_piece": "game/Assets/terrain/pieces/Coast/Generic/Coast 21.csv",
+        "operation": "read source unsigned-red range"
+      },
+      "expected": {
+        "red_min": 9766,
+        "red_max": 9766,
+        "loaded_plot_height": false
+      }
+    },
+    {
+      "id": "C6-WORLD.shore-Default",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "coast_style": "Default"
+      },
+      "expected": {
+        "normalized_waterline": 0.19836,
+        "is_plot_world_z": false
+      }
+    },
+    {
+      "id": "C6-WORLD.shore-Mountain",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "coast_style": "Mountain"
+      },
+      "expected": {
+        "normalized_waterline": 0.19,
+        "is_plot_world_z": false
+      }
+    },
+    {
+      "id": "C6-WORLD.shore-DefaultShallows",
+      "rules": [
+        "C6-WORLD-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "coast_style": "DefaultShallows"
+      },
+      "expected": {
+        "normalized_waterline": 0.1,
+        "is_plot_world_z": false
+      }
+    },
+    {
+      "id": "C6-WORLD.anchor-city",
+      "rules": [
+        "C6-WORLD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "consumer": "city",
+        "supplied_ground": [
+          100,
+          200,
+          12
+        ],
+        "civ5_mode": true
+      },
+      "expected": {
+        "anchor_world": [
+          100,
+          200,
+          47
+        ]
+      }
+    },
+    {
+      "id": "C6-WORLD.anchor-strike",
+      "rules": [
+        "C6-WORLD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "consumer": "strike",
+        "supplied_ground": [
+          100,
+          200,
+          12
+        ],
+        "civ5_mode": true
+      },
+      "expected": {
+        "anchor_world": [
+          100,
+          200,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C6-WORLD.anchor-unit",
+      "rules": [
+        "C6-WORLD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "consumer": "unit",
+        "supplied_ground": [
+          100,
+          200,
+          12
+        ],
+        "civ5_mode": true
+      },
+      "expected": {
+        "anchor_world": [
+          100,
+          200,
+          47
+        ]
+      }
+    },
+    {
+      "id": "C6-WORLD.anchor-airbase",
+      "rules": [
+        "C6-WORLD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "consumer": "airbase",
+        "supplied_ground": [
+          100,
+          200,
+          12
+        ],
+        "civ5_mode": true
+      },
+      "expected": {
+        "anchor_world": [
+          100,
+          200,
+          37
+        ]
+      }
+    },
+    {
+      "id": "C6-WORLD.anchor-airbase-at-city",
+      "rules": [
+        "C6-WORLD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "consumer": "airbase-at-city",
+        "supplied_ground": [
+          100,
+          200,
+          12
+        ],
+        "civ5_mode": true
+      },
+      "expected": {
+        "anchor_world": [
+          100,
+          200,
+          47
+        ]
+      }
+    },
+    {
+      "id": "C6-WORLD.anchor-yield",
+      "rules": [
+        "C6-WORLD-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "consumer": "yield",
+        "supplied_ground": [
+          100,
+          200,
+          12
+        ],
+        "civ5_mode": true
+      },
+      "expected": {
+        "anchor_world": [
+          100,
+          200,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C6-WORLD.flow-62",
+      "rules": [
+        "C6-WORLD-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WATER; C4-WORLDHUD-06; UI-C6H-HEIGHT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "values": [
+          30,
+          20,
+          3
+        ],
+        "known_water_resource_present": false
+      },
+      "expected": {
+        "stored": [
+          0.29999998211860657,
+          0.19999998807907104,
+          3.0
+        ],
+        "skip_gpu": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.flow-63",
+      "rules": [
+        "C6-WORLD-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WATER; C4-WORLDHUD-06; UI-C6H-HEIGHT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "known_water_resource_present": false
+      },
+      "expected": {
+        "stored": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "skip_gpu": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.flow-64",
+      "rules": [
+        "C6-WORLD-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WATER; C4-WORLDHUD-06; UI-C6H-HEIGHT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "values": [
+          -50,
+          125,
+          7
+        ],
+        "known_water_resource_present": true
+      },
+      "expected": {
+        "stored": [
+          -0.5,
+          1.25,
+          7.0
+        ],
+        "skip_gpu": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-WORLD.flow-65",
+      "rules": [
+        "C6-WORLD-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-WATER; C4-WORLDHUD-06; UI-C6H-HEIGHT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "values": [
+          1,
+          1,
+          -2
+        ],
+        "known_water_resource_present": true
+      },
+      "expected": {
+        "stored": [
+          0.009999999776482582,
+          0.009999999776482582,
+          -2.0
+        ],
+        "skip_gpu": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

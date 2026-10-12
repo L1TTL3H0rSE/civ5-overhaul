@@ -1507,5 +1507,181 @@
     "hash_encoding": "SHA-256 of UTF-8 JSON, sorted keys, separators comma and colon, no whitespace, no trailing newline; null is retained for UNKNOWN."
   },
   "runtime_conformance": "NOT RUN",
-  "coverage": "No context newly completed; no native pixels, camera load frame or renderer heights captured."
+  "coverage": "No context newly completed; no native pixels, camera load frame or renderer heights captured.",
+  "families": [
+    {
+      "family": "C6-WORLD",
+      "contract": "contracts/c6h-world.md",
+      "vectors": "contract-vectors/c6h-world.json",
+      "rules": [
+        {
+          "id": "C6-WORLD-01",
+          "provenance": "DATA",
+          "evidence": "EuroGiant hash; T128 save hash; public CvMap serialization; preserved C4i T128 map census",
+          "behavior": "Owner W=166,H=118,19588 plots. Installed map flags=6 have wrap bit 1 clear; saved map independently has wrapX=false,wrapY=false,land=12032,owned=1021. Select normal no-wrap mode for this owner. A hypothetical X-wrap test is not an owner-state observation."
+        },
+        {
+          "id": "C6-WORLD-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-ADAPTER; C4-NATIVEUI-19; C4-WORLDHUD-04",
+          "behavior": "Integer grid converts to q=x-floor(y/2),r=y,s=-q-r, then orientation; inverse orientation precedes x=q+floor(r/2),y=r. Audited loaded default orientation is identity. GridToWorld returns four numbers, ToHexFromGrid one x/y integer table, ToGridFromHex two numbers, HexToWorld one x/y/z/w number table. Loaded world w=1; explicit no-map world values are zeros. Preserve early Lua capture and SetHexPosition's grid inputs."
+        },
+        {
+          "id": "C6-WORLD-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE",
+          "behavior": "No-wrap padded grid=(W+4,H+4); X-wrap=(W,H+4). Raster=64*paddedGrid; scales=(1,f32(.866),f32(.2)); origin=(rasterWidth/2,f32(rasterHeight/2*sy)). Extents=(64*paddedWidth-1,f32((64*paddedHeight-1)*sy)), with centred XY bounds. Camera copy period is extentX; height wrap stride is rasterWidth. Never substitute core W/H for raster dimensions."
+        },
+        {
+          "id": "C6-WORLD-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-BASIS; UI-C6H-TERRAIN-SCALE",
+          "behavior": "Use the row-vector construction M and inverse B in c6h-contract.md, translation=(-1,-2,3) for no wrap or (.5,-2,1.5) for X wrap. World XY comes from cube*B, then scales and origin subtraction. Keep the approximate .866 constant and matrix skew. Three owner non-collinear XY samples and seven named plot XY results are computed in c6h-world-basis.json; their null Z is an unresolved field, not an observable Lua return."
+        },
+        {
+          "id": "C6-WORLD-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-HEIGHT; C4-WORLDHUD-11",
+          "behavior": "Given valid scales and supplied composed sample, recover ix/iy by the binary32 add/divide then truncate sequence. Mode 1 replaces ix with signed remainder (100*stride+ix) mod stride; no Y wrap. Outside raster gives z=0; inside gives f32(f32((raw AND 65535)*f32(1/255))*sz). Loaded w=1. Require positive stride, finite conversion and no signed overflow; absence of a composed raster is unsupported, not an out-of-raster zero."
+        },
+        {
+          "id": "C6-WORLD-06",
+          "provenance": "DATA",
+          "evidence": "named Grass/Plains/Grass Hill/Plains Hill/Mountain/Coast CSV and DDS hashes; TerrainModels.fpk::coaststyles.xml",
+          "behavior": "Source-piece unsigned red samples are the JSON values: flat grass/plains 15300, chosen hill range 15163..32639, mountain 15163..62965, Coast 21 9766. Normalized shoreline Waterline is .19836 for ordinary styles, .19 Mountain, .1 DefaultShallows. These observations do not select or compose a native loaded piece and do not supply a named plot's height or rendered water surface."
+        },
+        {
+          "id": "C6-WORLD-07",
+          "provenance": "CORPUS",
+          "evidence": "selected CityBannerManager.lua:108,998-1041; UnitFlagManager.lua:368-374,507-508,901; YieldIconManager.lua:369-378; PlotHelpManager.lua:556,632",
+          "behavior": "Keep Lua-owned anchor adjustments. Civ5 city banner adds 35 to ground Z; its strategic strike anchor uses ground Z. Ordinary unit flags add 35; airbase flags add 25 unless at a city, then 35. Yield acquisition forwards the supplied world tuple. Plot-help hex highlighting uses ToHexFromGrid. A source Z adjustment is not terrain elevation and affects 3D projection."
+        },
+        {
+          "id": "C6-WORLD-08",
+          "provenance": "BINARY",
+          "evidence": "UI-C4L-WATER; C4-WORLDHUD-06; UI-C6H-HEIGHT",
+          "behavior": "Water_SetFlowParameters integer-converts three values and stores f32(a*f32(.01)),f32(b*f32(.01)),f32(c). A known absent water resource skips GPU work after storing. These controls, the Z=12 hover plane, shoreline XML and raster height arithmetic are distinct quantities; none is a generic water-plot Z fallback."
+        },
+        {
+          "id": "C6-WORLD-09",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-HEIGHT",
+          "behavior": "Obtain the composed height raster samples for Rome and its six named neighbours, including piece identities/placement/blending and effective water-surface parameter. Reproduce the two coast, one hill and one forest cases; no passing vector may assign source-piece centre values to them."
+        },
+        {
+          "id": "C6-WORLD-10",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-BASIS; A6-C6C-BASE; C6-CAMERA-04",
+          "behavior": "Capture native three-point world tuples and the actual strategic calibration pairs in one loaded owner frame. Check finite-precision boundaries, orientation and world/artwork calibration. The present analytic XY basis narrows this gap but does not certify native float bits or replace componentwise C6 calibration with an invented exact-hex ratio."
+        }
+      ]
+    },
+    {
+      "family": "C6-CAMERA3D",
+      "contract": "contracts/c6h-camera3d.md",
+      "vectors": "contract-vectors/c6h-camera3d.json",
+      "rules": [
+        {
+          "id": "C6-CAMERA3D-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-INIT",
+          "behavior": "Base main-camera construction has FOVy=45 degrees, aspect=f32(4/3), near=1, far=10000 and identity pose. Reset restores near/far and identity pose. Main controller constructor/reset have zoom step 2, base height 50, min 11, max 20.5, reset u=7. Reset u=7 is not a loaded camera height or a clamped user zoom level."
+        },
+        {
+          "id": "C6-CAMERA3D-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS",
+          "behavior": "Main-view startup rotates identity by pitch=f32(pi/4), yaw=0, moves 600 backward along the normalized camera axis, sets near=50 and binds world bounds. Before subsequent focus changes, eye is approximately (0,-424.264,424.264) and focus is world origin. With supplied positive getter d and aspect a, final FOV expression is max(26.5,sqrt(d*d/(1+a*a))). Effective d and far getter result remain rule 08."
+        },
+        {
+          "id": "C6-CAMERA3D-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT",
+          "behavior": "For finite values use u'=clamp(u+step*delta,min,max), then target Z=50*2.7182817459106445**(u'*f32(.15)). Move along the supplied ray by (rayX/rayZ,rayY/rayZ,1)*(targetZ-currentZ), subject to native position acceptance. Position changes recover u through ln(Z/50)*f32(6.6666665). Cursor/StraightZoom selects the ray; failure may retry camera-axis movement. No uniform linear-height wheel step is allowed."
+        },
+        {
+          "id": "C6-CAMERA3D-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-CAMERA-BOUNDS",
+          "behavior": "For nonzero backwardAxisZ, correction=(eyeZ-worldMinZ)*(-1/backwardAxisZ)*backwardAxisY. First require eyeY within [worldYmin-correction,worldYmax-correction]. Then require focusY=eyeY+correction inside configured inclusive bounds, and X inside configured inclusive bounds. X-wrap mode tests canonical X in [worldXmin,worldXmax); no-wrap tests raw X. Position acceptance does not itself rewrite the eye. Drag clamp epsilon and tick-wrap endpoints are separate operations."
+        },
+        {
+          "id": "C6-CAMERA3D-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT",
+          "behavior": "V=inverse(cameraToWorld); P is right-handed perspective with camera forward -Z and NDC depth 0..1. Row-vector P rows are (xs,0,0,0),(0,ys,0,0),(0,0,f/(n-f),-1),(0,0,n*f/(n-f),0), ys=cot(FOVy/2),xs=ys/aspect. WorldAnchor uses identity world matrix, viewport origin 0, depth 0..1 and supplied renderer width/height. Divide clip xyz by w, then screen=((1+ndcX)*width/2,(1-ndcY)*height/2)."
+        },
+        {
+          "id": "C6-CAMERA3D-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PROJECT; C4-WORLDHUD-05",
+          "behavior": "Visit a nonempty supplied list of 3D camera images in order. An anchor is visible for a projected candidate iff sx+left<=width, sx+right>=0, sy+top<=height and sy+bottom>=0. Ordinary UI position is round-half-away XY from the last visible candidate; if none is visible, cull and store the last projected rounded XY. Render-in-world branch stores world position plus the last visible camera image's supplied translation, not screen coordinates; if none is visible, retain its prior stored world position. No depth/w-sign/terrain-occlusion test occurs in this anchor caller. GPU clipping and actual camera-image generation remain distinct qualifications."
+        },
+        {
+          "id": "C6-CAMERA3D-07",
+          "provenance": "DATA",
+          "evidence": "owner config.ini; UserSettings.ini; GraphicsSettingsDX11.ini; modded.db Defines hashes",
+          "behavior": "Owner Minimum Zoom Level=11 and StraightZoom=0. Windowed configured extent is 3840x2160; actual renderer/client viewport is unmeasured. CITY_ZOOM_LEVEL_1/2/3 are 500/700/800 and CITY_ZOOM_OFFSET=20, not main camera defaults or SV wheel limits. Keep each datum's role."
+        },
+        {
+          "id": "C6-CAMERA3D-08",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-CAMERA; A6-C6C-CAMERA",
+          "behavior": "Resolve effective startup getter values, default/load/re-entry focus, selected entity, zoom and final view/projection matrices. Protected getter boundaries were not followed. Never relabel constructor or diagnostic matrices as the loaded T128 default."
+        },
+        {
+          "id": "C6-CAMERA3D-09",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-PROJECTION; MEASURE-C4L-WORLD-3D",
+          "behavior": "Pair actual renderer viewport/window conversion and world anchors with near/behind-camera and wrap-copy cases; observe clipping/occlusion and depth behavior beyond the inspected caller. No native pixel or actual window-border result is claimed."
+        }
+      ]
+    },
+    {
+      "family": "C6-PICK3D",
+      "contract": "contracts/c6h-pick3d.md",
+      "vectors": "contract-vectors/c6h-pick3d.json",
+      "rules": [
+        {
+          "id": "C6-PICK3D-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-PLANE; independent camera-drag plane",
+          "behavior": "For supplied normalized cursor (nx,ny), unproject (nx,ny,0) and (nx,ny,1) through the supplied V/P, with identity world and no viewport remapping at this call. Intersect their line with Z=60*sz=12. Use t=(12-Az)/(Bz-Az) and hit=A+t*(B-A); the inspected path does not test a terrain mesh. This is an infinite-line operation, not a contracted positive-t ray rejection. Require distinct endpoint Z."
+        },
+        {
+          "id": "C6-PICK3D-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-PLANE; UI-C6H-BASIS",
+          "behavior": "Convert hit XY to raster ((ox+X)/sx,(oy+Y)/sy), supply raster z=0,w=1 and apply the forward matrix that enforces q+r+s=0. Cube rounding and inverse orientation then give grid x=q+floor(r/2),y=r. Height of the hit does not enter this XY-to-plot stage. Raw out-of-map coordinates survive this producer."
+        },
+        {
+          "id": "C6-PICK3D-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-ROUND",
+          "behavior": "Round each finite cube component with halves away from zero. If rounded sum is nonzero, let residual be input-rounded when sum>0, otherwise rounded-input. Pick the smallest residual, with tie priority q then r then s, and replace that rounded component by minus the other two. This is not the SV nearest-artwork-centre tie rule."
+        },
+        {
+          "id": "C6-PICK3D-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C6H-PICK-STORE; C4-WORLDHUD-03",
+          "behavior": "Enabled normal-view updates compare oriented cube against prior cube. On change, inverse-orient/convert grid, narrow to signed16, store the pair before posting SerialEventMouseOverHex. Unchanged cube causes no new hover event; disabled updates retain previous state. This producer performs no core-map X wrap or Y rejection. UI.GetMouseOverHex reads the stored pair, not a fresh terrain query."
+        },
+        {
+          "id": "C6-PICK3D-05",
+          "provenance": "CORPUS",
+          "evidence": "selected CP InGame.lua:142,169,202,262,289; selected PlotHelpManager.lua; C5 INPUT/COMMAND separation",
+          "behavior": "Lua obtains a plot through Map.GetPlot(UI.GetMouseOverHex()) and branches on that result. Core lookup, reveal/visibility, command target and legality remain downstream. A geometrically chosen hover plot does not authorize a move, select a unit or bypass nil-plot checks. Preserve the existing C6 strategic and C5 command contracts."
+        },
+        {
+          "id": "C6-PICK3D-06",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C6H-PICK; MEASURE-C4L-WORLD-3D",
+          "behavior": "Capture actual window-to-normalized cursor conversion, parallel/degenerate cases and tie/seam/outside-Y hover delivery in a single owner frame. Native behavior for singular matrices, nonfinite inputs and a parallel line is not replaced with an invented fallback."
+        }
+      ]
+    }
+  ],
+  "vector_count": 141,
+  "rule_count": 25,
+  "resolved_rule_count": 20
 }

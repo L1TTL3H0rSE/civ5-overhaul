@@ -1,0 +1,1334 @@
+{
+  "schema": 1,
+  "family": "C6-PICK3D",
+  "profile": "C6h-static-f32-model-1; finite supplied inputs; viewport is an explicit test value, never the owner window",
+  "vectors": [
+    {
+      "id": "C6-PICK3D.plane-0",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unprojected_near": [
+          0,
+          0,
+          20
+        ],
+        "unprojected_far": [
+          0,
+          0,
+          0
+        ],
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "t": 0.4,
+        "hit": [
+          0.0,
+          0.0,
+          12.0
+        ],
+        "terrain_raycast": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.plane-1",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unprojected_near": [
+          1,
+          2,
+          20
+        ],
+        "unprojected_far": [
+          3,
+          6,
+          0
+        ],
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "t": 0.4,
+        "hit": [
+          1.8,
+          3.6,
+          12.0
+        ],
+        "terrain_raycast": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.plane-2",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unprojected_near": [
+          -3,
+          1,
+          0
+        ],
+        "unprojected_far": [
+          3,
+          5,
+          24
+        ],
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "t": 0.5,
+        "hit": [
+          0.0,
+          3.0,
+          12.0
+        ],
+        "terrain_raycast": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.plane-3",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unprojected_near": [
+          0,
+          0,
+          30
+        ],
+        "unprojected_far": [
+          1,
+          2,
+          40
+        ],
+        "sz": 0.20000000298023224
+      },
+      "expected": {
+        "t": -1.8,
+        "hit": [
+          -1.8,
+          -3.6,
+          12.0
+        ],
+        "terrain_raycast": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.unproject-0-0",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "normalized_cursor": [
+          0,
+          0
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -600.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            1.357995128834866,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2.414213562373095,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.0050251256281406,
+            -1
+          ],
+          [
+            0,
+            0,
+            -50.25125628140704,
+            0
+          ]
+        ],
+        "camera": "declared 45-degree projection; not owner"
+      },
+      "expected": {
+        "hit": [
+          0.0,
+          -12.0,
+          12.0
+        ],
+        "plane_z": 12,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.unproject-0.4-0.2",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "normalized_cursor": [
+          0.4,
+          0.2
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -600.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            1.357995128834866,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2.414213562373095,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.0050251256281406,
+            -1
+          ],
+          [
+            0,
+            0,
+            -50.25125628140704,
+            0
+          ]
+        ],
+        "camera": "declared 45-degree projection; not owner"
+      },
+      "expected": {
+        "hit": [
+          187.24422891557106,
+          62.47593727699007,
+          12.0
+        ],
+        "plane_z": 12,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.unproject--0.8-0.5",
+      "rules": [
+        "C6-PICK3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; independent camera-drag plane"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "normalized_cursor": [
+          -0.8,
+          0.5
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -600.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            1.357995128834866,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2.414213562373095,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.0050251256281406,
+            -1
+          ],
+          [
+            0,
+            0,
+            -50.25125628140704,
+            0
+          ]
+        ],
+        "camera": "declared 45-degree projection; not owner"
+      },
+      "expected": {
+        "hit": [
+          -433.179159619956,
+          203.36994830493455,
+          12.0
+        ],
+        "plane_z": 12,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-0",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          -5312.00146484375,
+          -3270.011962890625
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          0,
+          0
+        ],
+        "cube": [
+          0,
+          0,
+          0
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-1",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          -5248.0029296875,
+          -3270.01123046875
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          1,
+          0
+        ],
+        "cube": [
+          1,
+          0,
+          -1
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-2",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          -5280.00146484375,
+          -3214.58642578125
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          0,
+          1
+        ],
+        "cube": [
+          0,
+          1,
+          -1
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-3",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          -1120.07080078125,
+          -1440.9263916015625
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          65,
+          33
+        ],
+        "cube": [
+          49,
+          33,
+          -82
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-4",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          -1152.0693359375,
+          -1385.501708984375
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          65,
+          34
+        ],
+        "cube": [
+          48,
+          34,
+          -82
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-5",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          -5344.00146484375,
+          -3325.4375
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          -1,
+          -1
+        ],
+        "cube": [
+          0,
+          -1,
+          1
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.world-grid-6",
+      "rules": [
+        "C6-PICK3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-PLANE; UI-C6H-BASIS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world_xy": [
+          5311.84765625,
+          3270.299072265625
+        ],
+        "basis": "owner no-wrap C6h-static-f32-model-1",
+        "dimensions": [
+          166,
+          118
+        ]
+      },
+      "expected": {
+        "grid": [
+          166,
+          118
+        ],
+        "cube": [
+          107,
+          118,
+          -225
+        ],
+        "core_map_acceptance_not_tested": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-0",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          0.5,
+          0.5,
+          -1
+        ]
+      },
+      "expected": {
+        "rounded": [
+          0,
+          1,
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-1",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          0.5,
+          -1,
+          0.5
+        ]
+      },
+      "expected": {
+        "rounded": [
+          0,
+          -1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-2",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          -1,
+          0.5,
+          0.5
+        ]
+      },
+      "expected": {
+        "rounded": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-3",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          -0.5,
+          -0.5,
+          1
+        ]
+      },
+      "expected": {
+        "rounded": [
+          0,
+          -1,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-4",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          0.2,
+          0.2,
+          -0.4
+        ]
+      },
+      "expected": {
+        "rounded": [
+          0,
+          0,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-5",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          1.2,
+          -0.7,
+          -0.5
+        ]
+      },
+      "expected": {
+        "rounded": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-6",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          -3,
+          2,
+          1
+        ]
+      },
+      "expected": {
+        "rounded": [
+          -3,
+          2,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-7",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          0.49,
+          0.49,
+          -0.98
+        ]
+      },
+      "expected": {
+        "rounded": [
+          1,
+          0,
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-8",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          -0.49,
+          -0.49,
+          0.98
+        ]
+      },
+      "expected": {
+        "rounded": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.cube-round-9",
+      "rules": [
+        "C6-PICK3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-ROUND"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "cube": [
+          2.4,
+          2.4,
+          -4.8
+        ]
+      },
+      "expected": {
+        "rounded": [
+          3,
+          2,
+          -5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.store-changed",
+      "rules": [
+        "C6-PICK3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-STORE; C4-WORLDHUD-03"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "enabled": true,
+        "old_cube": [
+          0,
+          0,
+          0
+        ],
+        "candidate_cube": [
+          49,
+          33,
+          -82
+        ],
+        "old_stored_grid": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          33
+        ],
+        "event": true,
+        "store_before_event": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.store-same",
+      "rules": [
+        "C6-PICK3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-STORE; C4-WORLDHUD-03"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "enabled": true,
+        "old_cube": [
+          49,
+          33,
+          -82
+        ],
+        "candidate_cube": [
+          49,
+          33,
+          -82
+        ],
+        "old_stored_grid": [
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "stored_grid": [
+          65,
+          33
+        ],
+        "event": false,
+        "store_before_event": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.store-disabled",
+      "rules": [
+        "C6-PICK3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-STORE; C4-WORLDHUD-03"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "enabled": false,
+        "old_cube": [
+          0,
+          0,
+          0
+        ],
+        "candidate_cube": [
+          49,
+          33,
+          -82
+        ],
+        "old_stored_grid": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "stored_grid": [
+          0,
+          0
+        ],
+        "event": false,
+        "store_before_event": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.store-narrow",
+      "rules": [
+        "C6-PICK3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PICK-STORE; C4-WORLDHUD-03"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "enabled": true,
+        "old_cube": [
+          0,
+          0,
+          0
+        ],
+        "candidate_cube": [
+          40000,
+          0,
+          -40000
+        ],
+        "old_stored_grid": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "stored_grid": [
+          -25536,
+          0
+        ],
+        "event": true,
+        "store_before_event": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-PICK3D.consumer-owner-centre",
+      "rules": [
+        "C6-PICK3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP InGame.lua:142,169,202,262,289; selected PlotHelpManager.lua; C5 INPUT/COMMAND separation"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "stored_hover": [
+          65,
+          33
+        ],
+        "supplied_Map_GetPlot_non_nil": true,
+        "owner_wrap_x": false
+      },
+      "expected": {
+        "lookup_arguments": [
+          65,
+          33
+        ],
+        "plot_exists": true,
+        "move_authorized_by_geometry": false
+      }
+    },
+    {
+      "id": "C6-PICK3D.consumer-outside-y",
+      "rules": [
+        "C6-PICK3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP InGame.lua:142,169,202,262,289; selected PlotHelpManager.lua; C5 INPUT/COMMAND separation"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "stored_hover": [
+          65,
+          -1
+        ],
+        "supplied_Map_GetPlot_non_nil": false,
+        "owner_wrap_x": false
+      },
+      "expected": {
+        "lookup_arguments": [
+          65,
+          -1
+        ],
+        "plot_exists": false,
+        "move_authorized_by_geometry": false
+      }
+    },
+    {
+      "id": "C6-PICK3D.consumer-right-of-owner",
+      "rules": [
+        "C6-PICK3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "selected CP InGame.lua:142,169,202,262,289; selected PlotHelpManager.lua; C5 INPUT/COMMAND separation"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/InGame.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "stored_hover": [
+          166,
+          33
+        ],
+        "supplied_Map_GetPlot_non_nil": false,
+        "owner_wrap_x": false
+      },
+      "expected": {
+        "lookup_arguments": [
+          166,
+          33
+        ],
+        "plot_exists": false,
+        "move_authorized_by_geometry": false
+      }
+    }
+  ]
+}

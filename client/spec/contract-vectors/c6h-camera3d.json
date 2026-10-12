@@ -1,0 +1,2205 @@
+{
+  "schema": 1,
+  "family": "C6-CAMERA3D",
+  "profile": "C6h-static-f32-model-1; finite supplied inputs; viewport is an explicit test value, never the owner window",
+  "vectors": [
+    {
+      "id": "C6-CAMERA3D.constructor-pose",
+      "rules": [
+        "C6-CAMERA3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "base main-camera constructor"
+      },
+      "expected": {
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near": 1,
+        "far": 10000,
+        "fov_y": 45,
+        "aspect": 1.3333333730697632
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.base-reset",
+      "rules": [
+        "C6-CAMERA3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "base camera reset",
+        "old_pose": "nonidentity",
+        "old_near": 50,
+        "old_far": 5000
+      },
+      "expected": {
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near": 1,
+        "far": 10000
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.controller-reset",
+      "rules": [
+        "C6-CAMERA3D-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "controller reset",
+        "old_zoom": 19
+      },
+      "expected": {
+        "step": 2,
+        "base_height": 50,
+        "min": 11,
+        "max": 20.5,
+        "reset_u": 7,
+        "loaded_camera": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.startup-view",
+      "rules": [
+        "C6-CAMERA3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "startup before focus",
+        "pitch": 0.7853981852531433,
+        "backward_distance": 600
+      },
+      "expected": {
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            -0.7071067690849304,
+            0.0
+          ],
+          [
+            0.0,
+            0.7071067690849304,
+            0.7071067690849304,
+            0.0
+          ],
+          [
+            -0.0,
+            -0.0,
+            -600.0,
+            1.0
+          ]
+        ],
+        "near": 50,
+        "focus": [
+          0,
+          0,
+          0
+        ],
+        "loaded_owner_camera": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.fov-45-1.3333333333333333",
+      "rules": [
+        "C6-CAMERA3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_diagonal_degrees": 45,
+        "supplied_aspect": 1.3333333333333333
+      },
+      "expected": {
+        "fov_y": 27.0,
+        "owner_getter_observed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.fov-45-1.7777777777777777",
+      "rules": [
+        "C6-CAMERA3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_diagonal_degrees": 45,
+        "supplied_aspect": 1.7777777777777777
+      },
+      "expected": {
+        "fov_y": 26.5,
+        "owner_getter_observed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.fov-60-1",
+      "rules": [
+        "C6-CAMERA3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_diagonal_degrees": 60,
+        "supplied_aspect": 1
+      },
+      "expected": {
+        "fov_y": 42.42640687119285,
+        "owner_getter_observed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.fov-30-2",
+      "rules": [
+        "C6-CAMERA3D-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-INIT; UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_diagonal_degrees": 30,
+        "supplied_aspect": 2
+      },
+      "expected": {
+        "fov_y": 26.5,
+        "owner_getter_observed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-11--1",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 11,
+        "delta": -1,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 11,
+        "target_z": 260.3489953835032,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-11-1",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 11,
+        "delta": 1,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 13,
+        "target_z": 351.4343854497171,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-13-1",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 13,
+        "delta": 1,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 15,
+        "target_z": 474.3868018176582,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-15--1",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 15,
+        "delta": -1,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 13,
+        "target_z": 351.4343854497171,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-19-1",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 19,
+        "delta": 1,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 20.5,
+        "target_z": 1082.4941267604704,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-20.5-1",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 20.5,
+        "delta": 1,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 20.5,
+        "target_z": 1082.4941267604704,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-7-0",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 7,
+        "delta": 0,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 11,
+        "target_z": 260.3489953835032,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.zoom-20--100",
+      "rules": [
+        "C6-CAMERA3D-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-ZOOM; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "u": 20,
+        "delta": -100,
+        "min": 11,
+        "max": 20.5,
+        "step": 2
+      },
+      "expected": {
+        "u": 11,
+        "target_z": 260.3489953835032,
+        "tolerance": 0.003
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.pan-center",
+      "rules": [
+        "C6-CAMERA3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eye": [
+          0,
+          -400,
+          400
+        ],
+        "backward_axis": [
+          0,
+          -1,
+          1
+        ],
+        "world_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "configured_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ]
+        ],
+        "wrap_x": false
+      },
+      "expected": {
+        "correction": 400.0,
+        "test_x": 0,
+        "focus_y": 0.0,
+        "accepted": true,
+        "eye_rewritten": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.pan-upper-edge",
+      "rules": [
+        "C6-CAMERA3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eye": [
+          0,
+          60,
+          40
+        ],
+        "backward_axis": [
+          0,
+          -1,
+          1
+        ],
+        "world_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "configured_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ]
+        ],
+        "wrap_x": false
+      },
+      "expected": {
+        "correction": 40.0,
+        "test_x": 0,
+        "focus_y": 100.0,
+        "accepted": true,
+        "eye_rewritten": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.pan-above",
+      "rules": [
+        "C6-CAMERA3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eye": [
+          0,
+          60.01,
+          40
+        ],
+        "backward_axis": [
+          0,
+          -1,
+          1
+        ],
+        "world_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "configured_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ]
+        ],
+        "wrap_x": false
+      },
+      "expected": {
+        "correction": 40.0,
+        "test_x": 0,
+        "focus_y": 100.00999999999999,
+        "accepted": false,
+        "eye_rewritten": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.pan-left-out",
+      "rules": [
+        "C6-CAMERA3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eye": [
+          -101,
+          -40,
+          40
+        ],
+        "backward_axis": [
+          0,
+          -1,
+          1
+        ],
+        "world_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "configured_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ]
+        ],
+        "wrap_x": false
+      },
+      "expected": {
+        "correction": 40.0,
+        "test_x": -101,
+        "focus_y": 0.0,
+        "accepted": false,
+        "eye_rewritten": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.pan-right-wrap",
+      "rules": [
+        "C6-CAMERA3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eye": [
+          100,
+          -40,
+          40
+        ],
+        "backward_axis": [
+          0,
+          -1,
+          1
+        ],
+        "world_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "configured_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ]
+        ],
+        "wrap_x": true
+      },
+      "expected": {
+        "correction": 40.0,
+        "test_x": -100,
+        "focus_y": 0.0,
+        "accepted": true,
+        "eye_rewritten": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.pan-left-wrap",
+      "rules": [
+        "C6-CAMERA3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-CAMERA-BOUNDS"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "eye": [
+          -101,
+          -40,
+          40
+        ],
+        "backward_axis": [
+          0,
+          -1,
+          1
+        ],
+        "world_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "configured_bounds": [
+          [
+            -100,
+            100
+          ],
+          [
+            -100,
+            100
+          ]
+        ],
+        "wrap_x": true
+      },
+      "expected": {
+        "correction": 40.0,
+        "test_x": 99,
+        "focus_y": 0.0,
+        "accepted": true,
+        "eye_rewritten": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-0",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          0,
+          -1
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          960.0,
+          540.0,
+          0.0
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-1",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          0,
+          -101
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          960.0,
+          540.0,
+          1.0
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-2",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          0,
+          -10
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          960.0,
+          540.0,
+          0.909
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-3",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          10,
+          0,
+          -10
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          1440.0,
+          540.0,
+          0.909
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-4",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          5,
+          -10
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          960.0,
+          269.99999999999994,
+          0.909
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-5",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          -10,
+          -5,
+          -10
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          479.9999999999999,
+          810.0,
+          0.909
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.projection-6",
+      "rules": [
+        "C6-CAMERA3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; UI-C6H-CAMERA-INIT"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          0,
+          0,
+          10
+        ],
+        "view": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "projection": [
+          [
+            0.5000000000000001,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0000000000000002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1.01,
+            0
+          ]
+        ],
+        "declared_camera": {
+          "fov_y": 90,
+          "aspect": 2,
+          "near": 1,
+          "far": 101
+        }
+      },
+      "expected": {
+        "screen_depth": [
+          960.0,
+          540.0,
+          1.111
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-inside",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            20.5,
+            30.5
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": false,
+        "position": [
+          21,
+          31
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-negative-half",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            -0.5,
+            20
+          ]
+        ],
+        "extents": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": false,
+        "position": [
+          -1,
+          20
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-left-edge",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            -10,
+            10
+          ]
+        ],
+        "extents": [
+          0,
+          10,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": false,
+        "position": [
+          -10,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-right-edge",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            1930,
+            10
+          ]
+        ],
+        "extents": [
+          -10,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": false,
+        "position": [
+          1930,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-outside",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            1931,
+            10
+          ]
+        ],
+        "extents": [
+          -10,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": true,
+        "position": [
+          1931,
+          10
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-ordered",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            20,
+            20
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            2000,
+            30
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": false,
+        "position": [
+          30,
+          30
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-none-visible",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            -30,
+            20
+          ],
+          [
+            2000,
+            40
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": true,
+        "position": [
+          2000,
+          40
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.anchor-behind-projected",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "projected_candidates": [
+          [
+            960,
+            540
+          ]
+        ],
+        "clip_w": -10,
+        "projected_depth": 1.111,
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": false
+      },
+      "expected": {
+        "culled": false,
+        "position": [
+          960,
+          540
+        ],
+        "caller_has_depth_test": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.world-base",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          100,
+          200,
+          47
+        ],
+        "copy_translation": [
+          0,
+          0,
+          0
+        ],
+        "projected_candidates": [
+          [
+            960,
+            540
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": true,
+        "old_stored_world": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "culled": false,
+        "stored_world": [
+          100,
+          200,
+          47
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.world-copy",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          100,
+          200,
+          47
+        ],
+        "copy_translation": [
+          -10623,
+          0,
+          0
+        ],
+        "projected_candidates": [
+          [
+            960,
+            540
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": true,
+        "old_stored_world": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "culled": false,
+        "stored_world": [
+          -10523,
+          200,
+          47
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.world-culled",
+      "rules": [
+        "C6-CAMERA3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C6H-PROJECT; C4-WORLDHUD-05"
+      ],
+      "assets": [
+        "binary/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "world": [
+          100,
+          200,
+          47
+        ],
+        "copy_translation": [
+          0,
+          0,
+          0
+        ],
+        "projected_candidates": [
+          [
+            -500,
+            540
+          ]
+        ],
+        "extents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "render_in_world": true,
+        "old_stored_world": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "culled": true,
+        "stored_world": [
+          1,
+          2,
+          3
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-CAMERA3D.data-min",
+      "rules": [
+        "C6-CAMERA3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "owner config.ini; UserSettings.ini; GraphicsSettingsDX11.ini; modded.db Defines hashes"
+      ],
+      "assets": [
+        "user/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setting": "Minimum Zoom Level"
+      },
+      "expected": {
+        "value": 11
+      }
+    },
+    {
+      "id": "C6-CAMERA3D.data-straight",
+      "rules": [
+        "C6-CAMERA3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "owner config.ini; UserSettings.ini; GraphicsSettingsDX11.ini; modded.db Defines hashes"
+      ],
+      "assets": [
+        "user/UserSettings.ini"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setting": "StraightZoom"
+      },
+      "expected": {
+        "value": 0
+      }
+    },
+    {
+      "id": "C6-CAMERA3D.data-window",
+      "rules": [
+        "C6-CAMERA3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "owner config.ini; UserSettings.ini; GraphicsSettingsDX11.ini; modded.db Defines hashes"
+      ],
+      "assets": [
+        "user/GraphicsSettingsDX11.ini"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setting": "configured window"
+      },
+      "expected": {
+        "full_screen": false,
+        "extent": [
+          3840,
+          2160
+        ],
+        "actual_viewport_known": false
+      }
+    },
+    {
+      "id": "C6-CAMERA3D.data-city",
+      "rules": [
+        "C6-CAMERA3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "owner config.ini; UserSettings.ini; GraphicsSettingsDX11.ini; modded.db Defines hashes"
+      ],
+      "assets": [
+        "data/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "setting": "city camera defines"
+      },
+      "expected": {
+        "levels": [
+          500,
+          700,
+          800
+        ],
+        "offset": 20,
+        "main_camera_default": false
+      }
+    }
+  ]
+}
