@@ -1,3 +1,93 @@
+# C4m
+
+**C4m — PARTIAL, IMPLEMENTER 14a, pinned CL6.** M2 **95 to 106/125**, 22/22 addins executed, 20 root chunks completed. C4 **1607 PASS / 0 FAIL / 233 NOT RUN of 1840** (two explicit supersessions); C4l **193/0/29 of 222**, C6h **126/0/15 of 141** (13 DATA-reader checks). M1 707/707, self-test and P2 `8f206612…`, SV 915/22/131 of 1068, and the exact C5b T128 pending observation are preserved. TopPanel overlap/number formatting, loaded city/unit anchors and native HUD pixels remain unresolved; ordinary minimap initialization still fails at the hotkey localization provider.
+
+| Cause group | Implementation and limit | M2 after | Final bounded behavior |
+|---|---|---:|---|
+| Rich text | Shared bitmap grammar, colors, inline runs and multiline truncation; IDs 1,46,73,85,102 complete. | 100 | 48/48 |
+| World delivery / C6h | Renderer mode, yield/hover delivery, absent-water state; native XY/height arithmetic and supplied-matrix WorldAnchor layout. IDs 2,3,6,120 complete ordinary lifecycle; no fabricated loaded Z. | 104 | C4l 40/50; C6h 126/141 |
+| GameEvents UI | Dynamic context-local wrappers, shared weak bus, methods and protected aggregation. Engine synchronous bridge remains unavailable; addin root completions 19 to 20. | 104 | 41/53 |
+| SP wait / kicked | Production SP session reset, eligible participant wait and 64 kicked flags; IDs 0/15 already complete at C5b baseline. | 104 | 12/16; 4 victory-provider cases NOT RUN |
+| BoxButton receiver | ColorBoxButtonControl inheritance and inspectable CTypeName; ID 49 NotificationLogPopup completes. MPList reaches named palette dependency. | 105 | 10/10 |
+| Include second pass / deferred | Registered Modding second enumeration and all-match source order; ID 44 GenericPopup completes. Tutorial reaches retained CL6 exit-78 dependency; exact call contained with error. IDs 76/110 stay ordinary deferred NOT RUN. | 106 | 17/20; 3 activation cases NOT RUN |
+| Unit art | Shared owner/no-era selection for types 0/83, NULL index fallback and actual registry behavior drivers. Later ordinary Button color and era selection remain unresolved. | 106 | 15/15 |
+| Art label correction | UnderConstruction exports Under Construction; 141 changed labels in 56 Improvements rows, other five registries unchanged. Two historical vectors explicitly superseded. | 106 | 10/10 |
+| Relaunch capture / storage | Measured glyph submission bounds and per-frame values; read-only --sv-loaded T128 mode; current qualified M2 sources in SV profile; explicit UI-only unit-combat legend stimulus; exact disk gates and NTFS/hard-link accounting. SV/legend callbacks retain 104/125. | 106 ordinary | M1/P2, SV and M3 preserved |
+
+TopPanel `#,##0` remains **C5B-HUD-NUMBERS**: C2-LOCALE-06 leaves general number formatting unknown, C2-LOCALE-12/13 cover percent only, C4-UNICODE-07 requires a qualified formatter, and C4l explicitly retains the grouping patterns. Standalone TextButton bounds are also unqualified; no guessed autosize was installed. Core values are not substituted into controls.
+
+Loaded terrain Z and complete camera/calibration remain unknown. C6h native XY and supplied projection execute, but source city/unit anchors are not drawn: the strategic capture has zero world-anchor submissions. Source-owned flags/yields can complete ordinary initialization while later anchors remain unavailable. The owner map has no X/Y wrap.
+
+The unit-combat legend capture is an explicit source `OnOverlaySelected(7)` stimulus: 27 source rows, but only the title, Recon and a clipped fragment of Archery intersect the viewport. LegendStack measures 200x537 while its intermediate Stack remains 200x24, leaving LegendFrame 260x137 at logical y=962. C4-AUTOSIZE-02 uses current direct-child sizes; rule 04 excludes recursive autosize feedback. Ancestor recalculation and the offset-bearing nested flow need qualification. No arbitrary repositioning or extra Lua CalculateSize was injected. This capture does not qualify normal MiniMapPanel initialization, a colored world overlay, or native pixels.
+
+The final SV and legend captures retain **104/125**, not the ordinary M2 106/125: transition callbacks additionally fail context 0 at InGame.lua:1307 (GameViewTypes remains C2-CONSTANT UNKNOWN) and context 3 at PlotHelpManager.lua:1233 (native strategic resource-hit predicate unavailable). The initial stale-profile SV capture was 87/125 with 19 addin completions; it is retained as a failed attempt, then repeated with the qualified current M2 source profile (104/125, 20 addin completions). Visible-control reports record successful positive-alpha submissions intersecting the clip/viewport; texture transparency, occlusion and native pixel equality are not certified.
+
+Seven contracted rows retain later dependencies; two deferred rows preserve ordinary NOT RUN. The ten C4l-uncovered IDs remain **7,28,67,71,77,78,95,103,104,118**. No contract count, DATA calculation or synthetic behavior vector is counted as context completion. Four earlier provisional C6h constructor/reset constant-only passes are explicitly withdrawn in the final suite.
+
+| ID | Context | Current boundary |
+|---:|---|---|
+| 7 | InGame/CityBannerManager | MEASURE-C6H-HEIGHT: loaded composed raster unavailable |
+| 14 | InGame/WorldView/MiniMapPanel | CL-C4G-LOCALIZATION for localized transforms; literal string rules are computational: provider unavailable for Locale.GetHotKeyDescription (C2-LOCALE-01) |
+| 16 | InGame/WorldView/ActionInfoPanel/NotificationPanel | ... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean) |
+| 19 | InGame/WorldView/UnitPanel | UNKNOWN SetColor receiver Button |
+| 20 | InGame/WorldView/MPList | UNKNOWN named palette outside initialized C2f label contract |
+| 28 | InGame/WorldView/InfoCorner/TechPanel | UNKNOWN localization mode textkey |
+| 30 | InGame/WorldView/DiploCorner | ... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean) |
+| 35 | InGame/WorldView/Tutorial | include execution failed game/Assets/Tutorial/lua/TutorialEngine.lua; game/Assets/Tutorial/lua/TutorialEngine.lua:543: CL6-TUTORIAL-LEVEL: Game.GetTutorialLevel() terminates this CL6 bundle at engine.GetTutorialLevel; C4m c4m-includes exit 78 retained |
+| 37 | InGame/TechTree | MEASURE-C4L-UNIT-ART-ERA: only loaded no-era unit art is qualified |
+| 67 | InGame/EconomicOverview/EconomicGeneralInfo | CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00 |
+| 71 | InGame/DiploOverview/RelationsPanel | UNKNOWN localization mode textkey; asset absent from eligible mounts: CivSymbolsColor32_DLC_04.dds |
+| 76 | InGame/EndGameMenu/EndGameReplay | Source-owned hidden DeferLoad: ordinary NOT RUN |
+| 77 | InGame/EndGameMenu/EndGameDemographics | CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,### |
+| 78 | InGame/Demographics | CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,### |
+| 95 | InGame/CultureOverview | ... Vox Populi/Core Files/Overrides/CultureOverview.lua:845: CL6-LOCALIZATION-FLOAT: City.GetYieldRateTooltip(6) terminates this CL6 bundle at PushArgument(float); C4i c4i-vfs exit 78 retained |
+| 103 | InGame/TopPanel | CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0 |
+| 104 | InGame/GameMenu | CL-C4G-PREGAME: shared loaded PreGame interface unavailable: IsVictory |
+| 110 | InGame/GameMenu/TouchControlsMenu | Source-owned hidden DeferLoad: ordinary NOT RUN |
+| 118 | InGame/DebugMenu/DebugMode_Panel | CL-C4G-ART-DATA: ordered native art registry unavailable |
+
+Final executable: `efdf0106707315fa192f377e683c1f35f248f8de76b8c161b479e1617853c2e3`. C5b pending observation: `10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c`. Corrected Improvements canonical SHA-256: `1913db1df04007f090ebe018b097dc173905f797993bf336150e4ac5abd7338d`.
+
+HUD captures and values are under ignored `host/work/astra/20261012-c4m/` (junction to D:). Original images stay in private runs.
+
+### T128
+
+Physical 3834x2120; previews 1917x1060. This capture: **106/125** contexts, 22/22 addins executed, 20 completed. Exact three-frame stability: **True**. Differences: `[{"pair": [1, 2], "changed_pixels": 0, "bbox": null}, {"pair": [2, 3], "changed_pixels": 0, "bbox": null}]`.
+
+- Frame 1: `3d70a20647e8ec1f6e9a198f5ad2e9ca4e476f34ae5d036fd22b401395c2bc5a`; preview `6eaf2ce47e8abe9861e732fe436c14b907e63852856df7bca197bf91f986911b`; controls `8e8e7961f38a3340a509dead854e50a57c2f828033e9651414e71eb7f2761c52`.
+- Frame 2: `3d70a20647e8ec1f6e9a198f5ad2e9ca4e476f34ae5d036fd22b401395c2bc5a`; preview `6eaf2ce47e8abe9861e732fe436c14b907e63852856df7bca197bf91f986911b`; controls `8e8e7961f38a3340a509dead854e50a57c2f828033e9651414e71eb7f2761c52`.
+- Frame 3: `3d70a20647e8ec1f6e9a198f5ad2e9ca4e476f34ae5d036fd22b401395c2bc5a`; preview `6eaf2ce47e8abe9861e732fe436c14b907e63852856df7bca197bf91f986911b`; controls `8e8e7961f38a3340a509dead854e50a57c2f828033e9651414e71eb7f2761c52`.
+
+Visible values artifact: `D:\civ5-c4m-20261012\previews\T128-visible-controls-with-values.json`; SHA-256 `ef1e67432f65f94352743538b87452bba9b05fc0d9b54656a11978e3e7f8d0d7`. It contains all three frames; the last frame has 59 drawn submissions.
+
+### strategic
+
+Physical 3834x2120; previews 1917x1060. This capture: **104/125** contexts, 22/22 addins executed, 20 completed. Exact three-frame stability: **True**. Differences: `[{"pair": [1, 2], "changed_pixels": 0, "bbox": null}, {"pair": [2, 3], "changed_pixels": 0, "bbox": null}]`.
+
+- Frame 1: `56f6f14dd25ccdc4034915c5319cd9a892ae6c3b9f0329d6ae545d41266e21de`; preview `9c2f3bc8316c51a17cd56d33f0b000866ff827043cd4b325f0a4ce62bc08e010`; controls `d3e3831dd257229e877b5232f6f9e32869783e1b101da10a76920151a7c63e59`.
+- Frame 2: `56f6f14dd25ccdc4034915c5319cd9a892ae6c3b9f0329d6ae545d41266e21de`; preview `9c2f3bc8316c51a17cd56d33f0b000866ff827043cd4b325f0a4ce62bc08e010`; controls `d3e3831dd257229e877b5232f6f9e32869783e1b101da10a76920151a7c63e59`.
+- Frame 3: `56f6f14dd25ccdc4034915c5319cd9a892ae6c3b9f0329d6ae545d41266e21de`; preview `9c2f3bc8316c51a17cd56d33f0b000866ff827043cd4b325f0a4ce62bc08e010`; controls `d3e3831dd257229e877b5232f6f9e32869783e1b101da10a76920151a7c63e59`.
+
+Visible values artifact: `D:\civ5-c4m-20261012\previews\strategic-T128-visible-controls-with-values.json`; SHA-256 `c6ccd4bd408c5f1d88d23e4bce3e0640440da1606576f4fbf4768ec29a605457`. It contains all three frames; the last frame has 59 drawn submissions.
+
+### legend
+
+Physical 3834x2120; previews 1917x1060. This capture: **104/125** contexts, 22/22 addins executed, 20 completed. Exact three-frame stability: **True**. Differences: `[{"pair": [1, 2], "changed_pixels": 0, "bbox": null}, {"pair": [2, 3], "changed_pixels": 0, "bbox": null}]`.
+
+- Frame 1: `d4bc5c2cd2ae040911797fbf0791cf2e6d8ee45e71ee6b4e0023a0eadee99c04`; preview `c40170a6adda616ba2e34b11c6b836a02e85ae48669111ffa64b7470e1ece109`; controls `ac938dbc8908b5eddf117b6fe4ed3c22fb7cf40a53848a2bc7868b3bbd9eae0e`.
+- Frame 2: `d4bc5c2cd2ae040911797fbf0791cf2e6d8ee45e71ee6b4e0023a0eadee99c04`; preview `c40170a6adda616ba2e34b11c6b836a02e85ae48669111ffa64b7470e1ece109`; controls `8c323f130071d4be92c9dbd48a9e5e9767e14a074e7e8058d3ec77fbe932ca8a`.
+- Frame 3: `d4bc5c2cd2ae040911797fbf0791cf2e6d8ee45e71ee6b4e0023a0eadee99c04`; preview `c40170a6adda616ba2e34b11c6b836a02e85ae48669111ffa64b7470e1ece109`; controls `8c323f130071d4be92c9dbd48a9e5e9767e14a074e7e8058d3ec77fbe932ca8a`.
+
+Visible values artifact: `D:\civ5-c4m-20261012\previews\legend-T128-visible-controls-with-values.json`; SHA-256 `56f7f08001323c6c748ccda1a6d0051961b80e129c315b9323ad3985d05797cb`. It contains all three frames; the last frame has 66 drawn submissions.
+
+IMPLEMENTER 14a: no host/work/analysis, original Firaxis DLL/EXE, .env or forbidden analysis read; no original game, x86 engine, Computer Use, downloads, kills or deletion. No host implementation, client-bevy, vp-src, existing spec, fixtures, pins, reference, installed-game/mod/save, main or other worktree changes. Only the explicitly requested external impl-status.md is written outside this worktree. Game DATA through own loaders. Pinned CL6, one Lua per process. Local codex/C4m commits only; no push/merge.
+
+D: allocated usage: 39.214 GiB of 40; unique logical bytes 47.884 GiB. Existing and six newly compressed completed text artifacts retain their contents; six before/after hashes are in evidence. Gate waits: 0. Previous model-capacity interruption remains NOT RUN; it was repeated, not relabelled.
+
+Legend control manifests differ only in TopPanel/CurrentTime (14:22 to 14:23 between frames 1 and 2); the nine final images remain stable within their three-frame series. Submitted control values are not a certification of unoccluded glyph pixels.
+
+---
+
 # C6h
 
 **STATUS: PARTIAL — ANALYST under 14a, `codex/C6h`. Implementers receive `client/spec` only.**

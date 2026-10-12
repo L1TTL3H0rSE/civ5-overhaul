@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C4m -->
+**C4m — PARTIAL, pinned CL6.** Ordinary M2 improves from 95 to 106/125; 22 addins execute, 20 complete. M1 707/707, all 1068 inherited SV outcomes and C5b's exact T128 pending boundary remain. C4l/C6h behavior: 319 PASS, 44 NOT RUN. Three-frame P2 captures are stable; TopPanel overlap, loaded anchors and clipped minimap legend remain unresolved. [Evidence](../stand/evidence/c4m-m2.json), [remaining IDs and contracts](spec/c4m-open-questions.md).
+<!-- /C4m -->
+
 **C5b — BLOCKED, IMPLEMENTER 14a, pinned CL6.** The guarded player_v1 adapter, bounded action/input providers and own-window original-control driver are implemented, but strict loading stops at the first native T128 diplomacy decision: the pending original-Lua popup/answer bridge is unavailable. **0/5 human actions; R129→H130 and client/standalone parity NOT RUN.** Full M2 improves to **95/125**, preserving all inherited 93 and 22 executed addins; M1 remains 707/707, self-test and P2 `8f206612…`; SV remains 915/22/131 of 1068. The separate CL5 wire replay reaches H130, without qualifying the original UI. See [evidence](../stand/evidence/c5b-m3.json) and [gaps](spec/c5b-open-questions.md).
 
 <!-- C4i -->
