@@ -14,7 +14,7 @@ def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--toolchain', type=Path, default=here.parents[1] / 'civ5/toolchain')
-    parser.add_argument('--lua-dir', type=Path, default=here.parents[1] / 'civ5-r10/host/out/x64')
+    parser.add_argument('--lua-dir', type=Path, default=here / 'out/core')
     parser.add_argument('--lua-include', type=Path, default=here.parents[1] / 'civ5/vp-src/ThirdPartyLibs/Lua51/include')
     parser.add_argument('--incremental', action='store_true', help='reuse only identity-checked objects from the preceding build')
     args = parser.parse_args()

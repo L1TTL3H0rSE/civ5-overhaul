@@ -318,6 +318,28 @@ void LuaHost::prepareCoreUI() {
     services["UI"] = luaL_ref(state, LUA_REGISTRYINDEX);
     lua_setglobal(state, "UI");
 }
+void LuaHost::installCL8Providers() {
+    require(coreHandle && contexts.empty() && !services.count("Locale"), "CL8 install must precede context capture");
+    // Keep the established non-number Locale receivers beside the native formatter.
+    lua_newtable(state); lua_newtable(state);
+    closure(state, NULL, "Locale", providerIndex);
+    lua_setfield(state, -2, "__index"); lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1); services["Locale"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "Locale");
+    typedef int (__cdecl *Install)(unsigned long long, lua_State *);
+    typedef const char *(__cdecl *Error)();
+    HMODULE library = GetModuleHandleA("civ5core64.dll");
+    Error error = (Error)GetProcAddress(library, "civ5core_last_error");
+    const char *names[] = {"civ5core_lua_install_pending", "civ5core_lua_install_locale", "civ5core_lua_install_city_select"};
+    effects["cl8_install_order"] = J::array();
+    for (int i = 0; i < 3; ++i) {
+        Install install = (Install)GetProcAddress(library, names[i]);
+        require(install && error, std::string("CL8 installer missing: ") + names[i]);
+        if (!install(coreHandle, state)) throw std::runtime_error(error());
+        effects["cl8_install_order"].add(names[i]);
+    }
+    providerState["cl8_installed"] = true;
+}
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;

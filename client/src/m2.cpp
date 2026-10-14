@@ -165,6 +165,8 @@ class Core {
         if (!install(handle, lua.state)) throw std::runtime_error(error());
         lua.coreHandle = handle;
         lua.installCL6Providers();
+        lua.installCL8Providers();
+        report["cl8_providers_installed_before_contexts"] = true;
         report["cl6_providers_installed_before_contexts"] = true;
         report["cl4_ui_installed_before_drain"] = true;
         require(lua.coreGlobals.count("Game") && lua.coreGlobals.count("Players") &&

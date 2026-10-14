@@ -16,6 +16,7 @@ STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
                else 'D:/civ5-c4i-20261012/runs' if REPO.name == 'civ5-c4i'
                else 'D:/civ5-c5b-20261012/runs' if REPO.name == 'civ5-c5b'
                else 'D:/civ5-c4m-20261012/runs' if REPO.name == 'civ5-c4m'
+               else 'D:/civ5-c5d-20261015/runs' if REPO.name == 'civ5-c5d'
                else 'D:/' + REPO.name + '-20261011/runs')
 
 
@@ -37,7 +38,7 @@ def copy_file(source, target):
 def archive_file(source, target):
     """Hard-link finished private run output; writable inputs still use copies."""
     source, target = Path(source).resolve(), Path(target).resolve()
-    if REPO.name != 'civ5-c4m':
+    if REPO.name not in ('civ5-c4m', 'civ5-c5d'):
         return copy_file(source, target)
     assert source.is_relative_to(STORAGE.resolve()) and target.is_relative_to(STORAGE.resolve())
     assert source.is_file() and not target.exists()
