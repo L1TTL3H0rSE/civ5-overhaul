@@ -1,0 +1,1603 @@
+{
+  "provenance": "DATA",
+  "cpk": [
+    {
+      "name": "FormatInteger",
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+      "lines": [
+        {
+          "line": 14,
+          "text": "return locale.ToNumber(lua_math_floor(f), \"#,##0\")"
+        }
+      ]
+    },
+    {
+      "name": "FormatIntegerTimes100",
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+      "lines": [
+        {
+          "line": 15,
+          "text": "return locale.ToNumber(lua_math_floor(f / 100), \"#,##0\")"
+        }
+      ]
+    },
+    {
+      "name": "FormatDecimal",
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimal.lua",
+      "lines": [
+        {
+          "line": 13,
+          "text": "return locale.ToNumber(f, \"#,##0.00\")"
+        }
+      ]
+    },
+    {
+      "name": "FormatDecimalTimes100",
+      "path": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua",
+      "lines": [
+        {
+          "line": 14,
+          "text": "return locale.ToNumber(f / 100, \"#,##0.00\")"
+        }
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "Tag": "TXT_KEY_CITY_STATE_ALLY_TT",
+      "Text": "{1_CivName:textkey} {1_CivName: plural 1?is; other?are;} their current Ally. You need another {2_NumInfluence} [ICON_INFLUENCE] Influence to surpass {1_CivName:textkey} and become their Ally.[NEWLINE][NEWLINE]If a player becomes the Ally of a City-State, they receive extra bonuses relating to that City-State's trait, and they will also receive any luxury and strategic Resources the City-State has connected.",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_CITY_STATE_PERMANENT_ALLY_TT",
+      "Text": "{1_CivName:textkey} {1_CivName: plural 1?is; other?are;} their current Ally. Until their [COLOR_POSITIVE_TEXT]Sphere of Influence[ENDCOLOR] is removed, you cannot remove them from this position.",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_CIV_ROME_SHORT_DESC",
+      "Text": "Rome",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_ITP_TOP_PANEL_GOLD",
+      "Text": "[COLOR:255:235:0:255]{1_GoldPerTurn: number \"'+'#,###'[ICON_GOLD]';'[COLOR:255:60:60:255]-'#,###'[ICON_GOLD]'\"}{2_TotalGold: number \"#,###\"}[/COLOR]",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_POP_STRATEGIC_VIEW_TT",
+      "Text": "Toggles between the Strategic View and Normal Game View.",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_PRODUCTION_UNIT_COMBAT_CLASS",
+      "Text": "({1:textkey} Unit)",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_TOP_PANEL_GOLD",
+      "Text": "[ICON_GOLD][COLOR:255:235:0:255]{1_TotalGold: number \"#,###\"} {2_GoldPerTurn: number \"'(+'#,###')';'[COLOR:255:60:60:255](-'#,###')'\"}[/COLOR]",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_TP_TURN_COUNTER",
+      "Text": "Turn: {1_Nim}",
+      "Gender": null,
+      "Plurality": null
+    },
+    {
+      "Tag": "TXT_KEY_UNIT_WARRIOR",
+      "Text": "Warrior",
+      "Gender": null,
+      "Plurality": null
+    }
+  ],
+  "strategic_control": [
+    {
+      "ID": 39,
+      "Type": "CONTROL_TOGGLE_STRATEGIC_VIEW",
+      "Description": "TXT_KEY_POP_STRATEGIC_VIEW",
+      "Help": null,
+      "DisabledHelp": null,
+      "Button": null,
+      "HotKey": "KB_F10",
+      "HotKeyAlt": null,
+      "HotKeyPriority": 0,
+      "HotKeyPriorityAlt": 0,
+      "AltDown": 0,
+      "AltDownAlt": 0,
+      "ShiftDown": 0,
+      "ShiftDownAlt": 0,
+      "CtrlDown": 0,
+      "CtrlDownAlt": 0
+    }
+  ],
+  "candidate_inventory_count": 435,
+  "cl7_reached_number_forms": 13,
+  "cl7_cases": [
+    {
+      "key": "{1:number}",
+      "arguments": [
+        9223372036854775807
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "9,223,372,036,854,775,807",
+      "expected": "9,223,372,036,854,775,807",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number}",
+      "arguments": [
+        -9223372036854775808
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-9,223,372,036,854,775,808",
+      "expected": "-9,223,372,036,854,775,808",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #}",
+      "arguments": [
+        2147483647
+      ],
+      "kind": 0,
+      "form": 1,
+      "actual": "2147483647",
+      "expected": "2147483647",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"#,##0.00\"}",
+      "arguments": [
+        9007199254740993
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "9,007,199,254,740,993.00",
+      "expected": "9,007,199,254,740,993.00",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "1,234.375",
+      "expected": "1,234.375",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1,234.375",
+      "expected": "-1,234.375",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"#,###\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "1,234",
+      "expected": "1,234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"#,###\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1,234",
+      "expected": "-1,234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"#.##\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "1234.38",
+      "expected": "1234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"#.##\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234.38",
+      "expected": "-1234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'(+'#,###')';'[COLOR:255:60:60:255](-'#,###')'\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "(+1,234)",
+      "expected": "(+1,234)",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'(+'#,###')';'[COLOR:255:60:60:255](-'#,###')'\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "[COLOR:255:60:60:255](-1,234)",
+      "expected": "[COLOR:255:60:60:255](-1,234)",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'##.##;'-'##.##\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "+1234.38",
+      "expected": "+1234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'##.##;'-'##.##\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234.38",
+      "expected": "-1234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'##;'-'##\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "+1234",
+      "expected": "+1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'##;'-'##\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234",
+      "expected": "-1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'#,###'[ICON_GOLD]';'[COLOR:255:60:60:255]-'#,###'[ICON_GOLD]'\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "+1,234[ICON_GOLD]",
+      "expected": "+1,234[ICON_GOLD]",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'#,###'[ICON_GOLD]';'[COLOR:255:60:60:255]-'#,###'[ICON_GOLD]'\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "[COLOR:255:60:60:255]-1,234[ICON_GOLD]",
+      "expected": "[COLOR:255:60:60:255]-1,234[ICON_GOLD]",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'-'##;'+'##\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234",
+      "expected": "-1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'-'##;'+'##\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "+1234",
+      "expected": "+1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "[COLOR_POSITIVE_TEXT]1,234.38",
+      "expected": "[COLOR_POSITIVE_TEXT]1,234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "[COLOR_NEGATIVE_TEXT]-1,234.38",
+      "expected": "[COLOR_NEGATIVE_TEXT]-1,234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "1234",
+      "expected": "1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234",
+      "expected": "-1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #.#}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "1234.4",
+      "expected": "1234.4",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #.#}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234.4",
+      "expected": "-1234.4",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #.##}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "1234.38",
+      "expected": "1234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #.##}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "-1234.38",
+      "expected": "-1234.38",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \\\"'+'##;'[COLOR_RED]-'##\\\"}",
+      "arguments": [
+        1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "+1234",
+      "expected": "+1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \\\"'+'##;'[COLOR_RED]-'##\\\"}",
+      "arguments": [
+        -1234.375
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "[COLOR_RED]-1234",
+      "expected": "[COLOR_RED]-1234",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number #.##}",
+      "arguments": [
+        12.5
+      ],
+      "kind": 2,
+      "form": 1,
+      "actual": "12.5",
+      "expected": "12.5",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"0.00\"}",
+      "arguments": [
+        0.0
+      ],
+      "kind": null,
+      "form": 1,
+      "actual": "0.00",
+      "expected": "0.00",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number}",
+      "arguments": [
+        -0.0
+      ],
+      "kind": 2,
+      "form": 1,
+      "actual": "-0",
+      "expected": "-0",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'##;'-'##\"}",
+      "arguments": [
+        -0.0
+      ],
+      "kind": 2,
+      "form": 1,
+      "actual": "-0",
+      "expected": "-0",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number}",
+      "arguments": [
+        -0.0
+      ],
+      "kind": 3,
+      "form": 1,
+      "actual": "-0",
+      "expected": "-0",
+      "status": "PASS"
+    },
+    {
+      "key": "{1:number \"'+'##;'-'##\"}",
+      "arguments": [
+        -0.0
+      ],
+      "kind": 3,
+      "form": 1,
+      "actual": "-0",
+      "expected": "-0",
+      "status": "PASS"
+    }
+  ],
+  "cl7_limits": [
+    "Only the loaded en_US profile is qualified.",
+    "Dynamic key/form construction remains CL7-40 NOT RUN.",
+    "Actual open-core calls and source grammar are measured; original executable conformance is not claimed."
+  ],
+  "schema": "C4o-locale-data-1",
+  "verified_utc": "2026-10-14T18:36:14.790479+00:00",
+  "qualification": "Corpus candidates are not a runtime trace or all selected winners. CL7 cases retain open-core receipt types and do not prove original EXE parity.",
+  "generated_key_collisions": [
+    {
+      "pattern": "#,##0",
+      "key": "{1: number \"#,##0\"}",
+      "rows": 0
+    },
+    {
+      "pattern": "#,##0.00",
+      "key": "{1: number \"#,##0.00\"}",
+      "rows": 0
+    },
+    {
+      "pattern": "#,###,###,###",
+      "key": "{1: number \"#,###,###,###\"}",
+      "rows": 0
+    },
+    {
+      "pattern": "#",
+      "key": "{1: number \"#\"}",
+      "rows": 0
+    },
+    {
+      "pattern": "#'%'",
+      "key": "{1: number \"#'%'\"}",
+      "rows": 0
+    },
+    {
+      "pattern": "#,##0.###",
+      "key": "{1: number \"#,##0.###\"}",
+      "rows": 0
+    }
+  ],
+  "literal_method_site_counts": {
+    "Compare": 49,
+    "ConvertTextKey": 2429,
+    "GetCurrentLanguage": 3,
+    "GetCurrentSpokenLanguage": 1,
+    "GetHotKeyDescription": 1,
+    "GetSupportedLanguages": 1,
+    "GetSupportedSpokenLanguages": 1,
+    "HasTextKey": 7,
+    "IsNilOrEmpty": 4,
+    "IsNilOrWhitespace": 10,
+    "Length": 3,
+    "Lookup": 613,
+    "LookupLanguage": 3,
+    "SetCurrentLanguage": 2,
+    "SetCurrentSpokenLanguage": 1,
+    "ToLower": 51,
+    "ToNumber": 97,
+    "ToPercent": 10,
+    "ToUpper": 42,
+    "TruncateString": 2
+  },
+  "call_inventory_limit": "Textual member-site survey, including references/comments and losing candidates; aliases or dynamic calls may add methods. Zero sites is not proof of runtime absence.",
+  "numeric_and_case_sites": {
+    "ToNumber": [
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 131,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_PopulationTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 136,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 139,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_PopulationTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 144,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 147,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_PopulationTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 166,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_FoodTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 171,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 174,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_FoodTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 179,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 182,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_FoodTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 201,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_ProductionTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 206,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 209,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_ProductionTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 214,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 217,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_ProductionTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 237,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_GoldTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 242,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 245,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_GoldTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 250,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 253,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_GoldTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 272,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_LandTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 277,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 280,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_LandTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 285,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 288,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_LandTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 307,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_ArmyTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 312,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 315,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_ArmyTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 320,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 323,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_ArmyTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 365,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_ApprovalTable[ iPlayer ], \"#'%'\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 369,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#'%'\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 371,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_ApprovalTable, iPlayer ), \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 375,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 377,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_ApprovalTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 412,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_LiteracyTable[ iPlayer ], \"#'%'\" ));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 416,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#'%'\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 418,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_LiteracyTable, iPlayer ), \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 422,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Demographics.lua",
+        "line": 424,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_LiteracyTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+        "line": 207,
+        "text": "local sNumberPart = Locale.ToNumber(iValue, \"#.#\");"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+        "line": 494,
+        "text": "Controls.MyStrengthValue:SetText(Locale.ToNumber(iMyStrength / 100, \"#.#\"));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+        "line": 971,
+        "text": "Controls.TheirStrengthValue:SetText(Locale.ToNumber(iTheirStrength / 100, \"#.#\"));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 223,
+        "text": "instance.TradeIncomeValue:SetText( Locale.ToNumber( iHappiness, \"#.##\" ) );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 404,
+        "text": "local iUnhappinessFromUnits = Locale.ToNumber( pPlayer:GetUnhappinessFromUnits() / 100, \"#.##\" );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 405,
+        "text": "local iUnhappinessFromCityCount = Locale.ToNumber( pPlayer:GetUnhappinessFromCityCount() / 100, \"#.##\" );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 406,
+        "text": "local iUnhappinessFromCapturedCityCount = Locale.ToNumber( pPlayer:GetUnhappinessFromCapturedCityCount() / 100, \"#.##\" );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 407,
+        "text": "local iUnhappinessFromPop = Locale.ToNumber( pPlayer:GetUnhappinessFromCityPopulation() / 100, \"#.##\" );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 408,
+        "text": "local iUnhappinessFromOccupiedCities = Locale.ToNumber( pPlayer:GetUnhappinessFromOccupiedCities() / 100, \"#.##\" );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 409,
+        "text": "local iUnhappinessFromBuildings = Locale.ToNumber( pPlayer:GetUnhappinessFromCityBuildings() / 100, \"#.##\" );"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.lua",
+        "line": 608,
+        "text": "instance.TradeIncomeValue:SetText( Locale.ToNumber( fUnhappinessTimes100, \"#.##\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/ChooseInternationalTradeRoutePopup.lua",
+        "line": 278,
+        "text": "otherBonuses = otherBonuses .. Locale.Lookup(\"TXT_KEY_CHOOSE_INTERNATIONAL_TRADE_ROUTE_ITEM_INFLUENCE_OTHER\", Locale.ToNumber((iPercent * 100), \"#.#\"));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 131,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_PopulationTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 136,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 139,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_PopulationTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 144,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 147,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_PopulationTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 166,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_FoodTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 171,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 174,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_FoodTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 179,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 182,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_FoodTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 201,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_ProductionTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 206,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 209,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_ProductionTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 214,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 217,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_ProductionTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 237,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_GoldTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 242,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 245,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_GoldTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 250,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 253,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_GoldTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 272,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_LandTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 277,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 280,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_LandTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 285,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 288,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_LandTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 307,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_ArmyTable[ iPlayer ], \"#,###,###,###\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 312,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 315,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_ArmyTable, iPlayer ), \"#,###,###,###\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 320,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#,###,###,###\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 323,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_ArmyTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 365,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_ApprovalTable[ iPlayer ], \"#'%'\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 369,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#'%'\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 371,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_ApprovalTable, iPlayer ), \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 375,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 377,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_ApprovalTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 412,
+        "text": "instance.Value:SetText( Locale.ToNumber(m_LiteracyTable[ iPlayer ], \"#'%'\" ));"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 416,
+        "text": "instance.Best:SetText( Locale.ToNumber(best[1], \"#'%'\") );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 418,
+        "text": "instance.Average:SetText( Locale.ToNumber( GetAverage( m_LiteracyTable, iPlayer ), \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 422,
+        "text": "instance.Worst:LocalizeAndSetText( Locale.ToNumber(worst[1], \"#'%'\" ) );"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+        "line": 424,
+        "text": "instance.Rank:SetText( Locale.ToNumber(GetRank( m_LiteracyTable, iPlayer ), \"#\") );"
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/Lua/InfoAddictFactBook.lua",
+        "line": 279,
+        "text": "return Locale.ToNumber(value, format);"
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/Lua/InfoAddictHistoricalData.lua",
+        "line": 1019,
+        "text": "valuestr = Locale.ToNumber(value, \"#,###,###,###\");"
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/Lua/InfoAddictLib.lua",
+        "line": 103,
+        "text": "return(Locale.ToNumber(diff, \"#.####\") .. \"s\");"
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/Lua/InfoAddictLib.lua",
+        "line": 383,
+        "text": "return Locale.ToNumber(significand, \"#\") .. suffix;"
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/Lua/InfoAddictLib.lua",
+        "line": 385,
+        "text": "return Locale.ToNumber(significand, \"#.#\") .. suffix;"
+      }
+    ],
+    "ToUpper": [
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+        "line": 22,
+        "text": "name = Locale.ToUpper(name);"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+        "line": 451,
+        "text": "Controls.RangedAttackButtonLabel:SetText(Locale.ToUpper(Locale.ConvertTextKey(\"TXT_KEY_INTERFACEMODE_RANGE_ATTACK\")));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+        "line": 471,
+        "text": "Controls.RangedAttackButtonLabel:SetText(Locale.ToUpper(Locale.ConvertTextKey(\"TXT_KEY_INTERFACEMODE_RANGE_ATTACK\")));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+        "line": 801,
+        "text": "local strName = UnitColor(Locale.ToUpper(L(kUnitInfo.Description)));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+        "line": 1697,
+        "text": "local strName = BuildingColor(Locale.ToUpper(L(kBuildingInfo.Description)));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+        "line": 4170,
+        "text": "table.insert(tLines, Locale.ToUpper(L(kImprovementInfo.Description)));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+        "line": 4222,
+        "text": "table.insert(tHeaderLines, Locale.ToUpper(L(kProjectInfo.Description)));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+        "line": 4258,
+        "text": "table.insert(tLines, Locale.ToUpper(L(kProcessInfo.Description)));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/TechHelpInclude.lua",
+        "line": 15,
+        "text": "local civ_locale_toupper = Locale.ToUpper"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/Includes/TradeLogic.lua",
+        "line": 830,
+        "text": "Controls.ProposeButton:SetText( Locale.ToUpper(Locale.ConvertTextKey( \"TXT_KEY_DIPLO_DEMAND_BUTTON\" )));"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "line": 45,
+        "text": "if(Locale.ToUpper(newSave) == Locale.ToUpper(v.DisplayName)) then"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "line": 45,
+        "text": "if(Locale.ToUpper(newSave) == Locale.ToUpper(v.DisplayName)) then"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/ResourceTooltipGenerator.lua",
+        "line": 21,
+        "text": "local strToolTip = \"[COLOR_POSITIVE_TEXT]\" .. strQuantity .. Locale.ToUpper(Locale.ConvertTextKey(pResourceInfo.Description)) .. \"[ENDCOLOR]\";"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1007,
+        "text": "tip = L( \"TXT_KEY_PROGRESS_TOWARDS\", g_scienceTextColor .. Locale.ToUpper( tech.Description ) .. \"[ENDCOLOR]\" ) .. \" \" .. tip .. \"/ \" .. researchCost .. \"[ICON_RESEARCH]\""
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1013,
+        "text": "local tip = g_scienceTextColor .. Locale.ToUpper( L( \"TXT_KEY_STR_TURNS\", researchTurnsLeft ) ) .. \"[ENDCOLOR] \" .. FormatDecimalTimes100( scienceOverflowTimes100 ) .. \"[ICON_RESEARCH]\""
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1066,
+        "text": "tip = L\"TXT_KEY_RESEARCH_FINISHED\" .. \" \" .. g_scienceTextColor .. Locale.ToUpper( tech.Description ) .. \"[ENDCOLOR], \" .. tip"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1161,
+        "text": "tips:append( \" \" .. g_scienceTextColor .. Locale.ToUpper( L( \"TXT_KEY_STR_TURNS\", researchAgreementCounters[playerID] ) ) .. \"[ENDCOLOR]\" )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1481,
+        "text": "tipText = L( \"TXT_KEY_PROGRESS_TOWARDS\", \"[COLOR_YIELD_FOOD]\" .. Locale.ToUpper( gp.Class.Description ) .. \"[ENDCOLOR]\" )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1484,
+        "text": ".. \" [COLOR_YIELD_FOOD]\" .. Locale.ToUpper( L( \"TXT_KEY_STR_TURNS\", gp.Turns ) ) .. \"[ENDCOLOR]\""
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1639,
+        "text": "tips:insert( Locale.ToUpper\"TXT_KEY_UNIQUE_GOLDEN_AGE_ANNOUNCE\" )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1641,
+        "text": "tips:insert( Locale.ToUpper\"TXT_KEY_GOLDEN_AGE_ANNOUNCE\" )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1646,
+        "text": ".. Locale.ToUpper( \"TXT_KEY_SPECIALISTSANDGP_GOLDENAGE_HEADING4_TITLE\" )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1650,
+        "text": ".. Locale.ToUpper( L( \"TXT_KEY_STR_TURNS\", math_ceil((happyNeeded - happyProgress) / (excessHappiness + iGAPReligion + iGAPTrait + iGAPCities)) ) )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 1937,
+        "text": "tips:insert( L( \"TXT_KEY_PROGRESS_TOWARDS\", \"[COLOR_MAGENTA]\" .. Locale.ToUpper\"TXT_KEY_ADVISOR_SCREEN_SOCIAL_POLICY_DISPLAY\" .. \"[ENDCOLOR]\" )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "line": 2534,
+        "text": "tips:insert( ColorizeAbs(numResourceAvailable) .. resource.IconString .. \" \" .. Locale.ToUpper(resource.Description) )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua",
+        "line": 68,
+        "text": "local Locale_ToUpper = Locale.ToUpper"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.lua",
+        "line": 250,
+        "text": "Controls.TitleLabel:SetText( Locale.ToUpper( strShortDescKey ) )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "line": 2060,
+        "text": "local cityName = Locale.ToUpper( city:GetName() )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+        "line": 347,
+        "text": "return  Locale.ToUpper( s:sub(1,1) ) .. Locale.ToLower( s:sub(2) )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+        "line": 50,
+        "text": "local Locale_ToUpper = Locale.ToUpper"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+        "line": 656,
+        "text": "local ideologyTitle = Locale.ToUpper(ideologyName);"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 829,
+        "text": "Controls.ProposeButton:SetText( Locale.ToUpper(Locale.ConvertTextKey( \"TXT_KEY_DIPLO_DEMAND_BUTTON\" )));"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+        "line": 62,
+        "text": "local Locale_ToUpper = Locale.ToUpper"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.lua",
+        "line": 235,
+        "text": "local convertedKey = Locale.ToUpper(localizedCityName);"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+        "line": 238,
+        "text": "if Locale.ToUpper(otherName) == Locale.ToUpper(fileName) then"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+        "line": 238,
+        "text": "if Locale.ToUpper(otherName) == Locale.ToUpper(fileName) then"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+        "line": 260,
+        "text": "if Locale.ToUpper(builtInName) == Locale.ToUpper(fileName) then"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+        "line": 260,
+        "text": "if Locale.ToUpper(builtInName) == Locale.ToUpper(fileName) then"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+        "line": 274,
+        "text": "if Locale.ToUpper(builtInName) == Locale.ToUpper(fileName) then"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_API_Misc.lua",
+        "line": 274,
+        "text": "if Locale.ToUpper(builtInName) == Locale.ToUpper(fileName) then"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_InfoToolTipInclude.lua",
+        "line": 147,
+        "text": "strHelpText = strHelpText .. Locale.ToUpper(L( pUnitInfo.Description ));"
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/IGE_InfoToolTipInclude.lua",
+        "line": 239,
+        "text": "strHelpText = strHelpText .. Locale.ToUpper(L( pBuildingInfo.Description ));"
+      }
+    ],
+    "ToLower": [
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 85,
+        "text": "local mapScriptFileName = Locale.ToLower(PreGame.GetMapScript());"
+      },
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 87,
+        "text": "if(Locale.ToLower(mapEntry.FileName) == mapScriptFileName) then"
+      },
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 142,
+        "text": "local mapScriptFileName = Locale.ToLower(Path.GetFileNameWithoutExtension(PreGame.GetMapScript()));"
+      },
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 146,
+        "text": "if(Locale.ToLower(Path.GetFileNameWithoutExtension(mapEntry.FileName)) == mapScriptFileName) then"
+      },
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 159,
+        "text": "if(Locale.ToLower(Path.GetFileNameWithoutExtension(map.File)) == mapScriptFileName) then"
+      },
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 161,
+        "text": "if(Locale.ToLower(Path.GetFileNameWithoutExtension(row.FileName)) == mapScriptFileName) then"
+      },
+      {
+        "path": "game/Assets/UI/FrontEnd/Multiplayer/GameSetup/MPGameOptions.lua",
+        "line": 212,
+        "text": "if(string.find(Locale.ToLower(mapEntry.FileName), \"continents\") ~= nil) then"
+      },
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/StagingRoom.lua",
+        "line": 1504,
+        "text": "local mapScriptFileName = Locale.ToLower(PreGame.GetMapScript());"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 304,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 372,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 505,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 555,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 634,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 659,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 680,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 701,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 722,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 743,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 764,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 785,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 806,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 860,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 998,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1068,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1103,
+        "text": "searchableList[Locale.ToLower(article.entryName)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1151,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1196,
+        "text": "searchableList[Locale.ToLower(article.entryName)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1219,
+        "text": "searchableList[Locale.ToLower(article.entryName)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1256,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1302,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1339,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1370,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1408,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1445,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1473,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1495,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1535,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1578,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1601,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1629,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1669,
+        "text": "searchableList[Locale.ToLower(article.entryName)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1699,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1723,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 1753,
+        "text": "searchableList[Locale.ToLower(name)] = article;"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 9836,
+        "text": "article = searchableList[Locale.ToLower(searchString)];"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 9937,
+        "text": "lowerCaseSearchString = Locale.ToLower(searchString);"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 9950,
+        "text": "if string.find(Locale.ToLower(v.entryName), lowerCaseSearchString) ~= nil then"
+      },
+      {
+        "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+        "line": 9956,
+        "text": "article = searchableList[Locale.ToLower(partialMatch[1])];"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+        "line": 347,
+        "text": "return  Locale.ToUpper( s:sub(1,1) ) .. Locale.ToLower( s:sub(2) )"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+        "line": 49,
+        "text": "local Locale_ToLower = Locale.ToLower"
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/LUA/PlotHelpManager.lua",
+        "line": 54,
+        "text": "local Locale_ToLower = Locale.ToLower"
+      }
+    ],
+    "ToPercent": [
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 477,
+        "text": "local newVolume = Locale.ToPercent(fNewVolume);"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 493,
+        "text": "local newVolume = Locale.ToPercent(fNewVolumeLevel);"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 520,
+        "text": "Controls.MusicVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_MUSIC_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iMusicVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 521,
+        "text": "Controls.EffectsVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_SF_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iSFXVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 522,
+        "text": "Controls.SpeechVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_SPEECH_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iSpeechVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 523,
+        "text": "Controls.AmbienceVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_AMBIANCE_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iAmbienceVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 762,
+        "text": "Controls.MusicVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_MUSIC_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iMusicVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 763,
+        "text": "Controls.EffectsVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_SF_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iSFXVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 764,
+        "text": "Controls.SpeechVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_SPEECH_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iSpeechVolumeKnobID)) ) );"
+      },
+      {
+        "path": "game/Assets/DLC/UI_4K/Fonts/OptionsMenu.lua",
+        "line": 765,
+        "text": "Controls.AmbienceVolumeSliderValue:SetText( Locale.ConvertTextKey(\"TXT_KEY_OPSCREEN_AMBIANCE_SLIDER\", Locale.ToPercent(GetVolumeKnobValue(iAmbienceVolumeKnobID)) ) );"
+      }
+    ],
+    "GetHotKeyDescription": [
+      {
+        "path": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "line": 652,
+        "text": "local keyDesc = Locale.GetHotKeyDescription(hotKey, controlInfo.CtrlDown, controlInfo.AltDown, controlInfo.ShiftDown);"
+      }
+    ]
+  },
+  "retained_receipt_source": "repo/stand/evidence/cl7-vocabulary.json",
+  "retained_native_textkey_source": "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+}

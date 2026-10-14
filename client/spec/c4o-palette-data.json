@@ -1,0 +1,73 @@
+{
+  "provenance": "DATA",
+  "survey": "All loose installed game and nine-mod XML; declarations only, not a mount-order claim.",
+  "xml_with_color_set_elements": 2,
+  "declaring_files": [
+    {
+      "path": "game/Assets/UI/ColorAtlas.xml",
+      "declared_names": [
+        "Beige_Black",
+        "Beige_Black_Alpha",
+        "White_Black",
+        "Gray_Black",
+        "Dark_Gray_Black",
+        "Gold_Medal",
+        "Silver_Medal",
+        "Bronze_Medal",
+        "Iron_Medal",
+        "Green_Black",
+        "Red_Black",
+        "Gray_Chat",
+        "Magenta_Chat",
+        "Green_Chat",
+        "MenuTitleColors"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/ColorAtlas_Expansion2.xml",
+      "declared_names": [
+        "MenuTitleColors"
+      ]
+    }
+  ],
+  "targets": {
+    "White": false,
+    "COLOR_NEGATIVE_TEXT": false,
+    "Beige_Black_Alpha": true
+  },
+  "declarations": [
+    {
+      "path": "game/Assets/UI/ColorAtlas.xml",
+      "line": 25,
+      "xml": "<ColorSet Name=\"Beige_Black_Alpha\" Color0=\"Beige\" Color1=\"Black,200\" />"
+    }
+  ],
+  "mpl_xml": "game/Assets/UI/InGame/WorldView/MPList.xml",
+  "gameplay_colors": [
+    {
+      "ID": 40,
+      "Type": "COLOR_NEGATIVE_TEXT",
+      "Red": 1.0,
+      "Green": 0.3,
+      "Blue": 0.3,
+      "Alpha": 1.0
+    }
+  ],
+  "schema": "C4o-palette-data-1",
+  "verified_utc": "2026-10-14T18:36:14.790479+00:00",
+  "qualification": "Loose XML declaration inventory; default conclusion requires unchanged owner context/skin registrations. No live dynamic-palette or pixel observation.",
+  "default_declared_colors": {
+    "Color0": [
+      255,
+      255,
+      200,
+      255
+    ],
+    "Color1": [
+      0,
+      0,
+      0,
+      200
+    ]
+  }
+}
