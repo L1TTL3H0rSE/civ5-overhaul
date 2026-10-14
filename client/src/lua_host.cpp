@@ -46,6 +46,20 @@ LuaHost::LuaHost(UI &u)
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
+    if (coreHandle && providerState["synchronous_gameevents_bridge"].boolean()) {
+        typedef int (__cdecl *Disconnect)(unsigned long long);
+        typedef const char *(__cdecl *Error)();
+        HMODULE library = GetModuleHandleA("civ5core64.dll");
+        Disconnect disconnect = (Disconnect)GetProcAddress(library, "civ5core_lua_disconnect_gameevents");
+        Error error = (Error)GetProcAddress(library, "civ5core_last_error");
+        J row = J::object(); row["explicit_disconnect"] = disconnect && disconnect(coreHandle) != 0;
+        if (!row["explicit_disconnect"].boolean()) {
+            row["error"] = error ? error() : "CL8 disconnect export missing";
+            row["fallback"] = "CL8 attached Lua-close hook disconnects before native teardown; no further client dispatch";
+        }
+        try { writeText("client/out/m2-cl8-teardown.json", row.dump()+"\n"); }
+        catch (const std::exception &e) { fprintf(stderr, "CL8 teardown receipt: %s\n", e.what()); }
+    }
     if (ui.vfs.profile["m2"].boolean()) stopCoreTrace(*this);
     lua_close(state);
     for (size_t i = 0; i < queries.size(); ++i) delete queries[i].statement;
@@ -339,6 +353,12 @@ void LuaHost::installCL8Providers() {
         effects["cl8_install_order"].add(names[i]);
     }
     providerState["cl8_installed"] = true;
+    c4lGameEventsNamespace(*this, state); lua_setglobal(state, "GameEvents");
+    Install connect = (Install)GetProcAddress(library, "civ5core_lua_connect_gameevents");
+    require(connect != NULL, "CL8 GameEvents connection missing");
+    if (!connect(coreHandle, state)) throw std::runtime_error(error());
+    providerState["synchronous_gameevents_bridge"] = true;
+    effects["cl8_install_order"].add("civ5core_lua_connect_gameevents");
 }
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
@@ -962,6 +982,14 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 1;
         }
         if (method == "SetText" || method == "LocalizeAndSetText") {
+            // C4-BUTTONVALUE-02 is specific to ordinary Button, not Label/TextButton.
+            if (method == "SetText" && n->type == "Button") {
+                require(lua_gettop(L) <= at, "Button:SetText requires one explicit argument");
+                if (lua_gettop(L) == at) {
+                    const char *value = lua_tostring(L, at); ui.setText(n, value ? value : "");
+                }
+                return 0;
+            }
             std::string s = luaL_checkstring(L, at);
             if (method == "LocalizeAndSetText") {
                 J args = J::array();
