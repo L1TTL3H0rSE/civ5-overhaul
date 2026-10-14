@@ -1,0 +1,1449 @@
+{
+  "schema": 1,
+  "family": "C7-CHOICEUI",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-CHOICEUI.01-01",
+      "rules": [
+        "C7-CHOICEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "c7c-windows.json:TechTree"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "CHOOSETECH accepted",
+        "already_open": false
+      },
+      "expected": {
+        "order": [
+          "Shown",
+          "QueuePopup(InGameUtmost)",
+          "inc semaphore"
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.01-02",
+      "rules": [
+        "C7-CHOICEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "c7c-windows.json:TechTree"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close",
+        "stored_type": "CHOOSETECH"
+      },
+      "expected": {
+        "order": [
+          "Processed immediate",
+          "clear Type",
+          "dec semaphore",
+          "Dequeue"
+        ],
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.01-03",
+      "rules": [
+        "C7-CHOICEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "c7c-windows.json:TechTree"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "legal tech click",
+        "tech": 7,
+        "free_count": 2,
+        "shift": true,
+        "steal_target": -1
+      },
+      "expected": {
+        "native_call": "Network.SendResearch",
+        "args": [
+          7,
+          2,
+          -1,
+          true
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.02-01",
+      "rules": [
+        "C7-CHOICEUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+        "c7c-windows.json:SocialPolicyPopup"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "confirm policy",
+        "id": 12
+      },
+      "expected": {
+        "native_call": "Network.SendUpdatePolicies",
+        "args": [
+          12,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.02-02",
+      "rules": [
+        "C7-CHOICEUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+        "c7c-windows.json:SocialPolicyPopup"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "confirm branch",
+        "id": 3
+      },
+      "expected": {
+        "native_call": "Network.SendUpdatePolicies",
+        "args": [
+          3,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.02-03",
+      "rules": [
+        "C7-CHOICEUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+        "c7c-windows.json:SocialPolicyPopup"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape",
+        "bnw": true,
+        "PolicyConfirm_hidden": true,
+        "TenetConfirm_hidden": true,
+        "ChooseTenet_hidden": true,
+        "ChangeIdeologyConfirm_hidden": false
+      },
+      "expected": {
+        "ChangeIdeologyConfirm_hidden": false,
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.03-01",
+      "rules": [
+        "C7-CHOICEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua",
+        "c7c-windows.json:ChooseIdeologyPopup"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Yes",
+        "player": 0,
+        "branch": 9
+      },
+      "expected": {
+        "native_call": "Network.SendIdeologyChoice",
+        "args": [
+          0,
+          9
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.03-02",
+      "rules": [
+        "C7-CHOICEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua",
+        "c7c-windows.json:ChooseIdeologyPopup"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape",
+        "ViewTenets_visible": true
+      },
+      "expected": {
+        "hide": "ViewTenets",
+        "outer_closed": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.03-03",
+      "rules": [
+        "C7-CHOICEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua",
+        "c7c-windows.json:ChooseIdeologyPopup"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Return"
+      },
+      "expected": {
+        "source_special_handler": false,
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.04-01",
+      "rules": [
+        "C7-CHOICEUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "c7c-windows.json:ChoosePantheonPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "request",
+        "Data2": 1
+      },
+      "expected": {
+        "list": "Game.GetAvailablePantheonBeliefs"
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.04-02",
+      "rules": [
+        "C7-CHOICEUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "c7c-windows.json:ChoosePantheonPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "request",
+        "Data2": 0
+      },
+      "expected": {
+        "list": "Game.GetAvailableReformationBeliefs"
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.04-03",
+      "rules": [
+        "C7-CHOICEUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "c7c-windows.json:ChoosePantheonPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Return",
+        "confirmation_visible": true
+      },
+      "expected": {
+        "hide": "confirmation",
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.05-01",
+      "rules": [
+        "C7-CHOICEUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+        "c7c-windows.json:ChooseReligionPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "request",
+        "Data1": 4,
+        "Data2": 9,
+        "Option1": false
+      },
+      "expected": {
+        "city_xy": [
+          4,
+          9
+        ],
+        "mode": "enhance",
+        "editable_slots": [
+          "follower2",
+          "enhancer"
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.05-02",
+      "rules": [
+        "C7-CHOICEUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+        "c7c-windows.json:ChooseReligionPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape",
+        "ChooseConfirm_visible": true,
+        "ChangeName_visible": true
+      },
+      "expected": {
+        "hide": "ChooseConfirm",
+        "outer_closed": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.05-03",
+      "rules": [
+        "C7-CHOICEUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+        "c7c-windows.json:ChooseReligionPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Return"
+      },
+      "expected": {
+        "consumed": true,
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.06-01",
+      "rules": [
+        "C7-CHOICEUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua",
+        "c7c-windows.json:ChooseFreeItem"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "DisplayPopup",
+        "requested_count": 2
+      },
+      "expected": {
+        "source_error": "only 1 free item supported"
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.06-02",
+      "rules": [
+        "C7-CHOICEUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua",
+        "c7c-windows.json:ChooseFreeItem"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "DisplayPopup",
+        "requested_count": 1,
+        "eligible_count": 3
+      },
+      "expected": {
+        "priority_name": "eUtmost",
+        "confirm_disabled": true
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.06-03",
+      "rules": [
+        "C7-CHOICEUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua",
+        "c7c-windows.json:ChooseFreeItem"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape"
+      },
+      "expected": {
+        "action": "DequeuePopup",
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.07-01",
+      "rules": [
+        "C7-CHOICEUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua",
+        "c7c-windows.json:ChooseFaithGreatPerson"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "DisplayPopup",
+        "requested_count": 1,
+        "displayed_count": 2,
+        "all_disabled": true
+      },
+      "expected": {
+        "visible": true,
+        "confirm_disabled": true
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.07-02",
+      "rules": [
+        "C7-CHOICEUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua",
+        "c7c-windows.json:ChooseFaithGreatPerson"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape"
+      },
+      "expected": {
+        "source_handler_present": false,
+        "synthetic_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.07-03",
+      "rules": [
+        "C7-CHOICEUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua",
+        "c7c-windows.json:ChooseFaithGreatPerson"
+      ],
+      "assets": [
+        "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Confirm",
+        "player": 0,
+        "unit": 8,
+        "pending_count": 1
+      },
+      "expected": {
+        "native_call": "Network.SendFaithGreatPersonChoice",
+        "args": [
+          0,
+          8
+        ],
+        "post": "SetHide(true)"
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.08-01",
+      "rules": [
+        "C7-CHOICEUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "c7c-windows.json:EventChoicePopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "request",
+        "Data1": 0,
+        "Data2": 7
+      },
+      "expected": {
+        "player": 0,
+        "parent": 7
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.08-02",
+      "rules": [
+        "C7-CHOICEUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "c7c-windows.json:EventChoicePopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Confirm",
+        "player": 0,
+        "parent": 7,
+        "choice": 9
+      },
+      "expected": {
+        "native_call": "player.DoEventChoice",
+        "args": [
+          9,
+          7
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.08-03",
+      "rules": [
+        "C7-CHOICEUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "c7c-windows.json:EventChoicePopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape"
+      },
+      "expected": {
+        "action": "SetHide(true)",
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.09-01",
+      "rules": [
+        "C7-CHOICEUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "c7c-windows.json:EventChoicePopupCity"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "request",
+        "Data1": 0,
+        "Data2": 7,
+        "Data3": 4
+      },
+      "expected": {
+        "player": 0,
+        "parent": 7,
+        "city": 4
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.09-02",
+      "rules": [
+        "C7-CHOICEUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "c7c-windows.json:EventChoicePopupCity"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Confirm",
+        "city": 4,
+        "choice": 9
+      },
+      "expected": {
+        "native_call": "city.DoCityEventChoice",
+        "args": [
+          9
+        ],
+        "post": "SetHide(true)"
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.09-03",
+      "rules": [
+        "C7-CHOICEUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "c7c-windows.json:EventChoicePopupCity"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close button",
+        "city_exists": true
+      },
+      "expected": {
+        "camera_effect": true,
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.10-01",
+      "rules": [
+        "C7-CHOICEUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+        "c7c-windows.json:LeagueOverview"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close"
+      },
+      "expected": {
+        "order": [
+          "Processed immediate",
+          "Dequeue",
+          "hide dec semaphore"
+        ],
+        "vote_commands": []
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.10-02",
+      "rules": [
+        "C7-CHOICEUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+        "c7c-windows.json:LeagueOverview"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Return",
+        "ChooseProposal_visible": true
+      },
+      "expected": {
+        "close": "ChooseProposal",
+        "outer_closed": false,
+        "vote_commands": []
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.10-03",
+      "rules": [
+        "C7-CHOICEUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+        "c7c-windows.json:LeagueOverview"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Commit votes",
+        "league": 1,
+        "entry": {
+          "kind": "enact",
+          "proposal": 3,
+          "votes": 2,
+          "choice": null
+        },
+        "remaining": 1
+      },
+      "expected": {
+        "calls": [
+          [
+            "SendLeagueVoteEnact",
+            1,
+            3,
+            2,
+            -1
+          ],
+          [
+            "SendLeagueVoteAbstain",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.11-01",
+      "rules": [
+        "C7-CHOICEUI-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "c7c-windows.json:CityView"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "CHOOSEPRODUCTION",
+        "city_valid": true,
+        "already_city_screen": false
+      },
+      "expected": {
+        "order": [
+          "Processed immediate",
+          "Shown",
+          "UI.DoSelectCityAtPlot"
+        ],
+        "queued_popup": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.11-02",
+      "rules": [
+        "C7-CHOICEUI-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "c7c-windows.json:CityView"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "plain production click",
+        "alt": false,
+        "shift": false,
+        "ctrl": false
+      },
+      "expected": {
+        "native_modifiers": [
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.11-03",
+      "rules": [
+        "C7-CHOICEUI-11"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "c7c-windows.json:CityView"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape",
+        "sale_confirmation_visible": false
+      },
+      "expected": {
+        "action": "exit city screen",
+        "production_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.12-01",
+      "rules": [
+        "C7-CHOICEUI-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "c7c-windows.json:PuppetCityPopup"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "CITY_CAPTURED",
+        "integers": [
+          4,
+          50,
+          6,
+          2,
+          3
+        ],
+        "booleans": [
+          false,
+          true
+        ]
+      },
+      "expected": {
+        "city": 4,
+        "gold": 50,
+        "culture": 6,
+        "great_works": 2,
+        "liberate_recipient": 3,
+        "sphere": false,
+        "conquest": true
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.12-02",
+      "rules": [
+        "C7-CHOICEUI-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "c7c-windows.json:PuppetCityPopup"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape"
+      },
+      "expected": {
+        "action": "GenericPopup.HideWindow",
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.12-03",
+      "rules": [
+        "C7-CHOICEUI-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "c7c-windows.json:PuppetCityPopup"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "ViewCity",
+        "city": 4
+      },
+      "expected": {
+        "temporary_priority": "GenericPopup+1",
+        "city_screen_viewing": true,
+        "gameplay_answer": false
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.13-01",
+      "rules": [
+        "C7-CHOICEUI-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "host/CONTRACT.md:CL5/CL7; c7c-windows.json:answer"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "original": "SendResearch",
+        "tech_type": "TECH_WRITING",
+        "free_count": 2,
+        "steal": -1,
+        "shift": true
+      },
+      "expected": {
+        "command": {
+          "verb": "research_choice",
+          "ENTITY": 1,
+          "X": 2,
+          "Y": -1,
+          "SYMBOL": "TECH_WRITING"
+        }
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.13-02",
+      "rules": [
+        "C7-CHOICEUI-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "host/CONTRACT.md:CL5/CL7; c7c-windows.json:answer"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "original": "Game.CityPushOrder",
+        "city": 4,
+        "order": 1,
+        "alt": false,
+        "shift": false,
+        "ctrl": true,
+        "type": "BUILDING_LIBRARY"
+      },
+      "expected": {
+        "command": {
+          "verb": "production_push",
+          "ENTITY": 4,
+          "X": 1,
+          "Y": 4,
+          "SYMBOL": "BUILDING_LIBRARY"
+        }
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.13-03",
+      "rules": [
+        "C7-CHOICEUI-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "host/CONTRACT.md:CL5/CL7; c7c-windows.json:answer"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "original": "SendFoundPantheon",
+        "pending_domain": "reformation",
+        "type": "BELIEF_SYNTHETIC"
+      },
+      "expected": {
+        "command": {
+          "verb": "reformation",
+          "ENTITY": -1,
+          "X": -1,
+          "Y": -1,
+          "SYMBOL": "BELIEF_SYNTHETIC"
+        }
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.13-04",
+      "rules": [
+        "C7-CHOICEUI-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "host/CONTRACT.md:CL5/CL7; c7c-windows.json:answer"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "original": "city.DoCityEventChoice",
+        "city": 4,
+        "parent": 7,
+        "choice": 9
+      },
+      "expected": {
+        "command": {
+          "verb": "city_event_choice",
+          "ENTITY": 4,
+          "X": 7,
+          "Y": 9,
+          "SYMBOL": "-"
+        }
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.13-05",
+      "rules": [
+        "C7-CHOICEUI-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "host/CONTRACT.md:CL5/CL7; c7c-windows.json:answer"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "original": "SendFaithGreatPersonChoice",
+        "player": 0,
+        "unit": 8
+      },
+      "expected": {
+        "command": null,
+        "gap": "CL-C7C-GREAT-PERSON"
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.14-01",
+      "rules": [
+        "C7-CHOICEUI-14"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua:4-25; game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua:4-62"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+        "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Type": "CONFIRM_CITY_TASK",
+        "Data1": 4,
+        "Data2": "TASK_RAZE",
+        "click": "Yes"
+      },
+      "expected": {
+        "native_call": "Network.SendDoTask",
+        "args": [
+          4,
+          "TASK_RAZE",
+          -1,
+          -1,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.14-02",
+      "rules": [
+        "C7-CHOICEUI-14"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua:4-25; game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua:4-62"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+        "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Type": "CONFIRM_CITY_TASK",
+        "Data1": 4,
+        "Data2": "TASK_RAZE",
+        "click": "No"
+      },
+      "expected": {
+        "gameplay_command": null
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.14-03",
+      "rules": [
+        "C7-CHOICEUI-14"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua:4-25; game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua:4-62"
+      ],
+      "assets": [
+        "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+        "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Type": "ANNEX_CITY",
+        "Data1": 4,
+        "key": "Escape"
+      },
+      "expected": {
+        "action": "HideWindow",
+        "gameplay_command": null
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.15-01",
+      "rules": [
+        "C7-CHOICEUI-15"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua:3-36"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Type": "LIBERATE_MINOR",
+        "Data1": 3,
+        "Data2": 4,
+        "click": "Yes"
+      },
+      "expected": {
+        "native_call": "Network.SendLiberateMinor",
+        "args": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.15-02",
+      "rules": [
+        "C7-CHOICEUI-15"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua:3-36"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Type": "LIBERATE_MINOR",
+        "Data1": 3,
+        "Data2": 4,
+        "click": "No Puppet"
+      },
+      "expected": {
+        "native_call": "Network.SendDoTask",
+        "args": [
+          4,
+          "TASK_CREATE_PUPPET",
+          -1,
+          -1,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "C7-CHOICEUI.15-03",
+      "rules": [
+        "C7-CHOICEUI-15"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua:3-36"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "Type": "LIBERATE_MINOR",
+        "Data1": 3,
+        "Data2": 4,
+        "click": "No Annex"
+      },
+      "expected": {
+        "gameplay_command": null
+      }
+    }
+  ]
+}

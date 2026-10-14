@@ -1,0 +1,1747 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "providers": [
+    {
+      "api": "UI.SaveFileList",
+      "arguments": "table, gameType, autosaveOnly, includeModded",
+      "returns": "one integer N; writes numeric keys 0 through N-1 into the supplied table",
+      "behavior": "gameType uses Lua integer conversion; flags use Lua truthiness. SP normal: Saves/single, Saves/quick, then ModdedSaves/single and ModdedSaves/quick when requested. SP auto: current auto and prev, then modded current auto and prev. Does not clear preexisting table tail. Enumerates FindFirstFile/FindNextFile order, skips directory/hidden/system attributes, no recursive traversal or lexical sort. Normal pattern *.Civ5Save; auto pattern *AutoSave*.Civ5Save. Hotseat uses its single normal or current/previous auto directories. Network normal invokes its normal directory twice, second with auto-name filter; network auto uses current/previous auto.",
+      "failure": "Unsupported gameType writes no entries and returns zero; missing/inaccessible directories add none. Standard ipairs in BOTH selected menus skips key 0; a fresh N=1 table produces no visible row. This is a static source/native mismatch, not a measured original UI result: Q-C7C-FILELIST requires later native table-key and visible-row capture before any normalization. Do not silently assert a one-based native contract.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 581,
+          "expression": "UI.SaveFileList"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 545,
+          "expression": "UI.SaveFileList"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetFileHeader",
+      "arguments": "checked string path; optional second argument",
+      "returns": "one table on successful header parse; zero Lua results on failure",
+      "behavior": "One argument chooses local file. With more than one argument, native OptionalBool reads stack slot 1, NOT slot 2: a path string is truthy even when second argument is false. Cloud parses named Steam file. Fields: ten strings PlayerCivilization, GameSpeed, StartEra, CurrentEra, Difficulty, WorldSize, MapScript, CivilizationName, LeaderName, PlayerColor; TurnNumber and GameType integers; ActivatedMods dense array of {ModID:string,Version:integer}.",
+      "failure": "Missing/unparseable local or cloud header: zero results. Unavailable Steam behavior is not uniformly guarded. No screenshot, timestamp, Title or required-DLC field is invented. Allocation-failure behavior below this header helper is not separately qualified.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 219,
+          "expression": "PreGame.GetFileHeader"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 53,
+          "expression": "PreGame.GetFileHeader"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 59,
+          "expression": "PreGame.GetFileHeader"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 224,
+          "expression": "PreGame.GetFileHeader"
+        }
+      ]
+    },
+    {
+      "api": "UI.GetSavedGameModificationTimeRaw",
+      "arguments": "checked string path",
+      "returns": "success: two integers, high32 then low32 of last-write FILETIME; failure: zero results",
+      "behavior": "Checks last-dot extension using case-insensitive prefix comparison with .Civ5Save or .Civ5Map, then GetFileAttributesExW. Preserve unsigned DWORD bit patterns even when Lua integer transport is signed.",
+      "failure": "Rejected extension or failed attributes: zero results. Missing-dot and malformed UTF-8 recovery are not qualified. Extension test is not a private-root check.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 557,
+          "expression": "UI.GetSavedGameModificationTimeRaw"
+        }
+      ]
+    },
+    {
+      "api": "UI.CompareFileTime",
+      "arguments": "four checked integers: highA,lowA,highB,lowB",
+      "returns": "one integer -1,0,+1",
+      "behavior": "Compare two Windows FILETIME unsigned 64-bit bit patterns. High/low order follows GetSavedGameModificationTimeRaw.",
+      "failure": "Wrong checked argument type: Lua error; no lexical or floating timestamp comparison.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 645,
+          "expression": "UI.CompareFileTime"
+        }
+      ]
+    },
+    {
+      "api": "UI.GetSavedGameModificationTime",
+      "arguments": "checked string path",
+      "returns": "normally one localized string; rejected extension/attributes: zero results",
+      "behavior": "Same extension and attributes gates as Raw. Converts last-write FILETIME to UTC system time, then localization ConvertUTCDateTimetoLocalTZDateTime with default locale/timezone and renders form 1.",
+      "failure": "If FileTimeToSystemTime fails, this wrapper returns count 1 without pushing: for the source single-argument call the result is the original path. This anomalous static branch is not a fabricated nil/empty fallback. Invalid date/runtime rendering needs later measurement.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 227,
+          "expression": "UI.GetSavedGameModificationTime"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 281,
+          "expression": "UI.GetSavedGameModificationTime"
+        }
+      ]
+    },
+    {
+      "api": "UI.DeleteSavedGame",
+      "arguments": "checked string path",
+      "returns": "one boolean",
+      "behavior": "Accepts a last-dot extension whose prefix case-insensitively matches .Civ5Save or .Civ5Map, calls Windows shell delete with undo and no-confirmation flags. True iff accepted path and shell call status is zero; abort flag is not separately checked.",
+      "failure": "Rejected extension or nonzero shell status: false. SaveMenu/LoadMenu ignore this result. This wrapper does not establish containment; M4 must separately restrict all mutations to its PRIVATE root. No-dot unsafe domain remains excluded.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 151,
+          "expression": "UI.DeleteSavedGame"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 125,
+          "expression": "UI.DeleteSavedGame"
+        }
+      ]
+    },
+    {
+      "api": "UI.SaveGame",
+      "arguments": "checked string name",
+      "returns": "zero Lua results",
+      "behavior": "Empty name does not serialize. Otherwise append .Civ5Save unconditionally, including if name already has that suffix; select native hotseat/network/SP/modded save directory and invoke native serializer.",
+      "failure": "No Lua success boolean. Native disk/serializer failure cannot be inferred from a normal Lua return. C5c save-wrapper rules govern writer semantics; M4 uses private v2 publication and independent completion/error receipts.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 26,
+          "expression": "UI.SaveGame"
+        }
+      ]
+    },
+    {
+      "api": "UI.QuickSave",
+      "arguments": "no source arguments",
+      "returns": "zero Lua results",
+      "behavior": "Uses native quicksave directory/name convention from C7-SAVEWRAP; GameMenu closes before this call.",
+      "failure": "Closing the menu or zero-result return is not proof that bytes were written.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 50,
+          "expression": "UI.QuickSave"
+        }
+      ]
+    },
+    {
+      "api": "UI.CopyLastAutoSave",
+      "arguments": "checked string name",
+      "returns": "one boolean: false on the examined wrapper path, even after a copy attempt",
+      "behavior": "Select last autosave by native session mode, build destination with .Civ5Save suffix and attempt overwrite copy when both paths are nonempty. SaveMenu chooses this only for started multiplayer without ForceFreshSave.",
+      "failure": "False is not a reliable copy-failure oracle in this executable. Source ignores result. M4 SP does not need this multiplayer branch; exact latest-file selection remains separately qualified.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 24,
+          "expression": "UI.CopyLastAutoSave"
+        }
+      ]
+    },
+    {
+      "api": "UI.LoadSaveFile",
+      "arguments": "checked string path",
+      "returns": "zero Lua results",
+      "behavior": "Direct native load service entry; distinct from Events.PlayerChoseToLoadGame used by LoadMenu. Preserve C7-LOADFLOW sequencing and generation invalidation.",
+      "failure": "No success Boolean, and invocation alone is not a completed reload. Private v2 must be content-validated before native dispatch; native .Civ5Save parser is not the v2 parser.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": []
+    },
+    {
+      "api": "Steam.GetMaxCloudSaves",
+      "arguments": "no arguments",
+      "returns": "one integer: 10",
+      "behavior": "Fixed ten-slot UI contract.",
+      "failure": "No dynamic quota inference.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 14,
+          "expression": "Steam.GetMaxCloudSaves"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 500,
+          "expression": "Steam.GetMaxCloudSaves"
+        }
+      ]
+    },
+    {
+      "api": "Steam.GetCloudSaveFileName",
+      "arguments": "checked integer slot",
+      "returns": "one string",
+      "behavior": "Formats CloudSave <decimal slot>.Civ5Save. The wrapper has no 1..10 range check.",
+      "failure": "Wrong checked type: Lua error. UI only supplies slots 1..10; other values are not accepted save slots merely because this formatter emits a name.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 35,
+          "expression": "Steam.GetCloudSaveFileName"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 50,
+          "expression": "Steam.GetCloudSaveFileName"
+        }
+      ]
+    },
+    {
+      "api": "Steam.GetCloudSaves",
+      "arguments": "no arguments",
+      "returns": "one table, sparse integer keys 1..10",
+      "behavior": "Remote-storage absent returns empty table. For each existing parseable CloudSave <slot>.Civ5Save, store the same 13-field header projection as GetFileHeader; omit absent/unparseable entries.",
+      "failure": "Allocation failure raises Lua error. Empty slots are absent, not false rows and not a compacted sequence.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 530,
+          "expression": "Steam.GetCloudSaves"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 683,
+          "expression": "Steam.GetCloudSaves"
+        }
+      ]
+    },
+    {
+      "api": "Steam.SaveGameToCloud",
+      "arguments": "Lua integer-converted slot",
+      "returns": "one boolean",
+      "behavior": "Only slots 1..10 proceed. Serialize native save to memory and submit to Steam remote storage. True is the final write result. After a successful quota query, uint32(existing cloud file size - source bytes + second quota output) equal to zero rejects; every nonzero value reaches write, including wrapped subtraction. This is not a greater-than capacity test.",
+      "failure": "Invalid slot, unavailable storage, serializer failure, quota-query failure, zero quota residual or failed write: false. Source ignores result; no cloud access is required or authorized for the M4 private-root implementation. Actual Steam behavior on the wrapped branch remains unmeasured.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 35,
+          "expression": "Steam.SaveGameToCloud"
+        }
+      ]
+    },
+    {
+      "api": "Steam.CopyLastAutoSaveToSteamCloud",
+      "arguments": "Lua integer-converted slot",
+      "returns": "one boolean",
+      "behavior": "Only slots 1..10; copies selected last autosave to Steam. Read source size must be positive and at most 4 MiB on this wrapper path. Same uint32(existing cloud file size - source bytes + second quota output) != 0 gate as SaveGameToCloud; final write result is returned.",
+      "failure": "Invalid slot, absent/unreadable source, unsupported size, allocation/read/storage/quota failure, zero quota residual or failed write: false. Source ignores result. Exact latest-autosave selection and observed Steam failure presentation require Q-C7C-CLOUD.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 33,
+          "expression": "Steam.CopyLastAutoSaveToSteamCloud"
+        }
+      ]
+    },
+    {
+      "api": "Modding.CanLoadSavedGame",
+      "arguments": "checked string path",
+      "returns": "one integer status",
+      "behavior": "0 compatible; 1 file/header failure; 2 missing DLC; 3 DLC not owned; 4 absent required mod ID; 5 installed mod ID but no compatible version. Test DLC before mods. Compatible mod query accepts an installed Version >= saved version with MinCompatibleSaveVersion <= saved version; it does not simply require version equality.",
+      "failure": "Malformed/open failure returns 1. LoadMenu maps status 1 to nil tooltip and then calls checked ConvertTextKey: retain this failure surface rather than inventing an error key.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 380,
+          "expression": "Modding.CanLoadSavedGame"
+        }
+      ]
+    },
+    {
+      "api": "Modding.CanLoadCloudSave",
+      "arguments": "checked integer slot",
+      "returns": "one integer status with same 0..5 meanings",
+      "behavior": "Loads the named CloudSave slot and applies the same requirements checker.",
+      "failure": "Missing/parse failure: 1; allocation failure: Lua error. This path dereferences remote storage without the GetCloudSaves null guard. Cloud unsupported must be an explicit capability gap, not a claim of native graceful fallback.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 378,
+          "expression": "Modding.CanLoadCloudSave"
+        }
+      ]
+    },
+    {
+      "api": "Modding.GetSavedGameRequirements",
+      "arguments": "checked string path",
+      "returns": "two tables: DLC first, mods second",
+      "behavior": "Dense DLC rows {Version:integer,Title:string,DescriptionKey:string}; DescriptionKey is TXT_KEY_ followed by uppercase GUID hex without separators and _DESCRIPTION. Dense mod rows {ID:string,Version:integer,Title:string}.",
+      "failure": "Missing/unparseable file returns two empty tables. Tables are not nil. Header ActivatedMods uses ModID, while this mod-requirements table uses ID.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 389,
+          "expression": "Modding.GetSavedGameRequirements"
+        }
+      ]
+    },
+    {
+      "api": "Modding.GetCloudSaveRequirements",
+      "arguments": "checked integer slot",
+      "returns": "two tables: DLC first, mods second",
+      "behavior": "Dense DLC rows contain Version and Title ONLY; unlike local requirements this wrapper does not insert DescriptionKey. Mod rows contain ID,Version,Title.",
+      "failure": "Absent/unparseable slot: empty tables; allocation failure Lua error; no null-storage guard. Do not copy the local DescriptionKey field into a claimed native cloud result.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 387,
+          "expression": "Modding.GetCloudSaveRequirements"
+        }
+      ]
+    },
+    {
+      "api": "Modding.GetActivatedMods",
+      "arguments": "no arguments",
+      "returns": "one dense table when query executes; zero results on query execution failure",
+      "behavior": "Rows {ID:string,Version:integer}; SELECT ModID, Version from Mods where Activated=1, without ORDER BY. Use C4j owner-nine-active query order for that explicitly qualified UI profile.",
+      "failure": "Current cold ModsDB zero Activated rows is not the loaded-session profile; an empty table is valid only when that actual queried state is empty.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 420,
+          "expression": "Modding.GetActivatedMods"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua",
+          "line": 5,
+          "expression": "Modding.GetActivatedMods"
+        }
+      ]
+    },
+    {
+      "api": "Modding.GetModProperty",
+      "arguments": "checked ID string, checked version integer, checked property string",
+      "returns": "one string when found; zero results when absent/query fails",
+      "behavior": "Bound identity/version/property query; GameMenu reads Name for each active mod.",
+      "failure": "No synthetic title on miss. Source may fail downstream if required metadata is missing.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 422,
+          "expression": "Modding.GetModProperty"
+        }
+      ]
+    },
+    {
+      "api": "Modding.AnyActivatedModsContainPropertyValue",
+      "arguments": "two checked strings: property,value",
+      "returns": "one boolean",
+      "behavior": "Exact joined Mods/ModProperties query requires Mods.Activated=1 and matching ModID AND Version, Name and Value; LIMIT 1. No match/query failure false.",
+      "failure": "String value \"1\" is the reached predicate, not Lua Boolean true.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-SAVE-PROVIDERS",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 158,
+          "expression": "Modding.AnyActivatedModsContainPropertyValue"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 159,
+          "expression": "Modding.AnyActivatedModsContainPropertyValue"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 160,
+          "expression": "Modding.AnyActivatedModsContainPropertyValue"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 648,
+          "expression": "Modding.AnyActivatedModsContainPropertyValue"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GameStarted",
+      "arguments": "no source arguments",
+      "returns": "one boolean",
+      "behavior": "Read the current ICvPreGame session field.",
+      "failure": "Unavailable matching session is an engine gap; no fabricated false.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 23,
+          "expression": "PreGame.GameStarted"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 32,
+          "expression": "PreGame.GameStarted"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 78,
+          "expression": "PreGame.GameStarted"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 107,
+          "expression": "PreGame.GameStarted"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 242,
+          "expression": "PreGame.GameStarted"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 644,
+          "expression": "PreGame.GameStarted"
+        },
+        {
+          "path": "game/Assets/UI/TurnStatusBehavior.lua",
+          "line": 37,
+          "expression": "PreGame.GameStarted"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.IsHotSeatGame",
+      "arguments": "no source arguments",
+      "returns": "one boolean",
+      "behavior": "Read the current ICvPreGame session field.",
+      "failure": "Unavailable matching session is an engine gap; no fabricated false.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 578,
+          "expression": "PreGame.IsHotSeatGame"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 76,
+          "expression": "PreGame.IsHotSeatGame"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 697,
+          "expression": "PreGame.IsHotSeatGame"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 105,
+          "expression": "PreGame.IsHotSeatGame"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 137,
+          "expression": "PreGame.IsHotSeatGame"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.IsInternetGame",
+      "arguments": "no source arguments",
+      "returns": "one boolean",
+      "behavior": "Read the current ICvPreGame session field.",
+      "failure": "Unavailable matching session is an engine gap; no fabricated false.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 73,
+          "expression": "PreGame.IsInternetGame"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.IsMultiplayerGame",
+      "arguments": "no source arguments",
+      "returns": "one boolean",
+      "behavior": "Read the current ICvPreGame session field.",
+      "failure": "Unavailable matching session is an engine gap; no fabricated false.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 23,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 32,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 576,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 645,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 647,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 36,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 105,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 137,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 839,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "game/Assets/UI/InGame/TurnProcessing.lua",
+          "line": 27,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+          "line": 148,
+          "expression": "PreGame.IsMultiplayerGame"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+          "line": 366,
+          "expression": "PreGame.IsMultiplayerGame"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetLoadWBScenario",
+      "arguments": "no source arguments",
+      "returns": "one boolean",
+      "behavior": "Read the current ICvPreGame session field.",
+      "failure": "Unavailable matching session is an engine gap; no fabricated false.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 165,
+          "expression": "PreGame.GetLoadWBScenario"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 159,
+          "expression": "PreGame.GetLoadWBScenario"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetEra",
+      "arguments": "no source arguments",
+      "returns": "one integer",
+      "behavior": "Read the current ICvPreGame session field; loaded database resolves its ID.",
+      "failure": "Do not substitute initial menu cache for loaded state.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 306,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 309,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 109,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 114,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 116,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 244,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 249,
+          "expression": "PreGame.GetEra"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 251,
+          "expression": "PreGame.GetEra"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetGameSpeed",
+      "arguments": "no source arguments",
+      "returns": "one integer",
+      "behavior": "Read the current ICvPreGame session field; loaded database resolves its ID.",
+      "failure": "Do not substitute initial menu cache for loaded state.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 263,
+          "expression": "PreGame.GetGameSpeed"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 350,
+          "expression": "PreGame.GetGameSpeed"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 109,
+          "expression": "PreGame.GetGameSpeed"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 114,
+          "expression": "PreGame.GetGameSpeed"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 244,
+          "expression": "PreGame.GetGameSpeed"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 249,
+          "expression": "PreGame.GetGameSpeed"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+          "line": 344,
+          "expression": "PreGame.GetGameSpeed"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetGameType",
+      "arguments": "no source arguments",
+      "returns": "one integer",
+      "behavior": "Read the current ICvPreGame session field; loaded database resolves its ID.",
+      "failure": "Do not substitute initial menu cache for loaded state.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 111,
+          "expression": "PreGame.GetGameType"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 116,
+          "expression": "PreGame.GetGameType"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 246,
+          "expression": "PreGame.GetGameType"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 251,
+          "expression": "PreGame.GetGameType"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetWorldSize",
+      "arguments": "no source arguments",
+      "returns": "one integer",
+      "behavior": "Read the current ICvPreGame session field; loaded database resolves its ID.",
+      "failure": "Do not substitute initial menu cache for loaded state.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 244,
+          "expression": "PreGame.GetWorldSize"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 332,
+          "expression": "PreGame.GetWorldSize"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 110,
+          "expression": "PreGame.GetWorldSize"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 115,
+          "expression": "PreGame.GetWorldSize"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 245,
+          "expression": "PreGame.GetWorldSize"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 250,
+          "expression": "PreGame.GetWorldSize"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetCivilization",
+      "arguments": "Lua integer-converted player index; missing converts to 0",
+      "returns": "one integer",
+      "behavior": "Read current session player slot. SaveMenu default-name no-argument GetCivilization() therefore uses slot 0.",
+      "failure": "No implicit active-player substitution.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 81,
+          "expression": "PreGame.GetCivilization"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 109,
+          "expression": "PreGame.GetCivilization"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 114,
+          "expression": "PreGame.GetCivilization"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 244,
+          "expression": "PreGame.GetCivilization"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 249,
+          "expression": "PreGame.GetCivilization"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 43,
+          "expression": "PreGame.GetCivilization"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+          "line": 544,
+          "expression": "PreGame.GetCivilization"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetHandicap",
+      "arguments": "Lua integer-converted player index; missing converts to 0",
+      "returns": "one integer",
+      "behavior": "Read current session player slot. SaveMenu default-name no-argument GetCivilization() therefore uses slot 0.",
+      "failure": "No implicit active-player substitution.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 341,
+          "expression": "PreGame.GetHandicap"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 110,
+          "expression": "PreGame.GetHandicap"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 115,
+          "expression": "PreGame.GetHandicap"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 245,
+          "expression": "PreGame.GetHandicap"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 250,
+          "expression": "PreGame.GetHandicap"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetCivilizationDescription",
+      "arguments": "checked integer player index",
+      "returns": "one string",
+      "behavior": "Read current slot custom display string; empty remains empty for the Lua source fallback.",
+      "failure": "Wrong checked type raises Lua error; do not prelocalize a custom name.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 111,
+          "expression": "PreGame.GetCivilizationDescription"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 116,
+          "expression": "PreGame.GetCivilizationDescription"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 246,
+          "expression": "PreGame.GetCivilizationDescription"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 251,
+          "expression": "PreGame.GetCivilizationDescription"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetCivilizationShortDescription",
+      "arguments": "checked integer player index",
+      "returns": "one string",
+      "behavior": "Read current slot custom display string; empty remains empty for the Lua source fallback.",
+      "failure": "Wrong checked type raises Lua error; do not prelocalize a custom name.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 224,
+          "expression": "PreGame.GetCivilizationShortDescription"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 225,
+          "expression": "PreGame.GetCivilizationShortDescription"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 295,
+          "expression": "PreGame.GetCivilizationShortDescription"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 296,
+          "expression": "PreGame.GetCivilizationShortDescription"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 988,
+          "expression": "PreGame.GetCivilizationShortDescription"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 990,
+          "expression": "PreGame.GetCivilizationShortDescription"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetLeaderName",
+      "arguments": "checked integer player index",
+      "returns": "one string",
+      "behavior": "Read current slot custom display string; empty remains empty for the Lua source fallback.",
+      "failure": "Wrong checked type raises Lua error; do not prelocalize a custom name.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 226,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 297,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 80,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 111,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 116,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 246,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 251,
+          "expression": "PreGame.GetLeaderName"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+          "line": 168,
+          "expression": "PreGame.GetLeaderName"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetMapScript",
+      "arguments": "no source arguments",
+      "returns": "one string",
+      "behavior": "Current session map-script/path string.",
+      "failure": "No basename rewrite or default map.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 236,
+          "expression": "PreGame.GetMapScript"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 314,
+          "expression": "PreGame.GetMapScript"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 110,
+          "expression": "PreGame.GetMapScript"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 115,
+          "expression": "PreGame.GetMapScript"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 245,
+          "expression": "PreGame.GetMapScript"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 250,
+          "expression": "PreGame.GetMapScript"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.IsVictory",
+      "arguments": "Lua integer-converted victory ID",
+      "returns": "one boolean",
+      "behavior": "Read native ICvPreGame victory flag for that ID. GameMenu requires exactly true when including a victory row.",
+      "failure": "Loaded-session provider remains a CL9 dependency; C7c establishes wrapper shape, not current bundle success.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 364,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+          "line": 195,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 161,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 267,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 502,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 607,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 663,
+          "expression": "PreGame.IsVictory"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+          "line": 1710,
+          "expression": "PreGame.IsVictory"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetGameOption",
+      "arguments": "Lua number-convertible ID or checked string key",
+      "returns": "one integer when lookup succeeds; zero results when missing",
+      "behavior": "Keep numeric and symbolic overloads, native found/missing distinction and zero versus absent.",
+      "failure": "Missing is not integer zero. Invalid checked key is Lua error.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 385,
+          "expression": "PreGame.GetGameOption"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 649,
+          "expression": "PreGame.GetGameOption"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+          "line": 186,
+          "expression": "PreGame.GetGameOption"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+          "line": 208,
+          "expression": "PreGame.GetGameOption"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.SetGameOption",
+      "arguments": "checked string key, Boolean or checked integer value",
+      "returns": "zero results",
+      "behavior": "Boolean maps to 0/1; numeric uses checked integer. Calls the current PreGame setter. LoadScreen disables three MP options for non-MP.",
+      "failure": "This setup/session mutation is not a gameplay player_v1 decision; CL9 must qualify its loaded-session semantics.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 70,
+          "expression": "PreGame.SetGameOption"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 37,
+          "expression": "PreGame.SetGameOption"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 38,
+          "expression": "PreGame.SetGameOption"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 39,
+          "expression": "PreGame.SetGameOption"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.SetLoadFileName",
+      "arguments": "checked string path; optional second argument",
+      "returns": "zero results",
+      "behavior": "Uses the same slot-1 optional-Boolean quirk as GetFileHeader when a second argument is present. Sets current load filename/cloud state and metadata through PreGame.",
+      "failure": "LoadMenu only reaches it in MP routes; not the SP load entry.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 52,
+          "expression": "PreGame.SetLoadFileName"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 58,
+          "expression": "PreGame.SetLoadFileName"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.SetWorldSize",
+      "arguments": "Lua integer-converted ID",
+      "returns": "zero results",
+      "behavior": "Sets current PreGame world size in LoadMenu MP preparation.",
+      "failure": "Native ID domain and side effects are delegated to matching PreGame service.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 65,
+          "expression": "PreGame.SetWorldSize"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.ReadActiveSlotCountFromSaveGame",
+      "arguments": "no arguments; uses current load filename/cloud flag",
+      "returns": "one integer; default -1 when no usable header",
+      "behavior": "Reads selected saved setup and delegates active-slot count/header-version interpretation to current ICvPreGame.",
+      "failure": "No file/open/header means -1; cloud unavailable storage path is not uniformly guarded.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 71,
+          "expression": "PreGame.ReadActiveSlotCountFromSaveGame"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 74,
+          "expression": "PreGame.ReadActiveSlotCountFromSaveGame"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 77,
+          "expression": "PreGame.ReadActiveSlotCountFromSaveGame"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 79,
+          "expression": "PreGame.ReadActiveSlotCountFromSaveGame"
+        }
+      ]
+    },
+    {
+      "api": "UI.GetCurrentGameState",
+      "arguments": "no arguments",
+      "returns": "one integer; -1 if no current state object",
+      "behavior": "Current application state, used by LoadMenu to show/hide blocking background.",
+      "failure": "Not the core turn phase and not a Boolean.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 578,
+          "expression": "UI.GetCurrentGameState"
+        }
+      ]
+    },
+    {
+      "api": "UI.SetInterfaceMode",
+      "arguments": "Lua integer-converted mode",
+      "returns": "zero results",
+      "behavior": "Native interface-mode service; GameMenu restores selection mode. Reuse C5c mode gates/events.",
+      "failure": "No gameplay success implied.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 182,
+          "expression": "UI.SetInterfaceMode"
+        },
+        {
+          "path": "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+          "line": 20,
+          "expression": "UI.SetInterfaceMode"
+        },
+        {
+          "path": "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+          "line": 10,
+          "expression": "UI.SetInterfaceMode"
+        }
+      ]
+    },
+    {
+      "api": "UI.incTurnTimerSemaphore",
+      "arguments": "no source arguments",
+      "returns": "zero results",
+      "behavior": "Native UI turn-timer semaphore operation. Preserve exact source ordering and C5c timer behavior; unrelated to host human-wait timeout.",
+      "failure": "Do not infer a save/choice acknowledgement.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 31,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+          "line": 703,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+          "line": 1211,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua",
+          "line": 341,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+          "line": 187,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+          "line": 584,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua",
+          "line": 181,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua",
+          "line": 180,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+          "line": 255,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+          "line": 269,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+          "line": 100,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+          "line": 188,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+          "line": 109,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+          "line": 140,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+          "line": 62,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+          "line": 127,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+          "line": 67,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+          "line": 81,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+          "line": 53,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+          "line": 322,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 1383,
+          "expression": "UI.incTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua",
+          "line": 2712,
+          "expression": "UI.incTurnTimerSemaphore"
+        }
+      ]
+    },
+    {
+      "api": "UI.decTurnTimerSemaphore",
+      "arguments": "no source arguments",
+      "returns": "zero results",
+      "behavior": "Native UI turn-timer semaphore operation. Preserve exact source ordering and C5c timer behavior; unrelated to host human-wait timeout.",
+      "failure": "Do not infer a save/choice acknowledgement.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 41,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+          "line": 653,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+          "line": 1214,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseIdeologyPopup.lua",
+          "line": 371,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+          "line": 196,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+          "line": 604,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua",
+          "line": 184,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua",
+          "line": 183,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+          "line": 258,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+          "line": 272,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+          "line": 103,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+          "line": 191,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+          "line": 112,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+          "line": 144,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+          "line": 65,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+          "line": 130,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+          "line": 70,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+          "line": 84,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+          "line": 56,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+          "line": 333,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+          "line": 1387,
+          "expression": "UI.decTurnTimerSemaphore"
+        },
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua",
+          "line": 2717,
+          "expression": "UI.decTurnTimerSemaphore"
+        }
+      ]
+    },
+    {
+      "api": "UI.IsTouchScreenEnabled",
+      "arguments": "no arguments",
+      "returns": "one boolean",
+      "behavior": "Current executable touch-input capability.",
+      "failure": "Ordinary desktop profile is separate DATA; not all systems return false.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 509,
+          "expression": "UI.IsTouchScreenEnabled"
+        }
+      ]
+    },
+    {
+      "api": "UI.ExitGame",
+      "arguments": "no arguments",
+      "returns": "zero results",
+      "behavior": "Requests application exit via native service.",
+      "failure": "M4 exact reload is not this exit operation; no engine/game execution was performed by C7c.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 475,
+          "expression": "UI.ExitGame"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.SetCivilization",
+      "arguments": "Lua integer-converted player slot, civilization ID",
+      "returns": "zero results",
+      "behavior": "Forwards both integers to current PreGame setter; missing values convert to zero. LoadScreen uses slot 0 and civilization -1 on its unavailable-civilization branch.",
+      "failure": "Loaded-session semantics require CL-C7C-SESSION; this is not a gameplay civilization-change command.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 84,
+          "expression": "PreGame.SetCivilization"
+        }
+      ]
+    },
+    {
+      "api": "UI.SetDontShowPopups",
+      "arguments": "Lua truth-converted value",
+      "returns": "zero results",
+      "behavior": "Forward to current UI suppression service; false drains through inherited C5c suppression rules rather than pretending every popup was answered.",
+      "failure": "Missing native UI service is an integration gap.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 26,
+          "expression": "UI.SetDontShowPopups"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 109,
+          "expression": "UI.SetDontShowPopups"
+        }
+      ]
+    },
+    {
+      "api": "UI.IsLoadedGame",
+      "arguments": "no consumed arguments; source uses UI:IsLoadedGame()",
+      "returns": "one boolean",
+      "behavior": "Current UI loaded-game state; the extra colon receiver is ignored by this no-argument wrapper.",
+      "failure": "Do not derive solely from whether a filename string is nonempty.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+          "line": 141,
+          "expression": "UI:IsLoadedGame"
+        }
+      ]
+    },
+    {
+      "api": "UI.GetMapPreview",
+      "arguments": "optional string map path, default empty",
+      "returns": "zero results for case-insensitive .lua extension; otherwise result count from ICvMapLoader.GetMapPreview",
+      "behavior": "Source MapUtilities uses map metadata; delegate map-format reading to the matching core service. The wrapper is not a thumbnail extractor from a save file.",
+      "failure": "Missing map-preview implementation remains CL-C7C-SESSION; do not invent preview fields, mark valid maps invalid, or launch a game.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "game/Assets/Gameplay/Lua/MapUtilities.lua",
+          "line": 26,
+          "expression": "UI.GetMapPreview"
+        }
+      ]
+    },
+    {
+      "api": "Path.GetFileNameWithoutExtension",
+      "arguments": "checked string, length retained",
+      "returns": "one string",
+      "behavior": "C2-ENV-14/16: take basename after last slash/backslash, remove last extension; preserve case and dot segments, .hidden gives empty. No filesystem access or canonicalization.",
+      "failure": "Wrong checked string is Lua error; embedded-NUL domain remains inherited boundary.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+          "line": 587,
+          "expression": "Path.GetFileNameWithoutExtension"
+        },
+        {
+          "path": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+          "line": 483,
+          "expression": "Path.GetFileNameWithoutExtension"
+        },
+        {
+          "path": "game/Assets/Gameplay/Lua/MapUtilities.lua",
+          "line": 15,
+          "expression": "Path.GetFileNameWithoutExtension"
+        },
+        {
+          "path": "game/Assets/Gameplay/Lua/MapUtilities.lua",
+          "line": 30,
+          "expression": "Path.GetFileNameWithoutExtension"
+        }
+      ]
+    },
+    {
+      "api": "PreGame.GetCivilizationColor",
+      "arguments": "checked integer player slot",
+      "returns": "one integer",
+      "behavior": "Current PreGame civilization/player-color ID used by included EUI_core_library; resolve against loaded PlayerColors/Colors.",
+      "failure": "Wrong checked argument is Lua error; no default palette on a missing session.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PREGAME",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+          "line": 547,
+          "expression": "PreGame.GetCivilizationColor"
+        }
+      ]
+    },
+    {
+      "api": "UI.GetScratchDeal",
+      "arguments": "no consumed source arguments",
+      "returns": "one gamecore Lua deal object; nil if native object absent",
+      "behavior": "Included EUI libraries capture the CURRENT shared UI scratch deal through the core Lua bridge. C2-GAME-menu-12 and C5e govern lifetime, clear/reuse and diplomacy restrictions; this is not a fresh independent deal per include.",
+      "failure": "Missing core bridge is an engine gap. Do not fabricate a nonnil empty deal or use idle-only methods during pending diplomacy without the C5e qualified read bridge.",
+      "provenance": "BINARY",
+      "area": "UI-C7C-PRESENTATION",
+      "scope": "native wrapper; valid live service unless stated",
+      "source_sites": [
+        {
+          "path": "mods/(2) Vox Populi/Core Files/Overrides/DiploRelationships.lua",
+          "line": 22,
+          "expression": "UI.GetScratchDeal"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+          "line": 161,
+          "expression": "UI.GetScratchDeal"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+          "line": 42,
+          "expression": "UI.GetScratchDeal"
+        },
+        {
+          "path": "mods/(3a) VP - EUI Compatibility Files/LUA/EUI_tooltip_library.lua",
+          "line": 72,
+          "expression": "UI.GetScratchDeal"
+        }
+      ]
+    }
+  ],
+  "native_header_fields": {
+    "strings": [
+      "PlayerCivilization",
+      "GameSpeed",
+      "StartEra",
+      "CurrentEra",
+      "Difficulty",
+      "WorldSize",
+      "MapScript",
+      "CivilizationName",
+      "LeaderName",
+      "PlayerColor"
+    ],
+    "integers": [
+      "TurnNumber",
+      "GameType"
+    ],
+    "arrays": {
+      "ActivatedMods": {
+        "ModID": "string",
+        "Version": "integer"
+      }
+    }
+  },
+  "scope": "Exact source-reaching wrappers, qualified native branches and named failure boundaries. Private v2/cloud capability policy is separate from native behavior."
+}

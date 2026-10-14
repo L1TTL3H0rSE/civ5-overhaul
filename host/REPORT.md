@@ -1,3 +1,52 @@
+# C7c
+
+**STATUS: PARTIAL — ANALYST under14a, `codex/C7c`. Implementers receive
+`client/spec` only.** [Contract](../client/spec/c7c-contract.md),
+[window handoff](../client/spec/c7c-handoff.md),
+[verification](../client/spec/c7c-verification.json),
+[UNKNOWN ledger](../client/spec/c7c-unresolved.md),
+[provenance](../client/spec/c7c-provenance.md).
+
+**Save/load4/4; mandatory-choice12/12; splash/turn10/10; M2 tail4/4;
+nine named engine dependency groups;87 rules,277 vectors.** These are bounded
+contracts with explicit gaps, not executed-window or M4 acceptance counts.
+The source seal contains226 hashed inputs,35 contexts and recursive include
+precedence;56 native save-related providers cover20 include-closure files.
+
+Save/list/header/FILETIME/requirements/delete/cloud/session returns and failure
+paths are contracted. Native list keys0…N−1 conflict with source ipairs and
+retain a reference proposal. Locale case uses the hash-bound embedded full
+Unicode/locale/context path, including expansions and old-version differences.
+Original choice messages map to existing CL5/CL7 commands or named gaps;
+source-local queue/acknowledgement order is distinct from global delivery.
+Ordinary EndGameShow is a typed event, and ordinary razing emits city/replay
+messages rather than a new modal. Cards and zoom/fade controls remain2D.
+
+M2 row103 now has the TextButton text-extent/bounds/reanchor contract; row71
+the eligible Denmark Pak/DDS identity; row118 reload flags and profile scales;
+row95 the exact public float/format path. Actual normal-window pixels, final
+art mode and CL9's exact tooltip rerun remain unclaimed. M4-P1 private autos,
+healthy v2 publication and exact reload policy remain unchanged.
+
+Eight computational families have79 resolved groups and eight UNKNOWNs.
+All ten suites/self-tests pass schema/reference checks;132 inherited vector
+files remain byte-identical. No game, engine, original DLL, client preview,
+attached Lua, native-context, pixel or ten-turn test ran. Source hashes,
+protected paths, new-file sizes and private-address boundary were checked.
+
+Ghidra11.0.3:14 launches with3G heap,13 successful scripts, one corrected
+finder compile failure despite process exit0,94 distinct exports. REA:one
+static session with31 evidence records, complete bundle saved before successful
+close; its Ghidra12.1.4 provider is identified separately. No monitor/analysis
+Java remains. Every analyzer/open admission passed8192MiB free commit and all
+disk gates passed10/60GiB. **Three early rechecks violated the required60-second
+cadence**; one further nominal60-second wait measured59.903s. All samples and
+the correction are disclosed; no process was killed or file deleted for space.
+
+Local contract/data commit `ef85d4c`, family/vector commit `09bcc6f`; this
+section belongs to the third handoff commit. Only the explicitly requested
+final pipeline status is written outside this worktree. No push/merge.
+
 # C4o
 
 **STATUS: PARTIAL — ANALYST under14a, `codex/C4o`. Implementers receive `client/spec` only.** [Contract](../client/spec/c4o-contract.md), [HUD call paths](../client/spec/c4o-hud-paths.json), [all19 context outcomes](../client/spec/c4o-handoff.md), [validation](../client/spec/c4o-validation.json), [UNKNOWN proposals](../client/spec/c4o-unresolved.md), [provenance](../client/spec/c4o-provenance.md).

@@ -1,0 +1,923 @@
+{
+  "schema": 1,
+  "family": "C7-CASE",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-CASE.01-01",
+      "rules": [
+        "C7-CASE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-ROUTE; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Locale.ToUpper",
+        "input": "roma",
+        "matching_translation": null,
+        "formatter_locale": "en_US"
+      },
+      "expected": {
+        "pattern": "{1: upper}",
+        "form": 1,
+        "result": "ROMA"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.01-02",
+      "rules": [
+        "C7-CASE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-ROUTE; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Locale.ToLower",
+        "input": "TXT_KEY_SYNTHETIC",
+        "matching_translation": "Рим",
+        "formatter_locale": "en_US"
+      },
+      "expected": {
+        "pattern": "{1: lower}",
+        "form": 1,
+        "result": "рим"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.01-03",
+      "rules": [
+        "C7-CASE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-ROUTE; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Locale.ToUpper",
+        "input": "i",
+        "formatter_locale": "tr_TR",
+        "os_locale": "en_US"
+      },
+      "expected": {
+        "result": "İ",
+        "locale_used": "tr_TR"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-01",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "ёж",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ЁЖ",
+        "utf8_hex": "d081d096"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-02",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "ЁЖ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ёж",
+        "utf8_hex": "d191d0b6"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-03",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "é",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "É",
+        "utf8_hex": "c389"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-04",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "É",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "é",
+        "utf8_hex": "c3a9"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-05",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "я",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "Я",
+        "utf8_hex": "d0af"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-06",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Ѐ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ѐ",
+        "utf8_hex": "d190"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-07",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "é",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "É",
+        "utf8_hex": "45cc81"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.02-08",
+      "rules": [
+        "C7-CASE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-ROUTE"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "É́",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "é́",
+        "utf8_hex": "c3a9cc81"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-01",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "ß",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "SS",
+        "utf8_hex": "5353"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-02",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "ﬁ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "FI",
+        "utf8_hex": "4649"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-03",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "ﬃ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "FFI",
+        "utf8_hex": "464649"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-04",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "ŉ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ʼN",
+        "utf8_hex": "cabc4e"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-05",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "ΐ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "Ϊ́",
+        "utf8_hex": "ce99cc88cc81"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-06",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "և",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ԵՒ",
+        "utf8_hex": "d4b5d592"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.03-07",
+      "rules": [
+        "C7-CASE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "ẞ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ß"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.04-01",
+      "rules": [
+        "C7-CASE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOWER; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "ΟΣ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ος"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.04-02",
+      "rules": [
+        "C7-CASE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOWER; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "ΟΣΑ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "οσα"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.04-03",
+      "rules": [
+        "C7-CASE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOWER; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Σ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "σ"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.04-04",
+      "rules": [
+        "C7-CASE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOWER; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "ΑΣ́",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ας́"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.05-01",
+      "rules": [
+        "C7-CASE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-LOWER; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Iİ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "ii̇"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.05-02",
+      "rules": [
+        "C7-CASE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-LOWER; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Iİ",
+        "locale": "tr_TR"
+      },
+      "expected": {
+        "text": "ıi"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.05-03",
+      "rules": [
+        "C7-CASE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-LOWER; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "iı",
+        "locale": "az_AZ"
+      },
+      "expected": {
+        "text": "İI"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.05-04",
+      "rules": [
+        "C7-CASE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-LOWER; UI-C7C-CASE-UPPER"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "İ",
+        "locale": "tr_TR"
+      },
+      "expected": {
+        "text": "i"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.06-01",
+      "rules": [
+        "C7-CASE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Í",
+        "locale": "lt_LT"
+      },
+      "expected": {
+        "text": "i̇́"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.06-02",
+      "rules": [
+        "C7-CASE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Ì",
+        "locale": "lt_LT"
+      },
+      "expected": {
+        "text": "i̇̀"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.06-03",
+      "rules": [
+        "C7-CASE-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-LOCALE; UI-C7C-CASE-CONTEXT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "i̇",
+        "locale": "lt_LT"
+      },
+      "expected": {
+        "text": "I"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.07-01",
+      "rules": [
+        "C7-CASE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "𐐀",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "𐐨"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.07-02",
+      "rules": [
+        "C7-CASE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "𐐨",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "𐐀"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.07-03",
+      "rules": [
+        "C7-CASE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "upper",
+        "text": "你好🙂ꭰ",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "你好🙂ꭰ"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-CASE.07-04",
+      "rules": [
+        "C7-CASE-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-CASE-TABLES"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "lower",
+        "text": "Ა",
+        "locale": "en_US"
+      },
+      "expected": {
+        "text": "Ა"
+      },
+      "confidence": "high"
+    }
+  ]
+}

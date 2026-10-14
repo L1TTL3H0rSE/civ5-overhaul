@@ -1,0 +1,4183 @@
+{
+  "schema": 1,
+  "provenance": "CORPUS",
+  "qualification": "Exact call-site inventory, including local helpers and control variables. No runtime receiver types or executed branch coverage inferred. Provider contracts in c7c-save-providers.json and inherited host/public-source contracts.",
+  "calls": [
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 3,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"SupportFunctions\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"InstanceManager\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 6,
+      "expression": "include",
+      "arguments": [
+        "\"MapUtilities\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 9,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"GameOption\"",
+        "\"Text\"",
+        "Controls.SetupOptions"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 12,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"GameOption\"",
+        "\"Text\"",
+        "Controls.VictoryConditions"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 15,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"GameOption\"",
+        "\"Text\"",
+        "Controls.AdvancedOptions"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 18,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"ModEntryInstance\"",
+        "\"Text\"",
+        "Controls.ModsStack"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 31,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 41,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 49,
+      "expression": "OnReturn",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 50,
+      "expression": "UI.QuickSave",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 58,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "Controls.SaveMenu",
+        "PopupPriority.SaveMenu"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 66,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "Controls.LoadMenu",
+        "PopupPriority.LoadMenu"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 74,
+      "expression": "Events.UserRequestClose",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 84,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "Controls.OptionsMenu_InGame",
+        "PopupPriority.OptionsMenu"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 92,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MENU_RETURN_MM_WARN\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 100,
+      "expression": "Game.DoControl",
+      "arguments": [
+        "ControlTypes.CONTROL_RESTART_GAME"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 107,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 108,
+      "expression": "OnMainMenu",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 110,
+      "expression": "Game.DoControl",
+      "arguments": [
+        "ControlTypes.CONTROL_RETIRE"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 111,
+      "expression": "OnReturn",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 119,
+      "expression": "OnLeave",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 120,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 146,
+      "expression": "Game.IsGameMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 148,
+      "expression": "Game.IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 151,
+      "expression": "Matchmaking.IsHost",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 158,
+      "expression": "Modding.AnyActivatedModsContainPropertyValue",
+      "arguments": [
+        "\"DisableQuickSave\"",
+        "\"1\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 159,
+      "expression": "Modding.AnyActivatedModsContainPropertyValue",
+      "arguments": [
+        "\"DisableLoadGameOption\"",
+        "\"1\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 160,
+      "expression": "Modding.AnyActivatedModsContainPropertyValue",
+      "arguments": [
+        "\"DisableSaveGameOption\"",
+        "\"1\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 164,
+      "expression": "Game.IsGameMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 164,
+      "expression": "Game.IsStaticTutorialActive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 165,
+      "expression": "PreGame.GetLoadWBScenario",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 167,
+      "expression": "Game.GetStartTurn",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 169,
+      "expression": "Game.CanDoControl",
+      "arguments": [
+        "ControlTypes.CONTROL_RETIRE"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 170,
+      "expression": "Game.GetGameTurn",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 172,
+      "expression": "Game.CanDoControl",
+      "arguments": [
+        "ControlTypes.CONTROL_RESTART_GAME"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 182,
+      "expression": "UI.SetInterfaceMode",
+      "arguments": [
+        "InterfaceModeTypes.INTERFACEMODE_SELECTION"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 184,
+      "expression": "OnEnter",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 192,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "OnShowHide"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 198,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 202,
+      "expression": "pPlayer:GetLeaderType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 204,
+      "expression": "GameInfo.Leader_Traits",
+      "arguments": [
+        "\"LeaderType ='\"..leader.Type..\"'\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 210,
+      "expression": "IconHookup",
+      "arguments": [
+        "leader.PortraitIndex",
+        "128",
+        "leader.IconAtlas",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 213,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 215,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "iPlayer",
+        "64",
+        "Controls.CivIcon",
+        "Controls.CivIconBG",
+        "Controls.CivIconShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 218,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 218,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 219,
+      "expression": "pPlayer:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 221,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "myCivInfo.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 221,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "gameTrait.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 221,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "gameTrait.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 222,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 224,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 224,
+      "expression": "PreGame.GetCivilizationShortDescription",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 225,
+      "expression": "PreGame.GetCivilizationShortDescription",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 225,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "gameTrait.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 225,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "gameTrait.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 226,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 229,
+      "expression": "pPlayer:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 231,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "myCivInfo.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 231,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "gameTrait.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 231,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "gameTrait.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 232,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "leaderDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 236,
+      "expression": "PreGame.GetMapScript",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 238,
+      "expression": "MapUtilities.GetBasicInfo",
+      "arguments": [
+        "mapScript"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 240,
+      "expression": "IconHookup",
+      "arguments": [
+        "mapInfo.IconIndex",
+        "64",
+        "mapInfo.IconAtlas",
+        "Controls.TypeIcon"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 241,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "mapInfo.Name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 244,
+      "expression": "PreGame.GetWorldSize",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 246,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.SizeIcon"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 247,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 249,
+      "expression": "IconHookup",
+      "arguments": [
+        "6",
+        "64",
+        "\"WORLDSIZE_ATLAS\"",
+        "Controls.SizeIcon"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 250,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_RANDOM_MAP_SIZE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 254,
+      "expression": "Players[*]:GetHandicapType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 254,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 256,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.DifficultyIcon"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 257,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 263,
+      "expression": "PreGame.GetGameSpeed",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 265,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.SpeedIcon"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 266,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 274,
+      "expression": "g_GameOptionIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 275,
+      "expression": "g_VictoryConditionsIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 276,
+      "expression": "g_AdvancedOptionIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 281,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 285,
+      "expression": "pPlayer:GetLeaderType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 287,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 290,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 290,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 291,
+      "expression": "pPlayer:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 293,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.DetailsCiv",
+        "availableTextExtent",
+        "Locale.ConvertTextKey(myCivInfo.ShortDescription)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 293,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "myCivInfo.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 294,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.DetailsLeader",
+        "availableTextExtent",
+        "pPlayer:GetNickName()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 294,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 295,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 295,
+      "expression": "PreGame.GetCivilizationShortDescription",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 296,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.DetailsCiv",
+        "availableTextExtent",
+        "PreGame.GetCivilizationShortDescription(0)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 296,
+      "expression": "PreGame.GetCivilizationShortDescription",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 297,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.DetailsLeader",
+        "availableTextExtent",
+        "PreGame.GetLeaderName(0)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 297,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 299,
+      "expression": "pPlayer:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 301,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.DetailsCiv",
+        "availableTextExtent",
+        "Locale.ConvertTextKey(myCivInfo.ShortDescription)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 301,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "myCivInfo.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 302,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.DetailsLeader",
+        "availableTextExtent",
+        "Locale.ConvertTextKey(leaderDescription)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 302,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "leaderDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 306,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 307,
+      "expression": "g_GameOptionIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 309,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_START_ERA\"",
+        "Locale.ConvertTextKey(GameInfo.Eras[PreGame.GetEra()].Description)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 309,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "GameInfo.Eras[PreGame.GetEra()].Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 309,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 314,
+      "expression": "PreGame.GetMapScript",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 317,
+      "expression": "GameInfo.MapScripts",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 325,
+      "expression": "g_GameOptionIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 327,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_AD_MAP_TYPE_SETTING\"",
+        "Locale.ConvertTextKey(mapScript.Name)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 327,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "mapScript.Name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 332,
+      "expression": "PreGame.GetWorldSize",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 334,
+      "expression": "g_GameOptionIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 336,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_AD_MAP_SIZE_SETTING\"",
+        "Locale.ConvertTextKey(info.Description)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 336,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 341,
+      "expression": "PreGame.GetHandicap",
+      "arguments": [
+        "Game.GetActivePlayer()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 341,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 343,
+      "expression": "g_GameOptionIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 345,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_AD_HANDICAP_SETTING\"",
+        "Locale.ConvertTextKey(info.Description)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 345,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 350,
+      "expression": "PreGame.GetGameSpeed",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 352,
+      "expression": "g_GameOptionIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 354,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_AD_GAME_SPEED_SETTING\"",
+        "Locale.ConvertTextKey(info.Description)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 354,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 359,
+      "expression": "g_VictoryConditionsIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 361,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_VICTORYS_FORMAT\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 363,
+      "expression": "GameInfo.Victories",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 364,
+      "expression": "PreGame.IsVictory",
+      "arguments": [
+        "row.ID"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 365,
+      "expression": "g_VictoryConditionsIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 367,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "row.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 378,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 384,
+      "expression": "GameInfo.GameOptions",
+      "arguments": [
+        "conditions"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 385,
+      "expression": "PreGame.GetGameOption",
+      "arguments": [
+        "option.Type"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 387,
+      "expression": "g_AdvancedOptionIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 389,
+      "expression": "controlTable.Text:LocalizeAndSetText",
+      "arguments": [
+        "option.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 417,
+      "expression": "g_ActivatedModsIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 420,
+      "expression": "Modding.GetActivatedMods",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 421,
+      "expression": "ipairs",
+      "arguments": [
+        "activatedMods"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 422,
+      "expression": "Modding.GetModProperty",
+      "arguments": [
+        "v.ID",
+        "v.Version",
+        "\"Name\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 423,
+      "expression": "Locale.TruncateString",
+      "arguments": [
+        "title",
+        "30",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 425,
+      "expression": "table.insert",
+      "arguments": [
+        "sortedActivatedMods",
+        "{ID=v.ID,Version=v.Version,Title=title}"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 428,
+      "expression": "table.sort",
+      "arguments": [
+        "sortedActivatedMods",
+        "function(a,b)returnLocale.Compare(a.Title,b.Title)==-1end"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 428,
+      "expression": "Locale.Compare",
+      "arguments": [
+        "a.Title",
+        "b.Title"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 430,
+      "expression": "ipairs",
+      "arguments": [
+        "sortedActivatedMods"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 431,
+      "expression": "g_ActivatedModsIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 432,
+      "expression": "controlTable.Text:SetText",
+      "arguments": [
+        "string.format(\"%s (v. %i)\",v.Title,v.Version)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 432,
+      "expression": "string.format",
+      "arguments": [
+        "\"%s (v. %i)\"",
+        "v.Title",
+        "v.Version"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 452,
+      "expression": "OnReturn",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 461,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 466,
+      "expression": "OnLeave",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 470,
+      "expression": "UIManager:SetUICursor",
+      "arguments": [
+        "1"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 473,
+      "expression": "Events.ExitToMainMenu",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 475,
+      "expression": "UI.ExitGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 490,
+      "expression": "PopulateGameData",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 491,
+      "expression": "PopulateGameOptions",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 492,
+      "expression": "PopulateModData",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 499,
+      "expression": "OnReturn",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 501,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnGameMenuActivePlayerChanged"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 504,
+      "expression": "PopulateGameData",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 505,
+      "expression": "PopulateGameOptions",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 506,
+      "expression": "PopulateModData",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 509,
+      "expression": "UI.IsTouchScreenEnabled",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 1,
+      "expression": "include",
+      "arguments": [
+        "\"InstanceManager\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 2,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 3,
+      "expression": "include",
+      "arguments": [
+        "\"SupportFunctions\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"UniqueBonuses\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"MapUtilities\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 13,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"LoadButton\"",
+        "\"Button\"",
+        "Controls.LoadFileButtonStack"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 14,
+      "expression": "Steam.GetMaxCloudSaves",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 23,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 23,
+      "expression": "PreGame.GameStarted",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 24,
+      "expression": "UI.CopyLastAutoSave",
+      "arguments": [
+        "Controls.NameBox:GetText()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 26,
+      "expression": "UI.SaveGame",
+      "arguments": [
+        "Controls.NameBox:GetText()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 32,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 32,
+      "expression": "PreGame.GameStarted",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 33,
+      "expression": "Steam.CopyLastAutoSaveToSteamCloud",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 35,
+      "expression": "Steam.SaveGameToCloud",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 43,
+      "expression": "ipairs",
+      "arguments": [
+        "g_SavedGames"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 44,
+      "expression": "Locale.Length",
+      "arguments": [
+        "v.DisplayName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 45,
+      "expression": "Locale.ToUpper",
+      "arguments": [
+        "newSave"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 45,
+      "expression": "Locale.ToUpper",
+      "arguments": [
+        "v.DisplayName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 54,
+      "expression": "ipairs",
+      "arguments": [
+        "g_SavedGames"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 56,
+      "expression": "DoSaveToSteamCloud",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 62,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_OVERWRITE_TXT\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 67,
+      "expression": "DoSaveToFile",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 71,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 72,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 78,
+      "expression": "PreGame.GameStarted",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 79,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 80,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 81,
+      "expression": "PreGame.GetCivilization",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 83,
+      "expression": "GameInfo.Civilization_Leaders",
+      "arguments": [
+        "\"CivilizationType = '\"..civInfo.Type..\"'\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 85,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "leader.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 90,
+      "expression": "Game.GetTimeString",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 93,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_DEFAULT_GAME_CONFIGURATION_NAME\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 105,
+      "expression": "g_SelectedEntry.Instance.SelectHighlight:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 107,
+      "expression": "PreGame.GameStarted",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 108,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 109,
+      "expression": "SetSaveInfoToCiv",
+      "arguments": [
+        "PreGame.GetCivilization()",
+        "PreGame.GetGameSpeed()",
+        "PreGame.GetEra()",
+        "0",
+        "PreGame.GetHandicap()",
+        "PreGame.GetWorldSize()",
+        "PreGame.GetMapScript()",
+        "nil",
+        "PreGame.GetLeaderName(iPlayer)",
+        "PreGame.GetCivilizationDescription(iPlayer)",
+        "Players[iPlayer]:GetCurrentEra()",
+        "PreGame.GetGameType()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 109,
+      "expression": "PreGame.GetCivilization",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 109,
+      "expression": "PreGame.GetGameSpeed",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 109,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 110,
+      "expression": "PreGame.GetHandicap",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 110,
+      "expression": "PreGame.GetWorldSize",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 110,
+      "expression": "PreGame.GetMapScript",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 111,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 111,
+      "expression": "PreGame.GetCivilizationDescription",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 111,
+      "expression": "Players[*]:GetCurrentEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 111,
+      "expression": "PreGame.GetGameType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 113,
+      "expression": "Matchmaking.GetLocalID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 114,
+      "expression": "SetSaveInfoToCiv",
+      "arguments": [
+        "PreGame.GetCivilization()",
+        "PreGame.GetGameSpeed()",
+        "PreGame.GetEra()",
+        "0",
+        "PreGame.GetHandicap()",
+        "PreGame.GetWorldSize()",
+        "PreGame.GetMapScript()",
+        "nil",
+        "PreGame.GetLeaderName(iPlayer)",
+        "PreGame.GetCivilizationDescription(iPlayer)",
+        "PreGame.GetEra()",
+        "PreGame.GetGameType()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 114,
+      "expression": "PreGame.GetCivilization",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 114,
+      "expression": "PreGame.GetGameSpeed",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 114,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 115,
+      "expression": "PreGame.GetHandicap",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 115,
+      "expression": "PreGame.GetWorldSize",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 115,
+      "expression": "PreGame.GetMapScript",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 116,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 116,
+      "expression": "PreGame.GetCivilizationDescription",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 116,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 116,
+      "expression": "PreGame.GetGameType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 122,
+      "expression": "ValidateText",
+      "arguments": [
+        "text"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 130,
+      "expression": "OnSave",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 139,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CONFIRM_TXT\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 151,
+      "expression": "UI.DeleteSavedGame",
+      "arguments": [
+        "g_SelectedEntry.FileName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 154,
+      "expression": "ipairs",
+      "arguments": [
+        "g_SavedGames"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 156,
+      "expression": "DoSaveToSteamCloud",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 161,
+      "expression": "DoSaveToFile",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 164,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 167,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 184,
+      "expression": "UIManager:IsModal",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 185,
+      "expression": "UIManager:PopModal",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 187,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 190,
+      "expression": "SetSelected",
+      "arguments": [
+        "nil"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 200,
+      "expression": "GetDefaultSaveName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 202,
+      "expression": "SetSelected",
+      "arguments": [
+        "nil"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 203,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 209,
+      "expression": "g_SelectedEntry.Instance.SelectHighlight:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 216,
+      "expression": "entry.Instance.SelectHighlight:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 219,
+      "expression": "PreGame.GetFileHeader",
+      "arguments": [
+        "entry.FileName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 227,
+      "expression": "UI.GetSavedGameModificationTime",
+      "arguments": [
+        "entry.FileName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 230,
+      "expression": "SetSaveInfoToCiv",
+      "arguments": [
+        "header.PlayerCivilization",
+        "header.GameSpeed",
+        "header.StartEra",
+        "header.TurnNumber",
+        "header.Difficulty",
+        "header.WorldSize",
+        "header.MapScript",
+        "date",
+        "header.LeaderName",
+        "header.CivilizationName",
+        "header.CurrentEra",
+        "header.GameType"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 234,
+      "expression": "SetSaveInfoToEmptyCloudSave",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 236,
+      "expression": "SetSaveInfoToNone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 242,
+      "expression": "PreGame.GameStarted",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 243,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 244,
+      "expression": "SetSaveInfoToCiv",
+      "arguments": [
+        "PreGame.GetCivilization()",
+        "PreGame.GetGameSpeed()",
+        "PreGame.GetEra()",
+        "Game.GetElapsedGameTurns()",
+        "PreGame.GetHandicap()",
+        "PreGame.GetWorldSize()",
+        "PreGame.GetMapScript()",
+        "nil",
+        "PreGame.GetLeaderName(iPlayer)",
+        "PreGame.GetCivilizationDescription(iPlayer)",
+        "Players[iPlayer]:GetCurrentEra()",
+        "PreGame.GetGameType()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 244,
+      "expression": "PreGame.GetCivilization",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 244,
+      "expression": "PreGame.GetGameSpeed",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 244,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 244,
+      "expression": "Game.GetElapsedGameTurns",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 245,
+      "expression": "PreGame.GetHandicap",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 245,
+      "expression": "PreGame.GetWorldSize",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 245,
+      "expression": "PreGame.GetMapScript",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 246,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 246,
+      "expression": "PreGame.GetCivilizationDescription",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 246,
+      "expression": "Players[*]:GetCurrentEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 246,
+      "expression": "PreGame.GetGameType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 248,
+      "expression": "Matchmaking.GetLocalID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 249,
+      "expression": "SetSaveInfoToCiv",
+      "arguments": [
+        "PreGame.GetCivilization()",
+        "PreGame.GetGameSpeed()",
+        "PreGame.GetEra()",
+        "0",
+        "PreGame.GetHandicap()",
+        "PreGame.GetWorldSize()",
+        "PreGame.GetMapScript()",
+        "nil",
+        "PreGame.GetLeaderName(iPlayer)",
+        "PreGame.GetCivilizationDescription(iPlayer)",
+        "PreGame.GetEra()",
+        "PreGame.GetGameType()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 249,
+      "expression": "PreGame.GetCivilization",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 249,
+      "expression": "PreGame.GetGameSpeed",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 249,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 250,
+      "expression": "PreGame.GetHandicap",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 250,
+      "expression": "PreGame.GetWorldSize",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 250,
+      "expression": "PreGame.GetMapScript",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 251,
+      "expression": "PreGame.GetLeaderName",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 251,
+      "expression": "PreGame.GetCivilizationDescription",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 251,
+      "expression": "PreGame.GetEra",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 251,
+      "expression": "PreGame.GetGameType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 292,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MULTIPLAYER_HOTSEAT_GAME\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 295,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MULTIPLAYER_STRING\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 298,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_SINGLE_PLAYER\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 307,
+      "expression": "IconHookup",
+      "arguments": [
+        "22",
+        "128",
+        "\"LEADER_ATLAS\"",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 308,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 309,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 314,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "civ.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 315,
+      "expression": "GameInfo.Civilization_Leaders",
+      "arguments": [
+        "\"CivilizationType = '\"..civ.Type..\"'\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 317,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "leader.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 318,
+      "expression": "IconHookup",
+      "arguments": [
+        "leader.PortraitIndex",
+        "128",
+        "leader.IconAtlas",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 320,
+      "expression": "IconLookup",
+      "arguments": [
+        "civ.PortraitIndex",
+        "64",
+        "civ.IconAtlas"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 324,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "civ.ShortDescription"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 340,
+      "expression": "MapUtilities.GetBasicInfo",
+      "arguments": [
+        "mapScript"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 341,
+      "expression": "IconHookup",
+      "arguments": [
+        "mapInfo.IconIndex",
+        "64",
+        "mapInfo.IconAtlas",
+        "Controls.MapType"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 342,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "mapInfo.Name"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 347,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.MapSize"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 348,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 360,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.Handicap"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 361,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 373,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.SpeedIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 374,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 397,
+      "expression": "IconHookup",
+      "arguments": [
+        "22",
+        "128",
+        "\"LEADER_ATLAS\"",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 440,
+      "expression": "IconHookup",
+      "arguments": [
+        "22",
+        "128",
+        "\"LEADER_ATLAS\"",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 475,
+      "expression": "string.find",
+      "arguments": [
+        "file",
+        "\"\\.+\\(.+)%.\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 484,
+      "expression": "string.byte",
+      "arguments": [
+        "text",
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 496,
+      "expression": "string.byte",
+      "arguments": [
+        "text",
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 503,
+      "expression": "ipairs",
+      "arguments": [
+        "invalidCharArray"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 504,
+      "expression": "string.find",
+      "arguments": [
+        "text",
+        "ch"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 511,
+      "expression": "string.byte",
+      "arguments": [
+        "text",
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 522,
+      "expression": "SetSelected",
+      "arguments": [
+        "nil"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 523,
+      "expression": "g_InstanceManager:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 525,
+      "expression": "SetSaveInfoToNone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 530,
+      "expression": "Steam.GetCloudSaves",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 536,
+      "expression": "g_InstanceManager:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 545,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_STEAM_EMPTY_SAVE\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 548,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 549,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 553,
+      "expression": "GameInfo.Civilization_Leaders",
+      "arguments": [
+        "\"CivilizationType = '\"..civ.Type..\"'\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 554,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "leader.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 555,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "civ.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 558,
+      "expression": "Locale.IsNilOrWhitespace",
+      "arguments": [
+        "data.CivilizationName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 562,
+      "expression": "Locale.IsNilOrWhitespace",
+      "arguments": [
+        "data.LeaderName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 566,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_RANDOM_LEADER_CIV\"",
+        "leaderDescription",
+        "civName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 569,
+      "expression": "instance.ButtonText:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_STEAMCLOUD_SAVE\"",
+        "i",
+        "title"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 570,
+      "expression": "instance.Button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "function()SetSelected(g_SavedGames[i]);end"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 570,
+      "expression": "SetSelected",
+      "arguments": [
+        "g_SavedGames[i]"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 576,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 578,
+      "expression": "PreGame.IsHotSeatGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 581,
+      "expression": "UI.SaveFileList",
+      "arguments": [
+        "savedGames",
+        "gameType",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 583,
+      "expression": "ipairs",
+      "arguments": [
+        "savedGames"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 584,
+      "expression": "g_InstanceManager:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 587,
+      "expression": "Path.GetFileNameWithoutExtension",
+      "arguments": [
+        "v"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 595,
+      "expression": "TruncateString",
+      "arguments": [
+        "instance.ButtonText",
+        "instance.Button:GetSizeX()",
+        "displayName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 595,
+      "expression": "instance.Button:GetSizeX",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 597,
+      "expression": "instance.Button:SetVoid1",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 598,
+      "expression": "instance.Button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "function()SetSelected(g_SavedGames[i]);end"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 598,
+      "expression": "SetSelected",
+      "arguments": [
+        "g_SavedGames[i]"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 614,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "Controls.SaveMapMenu",
+        "PopupPriority.SaveMapMenu"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 626,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 635,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 644,
+      "expression": "PreGame.GameStarted",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 645,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 647,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 648,
+      "expression": "Modding.AnyActivatedModsContainPropertyValue",
+      "arguments": [
+        "\"DisableSaveMapOption\"",
+        "\"1\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 649,
+      "expression": "PreGame.GetGameOption",
+      "arguments": [
+        "GameOptionTypes.GAMEOPTION_LOCK_MODS"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 650,
+      "expression": "UIManager:IsModal",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 660,
+      "expression": "GetDefaultSaveName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 662,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 663,
+      "expression": "OnEditBoxChange",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+      "line": 666,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 1,
+      "expression": "include",
+      "arguments": [
+        "\"InstanceManager\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 2,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 3,
+      "expression": "include",
+      "arguments": [
+        "\"SupportFunctions\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"UniqueBonuses\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"MapUtilities\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 8,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"LoadButton\"",
+        "\"InstanceRoot\"",
+        "Controls.LoadFileButtonStack"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 9,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"ReferencedPackageInstance\"",
+        "\"Label\"",
+        "Controls.ReferencedPackagesStack"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 33,
+      "expression": "UIManager:SetUICursor",
+      "arguments": [
+        "1"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 35,
+      "expression": "Events.PlayerChoseToLoadGame",
+      "arguments": [
+        "Steam.GetCloudSaveFileName(g_iSelected)",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 35,
+      "expression": "Steam.GetCloudSaveFileName",
+      "arguments": [
+        "g_iSelected"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 37,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 41,
+      "expression": "Events.PlayerChoseToLoadGame",
+      "arguments": [
+        "thisLoadFile"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 43,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 50,
+      "expression": "Steam.GetCloudSaveFileName",
+      "arguments": [
+        "g_iSelected"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 52,
+      "expression": "PreGame.SetLoadFileName",
+      "arguments": [
+        "thisLoadFile",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 53,
+      "expression": "PreGame.GetFileHeader",
+      "arguments": [
+        "thisLoadFile",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 58,
+      "expression": "PreGame.SetLoadFileName",
+      "arguments": [
+        "thisLoadFile"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 59,
+      "expression": "PreGame.GetFileHeader",
+      "arguments": [
+        "thisLoadFile"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 65,
+      "expression": "PreGame.SetWorldSize",
+      "arguments": [
+        "worldInfo.ID"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 69,
+      "expression": "Network.IsDedicatedServer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 70,
+      "expression": "PreGame.SetGameOption",
+      "arguments": [
+        "\"GAMEOPTION_PITBOSS\"",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 71,
+      "expression": "Matchmaking.HostServerGame",
+      "arguments": [
+        "strGameName",
+        "PreGame.ReadActiveSlotCountFromSaveGame()",
+        "false"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 71,
+      "expression": "PreGame.ReadActiveSlotCountFromSaveGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 73,
+      "expression": "PreGame.IsInternetGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 74,
+      "expression": "Matchmaking.HostInternetGame",
+      "arguments": [
+        "strGameName",
+        "PreGame.ReadActiveSlotCountFromSaveGame()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 74,
+      "expression": "PreGame.ReadActiveSlotCountFromSaveGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 76,
+      "expression": "PreGame.IsHotSeatGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 77,
+      "expression": "Matchmaking.HostHotSeatGame",
+      "arguments": [
+        "strGameName",
+        "PreGame.ReadActiveSlotCountFromSaveGame()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 77,
+      "expression": "PreGame.ReadActiveSlotCountFromSaveGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 79,
+      "expression": "Matchmaking.HostLANGame",
+      "arguments": [
+        "strGameName",
+        "PreGame.ReadActiveSlotCountFromSaveGame()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 79,
+      "expression": "PreGame.ReadActiveSlotCountFromSaveGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 83,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 97,
+      "expression": "UpdateControlStates",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 98,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 112,
+      "expression": "UpdateControlStates",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 113,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 125,
+      "expression": "UI.DeleteSavedGame",
+      "arguments": [
+        "g_FileList[g_iSelected]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 126,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 137,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 146,
+      "expression": "g_ReferencedPackages:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 149,
+      "expression": "ipairs",
+      "arguments": [
+        "g_SavedGameModsRequired"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 150,
+      "expression": "g_ReferencedPackages:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 153,
+      "expression": "Locale.HasTextKey",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 154,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 159,
+      "expression": "string.format",
+      "arguments": [
+        "\"%s... \"",
+        "string.sub(name,1,truncateWidth)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 159,
+      "expression": "string.sub",
+      "arguments": [
+        "name",
+        "1",
+        "truncateWidth"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 162,
+      "expression": "string.format",
+      "arguments": [
+        "\"[ICON_BULLET] %s (v. %i)\"",
+        "name",
+        "v.Version"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 164,
+      "expression": "referencedPackage.Label:SetText",
+      "arguments": [
+        "text"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 173,
+      "expression": "g_ReferencedPackages:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 176,
+      "expression": "ipairs",
+      "arguments": [
+        "g_SavedGameDLCRequired"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 177,
+      "expression": "g_ReferencedPackages:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 180,
+      "expression": "print",
+      "arguments": [
+        "v.DescriptionKey"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 181,
+      "expression": "Locale.HasTextKey",
+      "arguments": [
+        "v.DescriptionKey"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 182,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "v.DescriptionKey"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 185,
+      "expression": "Locale.HasTextKey",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 186,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 192,
+      "expression": "string.format",
+      "arguments": [
+        "\"%s... \"",
+        "string.sub(name,1,truncateWidth)"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 192,
+      "expression": "string.sub",
+      "arguments": [
+        "name",
+        "1",
+        "truncateWidth"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 197,
+      "expression": "referencedPackage.Label:SetText",
+      "arguments": [
+        "text"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 212,
+      "expression": "g_InstanceList[*].SelectHighlight:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 218,
+      "expression": "g_InstanceList[*].SelectHighlight:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 224,
+      "expression": "PreGame.GetFileHeader",
+      "arguments": [
+        "g_FileList[g_iSelected]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 236,
+      "expression": "GetDisplayName",
+      "arguments": [
+        "g_FileList[g_iSelected]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 240,
+      "expression": "TruncateString",
+      "arguments": [
+        "Controls.SaveFileName",
+        "Controls.DetailsBox:GetSizeX()",
+        "name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 265,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MULTIPLAYER_HOTSEAT_GAME\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 268,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MULTIPLAYER_STRING\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 271,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_SINGLE_PLAYER\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 281,
+      "expression": "UI.GetSavedGameModificationTime",
+      "arguments": [
+        "g_FileList[g_iSelected]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 292,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 293,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 300,
+      "expression": "IconHookup",
+      "arguments": [
+        "22",
+        "128",
+        "\"LEADER_ATLAS\"",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 304,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "civ.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 305,
+      "expression": "IconLookup",
+      "arguments": [
+        "civ.PortraitIndex",
+        "64",
+        "civ.IconAtlas"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 309,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "civ.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 317,
+      "expression": "GameInfo.Civilization_Leaders",
+      "arguments": [
+        "\"CivilizationType = '\"..civ.Type..\"'\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 319,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "leader.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 320,
+      "expression": "IconHookup",
+      "arguments": [
+        "leader.PortraitIndex",
+        "128",
+        "leader.IconAtlas",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 333,
+      "expression": "MapUtilities.GetBasicInfo",
+      "arguments": [
+        "header.MapScript"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 334,
+      "expression": "IconHookup",
+      "arguments": [
+        "mapInfo.IconIndex",
+        "64",
+        "mapInfo.IconAtlas",
+        "Controls.MapType"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 335,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "mapInfo.Name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 340,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.MapSize"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 341,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 353,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.Handicap"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 354,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 366,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "64",
+        "info.IconAtlas",
+        "Controls.SpeedIcon"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 367,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "info.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 378,
+      "expression": "Modding.CanLoadCloudSave",
+      "arguments": [
+        "g_iSelected"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 380,
+      "expression": "Modding.CanLoadSavedGame",
+      "arguments": [
+        "g_FileList[g_iSelected]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 387,
+      "expression": "Modding.GetCloudSaveRequirements",
+      "arguments": [
+        "g_iSelected"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 389,
+      "expression": "Modding.GetSavedGameRequirements",
+      "arguments": [
+        "g_FileList[g_iSelected]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 404,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "errorTooltips[canLoadSaveResult]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 413,
+      "expression": "SetSaveInfoToNone",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 416,
+      "expression": "SetSaveInfoToNone",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 448,
+      "expression": "IconHookup",
+      "arguments": [
+        "22",
+        "128",
+        "\"LEADER_ATLAS\"",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 483,
+      "expression": "Path.GetFileNameWithoutExtension",
+      "arguments": [
+        "file"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 488,
+      "expression": "SetSelected",
+      "arguments": [
+        "-1"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 489,
+      "expression": "g_InstanceManager:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 498,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_STEAM_EMPTY_SAVE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 500,
+      "expression": "Steam.GetMaxCloudSaves",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 501,
+      "expression": "g_InstanceManager:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 509,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 510,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 514,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "civ.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 516,
+      "expression": "GameInfo.Civilization_Leaders",
+      "arguments": [
+        "\"CivilizationType = '\"..civ.Type..\"'\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 518,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "leader.Description"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 530,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_RANDOM_LEADER_CIV\"",
+        "leaderDescription",
+        "civName"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 533,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_STEAMCLOUD_SAVE\"",
+        "i",
+        "name"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 534,
+      "expression": "TruncateString",
+      "arguments": [
+        "controlTable.ButtonText",
+        "controlTable.Button:GetSizeX()",
+        "entryName"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 534,
+      "expression": "controlTable.Button:GetSizeX",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 536,
+      "expression": "controlTable.Button:SetVoid1",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 537,
+      "expression": "controlTable.Button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "SetSelected"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 539,
+      "expression": "tostring",
+      "arguments": [
+        "controlTable.InstanceRoot"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 545,
+      "expression": "UI.SaveFileList",
+      "arguments": [
+        "g_FileList",
+        "g_GameType",
+        "g_ShowAutoSaves",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 546,
+      "expression": "ipairs",
+      "arguments": [
+        "g_FileList"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 547,
+      "expression": "g_InstanceManager:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 550,
+      "expression": "GetDisplayName",
+      "arguments": [
+        "v"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 552,
+      "expression": "TruncateString",
+      "arguments": [
+        "controlTable.ButtonText",
+        "controlTable.Button:GetSizeX()",
+        "displayName"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 552,
+      "expression": "controlTable.Button:GetSizeX",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 554,
+      "expression": "controlTable.Button:SetVoid1",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 555,
+      "expression": "controlTable.Button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "SetSelected"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 557,
+      "expression": "UI.GetSavedGameModificationTimeRaw",
+      "arguments": [
+        "v"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 559,
+      "expression": "tostring",
+      "arguments": [
+        "controlTable.InstanceRoot"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 578,
+      "expression": "UI.GetCurrentGameState",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 589,
+      "expression": "tostring",
+      "arguments": [
+        "a"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 590,
+      "expression": "tostring",
+      "arguments": [
+        "b"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 602,
+      "expression": "tostring",
+      "arguments": [
+        "a"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 603,
+      "expression": "tostring",
+      "arguments": [
+        "b"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 611,
+      "expression": "Locale.Compare",
+      "arguments": [
+        "oa.Title",
+        "ob.Title"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 615,
+      "expression": "tostring",
+      "arguments": [
+        "a"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 616,
+      "expression": "tostring",
+      "arguments": [
+        "b"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 624,
+      "expression": "Locale.Compare",
+      "arguments": [
+        "ob.Title",
+        "oa.Title"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 629,
+      "expression": "ReverseAlphabeticalSort",
+      "arguments": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 631,
+      "expression": "AlphabeticalSort",
+      "arguments": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 636,
+      "expression": "tostring",
+      "arguments": [
+        "a"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 637,
+      "expression": "tostring",
+      "arguments": [
+        "b"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 645,
+      "expression": "UI.CompareFileTime",
+      "arguments": [
+        "oa.LastModified.High",
+        "oa.LastModified.Low",
+        "ob.LastModified.High",
+        "ob.LastModified.Low"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 657,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 665,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 672,
+      "expression": "Game:IsGameMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 673,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 683,
+      "expression": "Steam.GetCloudSaves",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 685,
+      "expression": "UpdateControlStates",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 686,
+      "expression": "SetupFileButtonList",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 689,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 691,
+      "expression": "ContextPtr:LookUpControl",
+      "arguments": [
+        "\"..\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 691,
+      "expression": "ContextPtr:LookUpControl():GetID",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 697,
+      "expression": "PreGame.IsHotSeatGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 710,
+      "expression": "sortByPulldown:ClearEntries",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 711,
+      "expression": "ipairs",
+      "arguments": [
+        "sortOptions"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 713,
+      "expression": "sortByPulldown:BuildEntry",
+      "arguments": [
+        "\"InstanceOne\"",
+        "controlTable"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 714,
+      "expression": "controlTable.Button:LocalizeAndSetText",
+      "arguments": [
+        "v[1]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 716,
+      "expression": "controlTable.Button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "function()sortByPulldown:GetButton():LocalizeAndSetText(v[1]);Controls.LoadFileButtonStack:SortChildren(v[2]);g_CurrentSort=v[2];end"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 717,
+      "expression": "sortByPulldown:GetButton",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 717,
+      "expression": "sortByPulldown:GetButton():LocalizeAndSetText",
+      "arguments": [
+        "v[1]"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 724,
+      "expression": "sortByPulldown:CalculateInternals",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 726,
+      "expression": "sortByPulldown:GetButton",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/FrontEnd/LoadMenu.lua",
+      "line": 726,
+      "expression": "sortByPulldown:GetButton():LocalizeAndSetText",
+      "arguments": [
+        "sortOptions[1][1]"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 6,
+      "expression": "include",
+      "arguments": [
+        "\"EUI_utilities\""
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 10,
+      "expression": "include",
+      "arguments": [
+        "\"PopulateUniques\""
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 19,
+      "expression": "include",
+      "arguments": [
+        "\"ContentSwitch\""
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 23,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "function(isHide,isInit)ifnotisHidethenUI.SetDontShowPopups(true);ifnotisInitthenUIManager:SetUICursor(1);g_isLoadComplete=false;Controls.AlphaAnim:SetToBeginning();Controls.ActivateButton:SetHide(true);ifnotPreGame.IsMultiplayerGame()thenPreGame.SetGameOption(\"GAMEOPTION_DYNAMIC_TURNS\",false);PreGame.SetGameOption(\"GAMEOPTION_SIMULTANEOUS_TURNS\",false);PreGame.SetGameOption(\"GAMEOPTION_PITBOSS\",false);endlocalciv=GameInfo.Civilizations[PreGame.GetCivilization(Game:GetActivePlayer())];ifcivtheng_civID=civ.ID;localleader=GameInfo.Leaders[GameInfo.Civilization_Leaders{CivilizationType=civ.Type}().LeaderheadType];Controls.Civilization:LocalizeAndSetText(civ.Description);Controls.Leader:LocalizeAndSetText(leader.Description);SimpleCivIconHookup(Game.GetActivePlayer(),80,Controls.IconShadow);localtrait=GameInfo.Traits[GameInfo.Leader_Traits{LeaderType=leader.Type}().TraitType];Controls.BonusTitle:LocalizeAndSetText(trait.ShortDescription);Controls.BonusDescription:LocalizeAndSetText(trait.Description);Controls.Title:SetText(VPTipTitle())Controls.Tips:SetText(VPTipText())InitializePopulateUniques();Controls.SubStack:DestroyAllChildren();PopulateUniquesForGameLoad(Controls.SubStack,civ.Type);Controls.Quote:LocalizeAndSetText(civ.DawnOfManQuoteor\"\");Controls.Image:SetTexture(civ.DawnOfManImage);localx,y=UIManager:GetScreenSizeVal()locala=math_min(x-500,y/0.75)localb=math_max(500,x-a)Controls.Image:Resize(a,0.75*a)Controls.Details:SetSizeX(b)Controls.Details:ReprocessAnchoring();elseg_civID=-1;PreGame.SetCivilization(0,-1);endifg_civID~=-1thenEvents.SerialEventDawnOfManShow(g_civID);endendelseifnotisInitthenUIManager:SetUICursor(0);Controls.Image:UnloadTexture();ifg_civID~=-1thenEvents.SerialEventDawnOfManHide(g_civID);endendend"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 26,
+      "expression": "UI.SetDontShowPopups",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 28,
+      "expression": "UIManager:SetUICursor",
+      "arguments": [
+        "1"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 36,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 37,
+      "expression": "PreGame.SetGameOption",
+      "arguments": [
+        "\"GAMEOPTION_DYNAMIC_TURNS\"",
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 38,
+      "expression": "PreGame.SetGameOption",
+      "arguments": [
+        "\"GAMEOPTION_SIMULTANEOUS_TURNS\"",
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 39,
+      "expression": "PreGame.SetGameOption",
+      "arguments": [
+        "\"GAMEOPTION_PITBOSS\"",
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 43,
+      "expression": "PreGame.GetCivilization",
+      "arguments": [
+        "Game:GetActivePlayer()"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 43,
+      "expression": "Game:GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 47,
+      "expression": "GameInfo.Civilization_Leaders",
+      "arguments": [
+        "{CivilizationType=civ.Type}"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 56,
+      "expression": "SimpleCivIconHookup",
+      "arguments": [
+        "Game.GetActivePlayer()",
+        "80",
+        "Controls.IconShadow"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 56,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 59,
+      "expression": "GameInfo.Leader_Traits",
+      "arguments": [
+        "{LeaderType=leader.Type}"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 62,
+      "expression": "VPTipTitle",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 63,
+      "expression": "VPTipText",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 65,
+      "expression": "InitializePopulateUniques",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 67,
+      "expression": "PopulateUniquesForGameLoad",
+      "arguments": [
+        "Controls.SubStack",
+        "civ.Type"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 74,
+      "expression": "UIManager:GetScreenSizeVal",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 75,
+      "expression": "math_min",
+      "arguments": [
+        "x-500",
+        "y/0.75"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 76,
+      "expression": "math_max",
+      "arguments": [
+        "500",
+        "x-a"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 84,
+      "expression": "PreGame.SetCivilization",
+      "arguments": [
+        "0",
+        "-1"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 87,
+      "expression": "Events.SerialEventDawnOfManShow",
+      "arguments": [
+        "g_civID"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 91,
+      "expression": "UIManager:SetUICursor",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 95,
+      "expression": "Events.SerialEventDawnOfManHide",
+      "arguments": [
+        "g_civID"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 104,
+      "expression": "Events.LoadScreenClose",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 105,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 105,
+      "expression": "PreGame.IsHotSeatGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 106,
+      "expression": "Game.SetPausePlayer",
+      "arguments": [
+        "-1"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 109,
+      "expression": "UI.SetDontShowPopups",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 119,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "function(uiMsg,wParam,lParam)ifg_isLoadCompleteanduiMsg==KeyEvents.KeyDownand(wParam==Keys.VK_ESCAPEorwParam==Keys.VK_RETURN)thenOnActivateButtonClicked();endreturntrue;end"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 125,
+      "expression": "OnActivateButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 133,
+      "expression": "Events.SequenceGameInitComplete.Add",
+      "arguments": [
+        "function()g_isLoadComplete=true;ifPreGame.IsMultiplayerGame()orPreGame.IsHotSeatGame()thenOnActivateButtonClicked();elseGame.SetPausePlayer(Game.GetActivePlayer());Controls.ActivateButtonText:LocalizeAndSetText(UI:IsLoadedGame()and\"TXT_KEY_BEGIN_GAME_BUTTON_CONTINUE\"or\"TXT_KEY_BEGIN_GAME_BUTTON\");Controls.ActivateButton:SetHide(false);Controls.AlphaAnim:Play();UIManager:SetUICursor(0);endend"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 137,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 137,
+      "expression": "PreGame.IsHotSeatGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 138,
+      "expression": "OnActivateButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 140,
+      "expression": "Game.SetPausePlayer",
+      "arguments": [
+        "Game.GetActivePlayer()"
+      ]
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 140,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 141,
+      "expression": "UI:IsLoadedGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+      "line": 145,
+      "expression": "UIManager:SetUICursor",
+      "arguments": [
+        "0"
+      ]
+    }
+  ]
+}

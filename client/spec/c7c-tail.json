@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "rows": [
+    {
+      "row": 103,
+      "context": "TopPanel",
+      "status": "STATIC_CONTRACT",
+      "provenance": "BINARY",
+      "area": "UI-C7C-TEXTBUTTON",
+      "evidence": [
+        "C4-TEXTBUTTON",
+        "selected TopPanel.lua:932-937",
+        "C2 text measurement"
+      ],
+      "contract": "TextButton SetText receiver rebuilds text, copies measured text-layout width/height into its control bounds, then reprocesses anchoring. It is not the generic Label setter. Source sets labels before CalculateSize on both stacks, ReprocessAnchoring on both, then each bar width=stack width+15. Missing XML Size does not authorize a zero hit/stack rectangle after valid text measurement.",
+      "wrapper": "Exactly self plus text required by examined binding; invalid arity/receiver produces native diagnostic and zero results. Valid short strings return zero results. Null/empty native text clears body; ordinary Lua source supplies a string.",
+      "unresolved": "Exact glyph/layout pixels and hover/pressed/disabled raster still inherit C2/C4o measurement boundaries. No source CalculateSize injection. Verify actual viewport after formatter succeeds.",
+      "dependency": "C5d control/layout receiver; CL-C4O-CASE/formatter first"
+    },
+    {
+      "row": 71,
+      "context": "DiploRelationships",
+      "status": "DATA_AND_STATIC_CONTRACT",
+      "provenance": "DATA",
+      "evidence": [
+        "loaded modded.db IconTextureAtlases/Civilizations",
+        "Denmark.Civ5Pkg",
+        "C4j package eligibility; UI-C7C-DLC-PAK"
+      ],
+      "contract": "For the eligible Denmark DLC package in the owner activation profile, requested CivSymbolsColor32_DLC_04.dds resolves to the unique installed DenmarkTextures FPK entry. Preserve case-insensitive resource key and descriptor/package eligibility. No unrelated all-DLC mount, substitute atlas or missing-texture success.",
+      "package": {
+        "guid": "{B3030D39-C0D8-4bc7-91B1-7AD1CAF585AB}",
+        "steam_app": "99611",
+        "paks": [
+          "DenmarkModels.fpk",
+          "DenmarkTextures.fpk"
+        ]
+      },
+      "descriptor": {
+        "path": "game/Assets/DLC/DLC_04/Denmark.Civ5Pkg",
+        "bytes": 3371,
+        "sha256": "d42c5bfa5bde84b0a6930e9083ea92712c3c3da36166d806b411ab49b4b8dce4"
+      },
+      "packed_candidates": [
+        {
+          "container": "game/Resource/DX9/DenmarkTextures.fpk",
+          "container_bytes": 23177044,
+          "container_sha256": "241d5e93e6ff090c25b1bdd4b3dc7e5247a5ed3acb066d799c902f76b308bc36",
+          "entry": "civsymbolscolor32_dlc_04.dds",
+          "bytes": 8640,
+          "sha256": "1036c83e154a74ff549b483aa6a7ad1aaf9d7c9b37d49e2a53879b1643f22a90",
+          "dds": {
+            "height": 28,
+            "width": 76,
+            "fourcc": "\u0000\u0000\u0000\u0000"
+          }
+        }
+      ],
+      "atlas_rows": [
+        {
+          "Atlas": "HARALD_CIV_COLOR_ATLAS",
+          "IconSize": 32,
+          "Filename": "CivSymbolsColor32_DLC_04.dds",
+          "IconsPerRow": "2",
+          "IconsPerColumn": "2"
+        }
+      ],
+      "civilization": [
+        {
+          "ID": 24,
+          "Type": "CIVILIZATION_DENMARK",
+          "PortraitIndex": 0,
+          "IconAtlas": "HARALD_CIV_COLOR_ATLAS",
+          "AlphaIconAtlas": "HARALD_CIV_ALPHA_ATLAS"
+        }
+      ],
+      "loader": "BINARY UI-C7C-DLC-PAK: for each eligible declared Pak file strip directory and last extension; try Resource/DX9/<stem>.fpk then Resource/Common/<stem>.fpk on failure; low-memory path may additionally load Resource/DX9_LOW/<stem>DX9Low.fpk. Package activation/ownership/mode filters precede extraction. Existing handle avoids remount. 147 installed FPK tables and all loose game/mod candidates inspected; exactly one entry and no loose candidate found.",
+      "unresolved": "Historical CL0 activation lists the Denmark GUID; current cold Steam ownership/activation was not queried. DDS payload is 76x28, atlas metadata 32px/2x2; this contract settles mount eligibility, not a guessed logical rescale.",
+      "dependency": "C5d VFS/package/texture adapter"
+    },
+    {
+      "row": 118,
+      "context": "DebugMode",
+      "status": "STATIC_PROFILE_CONTRACT",
+      "provenance": "BINARY",
+      "area": "UI-C7C-ART-MODE",
+      "evidence": [
+        "C4j art registry",
+        "C4l Under Construction correction",
+        "owner nine mod descriptors",
+        "profile UnitVisConfig.ini absent"
+      ],
+      "contract": "Successful active-mod rebuild with AnyActivatedModsContainPropertyValue(\"ReloadUnitSystem\",\"1\") reinitializes unit art with flags=2. Bit0 clear selects normal configuration: Debugging GlobalUnitScale and GlobalUnitMemberMultiplier are read as float percentages, default100, multiplied by float0.01 and stored as float. Current absent UnitVisConfig.ini therefore gives scale1.0 and member multiplier1.0. Bit1 is set separately; it is not DX11, HDStrategicView or a UI DPI scale.",
+      "alternate": "Bit0 set selects fixed unit scale approximately0.95 and member multiplier2.0 instead of profile percentages. This is a separate mode, not the successful owner-mod reload branch.",
+      "data": {
+        "unitvis_profile_exists": false,
+        "reload_mod_properties": [
+          {
+            "source": {
+              "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+              "bytes": 99240,
+              "sha256": "f0a183fe86cbd5b46860600d2e482bc6e83c1daac4249eb48b0d2425896519ff"
+            },
+            "matches": [
+              "<ReloadUnitSystem>1</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+              "bytes": 190256,
+              "sha256": "5425ab121d431749c6c530db6002bcf055c609ce8f2b89e6961e251f77d38dc0"
+            },
+            "matches": [
+              "<ReloadUnitSystem>1</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+              "bytes": 5606,
+              "sha256": "8930c863c9452aac1fae47a1f7794a86ec000f1eefb62301d0967cfbbb33d69f"
+            },
+            "matches": [
+              "<ReloadUnitSystem>1</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+              "bytes": 1418,
+              "sha256": "df02aa688bde762a77630ce25a8a4541e6df0288796ba5875c9714d3f1dfadf2"
+            },
+            "matches": [
+              "<ReloadUnitSystem>1</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+              "bytes": 4158,
+              "sha256": "6e6377592c106fff4da9ac4cee8a120afaef8a45f4507b8cd9d9de5687e1f339"
+            },
+            "matches": [
+              "<ReloadUnitSystem>0</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+              "bytes": 3437,
+              "sha256": "c4c61fb15420f8de723bba174b4ae8ec37f509d15729606fe734c8bffc41b19a"
+            },
+            "matches": [
+              "<ReloadUnitSystem>0</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+              "bytes": 14307,
+              "sha256": "6d0b6d35c3ad9b61fe5d9b4e01586e5f14b00ff9fcc9902a2bb3b645afb691f8"
+            },
+            "matches": [
+              "<ReloadUnitSystem>0</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+              "bytes": 5225,
+              "sha256": "7a0831c55596b861bffa4a9265d0bac1fd2296c9faa930e86008491f571c9d0b"
+            },
+            "matches": [
+              "<ReloadUnitSystem>0</ReloadUnitSystem>"
+            ]
+          },
+          {
+            "source": {
+              "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+              "bytes": 11430,
+              "sha256": "59a109d71e49b888dee19b5e8124a7617644eb8e1fd09d068eb6347b9ece3a3a"
+            },
+            "matches": [
+              "<ReloadUnitSystem>0</ReloadUnitSystem>"
+            ]
+          }
+        ],
+        "registry_counts": {
+          "Units": 207,
+          "UniqueUnits": 67,
+          "UnitMembers": 367,
+          "Resources": 92,
+          "Improvements": 56,
+          "Wonders": 76
+        }
+      },
+      "unresolved": "Original final-session startup/hot-reload execution was not observed; retain runtime mode receipt gap. Ordered registry data alone never proves this mode.",
+      "dependency": "C5d art registry adapter; later original mode receipt"
+    },
+    {
+      "row": 95,
+      "context": "CultureOverview",
+      "status": "PUBLIC_SOURCE_AND_DATA_CONTRACT",
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "selected CultureOverview.lua:845",
+        "vp/Lua/CvLuaCity.cpp:2317-2326",
+        "vp/CvCity.cpp:23064-23216",
+        "db/localization.db"
+      ],
+      "contract": "City:GetYieldRateTooltip(6) takes current city, builds CvString, invokes getYieldRateTimes100(6,false,false,false,&tooltip). That overload disables cache and forwards full flags including isFoodProduction(). Tourism early anarchy/resistance/razing and no-tourism turns retain native tooltip behavior. Base/post-modifier/subtotal/trade/total arguments are float(integerTimes100)/100, followed by the yield icon string. Preserve float rounding and exact widened numeric argument; never floor or pass integer hundredths.",
+      "formatting": [
+        [
+          "TXT_KEY_YIELD_BASE",
+          "{1: number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"} {2_IconString} Base[ENDCOLOR]"
+        ],
+        [
+          "TXT_KEY_YIELD_FROM_TRADE_ROUTES",
+          "[ICON_BULLET]{1_Num} {2_IconString} from [ICON_INTERNATIONAL_TRADE] Trade Routes"
+        ],
+        [
+          "TXT_KEY_YIELD_POST_MODIFIER",
+          "{1: number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"} {2_IconString} after Modifiers[ENDCOLOR]"
+        ],
+        [
+          "TXT_KEY_YIELD_SUBTOTAL",
+          "{1: number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"} {2_IconString} Subtotal[ENDCOLOR]"
+        ],
+        [
+          "TXT_KEY_YIELD_TOTAL",
+          "{1: number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"} {2_IconString} Total[ENDCOLOR]"
+        ]
+      ],
+      "yield_row": [
+        {
+          "ID": 6,
+          "Type": "YIELD_TOURISM",
+          "IconString": "[ICON_TOURISM]"
+        }
+      ],
+      "unresolved": "CL7 standalone float receipts do not prove this exact city call works on the newer bundle. CL9 must rerun City.GetYieldRateTooltip(6), keeping original failure containment until success with matching bundle/context hashes.",
+      "dependency": "CL-C4O-TOURISM exact-context rerun by CL9"
+    }
+  ],
+  "other_c4o_static_answers": [
+    {
+      "question": "CL-C4O-CASE",
+      "answer": "C7c qualifies full Unicode upper/lower mechanisms and bounded mappings; arbitrary ICU mode equivalence and formatter implementation remain engine work."
+    },
+    {
+      "question": "CL-C4O-MODTEXT-BUILD / tutorial / CL8 hooks",
+      "answer": "Inherited source/data contracts retained. Historical builder cause, actual tutorial session field and synchronous new engine hooks require engine/session evidence; no static claim that concurrent CL9 is merged."
+    },
+    {
+      "question": "Nested minimap / terrain / unit era palette / replay-touch",
+      "answer": "Actual layout, composed terrain, state-dependent raster and unreached lifecycle coverage remain their existing proposals; no static PASS substituted."
+    }
+  ]
+}

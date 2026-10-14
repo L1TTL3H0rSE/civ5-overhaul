@@ -1,0 +1,5166 @@
+{
+  "schema": 1,
+  "provenance": "CORPUS",
+  "qualification": "Exact call-site inventory, including local helpers and control variables. No runtime receiver types or executed branch coverage inferred. Provider contracts in c7c-save-providers.json and inherited host/public-source contracts.",
+  "calls": [
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"InstanceManager\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"TechButtonInclude\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 6,
+      "expression": "include",
+      "arguments": [
+        "\"TechHelpInclude\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 7,
+      "expression": "include",
+      "arguments": [
+        "\"VPUI_core\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 8,
+      "expression": "include",
+      "arguments": [
+        "\"CPK.lua\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 14,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 23,
+      "expression": "L",
+      "arguments": [
+        "\"TXT_KEY_NOTIFICATION_SUMMARY_NEW_RESEARCH\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 24,
+      "expression": "L",
+      "arguments": [
+        "\"TXT_KEY_RESEARCH_FINISHED\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 28,
+      "expression": "Events.SerialEventGameMessagePopup",
+      "arguments": [
+        "{Type=ButtonPopupTypes.BUTTONPOPUP_CHOOSETECH,Data1=Game.GetActivePlayer(),Data3=-1,}"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 30,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 34,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.TechPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 43,
+      "expression": "Events.SearchForPediaEntry",
+      "arguments": [
+        "L(GameInfo.Technologies[eTech].Description)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 43,
+      "expression": "L",
+      "arguments": [
+        "GameInfo.Technologies[eTech].Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 50,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.ActiveStyle"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 55,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 61,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 62,
+      "expression": "pTeam:GetTeamTechs",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 64,
+      "expression": "pPlayer:GetCurrentResearch",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 65,
+      "expression": "pTeamTechs:GetLastTechAcquired",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 77,
+      "expression": "pPlayer:GetResearchTurnsLeft",
+      "arguments": [
+        "eCurrentTech",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 78,
+      "expression": "pPlayer:GetResearchProgressTimes100",
+      "arguments": [
+        "eCurrentTech"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 79,
+      "expression": "pPlayer:GetResearchCost",
+      "arguments": [
+        "eCurrentTech"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 80,
+      "expression": "pPlayer:GetScienceTimes100",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 83,
+      "expression": "math.min",
+      "arguments": [
+        "100",
+        "iNextTurnProgressTimes100/iTechCost"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 86,
+      "expression": "L",
+      "arguments": [
+        "kTechInfo.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 88,
+      "expression": "string.format",
+      "arguments": [
+        "\"%s (%s)\"",
+        "strTech",
+        "iResearchTurnsLeft"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 90,
+      "expression": "GetHelpTextForTech",
+      "arguments": [
+        "eCurrentTech"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 93,
+      "expression": "L",
+      "arguments": [
+        "kTechInfo.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 99,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.ActiveStyle"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 104,
+      "expression": "IconHookup",
+      "arguments": [
+        "kTechInfo.PortraitIndex",
+        "iPortraitSize",
+        "kTechInfo.IconAtlas",
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 105,
+      "expression": "Show",
+      "arguments": [
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 107,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 111,
+      "expression": "AddSmallButtonsToTechButton",
+      "arguments": [
+        "Controls",
+        "kTechInfo",
+        "NUM_SMALL_BUTTONS",
+        "64",
+        "nil",
+        "nil",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 112,
+      "expression": "AddCallbackToSmallButtons",
+      "arguments": [
+        "Controls",
+        "NUM_SMALL_BUTTONS",
+        "-1",
+        "-1",
+        "Mouse.eLClick",
+        "OnTechnologyButtonClicked"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 114,
+      "expression": "OptionsManager.GetSmallUIAssets",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 119,
+      "expression": "Show",
+      "arguments": [
+        "Controls.ActiveStyle"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 121,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.ActiveStyle"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 133,
+      "expression": "StringBuilder.New",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 133,
+      "expression": "StringBuilder.New():Append",
+      "arguments": [
+        "strResearchStatus"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 133,
+      "expression": "StringBuilder.New():Append():Append",
+      "arguments": [
+        "strTech"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 133,
+      "expression": "StringBuilder.New():Append():Append():Concat",
+      "arguments": [
+        "\" \""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 139,
+      "expression": "Events.SerialEventGameDataDirty.Add",
+      "arguments": [
+        "OnTechPanelUpdated"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 143,
+      "expression": "Events.OpenInfoCorner.Add",
+      "arguments": [
+        "function(eInfoCorner)ContextPtr:SetHide(eInfoCorner~=InfoCornerID.Tech);end"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 145,
+      "expression": "ContextPtr:SetHide",
+      "arguments": [
+        "eInfoCorner~=InfoCornerID.Tech"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 151,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "function(popupInfo)if(popupInfo.Type==ButtonPopupTypes.BUTTONPOPUP_CHOOSETECHorpopupInfo.Type==ButtonPopupTypes.BUTTONPOPUP_CHOOSE_TECH_TO_STEAL)andContextPtr:IsHidden()thenEvents.OpenInfoCorner(InfoCornerID.Tech);endend"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 153,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 154,
+      "expression": "Events.OpenInfoCorner",
+      "arguments": [
+        "InfoCornerID.Tech"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 161,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "function(ePlayer)eActivePlayer=ePlayer;OnTechPanelUpdated();end"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 163,
+      "expression": "OnTechPanelUpdated",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 169,
+      "expression": "Events.AIProcessingStartedForPlayer.Add",
+      "arguments": [
+        "function(ePlayer)localeOldActivePlayer=eActivePlayer;localpActivePlayer=Players[Game.GetActivePlayer()];ifpActivePlayer:IsObserver()thenlocaleObserverOverridePlayer=Game:GetObserverUIOverridePlayer();ifeObserverOverridePlayer>-1theneActivePlayer=eObserverOverridePlayer;elseeActivePlayer=Players[ePlayer]:IsMajorCiv()andePlayeror-1;endelseeActivePlayer=Game.GetActivePlayer();endifeActivePlayer~=eOldActivePlayerthenOnTechPanelUpdated();endend"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 171,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 172,
+      "expression": "pActivePlayer:IsObserver",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 173,
+      "expression": "Game:GetObserverUIOverridePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 177,
+      "expression": "Players[*]:IsMajorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 180,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 183,
+      "expression": "OnTechPanelUpdated",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 187,
+      "expression": "OnTechPanelUpdated",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1,
+      "expression": "print",
+      "arguments": [
+        "\"Loading VictoryProgress.lua from Vox Populi\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"SupportFunctions\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 6,
+      "expression": "include",
+      "arguments": [
+        "\"InstanceManager\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 9,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"DominationRow\"",
+        "\"RowStack\"",
+        "Controls.DominationStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 21,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"TechCiv\"",
+        "\"Civ\"",
+        "Controls.TechStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 25,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"DiploCiv\"",
+        "\"Civ\"",
+        "Controls.DiploStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 29,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"CultureRow\"",
+        "\"RowStack\"",
+        "Controls.CultureStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 37,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"ScoreCiv\"",
+        "\"Civ\"",
+        "Controls.ScoreStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 50,
+      "expression": "DeleteSpaceRaceScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 51,
+      "expression": "DeleteDiploScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 52,
+      "expression": "DeleteScoreScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 54,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 67,
+      "expression": "PopulateSpaceRaceScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 113,
+      "expression": "PopulateScoreScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 126,
+      "expression": "DeleteSpaceRaceScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 139,
+      "expression": "DeleteDiploScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 152,
+      "expression": "DeleteScoreScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 158,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 159,
+      "expression": "PreGame.GetLoadWBScenario",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 161,
+      "expression": "PreGame.IsVictory",
+      "arguments": [
+        "GameInfo.Victories[\"VICTORY_TIME\"].ID"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 162,
+      "expression": "pPlayer:GetScoreFromCities",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 163,
+      "expression": "pPlayer:GetScoreFromPopulation",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 164,
+      "expression": "pPlayer:GetScoreFromLand",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 165,
+      "expression": "pPlayer:GetScoreFromWonders",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 166,
+      "expression": "pPlayer:GetScoreFromMinorAllies",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 167,
+      "expression": "pPlayer:GetScoreFromMilitarySize",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 168,
+      "expression": "Game.IsOption",
+      "arguments": [
+        "GameOptionTypes.GAMEOPTION_NO_SCIENCE"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 169,
+      "expression": "pPlayer:GetScoreFromTechs",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 170,
+      "expression": "pPlayer:GetScoreFromFutureTech",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 185,
+      "expression": "Game.IsOption",
+      "arguments": [
+        "GameOptionTypes.GAMEOPTION_NO_POLICIES"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 186,
+      "expression": "pPlayer:GetScoreFromPolicies",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 195,
+      "expression": "pPlayer:GetScoreFromGreatWorks",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 196,
+      "expression": "Game.IsOption",
+      "arguments": [
+        "GameOptionTypes.GAMEOPTION_NO_RELIGION"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 197,
+      "expression": "pPlayer:GetScoreFromReligion",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 206,
+      "expression": "Game.IsOption",
+      "arguments": [
+        "\"GAMEOPTION_ENABLE_VASSALAGE\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 207,
+      "expression": "pPlayer:GetScoreFromVassals",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 217,
+      "expression": "pPlayer:GetScoreFromScenario1",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 218,
+      "expression": "pPlayer:GetScoreFromScenario2",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 219,
+      "expression": "pPlayer:GetScoreFromScenario3",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 220,
+      "expression": "pPlayer:GetScoreFromScenario4",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 247,
+      "expression": "pPlayer:GetScore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 267,
+      "expression": "PreGame.IsVictory",
+      "arguments": [
+        "GameInfo.Victories[\"VICTORY_DOMINATION\"].ID"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 268,
+      "expression": "pairs",
+      "arguments": [
+        "g_DominationItemIMList"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 269,
+      "expression": "v:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 271,
+      "expression": "g_DominationRowsIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 295,
+      "expression": "print",
+      "arguments": [
+        "\"GameDefines.MAX_CIV_PLAYERS: \"..GameDefines.MAX_MAJOR_CIVS"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 307,
+      "expression": "pPlayer:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 307,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 307,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 308,
+      "expression": "pPlayer:IsHasLostCapital",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 308,
+      "expression": "Teams[*]:IsVassalOfSomeone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 308,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 315,
+      "expression": "pPlayer:Cities",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 316,
+      "expression": "pCity:IsOriginalMajorCapital",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 319,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 319,
+      "expression": "pCity:GetOwnerForDominationVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 320,
+      "expression": "Teams[*]:IsVassal",
+      "arguments": [
+        "iTeamLoop"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 320,
+      "expression": "Players[*]:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 320,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 326,
+      "expression": "Teams[*]:GetNumVassals",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 326,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 330,
+      "expression": "Teams[*]:IsVassal",
+      "arguments": [
+        "pPlayer:GetTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 330,
+      "expression": "pVassal:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 330,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 331,
+      "expression": "pVassal:Cities",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 332,
+      "expression": "pCity:IsOriginalMajorCapital",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 332,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 332,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 341,
+      "expression": "pCityState:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 341,
+      "expression": "pCityState:IsAllies",
+      "arguments": [
+        "iPlayerLoop"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 342,
+      "expression": "pCityState:Cities",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 343,
+      "expression": "pCity:IsOriginalMajorCapital",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 343,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 343,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 376,
+      "expression": "pPlayer:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 376,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 380,
+      "expression": "g_DominationRowsIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 384,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"DominationItem\"",
+        "\"IconFrame\"",
+        "curRow.RowStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 392,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 392,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 393,
+      "expression": "Teams[*]:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 393,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 393,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 394,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 395,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 395,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 395,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity():GetOwnerForDominationVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 395,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 395,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 395,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity():GetOwnerForDominationVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 396,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 396,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 396,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity():GetOwnerForDominationVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 400,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 401,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 401,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 401,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity():GetOwnerForDominationVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 403,
+      "expression": "AddDominationCiv",
+      "arguments": [
+        "pPlayer",
+        "dominatingPlayer",
+        "numItems",
+        "curItemIM"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 417,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 418,
+      "expression": "pActivePlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 419,
+      "expression": "math.max",
+      "arguments": [
+        "math.min(math.floor(OriginalCapitalSize*GameDefines[\"VICTORY_DOMINATION_CONTROL_PERCENT\"]/100),OriginalCapitalSize)",
+        "2"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 419,
+      "expression": "math.min",
+      "arguments": [
+        "math.floor(OriginalCapitalSize*GameDefines[\"VICTORY_DOMINATION_CONTROL_PERCENT\"]/100)",
+        "OriginalCapitalSize"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 419,
+      "expression": "math.floor",
+      "arguments": [
+        "OriginalCapitalSize*GameDefines[\"VICTORY_DOMINATION_CONTROL_PERCENT\"]/100"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 427,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_NEW_CAPITALS_REMAINING\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 432,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_TEAM_LEADING\"",
+        "iLeadingTeam+1",
+        "math.max(iDomWinner-iLeadingNumDisplayCapital,0)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 432,
+      "expression": "math.max",
+      "arguments": [
+        "iDomWinner-iLeadingNumDisplayCapital",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 433,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_TEAM_LEADING_TT\"",
+        "iLeadingTeam+1",
+        "iLeadingNumDisplayCapital"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 436,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 438,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_ACTIVE_PLAYER_LEADING\"",
+        "math.max(iDomWinner-iLeadingNumDisplayCapital,0)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 438,
+      "expression": "math.max",
+      "arguments": [
+        "iDomWinner-iLeadingNumDisplayCapital",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 439,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_ACTIVE_PLAYER_LEADING_TT\"",
+        "iLeadingNumDisplayCapital"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 443,
+      "expression": "pOtherPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 443,
+      "expression": "pOtherPlayer:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 444,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_PLAYER_LEADING\"",
+        "pOtherPlayer:GetNickName()",
+        "math.max(iDomWinner-iLeadingNumDisplayCapital,0)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 444,
+      "expression": "pOtherPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 444,
+      "expression": "math.max",
+      "arguments": [
+        "iDomWinner-iLeadingNumDisplayCapital",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 445,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_PLAYER_LEADING_TT\"",
+        "pOtherPlayer:GetNickName()",
+        "iLeadingNumDisplayCapital"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 445,
+      "expression": "pOtherPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 446,
+      "expression": "pActiveTeam:IsHasMet",
+      "arguments": [
+        "iLeadingTeam"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 447,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_UNMET_PLAYER_LEADING\"",
+        "math.max(iDomWinner-iLeadingNumDisplayCapital,0)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 447,
+      "expression": "math.max",
+      "arguments": [
+        "iDomWinner-iLeadingNumDisplayCapital",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 448,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_UNMET_PLAYER_LEADING_TT\"",
+        "iLeadingNumDisplayCapital"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 450,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_PLAYER_LEADING\"",
+        "pOtherPlayer:GetName()",
+        "math.max(iDomWinner-iLeadingNumDisplayCapital,0)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 450,
+      "expression": "pOtherPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 450,
+      "expression": "math.max",
+      "arguments": [
+        "iDomWinner-iLeadingNumDisplayCapital",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 451,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_CAPITALS_PLAYER_LEADING_TT\"",
+        "pOtherPlayer:GetName()",
+        "iLeadingNumDisplayCapital"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 451,
+      "expression": "pOtherPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 475,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 476,
+      "expression": "civMgr:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 480,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 482,
+      "expression": "SetConquestCivIcon",
+      "arguments": [
+        "pPlayer",
+        "64",
+        "item.Icon",
+        "item.IconFrame",
+        "item.ConqueredCivSmallFrame",
+        "item.ConqueredCivIconBG",
+        "item.ConqueredCivIconShadow",
+        "item.ConqueredCivIcon",
+        "item.IconOut",
+        "pDominatingPlayer",
+        "item.CivIconBG",
+        "item.CivIconShadow"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 486,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 487,
+      "expression": "pTeam:GetNumMembers",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 488,
+      "expression": "item.TeamID:LocalizeAndSetText",
+      "arguments": [
+        "\"TXT_KEY_MULTIPLAYER_DEFAULT_TEAM_NAME\"",
+        "pTeam:GetID()+1"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 488,
+      "expression": "pTeam:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 489,
+      "expression": "item.TeamID:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 491,
+      "expression": "item.TeamID:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 502,
+      "expression": "PreGame.IsVictory",
+      "arguments": [
+        "GameInfo.Victories[\"VICTORY_SPACE_RACE\"].ID"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 504,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CITY_STATE_NOBODY\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 507,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 508,
+      "expression": "Teams[*]:GetProjectCount",
+      "arguments": [
+        "apolloProj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 514,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_BOOSTER\"",
+        "iTeam",
+        "Controls",
+        "\"Booster\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 515,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_COCKPIT\"",
+        "iTeam",
+        "Controls",
+        "\"Cockpit\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 516,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_STASIS_CHAMBER\"",
+        "iTeam",
+        "Controls",
+        "\"Chamber\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 517,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_ENGINE\"",
+        "iTeam",
+        "Controls",
+        "\"Engine\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 520,
+      "expression": "Players[*]:FindTechPathLength",
+      "arguments": [
+        "eApolloTech"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 520,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 521,
+      "expression": "math.min",
+      "arguments": [
+        "20",
+        "techsToComplete"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 551,
+      "expression": "pairs",
+      "arguments": [
+        "Teams"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 552,
+      "expression": "v:GetProjectCount",
+      "arguments": [
+        "apolloProj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 574,
+      "expression": "GameInfo.Project_VictoryThresholds",
+      "arguments": [
+        "\"ProjectType = '\"..sProject..\"'\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 577,
+      "expression": "Teams[*]:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 578,
+      "expression": "math.min",
+      "arguments": [
+        "vProj.Threshold",
+        "numBuilt"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 582,
+      "expression": "tostring",
+      "arguments": [
+        "i"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 583,
+      "expression": "controlTable[*]:SetColor",
+      "arguments": [
+        "white"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 607,
+      "expression": "PreGame.IsVictory",
+      "arguments": [
+        "victoryId"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 609,
+      "expression": "Game.GetVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 611,
+      "expression": "Game.GetWinner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 612,
+      "expression": "team:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 615,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 615,
+      "expression": "leader:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 615,
+      "expression": "leader:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 616,
+      "expression": "leader:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 618,
+      "expression": "leader:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 626,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_UN_INACTIVE\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 627,
+      "expression": "Game.GetNumActiveLeagues",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 628,
+      "expression": "Game.GetActiveLeague",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 630,
+      "expression": "Game.IsUnitedNationsActive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 632,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_UN_ACTIVE\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 635,
+      "expression": "pLeague:GetTurnsUntilVictorySession",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 639,
+      "expression": "pLeague:CalculateStartingVotesForMember",
+      "arguments": [
+        "Game.GetActivePlayer()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 639,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 644,
+      "expression": "Game.GetVotesNeededForDiploVictory",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 663,
+      "expression": "PreGame.IsVictory",
+      "arguments": [
+        "cultureVictory.ID"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 664,
+      "expression": "pairs",
+      "arguments": [
+        "g_CultureItemIMList"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 665,
+      "expression": "v:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 667,
+      "expression": "g_CultureRowsIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 680,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 688,
+      "expression": "pPlayer:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 688,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 692,
+      "expression": "g_CultureRowsIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 696,
+      "expression": "InstanceManager:new",
+      "arguments": [
+        "\"CultureItem\"",
+        "\"IconFrame\"",
+        "curRow.RowStack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 701,
+      "expression": "curItemIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 705,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 709,
+      "expression": "pActivePlayer:GetInfluenceOnTimes100",
+      "arguments": [
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 710,
+      "expression": "pPlayer:GetJONSCultureEverGeneratedTimes100",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 715,
+      "expression": "pActivePlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 717,
+      "expression": "activeTeam:IsHasMet",
+      "arguments": [
+        "pPlayer:GetTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 717,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 723,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "iPlayerIcon",
+        "64",
+        "item.Icon",
+        "item.IconBG",
+        "item.IconShadow",
+        "true",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 731,
+      "expression": "item.IconDark:SetSizeVal",
+      "arguments": [
+        "width",
+        "newHeight"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 732,
+      "expression": "item.IconDark:SetTextureSizeVal",
+      "arguments": [
+        "width",
+        "newHeight"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 733,
+      "expression": "item.IconDark:NormalizeTexture",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 735,
+      "expression": "item.IconFrameGlow:SetHide",
+      "arguments": [
+        "influencePercent~=1"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 736,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "influenceKey",
+        "influencePercent*100",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 736,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 737,
+      "expression": "item.IconFrame:SetToolTipString",
+      "arguments": [
+        "txt"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 755,
+      "expression": "pActivePlayer:GetLateGamePolicyTree",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 762,
+      "expression": "pActivePlayer:GetPublicOpinionType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 764,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CO_PUBLIC_OPINION_CONTENT_VC\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 766,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CO_PUBLIC_OPINION_DISSIDENTS_VC\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 768,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CO_PUBLIC_OPINION_CIVIL_RESISTANCE_VC\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 770,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CO_PUBLIC_OPINION_REVOLUTIONARY_WAVE_VC\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 772,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CO_PUBLIC_OPINION_UNKNOWN_VC\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 791,
+      "expression": "SimpleCivIconHookup",
+      "arguments": [
+        "Game.GetActivePlayer()",
+        "64",
+        "Controls.Icon"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 791,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 794,
+      "expression": "Game.GetMaxTurns",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 794,
+      "expression": "Game.GetElapsedGameTurns",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 801,
+      "expression": "PopulateScoreBreakdown",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 804,
+      "expression": "PopulateDomination",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 805,
+      "expression": "PopulateSpaceRace",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 806,
+      "expression": "PopulateDiplomatic",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 807,
+      "expression": "PopulateCultural",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 814,
+      "expression": "g_ScoreIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 821,
+      "expression": "pPlayer:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 821,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 822,
+      "expression": "table.insert",
+      "arguments": [
+        "sortedPlayerList",
+        "iPlayerLoop"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 826,
+      "expression": "table.sort",
+      "arguments": [
+        "sortedPlayerList",
+        "function(a,b)returnPlayers[b]:GetScore()<Players[a]:GetScore()end"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 826,
+      "expression": "Players[*]:GetScore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 826,
+      "expression": "Players[*]:GetScore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 828,
+      "expression": "ipairs",
+      "arguments": [
+        "sortedPlayerList"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 832,
+      "expression": "g_ScoreIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 836,
+      "expression": "SetCivLeader",
+      "arguments": [
+        "pPlayer",
+        "64",
+        "controlTable.Portrait"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 839,
+      "expression": "SetCivName",
+      "arguments": [
+        "pPlayer",
+        "i",
+        "controlTable.Score",
+        "PreGame.IsMultiplayerGame()",
+        "730"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 839,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 840,
+      "expression": "controlTable.Name:SetText",
+      "arguments": [
+        "controlTable.Score:GetText()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 840,
+      "expression": "controlTable.Score:GetText",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 843,
+      "expression": "SetCivIcon",
+      "arguments": [
+        "pPlayer",
+        "64",
+        "controlTable.Icon",
+        "nil",
+        "controlTable.IconOut",
+        "notpPlayer:IsAlive()",
+        "controlTable.CivIconBG",
+        "controlTable.CivIconShadow"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 843,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 847,
+      "expression": "controlTable.Score:SetText",
+      "arguments": [
+        "pPlayer:GetScore()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 847,
+      "expression": "pPlayer:GetScore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 858,
+      "expression": "g_TechIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 870,
+      "expression": "pPlayer:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 870,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 871,
+      "expression": "table.insert",
+      "arguments": [
+        "sortedPlayerList",
+        "iPlayerLoop"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 875,
+      "expression": "table.sort",
+      "arguments": [
+        "sortedPlayerList",
+        "CompareSpaceRace"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 877,
+      "expression": "ipairs",
+      "arguments": [
+        "sortedPlayerList"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 879,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 882,
+      "expression": "g_TechIM:GetInstance",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 886,
+      "expression": "SetCivName",
+      "arguments": [
+        "pPlayer",
+        "i",
+        "controlTable.Name",
+        "true",
+        "controlTable.Civ:GetSizeX()-controlTable.CivIconBG:GetSizeX()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 886,
+      "expression": "controlTable.Civ:GetSizeX",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 886,
+      "expression": "controlTable.CivIconBG:GetSizeX",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 889,
+      "expression": "SetCivIcon",
+      "arguments": [
+        "pPlayer",
+        "45",
+        "controlTable.Icon",
+        "nil",
+        "controlTable.IconOut",
+        "notpPlayer:IsAlive()",
+        "controlTable.CivIconBG",
+        "controlTable.CivIconShadow"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 889,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 893,
+      "expression": "Teams[*]:GetProjectCount",
+      "arguments": [
+        "apolloProj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 894,
+      "expression": "controlTable.ApolloIcon:SetColor",
+      "arguments": [
+        "white"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 896,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_BOOSTER\"",
+        "pTeam",
+        "controlTable",
+        "\"Booster\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 897,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_COCKPIT\"",
+        "pTeam",
+        "controlTable",
+        "\"Cockpit\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 898,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_STASIS_CHAMBER\"",
+        "pTeam",
+        "controlTable",
+        "\"Chamber\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 899,
+      "expression": "SetProjectValue",
+      "arguments": [
+        "\"PROJECT_SS_ENGINE\"",
+        "pTeam",
+        "controlTable",
+        "\"Engine\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 912,
+      "expression": "playerA:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 913,
+      "expression": "playerB:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 914,
+      "expression": "pTeamA:GetProjectCount",
+      "arguments": [
+        "apolloProj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 915,
+      "expression": "pTeamB:GetProjectCount",
+      "arguments": [
+        "apolloProj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 924,
+      "expression": "pTeamA:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 925,
+      "expression": "pTeamB:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 930,
+      "expression": "pTeamA:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 931,
+      "expression": "pTeamB:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 936,
+      "expression": "pTeamA:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 937,
+      "expression": "pTeamB:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 942,
+      "expression": "pTeamA:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 943,
+      "expression": "pTeamB:GetProjectCount",
+      "arguments": [
+        "proj"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 961,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 962,
+      "expression": "pTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 962,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 962,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 963,
+      "expression": "pPlayer:GetLeaderType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 966,
+      "expression": "IconHookup",
+      "arguments": [
+        "leader.PortraitIndex",
+        "iconSize",
+        "leader.IconAtlas",
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 968,
+      "expression": "IconHookup",
+      "arguments": [
+        "22",
+        "iconSize",
+        "\"LEADER_ATLAS\"",
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 981,
+      "expression": "pPlayer:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 984,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 984,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 985,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 987,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 987,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 988,
+      "expression": "PreGame.GetCivilizationShortDescription",
+      "arguments": [
+        "pPlayer:GetID()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 988,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 990,
+      "expression": "PreGame.GetCivilizationShortDescription",
+      "arguments": [
+        "pPlayer:GetID()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 990,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 996,
+      "expression": "pPlayer:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1000,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1001,
+      "expression": "pTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1001,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1001,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1003,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_NUMBERING_FORMAT\"",
+        "number"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1003,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_RANDOM_LEADER_CIV\"",
+        "strPlayer",
+        "strCiv"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1004,
+      "expression": "TruncateString",
+      "arguments": [
+        "controlTable",
+        "controlSize",
+        "displayText"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1006,
+      "expression": "controlTable:SetText",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_NUMBERING_FORMAT\",number)..\" \"..Locale.ConvertTextKey(\"TXT_KEY_RANDOM_LEADER_CIV\",strPlayer,strCiv)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1006,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_NUMBERING_FORMAT\"",
+        "number"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1006,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_RANDOM_LEADER_CIV\"",
+        "strPlayer",
+        "strCiv"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1010,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_NUMBERING_FORMAT\"",
+        "number"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1010,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1011,
+      "expression": "TruncateString",
+      "arguments": [
+        "controlTable",
+        "controlSize",
+        "displayText"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1013,
+      "expression": "controlTable:SetText",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_NUMBERING_FORMAT\",number)..\" \"..Locale.ConvertTextKey(\"TXT_KEY_MISC_UNKNOWN\")"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1013,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_NUMBERING_FORMAT\"",
+        "number"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1013,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1021,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1023,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1024,
+      "expression": "pTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1024,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1024,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1025,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "iPlayer",
+        "iconSize",
+        "controlTable",
+        "controlBG",
+        "controlShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1027,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1027,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1028,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "pPlayer:GetNickName()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1028,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1029,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1030,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_POP_VOTE_RESULTS_YOU\")"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1030,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_VOTE_RESULTS_YOU\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1032,
+      "expression": "pPlayer:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1034,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(myCivInfo.ShortDescription)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1034,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "myCivInfo.ShortDescription"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1038,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "-1",
+        "iconSize",
+        "controlTable",
+        "controlBG",
+        "controlShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1040,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_MISC_UNKNOWN\")"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1040,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MISC_UNKNOWN\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1047,
+      "expression": "controlLost:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1048,
+      "expression": "controlTable:SetColor",
+      "arguments": [
+        "darken"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1055,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1058,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1059,
+      "expression": "pTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1059,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1059,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1062,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "iPlayer",
+        "iconSize",
+        "controlTable",
+        "controlBG",
+        "controlShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1064,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "-1",
+        "iconSize",
+        "controlTable",
+        "controlBG",
+        "controlShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1068,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1069,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.Lookup(\"TXT_KEY_VP_DIPLO_TT_YOU_NO_CAPITAL\")"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1069,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_YOU_NO_CAPITAL\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1073,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1073,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1074,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1076,
+      "expression": "pPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1079,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.Lookup(\"TXT_KEY_VP_DIPLO_TT_KNOWN_NO_CAPITAL\",playerName)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1079,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_KNOWN_NO_CAPITAL\"",
+        "playerName"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1081,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.Lookup(\"TXT_KEY_VP_DIPLO_TT_UNKNOWN_NO_CAPITAL\")"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1081,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_UNKNOWN_NO_CAPITAL\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1087,
+      "expression": "pDominatingPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1088,
+      "expression": "pDominatingPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1091,
+      "expression": "controlDominatingPlayer:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1094,
+      "expression": "controlDominatingPlayer:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1111,
+      "expression": "pDominatingTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1111,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1112,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "iDominatingPlayer",
+        "45",
+        "controlConqueredCivIcon",
+        "controlConqueredCivIconBG",
+        "controlConqueredCivIconShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1114,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "-1",
+        "45",
+        "controlConqueredCivIcon",
+        "controlConqueredCivIconBG",
+        "controlConqueredCivIconShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1120,
+      "expression": "pTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1120,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1123,
+      "expression": "pPlayer:Cities",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1124,
+      "expression": "pCity:IsOriginalMajorCapital",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1124,
+      "expression": "pCity:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1129,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1130,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_VP_DIPLO_TT_YOU_CONTROL_YOUR_CAPITAL\",pOriginalCapital:GetNameKey())"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1130,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_YOU_CONTROL_YOUR_CAPITAL\"",
+        "pOriginalCapital:GetNameKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1130,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1132,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1132,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1133,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_VP_DIPLO_TT_SOMEONE_CONTROLS_THEIR_CAPITAL\",pPlayer:GetNickName(),pOriginalCapital:GetNameKey())"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1133,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_SOMEONE_CONTROLS_THEIR_CAPITAL\"",
+        "pPlayer:GetNickName()",
+        "pOriginalCapital:GetNameKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1133,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1133,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1135,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_VP_DIPLO_TT_SOMEONE_CONTROLS_THEIR_CAPITAL\",pPlayer:GetName(),pOriginalCapital:GetNameKey())"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1135,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_SOMEONE_CONTROLS_THEIR_CAPITAL\"",
+        "pPlayer:GetName()",
+        "pOriginalCapital:GetNameKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1135,
+      "expression": "pPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1135,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1139,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "Locale.ConvertTextKey(\"TXT_KEY_VP_DIPLO_TT_UNMET_CONTROLS_THEIR_CAPITAL\")"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1139,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_UNMET_CONTROLS_THEIR_CAPITAL\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1143,
+      "expression": "pTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1143,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1151,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1151,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1153,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1153,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1153,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity():GetOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1153,
+      "expression": "pDominatingPlayer:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1154,
+      "expression": "pPlayer:GetOriginalCapitalPlot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1154,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1154,
+      "expression": "pPlayer:GetOriginalCapitalPlot():GetWorkingCity():GetOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1155,
+      "expression": "Teams[*]:IsVassalOfSomeone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1155,
+      "expression": "pOwnerOfCapital:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1156,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_UNMET_PLAYER\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1158,
+      "expression": "Teams[*]:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1158,
+      "expression": "pOwnerOfCapital:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1158,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1158,
+      "expression": "pOwnerOfCapital:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1159,
+      "expression": "Teams[*]:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1159,
+      "expression": "Players[*]:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1159,
+      "expression": "pOriginalCapital:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1159,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1159,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1160,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_MINOR_VASSAL_CONTROLS_CAPITAL\"",
+        "PlayerNameKey",
+        "CityNameKey"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1162,
+      "expression": "pOwnerOfCapital:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1163,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_UNMET_PLAYER\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1165,
+      "expression": "Teams[*]:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1165,
+      "expression": "pOwnerOfCapital:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1165,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1165,
+      "expression": "pOwnerOfCapital:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1166,
+      "expression": "Teams[*]:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1166,
+      "expression": "Players[*]:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1166,
+      "expression": "pOriginalCapital:GetOriginalOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1166,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1166,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1167,
+      "expression": "pOwnerOfCapital:GetAlly",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1167,
+      "expression": "pDominatingPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1168,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_MINOR_PLAYER_CONTROLS_CAPITAL_ALLY\"",
+        "PlayerNameKey",
+        "CityNameKey"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1169,
+      "expression": "pOwnerOfCapital:GetAlly",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1170,
+      "expression": "Teams[*]:IsVassalOfSomeone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1170,
+      "expression": "Players[*]:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1170,
+      "expression": "pOwnerOfCapital:GetAlly",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1171,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_MINOR_PLAYER_CONTROLS_CAPITAL_VASSAL_ALLY\"",
+        "PlayerNameKey",
+        "CityNameKey"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1174,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_MINOR_PLAYER_CONTROLS_CAPITAL_NO_ALLY\"",
+        "PlayerNameKey",
+        "CityNameKey"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1181,
+      "expression": "pDominatingTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1181,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1182,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1183,
+      "expression": "pDominatingPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1183,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1184,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_CONTROLS_YOUR_CAPITAL\"",
+        "pDominatingPlayer:GetNickName()",
+        "pOriginalCapital:GetNameKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1184,
+      "expression": "pDominatingPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1184,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1185,
+      "expression": "pDominatingTeam:IsVassal",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1185,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1186,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_VASSALIZE_YOU\"",
+        "Players[Teams[Teams[pPlayer:GetTeam()]:GetMaster()]:GetLeaderID()]:GetNickName()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1186,
+      "expression": "Players[*]:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1186,
+      "expression": "Teams[*]:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1186,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1186,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1189,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_CONTROLS_YOUR_CAPITAL\"",
+        "pDominatingPlayer:GetName()",
+        "pOriginalCapital:GetNameKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1189,
+      "expression": "pDominatingPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1189,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1190,
+      "expression": "pDominatingTeam:IsVassal",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1190,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1191,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_VASSALIZE_YOU\"",
+        "Players[Teams[Teams[pPlayer:GetTeam()]:GetMaster()]:GetLeaderID()]:GetName()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1191,
+      "expression": "Players[*]:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1191,
+      "expression": "Teams[*]:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1191,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1191,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1195,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1196,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_YOU_CONTROL_OTHER_PLAYER_CAPITAL\"",
+        "pOriginalCapital:GetNameKey()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1196,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1196,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1197,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1197,
+      "expression": "Teams[*]:IsVassal",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1197,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1197,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1198,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_YOU_VASSALIZE_OTHER_PLAYER\"",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1198,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1199,
+      "expression": "Teams[*]:IsVassalOfSomeone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1199,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1200,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_VASSALIZE_OTHER_PLAYER\"",
+        "Players[Teams[Teams[pPlayer:GetTeam()]:GetMaster()]:GetLeaderID()]:GetName()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1200,
+      "expression": "Players[*]:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1200,
+      "expression": "Teams[*]:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1200,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1200,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1200,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1203,
+      "expression": "pDominatingPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1203,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1204,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_CONTROLS_OTHER_PLAYER_CAPITAL\"",
+        "pDominatingPlayer:GetNickName()",
+        "pOriginalCapital:GetNameKey()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1204,
+      "expression": "pDominatingPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1204,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1204,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1205,
+      "expression": "Teams[*]:IsVassalOfSomeone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1205,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1206,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_VASSALIZE_OTHER_PLAYER\"",
+        "Players[Teams[Teams[pPlayer:GetTeam()]:GetMaster()]:GetLeaderID()]:GetNickName()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1206,
+      "expression": "Players[*]:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1206,
+      "expression": "Teams[*]:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1206,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1206,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1206,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1207,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1207,
+      "expression": "Teams[*]:IsVassal",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1207,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1207,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1208,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_YOU_VASSALIZE_OTHER_PLAYER\"",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1208,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1211,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_CONTROLS_OTHER_PLAYER_CAPITAL\"",
+        "pDominatingPlayer:GetName()",
+        "pOriginalCapital:GetNameKey()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1211,
+      "expression": "pDominatingPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1211,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1211,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1212,
+      "expression": "Teams[*]:IsVassalOfSomeone",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1212,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1213,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_VASSALIZE_OTHER_PLAYER\"",
+        "Players[Teams[Teams[pPlayer:GetTeam()]:GetMaster()]:GetLeaderID()]:GetName()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1213,
+      "expression": "Players[*]:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1213,
+      "expression": "Teams[*]:GetLeaderID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1213,
+      "expression": "Teams[*]:GetMaster",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1213,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1213,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1219,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_UNMET_PLAYER_CONTROLS_OTHER_PLAYER_CAPITAL\"",
+        "pOriginalCapital:GetNameKey()",
+        "pPlayer:GetCivilizationShortDescriptionKey()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1219,
+      "expression": "pOriginalCapital:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1219,
+      "expression": "pPlayer:GetCivilizationShortDescriptionKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1223,
+      "expression": "pDominatingTeam:IsHasMet",
+      "arguments": [
+        "Game.GetActiveTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1223,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1224,
+      "expression": "pDominatingPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1224,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1225,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_CONTROLS_UNMET_PLAYER_CAPITAL\"",
+        "pDominatingPlayer:GetNickName()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1225,
+      "expression": "pDominatingPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1227,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_OTHER_PLAYER_CONTROLS_UNMET_PLAYER_CAPITAL\"",
+        "pDominatingPlayer:GetName()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1227,
+      "expression": "pDominatingPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1230,
+      "expression": "Teams[*]:IsVassal",
+      "arguments": [
+        "pDominatingPlayer:GetTeam()"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1230,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1230,
+      "expression": "pDominatingPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1231,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_UNMET_PLAYER_VASSALIZE_UNMET_PLAYER\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1233,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VP_DIPLO_TT_UNMET_PLAYER_CONTROLS_UNMET_PLAYER_CAPITAL\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1237,
+      "expression": "controlTableTT:SetToolTipString",
+      "arguments": [
+        "tooltipDomination"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1263,
+      "expression": "g_ScoreIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1270,
+      "expression": "g_TechIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1277,
+      "expression": "g_DiploIM:ResetInstances",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1286,
+      "expression": "ipairs",
+      "arguments": [
+        "g_TechPreReqList"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1294,
+      "expression": "table.insert",
+      "arguments": [
+        "g_TechPreReqList",
+        "techID"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1297,
+      "expression": "GameInfo.Technology_PrereqTechs",
+      "arguments": [
+        "{TechType=techID}"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1298,
+      "expression": "GetPreReqs",
+      "arguments": [
+        "row.PrereqTech"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1306,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1308,
+      "expression": "pairs",
+      "arguments": [
+        "g_TechPreReqList"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1313,
+      "expression": "pTeam:IsHasTech",
+      "arguments": [
+        "techID"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1342,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1343,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1345,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.InGameUtmost"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1348,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.VictoryProgress"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1352,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1361,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1366,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1382,
+      "expression": "SetupScreen",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1383,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1384,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1386,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_VICTORY_INFO",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1387,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1392,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1397,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnBack"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 1399,
+      "expression": "print",
+      "arguments": [
+        "\"OK loaded VictoryProgress.lua from Vox Populi\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"TurnStatusBehavior\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 21,
+      "expression": "UIManager:GetScreenSizeVal",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 43,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 45,
+      "expression": "print",
+      "arguments": [
+        "\"Error - player index not correct\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 49,
+      "expression": "Players[*]:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 60,
+      "expression": "tostring",
+      "arguments": [
+        "a"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 61,
+      "expression": "tostring",
+      "arguments": [
+        "b"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 70,
+      "expression": "UpdateTurnQueueData",
+      "arguments": [
+        "Players[playerID]",
+        "g_TurnQueueEntries[playerID]"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 79,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 80,
+      "expression": "activePlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 82,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 84,
+      "expression": "activeTeam:IsHasMet",
+      "arguments": [
+        "playerTeam"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 86,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 87,
+      "expression": "controlTable.Root:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 89,
+      "expression": "controlTable.Root:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 93,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "bMetandpPlayer:GetID()or-1",
+        "curIconSize.mainSize.x",
+        "controlTable.Icon",
+        "controlTable.CivIconBG",
+        "controlTable.CivIconShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 93,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 96,
+      "expression": "pPlayer:IsSimultaneousTurns",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 97,
+      "expression": "pPlayer:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 99,
+      "expression": "tostring",
+      "arguments": [
+        "controlTable.Root"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 102,
+      "expression": "tostring",
+      "arguments": [
+        "controlTable.Root"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 106,
+      "expression": "tostring",
+      "arguments": [
+        "controlTable.Root"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 106,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 110,
+      "expression": "pPlayer:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 111,
+      "expression": "pPlayer:GetNickName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 114,
+      "expression": "pPlayer:GetName",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 116,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_POP_VOTE_RESULTS_UNMET_PLAYER\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 121,
+      "expression": "UpdateTurnStatus",
+      "arguments": [
+        "pPlayer",
+        "controlTable.IconBox",
+        "controlTable.ActiveTurnAnim",
+        "g_TurnQueueEntries"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 123,
+      "expression": "controlTable.IconBox:SetToolTipString",
+      "arguments": [
+        "playerName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 130,
+      "expression": "controlTable.Root:SetSize",
+      "arguments": [
+        "curIconSize.mainSize"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 131,
+      "expression": "controlTable.IconBox:SetSize",
+      "arguments": [
+        "curIconSize.mainSize"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 133,
+      "expression": "controlTable.CivIconBG:SetSize",
+      "arguments": [
+        "curIconSize.mainSize"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 134,
+      "expression": "controlTable.CivIconBG:SetTextureSizeVal",
+      "arguments": [
+        "curIconSize.mainSize.x",
+        "curIconSize.mainSize.y"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 135,
+      "expression": "controlTable.CivIconBG:NormalizeTexture",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 137,
+      "expression": "controlTable.CivIconShadow:SetSize",
+      "arguments": [
+        "curIconSize.iconSize"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 138,
+      "expression": "controlTable.CivIconShadow:SetTextureSizeVal",
+      "arguments": [
+        "curIconSize.iconSize.x",
+        "curIconSize.iconSize.y"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 139,
+      "expression": "controlTable.CivIconShadow:NormalizeTexture",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 141,
+      "expression": "controlTable.Icon:SetSize",
+      "arguments": [
+        "curIconSize.iconSize"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 142,
+      "expression": "controlTable.Icon:SetTextureSizeVal",
+      "arguments": [
+        "curIconSize.iconSize.x",
+        "curIconSize.iconSize.y"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 143,
+      "expression": "controlTable.Icon:NormalizeTexture",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 148,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 154,
+      "expression": "pairs",
+      "arguments": [
+        "g_TeamData"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 157,
+      "expression": "pTeam:GetNumMembers",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 163,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 165,
+      "expression": "ContextPtr:BuildInstanceForControl",
+      "arguments": [
+        "\"TurnQueueEntry\"",
+        "controlTable",
+        "Controls.TurnQueueStack"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 166,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 167,
+      "expression": "SetupIconSize",
+      "arguments": [
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 168,
+      "expression": "UpdateTurnQueueData",
+      "arguments": [
+        "pPlayer",
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 171,
+      "expression": "pairs",
+      "arguments": [
+        "teamData"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 173,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 175,
+      "expression": "ContextPtr:BuildInstanceForControl",
+      "arguments": [
+        "\"TurnQueueEntry\"",
+        "controlTable",
+        "Controls.TurnQueueStack"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 176,
+      "expression": "pPlayer:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 177,
+      "expression": "SetupIconSize",
+      "arguments": [
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 178,
+      "expression": "UpdateTurnQueueData",
+      "arguments": [
+        "pPlayer",
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 212,
+      "expression": "pPlayer:IsEverAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 213,
+      "expression": "pPlayer:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 216,
+      "expression": "pTeam:GetNumMembers",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 222,
+      "expression": "table.insert",
+      "arguments": [
+        "g_TeamData[iTeam]",
+        "pPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 231,
+      "expression": "BuildStaticTeamForPlayer",
+      "arguments": [
+        "pPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 236,
+      "expression": "BuildStaticTeamForPlayer",
+      "arguments": [
+        "pBarbPlayer"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 243,
+      "expression": "Game.IsOption",
+      "arguments": [
+        "GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 255,
+      "expression": "Events.ActivePlayerTurnEnd.Add",
+      "arguments": [
+        "OnActivePlayerTurnEnd"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 260,
+      "expression": "GetPlayer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 261,
+      "expression": "pPlayer:HasReceivedNetTurnComplete",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 261,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 261,
+      "expression": "pPlayer:IsTurnActive",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 266,
+      "expression": "UpdateTurnQueue",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 268,
+      "expression": "Events.RemotePlayerTurnEnd.Add",
+      "arguments": [
+        "OnRemotePlayerTurnEnd"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 285,
+      "expression": "math.ceil",
+      "arguments": [
+        "getEndTurnTimerLength()-(getEndTurnTimerLength()*percentComplete)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 285,
+      "expression": "getEndTurnTimerLength",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 285,
+      "expression": "getEndTurnTimerLength",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 299,
+      "expression": "string.format",
+      "arguments": [
+        "\"%id %ih\"",
+        "days",
+        "hours"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 303,
+      "expression": "string.format",
+      "arguments": [
+        "\"%ih %im\"",
+        "hours",
+        "mins"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 306,
+      "expression": "string.format",
+      "arguments": [
+        "\"%im %is\"",
+        "mins",
+        "secs"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 309,
+      "expression": "string.format",
+      "arguments": [
+        "\"%is\"",
+        "secs"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 331,
+      "expression": "Events.EndTurnTimerUpdate.Add",
+      "arguments": [
+        "OnEndTurnTimerUpdate"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 336,
+      "expression": "OnEndTurnTimerUpdate",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 339,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnPlayerChangedEvent"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 345,
+      "expression": "UpdateTurnQueueForPlayerID",
+      "arguments": [
+        "iPlayerID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 347,
+      "expression": "Events.AIProcessingStartedForPlayer.Add",
+      "arguments": [
+        "OnAITurnStart"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 355,
+      "expression": "UpdateTurnQueueForPlayerID",
+      "arguments": [
+        "iPlayerID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 357,
+      "expression": "Events.AIProcessingEndedForPlayer.Add",
+      "arguments": [
+        "OnAITurnEnd"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 366,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 367,
+      "expression": "Events.AudioPlay2DSound",
+      "arguments": [
+        "\"AS2D_EVENT_ACTIVE_PLAYER_TURN_START\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 370,
+      "expression": "Events.ActivePlayerTurnStart.Add",
+      "arguments": [
+        "OnActivePlayerTurnStart"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 375,
+      "expression": "pairs",
+      "arguments": [
+        "g_TurnQueueEntries"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 376,
+      "expression": "UpdateTurnQueueData",
+      "arguments": [
+        "Players[iPlayer]",
+        "controlTable"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 382,
+      "expression": "Events.NewGameTurn.Add",
+      "arguments": [
+        "UpdateTurnQueue"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 386,
+      "expression": "showEndTurnTimer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 388,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHide"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 395,
+      "expression": "UI.interruptTurnTimer",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 403,
+      "expression": "BuildStaticTeamsList",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 404,
+      "expression": "BuildTurnQueue",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 14,
+      "expression": "ResizeWindow",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 15,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.GenericPopup"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 16,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "popupInfo"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 21,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 22,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "mostRecentPopup",
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 24,
+      "expression": "ClearButtons",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 44,
+      "expression": "button:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 49,
+      "expression": "ResizeWindow",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 58,
+      "expression": "button:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 60,
+      "expression": "buttonLabel:SetText",
+      "arguments": [
+        "buttonText"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 62,
+      "expression": "button:SetToolTipString",
+      "arguments": [
+        "strToolTip"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 68,
+      "expression": "buttonClickFunc",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 71,
+      "expression": "HideWindow",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 75,
+      "expression": "buttonClickFunc",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 81,
+      "expression": "button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "clickHandlerPreventClose"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 83,
+      "expression": "button:RegisterCallback",
+      "arguments": [
+        "Mouse.eLClick",
+        "clickHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 86,
+      "expression": "button:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 106,
+      "expression": "ClearButtons",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 107,
+      "expression": "initialize",
+      "arguments": [
+        "popupInfo"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 108,
+      "expression": "ShowWindow",
+      "arguments": [
+        "popupInfo"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 114,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnDisplay"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 117,
+      "expression": "HideWindow",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 124,
+      "expression": "include",
+      "arguments": [
+        "\"InGame\\PopupsGeneric\\%w+Popup.lua\"",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 125,
+      "expression": "ipairs",
+      "arguments": [
+        "files"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 126,
+      "expression": "print",
+      "arguments": [
+        "\"Loaded Popup - \"..v"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 139,
+      "expression": "specializedInputHandler",
+      "arguments": [
+        "uiMsg",
+        "wParam",
+        "lParam"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 142,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 147,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    }
+  ]
+}

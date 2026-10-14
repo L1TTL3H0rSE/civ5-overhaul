@@ -268,3 +268,44 @@ All eight suite/self-tests pass: inherited1840/303/1068/191/200/222/141, new112;
 all120 inherited vector files are byte-identical. This is schema/reference
 validation only. M4 execution, repeatability, original UI/scene/pixel conformance
 and additional-state coverage stay separately reported and NOT RUN by C5e.
+
+## C7c addendum — M4 window contracts and M2 tail (15 October 2026)
+
+**PARTIAL; ANALYST14a. C7b receives client/spec only.** Read the
+[contract](c7c-contract.md), [per-window handoff](c7c-handoff.md),
+[window/source matrix](c7c-windows.json), [56 save providers](c7c-save-providers.json),
+[87 rule groups](c7c-families.json), [UNKNOWN proposals](c7c-unresolved.md) and
+[provenance](c7c-provenance.md). Coverage is4/4 save/load,12/12 choice,10/10
+splash/turn contexts and4/4 requested M2 rows, plus five supporting sources;
+these are conditional contracts, not observed ten-turn encounters or UI PASS.
+
+Save/list/header/time/requirements/cloud/session returns and failures are
+specified. Native file-list keys0…N−1 versus source ipairs remain an explicit
+reference discrepancy; do not silently normalize it. SaveMenu Enter belongs
+to the edit callback; LoadMenu Return does not load. SP load uses
+PlayerChoseToLoadGame. Keep private v2 persistence, safe overwrite failure,
+healthy checkpoint guards and the existing M4-P1 autosave/reload policy.
+No owner save or Steam write is authorized by this addendum.
+
+Original per-context payloads, answers, player_v1 mappings, Close/Escape,
+priority and acknowledgement order are sealed. Existing CL5/CL7 commands stay
+authoritative. Nine named engine dependency groups identify remaining CASE,
+SESSION, READBACK, POPUP-PRODUCERS, GREAT-PERSON, CAPTURE, PRODUCTION, ENDGAME
+and exact TOURISM work. CL-C7C-SAVE is client integration with the existing
+writer, not a redundant new engine command. No unmerged CL9/C5d capability is
+assumed; preserve the preceding C5c/C5e continuation and mutation ownership.
+
+TextButton control bounds/reanchor, eligible Denmark atlas mount, art reload
+mode/scale and tourism float path now have contracts. Actual pixels/final mode
+and CL9's exact tooltip call remain separate acceptance work. Informational
+cards stay2D; ordinary razing emits city/replay messages rather than a new
+modal. EndGameShow is typed and has no SerialPopup acknowledgement handshake.
+
+The isolated c7c suite has8 computational families,79 resolved/8 UNKNOWN groups
+and277 vectors. All ten suites/self-tests pass document checks;132 inherited
+vector files are byte-identical. No game/engine/UI run occurred. Ghidra11 had14
+launches, REA one static session with31 saved records and successful close.
+Every admission passed resource thresholds, but three rechecks happened before
+the required60seconds; provenance records the deviation and all waits. No
+monitor remains. Report execution, repeatability, conformance, reload equality
+and coverage separately; UNKNOWN/NOT ENCOUNTERED cannot become PASS.

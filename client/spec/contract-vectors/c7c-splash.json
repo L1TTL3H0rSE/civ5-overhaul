@@ -1,0 +1,1304 @@
+{
+  "schema": 1,
+  "family": "C7-SPLASHUI",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-SPLASHUI.01-01",
+      "rules": [
+        "C7-SPLASHUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+        "c7c-windows.json:WonderPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "WONDER_COMPLETED",
+        "turn": 0,
+        "start_turn": 0
+      },
+      "expected": {
+        "queue": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.01-02",
+      "rules": [
+        "C7-SPLASHUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+        "c7c-windows.json:WonderPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "valid request",
+        "turn": 131,
+        "start_turn": 0,
+        "building_valid": true
+      },
+      "expected": {
+        "priority": "WonderPopup",
+        "visual": "2D splash"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.01-03",
+      "rules": [
+        "C7-SPLASHUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+        "c7c-windows.json:WonderPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close"
+      },
+      "expected": {
+        "gameplay_command": null,
+        "action": "DequeuePopup",
+        "hide_ack": "Processed"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.02-01",
+      "rules": [
+        "C7-SPLASHUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+        "c7c-windows.json:NewEraPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "ERA_SPLASH",
+        "Data1": 2
+      },
+      "expected": {
+        "era_id": 2,
+        "priority": "NewEraPopup"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.02-02",
+      "rules": [
+        "C7-SPLASHUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+        "c7c-windows.json:NewEraPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "show",
+        "initial": false
+      },
+      "expected": {
+        "order": [
+          "inc semaphore",
+          "Shown"
+        ]
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.02-03",
+      "rules": [
+        "C7-SPLASHUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+        "c7c-windows.json:NewEraPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape"
+      },
+      "expected": {
+        "gameplay_command": null,
+        "action": "DequeuePopup",
+        "texture_unloaded_on_hide": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.03-01",
+      "rules": [
+        "C7-SPLASHUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+        "c7c-windows.json:NaturalWonderPopup"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "NATURAL_WONDER",
+        "Data1": 4,
+        "Data2": 8,
+        "Data3": 50,
+        "Option1": true
+      },
+      "expected": {
+        "plot": [
+          4,
+          8
+        ],
+        "finder_gold": 50,
+        "first": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.03-02",
+      "rules": [
+        "C7-SPLASHUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+        "c7c-windows.json:NaturalWonderPopup"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close"
+      },
+      "expected": {
+        "gameplay_command": null,
+        "action": "DequeuePopup"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.03-03",
+      "rules": [
+        "C7-SPLASHUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+        "c7c-windows.json:NaturalWonderPopup"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "active-player callback registration"
+      },
+      "expected": {
+        "registered_name": "OnClose",
+        "defined_in_selected_source": false,
+        "working_close_hook_proven": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.04-01",
+      "rules": [
+        "C7-SPLASHUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+        "c7c-windows.json:GreatPersonRewardPopup"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "GREAT_PERSON_REWARD",
+        "Data1": 8,
+        "Data2": 4
+      },
+      "expected": {
+        "unit_type": 8,
+        "city": 4,
+        "choice_required": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.04-02",
+      "rules": [
+        "C7-SPLASHUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+        "c7c-windows.json:GreatPersonRewardPopup"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close"
+      },
+      "expected": {
+        "order": [
+          "unload portrait",
+          "DequeuePopup"
+        ],
+        "gameplay_command": null
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.04-03",
+      "rules": [
+        "C7-SPLASHUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+        "c7c-windows.json:GreatPersonRewardPopup"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Return"
+      },
+      "expected": {
+        "order": [
+          "unload portrait",
+          "DequeuePopup"
+        ],
+        "gameplay_command": null
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.05-01",
+      "rules": [
+        "C7-SPLASHUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+        "c7c-windows.json:TechAwardPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "TECH_AWARD",
+        "Data3": -1
+      },
+      "expected": {
+        "queue": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.05-02",
+      "rules": [
+        "C7-SPLASHUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+        "c7c-windows.json:TechAwardPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "TECH_AWARD",
+        "Data3": 7,
+        "valid_tech": true
+      },
+      "expected": {
+        "tech_id": 7,
+        "priority": "TechAward"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.05-03",
+      "rules": [
+        "C7-SPLASHUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+        "c7c-windows.json:TechAwardPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "ContinueButton"
+      },
+      "expected": {
+        "action": "DequeuePopup",
+        "research_command": null
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.06-01",
+      "rules": [
+        "C7-SPLASHUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+        "c7c-windows.json:GoldenAgePopup"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "GOLDEN_AGE",
+        "Data1": 88
+      },
+      "expected": {
+        "payload_data1_used": false,
+        "priority": "GoldenAge"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.06-02",
+      "rules": [
+        "C7-SPLASHUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+        "c7c-windows.json:GoldenAgePopup"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape"
+      },
+      "expected": {
+        "action": "DequeuePopup",
+        "golden_age_mutation": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.06-03",
+      "rules": [
+        "C7-SPLASHUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+        "c7c-windows.json:GoldenAgePopup"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "hide",
+        "initial": false
+      },
+      "expected": {
+        "order": [
+          "dec semaphore",
+          "Processed immediate"
+        ]
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.07-01",
+      "rules": [
+        "C7-SPLASHUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+        "c7c-windows.json:EventPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "MODDER_9",
+        "Data1": 9,
+        "Data2": 0
+      },
+      "expected": {
+        "choice": 9,
+        "player": 0,
+        "priority": "InGameUtmost"
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.07-02",
+      "rules": [
+        "C7-SPLASHUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+        "c7c-windows.json:EventPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "display",
+        "parent_art": null
+      },
+      "expected": {
+        "art_route": "source default",
+        "adds_generic_notification": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.07-03",
+      "rules": [
+        "C7-SPLASHUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+        "c7c-windows.json:EventPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close"
+      },
+      "expected": {
+        "action": "DequeuePopup",
+        "event_choice_command": null
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.08-01",
+      "rules": [
+        "C7-SPLASHUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+        "c7c-windows.json:CityEventPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "MODDER_7",
+        "Data1": 9,
+        "Data2": 4,
+        "Data3": 0,
+        "Option1": false
+      },
+      "expected": {
+        "choice": 9,
+        "city": 4,
+        "owner": 0,
+        "adds_generic_notification": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.08-02",
+      "rules": [
+        "C7-SPLASHUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+        "c7c-windows.json:CityEventPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "MODDER_7",
+        "Data1": 9,
+        "Data2": 0,
+        "Data3": 2,
+        "Option1": true,
+        "spy_city": null
+      },
+      "expected": {
+        "choice": 9,
+        "spy_owner": 0,
+        "spy": 2,
+        "city_route": "capital fallback",
+        "adds_generic_notification": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.08-03",
+      "rules": [
+        "C7-SPLASHUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+        "c7c-windows.json:CityEventPopup"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Close"
+      },
+      "expected": {
+        "action": "DequeuePopup",
+        "camera_move": false,
+        "city_event_command": null
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.09-01",
+      "rules": [
+        "C7-SPLASHUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+        "c7c-windows.json:EndGameMenu"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "EndGameShow",
+        "type": "Technology",
+        "winner_is_active_team": true
+      },
+      "expected": {
+        "visual": "2D",
+        "deferred_seconds": 7,
+        "popup_Shown": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.09-02",
+      "rules": [
+        "C7-SPLASHUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+        "c7c-windows.json:EndGameMenu"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Escape",
+        "allow_back": false
+      },
+      "expected": {
+        "consumed": true,
+        "extended_game_command": false,
+        "dequeue": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.09-03",
+      "rules": [
+        "C7-SPLASHUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+        "c7c-windows.json:EndGameMenu"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/EndGameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "Back",
+        "allow_back": true
+      },
+      "expected": {
+        "order": [
+          "Network.SendExtendedGame",
+          "DequeuePopup",
+          "unload background"
+        ],
+        "popup_Processed": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.10-01",
+      "rules": [
+        "C7-SPLASHUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/TurnProcessing.lua",
+        "c7c-windows.json:TurnProcessing"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "AIProcessingStartedForPlayer",
+        "network_multiplayer": true
+      },
+      "expected": {
+        "display_route_skipped": true,
+        "popup_ack": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.10-02",
+      "rules": [
+        "C7-SPLASHUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/TurnProcessing.lua",
+        "c7c-windows.json:TurnProcessing"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "AIProcessingStartedForPlayer",
+        "network_multiplayer": false,
+        "player_met": false,
+        "valid_AI": true
+      },
+      "expected": {
+        "identity": "generic unmet",
+        "raw_identity_disclosed": false
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.10-03",
+      "rules": [
+        "C7-SPLASHUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/TurnProcessing.lua",
+        "c7c-windows.json:TurnProcessing"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/TurnProcessing.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "stimulus": "human turn starts",
+        "fade_stopped": false,
+        "alpha": 0.5
+      },
+      "expected": {
+        "reverse_animation": true,
+        "hidden_yet": false,
+        "gameplay_command": null
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.11-01",
+      "rules": [
+        "C7-SPLASHUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-POPUP-ENUM; C5-POPUPQ-06/07; c7c-popup-data.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "queue_insertions": [
+          {
+            "context": "era",
+            "priority": 40
+          },
+          {
+            "context": "wonder",
+            "priority": 44
+          },
+          {
+            "context": "policy",
+            "priority": 25
+          }
+        ]
+      },
+      "expected": {
+        "order": [
+          "wonder",
+          "era",
+          "policy"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.11-02",
+      "rules": [
+        "C7-SPLASHUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-POPUP-ENUM; C5-POPUPQ-06/07; c7c-popup-data.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "queue_insertions": [
+          {
+            "context": "eventA",
+            "priority": 62
+          },
+          {
+            "context": "eventB",
+            "priority": 62
+          }
+        ]
+      },
+      "expected": {
+        "order": [
+          "eventB",
+          "eventA"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.11-03",
+      "rules": [
+        "C7-SPLASHUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-POPUP-ENUM; C5-POPUPQ-06/07; c7c-popup-data.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "queue_insertions": [
+          {
+            "context": "tech",
+            "priority": 62
+          },
+          {
+            "context": "free",
+            "priority": 68
+          }
+        ]
+      },
+      "expected": {
+        "order": [
+          "free",
+          "tech"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.11-04",
+      "rules": [
+        "C7-SPLASHUI-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-POPUP-ENUM; C5-POPUPQ-06/07; c7c-popup-data.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "existing": {
+          "context": "A",
+          "priority": 56
+        },
+        "requeue_priority": 25
+      },
+      "expected": {
+        "effective_priority": 56,
+        "lower_requeue_ignored": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.12-01",
+      "rules": [
+        "C7-SPLASHUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ENDGAME-PRODUCER; c7c-popup-data.json:endgame"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "victory": "VICTORY_SPACE_RACE",
+        "winner_team": 1
+      },
+      "expected": {
+        "event": "EndGameShow",
+        "args": [
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.12-02",
+      "rules": [
+        "C7-SPLASHUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ENDGAME-PRODUCER; c7c-popup-data.json:endgame"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "victory": "VICTORY_DIPLOMATIC",
+        "winner_team": 2
+      },
+      "expected": {
+        "event": "EndGameShow",
+        "args": [
+          3,
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.12-03",
+      "rules": [
+        "C7-SPLASHUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ENDGAME-PRODUCER; c7c-popup-data.json:endgame"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "victory": "NO_VICTORY",
+        "winner_team": -1
+      },
+      "expected": {
+        "event": "EndGameShow",
+        "args": [
+          10,
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.12-04",
+      "rules": [
+        "C7-SPLASHUI-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ENDGAME-PRODUCER; c7c-popup-data.json:endgame"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "victory": "VICTORY_CUSTOM",
+        "winner_team": 0
+      },
+      "expected": {
+        "event": "EndGameShow",
+        "args": [
+          4,
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SPLASHUI.13-01",
+      "rules": [
+        "C7-SPLASHUI-13"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvTeam.cpp:7436,8670; vp/CvCityCitizens.cpp:3468; vp/CvPlot.cpp:12226"
+      ],
+      "assets": [
+        "vp/CvTeam.cpp",
+        "vp/CvCityCitizens.cpp",
+        "vp/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "producer": "TechAward",
+        "active_player": 0,
+        "tech": 7
+      },
+      "expected": {
+        "Type": "TECH_AWARD",
+        "Data1": 0,
+        "Data2": 0,
+        "Data3": 7
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.13-02",
+      "rules": [
+        "C7-SPLASHUI-13"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvTeam.cpp:7436,8670; vp/CvCityCitizens.cpp:3468; vp/CvPlot.cpp:12226"
+      ],
+      "assets": [
+        "vp/CvTeam.cpp",
+        "vp/CvCityCitizens.cpp",
+        "vp/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "producer": "GreatPersonReward",
+        "unit_type": 8,
+        "city": 4
+      },
+      "expected": {
+        "Type": "GREAT_PERSON_REWARD",
+        "Data1": 8,
+        "Data2": 4
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.13-03",
+      "rules": [
+        "C7-SPLASHUI-13"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvTeam.cpp:7436,8670; vp/CvCityCitizens.cpp:3468; vp/CvPlot.cpp:12226"
+      ],
+      "assets": [
+        "vp/CvTeam.cpp",
+        "vp/CvCityCitizens.cpp",
+        "vp/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "producer": "NaturalWonder",
+        "x": 4,
+        "y": 8,
+        "gold": 50,
+        "first": true
+      },
+      "expected": {
+        "Type": "NATURAL_WONDER",
+        "Data1": 4,
+        "Data2": 8,
+        "Data3": 50,
+        "Option1": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.14-01",
+      "rules": [
+        "C7-SPLASHUI-14"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvPlayer.cpp:11769-11817"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "raze_legal": true,
+        "active_player_is_owner": true
+      },
+      "expected": {
+        "owner_city_message": true,
+        "other_player_city_message": false,
+        "serial_popup": false,
+        "replay_message": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.14-02",
+      "rules": [
+        "C7-SPLASHUI-14"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvPlayer.cpp:11769-11817"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "raze_legal": true,
+        "active_player_is_owner": false,
+        "observer": false,
+        "alive": true,
+        "city_revealed": false
+      },
+      "expected": {
+        "city_message": false,
+        "serial_popup": false,
+        "replay_message": true
+      }
+    },
+    {
+      "id": "C7-SPLASHUI.14-03",
+      "rules": [
+        "C7-SPLASHUI-14"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvPlayer.cpp:11769-11817"
+      ],
+      "assets": [
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "raze_legal": true,
+        "active_player_is_owner": false,
+        "observer": true
+      },
+      "expected": {
+        "city_message": true,
+        "serial_popup": false,
+        "replay_message": true
+      }
+    }
+  ]
+}
