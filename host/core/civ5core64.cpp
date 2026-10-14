@@ -403,6 +403,16 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
     } catch (const std::exception& error) { coreError = error.what(); destroyCore(); return 0; }
 }
 
+extern "C" int civ5core_set_tutorial_settings(civ5core_handle id, const char* path) {
+    coreError.clear();
+    try {
+        checkHandle(id);
+        requireCore(!core->initialized && !core->loaded,"tutorial settings must be supplied before load");
+        core->engine.configureTutorial(path);
+        return 1;
+    } catch(const std::exception& error) { coreError=error.what(); return 0; }
+}
+
 extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
     coreError.clear();
     try {

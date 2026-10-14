@@ -25,6 +25,12 @@ typedef struct civ5core_options {
 CIV5CORE_API civ5core_handle civ5core_open(const char* game_directory,
     const char* gameplay_db_copy, const char* text_db_copy, const civ5core_options* options);
 CIV5CORE_API int civ5core_load_save(civ5core_handle handle, const char* save_copy);
+/* CL9 opt-in profile service. Once per generation, after open and before load.
+ * Reads [TutorialSettings] TutorialLevel from the caller's read-only copy.
+ * Missing/duplicate/noninteger settings fail; no implicit owner-profile access.
+ * Game.GetTutorialLevel returns that int32. Existing unconfigured behavior stays.
+ */
+CIV5CORE_API int civ5core_set_tutorial_settings(civ5core_handle handle, const char* settings_copy);
 CIV5CORE_API int civ5core_lua_attach(civ5core_handle handle, lua_State* caller_state);
 CIV5CORE_API const char* civ5core_last_error(void);
 CIV5CORE_API int civ5core_close(civ5core_handle handle);

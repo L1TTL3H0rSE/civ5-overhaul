@@ -833,7 +833,20 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 #include "core/lua_bridge_adapters.h"
 #endif
 
+#include "tutorial_settings.h"
 struct Engine : EngineStubs {
+    bool tutorialConfigured;
+    int tutorialLevel;
+    void configureTutorial(const char* path) {
+        if(tutorialConfigured) throw std::runtime_error("tutorial settings already configured");
+        int value=readTutorialSettings(path);
+        tutorialLevel=value; tutorialConfigured=true;
+    }
+    int GetTutorialLevel(void) override {
+        if(!tutorialConfigured) return EngineStubs::GetTutorialLevel();
+        R1_ICV("engine.GetTutorialLevel")
+        return tutorialLevel;
+    }
     bool unavailableBullyStat(const char* operation, ESteamStat stat, int32 value) const {
         FILE* log=fopen((std::string(g.arg("out"))+"\\steam_stat_unavailable.jsonl").c_str(),"a");
         if(!log) { fail("cannot journal unavailable Steam statistic"); return false; }
@@ -893,7 +906,7 @@ struct Engine : EngineStubs {
     int greetingPlayer, greetingSequence;
     CRITICAL_SECTION lock;                              // the game core lock the DLL takes around state changes
     DWORD owner; int depth;
-    Engine() : db(NULL), ctx(NULL), unready(0), greetingPlayer(-1), greetingSequence(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
+    Engine() : tutorialConfigured(false), tutorialLevel(0), db(NULL), ctx(NULL), unready(0), greetingPlayer(-1), greetingSequence(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
     void GetGameCoreLock() override { R1_ICV("engine.GetGameCoreLock") EnterCriticalSection(&lock); owner = GetCurrentThreadId(); ++depth; }
     bool TryGameCoreLock() override { R1_ICV("engine.TryGameCoreLock") if (!TryEnterCriticalSection(&lock)) return false; owner = GetCurrentThreadId(); ++depth; return true; }
     void ReleaseGameCoreLock() override { R1_ICV("engine.ReleaseGameCoreLock") if (--depth == 0) owner = 0; LeaveCriticalSection(&lock); }
@@ -1887,7 +1900,7 @@ static int runHost(int argc, char** argv) {
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
         bool known = key == "profile" || key == "turn-ack" || key == "mods" || key == "state-hash-every";
 #ifdef CIV5_HOST_X64
-        known |= key == "fixture" || key == "save-out" || key == "save-version";
+        known |= key == "fixture" || key == "save-out" || key == "save-version" || key == "tutorial-settings-copy";
 #endif
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -2059,6 +2072,10 @@ static int runHost(int argc, char** argv) {
         }
     }
     Engine engine;
+    if(g.args.count("tutorial-settings-copy")) {
+        try { engine.configureTutorial(g.arg("tutorial-settings-copy")); }
+        catch(const std::exception& error) { stageEnd(false,error.what()); return 2; }
+    }
 #ifdef CIV5_HOST_X64
     saveUI = &engine.ui;
 #endif

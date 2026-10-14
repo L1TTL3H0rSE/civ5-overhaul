@@ -81,6 +81,13 @@ static bool parseDiplomacyChoice(const std::string& version, const std::string& 
 
 static bool sessionRequestLine(ICvGameContext1* ctx, Engine& engine, std::string& line, std::string& error) {
     while(sessionLine(line,error)) {
+        if(line=="tutorial_level") {
+            int level=0;
+            if(!engine.tutorialConfigured || !readOnlyScalar(engine.script.state(),"Game.GetTutorialLevel()",level)) {
+                if(!sessionWrite("{\"available\":false,\"error\":\"tutorial settings unavailable\"}\n")) return false;
+            } else if(!sessionWrite("{\"available\":true,\"level\":"+num(level)+"}\n")) return false;
+            continue;
+        }
         if(line!="legal_commands" && line!="ui_state" && line!="turn_timer" && line!="player_state") return true;
         try {
             if(line!="legal_commands") {
