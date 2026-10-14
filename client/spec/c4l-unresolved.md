@@ -53,3 +53,8 @@ Owner M2 pixels still need A5/MEASURE-C4A-FRAME/COMPOSITE and the qualified
 viewport/camera captures. The task records Astra blocked while Steam is
 elevated. These proposals authorize no game/engine launch, elevation bypass,
 dynamic REA, live-memory read or installed-data change in this task.
+
+
+## C4o addendum — later analyst findings
+
+[C4o contract](c4o-contract.md) supplies the exact shared ToNumber route, reached textkey and F10 hotkey behavior, ordinary Button text/color receivers, named-palette misses, era-only unit art and the exact tutorial engine interface. [C4o handoff](c4o-handoff.md) tracks all19 remaining C4m contexts. None of these static/DATA findings certifies a new context run, standalone TextButton bounds, composed terrain height, loaded tutorial state or original-client pixels. IGE text is missing from the pinned localization snapshot; the repair owner is engine database build/activation.

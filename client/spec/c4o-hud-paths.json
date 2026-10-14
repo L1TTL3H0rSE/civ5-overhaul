@@ -41,7 +41,13 @@
         }
       ],
       "calculation": "GetScienceTimes100 / 100, then floor. Prefix + for nonnegative. Normal cyan if GetScienceFromBudgetDeficitTimes100 == 0, otherwise red; research icon suffix.",
-      "localization": "CPK.FormatIntegerTimes100 -> Locale.ToNumber(double, #,##0)"
+      "localization": "CPK.FormatIntegerTimes100 -> Locale.ToNumber(double, #,##0)",
+      "setters": [
+        {
+          "line": 443,
+          "expression": "Controls.SciencePerTurn:SetText( strSciencePerTurn )"
+        }
+      ]
     },
     {
       "label": "ScienceTurns",
@@ -73,7 +79,13 @@
         }
       ],
       "calculation": "With current tech and positive science, GetResearchTurnsLeft(tech,true); otherwise empty. Progress bar reads research progressTimes100/100 and cost.",
-      "localization": "L(color + source turns string + ENDCOLOR), L=ConvertTextKey; no ToNumber for this count"
+      "localization": "L(color + source turns string + ENDCOLOR), L=ConvertTextKey; no ToNumber for this count",
+      "setters": [
+        {
+          "line": 477,
+          "expression": "Controls.ScienceTurns:SetText( L(\"[COLOR_RESEARCH_STORED]\"..strScienceTurnsRemaining..\"[ENDCOLOR]\") )"
+        }
+      ]
     },
     {
       "label": "ResourceInstance.Count",
@@ -105,7 +117,13 @@
         }
       ],
       "calculation": "Visible eligible strategic resources: !HideInTopPanel and used>0 or total>0 or revealed-and-tradeable. Count is GetNumResourceAvailable(id,true); Colorize chooses sign color, zero is 0.",
-      "localization": "Direct Lua concatenation in Colorize; no number pattern"
+      "localization": "Direct Lua concatenation in Colorize; no number pattern",
+      "setters": [
+        {
+          "line": 507,
+          "expression": "resourceInstance.Count:SetText( Colorize( g_activePlayer:GetNumResourceAvailable(resourceID, true) ) )"
+        }
+      ]
     },
     {
       "label": "CurrentTurn",
@@ -121,7 +139,19 @@
         }
       ],
       "calculation": "Game.GetGameTurn; if startTurn>0 form current(relative=current-start).",
-      "localization": "LocalizeAndSetText(TXT_KEY_TP_TURN_COUNTER, numeric turn or composite string)"
+      "localization": "LocalizeAndSetText(TXT_KEY_TP_TURN_COUNTER, numeric turn or composite string)",
+      "setters": [
+        {
+          "line": 522,
+          "expression": "Controls.CurrentTurn:LocalizeAndSetText( \"TXT_KEY_TP_TURN_COUNTER\", gameTurn )"
+        }
+      ],
+      "upstream_calls": [
+        {
+          "line": 191,
+          "call": "Game.GetStartTurn"
+        }
+      ]
     },
     {
       "label": "GoldPerTurn",
@@ -149,7 +179,17 @@
         }
       ],
       "calculation": "PerTurnOnLeft=true: floor(CalculateGoldRateTimes100/100), floor(GetGoldTimes100/100), in that argument order. Alternative layout reverses order.",
-      "localization": "LocalizeAndSetText(TXT_KEY_ITP_TOP_PANEL_GOLD,rate,stock); alternative TXT_KEY_TOP_PANEL_GOLD(stock,rate); database patterns retained in c4o-locale-data"
+      "localization": "LocalizeAndSetText(TXT_KEY_ITP_TOP_PANEL_GOLD,rate,stock); alternative TXT_KEY_TOP_PANEL_GOLD(stock,rate); database patterns retained in c4o-locale-data",
+      "setters": [
+        {
+          "line": 536,
+          "expression": "Controls.GoldPerTurn:LocalizeAndSetText( \"TXT_KEY_ITP_TOP_PANEL_GOLD\", math_floor(g_activePlayer:CalculateGoldRateTimes100() / 100), math_floor(g_activePlayer:GetGoldTimes100() / 100) )"
+        },
+        {
+          "line": 538,
+          "expression": "Controls.GoldPerTurn:LocalizeAndSetText( \"TXT_KEY_TOP_PANEL_GOLD\", math_floor(g_activePlayer:GetGoldTimes100() / 100), math_floor(g_activePlayer:CalculateGoldRateTimes100() / 100) )"
+        }
+      ]
     },
     {
       "label": "HappinessString",
@@ -177,7 +217,13 @@
         }
       ],
       "calculation": "GetExcessHappiness is already the displayed percentage. >=75 happy1/green; >60 content/positive; >=50 neutral/selected; >=35 happiness3/font-red; >=20 happiness4/red; else resistance/red. Citizen-needs happy/unhappy counts are appended in source colors.",
-      "localization": "L(value) checked Lua numeric-string conversion, NOT ToPercent or ToNumber; source percent literal"
+      "localization": "L(value) checked Lua numeric-string conversion, NOT ToPercent or ToNumber; source percent literal",
+      "setters": [
+        {
+          "line": 598,
+          "expression": "Controls.HappinessString:SetText(happinessText)"
+        }
+      ]
     },
     {
       "label": "HappyTurns",
@@ -213,7 +259,19 @@
         }
       ],
       "calculation": "Positive GetGoldenAgeTurns displayed directly; otherwise progress GetGoldenAgeProgressMeterTimes100/100, threshold GetGoldenAgeProgressThreshold, gain GetHappinessForGAP+GetGAPFromReligion+GetGAPFromTraits+GetGAPFromCitiesTimes100/100. If positive gain and threshold, ceil((threshold-progress)/gain), else empty.",
-      "localization": "Only projected countdown uses FormatInteger -> floor -> ToNumber #,##0; ongoing age count direct string"
+      "localization": "Only projected countdown uses FormatInteger -> floor -> ToNumber #,##0; ongoing age count direct string",
+      "setters": [
+        {
+          "line": 628,
+          "expression": "Controls.HappyTurns:SetText(turnsRemaining)"
+        }
+      ],
+      "upstream_calls": [
+        {
+          "line": 552,
+          "call": "g_activePlayer:GetHappinessForGAP"
+        }
+      ]
     },
     {
       "label": "FaithString / FaithTurns",
@@ -301,7 +359,29 @@
         }
       ],
       "calculation": "Rate=GetTotalFaithPerTurnTimes100/100; stock=GetFaithTimes100/100. Target: unit/building purchase cost, save-prophet cost, preindustrial pantheon cost, or remaining-religions prophet cost. Capital zero cost scans cities for first positive. If positive target and rate, countdown=ceil((target-stock)/rate), else empty. Positive target before both pantheon and religion shows only +rate; otherwise +rate and stock for selected left layout.",
-      "localization": "FormatInteger on rate, stock and countdown; source + and ICON_PEACE affixes; no adapter multiplication"
+      "localization": "FormatInteger on rate, stock and countdown; source + and ICON_PEACE affixes; no adapter multiplication",
+      "setters": [
+        {
+          "line": 701,
+          "expression": "Controls.FaithString:SetText( S(\"+%s[ICON_PEACE]\", FormatInteger(faithPerTurn) ) )"
+        },
+        {
+          "line": 703,
+          "expression": "Controls.FaithString:SetText( S(\"+%s[ICON_PEACE]%s\", FormatInteger(faithPerTurn), FormatInteger(faithProgress) ) )"
+        },
+        {
+          "line": 708,
+          "expression": "Controls.FaithString:SetText( S(\"+%s[ICON_PEACE]%s\", FormatInteger(faithPerTurn), FormatInteger(faithProgress) ) )"
+        },
+        {
+          "line": 710,
+          "expression": "Controls.FaithString:SetText( S(\"[ICON_PEACE]%s(+%s)\", FormatInteger(faithProgress), FormatInteger(faithPerTurn) ) )"
+        },
+        {
+          "line": 714,
+          "expression": "Controls.FaithTurns:SetText( turnsRemaining )"
+        }
+      ]
     },
     {
       "label": "GpTurns / GpIcon",
@@ -313,7 +393,21 @@
       "core_and_locale_calls": [],
       "calculation": "ScanGP selects first strictly smallest ceil((threshold-progress)/positiveRate); no candidate -> hidden box/icon, empty turns. Icon comes from source GPFontIconList.",
       "localization": "L(color + FormatInteger(turns) + ENDCOLOR)",
-      "helper": "ScanGP"
+      "helper": "ScanGP",
+      "setters": [
+        {
+          "line": 750,
+          "expression": "Controls.GpTurns:SetText(L(\"[COLOR:255:234:128:255]\"..FormatInteger(gp.Turns)..\"[ENDCOLOR]\"))"
+        },
+        {
+          "line": 756,
+          "expression": "Controls.GpIcon:SetText(GPFontIconList[gpUnit.Class])"
+        },
+        {
+          "line": 765,
+          "expression": "Controls.GpTurns:SetText(\"\")"
+        }
+      ]
     },
     {
       "label": "UnitSupplyString",
@@ -333,14 +427,32 @@
         }
       ],
       "calculation": "GetNumUnitsToSupply / GetNumUnitsSupplied; selected NoParentheses=true; red if used>capacity.",
-      "localization": "Lua string.format %i/%i with ICON_SILVER_FIST and optional source color; no Locale"
+      "localization": "Lua string.format %i/%i with ICON_SILVER_FIST and optional source color; no Locale",
+      "setters": [
+        {
+          "line": 777,
+          "expression": "Controls.UnitSupplyString:SetText( S(\"  [ICON_SILVER_FIST] [COLOR_NEGATIVE_TEXT]%i/%i[ENDCOLOR]\", iUnitsTotal, iUnitsSupplied ) )"
+        },
+        {
+          "line": 779,
+          "expression": "Controls.UnitSupplyString:SetText( S(\"  [ICON_SILVER_FIST] [COLOR_NEGATIVE_TEXT]%i/%i[ENDCOLOR]\", iUnitsTotal, iUnitsSupplied ) )"
+        },
+        {
+          "line": 783,
+          "expression": "Controls.UnitSupplyString:SetText( S(\"  [ICON_SILVER_FIST] %i/%i\", iUnitsTotal, iUnitsSupplied ) )"
+        },
+        {
+          "line": 785,
+          "expression": "Controls.UnitSupplyString:SetText( S(\"  [ICON_SILVER_FIST] (%i/%i)\", iUnitsTotal, iUnitsSupplied ) )"
+        }
+      ]
     },
     {
       "label": "NavalSupplyString",
       "source": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
       "lines": [
         795,
-        828
+        816
       ],
       "core_and_locale_calls": [
         {
@@ -350,18 +462,28 @@
         {
           "line": 796,
           "call": "g_activePlayer:GetNumResourceAvailable"
-        },
-        {
-          "line": 827,
-          "call": "pPlayer:GetSpyPoints"
-        },
-        {
-          "line": 827,
-          "call": "Game.GetSpyThreshold"
         }
       ],
       "calculation": "RESOURCE_SAILORS used; total=used+GetNumResourceAvailable(id,true). Calls occur before nil-ID display guard. Red if used>total.",
-      "localization": "Lua %i/%i and ICON_NAVAL_SUPPLY; no Locale"
+      "localization": "Lua %i/%i and ICON_NAVAL_SUPPLY; no Locale",
+      "setters": [
+        {
+          "line": 802,
+          "expression": "Controls.NavalSupplyString:SetText( S(\"  [ICON_NAVAL_SUPPLY] [COLOR_NEGATIVE_TEXT]%i/%i[ENDCOLOR]\", iNavalSupplyUsed, iNavalSupplyTotal ) )"
+        },
+        {
+          "line": 804,
+          "expression": "Controls.NavalSupplyString:SetText( S(\"  [ICON_NAVAL_SUPPLY] [COLOR_NEGATIVE_TEXT](%i/%i)[ENDCOLOR]\", iNavalSupplyUsed, iNavalSupplyTotal ) )"
+        },
+        {
+          "line": 808,
+          "expression": "Controls.NavalSupplyString:SetText( S(\"  [ICON_NAVAL_SUPPLY] %i/%i\", iNavalSupplyUsed, iNavalSupplyTotal ) )"
+        },
+        {
+          "line": 810,
+          "expression": "Controls.NavalSupplyString:SetText( S(\"  [ICON_NAVAL_SUPPLY] (%i/%i)\", iNavalSupplyUsed, iNavalSupplyTotal ) )"
+        }
+      ]
     },
     {
       "label": "CurrentDate",
@@ -389,7 +511,13 @@
         }
       ],
       "calculation": "Game.GetTurnString is authoritative. Maya calendar branch uses source player calendar methods. Do not derive from turn without the engine calendar.",
-      "localization": "Returned date SetText directly; Maya branch source localization remains in call inventory"
+      "localization": "Returned date SetText directly; Maya branch source localization remains in call inventory",
+      "setters": [
+        {
+          "line": 850,
+          "expression": "Controls.CurrentDate:SetText( date )"
+        }
+      ]
     },
     {
       "label": "InternationalTradeRoutes",
@@ -409,7 +537,17 @@
         }
       ],
       "calculation": "Used/available trade routes, green if used<available.",
-      "localization": "Lua %i/%i, ICON_INTERNATIONAL_TRADE; no Locale"
+      "localization": "Lua %i/%i, ICON_INTERNATIONAL_TRADE; no Locale",
+      "setters": [
+        {
+          "line": 861,
+          "expression": "Controls.InternationalTradeRoutes:SetText( S( \"[COLOR_POSITIVE_TEXT]%i/%i[ENDCOLOR] [ICON_INTERNATIONAL_TRADE]\", activeRoutes, availableRoutes ) )"
+        },
+        {
+          "line": 864,
+          "expression": "Controls.InternationalTradeRoutes:SetText( S( \"%i/%i [ICON_INTERNATIONAL_TRADE]\", activeRoutes, availableRoutes ) )"
+        }
+      ]
     },
     {
       "label": "TourismString",
@@ -425,7 +563,13 @@
         }
       ],
       "calculation": "GetTourism fixed point divided by 100 then floor.",
-      "localization": "FormatIntegerTimes100 -> ToNumber #,##0; Lua +%s ICON_TOURISM"
+      "localization": "FormatIntegerTimes100 -> ToNumber #,##0; Lua +%s ICON_TOURISM",
+      "setters": [
+        {
+          "line": 866,
+          "expression": "Controls.TourismString:SetText( S( \"+%s [ICON_TOURISM]\", FormatIntegerTimes100(g_activePlayer:GetTourism()) ) )"
+        }
+      ]
     },
     {
       "label": "CultureString / CultureTurns",
@@ -455,10 +599,20 @@
           "line": 529,
           "call": "g_activePlayer:GetJONSCultureTimes100"
         }
+      ],
+      "setters": [
+        {
+          "line": 928,
+          "expression": "Controls.CultureTurns:SetText( S(\"[COLOR:255:75:255:255]%i[ENDCOLOR]\", turnsRemaining))"
+        },
+        {
+          "line": 929,
+          "expression": "Controls.CultureString:SetText( S(\"[COLOR_MAGENTA]+%s[ENDCOLOR][ICON_CULTURE]\", FormatInteger(culturePerTurn) ) )"
+        }
       ]
     },
     {
-      "label": "Clock",
+      "label": "CurrentTime",
       "source": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
       "lines": [
         3150,
@@ -471,7 +625,77 @@
         }
       ],
       "calculation": "Separate wall-clock os.date(g_clockFormat), not Game.GetTurnString. Alarm hour/minute use Lua %2d elsewhere.",
-      "localization": "No number formatter"
+      "localization": "No number formatter",
+      "setters": [
+        {
+          "line": 3156,
+          "expression": "Controls.CurrentTime:SetText( os_date( g_clockFormat ) )"
+        }
+      ]
+    },
+    {
+      "label": "InstantYieldsIcon",
+      "source": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "lines": [
+        417,
+        417
+      ],
+      "calculation": "Literal ICON_CAPITAL, no core/Locale call.",
+      "localization": "none",
+      "setters": [
+        {
+          "line": 417,
+          "expression": "Controls.InstantYieldsIcon:SetText( S(\"[ICON_CAPITAL]\") )"
+        }
+      ]
+    },
+    {
+      "label": "LuxuryResources",
+      "source": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "lines": [
+        420,
+        423
+      ],
+      "calculation": "ReplaceIcons true selects literal ICON_TRADE; alternate literal ICON_GREAT_MERCHANT; no core/Locale call.",
+      "localization": "none",
+      "setters": [
+        {
+          "line": 421,
+          "expression": "Controls.LuxuryResources:SetText(S(\"[ICON_TRADE]\"))"
+        },
+        {
+          "line": 423,
+          "expression": "Controls.LuxuryResources:SetText( S(\"[ICON_GREAT_MERCHANT]\") )"
+        }
+      ]
+    },
+    {
+      "label": "FaithIcon",
+      "source": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "lines": [
+        716,
+        740
+      ],
+      "calculation": "Target chosen by FaithString path: building icon, mapped unit-class faith icon, pantheon icon, or empty; no numeric formatter.",
+      "localization": "none",
+      "setters": [
+        {
+          "line": 722,
+          "expression": "Controls.FaithIcon:SetText(\"[ICON_RELIGIOUS_BUILDING]\")"
+        },
+        {
+          "line": 725,
+          "expression": "Controls.FaithIcon:SetText(FaithFontIconList[faithTarget.Class])"
+        },
+        {
+          "line": 732,
+          "expression": "Controls.FaithIcon:SetText(\"[ICON_PANTHEON_TP]\")"
+        },
+        {
+          "line": 736,
+          "expression": "Controls.FaithIcon:SetText(\"\")"
+        }
+      ]
     }
   ],
   "helpers": [
@@ -697,7 +921,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "GetGoldTimes100() /100",
         "wrapper": "FormatDecimalTimes100",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.TotalGoldValue:SetText( FormatDecimalTimes100( pPlayer:GetGoldTimes100() ) );"
       },
       {
         "label": "NetGold",
@@ -705,7 +930,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "CalculateGoldRateTimes100()/100",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.NetGoldValue:SetText( FormatDecimal( netGPT ) );"
       },
       {
         "label": "ScienceLost",
@@ -713,7 +939,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "GetScienceFromBudgetDeficitTimes100()/100, when net GPT<0",
         "wrapper": "FormatDecimalTimes100",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.ScienceLostValue:SetText( FormatDecimalTimes100( pPlayer:GetScienceFromBudgetDeficitTimes100() ) );"
       },
       {
         "label": "GrossGold",
@@ -721,7 +948,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "CalculateGrossGoldTimes100()/100",
         "wrapper": "FormatDecimalTimes100",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.GrossGoldValue:SetText( \"[COLOR_POSITIVE_TEXT]\" .. FormatDecimalTimes100( pPlayer:CalculateGrossGoldTimes100()) .. \"[ENDCOLOR]\" );"
       },
       {
         "label": "TotalExpense",
@@ -729,7 +957,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "CalculateInflatedCosts()/100; preserve this actual source division despite method spelling",
         "wrapper": "FormatDecimalTimes100",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.TotalExpenseValue:SetText( \"[COLOR_NEGATIVE_TEXT]\" .. FormatDecimalTimes100( pPlayer:CalculateInflatedCosts()) .. \"[ENDCOLOR]\" );"
       },
       {
         "label": "CityIncome",
@@ -737,7 +966,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "GetGoldFromCitiesTimes100()/100",
         "wrapper": "FormatDecimalTimes100",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.CityIncomeValue:SetText( FormatDecimalTimes100( pPlayer:GetGoldFromCitiesTimes100()) );"
       },
       {
         "label": "CityIncomeDetail",
@@ -745,7 +975,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "city GetYieldRateTimes100(YIELD_GOLD)/100",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "instance.TradeIncomeValue:SetText( FormatDecimal( CityIncome) );"
       },
       {
         "label": "DiploIncome",
@@ -753,7 +984,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "max(GetGoldPerTurnFromDiplomacy(),0)",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.DiploIncomeValue:SetText( FormatDecimal( diploGPT) );"
       },
       {
         "label": "ReligionIncome",
@@ -761,7 +993,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "max(GetGoldPerTurnFromReligion(),0)",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.ReligionIncomeValue:SetText( FormatDecimal( religionGPT ) );"
       },
       {
         "label": "TradeIncome",
@@ -769,7 +1002,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "GetCityConnectionGoldTimes100()/100",
         "wrapper": "FormatDecimalTimes100",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.TradeIncomeValue:SetText( FormatDecimalTimes100( pPlayer:GetCityConnectionGoldTimes100() ) );"
       },
       {
         "label": "CityConnectionDetail",
@@ -777,7 +1011,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "city connection routeTimes100/100 when connected and positive",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "instance.TradeIncomeValue:SetText( FormatDecimal( tradeIncome ) );"
       },
       {
         "label": "UnitExpense",
@@ -785,7 +1020,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "CalculateUnitCost()",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.UnitExpenseValue:SetText( FormatDecimal( iTotalUnitMaintenance ) );"
       },
       {
         "label": "AvgUnitExpense",
@@ -793,7 +1029,9 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "unit cost / (GetNumUnits()-min(GetNumMaintenanceFreeUnits(NO_DOMAIN,false),GetNumUnits())); zero denominator remains an explicit source nonfinite boundary",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "local fCostPer = FormatDecimal( iTotalUnitMaintenance / iPaidUnits );",
+        "scope": "eagerly computed tooltip argument at354, consumed by TXT_KEY_EO_EX_UNITS at356 and UnitExpense:SetToolTipString at369; not a separate visible value label"
       },
       {
         "label": "BuildingExpense",
@@ -801,7 +1039,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "GetBuildingGoldMaintenance()",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.BuildingExpenseValue:SetText( FormatDecimal( pPlayer:GetBuildingGoldMaintenance() ) );"
       },
       {
         "label": "BuildingExpenseDetail",
@@ -809,7 +1048,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "city GetTotalBaseBuildingMaintenance(), positive only",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "instance.TradeIncomeValue:SetText( FormatDecimal( BuildingCost ) );"
       },
       {
         "label": "ImprovementExpense",
@@ -817,7 +1057,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "GetImprovementGoldMaintenance()",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.TileExpenseValue:SetText( FormatDecimal( pPlayer:GetImprovementGoldMaintenance() ) );"
       },
       {
         "label": "DiploExpense",
@@ -825,7 +1066,8 @@
         "source": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua",
         "calculation": "negative diplomacy GPT magnitude, else0",
         "wrapper": "FormatDecimal",
-        "pattern": "#,##0.00"
+        "pattern": "#,##0.00",
+        "setter_or_eager_tooltip_expression": "Controls.DiploExpenseValue:SetText( FormatDecimal( -diploGPT) );"
       },
       {
         "label": "city list population/growth/yields",

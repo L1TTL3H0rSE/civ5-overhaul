@@ -15,3 +15,8 @@ an invented current era or the unqualified compound era/culture selector.
 
 The owner input remains real provider state. A public DATA-invariant result
 for these two types does not authorize globally ignoring owner arguments.
+
+
+## C4o addendum — era-only owner art
+
+[C4o unit-era contract](c4o-unitera.md) closes the era-only subset of rule05 for all15 loaded era-enabled unit types (each has cultural variation off). It uses the real owner's team current era, descending era candidates, conditional late art, base and Spearman fallback, and independent portrait/flag index overrides. Its120 DATA selections are hypothetical supplied team-era inputs, not current player observations. Combined culture/era, invalid owners and missing final fallback remain UNKNOWN. The no-era vectors above are unchanged.

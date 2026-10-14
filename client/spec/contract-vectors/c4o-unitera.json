@@ -1,0 +1,5569 @@
+{
+  "schema": 1,
+  "family": "C4-UNITERA",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-UNITERA.owner-team-0",
+      "rules": [
+        "C4-UNITERA-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "owner": 0,
+        "ownerTeam": 0,
+        "teamCurrentEra": 0,
+        "activePlayer": 0
+      },
+      "expected": {
+        "selector_era": 0,
+        "queried_team": 0,
+        "owner_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.owner-team-1",
+      "rules": [
+        "C4-UNITERA-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "owner": 2,
+        "ownerTeam": 3,
+        "teamCurrentEra": 5,
+        "activePlayer": 0
+      },
+      "expected": {
+        "selector_era": 5,
+        "queried_team": 3,
+        "owner_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.owner-team-2",
+      "rules": [
+        "C4-UNITERA-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "owner": 1,
+        "ownerTeam": 1,
+        "teamCurrentEra": 7,
+        "activePlayer": 3
+      },
+      "expected": {
+        "selector_era": 7,
+        "queried_team": 1,
+        "owner_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-0",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 5,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "U_MODERN",
+          "U_LATE",
+          "U"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_MODERN"
+        ],
+        "selected_art": "U_MODERN"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-1",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 5,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "U_MEDIEVAL",
+          "U_LATE",
+          "U"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_MODERN",
+          "U_INDUSTRIAL",
+          "U_RENAISSANCE",
+          "U_MEDIEVAL",
+          "U_LATE"
+        ],
+        "selected_art": "U_LATE"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-2",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 5,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "U_MODERN",
+          "U"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_MODERN"
+        ],
+        "selected_art": "U_MODERN"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-3",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 6,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "U_MODERN",
+          "U"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_POSTMODERN",
+          "U_MODERN",
+          "U_LATE"
+        ],
+        "selected_art": "U_MODERN"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-4",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 3,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "U_LATE",
+          "U"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_RENAISSANCE",
+          "U_MEDIEVAL",
+          "U_CLASSICAL",
+          "U_ANCIENT",
+          "U"
+        ],
+        "selected_art": "U"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-5",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 4,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "U"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_INDUSTRIAL",
+          "U_RENAISSANCE",
+          "U_MEDIEVAL",
+          "U_CLASSICAL",
+          "U_ANCIENT",
+          "U_LATE",
+          "U"
+        ],
+        "selected_art": "U"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.candidate-6",
+      "rules": [
+        "C4-UNITERA-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "base": "U",
+        "ownerTeamEra": 0,
+        "eraPrefixes": [
+          "ANCIENT",
+          "CLASSICAL",
+          "MEDIEVAL",
+          "RENAISSANCE",
+          "INDUSTRIAL",
+          "MODERN",
+          "POSTMODERN",
+          "FUTURE"
+        ],
+        "registeredArt": [
+          "ART_DEF_UNIT_SPEARMAN"
+        ],
+        "LAST_UNIT_ART_ERA": 4
+      },
+      "expected": {
+        "attempts": [
+          "U_ANCIENT",
+          "U",
+          "ART_DEF_UNIT_SPEARMAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_SPEARMAN"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.overrides-0",
+      "rules": [
+        "C4-UNITERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA; C4-UNITICONS-02/03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_portrait": [
+          2,
+          "UNIT"
+        ],
+        "unit_flag": [
+          3,
+          "FLAG"
+        ],
+        "art_portrait": [
+          null,
+          ""
+        ],
+        "art_flag": [
+          null,
+          ""
+        ]
+      },
+      "expected": {
+        "portrait": [
+          2,
+          "UNIT"
+        ],
+        "flag": [
+          3,
+          "FLAG"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.overrides-1",
+      "rules": [
+        "C4-UNITERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA; C4-UNITICONS-02/03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_portrait": [
+          2,
+          "UNIT"
+        ],
+        "unit_flag": [
+          3,
+          "FLAG"
+        ],
+        "art_portrait": [
+          5,
+          "P"
+        ],
+        "art_flag": [
+          null,
+          ""
+        ]
+      },
+      "expected": {
+        "portrait": [
+          5,
+          "P"
+        ],
+        "flag": [
+          3,
+          "FLAG"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.overrides-2",
+      "rules": [
+        "C4-UNITERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA; C4-UNITICONS-02/03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_portrait": [
+          2,
+          "UNIT"
+        ],
+        "unit_flag": [
+          3,
+          "FLAG"
+        ],
+        "art_portrait": [
+          null,
+          ""
+        ],
+        "art_flag": [
+          7,
+          "F"
+        ]
+      },
+      "expected": {
+        "portrait": [
+          2,
+          "UNIT"
+        ],
+        "flag": [
+          7,
+          "F"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.overrides-3",
+      "rules": [
+        "C4-UNITERA-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-UNIT-ERA; C4-UNITICONS-02/03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_portrait": [
+          2,
+          "UNIT"
+        ],
+        "unit_flag": [
+          3,
+          "FLAG"
+        ],
+        "art_portrait": [
+          0,
+          ""
+        ],
+        "art_flag": [
+          0,
+          ""
+        ]
+      },
+      "expected": {
+        "portrait": [
+          0,
+          ""
+        ],
+        "flag": [
+          0,
+          ""
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_ANCIENT",
+          "ART_DEF_UNIT__WORKER"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER",
+        "portrait": [
+          1,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_CLASSICAL",
+          "ART_DEF_UNIT__WORKER_ANCIENT",
+          "ART_DEF_UNIT__WORKER"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER",
+        "portrait": [
+          1,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_MEDIEVAL",
+          "ART_DEF_UNIT__WORKER_CLASSICAL",
+          "ART_DEF_UNIT__WORKER_ANCIENT",
+          "ART_DEF_UNIT__WORKER"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER",
+        "portrait": [
+          1,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_RENAISSANCE",
+          "ART_DEF_UNIT__WORKER_MEDIEVAL",
+          "ART_DEF_UNIT__WORKER_CLASSICAL",
+          "ART_DEF_UNIT__WORKER_ANCIENT",
+          "ART_DEF_UNIT__WORKER"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER",
+        "portrait": [
+          1,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_INDUSTRIAL",
+          "ART_DEF_UNIT__WORKER_RENAISSANCE",
+          "ART_DEF_UNIT__WORKER_MEDIEVAL",
+          "ART_DEF_UNIT__WORKER_CLASSICAL",
+          "ART_DEF_UNIT__WORKER_ANCIENT",
+          "ART_DEF_UNIT__WORKER_LATE",
+          "ART_DEF_UNIT__WORKER"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER",
+        "portrait": [
+          1,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER_MODERN",
+        "portrait": [
+          43,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_POSTMODERN",
+          "ART_DEF_UNIT__WORKER_MODERN",
+          "ART_DEF_UNIT__WORKER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER_MODERN",
+        "portrait": [
+          43,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-1-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 1,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT__WORKER_FUTURE",
+          "ART_DEF_UNIT__WORKER_POSTMODERN",
+          "ART_DEF_UNIT__WORKER_MODERN",
+          "ART_DEF_UNIT__WORKER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT__WORKER_MODERN",
+        "portrait": [
+          43,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          1,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+          "ART_DEF_UNIT_WORKBOAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT",
+        "portrait": [
+          2,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+          "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+          "ART_DEF_UNIT_WORKBOAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT",
+        "portrait": [
+          2,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_MEDIEVAL",
+          "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+          "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+          "ART_DEF_UNIT_WORKBOAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT",
+        "portrait": [
+          2,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_RENAISSANCE",
+          "ART_DEF_UNIT_WORKBOAT_MEDIEVAL",
+          "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+          "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+          "ART_DEF_UNIT_WORKBOAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT",
+        "portrait": [
+          2,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_INDUSTRIAL",
+          "ART_DEF_UNIT_WORKBOAT_RENAISSANCE",
+          "ART_DEF_UNIT_WORKBOAT_MEDIEVAL",
+          "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+          "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+          "ART_DEF_UNIT_WORKBOAT_LATE",
+          "ART_DEF_UNIT_WORKBOAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT",
+        "portrait": [
+          2,
+          "UNIT_ATLAS_1"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT_MODERN",
+        "portrait": [
+          0,
+          "SHARED_UNIT_PORTRAITS_ATLAS"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_POSTMODERN",
+          "ART_DEF_UNIT_WORKBOAT_MODERN",
+          "ART_DEF_UNIT_WORKBOAT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT_MODERN",
+        "portrait": [
+          0,
+          "SHARED_UNIT_PORTRAITS_ATLAS"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-2-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 2,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_WORKBOAT_FUTURE",
+          "ART_DEF_UNIT_WORKBOAT_POSTMODERN",
+          "ART_DEF_UNIT_WORKBOAT_MODERN",
+          "ART_DEF_UNIT_WORKBOAT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_WORKBOAT_MODERN",
+        "portrait": [
+          0,
+          "SHARED_UNIT_PORTRAITS_ATLAS"
+        ],
+        "flag": [
+          2,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ARTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+        "portrait": [
+          6,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ARTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+        "portrait": [
+          6,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ARTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+        "portrait": [
+          6,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ARTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+        "portrait": [
+          6,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ARTIST_LATE",
+          "ART_DEF_UNIT_GREAT_ARTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+        "portrait": [
+          6,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_MODERN",
+          "ART_DEF_UNIT_GREAT_ARTIST_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ARTIST_LATE",
+          "ART_DEF_UNIT_GREAT_ARTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+        "portrait": [
+          6,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+        "portrait": [
+          24,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-3-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 3,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ARTIST_FUTURE",
+          "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_ARTIST_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+        "portrait": [
+          24,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          6,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST",
+        "portrait": [
+          45,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST",
+        "portrait": [
+          45,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST",
+        "portrait": [
+          45,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+          "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST",
+        "portrait": [
+          45,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+          "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+          "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+        "portrait": [
+          50,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_MODERN",
+          "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+          "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+          "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+        "portrait": [
+          50,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_POSTMODERN",
+          "ART_DEF_UNIT_SCIENTIST_MODERN",
+          "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+          "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+          "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+        "portrait": [
+          50,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-4-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 4,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_SCIENTIST_FUTURE",
+          "ART_DEF_UNIT_SCIENTIST_POSTMODERN",
+          "ART_DEF_UNIT_SCIENTIST_MODERN",
+          "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+          "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+          "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+          "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+          "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+          "ART_DEF_UNIT_SCIENTIST_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+        "portrait": [
+          50,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          91,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT",
+        "portrait": [
+          46,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT",
+        "portrait": [
+          46,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT",
+        "portrait": [
+          46,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT",
+        "portrait": [
+          46,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+        "portrait": [
+          51,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_MODERN",
+          "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+        "portrait": [
+          51,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_POSTMODERN",
+          "ART_DEF_UNIT_MERCHANT_MODERN",
+          "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+        "portrait": [
+          51,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-5-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 5,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_MERCHANT_FUTURE",
+          "ART_DEF_UNIT_MERCHANT_POSTMODERN",
+          "ART_DEF_UNIT_MERCHANT_MODERN",
+          "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_MERCHANT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+        "portrait": [
+          51,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          92,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER",
+        "portrait": [
+          47,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER",
+        "portrait": [
+          47,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER",
+        "portrait": [
+          47,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+          "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER",
+        "portrait": [
+          47,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+          "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+          "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+        "portrait": [
+          52,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_MODERN",
+          "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+          "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+          "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+        "portrait": [
+          52,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_POSTMODERN",
+          "ART_DEF_UNIT_ENGINEER_MODERN",
+          "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+          "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+          "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+        "portrait": [
+          52,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-6-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 6,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ENGINEER_FUTURE",
+          "ART_DEF_UNIT_ENGINEER_POSTMODERN",
+          "ART_DEF_UNIT_ENGINEER_MODERN",
+          "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+          "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+          "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+          "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+          "ART_DEF_UNIT_ENGINEER_ANCIENT",
+          "ART_DEF_UNIT_ENGINEER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+        "portrait": [
+          52,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          89,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_ANCIENT",
+          "ART_DEF_UNIT_GENERAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL",
+        "portrait": [
+          48,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_CLASSICAL",
+          "ART_DEF_UNIT_GENERAL_ANCIENT",
+          "ART_DEF_UNIT_GENERAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL",
+        "portrait": [
+          48,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_MEDIEVAL",
+          "ART_DEF_UNIT_GENERAL_CLASSICAL",
+          "ART_DEF_UNIT_GENERAL_ANCIENT",
+          "ART_DEF_UNIT_GENERAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL",
+        "portrait": [
+          48,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_RENAISSANCE",
+          "ART_DEF_UNIT_GENERAL_MEDIEVAL",
+          "ART_DEF_UNIT_GENERAL_CLASSICAL",
+          "ART_DEF_UNIT_GENERAL_ANCIENT",
+          "ART_DEF_UNIT_GENERAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL",
+        "portrait": [
+          48,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_INDUSTRIAL",
+          "ART_DEF_UNIT_GENERAL_RENAISSANCE",
+          "ART_DEF_UNIT_GENERAL_MEDIEVAL",
+          "ART_DEF_UNIT_GENERAL_CLASSICAL",
+          "ART_DEF_UNIT_GENERAL_ANCIENT",
+          "ART_DEF_UNIT_GENERAL_LATE",
+          "ART_DEF_UNIT_GENERAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL",
+        "portrait": [
+          48,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL_MODERN",
+        "portrait": [
+          53,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_POSTMODERN",
+          "ART_DEF_UNIT_GENERAL_MODERN",
+          "ART_DEF_UNIT_GENERAL_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL_MODERN",
+        "portrait": [
+          53,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-7-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 7,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GENERAL_FUTURE",
+          "ART_DEF_UNIT_GENERAL_POSTMODERN",
+          "ART_DEF_UNIT_GENERAL_MODERN",
+          "ART_DEF_UNIT_GENERAL_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GENERAL_MODERN",
+        "portrait": [
+          53,
+          "UNIT_ATLAS_2"
+        ],
+        "flag": [
+          90,
+          "UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ADMIRAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+        "portrait": [
+          26,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ADMIRAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+        "portrait": [
+          26,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ADMIRAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+        "portrait": [
+          26,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ADMIRAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+        "portrait": [
+          26,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_LATE",
+          "ART_DEF_UNIT_GREAT_ADMIRAL"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+        "portrait": [
+          26,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+        "portrait": [
+          15,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+        "portrait": [
+          15,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-126-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 126,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_ADMIRAL_FUTURE",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+          "ART_DEF_UNIT_GREAT_ADMIRAL_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+        "portrait": [
+          15,
+          "EXPANSION_UNIT_ATLAS_1"
+        ],
+        "flag": [
+          15,
+          "EXPANSION_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MODERN",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_POSTMODERN",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MODERN",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-129-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 129,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_FUTURE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_POSTMODERN",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MODERN",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+          "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+        ],
+        "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+        "portrait": [
+          12,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          12,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_ANCIENT",
+          "ART_DEF_UNIT_CARGO_SHIP"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP",
+        "portrait": [
+          4,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_CLASSICAL",
+          "ART_DEF_UNIT_CARGO_SHIP_ANCIENT",
+          "ART_DEF_UNIT_CARGO_SHIP"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP",
+        "portrait": [
+          4,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_MEDIEVAL",
+          "ART_DEF_UNIT_CARGO_SHIP_CLASSICAL",
+          "ART_DEF_UNIT_CARGO_SHIP_ANCIENT",
+          "ART_DEF_UNIT_CARGO_SHIP"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP",
+        "portrait": [
+          4,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+        "portrait": [
+          21,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_INDUSTRIAL",
+          "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+          "ART_DEF_UNIT_CARGO_SHIP_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+        "portrait": [
+          21,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+        "portrait": [
+          22,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_POSTMODERN",
+          "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+          "ART_DEF_UNIT_CARGO_SHIP_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+        "portrait": [
+          22,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-131-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 131,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARGO_SHIP_FUTURE",
+          "ART_DEF_UNIT_CARGO_SHIP_POSTMODERN",
+          "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+          "ART_DEF_UNIT_CARGO_SHIP_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+        "portrait": [
+          22,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          4,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_ANCIENT",
+          "ART_DEF_UNIT_CARAVAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN",
+        "portrait": [
+          3,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+          "ART_DEF_UNIT_CARAVAN_ANCIENT",
+          "ART_DEF_UNIT_CARAVAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN",
+        "portrait": [
+          3,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_MEDIEVAL",
+          "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+          "ART_DEF_UNIT_CARAVAN_ANCIENT",
+          "ART_DEF_UNIT_CARAVAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN",
+        "portrait": [
+          3,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_RENAISSANCE",
+          "ART_DEF_UNIT_CARAVAN_MEDIEVAL",
+          "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+          "ART_DEF_UNIT_CARAVAN_ANCIENT",
+          "ART_DEF_UNIT_CARAVAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN",
+        "portrait": [
+          3,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_INDUSTRIAL",
+          "ART_DEF_UNIT_CARAVAN_RENAISSANCE",
+          "ART_DEF_UNIT_CARAVAN_MEDIEVAL",
+          "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+          "ART_DEF_UNIT_CARAVAN_ANCIENT",
+          "ART_DEF_UNIT_CARAVAN_LATE",
+          "ART_DEF_UNIT_CARAVAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN",
+        "portrait": [
+          3,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN_MODERN",
+        "portrait": [
+          23,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_POSTMODERN",
+          "ART_DEF_UNIT_CARAVAN_MODERN",
+          "ART_DEF_UNIT_CARAVAN_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN_MODERN",
+        "portrait": [
+          23,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-132-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 132,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_CARAVAN_FUTURE",
+          "ART_DEF_UNIT_CARAVAN_POSTMODERN",
+          "ART_DEF_UNIT_CARAVAN_MODERN",
+          "ART_DEF_UNIT_CARAVAN_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_CARAVAN_MODERN",
+        "portrait": [
+          23,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          3,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+          "ART_DEF_UNIT_GREAT_WRITER"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+        "portrait": [
+          8,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+          "ART_DEF_UNIT_GREAT_WRITER"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+        "portrait": [
+          8,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+          "ART_DEF_UNIT_GREAT_WRITER"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+        "portrait": [
+          8,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+          "ART_DEF_UNIT_GREAT_WRITER"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+        "portrait": [
+          8,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_WRITER_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+          "ART_DEF_UNIT_GREAT_WRITER_LATE",
+          "ART_DEF_UNIT_GREAT_WRITER"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+        "portrait": [
+          8,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_MODERN",
+          "ART_DEF_UNIT_GREAT_WRITER_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_WRITER_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+          "ART_DEF_UNIT_GREAT_WRITER_LATE",
+          "ART_DEF_UNIT_GREAT_WRITER"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+        "portrait": [
+          8,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+        "portrait": [
+          26,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-133-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 133,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_WRITER_FUTURE",
+          "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_WRITER_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+        "portrait": [
+          26,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          8,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+          "ART_DEF_UNIT_GREAT_MUSICIAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+        "portrait": [
+          7,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+          "ART_DEF_UNIT_GREAT_MUSICIAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+        "portrait": [
+          7,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+          "ART_DEF_UNIT_GREAT_MUSICIAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+        "portrait": [
+          7,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+          "ART_DEF_UNIT_GREAT_MUSICIAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+        "portrait": [
+          7,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_LATE",
+          "ART_DEF_UNIT_GREAT_MUSICIAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+        "portrait": [
+          7,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_MODERN",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_LATE",
+          "ART_DEF_UNIT_GREAT_MUSICIAN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+        "portrait": [
+          7,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+        "portrait": [
+          25,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-134-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 134,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_MUSICIAN_FUTURE",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_MUSICIAN_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+        "portrait": [
+          25,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          7,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MODERN",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_POSTMODERN",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MODERN",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-135-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 135,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_ARCHAEOLOGIST_FUTURE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_POSTMODERN",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MODERN",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+          "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+          "ART_DEF_UNIT_ARCHAEOLOGIST"
+        ],
+        "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+        "portrait": [
+          0,
+          "EXPANSION2_UNIT_ATLAS"
+        ],
+        "flag": [
+          0,
+          "EXPANSION2_UNIT_FLAG_ATLAS"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-0",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 0,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_ANCIENT",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+        "portrait": [
+          4,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-1",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 1,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_ANCIENT",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+        "portrait": [
+          4,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-2",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 2,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_MEDIEVAL",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_CLASSICAL",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_ANCIENT",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+        "portrait": [
+          4,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-3",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 3,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+        "portrait": [
+          5,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-4",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 4,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_INDUSTRIAL",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+        "portrait": [
+          5,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-5",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 5,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+        "portrait": [
+          6,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-6",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 6,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+        "portrait": [
+          6,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    },
+    {
+      "id": "C4-UNITERA.loaded-168-era-7",
+      "rules": [
+        "C4-UNITERA-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-unit-art.json; db/modded.db"
+      ],
+      "assets": [
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "unit_id": 168,
+        "owner_team_era": 7,
+        "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      "expected": {
+        "attempts": [
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_FUTURE",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_POSTMODERN",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+          "ART_DEF_UNIT_GREAT_DIPLOMAT_LATE"
+        ],
+        "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+        "portrait": [
+          6,
+          "UNIT_ATLAS_VP_2"
+        ],
+        "flag": [
+          4,
+          "UNIT_FLAG_ATLAS_VP_2"
+        ],
+        "current_owner_observation": false
+      }
+    }
+  ]
+}

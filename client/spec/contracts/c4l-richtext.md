@@ -29,3 +29,8 @@ The wrap word test deliberately differs from the immediate glyph test at
 equality. The vectors expose this difference. They qualify the diagnostic
 `UNKNOWN MEASURE-C4C-INLINE: mixed-token wrapping/truncation` only in the
 specified domain. The 256 historical C4b diagnostics are not reclassified.
+
+
+## C4o addendum — ordinary Button boolean text
+
+[C4o Button values](c4o-button.md), UI-C4O-BUTTON-TEXT, qualifies the concrete ordinary Button:SetText receiver reached by NotificationPanel. One explicit false/true/nil argument clears its internal text via unchecked Lua string conversion. This exception does not replace C4-RICHTEXT-08's other receiver paths, qualify TextButton geometry, or alter Locale.Lookup's string return. The boolean originates in the source expression `not t and v.text:sub(1,3)`.

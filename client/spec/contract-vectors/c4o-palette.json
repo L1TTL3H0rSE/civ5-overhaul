@@ -1,0 +1,1015 @@
+{
+  "schema": 1,
+  "family": "C4-NAMEDPALETTE",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-NAMEDPALETTE.context",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "context": [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "newSkin0": [
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "global": [
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.skin0",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "newSkin0": [
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "newSkin1": [
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.skin1",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "newSkin0Enabled": false,
+          "newSkin0": [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "newSkin1": [
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "oldSkin0": [
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.newest",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "newSkin1": [
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "oldSkin0": [
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.global",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "global": [
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            3,
+            3,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.miss",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ],
+          "scalarColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "gameplayColor": [
+            1,
+            0.3,
+            0.3,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            4,
+            4,
+            4,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.oldskin",
+      "rules": [
+        "C4-NAMEDPALETTE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-PALETTE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "initialized": true,
+        "name": "Requested",
+        "matching_palettes": {
+          "oldSkin0": [
+            [
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              3,
+              1
+            ]
+          ],
+          "global": [
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2,
+              1
+            ]
+          ],
+          "default": [
+            [
+              4,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              4,
+              4,
+              1
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "selected_four_colors": [
+          [
+            3,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            3,
+            3,
+            1
+          ]
+        ],
+        "dirty": true,
+        "rebuild": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-NAMEDPALETTE.owner-White",
+      "rules": [
+        "C4-NAMEDPALETTE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-palette-data.json; game/Assets/UI/InGame/WorldView/MPList.xml:2,53"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "game/Assets/UI/ColorAtlas.xml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control": "MPList.Name",
+        "request": "White",
+        "registrations": "bounded owner loose XML unchanged"
+      },
+      "expected": {
+        "selected_palette": "Beige_Black_Alpha",
+        "named_match": false,
+        "uses_gameplay_color": false
+      }
+    },
+    {
+      "id": "C4-NAMEDPALETTE.owner-COLOR_NEGATIVE_TEXT",
+      "rules": [
+        "C4-NAMEDPALETTE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-palette-data.json; game/Assets/UI/InGame/WorldView/MPList.xml:2,53"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "game/Assets/UI/ColorAtlas.xml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control": "MPList.Name",
+        "request": "COLOR_NEGATIVE_TEXT",
+        "registrations": "bounded owner loose XML unchanged"
+      },
+      "expected": {
+        "selected_palette": "Beige_Black_Alpha",
+        "named_match": false,
+        "uses_gameplay_color": false
+      }
+    },
+    {
+      "id": "C4-NAMEDPALETTE.owner-Beige_Black_Alpha",
+      "rules": [
+        "C4-NAMEDPALETTE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-palette-data.json; game/Assets/UI/InGame/WorldView/MPList.xml:2,53"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPList.xml",
+        "game/Assets/UI/ColorAtlas.xml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control": "MPList.Name",
+        "request": "Beige_Black_Alpha",
+        "registrations": "bounded owner loose XML unchanged"
+      },
+      "expected": {
+        "selected_palette": "Beige_Black_Alpha",
+        "named_match": true,
+        "uses_gameplay_color": false
+      }
+    }
+  ]
+}

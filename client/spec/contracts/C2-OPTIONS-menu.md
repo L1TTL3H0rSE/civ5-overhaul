@@ -190,3 +190,8 @@ The table is CORPUS evidence for that rule; repeated calls are listed once.
 C4-OPTIONS adds 19 current getters with independent current-state inputs. The 83-read-member M2 inventory links every callsite to a bounded inherited rule or an explicit proposal. Cached resolution arity and SMTP masking remain unchanged; no live option state or cache equality is inferred.
 
 The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.
+
+
+## C4o addendum — named font palettes and MPList misses
+
+[C4o named palettes](c4o-palette.md), UI-C4O-PALETTE, specifies context/skin/global palette priority and context-default fallback. An initialized text control's SetColorByName selects a complete ColorSet palette, not a single XML color or gameplay Colors row. Under the bounded unchanged owner registrations, MPList's White and COLOR_NEGATIVE_TEXT requests both select its default Beige_Black_Alpha. Existing Green_Chat/Magenta_Chat vectors are preserved. Dynamic registrations and pixels remain unmeasured.

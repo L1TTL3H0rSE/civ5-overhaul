@@ -2365,7 +2365,262 @@
       "derivation": "Ghidra11 action callbacks; LLVM registration; retained REA activation assembly"
     }
   ],
-  "families": [],
+  "families": [
+    {
+      "file": "c4o-locale",
+      "family": "C4-LOCALEBRIDGE",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-LOCALEBRIDGE-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-LOCALE-NUMBER"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-LOCALE-ARGS"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-LOCALE-CASE"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-LOCALE-ARGS; UI-C4O-LOCALE-CASE"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-HOTKEY"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-06",
+          "provenance": "CORPUS",
+          "evidence": "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-07",
+          "provenance": "DATA",
+          "evidence": "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-08",
+          "provenance": "DATA",
+          "evidence": "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+        },
+        {
+          "id": "C4-LOCALEBRIDGE-09",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4O-LOCALE"
+        }
+      ]
+    },
+    {
+      "file": "c4o-hudnumbers",
+      "family": "C4-HUDNUMBERS",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-HUDNUMBERS-01",
+          "provenance": "CORPUS",
+          "evidence": "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+        },
+        {
+          "id": "C4-HUDNUMBERS-02",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:424-443"
+        },
+        {
+          "id": "C4-HUDNUMBERS-03",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:535-538"
+        },
+        {
+          "id": "C4-HUDNUMBERS-04",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+        },
+        {
+          "id": "C4-HUDNUMBERS-05",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:634-714"
+        },
+        {
+          "id": "C4-HUDNUMBERS-06",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:600-628,913-929"
+        },
+        {
+          "id": "C4-HUDNUMBERS-07",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:771-866"
+        },
+        {
+          "id": "C4-HUDNUMBERS-08",
+          "provenance": "CORPUS",
+          "evidence": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+        },
+        {
+          "id": "C4-HUDNUMBERS-09",
+          "provenance": "CORPUS",
+          "evidence": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua:218-435"
+        },
+        {
+          "id": "C4-HUDNUMBERS-10",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:843-850; 3156"
+        },
+        {
+          "id": "C4-HUDNUMBERS-11",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4O-HUD-LAYOUT; C4-TEXTBUTTON-06"
+        }
+      ]
+    },
+    {
+      "file": "c4o-modtext",
+      "family": "C4-MODTEXT",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-MODTEXT-01",
+          "provenance": "DATA",
+          "evidence": "c4o-modtext-data.json; db/localization.db"
+        },
+        {
+          "id": "C4-MODTEXT-02",
+          "provenance": "CORPUS",
+          "evidence": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo:OnModActivated"
+        },
+        {
+          "id": "C4-MODTEXT-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-MODTEXT"
+        },
+        {
+          "id": "C4-MODTEXT-04",
+          "provenance": "DATA",
+          "evidence": "c4o-modtext-data.json:memory_only_reproduction/schema"
+        },
+        {
+          "id": "C4-MODTEXT-05",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4O-MODTEXT-BUILD"
+        }
+      ]
+    },
+    {
+      "file": "c4o-button",
+      "family": "C4-BUTTONVALUE",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-BUTTONVALUE-01",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:1763-1814"
+        },
+        {
+          "id": "C4-BUTTONVALUE-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-BUTTON-TEXT"
+        },
+        {
+          "id": "C4-BUTTONVALUE-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-BUTTON-COLOR"
+        },
+        {
+          "id": "C4-BUTTONVALUE-04",
+          "provenance": "CORPUS",
+          "evidence": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:405-406,437-450"
+        },
+        {
+          "id": "C4-BUTTONVALUE-05",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4O-BUTTON-RASTER"
+        }
+      ]
+    },
+    {
+      "file": "c4o-palette",
+      "family": "C4-NAMEDPALETTE",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-NAMEDPALETTE-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-PALETTE"
+        },
+        {
+          "id": "C4-NAMEDPALETTE-02",
+          "provenance": "DATA",
+          "evidence": "c4o-palette-data.json; game/Assets/UI/InGame/WorldView/MPList.xml:2,53"
+        },
+        {
+          "id": "C4-NAMEDPALETTE-03",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4O-PALETTE"
+        }
+      ]
+    },
+    {
+      "file": "c4o-unitera",
+      "family": "C4-UNITERA",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-UNITERA-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-UNIT-ERA"
+        },
+        {
+          "id": "C4-UNITERA-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-UNIT-ERA"
+        },
+        {
+          "id": "C4-UNITERA-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4O-UNIT-ERA; C4-UNITICONS-02/03"
+        },
+        {
+          "id": "C4-UNITERA-04",
+          "provenance": "DATA",
+          "evidence": "c4o-unit-art.json; db/modded.db"
+        },
+        {
+          "id": "C4-UNITERA-05",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4O-UNIT-ERA"
+        }
+      ]
+    },
+    {
+      "file": "c4o-tutorial",
+      "family": "C4-TUTORIALSERVICE",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-TUTORIALSERVICE-01",
+          "provenance": "CORPUS-public",
+          "evidence": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp:1026-1029; vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:323"
+        },
+        {
+          "id": "C4-TUTORIALSERVICE-02",
+          "provenance": "CORPUS",
+          "evidence": "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+        },
+        {
+          "id": "C4-TUTORIALSERVICE-03",
+          "provenance": "UNKNOWN",
+          "evidence": "CL-C4O-TUTORIAL; MEASURE-C4O-TUTORIAL"
+        }
+      ]
+    }
+  ],
   "qualification": [
     "456 retained corpus/data identities rehashed in this run before interpretation; additional binary identities included here.",
     "Original game/engine execution NOT RUN.",

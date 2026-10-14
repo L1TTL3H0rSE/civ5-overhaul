@@ -1,0 +1,612 @@
+{
+  "schema": 1,
+  "family": "C4-BUTTONVALUE",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-BUTTONVALUE.notification-0",
+      "rules": [
+        "C4-BUTTONVALUE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:1763-1814"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_icon": "DC45_MilitaryOverview.dds",
+        "entry_text": "Military Overview"
+      },
+      "expected": {
+        "setter_called": true,
+        "SetText_argument": false
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.notification-1",
+      "rules": [
+        "C4-BUTTONVALUE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:1763-1814"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_icon": "custom.dds",
+        "entry_text": "Custom"
+      },
+      "expected": {
+        "setter_called": true,
+        "SetText_argument": false
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.notification-2",
+      "rules": [
+        "C4-BUTTONVALUE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:1763-1814"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_icon": null,
+        "entry_text": "Science"
+      },
+      "expected": {
+        "setter_called": true,
+        "SetText_argument": "Sci"
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.notification-3",
+      "rules": [
+        "C4-BUTTONVALUE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua:1763-1814"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_icon": "",
+        "entry_text": "Skipped"
+      },
+      "expected": {
+        "setter_called": false,
+        "SetText_argument": null
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-0",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": false
+      },
+      "expected": {
+        "stored_text": "",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-1",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": true
+      },
+      "expected": {
+        "stored_text": "",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-2",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": null
+      },
+      "expected": {
+        "stored_text": "",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-3",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": ""
+      },
+      "expected": {
+        "stored_text": "",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-4",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": "ABC"
+      },
+      "expected": {
+        "stored_text": "ABC",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-5",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": 0
+      },
+      "expected": {
+        "stored_text": "0",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-6",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": true,
+        "value": -7
+      },
+      "expected": {
+        "stored_text": "-7",
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-text-missing",
+      "rules": [
+        "C4-BUTTONVALUE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-TEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "explicit_argument": false,
+        "previous": "keep"
+      },
+      "expected": {
+        "stored_text": "keep",
+        "setter_called": false,
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-color-0",
+      "rules": [
+        "C4-BUTTONVALUE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-COLOR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "normal_tint_float32": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "lua_results": [],
+        "clamped": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-color-1",
+      "rules": [
+        "C4-BUTTONVALUE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-COLOR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "rgba": [
+          1,
+          0.5,
+          0.5,
+          1
+        ]
+      },
+      "expected": {
+        "normal_tint_float32": [
+          1.0,
+          0.5,
+          0.5,
+          1.0
+        ],
+        "lua_results": [],
+        "clamped": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-color-2",
+      "rules": [
+        "C4-BUTTONVALUE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-COLOR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "rgba": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "normal_tint_float32": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lua_results": [],
+        "clamped": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.button-color-3",
+      "rules": [
+        "C4-BUTTONVALUE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-BUTTON-COLOR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "receiver": "Button",
+        "rgba": [
+          -1,
+          2,
+          0.1,
+          0.75
+        ]
+      },
+      "expected": {
+        "normal_tint_float32": [
+          -1.0,
+          2.0,
+          0.10000000149011612,
+          0.75
+        ],
+        "lua_results": [],
+        "clamped": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-BUTTONVALUE.unit-damage-0",
+      "rules": [
+        "C4-BUTTONVALUE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:405-406,437-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "damage": 0,
+        "maxHitPoints": 100,
+        "mainControls": false
+      },
+      "expected": {
+        "SetColor": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.unit-damage-1",
+      "rules": [
+        "C4-BUTTONVALUE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:405-406,437-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "damage": 25,
+        "maxHitPoints": 100,
+        "mainControls": false
+      },
+      "expected": {
+        "SetColor": [
+          1,
+          0.75,
+          0.75,
+          1
+        ]
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.unit-damage-2",
+      "rules": [
+        "C4-BUTTONVALUE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:405-406,437-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "damage": 25,
+        "maxHitPoints": 100,
+        "mainControls": true
+      },
+      "expected": {
+        "SetColor": [
+          1,
+          0.9166666666666666,
+          0.9166666666666666,
+          1
+        ]
+      }
+    },
+    {
+      "id": "C4-BUTTONVALUE.unit-damage-3",
+      "rules": [
+        "C4-BUTTONVALUE-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:405-406,437-450"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "damage": 100,
+        "maxHitPoints": 100,
+        "mainControls": false
+      },
+      "expected": {
+        "SetColor": [
+          1,
+          0.0,
+          0.0,
+          1
+        ]
+      }
+    }
+  ]
+}

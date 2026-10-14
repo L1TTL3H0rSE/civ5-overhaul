@@ -28,3 +28,8 @@ methods across the corpus, including methods which remain UNKNOWN.
 
 No rule above certifies pixels. Texture filtering/blending, glyph layout
 boundaries and native frame timing retain A6/Astra measurement gates.
+
+
+## C4o addendum — ordinary Button color receiver
+
+[C4o Button values](c4o-button.md), UI-C4O-BUTTON-COLOR, extends the bounded SetColor receiver coverage to ordinary Button with four supplied finite x/y/z/w components, float conversion, concrete normal/tint storage and no clamping. It does not infer hover/pressed raster precedence or replace named text palettes. Existing receiver vectors remain unchanged.

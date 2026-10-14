@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "family": "C4-MODTEXT",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-MODTEXT.absent-0",
+      "rules": [
+        "C4-MODTEXT-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-modtext-data.json; db/localization.db"
+      ],
+      "assets": [
+        "db/localization.db",
+        "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "tag": "TXT_KEY_IGE_EDIT",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "loaded_rows": 0,
+        "source_declares": true
+      }
+    },
+    {
+      "id": "C4-MODTEXT.absent-1",
+      "rules": [
+        "C4-MODTEXT-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-modtext-data.json; db/localization.db"
+      ],
+      "assets": [
+        "db/localization.db",
+        "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "tag": "TXT_KEY_IGE_PAINT",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "loaded_rows": 0,
+        "source_declares": true
+      }
+    },
+    {
+      "id": "C4-MODTEXT.absent-2",
+      "rules": [
+        "C4-MODTEXT-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-modtext-data.json; db/localization.db"
+      ],
+      "assets": [
+        "db/localization.db",
+        "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "tag": "TXT_KEY_IGE_CHANGE",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "loaded_rows": 0,
+        "source_declares": true
+      }
+    },
+    {
+      "id": "C4-MODTEXT.declared-action-0",
+      "rules": [
+        "C4-MODTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo:OnModActivated"
+      ],
+      "assets": [
+        "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mod_id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+        "file": "Localization/IGE_EN_US.xml",
+        "ImportIntoVFS": 0,
+        "AffectsSavedGames": 0
+      },
+      "expected": {
+        "action": "OnModActivated/UpdateDatabase",
+        "must_process_in_database_build": true,
+        "renderer_import": false
+      }
+    },
+    {
+      "id": "C4-MODTEXT.declared-action-1",
+      "rules": [
+        "C4-MODTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo:OnModActivated"
+      ],
+      "assets": [
+        "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mod_id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+        "file": "Localization/IGE_ZH_CN.xml",
+        "ImportIntoVFS": 0,
+        "AffectsSavedGames": 0
+      },
+      "expected": {
+        "action": "OnModActivated/UpdateDatabase",
+        "must_process_in_database_build": true,
+        "renderer_import": false
+      }
+    },
+    {
+      "id": "C4-MODTEXT.declared-action-2",
+      "rules": [
+        "C4-MODTEXT-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo:OnModActivated"
+      ],
+      "assets": [
+        "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "mod_id": "170c8ed1-b516-4fe2-b571-befeac39d220",
+        "file": "Localization/IGE_FR_FR.xml",
+        "ImportIntoVFS": 0,
+        "AffectsSavedGames": 0
+      },
+      "expected": {
+        "action": "OnModActivated/UpdateDatabase",
+        "must_process_in_database_build": true,
+        "renderer_import": false
+      }
+    },
+    {
+      "id": "C4-MODTEXT.activation-order-0",
+      "rules": [
+        "C4-MODTEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-MODTEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "activated_mod_actions": 1,
+        "actions_complete_successfully": true
+      },
+      "expected": {
+        "order": [
+          "OnModActivated action dispatch",
+          "UpdateDatabase action processing",
+          "localization dictionary database-changed notification"
+        ],
+        "text_owner": "database activation"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MODTEXT.activation-order-1",
+      "rules": [
+        "C4-MODTEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-MODTEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "activated_mod_actions": 2,
+        "actions_complete_successfully": true
+      },
+      "expected": {
+        "order": [
+          "OnModActivated action dispatch",
+          "UpdateDatabase action processing",
+          "localization dictionary database-changed notification"
+        ],
+        "text_owner": "database activation"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MODTEXT.activation-order-2",
+      "rules": [
+        "C4-MODTEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-MODTEXT"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "activated_mod_actions": 8,
+        "actions_complete_successfully": true
+      },
+      "expected": {
+        "order": [
+          "OnModActivated action dispatch",
+          "UpdateDatabase action processing",
+          "localization dictionary database-changed notification"
+        ],
+        "text_owner": "database activation"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-MODTEXT.schema-insert-0",
+      "rules": [
+        "C4-MODTEXT-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-modtext-data.json:memory_only_reproduction/schema"
+      ],
+      "assets": [
+        "db/localization.db",
+        "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "memory_only": true,
+        "insert_view": "Language_en_US",
+        "row": {
+          "Tag": "TXT_KEY_IGE_EDIT",
+          "Text": "Edit"
+        }
+      },
+      "expected": {
+        "localized_language": "en_US",
+        "localized_tag": "TXT_KEY_IGE_EDIT",
+        "localized_text": "Edit",
+        "original_db_modified": false
+      }
+    },
+    {
+      "id": "C4-MODTEXT.schema-insert-1",
+      "rules": [
+        "C4-MODTEXT-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-modtext-data.json:memory_only_reproduction/schema"
+      ],
+      "assets": [
+        "db/localization.db",
+        "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "memory_only": true,
+        "insert_view": "Language_en_US",
+        "row": {
+          "Tag": "TXT_KEY_IGE_PAINT",
+          "Text": "Paint"
+        }
+      },
+      "expected": {
+        "localized_language": "en_US",
+        "localized_tag": "TXT_KEY_IGE_PAINT",
+        "localized_text": "Paint",
+        "original_db_modified": false
+      }
+    },
+    {
+      "id": "C4-MODTEXT.schema-insert-2",
+      "rules": [
+        "C4-MODTEXT-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4o-modtext-data.json:memory_only_reproduction/schema"
+      ],
+      "assets": [
+        "db/localization.db",
+        "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "memory_only": true,
+        "insert_view": "Language_en_US",
+        "row": {
+          "Tag": "TXT_KEY_IGE_CHANGE",
+          "Text": "Change"
+        }
+      },
+      "expected": {
+        "localized_language": "en_US",
+        "localized_tag": "TXT_KEY_IGE_CHANGE",
+        "localized_text": "Change",
+        "original_db_modified": false
+      }
+    }
+  ]
+}
