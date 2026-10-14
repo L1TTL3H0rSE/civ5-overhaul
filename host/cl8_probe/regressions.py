@@ -135,10 +135,17 @@ def main():
         argv[argv.index('--bundle')+1]=str(bundle); argv[argv.index('--out')+1]=str(target)
         if name=='cl5-fresh-reload': argv[argv.index('--source')+1]=canonical['target']
         row['input_before']=[cl3.info(p) for p in inputs(task)]
-        disk=memory_gate.disk_wait(name+' writes',out/'disk-gates.jsonl')
+        expired=out/(name+'-admission-expired.json')
+        os.environ.update(CIV5_CL8_ADMISSION_DEADLINE=str(deadline),CIV5_CL8_ADMISSION_EXPIRED=str(expired))
+        try:
+            disk=memory_gate.disk_wait(name+' writes',out/'disk-gates.jsonl')
+        except TimeoutError:
+            row.update(reason='Admission budget expired before row launch',admission_expired=cl3.info(expired))
+            break
         if disk['task_used_gb']+2>=59.5:
             row['reason']='Private D usage plus conservative run reserve reaches cap'; continue
         env=dict(os.environ,**cl3.ENVIRONMENT,PYTHONIOENCODING='utf-8',CIV5_CL7_DEADLINE_LOG=str(out/(name+'-deadlines.jsonl')))
+        env.update(CIV5_CL8_ADMISSION_DEADLINE=str(deadline),CIV5_CL8_ADMISSION_EXPIRED=str(expired))
         for key in ('CIV5_CL7_LAB_CASE','CIV5_CL5_LAB_CASE','CIV5_R12_LAB_SCRIPT','CIV5_R12_LAB_CASE','CIV5_CL6_SELECTION_LAB','CIV5_CL8_HOOK_LAB','CIV5_STATE_DUMP','CIV5_STATE_TRACE'):
             env.pop(key,None)
         began=time.time()
@@ -148,6 +155,10 @@ def main():
             child=subprocess.Popen(argv,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
             code=child.wait()
         row.update(exit=code,pid=child.pid,seconds=time.time()-began,**result(name,target,code))
+        if expired.is_file():
+            row.update(incomplete_result=dict(status=row['status'],error=row.get('error')),
+                       status='NOT RUN',reason='Admission budget expired before this row completed',
+                       admission_expired=cl3.info(expired))
         row['input_after']=[cl3.info(p) for p in inputs(task)]
         row['deadline_records']=deadline_records(out/(name+'-deadlines.jsonl'))
         if row['input_before']!=row['input_after']: row.update(status='FAIL',reason='Regression input changed')

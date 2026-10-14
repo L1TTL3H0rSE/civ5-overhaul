@@ -9,8 +9,13 @@ import time
 _log_lock = threading.Lock()
 
 def wait(name, log):
+    try:
+        from .memory_gate import check_deadline
+    except ImportError:
+        from memory_gate import check_deadline
     log = Path(log)
     while True:
+        check_deadline(name)
         sample = subprocess.run(['powershell', '-NoProfile', '-Command',
             '(Get-PSDrive C).Free/1GB'],
             capture_output=True, text=True, check=True)
@@ -39,5 +44,6 @@ def wait(name, log):
         with _log_lock, log.open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row)+'\n')
         if admitted:
+            check_deadline(name)
             return row
         time.sleep(60)

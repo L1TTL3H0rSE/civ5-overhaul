@@ -2,6 +2,7 @@ from pathlib import Path
 import json
 import unittest
 from unittest.mock import patch
+from host import memory_gate, disk_gate
 
 from host.cl8_probe.regressions import inputs, missing_inputs, priority, timing_estimates
 
@@ -35,6 +36,23 @@ class Preparation(unittest.TestCase):
         estimate=timing_estimates({'results':[{'name':'trade-gift','seconds':2153}]},
                                  {'retained':[{'name':'trade-gift','seconds':1800}]})
         self.assertEqual(estimate['trade-gift'],2153)
+
+    def test_deadline_is_opt_in_and_never_samples_or_writes_for_existing_callers(self):
+        with patch.dict('os.environ', {}, clear=True), patch.object(Path, 'write_text') as write:
+            memory_gate.check_deadline('legacy load')
+            write.assert_not_called()
+
+    def test_expired_budget_refuses_both_gates_before_sampling(self):
+        environment={'CIV5_CL8_ADMISSION_DEADLINE':'10', 'CIV5_CL8_ADMISSION_EXPIRED':'receipt.json'}
+        for gate in (memory_gate, disk_gate):
+            with self.subTest(gate=gate.__name__), patch.dict('os.environ', environment, clear=True), \
+                 patch('host.memory_gate.time.time', return_value=20), \
+                 patch.object(Path, 'mkdir'), patch.object(Path, 'write_text') as write, \
+                 patch.object(gate.subprocess, 'run') as sample:
+                with self.assertRaisesRegex(TimeoutError, 'CL8 admission budget expired'):
+                    gate.wait('load', Path('gate.jsonl'))
+                sample.assert_not_called()
+                self.assertEqual(json.loads(write.call_args.args[0])['status'], 'NOT RUN')
 
     def test_cl4_requires_files_referenced_by_inventory(self):
         inventory=dict(vpui_sources=[dict(source='source.lua',copy='copied.lua')],probe_sources=[],context_paths={'context':['context.lua']})

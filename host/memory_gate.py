@@ -8,12 +8,25 @@ import time
 
 _log_lock = threading.Lock()
 
+def check_deadline(name):
+    """CL8 relaunch budget bounds admission waits, never a running native call."""
+    deadline = os.environ.get('CIV5_CL8_ADMISSION_DEADLINE')
+    if not deadline or time.time() < float(deadline):
+        return
+    path = Path(os.environ['CIV5_CL8_ADMISSION_EXPIRED'])
+    path.write_text(json.dumps(dict(command=name, time=time.time(),
+        deadline=float(deadline), status='NOT RUN',
+        reason='CL8 admission budget expired; no native step started'))+'\n', encoding='utf-8')
+    raise TimeoutError('CL8 admission budget expired before ' + name)
+
+
 def disk_wait(name, log):
     if os.environ.get('CIV5_CL8_ROOT') or os.environ.get('CIV5_CL7_ROOT') or os.environ.get('CIV5_CL6_ROOT'):
         from host import disk_gate
         return disk_gate.wait(name, log)
     log = Path(log)
     while True:
+        check_deadline(name)
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
             '(Get-PSDrive C).Free/1GB'],
             capture_output=True, text=True, check=True)
@@ -26,6 +39,7 @@ def disk_wait(name, log):
             stream.write(json.dumps(row) + '\n')
         print(f'DISK {name}: {free:.1f} GB; ' + ('PASS' if free >= 10 else 'WAIT 60 s'), flush=True)
         if free >= 10:
+            check_deadline(name)
             return row
         time.sleep(60)
 
@@ -34,6 +48,7 @@ def wait(name, log, minimum_mb=6144):
     log = Path(log)
     log.parent.mkdir(parents=True, exist_ok=True)
     while True:
+        check_deadline(name)
         if os.environ.get('CIV5_CL4_DISK_GATE_LOG'):
             # Recheck disk after every memory wait, including unchanged CL2/CL3 callers.
             try:
@@ -51,6 +66,7 @@ def wait(name, log, minimum_mb=6144):
             stream.write(json.dumps(row) + '\n')
         print(f'MEMORY {name}: {free:.1f} MB; ' + ('PASS' if free >= minimum_mb else 'WAIT 60 s'), flush=True)
         if free >= minimum_mb:
+            check_deadline(name)
             return row
         time.sleep(60)
 

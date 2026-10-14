@@ -1062,6 +1062,12 @@ with a preparation reason, not FAIL. Optional absent files recorded as null by
 the inherited mod catalogue are not required inputs. Files actually read are
 hashed before/after. Native slots=1; no test process is killed.
 
+Relaunches retain completed rows only after `host/cl8_probe/ledger.py` verifies
+the final source/binary manifest, matching parent/row receipts, unchanged inputs
+and report hashes, and reapplies the historical result validator. An interrupted
+row is NOT RUN even when its worker left partial output. Fresh repetitions keep
+separate directories and attempts; the original stopped ledger is preserved.
+
 ```powershell
 python host/cl8_probe/build.py --name new-build --jobs 2 civ5core64 civ5core64-link-final
 python host/cl8_probe/pending.py --out host/work/cl8/new-pending --ai-progress --full-handlers
