@@ -1,0 +1,252 @@
+{
+  "task": "CL9 delivery 1",
+  "status": "PASS",
+  "snapshot": {
+    "schema": "cl9-snapshot-1",
+    "language": "en_US",
+    "consumers": [
+      "core",
+      "client"
+    ],
+    "gameplay": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\snapshot-04\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    "localization": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\snapshot-04\\localization.db",
+      "bytes": 53561344,
+      "sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+    },
+    "dictionary": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\snapshot-04\\dictionary-en_US.json",
+      "bytes": 5533002,
+      "sha256": "f389e2f9a7834e105682a8fc171eb1a3eded465228a76bd69e5c9bc7f1339299"
+    },
+    "audit": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\snapshot-04\\audit.json",
+      "bytes": 898986,
+      "sha256": "95885fb9adc6d99d24d492ac167b4a25059d14ee9c27cb353ac665814c49124a"
+    },
+    "caption": "[ICON_CAPITAL] IGE [ICON_CAPITAL]",
+    "gameplay_tables_equal": 1224,
+    "limits": [
+      "No historical per-action execution log",
+      "Dynamic addin DB calls not executed",
+      "Language_zh_CN data retained without registering a loaded locale"
+    ]
+  },
+  "mod_counts": [
+    {
+      "name": "(1) Community Patch",
+      "declared_actions": 172,
+      "text_rows": 4417,
+      "text_rows_present": 4417,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "Gedemon's YnAEMP v25",
+      "declared_actions": 20,
+      "text_rows": 65,
+      "text_rows_present": 65,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "InfoAddict (v 22)",
+      "declared_actions": 6,
+      "text_rows": 910,
+      "text_rows_present": 910,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "Ingame Editor (v 39)",
+      "declared_actions": 8,
+      "text_rows": 1544,
+      "text_rows_present": 0,
+      "missing_text_rows": 1544
+    },
+    {
+      "name": "(2) Vox Populi",
+      "declared_actions": 242,
+      "text_rows": 4006,
+      "text_rows_present": 4006,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "(3a) VP - EUI Compatibility Files",
+      "declared_actions": 3,
+      "text_rows": 30,
+      "text_rows_present": 30,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "(3b) 43 Civs Community Patch",
+      "declared_actions": 0,
+      "text_rows": 0,
+      "text_rows_present": 0,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "(4a) Squads for VP",
+      "declared_actions": 2,
+      "text_rows": 18,
+      "text_rows_present": 18,
+      "missing_text_rows": 0
+    },
+    {
+      "name": "(5) Modpack Maker for VP",
+      "declared_actions": 0,
+      "text_rows": 0,
+      "text_rows_present": 0,
+      "missing_text_rows": 0
+    }
+  ],
+  "actions_audited": 453,
+  "addin_entrypoints": 22,
+  "missing_actions_applied": [
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 0,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_EN_US.xml",
+      "rows": 196
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 1,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_ZH_CN.xml",
+      "rows": 192
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 2,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_FR_FR.xml",
+      "rows": 192
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 3,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_DE_DE.xml",
+      "rows": 184
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 4,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_ES_ES.xml",
+      "rows": 194
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 5,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_IT_IT.xml",
+      "rows": 195
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 6,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_RU_RU.xml",
+      "rows": 195
+    },
+    {
+      "mod": "170c8ed1-b516-4fe2-b571-befeac39d220",
+      "index": 7,
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Ingame Editor (v 39)\\Localization\\IGE_JA_JP.xml",
+      "rows": 196
+    }
+  ],
+  "unavailable_declared_files": [
+    "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Database Changes\\Text\\en_US\\CoreGameOptionTextChanges.xml",
+    "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\XML\\MinorCivAdded.xml"
+  ],
+  "historical_execution_trace": "unavailable; ScannedFiles contains base/package records, not per-mod actions",
+  "native": {
+    "status": "PASS",
+    "input": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "cases": [
+      {
+        "name": "pinned",
+        "loaded": {
+          "open_seconds": 0.030878899997333065,
+          "load_seconds": 11.058498899998085,
+          "private_loaded_bytes": 211501056,
+          "cl4_ui_enabled": true
+        },
+        "native": [
+          "TXT_KEY_IGE_IGE",
+          128.0
+        ],
+        "client_dictionary": "TXT_KEY_IGE_IGE",
+        "equal": true,
+        "snapshot": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\inputs\\localization.db",
+          "bytes": 53306368,
+          "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+        }
+      },
+      {
+        "name": "repaired",
+        "loaded": {
+          "open_seconds": 0.019826099996862467,
+          "load_seconds": 10.554678099993907,
+          "private_loaded_bytes": 232140800,
+          "cl4_ui_enabled": true
+        },
+        "native": [
+          "[ICON_CAPITAL] IGE [ICON_CAPITAL]",
+          128.0
+        ],
+        "client_dictionary": "[ICON_CAPITAL] IGE [ICON_CAPITAL]",
+        "equal": true,
+        "snapshot": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\snapshot-04\\localization.db",
+          "bytes": 53561344,
+          "sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+        }
+      }
+    ],
+    "input_after": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "binaries": [
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\civ5core64.dll",
+        "bytes": 1622528,
+        "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\civ5host64.exe",
+        "bytes": 1341952,
+        "sha256": "1154f9f23195acefd5233034855cd3726ff9b33caad0869ea49345df6e914288"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\CvGameCore_Expansion2.dll",
+        "bytes": 17363456,
+        "sha256": "365ad6348f59f3dc14902f6d2a775e3df9b94a15dc944a127ce48ab183d96f96"
+      },
+      {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      }
+    ]
+  },
+  "retained_failed_preparations": [
+    {
+      "directory": "host/work/cl9/snapshot-01",
+      "reason": "probe read File child instead of file attribute"
+    },
+    {
+      "directory": "host/work/cl9/snapshot-02",
+      "reason": "probe assumed UTF-8 instead of XML declaration encoding"
+    },
+    {
+      "directory": "host/work/cl9/snapshot-03",
+      "reason": "probe did not normalize SQL column TAG case"
+    }
+  ]
+}
