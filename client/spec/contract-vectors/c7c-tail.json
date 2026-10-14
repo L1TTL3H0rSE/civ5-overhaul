@@ -1,0 +1,696 @@
+{
+  "schema": 1,
+  "family": "C7-MTAIL",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-MTAIL.01-01",
+      "rules": [
+        "C7-MTAIL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-TEXTBUTTON"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control": "TextButton",
+        "old_bounds": [
+          0,
+          0
+        ],
+        "measured_text": [
+          80,
+          22
+        ],
+        "SetText": "Gold"
+      },
+      "expected": {
+        "bounds": [
+          80,
+          22
+        ],
+        "reanchor": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.01-02",
+      "rules": [
+        "C7-MTAIL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-TEXTBUTTON"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control": "TextButton",
+        "old_bounds": [
+          80,
+          22
+        ],
+        "measured_text": [
+          30,
+          22
+        ],
+        "SetText": "10"
+      },
+      "expected": {
+        "bounds": [
+          30,
+          22
+        ],
+        "reanchor": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.01-03",
+      "rules": [
+        "C7-MTAIL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-TEXTBUTTON"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "control": "TextButton",
+        "old_bounds": [
+          30,
+          22
+        ],
+        "measured_text": [
+          0,
+          0
+        ],
+        "SetText": ""
+      },
+      "expected": {
+        "bounds": [
+          0,
+          0
+        ],
+        "reanchor": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.02-01",
+      "rules": [
+        "C7-MTAIL-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:932-937"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "left_stack_width": 300,
+        "right_stack_width": 250
+      },
+      "expected": {
+        "left_bar": 315,
+        "right_bar": 265
+      }
+    },
+    {
+      "id": "C7-MTAIL.02-02",
+      "rules": [
+        "C7-MTAIL-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:932-937"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "left_stack_width": 0,
+        "right_stack_width": 50
+      },
+      "expected": {
+        "left_bar": 15,
+        "right_bar": 65
+      }
+    },
+    {
+      "id": "C7-MTAIL.02-03",
+      "rules": [
+        "C7-MTAIL-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:932-937"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "left_stack_width": 720,
+        "right_stack_width": 900
+      },
+      "expected": {
+        "left_bar": 735,
+        "right_bar": 915
+      }
+    },
+    {
+      "id": "C7-MTAIL.03-01",
+      "rules": [
+        "C7-MTAIL-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-tail.json:row71; db/modded.db; Denmark.Civ5Pkg/DenmarkTextures.fpk"
+      ],
+      "assets": [
+        "db/modded.db",
+        "game/Assets/DLC/DLC_04/Denmark.Civ5Pkg",
+        "game/Resource/DX9/DenmarkTextures.fpk"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "CivSymbolsColor32_DLC_04.dds",
+        "package_eligible": true
+      },
+      "expected": {
+        "provider": "game/Resource/DX9/DenmarkTextures.fpk",
+        "entry": "civsymbolscolor32_dlc_04.dds"
+      }
+    },
+    {
+      "id": "C7-MTAIL.03-02",
+      "rules": [
+        "C7-MTAIL-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-tail.json:row71; db/modded.db; Denmark.Civ5Pkg/DenmarkTextures.fpk"
+      ],
+      "assets": [
+        "db/modded.db",
+        "game/Assets/DLC/DLC_04/Denmark.Civ5Pkg",
+        "game/Resource/DX9/DenmarkTextures.fpk"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "civsymbolscolor32_dlc_04.dds",
+        "package_eligible": true
+      },
+      "expected": {
+        "same_provider": true,
+        "loose_candidates": 0,
+        "packed_candidates": 1
+      }
+    },
+    {
+      "id": "C7-MTAIL.03-03",
+      "rules": [
+        "C7-MTAIL-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-tail.json:row71; db/modded.db; Denmark.Civ5Pkg/DenmarkTextures.fpk"
+      ],
+      "assets": [
+        "db/modded.db",
+        "game/Assets/DLC/DLC_04/Denmark.Civ5Pkg",
+        "game/Resource/DX9/DenmarkTextures.fpk"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "atlas": "HARALD_CIV_COLOR_ATLAS",
+        "size": 32
+      },
+      "expected": {
+        "filename": "CivSymbolsColor32_DLC_04.dds",
+        "icons_per_row": 2,
+        "icons_per_column": 2,
+        "physical_dds": [
+          76,
+          28
+        ]
+      }
+    },
+    {
+      "id": "C7-MTAIL.04-01",
+      "rules": [
+        "C7-MTAIL-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-DLC-PAK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "declared": "DenmarkTextures.fpk",
+        "DX9_load": true,
+        "low_mode": false
+      },
+      "expected": {
+        "attempts": [
+          "Resource/DX9/DenmarkTextures.fpk"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.04-02",
+      "rules": [
+        "C7-MTAIL-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-DLC-PAK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "declared": "folder/X.fpk",
+        "DX9_load": false,
+        "low_mode": false
+      },
+      "expected": {
+        "attempts": [
+          "Resource/DX9/X.fpk",
+          "Resource/Common/X.fpk"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.04-03",
+      "rules": [
+        "C7-MTAIL-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-DLC-PAK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "declared": "X",
+        "DX9_load": true,
+        "low_mode": true
+      },
+      "expected": {
+        "attempts": [
+          "Resource/DX9/X.fpk",
+          "Resource/DX9_LOW/XDX9Low.fpk"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.05-01",
+      "rules": [
+        "C7-MTAIL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ART-MODE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "flags": 2,
+        "scale_percent": 100,
+        "member_percent": 100
+      },
+      "expected": {
+        "scale": 1.0,
+        "member_multiplier": 1.0,
+        "bit1": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.05-02",
+      "rules": [
+        "C7-MTAIL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ART-MODE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "flags": 2,
+        "scale_percent": 50,
+        "member_percent": 200
+      },
+      "expected": {
+        "scale": 0.5,
+        "member_multiplier": 2.0,
+        "bit1": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.05-03",
+      "rules": [
+        "C7-MTAIL-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-ART-MODE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "flags": 1,
+        "scale_percent": 200,
+        "member_percent": 100
+      },
+      "expected": {
+        "scale": 0.949999988079071,
+        "member_multiplier": 2.0,
+        "bit1": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-MTAIL.06-01",
+      "rules": [
+        "C7-MTAIL-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-tail.json:row118; profile/UnitVisConfig.ini absence; owner descriptors"
+      ],
+      "assets": [
+        "profile/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "profile": "owner-nine-active",
+        "UnitVisConfig_exists": false,
+        "successful_reload": true
+      },
+      "expected": {
+        "scale": 1.0,
+        "member_multiplier": 1.0
+      }
+    },
+    {
+      "id": "C7-MTAIL.06-02",
+      "rules": [
+        "C7-MTAIL-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-tail.json:row118; profile/UnitVisConfig.ini absence; owner descriptors"
+      ],
+      "assets": [
+        "profile/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "registry": "Units"
+      },
+      "expected": {
+        "count": 207
+      }
+    },
+    {
+      "id": "C7-MTAIL.06-03",
+      "rules": [
+        "C7-MTAIL-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-tail.json:row118; profile/UnitVisConfig.ini absence; owner descriptors"
+      ],
+      "assets": [
+        "profile/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "registry": "UnitMembers"
+      },
+      "expected": {
+        "count": 367
+      }
+    },
+    {
+      "id": "C7-MTAIL.07-01",
+      "rules": [
+        "C7-MTAIL-07"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/Lua/CvLuaCity.cpp:2317-2326; vp/CvCity.cpp:23064-23216"
+      ],
+      "assets": [
+        "vp/Lua/CvLuaCity.cpp",
+        "vp/CvCity.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "tooltip_component_times100": 123,
+        "yield": "YIELD_TOURISM"
+      },
+      "expected": {
+        "native_float": 1.2300000190734863,
+        "argument_kind": "float widened without flooring",
+        "icon_argument": "[ICON_TOURISM]"
+      }
+    },
+    {
+      "id": "C7-MTAIL.07-02",
+      "rules": [
+        "C7-MTAIL-07"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/Lua/CvLuaCity.cpp:2317-2326; vp/CvCity.cpp:23064-23216"
+      ],
+      "assets": [
+        "vp/Lua/CvLuaCity.cpp",
+        "vp/CvCity.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "tooltip_component_times100": -125,
+        "yield": "YIELD_TOURISM"
+      },
+      "expected": {
+        "native_float": -1.25,
+        "argument_kind": "float widened without flooring",
+        "icon_argument": "[ICON_TOURISM]"
+      }
+    },
+    {
+      "id": "C7-MTAIL.07-03",
+      "rules": [
+        "C7-MTAIL-07"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/Lua/CvLuaCity.cpp:2317-2326; vp/CvCity.cpp:23064-23216"
+      ],
+      "assets": [
+        "vp/Lua/CvLuaCity.cpp",
+        "vp/CvCity.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "tooltip_component_times100": 16777217,
+        "yield": "YIELD_TOURISM"
+      },
+      "expected": {
+        "native_float": 167772.15625,
+        "argument_kind": "float widened without flooring",
+        "icon_argument": "[ICON_TOURISM]"
+      }
+    },
+    {
+      "id": "C7-MTAIL.08-01",
+      "rules": [
+        "C7-MTAIL-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c7c-tail.json:row95.formatting"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "key": "TXT_KEY_YIELD_BASE"
+      },
+      "expected": {
+        "pattern": "{1: number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"} {2_IconString} Base[ENDCOLOR]"
+      }
+    },
+    {
+      "id": "C7-MTAIL.08-02",
+      "rules": [
+        "C7-MTAIL-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c7c-tail.json:row95.formatting"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "key": "TXT_KEY_YIELD_FROM_TRADE_ROUTES"
+      },
+      "expected": {
+        "pattern": "[ICON_BULLET]{1_Num} {2_IconString} from [ICON_INTERNATIONAL_TRADE] Trade Routes"
+      }
+    },
+    {
+      "id": "C7-MTAIL.08-03",
+      "rules": [
+        "C7-MTAIL-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c7c-tail.json:row95.formatting"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "key": "TXT_KEY_YIELD_TOTAL"
+      },
+      "expected": {
+        "pattern": "{1: number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"} {2_IconString} Total[ENDCOLOR]"
+      }
+    }
+  ]
+}

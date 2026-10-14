@@ -66,6 +66,13 @@ C4O_FILES = {
     "c4o-palette": "C4-NAMEDPALETTE", "c4o-unitera": "C4-UNITERA",
     "c4o-tutorial": "C4-TUTORIALSERVICE",
 }
+# C7c addendum: analyst-only window suite; inherited inventories remain unchanged.
+C7C_FILES = {
+    "c7c-source": "C7-WINDOWSOURCE", "c7c-saveui": "C7-SAVEUI",
+    "c7c-savefiles": "C7-SAVEFILES", "c7c-autosave": "C7-SAVEAUTO",
+    "c7c-case": "C7-CASE", "c7c-choice": "C7-CHOICEUI",
+    "c7c-splash": "C7-SPLASHUI", "c7c-tail": "C7-MTAIL",
+}
 
 
 def require(condition, message):
@@ -309,7 +316,7 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -347,17 +354,21 @@ def main():
     elif args.suite == "c4o":
         FAMILIES = set(C4O_FILES.values())
         COMPUTATION = FAMILIES.copy()
+    elif args.suite == "c7c":
+        FAMILIES = set(C7C_FILES.values())
+        COMPUTATION = FAMILIES.copy()
+        RULE_ROW = RULE_ROW.replace("C[245]-", "C[2457]-")
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l", "c6h": "c6h", "c5e": "c5e", "c4o": "c4o"}[args.suite]
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l", "c6h": "c6h", "c5e": "c5e", "c4o": "c4o", "c7c": "c7c"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json", "c4l": "c4l-sources.json", "c6h": "c6h-world-basis.json", "c5e": "c5e-diplo.json", "c4o": "c4o-sources.json"}[args.suite]
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json", "c4l": "c4l-sources.json", "c6h": "c6h-world-basis.json", "c5e": "c5e-diplo.json", "c4o": "c4o-sources.json", "c7c": "c7c-families.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
     if args.suite == "c5c":
@@ -375,6 +386,9 @@ def main():
     if args.suite == "c4o":
         require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
                 "C4o manifest/contract rule mismatch")
+    if args.suite == "c7c":
+        require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
+                "C7c manifest/contract rule mismatch")
     if args.suite == "sv":
         assets |= {row["path"] for row in manifest["inputs"]}
         source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
@@ -388,13 +402,13 @@ def main():
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         m2_assets = {row["path"] for row in m2_manifest["files"]}
     paths = sorted((spec / "contract-vectors").glob(f"{prefix}-*.json"))
-    require({p.stem for p in paths} == (set(C4O_FILES) if args.suite == "c4o" else set(C5E_FILES) if args.suite == "c5e" else set(C6H_FILES) if args.suite == "c6h" else set(C4L_FILES) if args.suite == "c4l" else set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
+    require({p.stem for p in paths} == (set(C7C_FILES) if args.suite == "c7c" else set(C4O_FILES) if args.suite == "c4o" else set(C5E_FILES) if args.suite == "c5e" else set(C6H_FILES) if args.suite == "c6h" else set(C4L_FILES) if args.suite == "c4l" else set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
     total = 0
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         count = validate_document(doc, rules, m2_assets if path.stem.startswith(("C4-", "C5-")) else assets)
-        require(doc["family"] == (C4O_FILES[path.stem] if args.suite == "c4o" else C5E_FILES[path.stem] if args.suite == "c5e" else C6H_FILES[path.stem] if args.suite == "c6h" else C4L_FILES[path.stem] if args.suite == "c4l" else C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
+        require(doc["family"] == (C7C_FILES[path.stem] if args.suite == "c7c" else C4O_FILES[path.stem] if args.suite == "c4o" else C5E_FILES[path.stem] if args.suite == "c5e" else C6H_FILES[path.stem] if args.suite == "c6h" else C4L_FILES[path.stem] if args.suite == "c4l" else C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")
     print(f"PASS: {len(paths)} families, {total} vectors. Schema/references only; UI behavior NOT RUN.")

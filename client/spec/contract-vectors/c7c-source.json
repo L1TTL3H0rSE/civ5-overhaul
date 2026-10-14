@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "family": "C7-WINDOWSOURCE",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-WINDOWSOURCE.01-01",
+      "rules": [
+        "C7-WINDOWSOURCE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json; c4j-vfs-rules.md; vfs-winners.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/DLC/UI_bc1/CityView/ProductionPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "SaveMenu"
+      },
+      "expected": {
+        "lua": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "xml": "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.xml"
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.01-02",
+      "rules": [
+        "C7-WINDOWSOURCE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json; c4j-vfs-rules.md; vfs-winners.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/DLC/UI_bc1/CityView/ProductionPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "ProductionPopup"
+      },
+      "expected": {
+        "lua": "game/Assets/DLC/UI_bc1/CityView/ProductionPopup.lua",
+        "xml": "game/Assets/DLC/UI_bc1/CityView/ProductionPopup.xml"
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.01-03",
+      "rules": [
+        "C7-WINDOWSOURCE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json; c4j-vfs-rules.md; vfs-winners.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/DLC/UI_bc1/CityView/ProductionPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "PuppetCityPopup"
+      },
+      "expected": {
+        "lua": "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "xml": null
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.01-04",
+      "rules": [
+        "C7-WINDOWSOURCE-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json; c4j-vfs-rules.md; vfs-winners.json"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/DLC/UI_bc1/CityView/ProductionPopup.lua",
+        "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "TechTree"
+      },
+      "expected": {
+        "lua": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+        "xml": "mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.xml"
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.02-01",
+      "rules": [
+        "C7-WINDOWSOURCE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json:include_closure; c4l-include-index.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "GenericPopup",
+        "request": "InGame\\PopupsGeneric\\%w+Popup.lua",
+        "all": true
+      },
+      "expected": {
+        "opened": [
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+          "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarPlunderTradeRoutePopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/ConfirmImprovementRebuildPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/NetworkKickedPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/CityPlotManagementPopup.lua",
+          "game/Assets/DLC/UI_bc1/Improvements/ConfirmCommandPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/MinorCivEnterTerritoryPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/LiberateMinorPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ReturnCivilianPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/AnnexCityPopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarMovePopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/BarbarianRansomPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmGiftPopup.lua",
+          "game/Assets/DLC/UI_bc1/CityView/ConfirmCityTaskPopup.lua",
+          "mods/(2) Vox Populi/Core Files/Overrides/PuppetCityPopup.lua",
+          "game/Assets/DLC/Expansion2/UI/InGame/PopupsGeneric/DeclareWarRangeStrikePopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/ConfirmPolicyBranchPopup.lua",
+          "game/Assets/UI/InGame/PopupsGeneric/MinorCivGoldPopup.lua"
+        ],
+        "secondary_matches": 0
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.02-02",
+      "rules": [
+        "C7-WINDOWSOURCE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json:include_closure; c4l-include-index.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "SaveMenu",
+        "request": "InstanceManager",
+        "all": false
+      },
+      "expected": {
+        "opened": [
+          "game/Assets/UI/InstanceManager.lua"
+        ],
+        "secondary_matches": null
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.02-03",
+      "rules": [
+        "C7-WINDOWSOURCE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json:include_closure; c4l-include-index.json"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Popups/GenericPopup.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "ChooseReligionPopup",
+        "request": "InstanceManager",
+        "all": false
+      },
+      "expected": {
+        "opened": [
+          "game/Assets/UI/InstanceManager.lua"
+        ],
+        "secondary_matches": null
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.03-01",
+      "rules": [
+        "C7-WINDOWSOURCE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json:windows; vfs-winners.json:ingame_addins"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "EventChoicePopup"
+      },
+      "expected": {
+        "lua": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "xml": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.xml",
+        "route": "evaluated InGameUIAddin"
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.03-02",
+      "rules": [
+        "C7-WINDOWSOURCE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json:windows; vfs-winners.json:ingame_addins"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "EventChoicePopupCity"
+      },
+      "expected": {
+        "lua": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "xml": "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.xml",
+        "route": "evaluated InGameUIAddin"
+      }
+    },
+    {
+      "id": "C7-WINDOWSOURCE.03-03",
+      "rules": [
+        "C7-WINDOWSOURCE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c7c-sources.json:windows; vfs-winners.json:ingame_addins"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+        "mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+        "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "CityEventPopup"
+      },
+      "expected": {
+        "lua": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+        "xml": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.xml",
+        "route": "evaluated InGameUIAddin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1737 @@
+{
+  "schema": 1,
+  "family": "C7-SAVEFILES",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-SAVEFILES.01-01",
+      "rules": [
+        "C7-SAVEFILES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-FILELIST; c7c-save-providers.json:UI.SaveFileList"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "enumerated": [],
+        "table": {}
+      },
+      "expected": {
+        "returns": [
+          0
+        ],
+        "table": {},
+        "ipairs": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.01-02",
+      "rules": [
+        "C7-SAVEFILES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-FILELIST; c7c-save-providers.json:UI.SaveFileList"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "enumerated": [
+          "a"
+        ],
+        "table": {}
+      },
+      "expected": {
+        "returns": [
+          1
+        ],
+        "table": {
+          "0": "a"
+        },
+        "ipairs": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.01-03",
+      "rules": [
+        "C7-SAVEFILES-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-FILELIST; c7c-save-providers.json:UI.SaveFileList"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "enumerated": [
+          "a",
+          "b",
+          "c"
+        ],
+        "table": {}
+      },
+      "expected": {
+        "returns": [
+          3
+        ],
+        "table": {
+          "0": "a",
+          "1": "b",
+          "2": "c"
+        },
+        "ipairs": [
+          "b",
+          "c"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.02-01",
+      "rules": [
+        "C7-SAVEFILES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-FILELIST"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "gameType": 0,
+        "auto": false,
+        "includeModded": false
+      },
+      "expected": {
+        "groups": [
+          "Saves/single",
+          "Saves/quick"
+        ],
+        "pattern": "*.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.02-02",
+      "rules": [
+        "C7-SAVEFILES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-FILELIST"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "gameType": 0,
+        "auto": true,
+        "includeModded": true
+      },
+      "expected": {
+        "groups": [
+          "Saves/single/auto",
+          "Saves/single/auto/prev",
+          "ModdedSaves/single/auto",
+          "ModdedSaves/single/auto/prev"
+        ],
+        "pattern": "*AutoSave*.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.02-03",
+      "rules": [
+        "C7-SAVEFILES-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-FILELIST"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "files_in_enumeration_order": [
+          {
+            "name": "z.Civ5Save",
+            "attributes": 0
+          },
+          {
+            "name": "a.Civ5Save",
+            "attributes": 2
+          },
+          {
+            "name": "b.Civ5Save",
+            "attributes": 4
+          },
+          {
+            "name": "d.Civ5Save",
+            "attributes": 16
+          },
+          {
+            "name": "c.Civ5Save",
+            "attributes": 32
+          }
+        ]
+      },
+      "expected": {
+        "accepted": [
+          "z.Civ5Save",
+          "c.Civ5Save"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.03-01",
+      "rules": [
+        "C7-SAVEFILES-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-HEADER; c7c-save-providers.json:PreGame.GetFileHeader"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "args": [
+          "x.Civ5Save"
+        ],
+        "parse_success": true
+      },
+      "expected": {
+        "route": "local",
+        "result_count": 1,
+        "header_extra_fields": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.03-02",
+      "rules": [
+        "C7-SAVEFILES-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-HEADER; c7c-save-providers.json:PreGame.GetFileHeader"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "args": [
+          "CloudSave 1.Civ5Save",
+          false
+        ],
+        "parse_success": true
+      },
+      "expected": {
+        "route": "cloud",
+        "result_count": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.03-03",
+      "rules": [
+        "C7-SAVEFILES-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-HEADER; c7c-save-providers.json:PreGame.GetFileHeader"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "args": [
+          "missing.Civ5Save"
+        ],
+        "parse_success": false
+      },
+      "expected": {
+        "route": "local",
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.04-01",
+      "rules": [
+        "C7-SAVEFILES-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS; c7c-save-providers.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "provider": "Modding.GetSavedGameRequirements",
+        "parse_success": true,
+        "dlc_rows": 1
+      },
+      "expected": {
+        "result_count": 2,
+        "dlc_fields": [
+          "Version",
+          "Title",
+          "DescriptionKey"
+        ],
+        "mod_fields": [
+          "ID",
+          "Version",
+          "Title"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.04-02",
+      "rules": [
+        "C7-SAVEFILES-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS; c7c-save-providers.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "provider": "Modding.GetCloudSaveRequirements",
+        "storage_present": true,
+        "parse_success": true,
+        "dlc_rows": 1
+      },
+      "expected": {
+        "result_count": 2,
+        "dlc_fields": [
+          "Version",
+          "Title"
+        ],
+        "mod_fields": [
+          "ID",
+          "Version",
+          "Title"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.04-03",
+      "rules": [
+        "C7-SAVEFILES-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS; c7c-save-providers.json"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "provider": "Modding.GetSavedGameRequirements",
+        "parse_success": false
+      },
+      "expected": {
+        "returns": [
+          [],
+          []
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.05-01",
+      "rules": [
+        "C7-SAVEFILES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "header": false
+      },
+      "expected": {
+        "status": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.05-02",
+      "rules": [
+        "C7-SAVEFILES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "header": true,
+        "first_failure": "missingDLC"
+      },
+      "expected": {
+        "status": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.05-03",
+      "rules": [
+        "C7-SAVEFILES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "header": true,
+        "first_failure": "unownedDLC"
+      },
+      "expected": {
+        "status": 3
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.05-04",
+      "rules": [
+        "C7-SAVEFILES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "header": true,
+        "dlc_ok": true,
+        "installed_mod_ID": false
+      },
+      "expected": {
+        "status": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.05-05",
+      "rules": [
+        "C7-SAVEFILES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "saved_version": 5,
+        "installed": [
+          {
+            "version": 7,
+            "min_compatible": 6
+          }
+        ]
+      },
+      "expected": {
+        "status": 5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.05-06",
+      "rules": [
+        "C7-SAVEFILES-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-REQUIREMENTS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "saved_version": 5,
+        "installed": [
+          {
+            "version": 7,
+            "min_compatible": 4
+          }
+        ]
+      },
+      "expected": {
+        "status": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.06-01",
+      "rules": [
+        "C7-SAVEFILES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "compare": [
+          1,
+          0,
+          0,
+          4294967295
+        ]
+      },
+      "expected": {
+        "returns": [
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.06-02",
+      "rules": [
+        "C7-SAVEFILES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "compare": [
+          2147483648,
+          0,
+          2147483647,
+          4294967295
+        ]
+      },
+      "expected": {
+        "returns": [
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.06-03",
+      "rules": [
+        "C7-SAVEFILES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "compare": [
+          8,
+          9,
+          8,
+          9
+        ]
+      },
+      "expected": {
+        "returns": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.06-04",
+      "rules": [
+        "C7-SAVEFILES-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "attributes_success": false
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.07-01",
+      "rules": [
+        "C7-SAVEFILES-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "x.Civ5Save",
+        "attributes_success": false
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.07-02",
+      "rules": [
+        "C7-SAVEFILES-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "x.txt",
+        "extension_allowed": false
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.07-03",
+      "rules": [
+        "C7-SAVEFILES-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-TIME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "x.Civ5Save",
+        "attributes_success": true,
+        "FileTimeToSystemTime": false
+      },
+      "expected": {
+        "returns": [
+          "x.Civ5Save"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.08-01",
+      "rules": [
+        "C7-SAVEFILES-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-DELETE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "x.CIV5SAVE",
+        "shell_status": 0
+      },
+      "expected": {
+        "attempt": true,
+        "returns": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.08-02",
+      "rules": [
+        "C7-SAVEFILES-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-DELETE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "x.Civ5Savejunk",
+        "shell_status": 5
+      },
+      "expected": {
+        "attempt": true,
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.08-03",
+      "rules": [
+        "C7-SAVEFILES-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-DELETE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "x.txt",
+        "shell_status": 0
+      },
+      "expected": {
+        "attempt": false,
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.09-01",
+      "rules": [
+        "C7-SAVEFILES-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-PROVIDERS; C7-SAVEWRAP-01/02/05"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.SaveGame",
+        "name": ""
+      },
+      "expected": {
+        "write_attempt": false,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.09-02",
+      "rules": [
+        "C7-SAVEFILES-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-PROVIDERS; C7-SAVEWRAP-01/02/05"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.SaveGame",
+        "name": "a.Civ5Save"
+      },
+      "expected": {
+        "destination_basename": "a.Civ5Save.Civ5Save",
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.09-03",
+      "rules": [
+        "C7-SAVEFILES-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-PROVIDERS; C7-SAVEWRAP-01/02/05"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.CopyLastAutoSave",
+        "source_present": true,
+        "copy_attempted": true
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "persistence_proven": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.10-01",
+      "rules": [
+        "C7-SAVEFILES-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.GetCloudSaveFileName",
+        "slot": 0
+      },
+      "expected": {
+        "returns": [
+          "CloudSave 0.Civ5Save"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.10-02",
+      "rules": [
+        "C7-SAVEFILES-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.GetCloudSaves",
+        "storage_present": false
+      },
+      "expected": {
+        "returns": [
+          {}
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.10-03",
+      "rules": [
+        "C7-SAVEFILES-10"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.GetCloudSaves",
+        "valid_slots": [
+          2,
+          9
+        ],
+        "missing_slots": [
+          1
+        ],
+        "corrupt_slots": [
+          3
+        ]
+      },
+      "expected": {
+        "keys": [
+          2,
+          9
+        ],
+        "dense": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.11-01",
+      "rules": [
+        "C7-SAVEFILES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.SaveGameToCloud",
+        "slot": 11
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "write_attempt": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.11-02",
+      "rules": [
+        "C7-SAVEFILES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.SaveGameToCloud",
+        "slot": 1,
+        "storage_present": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.11-03",
+      "rules": [
+        "C7-SAVEFILES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.CopyLastAutoSaveToSteamCloud",
+        "slot": 1,
+        "source_bytes": 4194305
+      },
+      "expected": {
+        "returns": [
+          false
+        ],
+        "write_attempt": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.11-04",
+      "rules": [
+        "C7-SAVEFILES-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "Steam.SaveGameToCloud",
+        "slot": 1,
+        "all_preconditions": true,
+        "write_result": false
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.12-01",
+      "rules": [
+        "C7-SAVEFILES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.GetCivilization",
+        "args": [],
+        "slot0_value": 2
+      },
+      "expected": {
+        "slot": 0,
+        "returns": [
+          2
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.12-02",
+      "rules": [
+        "C7-SAVEFILES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.GetGameOption",
+        "found": true,
+        "value": 0
+      },
+      "expected": {
+        "returns": [
+          0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.12-03",
+      "rules": [
+        "C7-SAVEFILES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.GetGameOption",
+        "found": false
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.12-04",
+      "rules": [
+        "C7-SAVEFILES-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.IsVictory",
+        "native_value": true
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.13-01",
+      "rules": [
+        "C7-SAVEFILES-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.SetLoadFileName",
+        "args": [
+          "x",
+          false
+        ]
+      },
+      "expected": {
+        "cloud": true,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.13-02",
+      "rules": [
+        "C7-SAVEFILES-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.SetGameOption",
+        "args": [
+          "DYNAMIC_TURNS",
+          false
+        ]
+      },
+      "expected": {
+        "native_value": 0,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.13-03",
+      "rules": [
+        "C7-SAVEFILES-13"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PREGAME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "PreGame.ReadActiveSlotCountFromSaveGame",
+        "header_usable": false
+      },
+      "expected": {
+        "returns": [
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.14-01",
+      "rules": [
+        "C7-SAVEFILES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-GAME-menu-12"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.SetDontShowPopups",
+        "value": 0
+      },
+      "expected": {
+        "native_boolean": true,
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.14-02",
+      "rules": [
+        "C7-SAVEFILES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-GAME-menu-12"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.GetScratchDeal",
+        "native_object": null
+      },
+      "expected": {
+        "result_count": 1,
+        "value": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.14-03",
+      "rules": [
+        "C7-SAVEFILES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-GAME-menu-12"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.GetMapPreview",
+        "path": "Map.LUA"
+      },
+      "expected": {
+        "result_count": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.14-04",
+      "rules": [
+        "C7-SAVEFILES-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-GAME-menu-12"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "api": "UI.IsLoadedGame",
+        "colon_self": true,
+        "native_value": true
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.15-01",
+      "rules": [
+        "C7-SAVEFILES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-ENV-14/16"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "private/Rome.Civ5Save"
+      },
+      "expected": {
+        "returns": [
+          "Rome"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.15-02",
+      "rules": [
+        "C7-SAVEFILES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-ENV-14/16"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "folder/.hidden"
+      },
+      "expected": {
+        "returns": [
+          ""
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.15-03",
+      "rules": [
+        "C7-SAVEFILES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-ENV-14/16"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "folder/"
+      },
+      "expected": {
+        "returns": [
+          ""
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.15-04",
+      "rules": [
+        "C7-SAVEFILES-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-PRESENTATION; C2-ENV-14/16"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "path": "a\\b.multi.Civ5Save"
+      },
+      "expected": {
+        "returns": [
+          "b.multi"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.16-01",
+      "rules": [
+        "C7-SAVEFILES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD; assembly branch and output-slot cross-check of both cloud writers"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "quota_second_low32": 100,
+        "existing_bytes": 20,
+        "source_bytes": 120
+      },
+      "expected": {
+        "residual_uint32": 0,
+        "write_attempt": false,
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.16-02",
+      "rules": [
+        "C7-SAVEFILES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD; assembly branch and output-slot cross-check of both cloud writers"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "quota_second_low32": 100,
+        "existing_bytes": 20,
+        "source_bytes": 119
+      },
+      "expected": {
+        "residual_uint32": 1,
+        "write_attempt": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.16-03",
+      "rules": [
+        "C7-SAVEFILES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD; assembly branch and output-slot cross-check of both cloud writers"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "quota_second_low32": 100,
+        "existing_bytes": 20,
+        "source_bytes": 121
+      },
+      "expected": {
+        "residual_uint32": 4294967295,
+        "write_attempt": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.16-04",
+      "rules": [
+        "C7-SAVEFILES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD; assembly branch and output-slot cross-check of both cloud writers"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "quota_second_low32": 4294967295,
+        "existing_bytes": 2,
+        "source_bytes": 1
+      },
+      "expected": {
+        "residual_uint32": 0,
+        "write_attempt": false,
+        "returns": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEFILES.16-05",
+      "rules": [
+        "C7-SAVEFILES-16"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C7C-SAVE-CLOUD; assembly branch and output-slot cross-check of both cloud writers"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "quota_second_low32": 100,
+        "existing_bytes": 0,
+        "source_bytes": 1,
+        "write_result": true
+      },
+      "expected": {
+        "residual_uint32": 99,
+        "write_attempt": true,
+        "returns": [
+          true
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "role": "ANALYST",
+  "qualification": "Schema/references, source hashes and file boundaries only. UI, engine, original executable and ten-turn scenario NOT RUN.",
+  "suite_results": [
+    {
+      "suite": "c2",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 67 families, 1840 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c2",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 67 synthetic family sets; 68 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "3d",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 8 families, 303 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "3d",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 8 synthetic family sets; 27 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "sv",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 18 families, 1068 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "sv",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 18 synthetic family sets; 34 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "m4",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 9 families, 191 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "m4",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 9 synthetic family sets; 28 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "c5c",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 7 families, 200 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c5c",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 7 synthetic family sets; 30 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "c4l",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 8 families, 222 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c4l",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 8 synthetic family sets; 59 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "c6h",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 3 families, 141 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c6h",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 3 synthetic family sets; 34 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "c5e",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 5 families, 112 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c5e",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 5 synthetic family sets; 44 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "c4o",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 7 families, 347 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c4o",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 7 synthetic family sets; 54 rejection cases; rule-name parsing. Schema only."
+    },
+    {
+      "suite": "c7c",
+      "self_test": false,
+      "exit_code": 0,
+      "result": "PASS: 8 families, 277 vectors. Schema/references only; UI behavior NOT RUN."
+    },
+    {
+      "suite": "c7c",
+      "self_test": true,
+      "exit_code": 0,
+      "result": "PASS: 8 synthetic family sets; 31 rejection cases; rule-name parsing. Schema only."
+    }
+  ],
+  "inherited_vector_files": 132,
+  "inherited_vectors_byte_identical": true,
+  "inherited_vector_sha256": {
+    "client/spec/contract-vectors/C2-AUDIO-menu.json": "ac2ff8f2cbeec5d7a5c664e080deb511c638d6eab2cefa19c7144dfe76be12a3",
+    "client/spec/contract-vectors/C2-DB.json": "f03306adcec05dbeb41fe3e2367a9b0990da25b30e8f15b002ea140bf6f454b8",
+    "client/spec/contract-vectors/C2-DEFAULTS.json": "dd333212b24e69caedb408e8dd792192468adc02f3bb96ca1587383dcd3be466",
+    "client/spec/contract-vectors/C2-EDIT.json": "b3961a009dc626da1505d1dce43fa2aee355b8d73ed1a5beb04c0561b08b9e9b",
+    "client/spec/contract-vectors/C2-ENV.json": "63e72602f3741e93131677fbcbbca969c6f955d44ba0601aac88848cf91bb02c",
+    "client/spec/contract-vectors/C2-EVENT.json": "e857706a13e516517bc17ff4a5fa02a31303d322a5c4e7aee46734c194bd74b6",
+    "client/spec/contract-vectors/C2-GAME-menu.json": "abf21278b25f3ad2ab921023870ceda459ebf3e9761d86d10dca0741910988d9",
+    "client/spec/contract-vectors/C2-GAMECORE-exposure.json": "166194095fcc69fc1aa35c47cf0a13e47d2dc80e344ef9651d6a859989b012b7",
+    "client/spec/contract-vectors/C2-INPUT.json": "80011755befcceac5761dc19b149b123535d072b5134bd36a1ebf63f8d749892",
+    "client/spec/contract-vectors/C2-INSTANCE.json": "506c5a9561b3d3d9599717691a34df625aae37f83a7ffc82a6d6d159f09b9199",
+    "client/spec/contract-vectors/C2-LAYOUT.json": "9b910ad1c3e267a717bd5776136a61e3537da45fcc25df91d0a92b62bc1fce09",
+    "client/spec/contract-vectors/C2-LIFETIME.json": "e86aeacdf717f9f8361a3a3b0a3c2e41b94d25d459855e74228f132613621553",
+    "client/spec/contract-vectors/C2-LOAD.json": "2e15930533e88b1f329bddfefa3ed54e563ab20ff5423ff74931db74e94d674f",
+    "client/spec/contract-vectors/C2-LOCALE.json": "7f08457abaa3f63763b01b8d612d28dde64b73eedafba9fcdbed3f6549846461",
+    "client/spec/contract-vectors/C2-MOD-menu.json": "cf15e997144bd2584319c050c62b45ed08424672eb674f4dc7082a593fd97c41",
+    "client/spec/contract-vectors/C2-NET-menu.json": "7b933360bd80ec02c9bd1f0b090f21c82ade71fb15c5bafb7de99b3b638354ea",
+    "client/spec/contract-vectors/C2-OPTIONS-menu.json": "7f3c3ab0fa8bf78b55e9f1e104dc7cccbeb4d8e0dcd230e251698d5df2a241ed",
+    "client/spec/contract-vectors/C2-POPUP.json": "deda0102da56cb9fa0a9fef37bb168f1494f1d6ec099c45ebb20c798e208104d",
+    "client/spec/contract-vectors/C2-PREGAME-menu.json": "8f00b6baf6fb93842eb8b8f0f3a31cbe7b9affd8cfb32f879406710ad06fb6ac",
+    "client/spec/contract-vectors/C2-SCALE.json": "d9d8d6babb2872e130bbccf60d50d82460b0f069d27711024b7be07235ca9d08",
+    "client/spec/contract-vectors/C2-SCROLL.json": "7f8e558ef6fa3a5b0aca0dc5fbfa1bcd74df38954848a9576d1098145509e874",
+    "client/spec/contract-vectors/C2-STACK.json": "19a82bbba8b6cf92f1dce39eb80091a2e1b43f06743a21524be9b8a8b9e1eca5",
+    "client/spec/contract-vectors/C2-STYLE.json": "68077d7e601a5e3dc1c3c631b9f011849f156b455a94834120eaf27a41c013a1",
+    "client/spec/contract-vectors/C2-TEXT.json": "82215943b6dd63101a88b21a7869ced27df20724b10f56e9b29850486e0bda1e",
+    "client/spec/contract-vectors/C2-TEXTURE.json": "7955a5adadb542c4c6aed709da2a8c58e6974b5a6e4de8cbf29a63a1d601bd20",
+    "client/spec/contract-vectors/C2-TIME.json": "bb8fd593cb9feb0b66d21cd4b97be3f56a73d1d3ca37f745d5ee6e5b94d597ea",
+    "client/spec/contract-vectors/C2-TOOLTIP.json": "902b27f48405c8589ca6eae95df7a4823bd9ce411e89ac71d7d0366531e147c8",
+    "client/spec/contract-vectors/C4-ANIMATION.json": "60d7837e13a48ccebeb6fde2325d7138e05ab3950e1ad933b27602e841a127d1",
+    "client/spec/contract-vectors/C4-ARTREG.json": "ab8a3146381d282ccf348c38de487d9a9ca5b782bea5c638c8d2046f41163558",
+    "client/spec/contract-vectors/C4-AUTOSIZE.json": "9672ed22e575300dbb2cf21343186467a43bfc48bb43ce72622679195d0a2641",
+    "client/spec/contract-vectors/C4-CALLBACKS.json": "d0e8745d6977bad547b6f583f82201a8e05340ea6d0724b1e8bf069af55b89a4",
+    "client/spec/contract-vectors/C4-CONTROL.json": "3308ec44edae12a26dbefe011f767abed252d3f907739069a27641c6cd6f4ebe",
+    "client/spec/contract-vectors/C4-CORE.json": "064fcbc955e2d2226fd57a79e3919cc0bb82965ae7ed5761f200f556b7e06667",
+    "client/spec/contract-vectors/C4-DATA.json": "89c9b20ec1967aaa779fa8591211759eb92550abca4195ffe874f846fb0c2f78",
+    "client/spec/contract-vectors/C4-ENV.json": "bf49ecec2428005da198b36c5647ec02f91ffebec6ad92036a58e13ddce8038f",
+    "client/spec/contract-vectors/C4-EVENT.json": "07ecd5ecc164288bb39ef2328479bedd4a819725738058eea2466548b6e3b405",
+    "client/spec/contract-vectors/C4-EXPORTS.json": "065cab1b5e39e5349c906964507ac44b0f0a8243bcdeb9f2acc5ffb6d4c777ca",
+    "client/spec/contract-vectors/C4-GLYPHS.json": "ad039f2399294e90ccc747d284479d3530fb245eb091082facecb06c2e6694a6",
+    "client/spec/contract-vectors/C4-HANDLES.json": "ce803922d19f6efbe44e853894b96633b4712025916fb2fc5be3e4b0e3415ee8",
+    "client/spec/contract-vectors/C4-LOAD.json": "0ae625b435a64850c1fe4a72378461145729b587b382a3af3c65cbcf5f60bea5",
+    "client/spec/contract-vectors/C4-MINIMAP.json": "83fccf74686e50804e1d127e89318d77082b4c661a514640871c4f5b548aff06",
+    "client/spec/contract-vectors/C4-MOTION.json": "a150bd05d694357ba2bba77653871dd76b1012184391d279e7f42a26af9a72ab",
+    "client/spec/contract-vectors/C4-NATIVEUI.json": "d3aefebf351fbad647d1df2b2ce559617e802923f3fe61ca30f928de424ba969",
+    "client/spec/contract-vectors/C4-OPTIONS.json": "8200375efa809b9d0c7e12fce2a78134f0d904b553a1ff0df88e43865f55b185",
+    "client/spec/contract-vectors/C4-PROFILE.json": "b749d37c7105dda5aa4fa1aad30a9df12a4ee2b8f22b618bbc30aac82ed931a1",
+    "client/spec/contract-vectors/C4-PROGRESS.json": "28600d0c86b478e62436d036a0e6680b398afaa20c18bba586e4dc72eee2a291",
+    "client/spec/contract-vectors/C4-PROTOCOLS.json": "8a5dc556f9e96e67dd58e08d12599c5e45319a031a77352ec7f5ea65b88c48a8",
+    "client/spec/contract-vectors/C4-PROVIDERS.json": "e117d518f14dab323b12eb97c4fb294304fc0d689ef6b816a911f2d51106c5c8",
+    "client/spec/contract-vectors/C4-RENDERAPI.json": "e5e679fe403d28d685e00e00d3f632a804c7c817b19229a69c155531586e28bd",
+    "client/spec/contract-vectors/C4-SESSION.json": "e814a810b9225cdb43b25ae487ba0bb86442f31a1889898c06e4a844d313c88b",
+    "client/spec/contract-vectors/C4-SETTINGS.json": "d629325cc6ed2e4862e07ccdcbc562d75cc15c8c010cdd8d1b2f69468c63b574",
+    "client/spec/contract-vectors/C4-SIGNALS.json": "91fd3628634669c0cb5f4c6d554746982606028d0a6c784b4fea14ac336b0999",
+    "client/spec/contract-vectors/C4-SOURCES.json": "7b239805ee877bf9f93d91ec1fa95d42cf2027207fa41cf845b060eee9238746",
+    "client/spec/contract-vectors/C4-STATE.json": "49d5b1c4c842453cd4427e2d33c3daf3ecc849701d81c3d80aef6ce2e64dfc75",
+    "client/spec/contract-vectors/C4-SURFACE.json": "7255ba827d5ab11ff1d68f1f89e1e54f014a80c44bac0dee2d7d2d6d93e97c90",
+    "client/spec/contract-vectors/C4-TEXTBUTTON.json": "092adfdf0d538cab1854e3b4923bd252660c4f108f896a480959296fa45f3cbb",
+    "client/spec/contract-vectors/C4-UNICODE.json": "8fc406757302739ce69817cd73fd1cfc91bd61a8c9ebbd85bbcc6f2669dba06e",
+    "client/spec/contract-vectors/C4-VFS.json": "af49a951f1cb7576b227c678051e77e02c832db88f9f2361220c57fd4ef063e4",
+    "client/spec/contract-vectors/C4-WIDGETS.json": "89d1c4f84ba7a4fbb6a35f5230fbbb1f82ae15a8daabb095d3e266ef252d853a",
+    "client/spec/contract-vectors/c4l-artlabels.json": "5a566a8edf4ee358e52415246f8556b06a3c240235b44cc08d6ac9d37cfc3af8",
+    "client/spec/contract-vectors/c4l-gameevents.json": "1c53964034d3e6f60befdfa7a417ab6c993227c8be2ad43d0a230e93d1a8a6df",
+    "client/spec/contract-vectors/c4l-lifecycle.json": "b92dfbc1f3481d3bfd19ec36d5c998827e0d56d663af8245bb525e1f0d94ed03",
+    "client/spec/contract-vectors/c4l-receivers.json": "62f1c2e791281b95930e95c3261ac586cb0e12fe42df1282a66c1d99bb678797",
+    "client/spec/contract-vectors/c4l-richtext.json": "6ef2ae83fbb9e8a848a04fb69d5e75424c54c4b7aec2e882ae016001d62c6107",
+    "client/spec/contract-vectors/c4l-session.json": "f5eac7d6161ec8ed11bb9c4fee49793d75a1274b2e2a3eae6cd98e40f3d7520e",
+    "client/spec/contract-vectors/c4l-uniticons.json": "8dd80e31e065796bfd094a581278f7d6c29b46509f4162daf979ef641b5459e8",
+    "client/spec/contract-vectors/c4l-world.json": "5e4dbb7e447ee800b543b1c04a446bd98b6efb3e1ebbbc64db775c9dfa353d66",
+    "client/spec/contract-vectors/c4o-button.json": "8b0fdc5865f064799d2fa81d1138acfaa0b9e4f74676c30c49c20d7a9f5c9b89",
+    "client/spec/contract-vectors/c4o-hudnumbers.json": "e8d5a50c2ab7fee94b3f4e8a8d32f6c88a986ca577c9d3bb3309db5a2c11e511",
+    "client/spec/contract-vectors/c4o-locale.json": "c8c338ac21d66626daa1ebdae4e682fa90bb675ee92c009387c9b5be9fdffc01",
+    "client/spec/contract-vectors/c4o-modtext.json": "f824a55389e90722d636b5e8799c625b17605ef9e39f8fd6d02ba0a910e5c29f",
+    "client/spec/contract-vectors/c4o-palette.json": "8d804a08811162bb146c6f3111b9e57ee3c1681b992da9c0b101c24170c20755",
+    "client/spec/contract-vectors/c4o-tutorial.json": "8f130463ce3eeee1b44967767b772ba8a15b9a163ccff6c61f2410e13c0801fd",
+    "client/spec/contract-vectors/c4o-unitera.json": "a277142a15c24b9bd7d976007406163246b65db337ad6293f8db3f9159943fa8",
+    "client/spec/contract-vectors/C5-COMMAND.json": "4f450c7e1fda2e01fc607e009fa259f47697c4c3565d1d6de8a2b50780d732c0",
+    "client/spec/contract-vectors/C5-DIRTY.json": "5879e307b525d7f07c09a6249a5c7b14bff132d93a1b9966f114129e1bb7d5d3",
+    "client/spec/contract-vectors/C5-EVENT.json": "3d3ebd3381740aa9da0b66fa833dec91359a53d268f41b4bec71d2294edfb834",
+    "client/spec/contract-vectors/C5-INPUT.json": "286a9a829f97a44ef00addf4f9150cbc4c327f1997c7bf911a60f0b7aaccc2b0",
+    "client/spec/contract-vectors/C5-NOTIFY.json": "64076db9428735eff254f1106f86b60e57a1f1aa31d1ab2fd0f1744cce464d94",
+    "client/spec/contract-vectors/C5-POPUP.json": "5cb751f1ab81f8ae612880e1f3c318f25f1461367fd2d518577b478db38acf12",
+    "client/spec/contract-vectors/C5-SELECT.json": "ee17f365b524ecf134d782de233a08a32d4ba55bfe52b9dec91498d60e9d900d",
+    "client/spec/contract-vectors/C5-TURN.json": "f0d36ebdc3c9409a529855c226e1ecad5da429b5f9171b3db23911c2cbe6b3da",
+    "client/spec/contract-vectors/c5c-autosave.json": "1f1f1a914bbe3e9eebf411727bb0450863cc1b37808ddd0582c6aa53b6c7204b",
+    "client/spec/contract-vectors/c5c-endturn.json": "6fb56c19452ab2f21ec9914d52ef0e6627fb41e96b8b0c8502d434dbb3cf79c0",
+    "client/spec/contract-vectors/c5c-loadflow.json": "c9a916ce36bf9337f363c7dca3a22826e9f9acc013209979e4118b02530813cd",
+    "client/spec/contract-vectors/c5c-mode.json": "81981d50e44ce83aac084bdde7fe25805cb6d51d4faa7b39770e83cff7b63a74",
+    "client/spec/contract-vectors/c5c-popupq.json": "e1723bfeb8ef91369a006ee008f12a3ea53ef7728d1d76b85412e27c7ca84de4",
+    "client/spec/contract-vectors/c5c-savewrap.json": "957e30c0ec13202d3f1827c3807008fd6bc018c0d5cb1816db99e12c01038826",
+    "client/spec/contract-vectors/c5c-turnclock.json": "6d988e60abe040a87dba4db461fdac3fa85ceeb27031fc1b4875587bc0f98c8b",
+    "client/spec/contract-vectors/c5e-diploans.json": "a23ac9c73c5979190c69f6f5c9c959e6423744d5d4d2bbe3ec3ca1aad7935908",
+    "client/spec/contract-vectors/c5e-diplocase.json": "3cb575d18da7fc51e57f45edd052dd9191bf5f1f0945e9b4540683fa0f6b5ff5",
+    "client/spec/contract-vectors/c5e-diploexit.json": "6a95dbaf01a9d7ebfdd67c25c7234964f9ea02109d12e1a8bad0569db2d19ad2",
+    "client/spec/contract-vectors/c5e-diplotext.json": "97647148dfef8f13448a47d816caff7e02e68c70ed9b26242a2b0e1cbdf7a765",
+    "client/spec/contract-vectors/c5e-diploui.json": "cecd06e66e8763744109a83c2dd910187f5fe8829d004682f80c5b6e5a4961f3",
+    "client/spec/contract-vectors/C6-ART.json": "38cfa2b655c68e71198eae4ccabc6a4bdc65714e662b3bdb80a508e78e48bee2",
+    "client/spec/contract-vectors/C6-BORDERS.json": "9289c117640917af188166e39a17a81af91173788803b396c611bc998483e95f",
+    "client/spec/contract-vectors/C6-CAMERA.json": "fad358002e9c6b9ec4eb1f5934eca780f922dfb3100eb049c9f8e9902f8df775",
+    "client/spec/contract-vectors/C6-CITIES.json": "5fa024b9fe6912764ea9522b98a33e1aed85bb31d91d9d7c62645e90a9bf37fa",
+    "client/spec/contract-vectors/C6-FOG.json": "5a8d7fb5545f3834dde38879eaaa90fb849e2592ca21bdc22e5035ef77585db6",
+    "client/spec/contract-vectors/C6-GRID.json": "57e0f8cb12b55f10a99580b46ea1f75a8ea1141176a0a3b54e63d2367c626448",
+    "client/spec/contract-vectors/C6-HEX.json": "4c96be2bdf60306a2b0df4582d9e41a720c92ca7bfbf6d64efcc84a05725200d",
+    "client/spec/contract-vectors/C6-INPUT.json": "a711868909ca2b7cf500c202ef5550fe36894758249b7ba8f02dd04657c4cfdb",
+    "client/spec/contract-vectors/C6-LAYERS.json": "8b0863fa760f218b6290f9951e26772a70030da32b76756ec8dbbf75c7777506",
+    "client/spec/contract-vectors/C6-PATH.json": "5b1746ab4dc89a6ebe04d8d81b1d4b8ce07a9c1b7f9b2f67e74ad1cf5d4a9ff1",
+    "client/spec/contract-vectors/C6-PICK.json": "955f26a80986e4906d5e9b294a879ef6138011ecc2cb67505b952da94f9b97e2",
+    "client/spec/contract-vectors/C6-PIPELINE.json": "222df090b9eb879bf2cc25e210f15c278fc6a436956985c13d9b637b16737504",
+    "client/spec/contract-vectors/C6-PLOT.json": "743bed8505c52b62fe1a8e922c733b576f15fbf09954c5cc95d0f4676bfe13af",
+    "client/spec/contract-vectors/C6-RIVERS.json": "fc357d44b684f32d564a51c6bee9d70e9d70fd89d9f682031c29558f88ea988d",
+    "client/spec/contract-vectors/C6-ROUTES.json": "4b9cb52301dd02980dc1fc1bd274c4379791acde548c211479a2f87353b4265e",
+    "client/spec/contract-vectors/C6-TERRAIN.json": "8af764ad8e1dacce7b20c38af7dd3e8ec97d3ab51680940ab2d71d0fb0497771",
+    "client/spec/contract-vectors/C6-UNITS.json": "b9895c30225813207ec31e17e9a9f92e78794acee5a4fcb6ec5b3d0877234cc3",
+    "client/spec/contract-vectors/C6-VIEW.json": "d13a8a45849f646bb66f5549cb2ef9e200dda276f89339e1c80449947eb49e30",
+    "client/spec/contract-vectors/c6h-camera3d.json": "9e0f5b34bd2fc052fd44fab36d8db4441e65801335d4151f5a3dc912deec950d",
+    "client/spec/contract-vectors/c6h-pick3d.json": "00987ade54d5ddbb4b3f0c411b985c4e39fe47f559a8fc305e8849165498bf84",
+    "client/spec/contract-vectors/c6h-world.json": "5b690405461769a868e2883d0e7eefbddaa06a4e2f5e67b2e5a38d6c8ff2c870",
+    "client/spec/contract-vectors/C7-CHOICE.json": "9d3da92d1c6ef5cba422585e98693574e2e4cce7eaec24d31744b44e4c87b83d",
+    "client/spec/contract-vectors/C7-DIPLO.json": "03fbb634b27c3376a517d03e7ebbba81fdd8071c5f1c2211239d1ef613ffc9e4",
+    "client/spec/contract-vectors/C7-NOTIFY.json": "d92ef1b3c4f715870ea29484dd33cf407ae79bc18f8d4847b01dc6728a6af0b9",
+    "client/spec/contract-vectors/C7-POPUP.json": "386871f2d3e4ad345ae3aab087c3adb26b2a5d000f8d0d25a5cf2210226a6329",
+    "client/spec/contract-vectors/C7-RELOAD.json": "b3d15bebd1205dc53902a241af2b5b86f09c0e0704bd2f21dd64df9642df2f5a",
+    "client/spec/contract-vectors/C7-SAVE.json": "85741a599ef1a0176f1f4aa9e056daf0433a6a380c1d9ec8fc6ae9ccfc42f629",
+    "client/spec/contract-vectors/C7-TIMER.json": "9861c472f36298d5df81b844a449f8e4ede1bb4f70a169dbd135ed891f214467",
+    "client/spec/contract-vectors/C7-TURN.json": "de8856960c4e54baaadc0918c6180852265b96cdfbad54ed7e841b106c12cb4d",
+    "client/spec/contract-vectors/C7-UNIT.json": "985decbdb2540431b2ca91ac1d853f6ec3530c2525ac193519e9075484c9af7a",
+    "client/spec/3d/contract-vectors/S1-ANIMATION.json": "045f2778c880bc7770cf630c59c940b8c3d37e29763187d70fcb4b31bc270e04",
+    "client/spec/3d/contract-vectors/S1-GRANNY.json": "eb3dddbf5bbc1121139ace82246ae2d8776a876a2032554614bfab565dd6e5e6",
+    "client/spec/3d/contract-vectors/S1-HEX.json": "058afa37d5f83587a775961d8d94c46cbf0c7a09acdddab4f362479b35b942aa",
+    "client/spec/3d/contract-vectors/S1-MATERIAL.json": "9efa3d81c635aad3c32cfe7d989791a76d1f33db24ee97ee05841cc0d92994e3",
+    "client/spec/3d/contract-vectors/S1-MESH.json": "af01ee9166dfa536f28c3fcf6986d5098040a5136d6141aad8d4921a91e00116",
+    "client/spec/3d/contract-vectors/S1-PLOT.json": "485505bc67592ac014fea5ac973fb3e3a74d937c9fc47d9af5b7309af8851137",
+    "client/spec/3d/contract-vectors/S1-SKELETON.json": "3106ec66a755ea3b83951ac553ad548b94d0d4c945c0ac4056ded0f6eb7dcf9e",
+    "client/spec/3d/contract-vectors/S1-TERRAIN.json": "1a9327b380ea817b90a955b80851a064097688967a334d3299e4fb2f4b3a2162"
+  },
+  "family_counts": [
+    {
+      "family": "C7-WINDOWSOURCE",
+      "resolved_rules": 3,
+      "unknown_rules": 1,
+      "vectors": 10
+    },
+    {
+      "family": "C7-SAVEUI",
+      "resolved_rules": 10,
+      "unknown_rules": 1,
+      "vectors": 42
+    },
+    {
+      "family": "C7-SAVEFILES",
+      "resolved_rules": 16,
+      "unknown_rules": 1,
+      "vectors": 58
+    },
+    {
+      "family": "C7-SAVEAUTO",
+      "resolved_rules": 6,
+      "unknown_rules": 1,
+      "vectors": 19
+    },
+    {
+      "family": "C7-CASE",
+      "resolved_rules": 7,
+      "unknown_rules": 1,
+      "vectors": 33
+    },
+    {
+      "family": "C7-CHOICEUI",
+      "resolved_rules": 15,
+      "unknown_rules": 1,
+      "vectors": 47
+    },
+    {
+      "family": "C7-SPLASHUI",
+      "resolved_rules": 14,
+      "unknown_rules": 1,
+      "vectors": 44
+    },
+    {
+      "family": "C7-MTAIL",
+      "resolved_rules": 8,
+      "unknown_rules": 1,
+      "vectors": 24
+    }
+  ],
+  "source_identities_verified": 226,
+  "source_contexts": 35,
+  "save_include_closure_files": 20,
+  "save_provider_count": 56,
+  "max_new_file_bytes": 767672,
+  "private_address_scan": "PASS",
+  "self_review": "Combined C7c evidence/contract consistency and Ponytail complexity self-review; not independent review. Runner only adds isolated suite selection/manifests. No inherited vector or inventory changes."
+}

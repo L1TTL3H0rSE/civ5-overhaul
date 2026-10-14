@@ -1,0 +1,1154 @@
+{
+  "schema": 1,
+  "family": "C7-SAVEUI",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-SAVEUI.01-01",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": ""
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-02",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "   "
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-03",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "Roma"
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-04",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "Рим"
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-05",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "é"
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-06",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "a%b"
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-07",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "a:b"
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-08",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "a/b"
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-09",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "a\\b"
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-10",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "a\tb"
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-11",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "a\u0001b"
+      },
+      "expected": {
+        "source_valid": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-12",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "CON"
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-13",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": "name. "
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.01-14",
+      "rules": [
+        "C7-SAVEUI-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:481-516"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "text": " "
+      },
+      "expected": {
+        "source_valid": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.02-01",
+      "rules": [
+        "C7-SAVEUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:40-73,101-132"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "rome",
+        "rows": [
+          {
+            "id": 1,
+            "display": "ROME"
+          },
+          {
+            "id": 2,
+            "display": "Rome"
+          }
+        ],
+        "upper_results": [
+          "ROME",
+          "ROME",
+          "ROME"
+        ]
+      },
+      "expected": {
+        "selected": 2,
+        "confirm": "overwrite",
+        "write": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.02-02",
+      "rules": [
+        "C7-SAVEUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:40-73,101-132"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "new",
+        "rows": [
+          {
+            "id": 1,
+            "display": "old"
+          }
+        ],
+        "upper_results": [
+          "NEW",
+          "OLD"
+        ]
+      },
+      "expected": {
+        "selected": null,
+        "action": "DoSaveToFile"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.02-03",
+      "rules": [
+        "C7-SAVEUI-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:40-73,101-132"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "edit_text": "a:b",
+        "bIsEnter": true
+      },
+      "expected": {
+        "save_button_disabled": true,
+        "on_save_called": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.03-01",
+      "rules": [
+        "C7-SAVEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:22-36"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "multiplayer": false,
+        "started": true,
+        "force_fresh": false,
+        "cloud": false
+      },
+      "expected": {
+        "call": "UI.SaveGame"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.03-02",
+      "rules": [
+        "C7-SAVEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:22-36"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "multiplayer": true,
+        "started": true,
+        "force_fresh": false,
+        "cloud": false
+      },
+      "expected": {
+        "call": "UI.CopyLastAutoSave"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.03-03",
+      "rules": [
+        "C7-SAVEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:22-36"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "multiplayer": true,
+        "started": true,
+        "force_fresh": true,
+        "cloud": true
+      },
+      "expected": {
+        "call": "Steam.SaveGameToCloud"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.03-04",
+      "rules": [
+        "C7-SAVEUI-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:22-36"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "multiplayer": true,
+        "started": true,
+        "force_fresh": false,
+        "cloud": true
+      },
+      "expected": {
+        "call": "Steam.CopyLastAutoSaveToSteamCloud"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.04-01",
+      "rules": [
+        "C7-SAVEUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:40-73; confirm handlers"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected": true,
+        "cloud": false,
+        "click": "Save"
+      },
+      "expected": {
+        "confirm_visible": true,
+        "write": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.04-02",
+      "rules": [
+        "C7-SAVEUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:40-73; confirm handlers"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected": true,
+        "cloud": true,
+        "header": null,
+        "slot": 3,
+        "click": "Save"
+      },
+      "expected": {
+        "call": "Steam.SaveGameToCloud",
+        "args": [
+          3
+        ],
+        "post": [
+          "clear name",
+          "rebuild",
+          "Back"
+        ]
+      }
+    },
+    {
+      "id": "C7-SAVEUI.04-03",
+      "rules": [
+        "C7-SAVEUI-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:40-73; confirm handlers"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "confirm": "overwrite",
+        "click": "No"
+      },
+      "expected": {
+        "write": false,
+        "confirm_visible": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.05-01",
+      "rules": [
+        "C7-SAVEUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:622-634",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:653-664"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "SaveMenu",
+        "key": "Escape",
+        "confirm_visible": true
+      },
+      "expected": {
+        "confirm_visible": false,
+        "outer_closed": false,
+        "command": null
+      }
+    },
+    {
+      "id": "C7-SAVEUI.05-02",
+      "rules": [
+        "C7-SAVEUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:622-634",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:653-664"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "LoadMenu",
+        "key": "Escape",
+        "confirm_visible": false
+      },
+      "expected": {
+        "action": "Back",
+        "command": null
+      }
+    },
+    {
+      "id": "C7-SAVEUI.05-03",
+      "rules": [
+        "C7-SAVEUI-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua:622-634",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:653-664"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "context": "LoadMenu",
+        "key": "Return"
+      },
+      "expected": {
+        "consumed": true,
+        "load_started": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.06-01",
+      "rules": [
+        "C7-SAVEUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:SetSelected/SetSaveInfoToNone"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "cloud": false,
+        "header": null
+      },
+      "expected": {
+        "start_disabled": true,
+        "delete_disabled": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.06-02",
+      "rules": [
+        "C7-SAVEUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:SetSelected/SetSaveInfoToNone"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "cloud": true,
+        "header": null
+      },
+      "expected": {
+        "start_disabled": true,
+        "delete_disabled": true,
+        "title_key": "TXT_KEY_STEAM_EMPTY_SAVE"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.06-03",
+      "rules": [
+        "C7-SAVEUI-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:SetSelected/SetSaveInfoToNone"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "header_valid": true,
+        "same_game_type": true,
+        "compatibility": 1
+      },
+      "expected": {
+        "start_disabled": true,
+        "tooltip_argument": null,
+        "qualified_failure": "checked-localization nil argument"
+      }
+    },
+    {
+      "id": "C7-SAVEUI.07-01",
+      "rules": [
+        "C7-SAVEUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:OnStart"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "SP",
+        "cloud": false,
+        "path": "private/a.v2"
+      },
+      "expected": {
+        "event": "PlayerChoseToLoadGame",
+        "args": [
+          "private/a.v2"
+        ],
+        "direct_UI_LoadSaveFile": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.07-02",
+      "rules": [
+        "C7-SAVEUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:OnStart"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "SP",
+        "cloud": true,
+        "path": "CloudSave 1.Civ5Save"
+      },
+      "expected": {
+        "event": "PlayerChoseToLoadGame",
+        "args": [
+          "CloudSave 1.Civ5Save",
+          true
+        ],
+        "direct_UI_LoadSaveFile": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.07-03",
+      "rules": [
+        "C7-SAVEUI-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:OnStart"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "hotseat",
+        "cloud": false,
+        "path": "private/b.v2"
+      },
+      "expected": {
+        "event": "PlayerChoseToLoadGame",
+        "args": [
+          "private/b.v2"
+        ],
+        "direct_UI_LoadSaveFile": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.08-01",
+      "rules": [
+        "C7-SAVEUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua:26,99-109,SequenceGameInitComplete"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "event": "show"
+      },
+      "expected": {
+        "calls": [
+          [
+            "UI.SetDontShowPopups",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C7-SAVEUI.08-02",
+      "rules": [
+        "C7-SAVEUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua:26,99-109,SequenceGameInitComplete"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "event": "Escape",
+        "init_complete": false
+      },
+      "expected": {
+        "activate": false,
+        "popups_released": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.08-03",
+      "rules": [
+        "C7-SAVEUI-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua:26,99-109,SequenceGameInitComplete"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "event": "Continue",
+        "init_complete": true
+      },
+      "expected": {
+        "calls": [
+          [
+            "Events.LoadScreenClose"
+          ],
+          [
+            "Game.SetPausePlayer",
+            -1
+          ],
+          [
+            "UI.SetDontShowPopups",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C7-SAVEUI.09-01",
+      "rules": [
+        "C7-SAVEUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua:OnShowHide/OnQuickSave/OnEnter/OnLeave"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "action": "QuickSave"
+      },
+      "expected": {
+        "calls": [
+          "OnReturn",
+          "UI.QuickSave"
+        ]
+      }
+    },
+    {
+      "id": "C7-SAVEUI.09-02",
+      "rules": [
+        "C7-SAVEUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua:OnShowHide/OnQuickSave/OnEnter/OnLeave"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "multiplayer": true,
+        "network": true,
+        "host": false
+      },
+      "expected": {
+        "quicksave_disabled": true,
+        "load_hidden": true,
+        "save_hidden": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.09-03",
+      "rules": [
+        "C7-SAVEUI-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua:OnShowHide/OnQuickSave/OnEnter/OnLeave"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/Menus/GameMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "multiplayer": false,
+        "properties": {
+          "DisableSaveGameOption": "1",
+          "DisableLoadGameOption": "0"
+        }
+      },
+      "expected": {
+        "save_hidden": true,
+        "load_hidden": false
+      }
+    },
+    {
+      "id": "C7-SAVEUI.10-01",
+      "rules": [
+        "C7-SAVEUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:NameSort/LastModifiedSort/CloudSaveSort"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "sort": "name",
+        "auto": false,
+        "Locale.Compare": -1
+      },
+      "expected": {
+        "a_before_b": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.10-02",
+      "rules": [
+        "C7-SAVEUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:NameSort/LastModifiedSort/CloudSaveSort"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "sort": "modified",
+        "UI.CompareFileTime": 1
+      },
+      "expected": {
+        "a_before_b": true
+      }
+    },
+    {
+      "id": "C7-SAVEUI.10-03",
+      "rules": [
+        "C7-SAVEUI-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua:NameSort/LastModifiedSort/CloudSaveSort"
+      ],
+      "assets": [
+        "game/Assets/UI/FrontEnd/LoadMenu.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "sort": "modified",
+        "UI.CompareFileTime": 0
+      },
+      "expected": {
+        "a_before_b": false,
+        "synthetic_tiebreaker": false
+      }
+    }
+  ]
+}

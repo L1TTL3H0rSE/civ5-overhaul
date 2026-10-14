@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "family": "C7-SAVEAUTO",
+  "profile": "C7c static/source/DATA; P2 coordinate envelope only",
+  "vectors": [
+    {
+      "id": "C7-SAVEAUTO.01-01",
+      "rules": [
+        "C7-SAVEAUTO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence; C7-AUTOSAVE-01"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": false,
+        "enabled": true,
+        "pbem": false,
+        "interval": 2,
+        "absolute_turn": 132
+      },
+      "expected": {
+        "native_request_eligible": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.01-02",
+      "rules": [
+        "C7-SAVEAUTO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence; C7-AUTOSAVE-01"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": false,
+        "enabled": true,
+        "pbem": false,
+        "interval": 2,
+        "absolute_turn": 131
+      },
+      "expected": {
+        "native_request_eligible": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.01-03",
+      "rules": [
+        "C7-SAVEAUTO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence; C7-AUTOSAVE-01"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": false,
+        "enabled": true,
+        "pbem": false,
+        "interval": 0,
+        "absolute_turn": 132
+      },
+      "expected": {
+        "native_request_eligible": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.01-04",
+      "rules": [
+        "C7-SAVEAUTO-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoCadence; C7-AUTOSAVE-01"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": true,
+        "enabled": false,
+        "pbem": false,
+        "interval": 0,
+        "absolute_turn": 0
+      },
+      "expected": {
+        "ordinary_gate_bypassed": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.02-01",
+      "rules": [
+        "C7-SAVEAUTO-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoName; C7-AUTOSAVE-02"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": true,
+        "post": true,
+        "calendar_text": "0128 BC-0800"
+      },
+      "expected": {
+        "name": "AutoSave_Initial_0128 BC-0800.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.02-02",
+      "rules": [
+        "C7-SAVEAUTO-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoName; C7-AUTOSAVE-02"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": false,
+        "post": true,
+        "calendar_text": "0128 BC-0800"
+      },
+      "expected": {
+        "name": "AutoSave_Post_0128 BC-0800.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.02-03",
+      "rules": [
+        "C7-SAVEAUTO-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoName; C7-AUTOSAVE-02"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial": false,
+        "post": false,
+        "calendar_text": "0128 BC-0800"
+      },
+      "expected": {
+        "name": "AutoSave_0128 BC-0800.Civ5Save"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.03-01",
+      "rules": [
+        "C7-SAVEAUTO-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention; C7-AUTOSAVE-03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current": 40,
+        "interval": 2,
+        "kept": 20,
+        "phase": "Post"
+      },
+      "expected": {
+        "old_turn": 0,
+        "delete_attempt": false,
+        "write_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.03-02",
+      "rules": [
+        "C7-SAVEAUTO-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention; C7-AUTOSAVE-03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current": 42,
+        "interval": 2,
+        "kept": 20,
+        "phase": "Post"
+      },
+      "expected": {
+        "old_turn": 2,
+        "delete_attempt": true,
+        "delete_phase": "Post",
+        "order": [
+          "delete",
+          "write"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.03-03",
+      "rules": [
+        "C7-SAVEAUTO-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/AutoRetention; C7-AUTOSAVE-03"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current": 132,
+        "interval": 3,
+        "kept": 20,
+        "old_file_exists": false,
+        "phase": "Pre"
+      },
+      "expected": {
+        "old_turn": 72,
+        "delete_attempt": true,
+        "additional_evictions": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.04-01",
+      "rules": [
+        "C7-SAVEAUTO-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/InitialRotation; C7-AUTOSAVE-04"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current": [
+          "AutoSave_Post_A.Civ5Save"
+        ],
+        "previous": [
+          "0ldAutoSave_Post_B.Civ5Save"
+        ],
+        "copy_success": true
+      },
+      "expected": {
+        "delete_previous": [
+          "0ldAutoSave_Post_B.Civ5Save"
+        ],
+        "copy_targets": [
+          "0ldAutoSave_Post_A.Civ5Save"
+        ],
+        "delete_current": [
+          "AutoSave_Post_A.Civ5Save"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.04-02",
+      "rules": [
+        "C7-SAVEAUTO-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/InitialRotation; C7-AUTOSAVE-04"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current": [],
+        "previous": [
+          "Other.Civ5Save"
+        ]
+      },
+      "expected": {
+        "delete_previous": [],
+        "copy_targets": [],
+        "delete_current": [],
+        "write_initial": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.04-03",
+      "rules": [
+        "C7-SAVEAUTO-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C5C-SAVELOAD/InitialRotation; C7-AUTOSAVE-04"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "current": [
+          "AutoSave_X.Civ5Save"
+        ],
+        "copy_success": false
+      },
+      "expected": {
+        "delete_current_still_attempted": true,
+        "atomic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C7-SAVEAUTO.05-01",
+      "rules": [
+        "C7-SAVEAUTO-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvGame.cpp:1037,1664,8673-8676; vp/CvPlayer.cpp:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "SP",
+        "event": "first_alive_player_deactivated"
+      },
+      "expected": {
+        "request": {
+          "initial": false,
+          "post": true
+        },
+        "human_return_proven": false
+      }
+    },
+    {
+      "id": "C7-SAVEAUTO.05-02",
+      "rules": [
+        "C7-SAVEAUTO-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvGame.cpp:1037,1664,8673-8676; vp/CvPlayer.cpp:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "SP",
+        "event": "examined_game_postprocessing_Pre_site"
+      },
+      "expected": {
+        "request": false
+      }
+    },
+    {
+      "id": "C7-SAVEAUTO.05-03",
+      "rules": [
+        "C7-SAVEAUTO-05"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp/CvGame.cpp:1037,1664,8673-8676; vp/CvPlayer.cpp:33713-33718"
+      ],
+      "assets": [
+        "vp/CvGame.cpp",
+        "vp/CvPlayer.cpp"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "mode": "network",
+        "event": "examined_game_postprocessing_Pre_site"
+      },
+      "expected": {
+        "request": {
+          "initial": false,
+          "post": false
+        }
+      }
+    },
+    {
+      "id": "C7-SAVEAUTO.06-01",
+      "rules": [
+        "C7-SAVEAUTO-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "profile/config.ini; m4-ten-turns-contract.md; C7-SAVE-10"
+      ],
+      "assets": [
+        "profile/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "completed_round": 2,
+        "healthy": true,
+        "publication_success": true,
+        "private_autos_before": 20
+      },
+      "expected": {
+        "publish": true,
+        "retention_after_success": 20
+      }
+    },
+    {
+      "id": "C7-SAVEAUTO.06-02",
+      "rules": [
+        "C7-SAVEAUTO-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "profile/config.ini; m4-ten-turns-contract.md; C7-SAVE-10"
+      ],
+      "assets": [
+        "profile/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "completed_round": 3,
+        "healthy": true
+      },
+      "expected": {
+        "publish": false
+      }
+    },
+    {
+      "id": "C7-SAVEAUTO.06-03",
+      "rules": [
+        "C7-SAVEAUTO-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "profile/config.ini; m4-ten-turns-contract.md; C7-SAVE-10"
+      ],
+      "assets": [
+        "profile/config.ini"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "completed_round": 10,
+        "healthy": true,
+        "publication_success": false,
+        "private_autos_before": 20
+      },
+      "expected": {
+        "success": false,
+        "old_files_preserved": true,
+        "retention_deletes": 0
+      }
+    }
+  ]
+}
