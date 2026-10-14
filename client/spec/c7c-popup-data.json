@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "provenance": "BINARY",
+  "area": "UI-C7C-POPUP-ENUM",
+  "priorities": [
+    {
+      "name": "MainMenu",
+      "value": 0
+    },
+    {
+      "name": "LegalScreen",
+      "value": 1
+    },
+    {
+      "name": "SinglePlayerScreen",
+      "value": 2
+    },
+    {
+      "name": "MultiplayerSelectScreen",
+      "value": 3
+    },
+    {
+      "name": "ModsEULAScreen",
+      "value": 4
+    },
+    {
+      "name": "OtherMenu",
+      "value": 5
+    },
+    {
+      "name": "Credits",
+      "value": 6
+    },
+    {
+      "name": "GameSetupScreen",
+      "value": 7
+    },
+    {
+      "name": "LoadGameScreen",
+      "value": 16
+    },
+    {
+      "name": "LoadTutorial",
+      "value": 8
+    },
+    {
+      "name": "ModsMenuScreen",
+      "value": 10
+    },
+    {
+      "name": "ModdingScenarioSetupScreen",
+      "value": 11
+    },
+    {
+      "name": "ModdingSinglePlayer",
+      "value": 12
+    },
+    {
+      "name": "ModMultiplayerSelectScreen",
+      "value": 13
+    },
+    {
+      "name": "ModsBrowserScreen",
+      "value": 9
+    },
+    {
+      "name": "ModdingGameSetupScreen",
+      "value": 14
+    },
+    {
+      "name": "ModsCustom",
+      "value": 15
+    },
+    {
+      "name": "LoadGameScreen",
+      "value": 16
+    },
+    {
+      "name": "AdvancedSetup",
+      "value": 17
+    },
+    {
+      "name": "SelectCivilization",
+      "value": 18
+    },
+    {
+      "name": "Civilopedia",
+      "value": 61
+    },
+    {
+      "name": "GenericPopup",
+      "value": 28
+    },
+    {
+      "name": "TextPopup",
+      "value": 29
+    },
+    {
+      "name": "LeaderHead",
+      "value": 63
+    },
+    {
+      "name": "CustomMod",
+      "value": 19
+    },
+    {
+      "name": "LobbyScreen",
+      "value": 20
+    },
+    {
+      "name": "MPLoadGameScreen",
+      "value": 22
+    },
+    {
+      "name": "MPGameSetupScreen",
+      "value": 21
+    },
+    {
+      "name": "JoiningScreen",
+      "value": 23
+    },
+    {
+      "name": "StagingScreen",
+      "value": 24
+    },
+    {
+      "name": "AdvisorCounsel",
+      "value": 30
+    },
+    {
+      "name": "AdvisorInfo",
+      "value": 31
+    },
+    {
+      "name": "AdvisorModal",
+      "value": 32
+    },
+    {
+      "name": "BarbarianCamp",
+      "value": 33
+    },
+    {
+      "name": "CityStateDiplo",
+      "value": 27
+    },
+    {
+      "name": "CityStateGreeting",
+      "value": 34
+    },
+    {
+      "name": "GoldenAge",
+      "value": 35
+    },
+    {
+      "name": "GreatPersonReward",
+      "value": 36
+    },
+    {
+      "name": "CityStateList",
+      "value": 37
+    },
+    {
+      "name": "NaturalWonderPopup",
+      "value": 38
+    },
+    {
+      "name": "VoteResults",
+      "value": 53
+    },
+    {
+      "name": "NotificationLog",
+      "value": 39
+    },
+    {
+      "name": "NewEraPopup",
+      "value": 40
+    },
+    {
+      "name": "TechAward",
+      "value": 41
+    },
+    {
+      "name": "WhosWinning",
+      "value": 42
+    },
+    {
+      "name": "GoodyHut",
+      "value": 43
+    },
+    {
+      "name": "WonderPopup",
+      "value": 44
+    },
+    {
+      "name": "DiploOverview",
+      "value": 26
+    },
+    {
+      "name": "MilitaryOverview",
+      "value": 45
+    },
+    {
+      "name": "EconOverview",
+      "value": 46
+    },
+    {
+      "name": "ProductionPopup",
+      "value": 47
+    },
+    {
+      "name": "SocialPolicy",
+      "value": 25
+    },
+    {
+      "name": "DiploVote",
+      "value": 48
+    },
+    {
+      "name": "TechTree",
+      "value": 49
+    },
+    {
+      "name": "EndGameMenu",
+      "value": 50
+    },
+    {
+      "name": "VictoryProgress",
+      "value": 51
+    },
+    {
+      "name": "Demographics",
+      "value": 52
+    },
+    {
+      "name": "InGameMenu",
+      "value": 54
+    },
+    {
+      "name": "OptionsMenu",
+      "value": 55
+    },
+    {
+      "name": "SaveMenu",
+      "value": 56
+    },
+    {
+      "name": "LoadMenu",
+      "value": 57
+    },
+    {
+      "name": "SaveMapMenu",
+      "value": 58
+    },
+    {
+      "name": "HallOfFame",
+      "value": 59
+    },
+    {
+      "name": "Leaderboard",
+      "value": 60
+    },
+    {
+      "name": "LeaderDiscuss",
+      "value": 64
+    },
+    {
+      "name": "LeaderTrade",
+      "value": 65
+    },
+    {
+      "name": "LeaderHeadPopup",
+      "value": 66
+    },
+    {
+      "name": "PlayerChange",
+      "value": 67
+    },
+    {
+      "name": "InGameUtmost",
+      "value": 62
+    },
+    {
+      "name": "eUtmost",
+      "value": 68
+    },
+    {
+      "name": "Current",
+      "value": 9999
+    },
+    {
+      "name": "Default",
+      "value": 10000
+    }
+  ],
+  "ordering": "C5-POPUPQ: unsigned descending; new equal precedes old equal; lower-priority requeue ignored; Default10000=>0, Current9999=>head or0. Separate native request Type set, suppressed list and duplicate list. No total delivered-frame ordering inferred.",
+  "endgame": {
+    "provenance": "BINARY",
+    "area": "UI-C7C-ENDGAME-PRODUCER",
+    "entry": "ICvDLLUserInterface.OpenEndGameMenu",
+    "fields": [
+      "endGameType",
+      "winningTeam"
+    ],
+    "winningTeam": "ICvGame.GetWinner()",
+    "classification": {
+      "VICTORY_SPACE_RACE": 0,
+      "VICTORY_CULTURAL": 1,
+      "VICTORY_DOMINATION": 2,
+      "VICTORY_DIPLOMATIC": 3,
+      "VICTORY_TIME": 4,
+      "other_valid_victory_type": 4,
+      "NO_VICTORY": 10
+    },
+    "scope": "Native producer stores type and winning team and schedules the typed UI event. Public interface slot identity, literal comparisons and branch instructions checked. Lua decides winner/loser presentation by team == activeTeam. Other tutorial/retire/loss-specific producer entries are not inferred from this route."
+  }
+}

@@ -1,0 +1,2366 @@
+{
+  "schema": 1,
+  "provenance": "CORPUS",
+  "qualification": "Exact call-site inventory, including local helpers and control variables. No runtime receiver types or executed branch coverage inferred. Provider contracts in c7c-save-providers.json and inherited host/public-source contracts.",
+  "calls": [
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 24,
+      "expression": "GameInfo.Event_ParentEvents",
+      "arguments": [
+        "\"EventChoiceType = '\"..pEventChoiceInfo.Type..\"'\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 38,
+      "expression": "pcall",
+      "arguments": [
+        "Events.AudioPlay2DSound",
+        "pEventAudio"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 43,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "pEventChoiceInfo.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 44,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "player:GetScaledEventChoiceValue(pEventChoiceInfo.ID)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 44,
+      "expression": "player:GetScaledEventChoiceValue",
+      "arguments": [
+        "pEventChoiceInfo.ID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 49,
+      "expression": "LuaEvents.EventChoice_OverrideTextStrings",
+      "arguments": [
+        "playerID",
+        "nil",
+        "pEventChoiceInfo",
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 50,
+      "expression": "ipairs",
+      "arguments": [
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 51,
+      "expression": "print",
+      "arguments": [
+        "str.Help"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 62,
+      "expression": "math.max",
+      "arguments": [
+        "(Controls.DescriptionLabel:GetSizeY()-Controls.EventBox:GetSizeY())",
+        "1"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 64,
+      "expression": "player:AddNotification",
+      "arguments": [
+        "NotificationTypes.NOTIFICATION_GENERIC",
+        "szHelpString",
+        "Locale.ConvertTextKey(\"TXT_KEY_PLAYER_EVENT_NOTIFICATION\")..szTitleString"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 64,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_PLAYER_EVENT_NOTIFICATION\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 65,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.InGameUtmost"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 69,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 76,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 86,
+      "expression": "OnCloseButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 91,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 100,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 101,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 103,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 104,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_MODDER_9",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 108,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 114,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 115,
+      "expression": "ContextPtr:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 118,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnActivePlayerChanged"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"FLuaVector.lua\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 27,
+      "expression": "GameInfo.CityEvent_ParentEvents",
+      "arguments": [
+        "\"CityEventChoiceType = '\"..pEventChoiceInfo.Type..\"'\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 39,
+      "expression": "pcall",
+      "arguments": [
+        "Events.AudioPlay2DSound",
+        "pEventAudio"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 47,
+      "expression": "SpyOwner:GetCityWithSpy",
+      "arguments": [
+        "spyID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 50,
+      "expression": "city:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 51,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "cityName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 56,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_SPY_MISSION_COMPLETED\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 57,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_CITY_EVENT_HELP\"",
+        "localizedCityName",
+        "city:GetSpyMissionOutcome(iEventChoiceType,spyID,spyOwnerID)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 57,
+      "expression": "city:GetSpyMissionOutcome",
+      "arguments": [
+        "iEventChoiceType",
+        "spyID",
+        "spyOwnerID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 60,
+      "expression": "LuaEvents.EventChoice_OverrideTextStrings",
+      "arguments": [
+        "city:GetOwner()",
+        "city:GetID()",
+        "pEventChoiceInfo",
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 60,
+      "expression": "city:GetOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 60,
+      "expression": "city:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 61,
+      "expression": "ipairs",
+      "arguments": [
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 72,
+      "expression": "math.max",
+      "arguments": [
+        "(Controls.DescriptionLabel:GetSizeY()-Controls.EventBox:GetSizeY())",
+        "1"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 75,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.InGameUtmost"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 77,
+      "expression": "SpyOwner:GetCapitalCity",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 80,
+      "expression": "capitalCity:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 81,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "cityName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 86,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_SPY_MISSION_COMPLETED\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 87,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_CITY_EVENT_FLED_HELP\"",
+        "localizedCityName",
+        "capitalCity:GetSpyMissionOutcome(iEventChoiceType,spyID,spyOwnerID)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 87,
+      "expression": "capitalCity:GetSpyMissionOutcome",
+      "arguments": [
+        "iEventChoiceType",
+        "spyID",
+        "spyOwnerID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 90,
+      "expression": "LuaEvents.EventChoice_OverrideTextStrings",
+      "arguments": [
+        "capitalCity:GetOwner()",
+        "capitalCity:GetID()",
+        "pEventChoiceInfo",
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 90,
+      "expression": "capitalCity:GetOwner",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 90,
+      "expression": "capitalCity:GetID",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 91,
+      "expression": "ipairs",
+      "arguments": [
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 102,
+      "expression": "math.max",
+      "arguments": [
+        "(Controls.DescriptionLabel:GetSizeY()-Controls.EventBox:GetSizeY())",
+        "1"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 105,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.InGameUtmost"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 112,
+      "expression": "owner:GetCityByID",
+      "arguments": [
+        "cityID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 116,
+      "expression": "city:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 117,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "cityName"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 122,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_CITY_EVENT_TITLE\"",
+        "localizedCityName",
+        "pEventChoiceInfo.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 123,
+      "expression": "Locale.Lookup",
+      "arguments": [
+        "\"TXT_KEY_CITY_EVENT_HELP\"",
+        "localizedCityName",
+        "city:GetScaledEventChoiceValue(iEventChoiceType)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 123,
+      "expression": "city:GetScaledEventChoiceValue",
+      "arguments": [
+        "iEventChoiceType"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 126,
+      "expression": "LuaEvents.EventChoice_OverrideTextStrings",
+      "arguments": [
+        "ownerID",
+        "cityID",
+        "pEventChoiceInfo",
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 127,
+      "expression": "ipairs",
+      "arguments": [
+        "tChoiceOverrideStrings"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 138,
+      "expression": "math.max",
+      "arguments": [
+        "(Controls.DescriptionLabel:GetSizeY()-Controls.EventBox:GetSizeY())",
+        "1"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 140,
+      "expression": "owner:AddNotification",
+      "arguments": [
+        "NotificationTypes.NOTIFICATION_GENERIC",
+        "szHelpString",
+        "Locale.ConvertTextKey(\"TXT_KEY_CITY_EVENT_NOTIFICATION\")..szTitleString",
+        "city:Plot():GetX()",
+        "city:Plot():GetY()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 140,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_CITY_EVENT_NOTIFICATION\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 140,
+      "expression": "city:Plot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 140,
+      "expression": "city:Plot():GetX",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 140,
+      "expression": "city:Plot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 140,
+      "expression": "city:Plot():GetY",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 141,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.InGameUtmost"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 145,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 152,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 162,
+      "expression": "OnCloseButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 167,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 173,
+      "expression": "g_pCity:Plot",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 175,
+      "expression": "UI.LookAt",
+      "arguments": [
+        "plot",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 176,
+      "expression": "ToHexFromGrid",
+      "arguments": [
+        "Vector2(plot:GetX(),plot:GetY())"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 176,
+      "expression": "Vector2",
+      "arguments": [
+        "plot:GetX()",
+        "plot:GetY()"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 176,
+      "expression": "plot:GetX",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 176,
+      "expression": "plot:GetY",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 177,
+      "expression": "Events.GameplayFX",
+      "arguments": [
+        "hex.x",
+        "hex.y",
+        "-1"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 188,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 189,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 191,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 192,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_MODDER_7",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 196,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 202,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 203,
+      "expression": "ContextPtr:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 206,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnActivePlayerChanged"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 6,
+      "expression": "include",
+      "arguments": [
+        "\"InfoTooltipInclude\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 27,
+      "expression": "Game.GetGameTurn",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 27,
+      "expression": "Game.GetStartTurn",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 53,
+      "expression": "ContextPtr:SetUpdate",
+      "arguments": [
+        "OnUpdate"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 56,
+      "expression": "IconHookup",
+      "arguments": [
+        "thisBuilding.PortraitIndex",
+        "128",
+        "thisBuilding.IconAtlas",
+        "Controls.WonderIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 59,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "thisBuilding.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 60,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "thisBuilding.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 68,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "thisBuilding.Quote"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 75,
+      "expression": "GetHelpTextForBuilding",
+      "arguments": [
+        "iBuildingID",
+        "true",
+        "true",
+        "true",
+        "nil",
+        "true",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 79,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "strGameInfo"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 86,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.WonderPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 89,
+      "expression": "OnUpdate",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 91,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 100,
+      "expression": "ContextPtr:ClearUpdate",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 102,
+      "expression": "print",
+      "arguments": [
+        "\"setting to original size \"..m_fOriginalSizeX..\" \"..m_fOriginalSizeY"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 116,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 126,
+      "expression": "OnClose",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 131,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 140,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 141,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 144,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 145,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_WONDER_COMPLETED_ACTIVE_PLAYER",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 146,
+      "expression": "ContextPtr:ClearUpdate",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 150,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 155,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnClose"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 24,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.NewEraPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 26,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 35,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 46,
+      "expression": "OnClose",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 51,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 62,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 63,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 65,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 66,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_NEW_ERA",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 70,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 75,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnClose"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 22,
+      "expression": "SetIcon",
+      "arguments": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 26,
+      "expression": "Map.GetPlot",
+      "arguments": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 27,
+      "expression": "pNaturalWonderPlot:GetFeatureType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 31,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_NATURAL_WONDER_FOUND_TT\"",
+        "info.Description"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 33,
+      "expression": "GameInfo.Feature_YieldChanges",
+      "arguments": [
+        "condition"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 36,
+      "expression": "tostring",
+      "arguments": [
+        "row.Yield"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 41,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_PEDIA_NO_YIELD\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 45,
+      "expression": "GameInfo.Feature_EraYieldChanges",
+      "arguments": [
+        "condition"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 48,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_PEDIA_ERA_YIELD\""
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 51,
+      "expression": "tostring",
+      "arguments": [
+        "row.Yield"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 57,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_NATURAL_WONDER_FOUND_HAPPY\"",
+        "info.InBorderHappiness"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 62,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_NATURAL_WONDER_FOUND_PROMOTE\"",
+        "Locale.ConvertTextKey(thisPromotion.Description)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 62,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "thisPromotion.Description"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 67,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_NATURAL_WONDER_FOUND_PROMOTE_OWNED\"",
+        "Locale.ConvertTextKey(thisPromotion.Description)"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 67,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "thisPromotion.Description"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 72,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_NATURAL_WONDER_FIRST_FOUND_GOLD\"",
+        "iFinderGold"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 74,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_POP_NATURAL_WONDER_SUBSEQUENT_FOUND_GOLD\"",
+        "iFinderGold"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 80,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.NaturalWonderPopup"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 82,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 87,
+      "expression": "Map.GetPlot",
+      "arguments": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 88,
+      "expression": "pNaturalWonderPlot:GetFeatureType",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 92,
+      "expression": "IconHookup",
+      "arguments": [
+        "info.PortraitIndex",
+        "128",
+        "info.IconAtlas",
+        "Controls.Icon"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 104,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 114,
+      "expression": "OnCloseButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 119,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 127,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 128,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 130,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 131,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_NATURAL_WONDER_REWARD",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 135,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "mods/(2) Vox Populi/Core Files/Overrides/NaturalWonderPopup.lua",
+      "line": 140,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnClose"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 21,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 23,
+      "expression": "Players[*]:GetCityByID",
+      "arguments": [
+        "iCityID"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 25,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_GREAT_PERSON_REWARD\"",
+        "pGreatPersonInfo.Description",
+        "pCity:GetNameKey()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 25,
+      "expression": "pCity:GetNameKey",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 27,
+      "expression": "UI.GetUnitPortraitIcon",
+      "arguments": [
+        "iUnitType",
+        "iPlayer"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 28,
+      "expression": "IconHookup",
+      "arguments": [
+        "portraitOffset",
+        "256",
+        "portraitAtlas",
+        "Controls.Portrait"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 34,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.GreatPersonReward"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 36,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 43,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 53,
+      "expression": "OnCloseButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 58,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 67,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 68,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 70,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 71,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_GREAT_PERSON_REWARD",
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 75,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 80,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnCloseButtonClicked"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"TechButtonInclude\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"TechHelpInclude\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 6,
+      "expression": "include",
+      "arguments": [
+        "\"CPK.lua\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 21,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "function(popupInfo)ifpopupInfo.Type~=ButtonPopupTypes.BUTTONPOPUP_TECH_AWARDorpopupInfo.Data3==-1thenreturn;endg_popupInfo=popupInfo;localkTechInfo=GameInfo.Technologies[popupInfo.Data3];assert(kTechInfo,\"Invalid tech ID from popupInfo\");Controls.TechName:SetText(L(kTechInfo.Description));Controls.TechQuote:SetText(Trim(L(kTechInfo.Quote)));Controls.TechHelp:SetText(GetShortHelpTextForTech(kTechInfo.ID));ifIconHookup(kTechInfo.PortraitIndex,128,kTechInfo.IconAtlas,Controls.TechIcon)thenShow(Controls.TechIcon)elseHide(Controls.TechIcon)endAddSmallButtonsToTechButton(Controls,kTechInfo,NUM_SMALL_BUTTONS,64);Refresh(Controls.BonusStack,Controls.OuterGrid)UIManager:QueuePopup(ContextPtr,PopupPriority.TechAward);end"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 31,
+      "expression": "assert",
+      "arguments": [
+        "kTechInfo",
+        "\"Invalid tech ID from popupInfo\""
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 33,
+      "expression": "L",
+      "arguments": [
+        "kTechInfo.Description"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 34,
+      "expression": "Trim",
+      "arguments": [
+        "L(kTechInfo.Quote)"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 34,
+      "expression": "L",
+      "arguments": [
+        "kTechInfo.Quote"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 35,
+      "expression": "GetShortHelpTextForTech",
+      "arguments": [
+        "kTechInfo.ID"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 38,
+      "expression": "IconHookup",
+      "arguments": [
+        "kTechInfo.PortraitIndex",
+        "128",
+        "kTechInfo.IconAtlas",
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 39,
+      "expression": "Show",
+      "arguments": [
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 41,
+      "expression": "Hide",
+      "arguments": [
+        "Controls.TechIcon"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 45,
+      "expression": "AddSmallButtonsToTechButton",
+      "arguments": [
+        "Controls",
+        "kTechInfo",
+        "NUM_SMALL_BUTTONS",
+        "64"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 46,
+      "expression": "Refresh",
+      "arguments": [
+        "Controls.BonusStack",
+        "Controls.OuterGrid"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 48,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.TechAward"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 54,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 66,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "function(uiMsg,wParam)ifuiMsg==KeyEvents.KeyDownthenifwParam==Keys.VK_ESCAPEorwParam==Keys.VK_RETURNthenClose();returntrue;endendend"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 69,
+      "expression": "Close",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 78,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "function(bIsHide,bInitState)ifnotbInitStatethenifnotbIsHidethenUI.incTurnTimerSemaphore();Events.SerialEventGameMessagePopupShown(g_popupInfo);elseUI.decTurnTimerSemaphore();Events.SerialEventGameMessagePopupProcessed.CallImmediate(ButtonPopupTypes.BUTTONPOPUP_TECH_AWARD,0);endendend"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 81,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 82,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "g_popupInfo"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 84,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 85,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_TECH_AWARD",
+        "0"
+      ]
+    },
+    {
+      "source": "mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 93,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "Close"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 16,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_GOLDEN_AGE_FLAVOR\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 18,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.GoldenAge"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 20,
+      "expression": "Events.SerialEventGameMessagePopup.Add",
+      "arguments": [
+        "OnPopup"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 29,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 39,
+      "expression": "OnCloseButtonClicked",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 44,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 53,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 54,
+      "expression": "Events.SerialEventGameMessagePopupShown",
+      "arguments": [
+        "m_PopupInfo"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 56,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 57,
+      "expression": "Events.SerialEventGameMessagePopupProcessed.CallImmediate",
+      "arguments": [
+        "ButtonPopupTypes.BUTTONPOPUP_GOLDEN_AGE_REWARD",
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 61,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 66,
+      "expression": "Events.GameplaySetActivePlayer.Add",
+      "arguments": [
+        "OnCloseButtonClicked"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 3,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"CommonBehaviors\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 12,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 14,
+      "expression": "Game.IsHotSeat",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 14,
+      "expression": "Game.CountHumanPlayersAlive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 15,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 20,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 29,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 29,
+      "expression": "pPlayer:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 30,
+      "expression": "Game.SetActivePlayer",
+      "arguments": [
+        "iNextPlayer"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 32,
+      "expression": "Game.SetGameState",
+      "arguments": [
+        "GameplayGameStateTypes.GAMESTATE_ON"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 39,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 44,
+      "expression": "Events.ExitToMainMenu",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 47,
+      "expression": "Events.ExitToMainMenu",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 50,
+      "expression": "Events.ExitToMainMenu",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 59,
+      "expression": "Network.SendExtendedGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 60,
+      "expression": "UIManager:DequeuePopup",
+      "arguments": [
+        "ContextPtr"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 67,
+      "expression": "GameInfo.Victories",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 104,
+      "expression": "Events.AudioPlay2DSound",
+      "arguments": [
+        "m_strAudio"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 108,
+      "expression": "g_AnimUpdate",
+      "arguments": [
+        "fMaxDTime"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 117,
+      "expression": "ContextPtr:SetUpdate",
+      "arguments": [
+        "OnUpdate"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 124,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 128,
+      "expression": "UIManager:SetUICursor",
+      "arguments": [
+        "0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 132,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 142,
+      "expression": "Game.GetActiveTeam",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 143,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_BANG\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 146,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_TUTORIAL_1_COMPLETE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 149,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_TUTORIAL_2_COMPLETE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 152,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_TUTORIAL_3_COMPLETE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 155,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_TUTORIAL_4_COMPLETE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 158,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_TUTORIAL_5_COMPLETE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 161,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_FLAVOR_TECHNOLOGY\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 173,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_FLAVOR_DOMINATION\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 176,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_FLAVOR_CULTURE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 179,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_FLAVOR_DIPLOMACY\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 182,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_FLAVOR_TIME\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 186,
+      "expression": "PreGame.GetGameOption",
+      "arguments": [
+        "\"GAMEOPTION_NO_EXTENDED_PLAY\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 195,
+      "expression": "GetVictoryAudio",
+      "arguments": [
+        "victoryType"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 198,
+      "expression": "GetVictoryAudio",
+      "arguments": [
+        "\"VICTORY_TIME\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 203,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_DEFEAT_BANG\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 204,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_VICTORY_FLAVOR_LOSS\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 208,
+      "expression": "Game:IsNetworkMultiPlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 208,
+      "expression": "player:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 208,
+      "expression": "PreGame.GetGameOption",
+      "arguments": [
+        "\"GAMEOPTION_NO_EXTENDED_PLAY\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 240,
+      "expression": "ZoomOutEffect",
+      "arguments": [
+        "{SplashControl=Controls.BackgroundImage,ScaleFactor=0.5,AnimSeconds=3}"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 246,
+      "expression": "UIManager:QueuePopup",
+      "arguments": [
+        "ContextPtr",
+        "PopupPriority.EndGameMenu"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 249,
+      "expression": "Events.EndGameShow.Add",
+      "arguments": [
+        "OnDisplay"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 307,
+      "expression": "OnBack",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 312,
+      "expression": "ContextPtr:SetInputHandler",
+      "arguments": [
+        "InputHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 319,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "Game.GetActivePlayer()",
+        "80",
+        "Controls.CivIcon",
+        "Controls.CivIconBG",
+        "Controls.CivIconShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 319,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 322,
+      "expression": "UI.incTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 324,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 325,
+      "expression": "Game.IsHotSeat",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 325,
+      "expression": "Game.CountHumanPlayersAlive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 325,
+      "expression": "pPlayer:IsAlive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 326,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MP_PLAYER_CHANGE_CONTINUE\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 328,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MENU_EXIT_TO_MAIN\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 330,
+      "expression": "ContextPtr:SetUpdate",
+      "arguments": [
+        "OnUpdate"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 333,
+      "expression": "UI.decTurnTimerSemaphore",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 338,
+      "expression": "ContextPtr:SetShowHideHandler",
+      "arguments": [
+        "ShowHideHandler"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/Popups/EndGameMenu.lua",
+      "line": 342,
+      "expression": "Steam.ActivateGameOverlayToStore",
+      "arguments": [
+        "65980"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 4,
+      "expression": "include",
+      "arguments": [
+        "\"IconSupport\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 5,
+      "expression": "include",
+      "arguments": [
+        "\"SupportFunctions\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 15,
+      "expression": "Players[*]:IsHuman",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 27,
+      "expression": "PreGame.IsMultiplayerGame",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 32,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 33,
+      "expression": "ContextPtr:SetHide",
+      "arguments": [
+        "false"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 38,
+      "expression": "GetPlayer",
+      "arguments": [
+        "iPlayerID"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 43,
+      "expression": "player:IsTurnActive",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 49,
+      "expression": "Players[*]:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 49,
+      "expression": "Game.GetActivePlayer",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 50,
+      "expression": "pLocalTeam:IsHasMet",
+      "arguments": [
+        "player:GetTeam()"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 50,
+      "expression": "player:GetTeam",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 52,
+      "expression": "player:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 60,
+      "expression": "player:IsBarbarian",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 61,
+      "expression": "Game.IsOption",
+      "arguments": [
+        "GameOptionTypes.GAMEOPTION_NO_BARBARIANS"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 70,
+      "expression": "CivIconHookup",
+      "arguments": [
+        "iPlayerID",
+        "64",
+        "Controls.CivIcon",
+        "Controls.CivIconBG",
+        "Controls.CivIconShadow",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 72,
+      "expression": "player:IsMinorCiv",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 73,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_PROCESSING_MINOR_CIVS\""
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 76,
+      "expression": "player:GetCivilizationType",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 78,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "civInfo.ShortDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 81,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "strCiv"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 83,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME\"",
+        "iPlayerID+1"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 86,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_PROCESSING_TURN_FOR\"",
+        "civDescription"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 89,
+      "expression": "Locale.ConvertTextKey",
+      "arguments": [
+        "\"TXT_KEY_PROCESSING_TURN_FOR_UNMET_PLAYER\"",
+        "iPlayerID+1"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 92,
+      "expression": "Vector4",
+      "arguments": [
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 105,
+      "expression": "Events.AIProcessingStartedForPlayer.Add",
+      "arguments": [
+        "OnAITurnStart"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 111,
+      "expression": "ContextPtr:IsHidden",
+      "arguments": []
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 116,
+      "expression": "Events.ActivePlayerTurnStart.Add",
+      "arguments": [
+        "OnPlayerTurnStart"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 117,
+      "expression": "Events.RemotePlayerTurnStart.Add",
+      "arguments": [
+        "OnPlayerTurnStart"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 125,
+      "expression": "ContextPtr:SetHide",
+      "arguments": [
+        "true"
+      ]
+    },
+    {
+      "source": "game/Assets/UI/InGame/TurnProcessing.lua",
+      "line": 126,
+      "expression": "print",
+      "arguments": [
+        "\"Hiding TurnProcessing\""
+      ]
+    }
+  ]
+}
