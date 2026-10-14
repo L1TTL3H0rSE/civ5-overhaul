@@ -1,3 +1,15 @@
+# C4o
+
+**STATUS: PARTIAL — ANALYST under14a, `codex/C4o`. Implementers receive `client/spec` only.** [Contract](../client/spec/c4o-contract.md), [HUD call paths](../client/spec/c4o-hud-paths.json), [all19 context outcomes](../client/spec/c4o-handoff.md), [validation](../client/spec/c4o-validation.json), [UNKNOWN proposals](../client/spec/c4o-unresolved.md), [provenance](../client/spec/c4o-provenance.md).
+
+**ToNumber route SAME-FORMATTER; primary causes covered11 of19; IGE text cause FOUND;41 rules,347 vectors.** EXE ToNumber constructs the literal number expression, supplies a double and renders form1 through the same localization DLL imported by VP. Ghidra11 and independent LLVM/PE derivations establish the route; they do not prove universal parity of the open formatter. The source's first science format aborts TopPanel before its setter and final stack resize. Every active numeric label and the economic/demographic overview paths are mapped to source arithmetic, exact Locale calls and core readbacks. Current CL7 still lacks upper/lower and other named transforms.
+
+IGE's declared English XML has196 rows, all absent from the immutable localization input. The memory-only schema reproduction restores its icon-marked caption; engine database build/activation owns a new snapshot, shared by client/core. NotificationPanel produces false locally for icon entries, and native ordinary Button:SetText clears it. Button SetColor, F10-only hotkey output, named font-palette fallback and all120 era-only unit/team-era DATA projections have bounded contracts. Tutorial's exact engine dependency is ICvEngineUtility1::GetTutorialLevel(void); the pinned CL6 exit78 remains contained.
+
+Seven new computational families contain34 resolved rules and seven UNKNOWNs. All nine suites and self-tests pass schema/reference/provenance checks; all125 inherited vector files/4077 vectors are preserved, for132 families/4424 total. No game, engine, original DLL, client preview, native-context or pixel test ran. Six contexts retain dependencies; Replay/touch remain correctly deferred. TextButton layout, composed world heights, GameEvents, PreGame, the exact float tooltip, a missing mounted atlas and art mode/scale are not replaced by defaults.
+
+Current run:0 new Ghidra11 batches,2 REA status calls and0 deep queries/open calls; retained October12 evidence supplies18 Ghidra11 batches and17 REA records, rechecked against current hashes. There were28 failed memory-gate checks, each below8192 MiB; disk gates stayed above10/60 GiB. The optional fresh-analysis retry was withdrawn and its own foreground wait ended by console interrupt; no monitor remains. REA was closed/not open at final status. No external process was stopped to free resources. Local contract/data commit `2805bbd`, families/vectors commit `49d5175`; this section belongs to the third handoff commit. No push/merge.
+
 # C5e
 
 **STATUS: PARTIAL — ANALYST under 14a, `codex/C5e`. Implementers receive

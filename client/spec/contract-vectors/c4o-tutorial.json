@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "family": "C4-TUTORIALSERVICE",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-TUTORIALSERVICE.abi-0",
+      "rules": [
+        "C4-TUTORIALSERVICE-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp:1026-1029; vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:323"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Game.GetTutorialLevel",
+        "args": [],
+        "supplied_engine_result": -1
+      },
+      "expected": {
+        "engine_interface": "ICvEngineUtility1::GetTutorialLevel(void)",
+        "lua_results": [
+          -1
+        ],
+        "lua_type": "integer-valued number"
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.abi-1",
+      "rules": [
+        "C4-TUTORIALSERVICE-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp:1026-1029; vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:323"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Game.GetTutorialLevel",
+        "args": [],
+        "supplied_engine_result": 0
+      },
+      "expected": {
+        "engine_interface": "ICvEngineUtility1::GetTutorialLevel(void)",
+        "lua_results": [
+          0
+        ],
+        "lua_type": "integer-valued number"
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.abi-2",
+      "rules": [
+        "C4-TUTORIALSERVICE-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp:1026-1029; vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h:323"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaGame.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/ICvDLLUtility.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Game.GetTutorialLevel",
+        "args": [],
+        "supplied_engine_result": 3
+      },
+      "expected": {
+        "engine_interface": "ICvEngineUtility1::GetTutorialLevel(void)",
+        "lua_results": [
+          3
+        ],
+        "lua_type": "integer-valued number"
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-0",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": -1,
+        "staticTutorial": false,
+        "multiplayer": false,
+        "hotseat": false,
+        "noTutorialOption": false
+      },
+      "expected": {
+        "available": false,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-1",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": -1,
+        "staticTutorial": true,
+        "multiplayer": false,
+        "hotseat": false,
+        "noTutorialOption": false
+      },
+      "expected": {
+        "available": true,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-2",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": 0,
+        "staticTutorial": false,
+        "multiplayer": false,
+        "hotseat": false,
+        "noTutorialOption": false
+      },
+      "expected": {
+        "available": true,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-3",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": 3,
+        "staticTutorial": false,
+        "multiplayer": true,
+        "hotseat": false,
+        "noTutorialOption": false
+      },
+      "expected": {
+        "available": false,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-4",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": 0,
+        "staticTutorial": false,
+        "multiplayer": false,
+        "hotseat": true,
+        "noTutorialOption": false
+      },
+      "expected": {
+        "available": false,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-5",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": 0,
+        "staticTutorial": false,
+        "multiplayer": false,
+        "hotseat": false,
+        "noTutorialOption": true
+      },
+      "expected": {
+        "available": false,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    },
+    {
+      "id": "C4-TUTORIALSERVICE.availability-6",
+      "rules": [
+        "C4-TUTORIALSERVICE-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua:543-555"
+      ],
+      "assets": [
+        "game/Assets/Tutorial/lua/TutorialEngine.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_level": -1,
+        "staticTutorial": true,
+        "multiplayer": false,
+        "hotseat": false,
+        "noTutorialOption": true
+      },
+      "expected": {
+        "available": false,
+        "first_engine_call": "Game.GetTutorialLevel",
+        "actual_owner_value_measured": false
+      }
+    }
+  ]
+}

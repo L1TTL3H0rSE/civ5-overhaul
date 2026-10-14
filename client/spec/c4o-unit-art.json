@@ -1,0 +1,2926 @@
+{
+  "provenance": "DATA",
+  "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+  "qualification": "Static selector projected over all 15 loaded era-enabled unit types and 8 hypothetical owner-team eras; no live unit/current-era observation.",
+  "units": [
+    {
+      "ID": 1,
+      "Type": "UNIT_WORKER",
+      "UnitArtInfo": "ART_DEF_UNIT__WORKER",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 1,
+      "IconAtlas": "UNIT_ATLAS_1",
+      "UnitFlagIconOffset": 1,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 2,
+      "Type": "UNIT_WORKBOAT",
+      "UnitArtInfo": "ART_DEF_UNIT_WORKBOAT",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 2,
+      "IconAtlas": "UNIT_ATLAS_1",
+      "UnitFlagIconOffset": 2,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 3,
+      "Type": "UNIT_ARTIST",
+      "UnitArtInfo": "ART_DEF_UNIT_GREAT_ARTIST",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 6,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 6,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 4,
+      "Type": "UNIT_SCIENTIST",
+      "UnitArtInfo": "ART_DEF_UNIT_SCIENTIST",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 45,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "UnitFlagIconOffset": 91,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 5,
+      "Type": "UNIT_MERCHANT",
+      "UnitArtInfo": "ART_DEF_UNIT_MERCHANT",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 46,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "UnitFlagIconOffset": 92,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 6,
+      "Type": "UNIT_ENGINEER",
+      "UnitArtInfo": "ART_DEF_UNIT_ENGINEER",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 47,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "UnitFlagIconOffset": 89,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 7,
+      "Type": "UNIT_GREAT_GENERAL",
+      "UnitArtInfo": "ART_DEF_UNIT_GENERAL",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 48,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "UnitFlagIconOffset": 90,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 126,
+      "Type": "UNIT_GREAT_ADMIRAL",
+      "UnitArtInfo": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 26,
+      "IconAtlas": "EXPANSION_UNIT_ATLAS_1",
+      "UnitFlagIconOffset": 15,
+      "UnitFlagAtlas": "EXPANSION_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 129,
+      "Type": "UNIT_VENETIAN_MERCHANT",
+      "UnitArtInfo": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 12,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 12,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 131,
+      "Type": "UNIT_CARGO_SHIP",
+      "UnitArtInfo": "ART_DEF_UNIT_CARGO_SHIP",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 4,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 4,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 132,
+      "Type": "UNIT_CARAVAN",
+      "UnitArtInfo": "ART_DEF_UNIT_CARAVAN",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 3,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 3,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 133,
+      "Type": "UNIT_WRITER",
+      "UnitArtInfo": "ART_DEF_UNIT_GREAT_WRITER",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 8,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 8,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 134,
+      "Type": "UNIT_MUSICIAN",
+      "UnitArtInfo": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 7,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 7,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 135,
+      "Type": "UNIT_ARCHAEOLOGIST",
+      "UnitArtInfo": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 0,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "UnitFlagIconOffset": 0,
+      "UnitFlagAtlas": "EXPANSION2_UNIT_FLAG_ATLAS"
+    },
+    {
+      "ID": 168,
+      "Type": "UNIT_GREAT_DIPLOMAT",
+      "UnitArtInfo": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+      "UnitArtInfoCulturalVariation": 0,
+      "UnitArtInfoEraVariation": 1,
+      "PortraitIndex": 4,
+      "IconAtlas": "UNIT_ATLAS_VP_2",
+      "UnitFlagIconOffset": 4,
+      "UnitFlagAtlas": "UNIT_FLAG_ATLAS_VP_2"
+    }
+  ],
+  "eras": [
+    {
+      "ID": 0,
+      "Type": "ERA_ANCIENT",
+      "ArtPrefix": "ANCIENT"
+    },
+    {
+      "ID": 1,
+      "Type": "ERA_CLASSICAL",
+      "ArtPrefix": "CLASSICAL"
+    },
+    {
+      "ID": 2,
+      "Type": "ERA_MEDIEVAL",
+      "ArtPrefix": "MEDIEVAL"
+    },
+    {
+      "ID": 3,
+      "Type": "ERA_RENAISSANCE",
+      "ArtPrefix": "RENAISSANCE"
+    },
+    {
+      "ID": 4,
+      "Type": "ERA_INDUSTRIAL",
+      "ArtPrefix": "INDUSTRIAL"
+    },
+    {
+      "ID": 5,
+      "Type": "ERA_MODERN",
+      "ArtPrefix": "MODERN"
+    },
+    {
+      "ID": 6,
+      "Type": "ERA_POSTMODERN",
+      "ArtPrefix": "POSTMODERN"
+    },
+    {
+      "ID": 7,
+      "Type": "ERA_FUTURE",
+      "ArtPrefix": "FUTURE"
+    }
+  ],
+  "last_unit_art_era": 4,
+  "art": [
+    {
+      "Type": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_CARAVAN",
+      "DamageStates": 1,
+      "Formation": "ThreeInLine",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 3
+    },
+    {
+      "Type": "ART_DEF_UNIT_CARAVAN_MODERN",
+      "DamageStates": 1,
+      "Formation": "TheeInLineStag",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 23
+    },
+    {
+      "Type": "ART_DEF_UNIT_CARGO_SHIP",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 4
+    },
+    {
+      "Type": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 22
+    },
+    {
+      "Type": "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 21
+    },
+    {
+      "Type": "ART_DEF_UNIT_ENGINEER",
+      "DamageStates": 1,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_ENGINEER_LATE",
+      "DamageStates": null,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "PortraitIndex": 52
+    },
+    {
+      "Type": "ART_DEF_UNIT_GENERAL",
+      "DamageStates": 1,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_GENERAL_MODERN",
+      "DamageStates": null,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "PortraitIndex": 53
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION_UNIT_ATLAS_1",
+      "PortraitIndex": 15
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_ARTIST",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 6
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 24
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_VP_2",
+      "PortraitIndex": 6
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+      "DamageStates": 1,
+      "Formation": "UnFormed",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_VP_2",
+      "PortraitIndex": 5
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "DamageStates": 1,
+      "Formation": "EarlyGreatArtist",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 7
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+      "DamageStates": 1,
+      "Formation": "EarlyGreatArtist",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 25
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_WRITER",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 8
+    },
+    {
+      "Type": "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+      "DamageStates": 1,
+      "Formation": "DefaultCavalry",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "EXPANSION2_UNIT_ATLAS",
+      "PortraitIndex": 26
+    },
+    {
+      "Type": "ART_DEF_UNIT_MERCHANT",
+      "DamageStates": 1,
+      "Formation": "EarlyGreatMerchant",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_MERCHANT_LATE",
+      "DamageStates": null,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "PortraitIndex": 51
+    },
+    {
+      "Type": "ART_DEF_UNIT_SCIENTIST",
+      "DamageStates": 1,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_SCIENTIST_LATE",
+      "DamageStates": null,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "PortraitIndex": 50
+    },
+    {
+      "Type": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "DamageStates": 1,
+      "Formation": "EarlyGreatMerchant",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_WORKBOAT",
+      "DamageStates": 1,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT_WORKBOAT_MODERN",
+      "DamageStates": null,
+      "Formation": "",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "SHARED_UNIT_PORTRAITS_ATLAS",
+      "PortraitIndex": 0
+    },
+    {
+      "Type": "ART_DEF_UNIT__WORKER",
+      "DamageStates": 1,
+      "Formation": "LooseCivilian",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "",
+      "PortraitIndex": null
+    },
+    {
+      "Type": "ART_DEF_UNIT__WORKER_MODERN",
+      "DamageStates": 1,
+      "Formation": "LooseCivilian",
+      "UnitFlagAtlas": "",
+      "UnitFlagIconOffset": null,
+      "IconAtlas": "UNIT_ATLAS_2",
+      "PortraitIndex": 43
+    }
+  ],
+  "selections": [
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_ANCIENT",
+        "ART_DEF_UNIT__WORKER"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER",
+      "portrait": [
+        1,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_CLASSICAL",
+        "ART_DEF_UNIT__WORKER_ANCIENT",
+        "ART_DEF_UNIT__WORKER"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER",
+      "portrait": [
+        1,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_MEDIEVAL",
+        "ART_DEF_UNIT__WORKER_CLASSICAL",
+        "ART_DEF_UNIT__WORKER_ANCIENT",
+        "ART_DEF_UNIT__WORKER"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER",
+      "portrait": [
+        1,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_RENAISSANCE",
+        "ART_DEF_UNIT__WORKER_MEDIEVAL",
+        "ART_DEF_UNIT__WORKER_CLASSICAL",
+        "ART_DEF_UNIT__WORKER_ANCIENT",
+        "ART_DEF_UNIT__WORKER"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER",
+      "portrait": [
+        1,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_INDUSTRIAL",
+        "ART_DEF_UNIT__WORKER_RENAISSANCE",
+        "ART_DEF_UNIT__WORKER_MEDIEVAL",
+        "ART_DEF_UNIT__WORKER_CLASSICAL",
+        "ART_DEF_UNIT__WORKER_ANCIENT",
+        "ART_DEF_UNIT__WORKER_LATE",
+        "ART_DEF_UNIT__WORKER"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER",
+      "portrait": [
+        1,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER_MODERN",
+      "portrait": [
+        43,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_POSTMODERN",
+        "ART_DEF_UNIT__WORKER_MODERN",
+        "ART_DEF_UNIT__WORKER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER_MODERN",
+      "portrait": [
+        43,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 1,
+      "unit": "UNIT_WORKER",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT__WORKER_FUTURE",
+        "ART_DEF_UNIT__WORKER_POSTMODERN",
+        "ART_DEF_UNIT__WORKER_MODERN",
+        "ART_DEF_UNIT__WORKER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT__WORKER_MODERN",
+      "portrait": [
+        43,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        1,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+        "ART_DEF_UNIT_WORKBOAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT",
+      "portrait": [
+        2,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+        "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+        "ART_DEF_UNIT_WORKBOAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT",
+      "portrait": [
+        2,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_MEDIEVAL",
+        "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+        "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+        "ART_DEF_UNIT_WORKBOAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT",
+      "portrait": [
+        2,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_RENAISSANCE",
+        "ART_DEF_UNIT_WORKBOAT_MEDIEVAL",
+        "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+        "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+        "ART_DEF_UNIT_WORKBOAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT",
+      "portrait": [
+        2,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_INDUSTRIAL",
+        "ART_DEF_UNIT_WORKBOAT_RENAISSANCE",
+        "ART_DEF_UNIT_WORKBOAT_MEDIEVAL",
+        "ART_DEF_UNIT_WORKBOAT_CLASSICAL",
+        "ART_DEF_UNIT_WORKBOAT_ANCIENT",
+        "ART_DEF_UNIT_WORKBOAT_LATE",
+        "ART_DEF_UNIT_WORKBOAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT",
+      "portrait": [
+        2,
+        "UNIT_ATLAS_1"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT_MODERN",
+      "portrait": [
+        0,
+        "SHARED_UNIT_PORTRAITS_ATLAS"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_POSTMODERN",
+        "ART_DEF_UNIT_WORKBOAT_MODERN",
+        "ART_DEF_UNIT_WORKBOAT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT_MODERN",
+      "portrait": [
+        0,
+        "SHARED_UNIT_PORTRAITS_ATLAS"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit": "UNIT_WORKBOAT",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_WORKBOAT_FUTURE",
+        "ART_DEF_UNIT_WORKBOAT_POSTMODERN",
+        "ART_DEF_UNIT_WORKBOAT_MODERN",
+        "ART_DEF_UNIT_WORKBOAT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_WORKBOAT_MODERN",
+      "portrait": [
+        0,
+        "SHARED_UNIT_PORTRAITS_ATLAS"
+      ],
+      "flag": [
+        2,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ARTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+      "portrait": [
+        6,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ARTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+      "portrait": [
+        6,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ARTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+      "portrait": [
+        6,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ARTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+      "portrait": [
+        6,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ARTIST_LATE",
+        "ART_DEF_UNIT_GREAT_ARTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+      "portrait": [
+        6,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_MODERN",
+        "ART_DEF_UNIT_GREAT_ARTIST_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_ARTIST_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ARTIST_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ARTIST_LATE",
+        "ART_DEF_UNIT_GREAT_ARTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST",
+      "portrait": [
+        6,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+      "portrait": [
+        24,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit": "UNIT_ARTIST",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ARTIST_FUTURE",
+        "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_ARTIST_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ARTIST_POSTMODERN",
+      "portrait": [
+        24,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        6,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST",
+      "portrait": [
+        45,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST",
+      "portrait": [
+        45,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST",
+      "portrait": [
+        45,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+        "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST",
+      "portrait": [
+        45,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+        "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+        "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+      "portrait": [
+        50,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_MODERN",
+        "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+        "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+        "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+      "portrait": [
+        50,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_POSTMODERN",
+        "ART_DEF_UNIT_SCIENTIST_MODERN",
+        "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+        "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+        "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+      "portrait": [
+        50,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit": "UNIT_SCIENTIST",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_SCIENTIST_FUTURE",
+        "ART_DEF_UNIT_SCIENTIST_POSTMODERN",
+        "ART_DEF_UNIT_SCIENTIST_MODERN",
+        "ART_DEF_UNIT_SCIENTIST_INDUSTRIAL",
+        "ART_DEF_UNIT_SCIENTIST_RENAISSANCE",
+        "ART_DEF_UNIT_SCIENTIST_MEDIEVAL",
+        "ART_DEF_UNIT_SCIENTIST_CLASSICAL",
+        "ART_DEF_UNIT_SCIENTIST_ANCIENT",
+        "ART_DEF_UNIT_SCIENTIST_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_SCIENTIST_LATE",
+      "portrait": [
+        50,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        91,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT",
+      "portrait": [
+        46,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT",
+      "portrait": [
+        46,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT",
+      "portrait": [
+        46,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT",
+      "portrait": [
+        46,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+      "portrait": [
+        51,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_MODERN",
+        "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+      "portrait": [
+        51,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_POSTMODERN",
+        "ART_DEF_UNIT_MERCHANT_MODERN",
+        "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+      "portrait": [
+        51,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit": "UNIT_MERCHANT",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_MERCHANT_FUTURE",
+        "ART_DEF_UNIT_MERCHANT_POSTMODERN",
+        "ART_DEF_UNIT_MERCHANT_MODERN",
+        "ART_DEF_UNIT_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_MERCHANT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_MERCHANT_LATE",
+      "portrait": [
+        51,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        92,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER",
+      "portrait": [
+        47,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER",
+      "portrait": [
+        47,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER",
+      "portrait": [
+        47,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+        "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER",
+      "portrait": [
+        47,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+        "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+        "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+      "portrait": [
+        52,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_MODERN",
+        "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+        "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+        "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+      "portrait": [
+        52,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_POSTMODERN",
+        "ART_DEF_UNIT_ENGINEER_MODERN",
+        "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+        "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+        "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+      "portrait": [
+        52,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 6,
+      "unit": "UNIT_ENGINEER",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_ENGINEER_FUTURE",
+        "ART_DEF_UNIT_ENGINEER_POSTMODERN",
+        "ART_DEF_UNIT_ENGINEER_MODERN",
+        "ART_DEF_UNIT_ENGINEER_INDUSTRIAL",
+        "ART_DEF_UNIT_ENGINEER_RENAISSANCE",
+        "ART_DEF_UNIT_ENGINEER_MEDIEVAL",
+        "ART_DEF_UNIT_ENGINEER_CLASSICAL",
+        "ART_DEF_UNIT_ENGINEER_ANCIENT",
+        "ART_DEF_UNIT_ENGINEER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_ENGINEER_LATE",
+      "portrait": [
+        52,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        89,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_ANCIENT",
+        "ART_DEF_UNIT_GENERAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL",
+      "portrait": [
+        48,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_CLASSICAL",
+        "ART_DEF_UNIT_GENERAL_ANCIENT",
+        "ART_DEF_UNIT_GENERAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL",
+      "portrait": [
+        48,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_MEDIEVAL",
+        "ART_DEF_UNIT_GENERAL_CLASSICAL",
+        "ART_DEF_UNIT_GENERAL_ANCIENT",
+        "ART_DEF_UNIT_GENERAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL",
+      "portrait": [
+        48,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_RENAISSANCE",
+        "ART_DEF_UNIT_GENERAL_MEDIEVAL",
+        "ART_DEF_UNIT_GENERAL_CLASSICAL",
+        "ART_DEF_UNIT_GENERAL_ANCIENT",
+        "ART_DEF_UNIT_GENERAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL",
+      "portrait": [
+        48,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_INDUSTRIAL",
+        "ART_DEF_UNIT_GENERAL_RENAISSANCE",
+        "ART_DEF_UNIT_GENERAL_MEDIEVAL",
+        "ART_DEF_UNIT_GENERAL_CLASSICAL",
+        "ART_DEF_UNIT_GENERAL_ANCIENT",
+        "ART_DEF_UNIT_GENERAL_LATE",
+        "ART_DEF_UNIT_GENERAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL",
+      "portrait": [
+        48,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL_MODERN",
+      "portrait": [
+        53,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_POSTMODERN",
+        "ART_DEF_UNIT_GENERAL_MODERN",
+        "ART_DEF_UNIT_GENERAL_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL_MODERN",
+      "portrait": [
+        53,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 7,
+      "unit": "UNIT_GREAT_GENERAL",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_GENERAL_FUTURE",
+        "ART_DEF_UNIT_GENERAL_POSTMODERN",
+        "ART_DEF_UNIT_GENERAL_MODERN",
+        "ART_DEF_UNIT_GENERAL_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GENERAL_MODERN",
+      "portrait": [
+        53,
+        "UNIT_ATLAS_2"
+      ],
+      "flag": [
+        90,
+        "UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ADMIRAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "portrait": [
+        26,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ADMIRAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "portrait": [
+        26,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ADMIRAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "portrait": [
+        26,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ADMIRAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "portrait": [
+        26,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_ANCIENT",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_LATE",
+        "ART_DEF_UNIT_GREAT_ADMIRAL"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL",
+      "portrait": [
+        26,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+      "portrait": [
+        15,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+      "portrait": [
+        15,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 126,
+      "unit": "UNIT_GREAT_ADMIRAL",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_ADMIRAL_FUTURE",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+        "ART_DEF_UNIT_GREAT_ADMIRAL_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_ADMIRAL_MODERN",
+      "portrait": [
+        15,
+        "EXPANSION_UNIT_ATLAS_1"
+      ],
+      "flag": [
+        15,
+        "EXPANSION_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MODERN",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_POSTMODERN",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MODERN",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 129,
+      "unit": "UNIT_VENETIAN_MERCHANT",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_FUTURE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_POSTMODERN",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MODERN",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_INDUSTRIAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_RENAISSANCE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_MEDIEVAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_CLASSICAL",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_ANCIENT",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT_LATE",
+        "ART_DEF_UNIT_U_VENETIAN_MERCHANT"
+      ],
+      "selected_art": "ART_DEF_UNIT_U_VENETIAN_MERCHANT",
+      "portrait": [
+        12,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        12,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_ANCIENT",
+        "ART_DEF_UNIT_CARGO_SHIP"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP",
+      "portrait": [
+        4,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_CLASSICAL",
+        "ART_DEF_UNIT_CARGO_SHIP_ANCIENT",
+        "ART_DEF_UNIT_CARGO_SHIP"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP",
+      "portrait": [
+        4,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_MEDIEVAL",
+        "ART_DEF_UNIT_CARGO_SHIP_CLASSICAL",
+        "ART_DEF_UNIT_CARGO_SHIP_ANCIENT",
+        "ART_DEF_UNIT_CARGO_SHIP"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP",
+      "portrait": [
+        4,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+      "portrait": [
+        21,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_INDUSTRIAL",
+        "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+        "ART_DEF_UNIT_CARGO_SHIP_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP_RENAISSANCE",
+      "portrait": [
+        21,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+      "portrait": [
+        22,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_POSTMODERN",
+        "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+        "ART_DEF_UNIT_CARGO_SHIP_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+      "portrait": [
+        22,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 131,
+      "unit": "UNIT_CARGO_SHIP",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_CARGO_SHIP_FUTURE",
+        "ART_DEF_UNIT_CARGO_SHIP_POSTMODERN",
+        "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+        "ART_DEF_UNIT_CARGO_SHIP_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARGO_SHIP_MODERN",
+      "portrait": [
+        22,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        4,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_ANCIENT",
+        "ART_DEF_UNIT_CARAVAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN",
+      "portrait": [
+        3,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+        "ART_DEF_UNIT_CARAVAN_ANCIENT",
+        "ART_DEF_UNIT_CARAVAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN",
+      "portrait": [
+        3,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_MEDIEVAL",
+        "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+        "ART_DEF_UNIT_CARAVAN_ANCIENT",
+        "ART_DEF_UNIT_CARAVAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN",
+      "portrait": [
+        3,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_RENAISSANCE",
+        "ART_DEF_UNIT_CARAVAN_MEDIEVAL",
+        "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+        "ART_DEF_UNIT_CARAVAN_ANCIENT",
+        "ART_DEF_UNIT_CARAVAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN",
+      "portrait": [
+        3,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_INDUSTRIAL",
+        "ART_DEF_UNIT_CARAVAN_RENAISSANCE",
+        "ART_DEF_UNIT_CARAVAN_MEDIEVAL",
+        "ART_DEF_UNIT_CARAVAN_CLASSICAL",
+        "ART_DEF_UNIT_CARAVAN_ANCIENT",
+        "ART_DEF_UNIT_CARAVAN_LATE",
+        "ART_DEF_UNIT_CARAVAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN",
+      "portrait": [
+        3,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN_MODERN",
+      "portrait": [
+        23,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_POSTMODERN",
+        "ART_DEF_UNIT_CARAVAN_MODERN",
+        "ART_DEF_UNIT_CARAVAN_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN_MODERN",
+      "portrait": [
+        23,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 132,
+      "unit": "UNIT_CARAVAN",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_CARAVAN_FUTURE",
+        "ART_DEF_UNIT_CARAVAN_POSTMODERN",
+        "ART_DEF_UNIT_CARAVAN_MODERN",
+        "ART_DEF_UNIT_CARAVAN_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_CARAVAN_MODERN",
+      "portrait": [
+        23,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        3,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+        "ART_DEF_UNIT_GREAT_WRITER"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+      "portrait": [
+        8,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+        "ART_DEF_UNIT_GREAT_WRITER"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+      "portrait": [
+        8,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+        "ART_DEF_UNIT_GREAT_WRITER"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+      "portrait": [
+        8,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+        "ART_DEF_UNIT_GREAT_WRITER"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+      "portrait": [
+        8,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_WRITER_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+        "ART_DEF_UNIT_GREAT_WRITER_LATE",
+        "ART_DEF_UNIT_GREAT_WRITER"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+      "portrait": [
+        8,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_MODERN",
+        "ART_DEF_UNIT_GREAT_WRITER_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_WRITER_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_WRITER_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_WRITER_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_WRITER_ANCIENT",
+        "ART_DEF_UNIT_GREAT_WRITER_LATE",
+        "ART_DEF_UNIT_GREAT_WRITER"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER",
+      "portrait": [
+        8,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+      "portrait": [
+        26,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 133,
+      "unit": "UNIT_WRITER",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_WRITER_FUTURE",
+        "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_WRITER_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_WRITER_POSTMODERN",
+      "portrait": [
+        26,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        8,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+        "ART_DEF_UNIT_GREAT_MUSICIAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "portrait": [
+        7,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+        "ART_DEF_UNIT_GREAT_MUSICIAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "portrait": [
+        7,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+        "ART_DEF_UNIT_GREAT_MUSICIAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "portrait": [
+        7,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+        "ART_DEF_UNIT_GREAT_MUSICIAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "portrait": [
+        7,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_LATE",
+        "ART_DEF_UNIT_GREAT_MUSICIAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "portrait": [
+        7,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_MODERN",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_ANCIENT",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_LATE",
+        "ART_DEF_UNIT_GREAT_MUSICIAN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN",
+      "portrait": [
+        7,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+      "portrait": [
+        25,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 134,
+      "unit": "UNIT_MUSICIAN",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_MUSICIAN_FUTURE",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_MUSICIAN_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_MUSICIAN_POSTMODERN",
+      "portrait": [
+        25,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        7,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MODERN",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_POSTMODERN",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MODERN",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 135,
+      "unit": "UNIT_ARCHAEOLOGIST",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_ARCHAEOLOGIST_FUTURE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_POSTMODERN",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MODERN",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_INDUSTRIAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_RENAISSANCE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_MEDIEVAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_CLASSICAL",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_ANCIENT",
+        "ART_DEF_UNIT_ARCHAEOLOGIST_LATE",
+        "ART_DEF_UNIT_ARCHAEOLOGIST"
+      ],
+      "selected_art": "ART_DEF_UNIT_ARCHAEOLOGIST",
+      "portrait": [
+        0,
+        "EXPANSION2_UNIT_ATLAS"
+      ],
+      "flag": [
+        0,
+        "EXPANSION2_UNIT_FLAG_ATLAS"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 0,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_ANCIENT",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+      "portrait": [
+        4,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 1,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_ANCIENT",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+      "portrait": [
+        4,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 2,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_MEDIEVAL",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_CLASSICAL",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_ANCIENT",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT",
+      "portrait": [
+        4,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 3,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+      "portrait": [
+        5,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 4,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_INDUSTRIAL",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_RENAISSANCE",
+      "portrait": [
+        5,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 5,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+      "portrait": [
+        6,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 6,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+      "portrait": [
+        6,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    },
+    {
+      "unit_id": 168,
+      "unit": "UNIT_GREAT_DIPLOMAT",
+      "owner_team_era": 7,
+      "attempts": [
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_FUTURE",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_POSTMODERN",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+        "ART_DEF_UNIT_GREAT_DIPLOMAT_LATE"
+      ],
+      "selected_art": "ART_DEF_UNIT_GREAT_DIPLOMAT_MODERN",
+      "portrait": [
+        6,
+        "UNIT_ATLAS_VP_2"
+      ],
+      "flag": [
+        4,
+        "UNIT_FLAG_ATLAS_VP_2"
+      ]
+    }
+  ],
+  "schema": "C4o-unit-art-1",
+  "verified_utc": "2026-10-14T18:36:14.790479+00:00",
+  "algorithm_area": "UI-C4O-UNIT-ERA"
+}

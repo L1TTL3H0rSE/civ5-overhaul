@@ -1,0 +1,1615 @@
+{
+  "schema": 1,
+  "family": "C4-HUDNUMBERS",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-HUDNUMBERS.FormatInteger-0",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatInteger",
+        "value": 0
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatInteger-1",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatInteger",
+        "value": 125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          125,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatInteger-2",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatInteger",
+        "value": -125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          -125,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatInteger-3",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatInteger",
+        "value": 123456
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          123456,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatIntegerTimes100-0",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatIntegerTimes100",
+        "value": 0
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatIntegerTimes100-1",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatIntegerTimes100",
+        "value": 125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          1,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatIntegerTimes100-2",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatIntegerTimes100",
+        "value": -125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          -2,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatIntegerTimes100-3",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatIntegerTimes100",
+        "value": 123456
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          1234,
+          "#,##0"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimal-0",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimal.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimal",
+        "value": 0
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimal-1",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimal.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimal",
+        "value": 125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          125,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimal-2",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimal.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimal",
+        "value": -125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          -125,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimal-3",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimal.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimal",
+        "value": 123456
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          123456,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimalTimes100-0",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimalTimes100",
+        "value": 0
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          0.0,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimalTimes100-1",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimalTimes100",
+        "value": 125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          1.25,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimalTimes100-2",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimalTimes100",
+        "value": -125
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          -1.25,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.FormatDecimalTimes100-3",
+      "rules": [
+        "C4-HUDNUMBERS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua:14; FormatIntegerTimes100:15; FormatDecimal:13; FormatDecimalTimes100:14"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "wrapper": "FormatDecimalTimes100",
+        "value": 123456
+      },
+      "expected": {
+        "call": "Locale.ToNumber",
+        "args": [
+          1234.56,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.science-0",
+      "rules": [
+        "C4-HUDNUMBERS-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:424-443"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "scienceTimes100": 1675,
+        "budgetDeficitTimes100": 0,
+        "provider_number": "16"
+      },
+      "expected": {
+        "ToNumber_args": [
+          16,
+          "#,##0"
+        ],
+        "signed_number": "+16",
+        "color": "[COLOR:33:190:247:255]",
+        "suffix": "[ENDCOLOR][ICON_RESEARCH]",
+        "first_numeric_label": true
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.science-1",
+      "rules": [
+        "C4-HUDNUMBERS-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:424-443"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "scienceTimes100": -125,
+        "budgetDeficitTimes100": -125,
+        "provider_number": "-2"
+      },
+      "expected": {
+        "ToNumber_args": [
+          -2,
+          "#,##0"
+        ],
+        "signed_number": "-2",
+        "color": "[COLOR:255:0:60:255]",
+        "suffix": "[ENDCOLOR][ICON_RESEARCH]",
+        "first_numeric_label": true
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.science-2",
+      "rules": [
+        "C4-HUDNUMBERS-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:424-443"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "scienceTimes100": 0,
+        "budgetDeficitTimes100": 0,
+        "provider_number": "0"
+      },
+      "expected": {
+        "ToNumber_args": [
+          0,
+          "#,##0"
+        ],
+        "signed_number": "+0",
+        "color": "[COLOR:33:190:247:255]",
+        "suffix": "[ENDCOLOR][ICON_RESEARCH]",
+        "first_numeric_label": true
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.gold-0",
+      "rules": [
+        "C4-HUDNUMBERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:535-538"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": 1499,
+        "stockTimes100": 6250,
+        "PerTurnOnLeft": true
+      },
+      "expected": {
+        "key": "TXT_KEY_ITP_TOP_PANEL_GOLD",
+        "arguments": [
+          14,
+          62
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.gold-1",
+      "rules": [
+        "C4-HUDNUMBERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:535-538"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": -1,
+        "stockTimes100": 0,
+        "PerTurnOnLeft": true
+      },
+      "expected": {
+        "key": "TXT_KEY_ITP_TOP_PANEL_GOLD",
+        "arguments": [
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.gold-2",
+      "rules": [
+        "C4-HUDNUMBERS-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:535-538"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": 1234,
+        "stockTimes100": 99999,
+        "PerTurnOnLeft": false
+      },
+      "expected": {
+        "key": "TXT_KEY_TOP_PANEL_GOLD",
+        "arguments": [
+          999,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-0",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 75
+      },
+      "expected": {
+        "branch": 0,
+        "lookup_argument": 75,
+        "displayed_percentage": 75,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-1",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 61
+      },
+      "expected": {
+        "branch": 1,
+        "lookup_argument": 61,
+        "displayed_percentage": 61,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-2",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 60
+      },
+      "expected": {
+        "branch": 2,
+        "lookup_argument": 60,
+        "displayed_percentage": 60,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-3",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 50
+      },
+      "expected": {
+        "branch": 2,
+        "lookup_argument": 50,
+        "displayed_percentage": 50,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-4",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 35
+      },
+      "expected": {
+        "branch": 3,
+        "lookup_argument": 35,
+        "displayed_percentage": 35,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-5",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 20
+      },
+      "expected": {
+        "branch": 4,
+        "lookup_argument": 20,
+        "displayed_percentage": 20,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.happy-6",
+      "rules": [
+        "C4-HUDNUMBERS-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:552-598"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "excessHappiness": 19
+      },
+      "expected": {
+        "branch": 5,
+        "lookup_argument": 19,
+        "displayed_percentage": 19,
+        "ToPercent_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.faith-0",
+      "rules": [
+        "C4-HUDNUMBERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:634-714"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": 1675,
+        "stockTimes100": 72599,
+        "targetCost": 800,
+        "hasPantheonAndReligion": true
+      },
+      "expected": {
+        "rate_ToNumber": [
+          16,
+          "#,##0"
+        ],
+        "stock_ToNumber": [
+          725,
+          "#,##0"
+        ],
+        "turns_ToNumber": [
+          5,
+          "#,##0"
+        ],
+        "turns_empty": false
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.faith-1",
+      "rules": [
+        "C4-HUDNUMBERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:634-714"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": 100,
+        "stockTimes100": 10100,
+        "targetCost": 100,
+        "hasPantheonAndReligion": true
+      },
+      "expected": {
+        "rate_ToNumber": [
+          1,
+          "#,##0"
+        ],
+        "stock_ToNumber": [
+          101,
+          "#,##0"
+        ],
+        "turns_ToNumber": [
+          -1,
+          "#,##0"
+        ],
+        "turns_empty": false
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.faith-2",
+      "rules": [
+        "C4-HUDNUMBERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:634-714"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": 0,
+        "stockTimes100": 72500,
+        "targetCost": 800,
+        "hasPantheonAndReligion": false
+      },
+      "expected": {
+        "rate_ToNumber": [
+          0,
+          "#,##0"
+        ],
+        "stock_ToNumber": null,
+        "turns_ToNumber": null,
+        "turns_empty": true
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.faith-3",
+      "rules": [
+        "C4-HUDNUMBERS-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:634-714"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "rateTimes100": 125,
+        "stockTimes100": 100,
+        "targetCost": 10,
+        "hasPantheonAndReligion": false
+      },
+      "expected": {
+        "rate_ToNumber": [
+          1,
+          "#,##0"
+        ],
+        "stock_ToNumber": null,
+        "turns_ToNumber": [
+          8,
+          "#,##0"
+        ],
+        "turns_empty": false
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.countdown-0",
+      "rules": [
+        "C4-HUDNUMBERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:600-628,913-929"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 90,
+        "threshold": 100,
+        "rate": 3,
+        "ongoingGoldenAgeTurns": 0
+      },
+      "expected": {
+        "golden_age_projection": 4,
+        "culture_turns": 4
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.countdown-1",
+      "rules": [
+        "C4-HUDNUMBERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:600-628,913-929"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 101,
+        "threshold": 100,
+        "rate": 2,
+        "ongoingGoldenAgeTurns": 0
+      },
+      "expected": {
+        "golden_age_projection": 0,
+        "culture_turns": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.countdown-2",
+      "rules": [
+        "C4-HUDNUMBERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:600-628,913-929"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 50,
+        "threshold": 100,
+        "rate": 0,
+        "ongoingGoldenAgeTurns": 0
+      },
+      "expected": {
+        "golden_age_projection": "",
+        "culture_turns": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.countdown-3",
+      "rules": [
+        "C4-HUDNUMBERS-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:600-628,913-929"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "progress": 0,
+        "threshold": 0,
+        "rate": 10,
+        "ongoingGoldenAgeTurns": 0
+      },
+      "expected": {
+        "golden_age_projection": "",
+        "culture_turns": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.counts-0",
+      "rules": [
+        "C4-HUDNUMBERS-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:771-866"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "used": 3,
+        "capacity": 5,
+        "navalRemaining": 2
+      },
+      "expected": {
+        "integer_pair": [
+          3,
+          5
+        ],
+        "military_negative": false,
+        "naval_total": 5,
+        "trade_positive": true,
+        "Locale_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.counts-1",
+      "rules": [
+        "C4-HUDNUMBERS-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:771-866"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "used": 5,
+        "capacity": 5,
+        "navalRemaining": 0
+      },
+      "expected": {
+        "integer_pair": [
+          5,
+          5
+        ],
+        "military_negative": false,
+        "naval_total": 5,
+        "trade_positive": false,
+        "Locale_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.counts-2",
+      "rules": [
+        "C4-HUDNUMBERS-07"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:771-866"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "used": 6,
+        "capacity": 5,
+        "navalRemaining": -1
+      },
+      "expected": {
+        "integer_pair": [
+          6,
+          5
+        ],
+        "military_negative": true,
+        "naval_total": 5,
+        "trade_positive": false,
+        "Locale_calls": 0
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demographic-0",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "alive_major_values": [
+          10,
+          10,
+          10
+        ],
+        "in_enumeration_order": true
+      },
+      "expected": {
+        "best_id": 0,
+        "worst_id": 2,
+        "average": 10.0,
+        "ranks": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demographic-1",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "alive_major_values": [
+          4,
+          10,
+          4
+        ],
+        "in_enumeration_order": true
+      },
+      "expected": {
+        "best_id": 1,
+        "worst_id": 2,
+        "average": 6.0,
+        "ranks": [
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demographic-2",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "alive_major_values": [
+          0,
+          100,
+          50
+        ],
+        "in_enumeration_order": true
+      },
+      "expected": {
+        "best_id": 1,
+        "worst_id": 0,
+        "average": 50.0,
+        "ranks": [
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demographic-3",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "alive_major_values": [
+          30,
+          10,
+          20
+        ],
+        "in_enumeration_order": true
+      },
+      "expected": {
+        "best_id": 0,
+        "worst_id": 1,
+        "average": 20.0,
+        "ranks": [
+          1,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demo-units-0",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "plots": 1,
+        "militaryMight": 1,
+        "happiness": -1
+      },
+      "expected": {
+        "land": 10000,
+        "soldiers": 5000.0,
+        "approval": 0,
+        "approval_pattern": "#'%'",
+        "rank_pattern": "#"
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demo-units-1",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "plots": 10,
+        "militaryMight": 4,
+        "happiness": 50
+      },
+      "expected": {
+        "land": 100000,
+        "soldiers": 10000.0,
+        "approval": 50,
+        "approval_pattern": "#'%'",
+        "rank_pattern": "#"
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.demo-units-2",
+      "rules": [
+        "C4-HUDNUMBERS-08"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua:43-110,118-424"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "plots": 100,
+        "militaryMight": 9,
+        "happiness": 101
+      },
+      "expected": {
+        "land": 1000000,
+        "soldiers": 15000.0,
+        "approval": 100,
+        "approval_pattern": "#'%'",
+        "rank_pattern": "#"
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.economy-0",
+      "rules": [
+        "C4-HUDNUMBERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua:218-435"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "diplomacyGPT": 5,
+        "religionGPT": 3,
+        "goldTimes100": 6250
+      },
+      "expected": {
+        "diplomacy_income": 5,
+        "religion_income": 3,
+        "diplomacy_expense": 0,
+        "total_gold_ToNumber": [
+          62.5,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.economy-1",
+      "rules": [
+        "C4-HUDNUMBERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua:218-435"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "diplomacyGPT": -4,
+        "religionGPT": -2,
+        "goldTimes100": -125
+      },
+      "expected": {
+        "diplomacy_income": 0,
+        "religion_income": 0,
+        "diplomacy_expense": 4,
+        "total_gold_ToNumber": [
+          -1.25,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.economy-2",
+      "rules": [
+        "C4-HUDNUMBERS-09"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua:218-435"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "diplomacyGPT": 0,
+        "religionGPT": 0,
+        "goldTimes100": 0
+      },
+      "expected": {
+        "diplomacy_income": 0,
+        "religion_income": 0,
+        "diplomacy_expense": 0,
+        "total_gold_ToNumber": [
+          0.0,
+          "#,##0.00"
+        ]
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.date-0",
+      "rules": [
+        "C4-HUDNUMBERS-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:843-850; 3156"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "Game_GetTurnString": "800 BC",
+        "maya_calendar": false
+      },
+      "expected": {
+        "CurrentDate_SetText": "800 BC",
+        "client_calendar_calculation": false
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.date-1",
+      "rules": [
+        "C4-HUDNUMBERS-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:843-850; 3156"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "Game_GetTurnString": "1 AD",
+        "maya_calendar": false
+      },
+      "expected": {
+        "CurrentDate_SetText": "1 AD",
+        "client_calendar_calculation": false
+      }
+    },
+    {
+      "id": "C4-HUDNUMBERS.date-2",
+      "rules": [
+        "C4-HUDNUMBERS-10"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua:843-850; 3156"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "Game_GetTurnString": "2050 AD",
+        "maya_calendar": false
+      },
+      "expected": {
+        "CurrentDate_SetText": "2050 AD",
+        "client_calendar_calculation": false
+      }
+    }
+  ]
+}

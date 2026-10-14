@@ -51,3 +51,8 @@ Languages row selects en_US, while icudt44l.dat supplies its text behavior.
 The computational vectors are bounded consequences of these rules. They do
 not constitute a comprehensive ICU conformance suite. Font selection,
 shaping and line wrapping remain C2-TEXT responsibilities.
+
+
+## C4o addendum — shared formatter route and key-aware case arguments
+
+[C4o Locale bridge](c4o-locale.md) supplies the exact ToNumber-to-CL7 route and the reached textkey/hotkey contracts. Its UI-C4O-LOCALE-ARGS/CASE static derivation supersedes only the blanket literal-only phrase in C2-LOCALE-11: the native parameter evaluator can resolve a string argument as a localization key before upper/lower transformation. Existing plain ASCII examples remain intact. CL7 currently lacks upper/lower/percent/currency/roman/spellout/ordinal transforms; formatter identity is not proof that those modes are implemented. Remaining Unicode/rounding/localization edges stay named UNKNOWNs. No inherited vector was changed.

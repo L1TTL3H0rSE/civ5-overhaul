@@ -18,3 +18,8 @@ collation; a host locale is not an equivalent provider.
 
 The native anomalies in rules 05 and 08 were checked against the actual
 instruction path. No original function or localization DLL was executed.
+
+
+## C4o addendum — exact number-provider binding
+
+[C4o Locale bridge](c4o-locale.md) closes the route portion of C4-UNICODE-07: ToNumber builds `{1: number "<pattern>"}`, supplies a double and selects form1 through the same localization DLL imported by the gamecore. The generated expression keys are absent from the loaded dictionary, so CL7 Lookup takes the literal path. The reached CPK/overview patterns can be routed without inventing a client grammar. C4-UNICODE-08's unsafe/malformed/general-grammar boundaries remain; the other named transforms have known routes but are not implemented by the current CL7 dispatcher.

@@ -1,0 +1,3742 @@
+{
+  "schema": 1,
+  "family": "C4-LOCALEBRIDGE",
+  "profile": "C4o owner-nine en_US; bounded static/corpus/DATA expectations",
+  "vectors": [
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-0-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,##0"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-0-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          -1234.25,
+          "#,##0"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": -1234.25
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-0-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          1234567.5,
+          "#,##0"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 1234567.5
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-1-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,##0.00"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0.00\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-1-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          -1234.25,
+          "#,##0.00"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0.00\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": -1234.25
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-1-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          1234567.5,
+          "#,##0.00"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0.00\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 1234567.5
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-2-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,###,###,###"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,###,###,###\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-2-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          -1234.25,
+          "#,###,###,###"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,###,###,###\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": -1234.25
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-2-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          1234567.5,
+          "#,###,###,###"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,###,###,###\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 1234567.5
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-3-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-3-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          -1234.25,
+          "#"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": -1234.25
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-3-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          1234567.5,
+          "#"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 1234567.5
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-4-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#'%'"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#'%'\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-4-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          -1234.25,
+          "#'%'"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#'%'\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": -1234.25
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-4-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          1234567.5,
+          "#'%'"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#'%'\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 1234567.5
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-5-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          0,
+          "#,##0.###"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0.###\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-5-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          -1234.25,
+          "#,##0.###"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0.###\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": -1234.25
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.number-route-5-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-NUMBER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToNumber",
+        "args": [
+          1234567.5,
+          "#,##0.###"
+        ]
+      },
+      "expected": {
+        "abi": "civ5core_localize",
+        "key": "{1: number \"#,##0.###\"}",
+        "arguments": [
+          {
+            "type": 3,
+            "decimal": 1234567.5
+          }
+        ],
+        "count": 1,
+        "form": 1,
+        "lua_results": 1,
+        "output": "copy provider UTF-8"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.typed-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.Lookup",
+        "key": "{1}",
+        "arguments": [
+          true
+        ]
+      },
+      "expected": {
+        "typed_arguments": [
+          {
+            "type": 0,
+            "integer": 1
+          }
+        ],
+        "form": 1,
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.typed-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.Lookup",
+        "key": "{1}",
+        "arguments": [
+          false,
+          12.5,
+          "TXT_KEY_UNIT_WARRIOR"
+        ]
+      },
+      "expected": {
+        "typed_arguments": [
+          {
+            "type": 0,
+            "integer": 0
+          },
+          {
+            "type": 3,
+            "decimal": 12.5
+          },
+          {
+            "type": 4,
+            "text": "TXT_KEY_UNIT_WARRIOR"
+          }
+        ],
+        "form": 1,
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.typed-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.Lookup",
+        "key": "{1}",
+        "arguments": [
+          "literal",
+          -7
+        ]
+      },
+      "expected": {
+        "typed_arguments": [
+          {
+            "type": 4,
+            "text": "literal"
+          },
+          {
+            "type": 3,
+            "decimal": -7
+          }
+        ],
+        "form": 1,
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.typed-3",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.Lookup",
+        "key": "{1}",
+        "arguments": [
+          0
+        ]
+      },
+      "expected": {
+        "typed_arguments": [
+          {
+            "type": 3,
+            "decimal": 0
+          }
+        ],
+        "form": 1,
+        "lua_results": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.reject-nil",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ConvertTextKey",
+        "key": "{1}",
+        "argument_types": [
+          "nil"
+        ]
+      },
+      "expected": {
+        "lua_argument_error": true,
+        "formatted_result": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.reject-table",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ConvertTextKey",
+        "key": "{1}",
+        "argument_types": [
+          "table"
+        ]
+      },
+      "expected": {
+        "lua_argument_error": true,
+        "formatted_result": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.reject-function",
+      "rules": [
+        "C4-LOCALEBRIDGE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ConvertTextKey",
+        "key": "{1}",
+        "argument_types": [
+          "function"
+        ]
+      },
+      "expected": {
+        "lua_argument_error": true,
+        "formatted_result": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToUpper-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToUpper",
+        "args": [
+          "rome"
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: upper}",
+        "argument_type": "string",
+        "cl7_argument": {
+          "type": 4,
+          "text": "rome"
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToUpper-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToUpper",
+        "args": [
+          "aB"
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: upper}",
+        "argument_type": "string",
+        "cl7_argument": {
+          "type": 4,
+          "text": "aB"
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToUpper-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToUpper",
+        "args": [
+          ""
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: upper}",
+        "argument_type": "string",
+        "cl7_argument": {
+          "type": 4,
+          "text": ""
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToLower-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToLower",
+        "args": [
+          "ROME"
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: lower}",
+        "argument_type": "string",
+        "cl7_argument": {
+          "type": 4,
+          "text": "ROME"
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToLower-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToLower",
+        "args": [
+          "Ab"
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: lower}",
+        "argument_type": "string",
+        "cl7_argument": {
+          "type": 4,
+          "text": "Ab"
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToLower-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToLower",
+        "args": [
+          ""
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: lower}",
+        "argument_type": "string",
+        "cl7_argument": {
+          "type": 4,
+          "text": ""
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToPercent-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToPercent",
+        "args": [
+          0
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: percent}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 0
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToPercent-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToPercent",
+        "args": [
+          0.45
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: percent}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 0.45
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToPercent-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToPercent",
+        "args": [
+          12.34
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: percent}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 12.34
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToCurrency-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToCurrency",
+        "args": [
+          0
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: currency}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 0
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToCurrency-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToCurrency",
+        "args": [
+          -2
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: currency}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": -2
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToCurrency-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToCurrency",
+        "args": [
+          1234
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: currency}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 1234
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToRomanNumeral-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToRomanNumeral",
+        "args": [
+          1
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: roman}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 1
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToRomanNumeral-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToRomanNumeral",
+        "args": [
+          4
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: roman}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 4
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToRomanNumeral-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToRomanNumeral",
+        "args": [
+          12
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: roman}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 12
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToSpellout-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToSpellout",
+        "args": [
+          0
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: spellout}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 0
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToSpellout-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToSpellout",
+        "args": [
+          2
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: spellout}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 2
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToSpellout-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToSpellout",
+        "args": [
+          13
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: spellout}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 13
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToOrdinal-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToOrdinal",
+        "args": [
+          1
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: ordinal}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 1
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToOrdinal-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToOrdinal",
+        "args": [
+          2
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: ordinal}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 2
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.ToOrdinal-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "repo/host/r1_closed_data.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToOrdinal",
+        "args": [
+          23
+        ]
+      },
+      "expected": {
+        "native_expression": "{1: ordinal}",
+        "argument_type": "double",
+        "cl7_argument": {
+          "type": 3,
+          "decimal": 23
+        },
+        "form": 1,
+        "current_CL7_mode_available": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.case-key-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToUpper",
+        "text": "TXT_KEY_CIV_ROME_SHORT_DESC",
+        "supplied_dictionary": {
+          "TXT_KEY_CIV_ROME_SHORT_DESC": "Rome"
+        }
+      },
+      "expected": {
+        "native_bounded_output": "ROME",
+        "CL7_equivalence_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.case-key-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToLower",
+        "text": "TXT_KEY_UNIT_WARRIOR",
+        "supplied_dictionary": {
+          "TXT_KEY_UNIT_WARRIOR": "Warrior"
+        }
+      },
+      "expected": {
+        "native_bounded_output": "warrior",
+        "CL7_equivalence_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.case-key-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToUpper",
+        "text": "Rome",
+        "supplied_dictionary": {}
+      },
+      "expected": {
+        "native_bounded_output": "ROME",
+        "CL7_equivalence_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.case-key-3",
+      "rules": [
+        "C4-LOCALEBRIDGE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-ARGS; UI-C4O-LOCALE-CASE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/CvLocalizationWin32Final Release.dll",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.ToLower",
+        "text": "A1!",
+        "supplied_dictionary": {}
+      },
+      "expected": {
+        "native_bounded_output": "a1!",
+        "CL7_equivalence_measured": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": [
+          "KB_F10",
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "lua_results": [
+          "F10"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": [
+          "KB_F10",
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "lua_results": [
+          "F10"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": [
+          "KB_F10"
+        ]
+      },
+      "expected": {
+        "lua_results": [
+          "F10"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-3",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": [
+          "KB_F9",
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-4",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": [
+          "kb_f10"
+        ]
+      },
+      "expected": {
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-5",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": [
+          ""
+        ]
+      },
+      "expected": {
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.hotkey-6",
+      "rules": [
+        "C4-LOCALEBRIDGE-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-HOTKEY"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "call": "Locale.GetHotKeyDescription",
+        "args": []
+      },
+      "expected": {
+        "lua_results": []
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "TXT_KEY_CIV_ROME_SHORT_DESC",
+          "pushed": true,
+          "bytes": 15
+        }
+      },
+      "expected": {
+        "text": "Rome has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "Rome",
+          "pushed": true,
+          "bytes": 15
+        }
+      },
+      "expected": {
+        "text": "Rome has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "Romans",
+          "pushed": true,
+          "bytes": 17
+        }
+      },
+      "expected": {
+        "text": "Romans has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-3",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "",
+          "pushed": true,
+          "bytes": 11
+        }
+      },
+      "expected": {
+        "text": " has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-4",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "TXT_KEY_UNIT_WARRIOR",
+          "pushed": true,
+          "bytes": 18
+        }
+      },
+      "expected": {
+        "text": "Warrior has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-5",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "TXT_KEY_CITYSTATE_CAPE_TOWN",
+          "pushed": true,
+          "bytes": 20
+        }
+      },
+      "expected": {
+        "text": "Cape Town has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-6",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "TXT_KEY_SPECIALIST_CITIZEN",
+          "pushed": true,
+          "bytes": 18
+        }
+      },
+      "expected": {
+        "text": "Laborer has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-7",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "TXT_KEY_BUILDING_BARRACKS",
+          "pushed": true,
+          "bytes": 19
+        }
+      },
+      "expected": {
+        "text": "Barracks has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.native-textkey-8",
+      "rules": [
+        "C4-LOCALEBRIDGE-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+      ],
+      "assets": [
+        "repo/stand/evidence/r2-localization-arguments.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "retained_request": {
+          "format": "{1_Name:textkey} has Grown!",
+          "argument": "rome",
+          "pushed": true,
+          "bytes": 15
+        }
+      },
+      "expected": {
+        "text": "rome has Grown!",
+        "qualification": "preserved original-library trace; not executed in C4o"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number}",
+        "arguments": [
+          9223372036854775807
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "9,223,372,036,854,775,807",
+        "receipt_expected": "9,223,372,036,854,775,807",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number}",
+        "arguments": [
+          -9223372036854775808
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-9,223,372,036,854,775,808",
+        "receipt_expected": "-9,223,372,036,854,775,808",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #}",
+        "arguments": [
+          2147483647
+        ],
+        "kind": 0,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "2147483647",
+        "receipt_expected": "2147483647",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-3",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"#,##0.00\"}",
+        "arguments": [
+          9007199254740993
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "9,007,199,254,740,993.00",
+        "receipt_expected": "9,007,199,254,740,993.00",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-4",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "1,234.375",
+        "receipt_expected": "1,234.375",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-5",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1,234.375",
+        "receipt_expected": "-1,234.375",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-6",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"#,###\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "1,234",
+        "receipt_expected": "1,234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-7",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"#,###\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1,234",
+        "receipt_expected": "-1,234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-8",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"#.##\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "1234.38",
+        "receipt_expected": "1234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-9",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"#.##\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234.38",
+        "receipt_expected": "-1234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-10",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'(+'#,###')';'[COLOR:255:60:60:255](-'#,###')'\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "(+1,234)",
+        "receipt_expected": "(+1,234)",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-11",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'(+'#,###')';'[COLOR:255:60:60:255](-'#,###')'\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "[COLOR:255:60:60:255](-1,234)",
+        "receipt_expected": "[COLOR:255:60:60:255](-1,234)",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-12",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'##.##;'-'##.##\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "+1234.38",
+        "receipt_expected": "+1234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-13",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'##.##;'-'##.##\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234.38",
+        "receipt_expected": "-1234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-14",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'##;'-'##\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "+1234",
+        "receipt_expected": "+1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-15",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'##;'-'##\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234",
+        "receipt_expected": "-1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-16",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'#,###'[ICON_GOLD]';'[COLOR:255:60:60:255]-'#,###'[ICON_GOLD]'\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "+1,234[ICON_GOLD]",
+        "receipt_expected": "+1,234[ICON_GOLD]",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-17",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'#,###'[ICON_GOLD]';'[COLOR:255:60:60:255]-'#,###'[ICON_GOLD]'\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "[COLOR:255:60:60:255]-1,234[ICON_GOLD]",
+        "receipt_expected": "[COLOR:255:60:60:255]-1,234[ICON_GOLD]",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-18",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'-'##;'+'##\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234",
+        "receipt_expected": "-1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-19",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'-'##;'+'##\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "+1234",
+        "receipt_expected": "+1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-20",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "[COLOR_POSITIVE_TEXT]1,234.38",
+        "receipt_expected": "[COLOR_POSITIVE_TEXT]1,234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-21",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'[COLOR_POSITIVE_TEXT]'#,##0.00;'[COLOR_NEGATIVE_TEXT]-'#,##0.00\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "[COLOR_NEGATIVE_TEXT]-1,234.38",
+        "receipt_expected": "[COLOR_NEGATIVE_TEXT]-1,234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-22",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "1234",
+        "receipt_expected": "1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-23",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234",
+        "receipt_expected": "-1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-24",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #.#}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "1234.4",
+        "receipt_expected": "1234.4",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-25",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #.#}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234.4",
+        "receipt_expected": "-1234.4",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-26",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #.##}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "1234.38",
+        "receipt_expected": "1234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-27",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #.##}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-1234.38",
+        "receipt_expected": "-1234.38",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-28",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \\\"'+'##;'[COLOR_RED]-'##\\\"}",
+        "arguments": [
+          1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "+1234",
+        "receipt_expected": "+1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-29",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \\\"'+'##;'[COLOR_RED]-'##\\\"}",
+        "arguments": [
+          -1234.375
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "[COLOR_RED]-1234",
+        "receipt_expected": "[COLOR_RED]-1234",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-30",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number #.##}",
+        "arguments": [
+          12.5
+        ],
+        "kind": 2,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "12.5",
+        "receipt_expected": "12.5",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-31",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"0.00\"}",
+        "arguments": [
+          0.0
+        ],
+        "kind": null,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "0.00",
+        "receipt_expected": "0.00",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-32",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number}",
+        "arguments": [
+          -0.0
+        ],
+        "kind": 2,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-0",
+        "receipt_expected": "-0",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-33",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'##;'-'##\"}",
+        "arguments": [
+          -0.0
+        ],
+        "kind": 2,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-0",
+        "receipt_expected": "-0",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-34",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number}",
+        "arguments": [
+          -0.0
+        ],
+        "kind": 3,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-0",
+        "receipt_expected": "-0",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.cl7-receipt-35",
+      "rules": [
+        "C4-LOCALEBRIDGE-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "repo/stand/evidence/cl7-vocabulary.json:localization.cases; c4o-locale-data.json"
+      ],
+      "assets": [
+        "repo/stand/evidence/cl7-vocabulary.json",
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "key": "{1:number \"'+'##;'-'##\"}",
+        "arguments": [
+          -0.0
+        ],
+        "kind": 3,
+        "form": 1
+      },
+      "expected": {
+        "utf8": "-0",
+        "receipt_expected": "-0",
+        "receipt_status": "PASS",
+        "provider": "retained CL7 open-core receipt; kind is unmodified"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.literal-path-0",
+      "rules": [
+        "C4-LOCALEBRIDGE-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pattern": "#,##0",
+        "generated_key": "{1: number \"#,##0\"}",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "dictionary_rows_all_languages": 0,
+        "entry_path": "literal formatter"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.literal-path-1",
+      "rules": [
+        "C4-LOCALEBRIDGE-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pattern": "#,##0.00",
+        "generated_key": "{1: number \"#,##0.00\"}",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "dictionary_rows_all_languages": 0,
+        "entry_path": "literal formatter"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.literal-path-2",
+      "rules": [
+        "C4-LOCALEBRIDGE-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pattern": "#,###,###,###",
+        "generated_key": "{1: number \"#,###,###,###\"}",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "dictionary_rows_all_languages": 0,
+        "entry_path": "literal formatter"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.literal-path-3",
+      "rules": [
+        "C4-LOCALEBRIDGE-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pattern": "#",
+        "generated_key": "{1: number \"#\"}",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "dictionary_rows_all_languages": 0,
+        "entry_path": "literal formatter"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.literal-path-4",
+      "rules": [
+        "C4-LOCALEBRIDGE-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pattern": "#'%'",
+        "generated_key": "{1: number \"#'%'\"}",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "dictionary_rows_all_languages": 0,
+        "entry_path": "literal formatter"
+      }
+    },
+    {
+      "id": "C4-LOCALEBRIDGE.literal-path-5",
+      "rules": [
+        "C4-LOCALEBRIDGE-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "db/localization.db; c4o-locale-data.json:generated_key_collisions"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pattern": "#,##0.###",
+        "generated_key": "{1: number \"#,##0.###\"}",
+        "database_sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      },
+      "expected": {
+        "dictionary_rows_all_languages": 0,
+        "entry_path": "literal formatter"
+      }
+    }
+  ]
+}
