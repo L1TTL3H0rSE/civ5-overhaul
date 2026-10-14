@@ -208,6 +208,54 @@ Legend control manifests differ only in TopPanel/CurrentTime (14:22 to 14:23 bet
 
 ---
 
+# CL8
+
+**STATUS: PARTIAL — ENGINE, `codex/CL8`, relaunch r3, 14–15 October (Moscow).** The six engine
+deliverables retain verified owner-copy measurements on the unchanged final x64
+bundle. The final one-slot regression ledger is **88 PASS / 0 FAIL / 35 NOT RUN of 123**. The 33 CL7 rows
+that previously failed input preparation now have **33/33 PASS** and individual results in
+[the evidence](../stand/evidence/cl8-attached-client.json). Fable's process restart
+on 14 October interrupted `trade-gpt`; that attempt stays NOT RUN. Its fresh
+r3 result is separate. The older interrupted `unit-build_trading_post` and its
+successful r2 repetition are also retained. Neither interruption is a gate or engine failure.
+
+| Deliverable | Result and measured scope |
+|---|---|
+| Pending attached Lua | PASS, both real T128 decisions `(speaker 9,state 12)` and `(16,4)` answered by original LeaderHeadRoot.OnClose and complete TradeLogic.OnBack through one shared answer each; exact R129 standalone observation/gameplay-journal replay. CL5 canonical observation and dated journal boundary are byte-equal; undated mod_queries is a historical prefix comparison only. |
+| Synchronous GameEvents | PASS, retained root, typed Call/TestAll/TestAny/int/float aggregation, context teardown and original NotificationPanel hooks. PlayerCanConstruct veto changes actual native eligibility and refuses construction; removing it restores acceptance. |
+| AI progress | PASS, 43 bounded successful callbacks, one deliberate instruction-budget error, gameplay-mutation refusals and exact standalone replay. No callback or human deadline during a decision wait. |
+| City selection | PASS, original CityView route, shared city_select, actual empty R129 production queue, native blocked/foreign refusals, timer semaphore, unit clearing and standalone equality. |
+| Pending snapshot | FOUND: Demographics.GetMilitaryMight updates serialized native might/cache-turn fields. Isolated reproduction changes 23 player bytes from `12e2f2aab57b597d` to C5b's exact `1f2288e10c769211`; observations and bytes outside players match. No normalization or VP patch. |
+| Victory vector / numbers | PASS, five loaded victories, PreGame.IsVictory and eight real Locale.ToNumber examples including `#,##0`; malformed inputs refused. |
+| Final probe / regressions | 88 PASS / 0 FAIL / 35 NOT RUN of 123; strict receipt verification, complete input admission and named unexecuted rows. 55 nondestructive Python checks PASS. |
+
+The additional refusal run passed 3338 native methods,
+65 installed UI/PreGame functions, 18 existing ABI
+refusals and 19 additional ABI refusals, plus ui_set_input.
+The exact allowed operations and ten additive public C APIs are in
+[the core contract](core/README.md#cl8); all 45 prior DLL exports remain present.
+The probe-only hook export is not a client API. The unchanged r1_lua DLL exports
+remain intact. No rebuild was needed on this relaunch.
+
+NOT RUN rows: `cl7-case-culture_bomb`, `cl7-case-city_raze`, `cl4-b`, `cl3-deadline-telemetry`, `cl6-localization`, `cl6-pregame`, `cl6-data`, `cl6-mods`, `cl5-case-notifications`, `cl5-case-research_queue`, `cl5-case-research_steal`, `cl5-case-production`, `cl5-case-units`, `cl5-case-policy`, `cl5-case-policy_branch`, `cl5-case-promotion`, `cl5-case-ideology`, `cl5-case-ideology_switch`, `cl5-case-pantheon`, `cl5-case-religion_found`, `cl5-case-religion_enhance`, `cl5-case-reformation`, `cl5-case-league_proposal`, `cl5-case-league_proposal_repeal`, `cl5-case-league_vote`, `cl5-case-league_repeal`, `cl5-case-group_move_to`, `cl5-case-build_append`, `cl5-case-skip_append`, `cl5-case-mission_cancel`, `cl5-case-mission_cancel_all`, `cl5-case-production_project`, `cl5-case-production_process`, `trade-gift`, `trade-embassy-duplicate`.
+
+Full original Lua context population/rendering, other diplomacy states, the
+actual C5b/C4m integration and M3 acceptance remain NOT RUN. Native getters that
+write deal/valuation caches remain refused while pending. Hook-side
+Player.AddNotification is the explicit original NotificationPanel exception;
+embedding C-ABI reentry from idle-originated hooks is outside the measured
+contract. CL7 culture_bomb/city_raze retain their absent legal-candidate limits.
+The evidence separates those coverage gaps from successful bounded replay.
+
+R3 recorded gate waits: 29 (1740 scheduled seconds);
+lowest admitted free commit 6156.57 MiB
+(lowest sample including waits 955.56 MiB).
+Private D usage 42.474 GiB; final C/D free 70.45/76.28 GiB.
+Every native load remained gated; one native slot, no kill or deletion. Input
+and frozen CL6 hashes are unchanged. No original executable, x86 engine,
+client/client-bevy edit, VP edit, fixture/pin replacement, download, push or merge.
+The sole main-checkout write is the explicitly requested pipeline CL8 status.
+
 # C6h
 
 **STATUS: PARTIAL — ANALYST under 14a, `codex/C6h`. Implementers receive `client/spec` only.**

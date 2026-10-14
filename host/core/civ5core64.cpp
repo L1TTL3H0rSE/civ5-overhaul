@@ -44,13 +44,13 @@ char attachedKey;
 void requireCore(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
 }
-void checkHandle(civ5core_handle id, bool allowPending = false) {
+void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
-    requireCore(!core->busy || (allowPending && core->pendingDiplomacy), "core calls cannot reenter an engine operation");
+    requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && (core->engine.hooks.executing || core->engine.progressExecuting)), "core calls cannot reenter an engine operation");
 }
-void checkLoaded(civ5core_handle id, bool allowPending = false) {
-    checkHandle(id, allowPending);
+void checkLoaded(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
+    checkHandle(id, allowPending, allowHook);
     requireCore(core->loaded && !core->failed && g.status != "fail", "operation requires a healthy loaded core; close after an error");
 }
 void ensureBoundary() {
@@ -212,10 +212,11 @@ bool corePendingDiplomacy(ICvGameContext1* ctx, Engine& engine, std::string& err
     return true;
 }
 
+void cl8AiProgress(void*,const char*);
 void WINAPI interactiveTurnFiber(void*) {
     try {
         CoreOperation operation;
-        CoreTurnControl control(core->interactiveTimeout, NULL, NULL);
+        CoreTurnControl control(core->interactiveTimeout, core->engine.progressRef==LUA_NOREF?NULL:cl8AiProgress, NULL);
         control.diplomacy = corePendingDiplomacy;
         coreTurnControl = &control;
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
@@ -321,7 +322,11 @@ void initializeCore() {
 }
 int releaseAttachment(lua_State* L) {
     civ5core_handle id = *(civ5core_handle*)lua_touserdata(L, 1);
-    if (core && core->id == id) { core->attached = NULL; core->attachmentReady = false; }
+    if (core && core->id == id) {
+        core->engine.hooks.disconnect(true);
+        core->engine.progressRef=LUA_NOREF;
+        core->attached = NULL; core->attachmentReady = false;
+    }
     return 0;
 }
 int registerBindings(lua_State* L) {
@@ -472,7 +477,9 @@ extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) 
     coreError.clear();
     bool entered = false;
     try {
-        checkLoaded(id, true); entered = true;
+        checkLoaded(id, true);
+        requireCore(!core->engine.response.active, "submit is unavailable inside a pending response handler");
+        entered = true;
         bool diplomacy = core->pendingDiplomacy && g.diplomacyFrom >= 0;
         bool held=core->turnFiber && core->pendingDiplomacy;
         CoreOperation operation;
@@ -575,6 +582,7 @@ extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_
     coreError.clear();
     try {
         checkLoaded(id, true);
+        requireCore(!core->engine.response.active, "resume is unavailable inside a pending response handler");
         requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms of engine execution");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume must use the original caller fiber");
