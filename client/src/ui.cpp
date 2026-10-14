@@ -739,6 +739,8 @@ void UI::setText(Node *n, const std::string &text, bool localized) {
     n->text = localized ? localize(text, J::array(), n) : text;
     n->assigned = true;
     calculate(n);
+    // C7-MTAIL-01: standalone TextButton setters own the measured text bounds.
+    if (n->type == "TextButton") n->size = n->run.size;
     layout(n);
 }
 std::string UI::localize(const std::string &text, const J &args, Node *n) {

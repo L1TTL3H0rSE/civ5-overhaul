@@ -46,12 +46,13 @@ static void coreHook(lua_State *L, lua_Debug *where) {
             if (lua_getinfo(L, "Sl", &caller) && caller.currentline > 0) {
                 row["source"] = caller.source ? caller.source : ""; row["line"] = caller.currentline; break;
             }
-        if (where->event == LUA_HOOKCALL) {
-            row["arguments"] = J::array();
+        {
+            const char *key = where->event == LUA_HOOKCALL ? "arguments" : "stack_at_return";
+            row[key] = J::array();
             for (int i = 1; i <= top; ++i) {
                 J arg = J::object(); int type = lua_type(L, i); arg["type"] = lua_typename(L, type);
                 if (type == LUA_TNUMBER || type == LUA_TSTRING || type == LUA_TBOOLEAN || type == LUA_TNIL) arg["value"] = host->get(L, i);
-                row["arguments"].add(arg);
+                row[key].add(arg);
             }
         }
         std::string line = row.dump() + "\n";
@@ -79,6 +80,10 @@ void startCoreTrace(LuaHost &host) {
     std::set<const void *> seen;
     for (auto i = host.coreGlobals.begin(); i != host.coreGlobals.end(); ++i) {
         lua_getglobal(host.state, i->c_str()); registeredFunctions(host.state, -1, *i, seen, 0); lua_pop(host.state, 1);
+    }
+    const char *installed[] = {"UI", "PreGame", "Locale"};
+    for (int i = 0; i < 3; ++i) {
+        lua_getglobal(host.state, installed[i]); registeredFunctions(host.state, -1, installed[i], seen, 0); lua_pop(host.state, 1);
     }
     lua_pushlightuserdata(host.state, &host); lua_setfield(host.state, LUA_REGISTRYINDEX, "C4b.core_trace_owner");
     traceCoreThread(host.state);
