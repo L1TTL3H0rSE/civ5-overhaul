@@ -1599,5 +1599,64 @@
     ]
   },
   "retained_receipt_source": "repo/stand/evidence/cl7-vocabulary.json",
-  "retained_native_textkey_source": "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace"
+  "retained_native_textkey_source": "repo/stand/evidence/r2-localization-arguments.json:textkey_extension.reference_trace",
+  "selected_key_CL7_receipts": [],
+  "unit_combat_textkey_examples": [
+    {
+      "ID": 0,
+      "Type": "UNITCOMBAT_RECON",
+      "Description": "TXT_KEY_UNITCOMBAT_RECON",
+      "localized_description": "Recon",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 1,
+      "Type": "UNITCOMBAT_ARCHER",
+      "Description": "TXT_KEY_UNITCOMBAT_ARCHER",
+      "localized_description": "Archery",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 2,
+      "Type": "UNITCOMBAT_MOUNTED",
+      "Description": "TXT_KEY_UNITCOMBAT_MOUNTED",
+      "localized_description": "Mounted",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 3,
+      "Type": "UNITCOMBAT_MELEE",
+      "Description": "TXT_KEY_UNITCOMBAT_MELEE",
+      "localized_description": "Melee",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 4,
+      "Type": "UNITCOMBAT_SIEGE",
+      "Description": "TXT_KEY_UNITCOMBAT_SIEGE",
+      "localized_description": "Siege",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 5,
+      "Type": "UNITCOMBAT_GUN",
+      "Description": "TXT_KEY_UNITCOMBAT_GUN",
+      "localized_description": "Gunpowder",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 6,
+      "Type": "UNITCOMBAT_ARMOR",
+      "Description": "TXT_KEY_UNITCOMBAT_ARMOR",
+      "localized_description": "Armored",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    },
+    {
+      "ID": 7,
+      "Type": "UNITCOMBAT_HELICOPTER",
+      "Description": "TXT_KEY_UNITCOMBAT_HELICOPTER",
+      "localized_description": "Helicopter",
+      "scope": "DATA rows; not the runtime unit selected by TechPanel"
+    }
+  ]
 }

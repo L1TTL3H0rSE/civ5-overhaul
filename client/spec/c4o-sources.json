@@ -2626,5 +2626,72 @@
     "Original game/engine execution NOT RUN.",
     "Area-level BINARY prose is derived; no decompilation, addresses or instruction text is delivered.",
     "Static evidence retained from October12 is re-read against matching current hashes; fresh tool counts and gates are in c4o-provenance."
-  ]
+  ],
+  "localization_import_identity": [
+    {
+      "file": "CivilizationV_DX11.exe",
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "dlls": [
+        "CvLocalizationWin32Final Release.dll"
+      ],
+      "imported_symbols": [
+        "?GetType@Language@Localization@@QBEPBDXZ",
+        "?GetCurrentLanguage@Localization@@YAABVLanguage@1@XZ",
+        "??1String@Localization@@UAE@XZ",
+        "?toUTF8@String@Localization@@QAEPBDXZ",
+        "?ConvertUTCDateTimetoLocalTZDateTime@Localization@@YA?AVString@1@AAU_SYSTEMTIME@@PBD1@Z",
+        "?Lookup@Localization@@YA?AVString@1@PBD@Z",
+        "?PushArgument@String@Localization@@QAE_NPBD@Z",
+        "?PushArgument@String@Localization@@QAE_NH@Z",
+        "??0String@Localization@@QAE@PBDI@Z",
+        "?PushArgument@String@Localization@@QAE_NN@Z",
+        "?GetLanguageType@StringDictionary@Localization@@QBEPBDI@Z",
+        "?GetCurrentLanguageIndex@StringDictionary@Localization@@QBEIXZ",
+        "?GetStringDictionary@Localization@@YAABVStringDictionary@1@XZ",
+        "?toUTF8@String@Localization@@QAEPBDAAIH@Z",
+        "?HasKey@StringDictionary@Localization@@QBE_NPBDII@Z",
+        "?IsEmpty@String@Localization@@QBE_NXZ",
+        "??0String@Localization@@QAE@PBD@Z",
+        "?Compare@Language@Localization@@QBE_NPBDI0IAAH@Z",
+        "?GetLanguageDisplayName@StringDictionary@Localization@@QBEPBDI@Z",
+        "?GetLanguageCount@StringDictionary@Localization@@QBEIXZ",
+        "?LookupLanguage@StringDictionary@Localization@@QBE?AVString@2@PBDI@Z",
+        "?SetCurrentLanguage@Localization@@YA_NPBD@Z",
+        "?NotifyDatabaseUpdated@StringDictionary@Localization@@QBEXXZ",
+        "??4String@Localization@@QAEAAV01@ABV01@@Z",
+        "??0String@Localization@@QAE@XZ",
+        "?InitializeDictionary@Localization@@YA_NAAVConnection@Database@@PBD1_N@Z",
+        "?Shutdown@Localization@@YA_NXZ",
+        "?SetLogger@Localization@@YAXPAVILocalizationLogger@1@@Z",
+        "?Initialize@Localization@@YA_NPB_WAAVConnection@Database@@PBD2_N@Z",
+        "?ShutdownDictionary@Localization@@YA_NXZ"
+      ]
+    },
+    {
+      "file": "CvGameCore_Expansion2.dll",
+      "sha256": "4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37",
+      "dlls": [
+        "CvLocalizationWin32Final Release.dll"
+      ],
+      "imported_symbols": [
+        "??0String@Localization@@QAE@ABV01@@Z",
+        "??0String@Localization@@QAE@PBD@Z",
+        "??0String@Localization@@QAE@XZ",
+        "??1String@Localization@@UAE@XZ",
+        "??4String@Localization@@QAEAAV01@ABV01@@Z",
+        "??4String@Localization@@QAEAAV01@PBD@Z",
+        "?Empty@String@Localization@@2V12@A",
+        "?IsEmpty@String@Localization@@QBE_NXZ",
+        "?Lookup@Localization@@YA?AVString@1@PBD@Z",
+        "?PushArgument@String@Localization@@QAE_NABV12@@Z",
+        "?PushArgument@String@Localization@@QAE_NH@Z",
+        "?PushArgument@String@Localization@@QAE_NM@Z",
+        "?PushArgument@String@Localization@@QAE_NPBD@Z",
+        "?PushArgument@String@Localization@@QAE_NPBDI@Z",
+        "?toUTF8@String@Localization@@QAEPBDAAIH@Z",
+        "?toUTF8@String@Localization@@QAEPBDXZ"
+      ]
+    }
+  ],
+  "localization_import_qualification": "Both modules use the same localization DLL; their overload sets differ. EXE ToNumber specifically uses double, VP imports float/int/text; CL7 adapter must select double type3."
 }

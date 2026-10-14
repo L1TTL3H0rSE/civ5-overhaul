@@ -1,0 +1,475 @@
+{
+  "schema": "C4o-context-outcomes-1",
+  "provenance": "CORPUS/DATA/BINARY by linked family; not runtime results",
+  "qualification": "11 primary recorded causes covered,6 partial/open,2 correctly deferred; no new full context or pixel PASS",
+  "contexts": [
+    {
+      "id": 7,
+      "context": "InGame/CityBannerManager",
+      "disposition": "OPEN",
+      "expected_outcome": "No invented Z value. Existing XY/projection arithmetic remains usable with a real composed height sample.",
+      "remaining_owner": "C6h loaded composed terrain/anchor provider; engine/world.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/CityBannerManager",
+          "diagnostic": "MEASURE-C6H-HEIGHT: loaded composed raster unavailable"
+        },
+        {
+          "api": "GridToWorld",
+          "context": "InGame/CityBannerManager",
+          "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua",
+          "line": 998,
+          "diagnostic": "MEASURE-C6H-HEIGHT: loaded composed raster unavailable"
+        }
+      ],
+      "source_lua_sha256": "27f983386914e27f052006e8f944a8890bf4d9515428d17f068a853bcc4bc763"
+    },
+    {
+      "id": 14,
+      "context": "InGame/WorldView/MiniMapPanel",
+      "disposition": "COVERED cause",
+      "expected_outcome": "`GetHotKeyDescription(\"KB_F10\",0,0,0)` returns exactly `\"F10\"`; source produces the strategic-view tooltip and proceeds with ordinary initialization. Other keys do not get guessed labels.",
+      "remaining_owner": "Nested legend Stack invalidation/offset layout and later callbacks remain separate. Client.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Locale.GetHotKeyDescription",
+          "context": "InGame/WorldView/MiniMapPanel",
+          "source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+          "line": 652,
+          "diagnostic": "CL-C4G-LOCALIZATION for localized transforms; literal string rules are computational: provider unavailable for Locale.GetHotKeyDescription (C2-LOCALE-01)"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/WorldView/MiniMapPanel",
+          "source": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+          "source_sha256": "09707d3cb34e041eb0b74bb149acc879ad0f15c13a9fbf4bb6cedf7723a07529",
+          "line": null,
+          "diagnostic": "CL-C4G-LOCALIZATION for localized transforms; literal string rules are computational: provider unavailable for Locale.GetHotKeyDescription (C2-LOCALE-01)"
+        }
+      ],
+      "source_lua_sha256": "09707d3cb34e041eb0b74bb149acc879ad0f15c13a9fbf4bb6cedf7723a07529"
+    },
+    {
+      "id": 16,
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Icon-bearing dropdown entries call ordinary Button:SetText(false), clearing text while retaining their icon; no error from a checked-string-only shim.",
+      "remaining_owner": "CL8 synchronous ICvEngineScriptSystem1 integration remains required. Client receiver plus engine bridge.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean)"
+        },
+        {
+          "api": "LuaEvents.RequestRefreshAdditionalInformationDropdownEntries.__call",
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+          "line": 1834,
+          "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean)"
+        },
+        {
+          "api": "Lua.callback",
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean)"
+        }
+      ],
+      "source_lua_sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    {
+      "id": 19,
+      "context": "InGame/WorldView/UnitPanel",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Ordinary Button:SetColor accepts the source damage-derived RGBA through its concrete receiver. Main-unit and small-unit damage formulas stay distinct.",
+      "remaining_owner": "Later callbacks, world anchors and state rasterization are not certified. Client.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/WorldView/UnitPanel",
+          "diagnostic": "UNKNOWN SetColor receiver Button"
+        },
+        {
+          "api": "Control.SetColor",
+          "context": "InGame/WorldView/UnitPanel",
+          "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+          "line": 450,
+          "diagnostic": "UNKNOWN SetColor receiver Button"
+        }
+      ],
+      "source_lua_sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "id": 20,
+      "context": "InGame/WorldView/MPList",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Name:SetColorByName uses a four-color palette lookup. Under the unchanged owner registrations, `White` and `COLOR_NEGATIVE_TEXT` miss and copy the context default Beige_Black_Alpha.",
+      "remaining_owner": "No single-color/DB fallback; dynamic palette changes and pixels need observation. Client.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Control.SetColorByName",
+          "context": "InGame/WorldView/MPList",
+          "source": "@mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+          "line": 219,
+          "diagnostic": "UNKNOWN named palette outside initialized C2f label contract"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/WorldView/MPList",
+          "source": "mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+          "source_sha256": "e6cebdc850f0007b543b290d70078722c30e59e86f7f3ffec1fa7192b1446455",
+          "line": null,
+          "diagnostic": "UNKNOWN named palette outside initialized C2f label contract"
+        }
+      ],
+      "source_lua_sha256": "e6cebdc850f0007b543b290d70078722c30e59e86f7f3ffec1fa7192b1446455"
+    },
+    {
+      "id": 28,
+      "context": "InGame/WorldView/InfoCorner/TechPanel",
+      "disposition": "COVERED cause",
+      "expected_outcome": "`TXT_KEY_PRODUCTION_UNIT_COMBAT_CLASS` accepts its textkey argument and produces the localized combat-class text through the qualified core formatter.",
+      "remaining_owner": "Preserve argument arity/types and actual key rows; later calls unmeasured. Client/core adapter.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Locale.Lookup",
+          "context": "InGame/WorldView/InfoCorner/TechPanel",
+          "source": "@mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",
+          "line": 807,
+          "diagnostic": "UNKNOWN localization mode textkey"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/WorldView/InfoCorner/TechPanel",
+          "source": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+          "source_sha256": "5efa549540384208614b172ef0c994dde35f025d25471947efd991f53c162769",
+          "line": null,
+          "diagnostic": "UNKNOWN localization mode textkey"
+        }
+      ],
+      "source_lua_sha256": "5efa549540384208614b172ef0c994dde35f025d25471947efd991f53c162769"
+    },
+    {
+      "id": 30,
+      "context": "InGame/WorldView/DiploCorner",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Its additional-information gather callback survives the same NotificationPanel boolean setter path as row16. Locale.Lookup continues returning strings.",
+      "remaining_owner": "Same independent GameEvents engine integration as row16.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/WorldView/DiploCorner",
+          "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean)"
+        },
+        {
+          "api": "LuaEvents.AdditionalInformationDropdownGatherEntries.__call",
+          "context": "InGame/WorldView/DiploCorner",
+          "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+          "line": 49,
+          "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1814: bad argument #1 to 'SetText' (string expected, got boolean)"
+        }
+      ],
+      "source_lua_sha256": "4ad27e04101883058e8b27792143ababb2f7052bdb81082a53fee6376fae4159"
+    },
+    {
+      "id": 35,
+      "context": "InGame/WorldView/Tutorial",
+      "disposition": "PARTIAL",
+      "expected_outcome": "Exact dependency is `ICvEngineUtility1::GetTutorialLevel(void)` via `CvLuaGame::lGetTutorialLevel`; one integer-valued Lua result. Keep containment until the loaded service is qualified.",
+      "remaining_owner": "CL-C4O-TUTORIAL: engine service and initialization. Cached OptionsManager state is insufficient; existing CL6 exits78.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "include",
+          "context": "InGame/WorldView/Tutorial",
+          "source": "@game/Assets/UI/InGame/Tutorial.lua",
+          "line": 26,
+          "diagnostic": "include execution failed game/Assets/Tutorial/lua/TutorialEngine.lua"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/WorldView/Tutorial",
+          "source": "game/Assets/Tutorial/lua/TutorialEngine.lua",
+          "source_sha256": "bb30516b7a9e567b29525b8f39c296c76c28cf9e4307f40edcff32d80ec81d3e",
+          "line": 543,
+          "diagnostic": "game/Assets/Tutorial/lua/TutorialEngine.lua:543: CL6-TUTORIAL-LEVEL: Game.GetTutorialLevel() terminates this CL6 bundle at engine.GetTutorialLevel; C4m c4m-includes exit 78 retained"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/WorldView/Tutorial",
+          "source": "game/Assets/UI/InGame/Tutorial.lua",
+          "source_sha256": "a665a7f8a332f3fd9cb3b1b50d4e40a4555ba4003f9936d695d4d65228ca80b0",
+          "line": null,
+          "diagnostic": "include execution failed game/Assets/Tutorial/lua/TutorialEngine.lua"
+        }
+      ],
+      "source_lua_sha256": "a665a7f8a332f3fd9cb3b1b50d4e40a4555ba4003f9936d695d4d65228ca80b0"
+    },
+    {
+      "id": 37,
+      "context": "InGame/TechTree",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Selected TechButtonInclude.SetupUnitButton calls UI.GetUnitPortraitIcon with the actual owner. Use owner-team era selection and independent art-index overrides; the 120 DATA projections supply expected pairs.",
+      "remaining_owner": "Real team era remains a core read. Combined culture/era and invalid owners stay outside the loaded era-only set. Client/art provider.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/TechTree",
+          "diagnostic": "MEASURE-C4L-UNIT-ART-ERA: only loaded no-era unit art is qualified"
+        },
+        {
+          "api": "UI.GetUnitPortraitIcon",
+          "context": "InGame/TechTree",
+          "source": "@mods/(1) Community Patch/Core Files/Overrides/Includes/TechButtonInclude.lua",
+          "line": 205,
+          "diagnostic": "MEASURE-C4L-UNIT-ART-ERA: only loaded no-era unit art is qualified"
+        }
+      ],
+      "source_lua_sha256": "7b51133df42561bec513a374132aeb1273aba7354e204bed42712ae3fac0ec3f"
+    },
+    {
+      "id": 67,
+      "context": "InGame/EconomicOverview/EconomicGeneralInfo",
+      "disposition": "COVERED cause",
+      "expected_outcome": "First TotalGoldValue and subsequent decimal paths forward exact doubles/patterns through CL7. Preserve source /100 and #,##0.00, including eager tooltip calculations.",
+      "remaining_owner": "A zero paid-unit denominator is an explicit nonfinite source boundary, not permission to invent 0. Client/core adapter; later source completion unmeasured.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/EconomicOverview/EconomicGeneralInfo",
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00"
+        },
+        {
+          "api": "Locale.ToNumber",
+          "context": "InGame/EconomicOverview/EconomicGeneralInfo",
+          "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua",
+          "line": 14,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00"
+        },
+        {
+          "api": "Lua.callback",
+          "context": "InGame/EconomicOverview/EconomicGeneralInfo",
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00"
+        },
+        {
+          "api": "Locale.ToNumber",
+          "context": "InGame/EconomicOverview/EconomicGeneralInfo",
+          "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatDecimalTimes100.lua",
+          "line": 14,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0.00"
+        }
+      ],
+      "source_lua_sha256": "a8bda280791e8720e8b369fcc67b38a6885b56d0ba8cc86eef839ae8831bc3bc"
+    },
+    {
+      "id": 71,
+      "context": "InGame/DiploOverview/RelationsPanel",
+      "disposition": "PARTIAL",
+      "expected_outcome": "Reached city-state textkey strings can format correctly with the actual argument list.",
+      "remaining_owner": "`CivSymbolsColor32_DLC_04.dds` is independently absent from eligible mounts. Fix mount/asset qualification separately. Do not silently repair old missing-argument diagnostics from a different run.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/DiploOverview/RelationsPanel",
+          "diagnostic": "UNKNOWN localization mode textkey"
+        },
+        {
+          "api": "Locale.ConvertTextKey",
+          "context": "InGame/DiploOverview/RelationsPanel",
+          "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+          "line": 603,
+          "diagnostic": "UNKNOWN localization mode textkey"
+        },
+        {
+          "api": "Lua.callback",
+          "context": "InGame/DiploOverview/RelationsPanel",
+          "diagnostic": "asset absent from eligible mounts: CivSymbolsColor32_DLC_04.dds"
+        },
+        {
+          "api": "Control.SetTextureOffsetVal",
+          "context": "InGame/DiploOverview/RelationsPanel",
+          "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/EUI_core_library.lua",
+          "line": 603,
+          "diagnostic": "asset absent from eligible mounts: CivSymbolsColor32_DLC_04.dds"
+        }
+      ],
+      "source_lua_sha256": "44f7c72b20525a017f1383fd2c1db68d81551b3d9866607c6a5221fbca2d8535"
+    },
+    {
+      "id": 76,
+      "context": "InGame/EndGameMenu/EndGameReplay",
+      "disposition": "DEFERRED",
+      "expected_outcome": "Remains ordinary NOT RUN as a hidden DeferLoad child.",
+      "remaining_owner": "A real replay lifecycle is required; forcing it for a higher completion count is not authorized.",
+      "c4m_source_status": "DEFERRED",
+      "c4m_failures": [],
+      "source_lua_sha256": null
+    },
+    {
+      "id": 77,
+      "context": "InGame/EndGameMenu/EndGameDemographics",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Shared winning Demographics.lua forwards grouping patterns for value/best/average/worst and # for ranks; literal-percent approval/literacy paths preserve units.",
+      "remaining_owner": "Existing source lifecycle, actual owner reads and later calls remain unchanged/unmeasured.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Locale.ToNumber",
+          "context": "InGame/EndGameMenu/EndGameDemographics",
+          "source": "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+          "line": 131,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/EndGameMenu/EndGameDemographics",
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+          "source_sha256": "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9",
+          "line": null,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+        }
+      ],
+      "source_lua_sha256": "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9"
+    },
+    {
+      "id": 78,
+      "context": "InGame/Demographics",
+      "disposition": "COVERED cause",
+      "expected_outcome": "Same contract as77; do not replace Lua aggregation or source arithmetic with client-generated values.",
+      "remaining_owner": "Later context/render completion remains unmeasured.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Locale.ToNumber",
+          "context": "InGame/Demographics",
+          "source": "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+          "line": 131,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/Demographics",
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+          "source_sha256": "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9",
+          "line": null,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,###,###,###"
+        }
+      ],
+      "source_lua_sha256": "3300ce42ca6ccd96cadae60dcc8ff8c9cd23b75fe53a696db64acf1e72e679e9"
+    },
+    {
+      "id": 95,
+      "context": "InGame/CultureOverview",
+      "disposition": "PARTIAL",
+      "expected_outcome": "CL7 supports float argument vocabulary, so the earlier CL6 float limitation has a named newer provider capability.",
+      "remaining_owner": "The exact `City.GetYieldRateTooltip(6)` path has not been rerun on a compatible CL7/CL8 bundle. Do not remove containment from the pinned CL6 hash merely because separate float vectors pass. Engine/integration.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua chunk",
+          "context": "InGame/CultureOverview",
+          "source": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.lua",
+          "source_sha256": "24cf1fc1ce3aab395413d4261d00247f294c5e7f4315ad2b45287c8686e482f8",
+          "line": 845,
+          "diagnostic": "... Vox Populi/Core Files/Overrides/CultureOverview.lua:845: CL6-LOCALIZATION-FLOAT: City.GetYieldRateTooltip(6) terminates this CL6 bundle at PushArgument(float); C4i c4i-vfs exit 78 retained"
+        }
+      ],
+      "source_lua_sha256": "24cf1fc1ce3aab395413d4261d00247f294c5e7f4315ad2b45287c8686e482f8"
+    },
+    {
+      "id": 103,
+      "context": "InGame/TopPanel",
+      "disposition": "COVERED cause",
+      "expected_outcome": "First `GetScienceTimes100` в†’ floor(value/100) в†’ ToNumber #,##0 returns through the shared formatter. Source can proceed to gold/happiness/faith/culture and final stack resize. Follow every raw call and setter in c4o-hud-paths.json.",
+      "remaining_owner": "Standalone TextButton bounds/overlap and full preview acceptance remain UNKNOWN. Hover ToUpper routes additionally need CL-C4O-CASE. IGE caption needs a new localization snapshot.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "Lua.callback",
+          "context": "InGame/TopPanel",
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0"
+        },
+        {
+          "api": "Locale.ToNumber",
+          "context": "InGame/TopPanel",
+          "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+          "line": 15,
+          "diagnostic": "CL-C4G-LOCALIZATION: qualified installed localization transform unavailable: ToNumber pattern=#,##0"
+        }
+      ],
+      "source_lua_sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "id": 104,
+      "context": "InGame/GameMenu",
+      "disposition": "PARTIAL",
+      "expected_outcome": "Preserve exact engine-backed PreGame.IsVictory and other session reads; native upper-mode route is identified.",
+      "remaining_owner": "Loaded PreGame service plus CL-C4O-CASE. Current CL7 lacks upper/lower; no fabricated victory flags or host case substitute.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "PreGame.IsVictory",
+          "context": "InGame/GameMenu",
+          "source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "line": 364,
+          "diagnostic": "CL-C4G-PREGAME: shared loaded PreGame interface unavailable: IsVictory"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/GameMenu",
+          "source": "game/Assets/UI/InGame/Menus/GameMenu.lua",
+          "source_sha256": "b61b000032615d4d4a4b9ed4acae375492acaf25b181971e6c0c17df12826aee",
+          "line": null,
+          "diagnostic": "CL-C4G-PREGAME: shared loaded PreGame interface unavailable: IsVictory"
+        }
+      ],
+      "source_lua_sha256": "b61b000032615d4d4a4b9ed4acae375492acaf25b181971e6c0c17df12826aee"
+    },
+    {
+      "id": 110,
+      "context": "InGame/GameMenu/TouchControlsMenu",
+      "disposition": "DEFERRED",
+      "expected_outcome": "Remains ordinary NOT RUN without a real touch session.",
+      "remaining_owner": "Source-owned touch/lifecycle predicate.",
+      "c4m_source_status": "DEFERRED",
+      "c4m_failures": [],
+      "source_lua_sha256": null
+    },
+    {
+      "id": 118,
+      "context": "InGame/DebugMenu/DebugMode_Panel",
+      "disposition": "OPEN",
+      "expected_outcome": "Preserve the qualified art registry data; do not invent mode/scale metadata to fill unavailable native entries.",
+      "remaining_owner": "C4j/C4l ordered native art registry mode/scale provider; future bounded observation.",
+      "c4m_source_status": "CONSTRUCTED",
+      "c4m_failures": [
+        {
+          "api": "ArtInfo.unavailable",
+          "context": "InGame/DebugMenu/DebugMode_Panel",
+          "source": "@game/Assets/UI/InGame/DebugMode.lua",
+          "line": 197,
+          "diagnostic": "CL-C4G-ART-DATA: ordered native art registry unavailable"
+        },
+        {
+          "api": "Lua chunk",
+          "context": "InGame/DebugMenu/DebugMode_Panel",
+          "source": "game/Assets/UI/InGame/DebugMode.lua",
+          "source_sha256": "2abdde6b6239a9b3fe64158d9c8ec04e3b1e4e9591503212d52f7ff9998071b2",
+          "line": null,
+          "diagnostic": "CL-C4G-ART-DATA: ordered native art registry unavailable"
+        }
+      ],
+      "source_lua_sha256": "2abdde6b6239a9b3fe64158d9c8ec04e3b1e4e9591503212d52f7ff9998071b2"
+    }
+  ]
+}

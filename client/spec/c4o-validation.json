@@ -1,0 +1,464 @@
+{
+  "utc": "2026-10-14T18:42:17.057863+00:00",
+  "results": [
+    {
+      "suite": "c2",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "C2-AUDIO-menu: 9 vectors\nC2-DB: 19 vectors\nC2-DEFAULTS: 14 vectors\nC2-EDIT: 23 vectors\nC2-ENV: 34 vectors\nC2-EVENT: 14 vectors\nC2-GAME-menu: 32 vectors\nC2-GAMECORE-exposure: 12 vectors\nC2-INPUT: 10 vectors\nC2-INSTANCE: 24 vectors\nC2-LAYOUT: 91 vectors\nC2-LIFETIME: 6 vectors\nC2-LOAD: 44 vectors\nC2-LOCALE: 50 vectors\nC2-MOD-menu: 28 vectors\nC2-NET-menu: 7 vectors\nC2-OPTIONS-menu: 17 vectors\nC2-POPUP: 12 vectors\nC2-PREGAME-menu: 18 vectors\nC2-SCALE: 38 vectors\nC2-SCROLL: 15 vectors\nC2-STACK: 14 vectors\nC2-STYLE: 27 vectors\nC2-TEXT: 84 vectors\nC2-TEXTURE: 43 vectors\nC2-TIME: 6 vectors\nC2-TOOLTIP: 16 vectors\nC4-ANIMATION: 35 vectors\nC4-ARTREG: 36 vectors\nC4-AUTOSIZE: 15 vectors\nC4-CALLBACKS: 24 vectors\nC4-CONTROL: 51 vectors\nC4-CORE: 6 vectors\nC4-DATA: 15 vectors\nC4-ENV: 6 vectors\nC4-EVENT: 13 vectors\nC4-EXPORTS: 26 vectors\nC4-GLYPHS: 15 vectors\nC4-HANDLES: 87 vectors\nC4-LOAD: 8 vectors\nC4-MINIMAP: 8 vectors\nC4-MOTION: 21 vectors\nC4-NATIVEUI: 73 vectors\nC4-OPTIONS: 57 vectors\nC4-PROFILE: 15 vectors\nC4-PROGRESS: 23 vectors\nC4-PROTOCOLS: 57 vectors\nC4-PROVIDERS: 24 vectors\nC4-RENDERAPI: 45 vectors\nC4-SESSION: 30 vectors\nC4-SETTINGS: 21 vectors\nC4-SIGNALS: 69 vectors\nC4-SOURCES: 32 vectors\nC4-STATE: 16 vectors\nC4-SURFACE: 39 vectors\nC4-TEXTBUTTON: 10 vectors\nC4-UNICODE: 21 vectors\nC4-VFS: 39 vectors\nC4-WIDGETS: 40 vectors\nC5-COMMAND: 28 vectors\nC5-DIRTY: 14 vectors\nC5-EVENT: 25 vectors\nC5-INPUT: 10 vectors\nC5-NOTIFY: 20 vectors\nC5-POPUP: 15 vectors\nC5-SELECT: 12 vectors\nC5-TURN: 32 vectors\nPASS: 67 families, 1840 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c2",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 67 synthetic family sets; 68 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "3d",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "S1-ANIMATION: 39 vectors\nS1-GRANNY: 66 vectors\nS1-HEX: 28 vectors\nS1-MATERIAL: 30 vectors\nS1-MESH: 31 vectors\nS1-PLOT: 30 vectors\nS1-SKELETON: 33 vectors\nS1-TERRAIN: 46 vectors\nPASS: 8 families, 303 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "3d",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 8 synthetic family sets; 27 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "sv",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "C6-ART: 53 vectors\nC6-BORDERS: 185 vectors\nC6-CAMERA: 50 vectors\nC6-CITIES: 38 vectors\nC6-FOG: 55 vectors\nC6-GRID: 15 vectors\nC6-HEX: 24 vectors\nC6-INPUT: 29 vectors\nC6-LAYERS: 44 vectors\nC6-PATH: 12 vectors\nC6-PICK: 64 vectors\nC6-PIPELINE: 90 vectors\nC6-PLOT: 42 vectors\nC6-RIVERS: 166 vectors\nC6-ROUTES: 17 vectors\nC6-TERRAIN: 70 vectors\nC6-UNITS: 93 vectors\nC6-VIEW: 21 vectors\nPASS: 18 families, 1068 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "sv",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 18 synthetic family sets; 34 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "m4",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "C7-CHOICE: 24 vectors\nC7-DIPLO: 18 vectors\nC7-NOTIFY: 16 vectors\nC7-POPUP: 13 vectors\nC7-RELOAD: 19 vectors\nC7-SAVE: 49 vectors\nC7-TIMER: 19 vectors\nC7-TURN: 21 vectors\nC7-UNIT: 12 vectors\nPASS: 9 families, 191 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "m4",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 9 synthetic family sets; 28 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c5c",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "c5c-autosave: 22 vectors\nc5c-endturn: 49 vectors\nc5c-loadflow: 19 vectors\nc5c-mode: 28 vectors\nc5c-popupq: 41 vectors\nc5c-savewrap: 17 vectors\nc5c-turnclock: 24 vectors\nPASS: 7 families, 200 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c5c",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 7 synthetic family sets; 30 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c4l",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "c4l-artlabels: 10 vectors\nc4l-gameevents: 53 vectors\nc4l-lifecycle: 20 vectors\nc4l-receivers: 10 vectors\nc4l-richtext: 48 vectors\nc4l-session: 16 vectors\nc4l-uniticons: 15 vectors\nc4l-world: 50 vectors\nPASS: 8 families, 222 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c4l",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 8 synthetic family sets; 59 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c6h",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "c6h-camera3d: 44 vectors\nc6h-pick3d: 31 vectors\nc6h-world: 66 vectors\nPASS: 3 families, 141 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c6h",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 3 synthetic family sets; 34 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c5e",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "c5e-diploans: 39 vectors\nc5e-diplocase: 12 vectors\nc5e-diploexit: 24 vectors\nc5e-diplotext: 10 vectors\nc5e-diploui: 27 vectors\nPASS: 5 families, 112 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c5e",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 5 synthetic family sets; 44 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c4o",
+      "self_test": false,
+      "exit": 0,
+      "stdout": "c4o-button: 20 vectors\nc4o-hudnumbers: 53 vectors\nc4o-locale: 108 vectors\nc4o-modtext: 12 vectors\nc4o-palette: 10 vectors\nc4o-tutorial: 10 vectors\nc4o-unitera: 134 vectors\nPASS: 7 families, 347 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "suite": "c4o",
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 7 synthetic family sets; 54 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    }
+  ],
+  "baseline_files": 125,
+  "baseline_vectors": 4077,
+  "baseline_byte_hashes_unchanged": 117,
+  "changed": [],
+  "schema": "C4o-validation-1",
+  "role": "ANALYST",
+  "qualification": "Document checks and DATA reproduction only; engine/game/client/original DLL behavior NOT RUN",
+  "new_rules": 41,
+  "resolved_rules": 34,
+  "unknown_rules": 7,
+  "new_families": 7,
+  "new_vectors": 347,
+  "all_families": 132,
+  "all_vectors": 4424,
+  "covered_primary_causes": 11,
+  "dispositions": 19,
+  "tools": {
+    "new_ghidra11_batches": 0,
+    "rea_status_calls": 2,
+    "rea_analysis_queries": 0,
+    "rea_open_calls": 0,
+    "retained_ghidra11_batches": 18,
+    "retained_rea_evidence_records": 17,
+    "rea_final_open": false
+  },
+  "gate_checks": [
+    {
+      "utc": "2026-10-14T18:22:47.2141084Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6834.125,
+      "c_free_gb": 65.83361053466797,
+      "d_free_gb": 93.6537857055664,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:23:47.7957122Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7725.2578125,
+      "c_free_gb": 65.84062957763672,
+      "d_free_gb": 93.53384780883789,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:24:48.0850862Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6475.15234375,
+      "c_free_gb": 65.84051513671875,
+      "d_free_gb": 93.40524673461914,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:25:48.3995646Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7536.09765625,
+      "c_free_gb": 65.83963394165039,
+      "d_free_gb": 93.27861785888672,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:26:48.6866915Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7666.265625,
+      "c_free_gb": 65.8377571105957,
+      "d_free_gb": 93.14486312866211,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:27:48.9752111Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7574.0234375,
+      "c_free_gb": 65.83713150024414,
+      "d_free_gb": 93.0181999206543,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:28:49.2632962Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7826.12109375,
+      "c_free_gb": 65.82406234741211,
+      "d_free_gb": 92.88444137573242,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:29:49.5550737Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7161.1953125,
+      "c_free_gb": 65.8161735534668,
+      "d_free_gb": 92.7647933959961,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:30:49.8574462Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6669.171875,
+      "c_free_gb": 65.79390716552734,
+      "d_free_gb": 92.62405395507812,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:31:50.1611391Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7791.07421875,
+      "c_free_gb": 65.80559539794922,
+      "d_free_gb": 92.50443267822266,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:32:50.4468964Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7627.5078125,
+      "c_free_gb": 65.80534362792969,
+      "d_free_gb": 92.36351776123047,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:33:50.7288685Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7695.4296875,
+      "c_free_gb": 65.80513763427734,
+      "d_free_gb": 92.23673248291016,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:34:07.4443136Z",
+      "operation": "C4o contract DATA extraction writes",
+      "free_commit_mb": 7678.140625,
+      "c_free_gb": 65.8051528930664,
+      "d_free_gb": 92.15229415893555,
+      "pass": true
+    },
+    {
+      "utc": "2026-10-14T18:34:51.0085403Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7367.83203125,
+      "c_free_gb": 65.80377960205078,
+      "d_free_gb": 92.10293197631836,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:35:51.2997036Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7453.52734375,
+      "c_free_gb": 65.80216598510742,
+      "d_free_gb": 91.98327255249023,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:36:51.5866304Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7426.06640625,
+      "c_free_gb": 65.80179595947266,
+      "d_free_gb": 91.8424186706543,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:37:51.8827782Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7320.50390625,
+      "c_free_gb": 65.80025482177734,
+      "d_free_gb": 91.72280883789062,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:38:52.1695571Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7220.48046875,
+      "c_free_gb": 65.58121109008789,
+      "d_free_gb": 91.58203125,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:39:52.4529439Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6320.19140625,
+      "c_free_gb": 64.70481491088867,
+      "d_free_gb": 91.54255294799805,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:40:52.7688807Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 578.01171875,
+      "c_free_gb": 65.67235946655273,
+      "d_free_gb": 91.54255294799805,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:41:53.1876786Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 4865.05078125,
+      "c_free_gb": 68.25637435913086,
+      "d_free_gb": 91.54255294799805,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:42:53.4811262Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6998.69921875,
+      "c_free_gb": 68.03794479370117,
+      "d_free_gb": 91.47538757324219,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:43:53.7665793Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6939.36328125,
+      "c_free_gb": 68.0361099243164,
+      "d_free_gb": 91.3585090637207,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:44:54.0634434Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 7013.16796875,
+      "c_free_gb": 67.82315826416016,
+      "d_free_gb": 91.22000885009766,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:45:54.3497452Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6731.8671875,
+      "c_free_gb": 67.82107925415039,
+      "d_free_gb": 91.09818267822266,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:46:54.6510893Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6645.67578125,
+      "c_free_gb": 67.78761291503906,
+      "d_free_gb": 90.96497344970703,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:47:54.9294817Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 5075.67578125,
+      "c_free_gb": 67.77347183227539,
+      "d_free_gb": 90.84941101074219,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:48:55.2233771Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 6544.98828125,
+      "c_free_gb": 67.56691360473633,
+      "d_free_gb": 90.76374053955078,
+      "pass": false
+    },
+    {
+      "utc": "2026-10-14T18:49:55.5314725Z",
+      "operation": "C4o resume static refresh MAXMEM=3G",
+      "free_commit_mb": 3617.9140625,
+      "c_free_gb": 65.21900177001953,
+      "d_free_gb": 90.6612777709961,
+      "pass": false
+    }
+  ],
+  "gate_failed_checks": 28,
+  "gate_cleanup": "Optional fresh analysis withdrawn; own foreground wait cancelled by console interrupt, exit1; no monitor remains",
+  "input_verification": {
+    "utc": "2026-10-14T18:51:27.807626+00:00",
+    "files_verified": 459,
+    "mismatches": [],
+    "dbs": [
+      {
+        "path": "db/modded.db",
+        "bytes": 7582720,
+        "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+      },
+      {
+        "path": "db/localization.db",
+        "bytes": 53306368,
+        "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+      }
+    ],
+    "branch": "codex/C4o",
+    "base": "8cee379c6fba1501f101475615e6490ba6204f77",
+    "gate_wait_session_exit": 1,
+    "gate_wait_ending": "Optional fresh-analysis retry withdrawn; own foreground wait cancelled with console interrupt. No Ghidra/REA analysis launched, no other process targeted."
+  },
+  "final_c4o_checks": [
+    {
+      "self_test": false,
+      "exit": 0,
+      "stdout": "c4o-button: 20 vectors\nc4o-hudnumbers: 53 vectors\nc4o-locale: 108 vectors\nc4o-modtext: 12 vectors\nc4o-palette: 10 vectors\nc4o-tutorial: 10 vectors\nc4o-unitera: 134 vectors\nPASS: 7 families, 347 vectors. Schema/references only; UI behavior NOT RUN.\n",
+      "stderr": ""
+    },
+    {
+      "self_test": true,
+      "exit": 0,
+      "stdout": "PASS: 7 synthetic family sets; 54 rejection cases; rule-name parsing. Schema only.\n",
+      "stderr": ""
+    }
+  ],
+  "new_vector_files": [
+    {
+      "path": "contract-vectors/c4o-button.json",
+      "bytes": 13351,
+      "sha256": "8b0fdc5865f064799d2fa81d1138acfaa0b9e4f74676c30c49c20d7a9f5c9b89"
+    },
+    {
+      "path": "contract-vectors/c4o-hudnumbers.json",
+      "bytes": 39735,
+      "sha256": "e8d5a50c2ab7fee94b3f4e8a8d32f6c88a986ca577c9d3bb3309db5a2c11e511"
+    },
+    {
+      "path": "contract-vectors/c4o-locale.json",
+      "bytes": 91075,
+      "sha256": "c8c338ac21d66626daa1ebdae4e682fa90bb675ee92c009387c9b5be9fdffc01"
+    },
+    {
+      "path": "contract-vectors/c4o-modtext.json",
+      "bytes": 9394,
+      "sha256": "f824a55389e90722d636b5e8799c625b17605ef9e39f8fd6d02ba0a910e5c29f"
+    },
+    {
+      "path": "contract-vectors/c4o-palette.json",
+      "bytes": 18771,
+      "sha256": "8d804a08811162bb146c6f3111b9e57ee3c1681b992da9c0b101c24170c20755"
+    },
+    {
+      "path": "contract-vectors/c4o-tutorial.json",
+      "bytes": 8173,
+      "sha256": "8f130463ce3eeee1b44967767b772ba8a15b9a163ccff6c61f2410e13c0801fd"
+    },
+    {
+      "path": "contract-vectors/c4o-unitera.json",
+      "bytes": 139304,
+      "sha256": "a277142a15c24b9bd7d976007406163246b65db337ad6293f8db3f9159943fa8"
+    }
+  ]
+}
