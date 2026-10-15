@@ -37,7 +37,8 @@ def main():
     commands = []
 
     def run(name, argv, allowed=(0,)):
-        assert usage() < 10 * 1024**3, 'C5d storage budget reached; preserve all attempts'
+        reserve = 2 * 1024**3 if name in ('m2', 'm3') else 0
+        assert usage() + reserve < 10 * 1024**3, 'C5d storage budget/reserve reached; preserve all attempts'
         disk_gate(name)
         start = time.time()
         log = OUT / ('c5d-' + args.step + '-' + name + '.log')
