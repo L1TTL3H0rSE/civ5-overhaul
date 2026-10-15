@@ -9,6 +9,7 @@
 #include "c6_world.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
+#include <memory>
 namespace c3 {
 void startCoreTrace(LuaHost &host);
 void m3CheckLocale(LuaHost &host);
@@ -212,10 +213,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     const char *values[] = {"2", "1", "0"};
     for (int i = 0; i < 3; ++i) require(getenv(vars[i]) && std::string(getenv(vars[i])) == values[i], std::string("M2 environment: ") + vars[i]);
     Core core;
-    core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     require(args.count("--install") && args.count("--mods"), "M2 requires --install and --mods");
     Vfs v(args.find("--install")->second, args.find("--mods")->second, "client/spec", profile);
     UI ui(v, physical.x, physical.y);
+    // Compile the two renderer shaders before retaining the full UI execution
+    // ledger and native game. Both shader and subsequent core-load gates remain.
+    std::auto_ptr<Renderer> rendererOwner;
+    if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
     core.bind(lua);
     lua.initializeCoreFramework();
@@ -348,7 +353,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.layout(ui.root);
         scene.prepare(ui,strategic.plots,camera);
     }
-    Renderer renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false);
+    Renderer &renderer = *rendererOwner;
     if (args.count("--m3")) m3InstallProgress(lua, renderer);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
     if (strategicView) renderer.probe["world"]=scene.report;

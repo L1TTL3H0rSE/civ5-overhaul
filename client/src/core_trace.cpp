@@ -89,9 +89,11 @@ void startCoreTrace(LuaHost &host) {
         lua_getglobal(host.state, installed[i]); registeredFunctions(host.state, -1, installed[i], seen, 0); lua_pop(host.state, 1);
     }
     lua_pushlightuserdata(host.state, &host); lua_setfield(host.state, LUA_REGISTRYINDEX, "C4b.core_trace_owner");
+    host.providerState["live_trace_enabled"] = true;
     traceCoreThread(host.state);
 }
 void stopCoreTrace(LuaHost &host) {
+    host.providerState["live_trace_enabled"] = false;
     for (auto i = host.contexts.begin(); i != host.contexts.end(); ++i) lua_sethook(i->second.thread, NULL, 0, 0);
     lua_sethook(host.state, NULL, 0, 0);
     if (coreLog) { fclose(coreLog); coreLog = NULL; }

@@ -807,6 +807,15 @@ int LuaHost::call(lua_State *L) {
         h->calls[traceIndex]["return_arity"] = results;
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
         m2Trace(*h, "provider exit", h->calls[traceIndex]);
+        // Full database rows are already written and flushed to the live trace.
+        // Keeping a second object tree for every iterator step consumed >10 GiB
+        // before the first C5d frame. Retain identities/counts in the summary.
+        if (h->coreHandle && h->providerState["live_trace_enabled"].boolean() &&
+            (strncmp(name, "DBIterator.", 11) == 0 || strncmp(name, "GameInfoTable.", 14) == 0)) {
+            J &summary = h->calls[traceIndex];
+            summary.o.erase("args"); summary.o.erase("results");
+            summary["payload_trace"] = "m2-execution.jsonl: provider exit with this enter_sequence";
+        }
         return results;
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();

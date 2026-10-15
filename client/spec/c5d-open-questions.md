@@ -21,6 +21,20 @@ call on the pinned CL8 hash. This is containment, not a successful localization
 result. There is no replacement text, omitted argument or invented warscore.
 RelationsPanel was already outside the inherited 106 complete contexts.
 
+## C5D-MEMORY — initial ledger retains duplicate database payloads
+
+The `cl8-locale-guard` run reached its renderer with about 10.65 GB of private
+process memory and waited at the mandatory 6144 MiB shader-compile gate (first
+sample: 3474.625 MiB free). The client preserves the run and checks every 60 s.
+Its summary contains 386,526,562 bytes; the full trace accounts for about 309 MiB
+of successful DBIterator rows and 45 MiB of GameInfoTable rows alone.
+
+The next source revision retains those complete payloads in the already-flushed
+live trace and keeps only their sequence/location metadata in the in-memory
+summary. Renderer initialization also precedes the core load and context census,
+with both shader and core-load gates still enforced. This revision remains
+**NOT RUN** until the active run releases the sole native slot and all gates pass.
+
 ## Continuing C5b gaps
 
 - **C5B-RESUME-UI:** native pending dispatch and original-handler transaction
