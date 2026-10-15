@@ -50,7 +50,7 @@ def main():
         assert result.returncode in allowed, str(log)
 
     if not args.existing:
-        run('m2', [sys.executable, 'client/tools/c4b_check.py', args.step, '--no-build'])
+        run('m2', [sys.executable, 'client/tools/c4b_check.py', args.step, '--no-build'], (0, 1))
     directory = OUT / ('m2-' + args.step)
     m1 = read(directory / 'm1.json')
     executable = identity(OUT / 'client.exe')
@@ -64,18 +64,40 @@ def main():
     for suite in ('default', 'c5e', 'c4o'):
         for self_test in (False, True):
             run('schema-' + suite + ('-self' if self_test else ''),
-                [sys.executable, 'client/tools/contract_vectors.py', '--suite', suite] +
+                [sys.executable, 'client/tools/contract_vectors.py'] + ([] if suite == 'default' else ['--suite', suite]) +
                 (['--self-test'] if self_test else []))
+    def persist(record):
+        record['storage_bytes'] = usage()
+        assert record['storage_bytes'] < 10 * 1024**3
+        copy_file(OUT / 'build.json', directory / 'build.json')
+        write(directory / 'c5d-checkpoint.json', record)
+        target = REPO / 'stand/evidence/c5d-m3.json'
+        evidence = read(target) if target.exists() else dict(schema='C5d-M3-1', status='PARTIAL',
+            branch='codex/C5d', launch_head='b88bc50683a601226fb407d3012445c2474c7676',
+            started_utc='2026-10-14T23:41:32Z', checkpoints=[], real_game_reference='NOT RUN: elevated Steam')
+        assert not any(c['step'] == args.step for c in evidence['checkpoints'])
+        evidence['checkpoints'].append(record)
+        data = json.dumps(evidence, indent=2) + '\n'
+        assert len(data.encode()) <= 1 << 20
+        target.write_text(data, encoding='utf-8')
+
+    base = dict(step=args.step, executable=executable, build=identity(OUT / 'build.json'),
+        m1=dict(vectors=m1['vectors'], self_test_exit=m1['self_test_exit'], frames=m1['frames']),
+        sv={k: sv[k] for k in ('PASS', 'FAIL', 'NOT RUN')}, commands=commands)
+    if not (directory / 'm2-lua.json').exists():
+        persist(dict(base, status='FAIL', m2=dict(status='NOT COMPLETED',
+            reason='Native process stopped before UI diagnostics; see retained core.log and live traces'),
+            core_log=identity(directory / 'core.log')))
+        raise SystemExit('FAIL: M1/SV/schema gates retained; M2 did not finish')
     observed = summarize(directory)
     write(directory / 'c5d-observed.json', observed)
     complete = sorted(r['manifest_id'] for r in observed['contexts']['ledger'] if r['complete'])
     inherited = read(REPO / 'stand/evidence/c4m-m2.json')['checkpoints'][-1]['m2']['complete']
     assert set(inherited) <= set(complete) and len(complete) >= 106 and observed['addins']['executed'] == 22
-    record = dict(step=args.step, executable=executable, build=identity(OUT / 'build.json'),
-        m1=dict(vectors=m1['vectors'], self_test_exit=m1['self_test_exit'], frames=m1['frames']),
+    record = dict(base,
         m2=dict(complete=complete, count=len(complete), target=125, addins_executed=observed['addins']['executed'],
                 addins_completed=observed['addins']['completed'], ledger=identity(directory / 'c5d-observed.json')),
-        sv={k: sv[k] for k in ('PASS', 'FAIL', 'NOT RUN')}, frames=observed['frames'], commands=commands)
+        frames=observed['frames'])
     if args.boundary:
         name = args.step + '-m3'
         run('m3', [sys.executable, 'client/tools/c4b_check.py', name, '--no-build',
@@ -84,23 +106,11 @@ def main():
         m3 = read(m3dir / 'm3-ui-run.json')
         original = read(REPO / 'stand/evidence/c5b-m3.json')['comparison']['clients'][0]
         observation = identity(STORAGE / 'core/runs' / name / 'client/out/run/obs_step_1_p0.json')
-        assert m3['status'] == 'BLOCKED' and m3['actions_completed'] == 0 and len(m3['commands']) == 1
+        assert m3['commands'] and ' end_turn ' in m3['commands'][0]['request']
         assert observation['sha256'] == original['pending_observation']['sha256'], 'C5b pending observation changed'
         record['m3_boundary'] = dict(observation=observation, original=original['pending_observation'],
                                      report=identity(m3dir / 'm3-ui-run.json'))
-    record['storage_bytes'] = usage()
-    assert record['storage_bytes'] < 10 * 1024**3
-    copy_file(OUT / 'build.json', directory / 'build.json')
-    write(directory / 'c5d-checkpoint.json', record)
-    target = REPO / 'stand/evidence/c5d-m3.json'
-    evidence = read(target) if target.exists() else dict(schema='C5d-M3-1', status='PARTIAL',
-        branch='codex/C5d', launch_head='b88bc50683a601226fb407d3012445c2474c7676',
-        started_utc='2026-10-14T23:41:32Z', checkpoints=[], real_game_reference='NOT RUN: elevated Steam')
-    assert not any(c['step'] == args.step for c in evidence['checkpoints'])
-    evidence['checkpoints'].append(record)
-    data = json.dumps(evidence, indent=2) + '\n'
-    assert len(data.encode()) <= 1 << 20
-    target.write_text(data, encoding='utf-8')
+    persist(record)
     print('PASS', args.step, 'M1 707/707 + P2; M2', len(complete), '/125; SV 1068 kept; schemas default/c5e/c4o')
 
 

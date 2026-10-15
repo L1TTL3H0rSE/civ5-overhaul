@@ -1,5 +1,6 @@
 #include "lua_host.h"
 #include "m2_surface.h"
+#include "m3.h"
 namespace c3 {
 int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
@@ -577,7 +578,13 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         else
             push(L, args[i]);
     }
-    int callbackResult = lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
+    bool interaction = (n->callbacks.count(0) && n->callbacks[0] == ref) ||
+        (n->handlers.count("input") && n->handlers["input"] == ref);
+    std::string sourceName = basename(owner->source);
+    bool leader = sourceName == "leaderheadroot.xml" || sourceName == "discussiondialog.xml" || sourceName == "diplotrade.xml";
+    int callbackResult = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
+        !providerState["m3_response_inflight"].boolean() ? m3PendingCallback(*this, L, (int)args.a.size()) :
+        lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
     require(coreFailure.empty(), coreFailure);
     if (callbackResult) {
         std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";
@@ -791,7 +798,8 @@ int LuaHost::call(lua_State *L) {
     m2Trace(*h, "provider enter", record);
     try {
         int results = h->dispatch(L, n, name);
-        if (h->coreHandle && (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
+        if (h->coreHandle && !h->providerState["m3_pending"].boolean() && !h->providerState["command_inflight"].boolean() &&
+            (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
             h->syncCoreInput();
         J values = J::array();
         for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));

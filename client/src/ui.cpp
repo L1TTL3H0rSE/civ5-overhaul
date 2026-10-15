@@ -290,7 +290,7 @@ bool Node::flow() const {
 }
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
-      tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
+      leaderRoot(NULL), tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
       tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
     animationEvents = J::array();
     focus = NULL;
@@ -314,6 +314,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
 UI::~UI() {
     delete textDatabase;
     delete root;
+    delete leaderRoot;
     delete tooltipContext;
     for (size_t i = 0; i < retired.size(); ++i) delete retired[i];
 }
@@ -891,6 +892,9 @@ Node *UI::lookup(Node *n, const std::string &path) const {
     if (path[0] == '/') {
         n = root;
         at = 1;
+        size_t slash = path.find('/', at);
+        std::string name = path.substr(at, slash == std::string::npos ? slash : slash-at);
+        if (leaderRoot && (name == leaderRoot->id || name == leaderRoot->instance)) n = leaderRoot;
     }
     while (at < path.size() && n) {
         size_t end = path.find('/', at);

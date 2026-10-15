@@ -49,8 +49,8 @@ int LuaHost::nativeHandleCall(lua_State *L, Node *, const std::string &name) {
         size_t first = path.find_first_not_of('/'); if (first == std::string::npos) return 0;
         size_t slash = path.find('/', first); std::string root = path.substr(first, slash == std::string::npos ? slash : slash - first);
         require(root.size() <= 255, "MEASURE-C4G-HANDLES: context segment length");
-        Node *roots[] = {ui.root, ui.tooltipContext};
-        for (int i = 0; i < 2; ++i) if (roots[i] && lower(roots[i]->id.empty() ? roots[i]->instance : roots[i]->id) == lower(root)) {
+        Node *roots[] = {ui.root, ui.tooltipContext, ui.leaderRoot};
+        for (int i = 0; i < 3; ++i) if (roots[i] && lower(roots[i]->id.empty() ? roots[i]->instance : roots[i]->id) == lower(root)) {
             Node *found = slash == std::string::npos ? roots[i] : ui.lookup(roots[i], path.substr(slash + 1));
             if (found && found->alive) { control(L, found); return 1; } return 0;
         }

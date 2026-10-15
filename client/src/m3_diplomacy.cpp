@@ -1,0 +1,162 @@
+#include "m3.h"
+#include "lua_host.h"
+#include "render.h"
+#include "sv_gate.h"
+#include "../../host/core/civ5core64.h"
+namespace c3 {
+template<class T> static T api(const char *name) {
+    T fn = (T)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name);
+    require(fn != NULL, std::string("CL8 export missing: ")+name); return fn;
+}
+static std::string error() { return api<decltype(&civ5core_last_error)>("civ5core_last_error")(); }
+static J read(const char *name, LuaHost &host) {
+    typedef const char *(__cdecl *Read)(civ5core_handle);
+    const char *value = api<Read>(name)(host.coreHandle);
+    if (!value) throw std::runtime_error(error()); return parseJson(std::string(value));
+}
+static void array(J &value) { if (value.type == J::Null) value = J::array(); }
+
+void m3LoadDiplomacy(LuaHost &host) {
+    UI &ui = host.ui; require(!ui.leaderRoot, "one leader application root");
+    J contract = jsonFile("client/spec/c5e-diplo.json"), sources = J::array();
+    const char *names[] = {"LeaderHeadRoot", "DiscussionDialog", "DiploTrade", "DiscussLeader"};
+    const char *luaAliases[] = {"EUI.Root", "VP.Discussion", "EUI.DiploTrade", ""};
+    const char *xmlAliases[] = {"EUI.RootXML", "VP.DiscussionXML", "CP.DiploTradeXML", ""};
+    for (int i = 0; i < 4; ++i) {
+        J row = J::object(); row["id"] = 1000+i; row["request"] = std::string("Assets/UI/InGame/LeaderHead/")+names[i];
+        row["route"] = names[i]; row["phase"] = "C5e leader application startup; outside M2 125";
+        row["xml"] = J::array(); row["lua"] = J::array();
+        const char *extensions[] = {"xml", "lua"}; const char *aliases[] = {xmlAliases[i], luaAliases[i]};
+        for (int kind = 0; kind < 2; ++kind) {
+            std::string path = ui.vfs.resolve(std::string(names[i])+"."+extensions[kind]);
+            std::string digest = hash(ui.vfs.read(path));
+            if (*aliases[kind]) {
+                require(path == contract["aliases"][aliases[kind]].str(), "C5e selected leader source differs: "+path);
+                bool sealed = false;
+                for (size_t f = 0; f < contract["files"].a.size(); ++f)
+                    if (contract["files"][f]["alias"].str() == aliases[kind]) sealed = digest == contract["files"][f]["sha256"].str();
+                require(sealed, "C5e selected source hash mismatch: "+path);
+            } else if (ui.vfs.profile["source_hashes"].has(path))
+                require(digest == ui.vfs.profile["source_hashes"][path].str(), "C4j DiscussLeader source changed");
+            row[extensions[kind]].add(path); row["source_hashes"][path] = digest;
+        }
+        ui.vfs.profile["context_manifest"]["contexts"].add(row); sources.add(row);
+    }
+    std::string trade = ui.vfs.resolve("TradeLogic.lua");
+    require(trade == contract["aliases"]["EUI.Trade"].str(), "C5e TradeLogic winner mismatch");
+    for (size_t f = 0; f < contract["files"].a.size(); ++f) if (contract["files"][f]["alias"].str() == "EUI.Trade")
+        require(hash(ui.vfs.read(trade)) == contract["files"][f]["sha256"].str(), "C5e TradeLogic hash mismatch");
+    Xml declaration; declaration.tag = "LuaContext"; declaration.attr["FileName"] = "Assets/UI/InGame/LeaderHead/LeaderHeadRoot";
+    declaration.attr["ID"] = "LeaderHeadRoot"; declaration.attr["Hidden"] = "True";
+    ui.leaderRoot = ui.loadContext("LeaderHeadRoot", NULL, &declaration);
+    host.effects["cl8_leader_sources"] = sources;
+    writeText("client/out/m3-leader-sources.json", sources.dump()+"\n");
+}
+J m3PendingStamp(const J &legal, unsigned long long generation) {
+    J envelope = legal; envelope["phase"] = "human_active";
+    J stamp = commandStamp(envelope, generation);
+    require(legal["phase"].str() == "diplomacy", "C5d original leader input requires current diplomacy");
+    require(legal["diplomacy"]["from"].type == J::Number && legal["diplomacy"]["state"].type == J::Number,
+            "C5d pending speaker/state absent");
+    stamp["phase"] = legal["phase"]; stamp["speaker"] = legal["diplomacy"]["from"]; stamp["state"] = legal["diplomacy"]["state"];
+    return stamp;
+}
+static int dispatch(lua_State *L) {
+    LuaHost &host = *(LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
+    try {
+        require(lua_gettop(L) == 5, "CL8 five-field AILeaderMessage required");
+        J args = J::array(); for (int i = 1; i <= 5; ++i) args.add(host.get(L, i));
+        array(host.effects["cl8_pending_messages"]); host.effects["cl8_pending_messages"].add(args);
+        size_t first = host.calls.a.size();
+        host.dispatchEvent("Events.AILeaderMessage", args);
+        for (size_t i = first; i < host.calls.a.size(); ++i)
+            if (host.calls[i]["api"].str() == "Lua.callback" && !host.calls[i]["completed"].boolean())
+                throw std::runtime_error("C5B-RESUME-UI: "+host.calls[i]["context"].str()+": "+host.calls[i]["diagnostic"].str());
+        return 0;
+    } catch (const std::exception &e) { lua_pushstring(L, e.what()); }
+    return lua_error(L);
+}
+void m3DispatchPending(LuaHost &host) {
+    require(host.providerState["m3_pending"].boolean() && host.coreFailure.empty(), "CL8 dispatch needs a healthy returned decision");
+    lua_State *L = host.state; int top = lua_gettop(L);
+    lua_pushlightuserdata(L, &host); lua_pushcclosure(L, dispatch, 1);
+    int result = api<decltype(&civ5core_lua_dispatch_pending)>("civ5core_lua_dispatch_pending")(host.coreHandle, L, -1);
+    std::string failure = result < 0 ? error() : "CL8 pending event absent or already consumed";
+    lua_settop(L, top);
+    J row = J::object(); row["result"] = result; if (result != 1) row["error"] = failure;
+    array(host.effects["cl8_pending_dispatch"]); host.effects["cl8_pending_dispatch"].add(row);
+    require(result == 1, failure);
+}
+// Upvalues retain the original function and its real input arguments. No answer
+// is manufactured here: the engine transaction observes the original handler.
+static int originalResponse(lua_State *L) {
+    int argc = (int)lua_tointeger(L, lua_upvalueindex(2));
+    lua_pushvalue(L, lua_upvalueindex(3));
+    for (int i = 0; i < argc; ++i) lua_pushvalue(L, lua_upvalueindex(4+i));
+    lua_call(L, argc, LUA_MULTRET);
+    int results = lua_gettop(L); lua_pushvalue(L, lua_upvalueindex(1)); int table = lua_gettop(L);
+    for (int i = 1; i <= results; ++i) { lua_pushvalue(L, i); lua_rawseti(L, table, i); }
+    lua_pushinteger(L, results); lua_rawseti(L, table, 0); return 0;
+}
+int m3PendingCallback(LuaHost &host, lua_State *L, int argc) {
+    int base = lua_gettop(L)-argc-1; J row = J::object();
+    try {
+        J before = read("civ5core_legal_commands", host), stamp = m3PendingStamp(before, host.coreHandle);
+        const J &input = host.providerState["command_input"];
+        require(stamp.dump() == input["stamp"].dump(), "C5d stale generation/speaker/state/sequence input refused");
+        row["request"] = input["pending_request"]; row["stamp"] = stamp; row["input"] = input;
+        int offered = 0; for (size_t i = 0; i < before["commands"].a.size(); ++i)
+            offered += before["commands"][i]["request"].str() == row["request"].str();
+        require(offered == 1 && host.providerState["last_command_request"].str() != row["request"].str(), "C5d stale/duplicate/unoffered answer refused");
+        row["before_ui"] = read("civ5core_ui_state", host);
+        lua_newtable(L); lua_insert(L, base+1); lua_pushinteger(L, argc); lua_insert(L, base+2);
+        lua_pushcclosure(L, originalResponse, argc+3);
+        svDiskGate("CL8 original answer command audit snapshots");
+        host.providerState["m3_response_inflight"] = true;
+        int ok = api<decltype(&civ5core_lua_pending_response)>("civ5core_lua_pending_response")(host.coreHandle, L, base+1);
+        std::string failure = ok ? "" : error(); host.providerState["m3_response_inflight"] = false;
+        row["transport"] = "civ5core_lua_pending_response"; row["reply"]["returned"] = ok;
+        row["reply"]["scope"] = "CL8 atomic response result; exact native command reply remains in engine journal";
+        require(ok != 0, failure);
+        row["after_legal"] = read("civ5core_legal_commands", host); row["after_ui"] = read("civ5core_ui_state", host);
+        require(row["after_legal"]["next_sequence"].num() == before["next_sequence"].num()+1, "C5d answer did not consume exactly one native command sequence");
+        row["outcome"] = "ok"; array(host.effects["cl5_commands"]); host.effects["cl5_commands"].add(row);
+        host.providerState["last_command_request"] = row["request"]; host.providerState["m3_pending_answered"] = true;
+        lua_getupvalue(L, base+1, 1); int table = lua_gettop(L);
+        lua_rawgeti(L, table, 0); int count = (int)lua_tointeger(L, -1); lua_pop(L, 1);
+        for (int i = 1; i <= count; ++i) lua_rawgeti(L, table, i);
+        lua_remove(L, table); lua_remove(L, base+1);
+        return 0;
+    } catch (const std::exception &e) {
+        host.providerState["m3_response_inflight"] = false;
+        row["outcome"] = "refused"; row["error"] = e.what();
+        array(host.effects["cl8_response_refusals"]); host.effects["cl8_response_refusals"].add(row);
+        lua_settop(L, base); lua_pushstring(L, e.what()); return LUA_ERRRUN;
+    }
+}
+void m3ContinueTurn(LuaHost &host) {
+    require(host.providerState["m3_pending_answered"].boolean(), "C5d cannot resume before an original answer");
+    require(host.providerState["core_owner_thread"].num() == GetCurrentThreadId(), "CL8 continuation opening thread required");
+    // Deliver the engine's actual completion event, not an invented scene ack.
+    const char *streams[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
+    for (int stream = 0; stream < 2; ++stream) for (;;) {
+        J rows = read(streams[stream], host); if (rows.a.empty()) break;
+        array(host.effects[streams[stream]]);
+        for (size_t i = 0; i < rows.a.size(); ++i) {
+            host.effects[streams[stream]].add(rows[i]);
+            if (stream == 0 && rows[i]["name"].str() == "CL8.LeavingLeaderViewMode")
+                host.dispatchEvent("Events.LeavingLeaderViewMode", J::array());
+        }
+    }
+    svDiskGate("CL8 same-turn continuation audit snapshots");
+    host.providerState["command_inflight"] = true;
+    const char *value = api<decltype(&civ5core_end_turn_interactive)>("civ5core_end_turn_interactive")(host.coreHandle, 90000);
+    std::string failure = value ? "" : error();
+    host.providerState["command_inflight"] = false;
+    if (!value) { host.coreFailure = failure; throw std::runtime_error(host.coreFailure); }
+    J reply = parseJson(std::string(value)); array(host.effects["cl8_continuations"]); host.effects["cl8_continuations"].add(reply);
+    host.providerState["m3_pending"] = reply["status"].str() == "pending_decision";
+    host.providerState["m3_pending_answered"] = false;
+    require(host.providerState["m3_pending"].boolean() || reply["status"].str() == "ok", "CL8 continuation failed: "+reply.dump());
+}
+}

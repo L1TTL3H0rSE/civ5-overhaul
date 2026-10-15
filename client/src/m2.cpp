@@ -294,8 +294,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n"); throw;
     }
     ui.loadContext("InGame", NULL);
+    if (args.count("--m3")) m3LoadDiplomacy(lua);
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
+    if (ui.leaderRoot) ui.initialize(ui.leaderRoot);
     diagnostics(ui, lua);
     J boundary = J::object(); boundary["schema"] = "C4-init-boundary-1";
     boundary["stage"] = "paired chunks completed; SequenceGameInitComplete not delivered";
@@ -345,6 +347,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         scene.prepare(ui,strategic.plots,camera);
     }
     Renderer renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false);
+    if (args.count("--m3")) m3InstallProgress(lua, renderer);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
     if (strategicView) renderer.probe["world"]=scene.report;
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
@@ -400,14 +403,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
         resume["delivery"] = "Raw streams kept separate; no invented cross-buffer order or synchronous GameEvents replay";
         writeText("client/out/m3-resume.json", resume.dump()+"\n");
-        if (resume["status"].str() != "PASS") {
+        if (resume["status"].str() != "PASS" && !lua.providerState["m3_pending"].boolean()) {
             resume["original_popup"] = "NOT RUN: C5B-RESUME-UI / G12; attached-client synchronous script and pending-popup delivery are not connected by the pinned CL6 ABI";
             resume["R129"] = "NOT RUN"; resume["H130"] = "NOT RUN";
             writeText("client/out/m3-ui-run.json", resume.dump()+"\n");
             diagnostics(ui, lua);
             return 2; // Close attached Lua before cancelling the native continuation; no idle-only hide callbacks.
         }
-        lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump();
+        if (!lua.providerState["m3_pending"].boolean()) { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
         m3Interact(ui, lua, renderer); diagnostics(ui, lua);
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return 2;
     } else if (strategic.active()) {
@@ -416,6 +419,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         strategic.verifyReadOnly();
     }
     ui.destroy(ui.root);
+    if (ui.leaderRoot) ui.destroy(ui.leaderRoot);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
     return ui.missing.a.empty() && (!args.count("--m3") || lua.effects["m3_status"].str() == "PASS") ? 0 : 2;
 }

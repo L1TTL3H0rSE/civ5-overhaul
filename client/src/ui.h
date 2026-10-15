@@ -147,6 +147,7 @@ class UI {
     Vec screen;
     double scale;
     Node *root;
+    Node *leaderRoot;
     Node *focus;
     Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget;
     std::map<std::string, Node *> tooltipTypes;
