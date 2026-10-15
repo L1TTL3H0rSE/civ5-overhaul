@@ -94,23 +94,33 @@ def main():
     write(directory / 'c5d-observed.json', observed)
     complete = sorted(r['manifest_id'] for r in observed['contexts']['ledger'] if r['complete'])
     inherited = read(REPO / 'stand/evidence/c4m-m2.json')['checkpoints'][-1]['m2']['complete']
-    assert set(inherited) <= set(complete) and len(complete) >= 106 and observed['addins']['executed'] == 22
     record = dict(base,
         m2=dict(complete=complete, count=len(complete), target=125, addins_executed=observed['addins']['executed'],
                 addins_completed=observed['addins']['completed'], ledger=identity(directory / 'c5d-observed.json')),
         frames=observed['frames'])
+    if not (set(inherited) <= set(complete) and len(complete) >= 106 and observed['addins']['executed'] == 22):
+        record['status'] = 'FAIL'
+        record['m2']['lost_inherited_contexts'] = sorted(set(inherited) - set(complete))
+        persist(record)
+        raise SystemExit('FAIL: M2 regression retained in the checkpoint')
     if args.boundary:
         name = args.step + '-m3'
-        run('m3', [sys.executable, 'client/tools/c4b_check.py', name, '--no-build',
-                   '--reuse-m1', args.step, '--resume', '--m3'])
-        m3dir = OUT / ('m2-' + name)
-        m3 = read(m3dir / 'm3-ui-run.json')
-        original = read(REPO / 'stand/evidence/c5b-m3.json')['comparison']['clients'][0]
-        observation = identity(STORAGE / 'core/runs' / name / 'client/out/run/obs_step_1_p0.json')
-        assert m3['commands'] and ' end_turn ' in m3['commands'][0]['request']
-        assert observation['sha256'] == original['pending_observation']['sha256'], 'C5b pending observation changed'
-        record['m3_boundary'] = dict(observation=observation, original=original['pending_observation'],
-                                     report=identity(m3dir / 'm3-ui-run.json'))
+        try:
+            run('m3', [sys.executable, 'client/tools/c4b_check.py', name, '--no-build',
+                       '--reuse-m1', args.step, '--resume', '--m3'])
+            m3dir = OUT / ('m2-' + name)
+            m3 = read(m3dir / 'm3-ui-run.json')
+            original = read(REPO / 'stand/evidence/c5b-m3.json')['comparison']['clients'][0]
+            observation = identity(STORAGE / 'core/runs' / name / 'client/out/run/obs_step_1_p0.json')
+            assert m3['commands'] and ' end_turn ' in m3['commands'][0]['request']
+            assert observation['sha256'] == original['pending_observation']['sha256'], 'C5b pending observation changed'
+            record['m3_boundary'] = dict(observation=observation, original=original['pending_observation'],
+                                         report=identity(m3dir / 'm3-ui-run.json'))
+        except Exception as error:
+            record['status'] = 'PARTIAL'
+            record['m3_boundary'] = dict(status='NOT QUALIFIED', error=str(error))
+            persist(record)
+            raise
     persist(record)
     print('PASS', args.step, 'M1 707/707 + P2; M2', len(complete), '/125; SV 1068 kept; schemas default/c5e/c4o')
 
