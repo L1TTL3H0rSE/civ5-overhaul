@@ -11,6 +11,7 @@
 #include <psapi.h>
 namespace c3 {
 void startCoreTrace(LuaHost &host);
+void m3CheckLocale(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 J m2DrawManifest(UI &ui);
 static double seconds() {
@@ -248,6 +249,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
     }
     startCoreTrace(lua);
+    m3CheckLocale(lua);
     core.report["ui_state_basis"] = "own loaded renderer mode 1, initial hover service (0,0), known absent water resource; C6h XY basis, composed heights and native first-frame camera NOT VERIFIED";
     if (strategic.active()) core.report["ui_state_basis"] = strategicView ?
         "human-active T129; explicit diagnostic strategic view; native restoration NOT VERIFIED" :

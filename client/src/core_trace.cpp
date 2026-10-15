@@ -63,6 +63,9 @@ static void coreHook(lua_State *L, lua_Debug *where) {
         if (where->event == LUA_HOOKCALL && (cl6 || cl8)) {
             const J &aliases = coreFunctions[function];
             for (size_t i = 0; i < aliases.a.size(); ++i) {
+                if (cl8 && aliases[i].str() == "Locale.ConvertTextKey" && top == 2 &&
+                    lua_type(L, 1) == LUA_TSTRING && std::string(lua_tostring(L, 1)) == "TXT_KEY_AT_WAR_WITH")
+                    throw std::runtime_error("C5D-LOCALE-ARG: CL8 exits 78 for original TXT_KEY_AT_WAR_WITH with one argument; frozen template requires 2_Num; no replacement text");
                 require(top != 0 || aliases[i].str() != "Game.GetTutorialLevel",
                     "CL-C4O-TUTORIAL: loaded tutorial service remains an engine dependency; C4m exit 78 retained, CL8 does not qualify this service");
                 if (cl6 && lua_type(L, 2) == LUA_TNUMBER && lua_tointeger(L, 2) == 6) require(aliases[i].str() != "LuaTypes.City.GetYieldRateTooltip",
