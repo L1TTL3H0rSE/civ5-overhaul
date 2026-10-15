@@ -61,6 +61,13 @@ J m3PendingStamp(const J &legal, unsigned long long generation) {
     stamp["phase"] = legal["phase"]; stamp["speaker"] = legal["diplomacy"]["from"]; stamp["state"] = legal["diplomacy"]["state"];
     return stamp;
 }
+std::string m3PendingRequest(const J &legal, const J &input, unsigned long long generation, const std::string &last) {
+    require(m3PendingStamp(legal, generation).dump() == input["stamp"].dump(), "C5d stale generation/speaker/state/sequence input refused");
+    std::string request = input["pending_request"].str(); int offered = 0;
+    for (size_t i = 0; i < legal["commands"].a.size(); ++i) offered += legal["commands"][i]["request"].str() == request;
+    require(!request.empty() && offered == 1 && last != request, "C5d stale/duplicate/unoffered answer refused");
+    return request;
+}
 static int dispatch(lua_State *L) {
     LuaHost &host = *(LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     try {
@@ -103,11 +110,8 @@ int m3PendingCallback(LuaHost &host, lua_State *L, int argc) {
     try {
         J before = read("civ5core_legal_commands", host), stamp = m3PendingStamp(before, host.coreHandle);
         const J &input = host.providerState["command_input"];
-        require(stamp.dump() == input["stamp"].dump(), "C5d stale generation/speaker/state/sequence input refused");
-        row["request"] = input["pending_request"]; row["stamp"] = stamp; row["input"] = input;
-        int offered = 0; for (size_t i = 0; i < before["commands"].a.size(); ++i)
-            offered += before["commands"][i]["request"].str() == row["request"].str();
-        require(offered == 1 && host.providerState["last_command_request"].str() != row["request"].str(), "C5d stale/duplicate/unoffered answer refused");
+        row["request"] = m3PendingRequest(before, input, host.coreHandle, host.providerState["last_command_request"].str());
+        row["stamp"] = stamp; row["input"] = input;
         row["before_ui"] = read("civ5core_ui_state", host);
         lua_newtable(L); lua_insert(L, base+1); lua_pushinteger(L, argc); lua_insert(L, base+2);
         lua_pushcclosure(L, originalResponse, argc+3);

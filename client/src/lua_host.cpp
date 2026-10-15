@@ -578,10 +578,12 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         else
             push(L, args[i]);
     }
-    bool interaction = (n->callbacks.count(0) && n->callbacks[0] == ref) ||
-        (n->handlers.count("input") && n->handlers["input"] == ref);
     std::string sourceName = basename(owner->source);
     bool leader = sourceName == "leaderheadroot.xml" || sourceName == "discussiondialog.xml" || sourceName == "diplotrade.xml";
+    bool terminalKey = args.a.size() >= 2 && args[0].num() == WM_KEYDOWN &&
+        (args[1].num() == VK_ESCAPE || (args[1].num() == VK_RETURN && sourceName != "diplotrade.xml"));
+    bool interaction = (n->callbacks.count(0) && n->callbacks[0] == ref) ||
+        (terminalKey && n->handlers.count("input") && n->handlers["input"] == ref);
     int callbackResult = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
         !providerState["m3_response_inflight"].boolean() ? m3PendingCallback(*this, L, (int)args.a.size()) :
         lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
