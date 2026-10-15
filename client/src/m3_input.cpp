@@ -171,11 +171,12 @@ class M3Input {
         report["attempts"] = J::array(); report["input_path"] = "PostMessageW(own HWND) -> shared windowInput -> UI::mouse -> original registered Lua handler";
         report["real_game_reference"] = "NOT RUN"; report["native_cross_buffer_timing"] = "NOT VERIFIED";
         try {
-            ShowWindow(renderer.window, SW_SHOW);
+            ShowWindow(renderer.window, SW_SHOWNOACTIVATE);
             SetWindowTextW(renderer.window, L"C5d original controls - own client, M3 verification");
-            SetForegroundWindow(renderer.window);
-            require(IsWindowVisible(renderer.window) && GetForegroundWindow() == renderer.window,
-                "C5b original-controls input requires the visible focused client window");
+            // Posted input belongs to this HWND even while the owner uses another
+            // app. Keep real focus/modifier readback; never steal desktop focus.
+            require(IsWindowVisible(renderer.window), "C5d original-controls input requires the visible client window");
+            report["foreground_at_start"] = GetForegroundWindow() == renderer.window;
             while (lua.providerState["m3_pending"].boolean()) {
                 int index = (int)report["decisions_completed"].num();
                 J legal = readCore(lua, "civ5core_legal_commands");
