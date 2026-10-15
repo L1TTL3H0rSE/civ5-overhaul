@@ -1,3 +1,25 @@
+# C5d
+
+**PARTIAL — IMPLEMENTER under 14a, `codex/C5d`, verified final CL8 bundle.**
+Native providers are installed before contexts. Original leader source selection,
+pending dispatch/response transactions and budgeted AI UI delivery are wired.
+Native Locale matches 46 C4o/CL7 receipt cases. Original RelationsPanel exposed
+CL8 exit 78 on missing `2_Num`; the exact call now raises an explicit Lua error
+without replacement text. All failed attempts remain preserved.
+
+The current M2 attempt waits before D3DCompile at the mandatory 6144 MiB memory
+gate. **M3, R129/H130 parity, final M2 ledger and frames remain NOT RUN.** A later
+source commit reduces duplicate database trace retention and creates the renderer
+before core load; it is not yet built or runtime-qualified. M1 is 707/707 with
+self-test PASS and unchanged three P2 hashes; SV retains 915 PASS / 22 FAIL /
+131 NOT RUN, and default/C5e/C4o document checks pass. Original-game reference:
+NOT RUN. [Evidence](../stand/evidence/c5d-m3.json),
+[gaps](../client/spec/c5d-open-questions.md).
+
+No host analysis, Firaxis executable inspection, original-game launch, source
+Lua/XML patch, native-core implementation edit or direct gameplay call from the
+input script was used. Runtime files remain in the ignored private D: workspace.
+
 # C7c
 
 **STATUS: PARTIAL — ANALYST under14a, `codex/C7c`. Implementers receive
