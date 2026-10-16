@@ -15494,7 +15494,7 @@
         "source": "vp-src/CvGameCoreDLL_Expansion2/Lua/CvLuaPlayer.cpp",
         "line": 13745
       },
-      "native_effect_note": "Large opinion-composition closure, including optional GetDiploModifier GameEvents (CvDiplomacyAI.cpp:49420). Complete transitive effect qualification is NOT RUN; remains refused.",
+      "native_effect_note": "Large opinion-composition closure. CvDiplomacyAI.cpp:49420 GetDiploModifiers calls all three GetScenarioModifier functions (49503/49522/49541), which dispatch GetScenarioDiploModifier1/2/3 script accumulators; optional MOD_EVENTS_DIPLO_MODIFIERS additionally dispatches GetDiploModifier at 49477. Complete transitive native and callback effect qualification is NOT RUN; remains refused.",
       "sites": [
         {
           "source": "mods/(1) Community Patch/Core Files/Overrides/Includes/InfoTooltipInclude.lua",

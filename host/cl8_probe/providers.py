@@ -53,10 +53,10 @@ def main():
             report['numbers'].append(dict(call=expression,value=actual))
         assert core.execute('return Locale.ToNumber(1234.375),Locale.ConvertTextKey("TXT_KEY_CIV_ROME_SHORT_DESC")',2)==['1,234.375','Rome']
         report['number_refusals']=[]
-        for args in ('math.huge,"#,##0"','0/0,"#,##0"','"1000","#,##0"','1,"#,#"','1,"0.0000000000"','1,"{2}"','1,{}'):
-            ok,error=core.execute('return pcall(Locale.ToNumber,'+args+')',2)
+        for arguments in ('math.huge,"#,##0"','0/0,"#,##0"','"1000","#,##0"','1,"#,#"','1,"0.0000000000"','1,"{2}"','1,{}'):
+            ok,error=core.execute('return pcall(Locale.ToNumber,'+arguments+')',2)
             assert ok is False
-            report['number_refusals'].append(dict(arguments=args,error=error))
+            report['number_refusals'].append(dict(arguments=arguments,error=error))
         idle_speed=core.execute('return PreGame.GetGameSpeed()',1)[0]
         reply=core.json('end_turn_interactive',90000)
         assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==9

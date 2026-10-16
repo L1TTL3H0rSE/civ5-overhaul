@@ -64,7 +64,7 @@
     "Player.GetFriendshipChangePerTurnTimes100": "CvMinorCivAI.cpp:10390 calls CanMajorBullyGold; inherits the military-might/path-cache writes even though the returned value is an influence rate.",
     "Game.GetName": "Native CvLuaGame.cpp:1686 raises NYI; no usable value. Remains refused.",
     "Game.GetResearchPercent": "Conditional compatibility call; no matching native CvLuaGame registration in the selected VP source. Remains unavailable/refused.",
-    "Player.GetOpinionTable": "Large opinion-composition closure, including optional GetDiploModifier GameEvents (CvDiplomacyAI.cpp:49420). Complete transitive effect qualification is NOT RUN; remains refused.",
+    "Player.GetOpinionTable": "Large opinion-composition closure. CvDiplomacyAI.cpp:49420 GetDiploModifiers calls all three GetScenarioModifier functions (49503/49522/49541), which dispatch GetScenarioDiploModifier1/2/3 script accumulators; optional MOD_EVENTS_DIPLO_MODIFIERS additionally dispatches GetDiploModifier at 49477. Complete transitive native and callback effect qualification is NOT RUN; remains refused.",
     "Deal.ResetIterator": "Mutates only the existing UI iteration cursor; inherited CL8 permission, no new gameplay mutation.",
     "Deal.GetNextItem": "Advances only the existing UI iteration cursor; inherited CL8 permission, no new gameplay mutation.",
     "UI.GetScratchDeal": "Returns the native scratch object, allocating/publishing it if absent. Selected sources cache this object during initialization. Diplomacy/progress permission is inherited; CL9 mandatory UI wrapper refuses a fresh lookup. Measurements retain the preallocated object.",

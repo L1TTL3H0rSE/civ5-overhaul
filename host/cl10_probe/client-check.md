@@ -38,10 +38,22 @@ and working set **297222144** (load samples, not a measured peak). Save and
 source database/text hashes remained unchanged; native working DB copies are
 separate outputs.
 
-The same run retains the XML formatter's unqualified `upper` mode, missing
-`VPUI_loader.lua`, the explicit non-ASCII refusal at
-`CivilopediaScreen.lua:555`, and unavailable `Matchmaking.GetHostID` session
-presence. These are not replaced with successful values. Another **potential,
+The same startup trace contains two successful native `UI.ProposedDealExists`
+reads at `mods/(1) Community Patch/Core Files/Overrides/MPList.lua:267,272`.
+It also records four `Locale.ToUpper` returns and 720 `Locale.ToLower` returns
+before the first non-ASCII refusal below. No `UI.HasMadeProposal` entry was
+found in this core-call trace; its qualification remains the dedicated probe.
+
+Earlier diagnostics in the same run remain visible:
+
+| Call/source | Exact retained location | Verdict |
+|---|---|---|
+| `Locale.ToLower` | `mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua:555`, core trace 10267 | Resolved `Caçador` contains non-ASCII; explicit CL10 refusal. |
+| `Matchmaking.GetHostID` | `mods/(1) Community Patch/Core Files/Overrides/MPList.lua:282`, provider trace 40618–40619 | `CL-C4G-SESSION`: session presence provider unavailable. |
+| `Locale/XML.String` `upper` | `core.log:130`; original XML source/line not recorded | Unknown formatter mode; exact source attribution NOT RUN. |
+| Paired `VPUI_loader.lua` | `core.log:131`; the requested Lua file is absent | `C4-PROFILE-06`; no existing Lua source line to attribute. |
+
+These are not replaced with successful values. Another **potential,
 not reached in this client run**, pending barrier is `Player.GetOpinionTable`
 at `EUI_tooltip_library.lua:718` / `InfoTooltipInclude.lua:4482`:
 `LeaderHeadRoot.lua:191` eagerly calls GetMoodInfo, but the full native opinion
