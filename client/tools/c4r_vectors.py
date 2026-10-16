@@ -13,7 +13,7 @@ from sv_storage import write
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--families', nargs='+', default=['stack', 'bar', 'text'])
+    parser.add_argument('--families', nargs='+', default=['stack', 'bar', 'text', 'scroll'])
     parser.add_argument('--client', type=Path, default=OUT / 'client.exe')
     parser.add_argument('--label', default='c4r-vectors')
     args = parser.parse_args()

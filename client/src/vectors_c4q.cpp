@@ -17,6 +17,36 @@ J c4qVector(Vfs &v, const std::string &family, const J &in) {
     UI ui(v,3834,2120,2,true); MenuProbe p(ui); p.lua.providerState["native_surface"]=true;
     p.context=ui.create(parseXml("<Context ID='C4q'/>"),NULL,NULL,"C4q");
     J out=J::object();
+    if(family=="C4-QSCROLL") {
+        double viewport=in["viewport_height"].num(), content=in.has("child_extent") ? in["child_extent"].num() : in["content_height"].num();
+        if(in.has("ratio") || in.has("calculated_ratio")) { content=100; viewport=content*(in.has("ratio")?in["ratio"].num():in["calculated_ratio"].num()); }
+        Xml x=parseXml("<ScrollPanel ID='Scroll' Vertical='1'><ScrollBar ID='ScrollBar' Size='10,0' Vertical='1'><Shuttle Size='10,0'/></ScrollBar>"
+            "<UpButton ID='Up' Size='10,0'/><DownButton ID='Down' Size='10,0'/><Box ID='Content'/></ScrollPanel>");
+        x.attr["Size"]=qpair(Vec(80,viewport)); x.attr["AutoScrollBar"]=in.has("automatic") && !in["automatic"].boolean()?"0":"1";
+        Node *n=ui.create(x,p.context,p.context,"C4q"); Node *child=p.context->controls["Content"]; child->size=Vec(80,content);
+        p.start();
+        if(in.has("explicit_visible")) p.run(std::string("(function() Controls.Up:SetHide(")+(in["explicit_visible"].boolean()?"false":"true")+
+            "); Controls.Down:SetHide("+(in["explicit_visible"].boolean()?"false":"true")+"); Controls.ScrollBar:SetHide("+(in["explicit_visible"].boolean()?"false":"true")+") end)()");
+        if(in.has("value")) { J args=J::array(); args.add(in["value"]); p.call("Controls.Scroll:SetScrollValue",args); }
+        if(in.has("geometry_sequence")) {
+            out["ratios"]=J::array(); out["translations"]=J::array(); out["stored_values"]=J::array();
+            for(size_t i=0;i<in["geometry_sequence"].a.size();++i) {
+                p.global("geometry",in["geometry_sequence"][i]);
+                p.run("(function() Controls.Scroll:SetSizeY(geometry[1]); Controls.Content:SetSizeY(geometry[2]); Controls.Scroll:CalculateInternalSize() end)()");
+                out["ratios"].add(p.run("Controls.Scroll:GetRatio()")[0]["value"]);
+                out["translations"].add(n->translation.y); out["stored_values"].add(p.run("Controls.Scroll:GetScrollValue()")[0]["value"]);
+            } return out;
+        }
+        p.run("Controls.Scroll:CalculateInternalSize()");
+        out["content_height"]=n->internal.y; out["ratio"]=p.run("Controls.Scroll:GetRatio()")[0]["value"];
+        out["stored_value"]=p.run("Controls.Scroll:GetScrollValue()")[0]["value"]; out["translation"]=n->translation.y;
+        out["chrome_visible"]=!n->bar->hidden && !n->up->hidden && !n->down->hidden; out["scroll_disabled"]=n->bar->disabled;
+        if(in.has("calculated_ratio")) {
+            p.run("(function() local ratio=Controls.Scroll:GetRatio(); if ratio<1 then Controls.Scroll:SetOffsetX(18) else Controls.Scroll:SetOffsetX(0) end end)()");
+            out["offset_x"]=n->offset.x; out["callback_continues"]=true;
+        }
+        return out;
+    }
     if(family=="C4-QTEXT") {
         Xml x; x.tag="TextButton"; x.attr["ID"]="Text"; x.attr["Font"]=in["font"].str("TwCenMT16");
         x.attr["Size"]=in.has("old_size") ? qpair(qvec(in["old_size"])) : "0,0"; x.attr["Anchor"]="R,T";
