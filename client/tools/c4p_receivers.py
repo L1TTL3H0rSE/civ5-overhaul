@@ -69,9 +69,14 @@ def main():
     assert [r['api'] for r in sequence] == expected_apis and all(not r.get('diagnostic') for r in sequence)
     for index in (4, 6):
         assert sequence[index+1]['args'][1]['value'] == sequence[index]['results'][0]['value'] + 15
-    assets = [r for r in read(directory / 'm2-assets.json') if 'denmarktextures.fpk::' in r['path'].lower()]
+    asset_reads = read(directory / 'm2-assets.json')
+    assets = [r for r in asset_reads if 'denmarktextures.fpk::' in r['path'].lower()]
     atlas = next(r for r in assets if r['path'].lower().endswith('::civsymbolscolor32_dlc_04.dds'))
     assert atlas['sha256'] == '1036c83e154a74ff549b483aa6a7ad1aaf9d7c9b37d49e2a53879b1643f22a90'
+    mongol = [r for r in asset_reads if 'mongolgehghis_khantextures.fpk::' in r['path'].lower()]
+    if 'c4p_mongol_paks' in read(directory / 'm2-profile.json'):
+        portrait = next(r for r in mongol if r['path'].lower().endswith('::unitportraits45_dlc_01.dds'))
+        assert portrait['sha256'] == '2deab1630b855f6c055c01a0583e5eaa343cb45d79bdfc9178dcdf30efe42a41'
     observed = read(directory / 'c4p-observed.json')
     rows = {r['manifest_id']: r for r in observed['contexts']['ledger']}
     covered = {i: rows[i]['complete'] for i in (14, 19, 20, 37, 77, 78, 118)}
@@ -79,7 +84,7 @@ def main():
         era_icons=era, number_call_count=len(numbers), number_patterns=dict(Counter(r['pattern'] for r in numbers)),
         quoted_percent=quoted, demographic_grouping=grouping, locale_checks=locale['passed'],
         art=dict(flags=art['flags'], parameters=art['parameters'], reload_mods=art['reload_mods'], registries=registries,
-            sources=art['sources'], scope=art['scope']), denmark_assets=assets, top_panel_source_sequence=sequence,
+            sources=art['sources'], scope=art['scope']), denmark_assets=assets, mongol_assets=mongol, top_panel_source_sequence=sequence,
         artifacts=[identity(directory / name) for name in ('m2-calls.json', 'm2-effects.json', 'm2-execution.jsonl', 'm2-assets.json')],
         limits='Original Lua receiver execution and derived DATA checks; not native pixel parity or full context acceptance.')
     write(directory / 'c4p-receivers.json', report)
