@@ -1,22 +1,6 @@
 {
   "schema": "C7d-saveload-1",
-  "status": "PARTIAL",
   "scope": "T128 idle human private M4 persistence through unchanged original menus on frozen CL10. No played turns.",
-  "time_window_utc": {
-    "start": "2026-10-16T15:42:00Z",
-    "deadline": "2026-10-16T20:42:00Z"
-  },
-  "acceptance": {
-    "save_original_SaveMenu": "PASS",
-    "LoadMenu_list_and_header": "PASS",
-    "same_process_reload_equal": "NOT RUN",
-    "fresh_process_load_equal": "NOT RUN",
-    "quicksave_quickload_equal": "NOT RUN",
-    "refused_overwrite_old_intact": "NOT RUN",
-    "private_delete": "NOT RUN",
-    "round_autosave_trigger": "NOT RUN",
-    "owner_folders_untouched": "YES"
-  },
   "private_root": "E:/civ5-c7d-20261016/saves",
   "bundle_sha256": {
     "civ5core64.dll": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
@@ -29,73 +13,13 @@
     "CIV5_R1_JOURNAL_PERSISTENT": "1",
     "CIV5_R7_PERF": "0"
   },
-  "role_boundary": "IMPLEMENTER 14a complied: no host/work/analysis reads and no original Firaxis executable/DLL inspection. Used client specs/source/tools, permitted public core ABI/docs/evidence and VP headers/CvLua sources, plus hash-verified frozen CL10 deployment profiles/DATA inputs. No .env, original game, x86, Computer Use or downloads. Python/automation never invokes the core API; native save/load commands originate in unchanged original menu callbacks, with C++ public-ABI adapters and read-only observation/HUD probes. Owner Saves/ModdedSaves never listed/accessed; only the explicitly named original copy enters private imports. No host code, vp-src, existing specs, fixtures, pins or external worktree edits; requested main C7d status is the sole file-write exception. Local commits only, no push/merge.",
-  "visual_review": [
-    {
-      "run": "reload-02",
-      "frames": [
-        "game-menu",
-        "save-menu"
-      ],
-      "inspected": true,
-      "observations": "Original ornamental frames, labels, list rows and buttons are visible, legible and within P2. Some circular medallions remain blank; the backdrop is our inherited diagnostic strategic map with black fog and crowded side HUD. No authorized original-game capture exists, so no pixel-parity claim."
-    },
-    {
-      "run": "reload-02",
-      "frames": [
-        "failure"
-      ],
-      "inspected": true,
-      "observations": "Original LoadMenu displays two private named saves and Last Modified sorting. No row was selected before the AutoCheck input failure; the left panel therefore still asks for selection. The visible red failure banner is our private error surface. This frame is failure evidence, not completed LoadMenu acceptance."
-    },
-    {
-      "run": "reload-03",
-      "frames": [
-        "load-auto-filter"
-      ],
-      "inspected": true,
-      "observations": "Original Autosaves checkbox visibly checked; the private auto list is empty and the original NO SAVED GAMES label is shown. No autosave round has been played."
-    },
-    {
-      "run": "fresh-02",
-      "frame": "load-menu",
-      "inspected": true,
-      "shows": "Original cold LoadMenu has three private rows, Sort by Name, selected C7d T128 22152, Roman Empire / Augustus Caesar, local modification timestamp and turn 128. No error banner in this frame. Empty circular art slots, one green rectangle, and raw TXT_KEY_ERA_1 / TXT_KEY_ERA_0 remain visible. The latter keys are the exact Eras.Description values in the supplied immutable CL2 database; no fixture or localization override was introduced. Cold frontend backdrop is black. No original-game pixel parity claim."
-    },
-    {
-      "run": "fresh-03",
-      "frame": "failed-generation-0/load-screen",
-      "inspected": true,
-      "shows": "Original LoadScreen renders Augustus/Roman Empire introduction, trait text and Continue Your Journey at lower right. The large artwork region is black and circular portrait is empty; the bottom Tip touches the lower edge. The button is visibly within P2 but was blocked from input by later InGame addin siblings in build11. This is a failed lifecycle frame, not an accepted post-reload HUD."
-    },
-    {
-      "run": "accept-01",
-      "frame": "failure",
-      "inspected": true,
-      "shows": "The original overwrite confirmation is visibly present, centered and fully inside P2, with its actual overwrite question and Yes/No buttons over the dimmed SaveMenu. The added red private error banner incorrectly reports absence because the old test driver read a hidden SaveMenu clone. This independently confirms the driver lookup defect; no overwrite or cancellation was executed in this attempt. Empty medallions remain in the underlying menu."
-    },
-    {
-      "run": "accept-01",
-      "frames": [
-        "game-menu",
-        "save-menu"
-      ],
-      "inspected": true,
-      "shows": "Both original menus are centered, fully contained and readable at P2. GameMenu exposes Quick Save Game, Save Game, Load Game and Return to Game; SaveMenu exposes its original NameBox, private rows, Save/Delete/Back and Steam Cloud controls. Original gold/green ornamental frame textures render. Large blue and five small circular medallions are unpopulated; the inherited strategic-map background has oversized resource symbols and crowded side HUD. No original game was launched and pixel equality is unqualified."
-    }
-  ],
   "limits": [
-    "Q-C7C-FILELIST remains UNKNOWN: private-dense-v1 explicitly adapts the unchanged menus to dense private entries; native zero-based enumeration conformance is not claimed.",
-    "Ordinary M2 is the required 119/125 baseline. Explicit strategic-view lifecycle keeps inherited GameViewTypes/resource-hit failures and has a separate 117/125 ledger.",
-    "M3 first pending leader callback at InfoTooltipInclude.lua:4482 remains unchanged: zero decisions/actions, observation SHA256 10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c. No round played; ten-round M4 and autosave round trigger NOT RUN.",
-    "Exact equality covers exposed observation/UI/HUD and every hash-bound present journal. Public CL9 metadata does not enumerate all 25 journal names; independent absence audit of the remaining names is not claimed. Diagnostic call/command/request ledgers are reported separately.",
-    "Concurrent adversarial ancestor replacement, supplementary UTF-16 name input, original native edit payload and cloud/MP flows are NOT RUN.",
-    "Each C7d native launch waits for observed client/civ5host64 processes; CL11 has independently started after the launch gate during C7d runs. No external process was controlled or killed. C7d itself runs at most one native core process.",
-    "Large closed-run artifacts may be adjacent verified .c7d.gz files. Per-run manifests bind the original bytes and compressed files; all attempts are preserved.",
-    "Selected private LoadMenu has incomplete icon rendering (empty circular slots and a green rectangle) and raw TXT_KEY_ERA_0/1 names from the supplied CL2 Eras rows. Frozen DATA/pins were not modified; visual parity remains unqualified.",
-    "Quickload acceptance uses the original LoadMenu QuickSave row; the distinct global quickload hotkey is NOT RUN.",
-    "Busy/pending save refusal, corrupt/incompatible reload and non-ASCII name entry/case folding are NOT RUN; no M3 boundary or owner input is changed to force them.",
-    "Measured SaveMenu publications predate build 13 exclusion of the mutating startup bridge diagnostic. Their before/after-save equality is exact at the measured loaded checkpoint; a diagnostic-free build-13 M4 initialization/save has not been runtime qualified."
+    "No played M4 rounds; autosave round trigger and ten-round run NOT RUN.",
+    "Private dense file-list adaptation is explicit; original native zero-based enumeration remains UNKNOWN.",
+    "Original-game pixel parity, Unicode input/case folding, path-race attacks, busy/pending save refusal and corrupt/incompatible reload are NOT RUN.",
+    "The global quickload hotkey is separate from the original LoadMenu QuickSave-row route.",
+    "Ordinary M2 and extended strategic-view lifecycle remain separate ledgers.",
+    "Each acceptance item remains NOT RUN until an explicit final-binary receipt is recorded."
   ],
   "reproduction": [
     "python -B client/tools/c7d_prepare.py (initial fresh preparation only; never overwrite an existing task root)",
@@ -107,240 +31,308 @@
     "python -B client/tools/c7d_compare.py <before.json> <after.json> <save.client.json> <private-output.json>",
     "python -B client/tools/c7d_previews.py <closed-private-output-directory>"
   ],
-  "runtime_rule_cases": [
-    {
-      "id": "C7d-save-new-T128",
-      "rules": [
-        "C7-SAVE-02",
-        "C7-SAVE-03",
-        "C7-SAVE-04",
-        "C7-SAVE-05",
-        "C7-SAVE-06"
-      ],
-      "status": "PASS",
-      "input": {
-        "run": "reload-02",
-        "profile": "private-dense-v1",
-        "physical": [
-          3834,
-          2120
-        ],
-        "name": "C7d T128 29412",
-        "turn": 128
-      },
-      "expected": "Original controls invoke SaveGame; independent private v2 publication succeeds, source remains unchanged and zero Lua results are not treated as proof.",
-      "actual": "Checkpoint SHA256 6ba020a80e8df2dad77762d883a5ce73e8cd85c60d112f36d3bf319219385730; original controls/frames and exact before/after comparison recorded.",
-      "reproduce": "python -B client/tools/c7d_run.py <new-name> --scenario save"
-    },
-    {
-      "id": "C7d-name-path-self-test",
-      "rules": [
-        "C7-SAVE-04"
-      ],
-      "status": "PASS",
-      "input": {
-        "bad_names": [
-          "",
-          " ",
-          "..",
-          "a/b",
-          "a\\b",
-          "a:b",
-          "NUL",
-          "con.txt",
-          "LPT1",
-          "COM9.dat",
-          "x.",
-          "x ",
-          "x%",
-          "x\n"
-        ],
-        "bad_paths": [
-          "E:/elsewhere/x.c5rt",
-          "E:/civ5-c7d-20261016/saves/../x",
-          "E:/civ5-c7d-20261016/saves/manual/a:stream",
-          "\\\\.\\C:/x",
-          "E:relative"
-        ]
-      },
-      "expected": "All rejected by the private C++ trust boundary without a filesystem write.",
-      "actual": "m4SelfTest is included in the successful client.exe --self-test receipts. This does not claim original SaveMenu keyboard/source validation for every input.",
-      "reproduce": "client/out/client.exe --self-test"
-    },
-    {
-      "id": "C7d-autosave-filter-empty",
-      "rules": [
-        "C7-RELOAD-01"
-      ],
-      "status": "PASS",
-      "input": {
-        "run": "reload-03",
-        "auto_inventory": [],
-        "control": "AutoCheck"
-      },
-      "expected": "Original handler toggles private auto listing and shows NoGames.",
-      "actual": "Both original callbacks completed; NoGames visibility matched empty private inventory; checked-box/NO SAVED GAMES P2 preview personally inspected.",
-      "reproduce": "python -B client/tools/c7d_run.py <new-name> --scenario reload"
-    },
-    {
-      "id": "C7d-name-sort-input",
-      "rules": [
-        "C7-RELOAD-01",
-        "C7-SAVEUI-10"
-      ],
-      "status": "FAIL",
-      "input": {
-        "run": "reload-03",
-        "control": "SortByPullDown / Sort by Name"
-      },
-      "expected": "Opened original dropdown overlays save rows and its selected callback sorts the list.",
-      "actual": "Build8 dropdown entry was obscured by sibling rows; build9 overlay/input fix awaits runtime confirmation.",
-      "reproduce": "python -B client/tools/c7d_run.py <new-name> --scenario fresh"
-    },
-    {
-      "id": "C7d-round-autosave",
-      "rules": [
-        "C7-SAVE-09",
-        "C7-SAVE-10"
-      ],
-      "status": "NOT RUN",
-      "input": {
-        "turn": 128,
-        "completed_round": null,
-        "owner_interval": 2,
-        "owner_retention": 20
-      },
-      "expected": "M4-P1 saves at completed rounds 2/4/6/8/10 from H130 only.",
-      "actual": "Native T128 save_permitted=true, requests=[], due=false; no played round and no private auto publication."
-    },
-    {
-      "id": "cold-list-sort-header-fresh02",
-      "status": "PASS",
-      "scope": "Original cold LoadMenu initialization, three private v2 headers via CL9, original NameSort callback and AutoCheck on/off; selected-row render and actual provider/callback traces. Escape confirmation failed separately in build10 and is not credited by this case."
-    },
-    {
-      "id": "loadscreen-native-options-and-recovery-fresh03",
-      "status": "PASS",
-      "scope": "All three original LoadScreen MP option writes read back 0 through native PreGame and false through native Game; native pause player equals active player 0 and popup suppression is true. After real Continue-target failure, native load_success/close_success are true, a fresh cold original LoadMenu has no missing calls, AutoCheck toggles and Escape closes it. Full Continue/reload equality remains uncredited."
-    },
-    {
-      "id": "fresh03-selection-journal-diagnostic",
-      "status": "FAIL",
-      "actual": {
-        "before_bytes": 292,
-        "after_bytes": 584,
-        "repeated_exactly_twice": true
-      },
-      "cause": "Inherited C++ checkCoreBridges selects unit/city then clears them on every startup. This mutating qualification routine must be excluded from M4 sessions; no journal rewrite/normalization is allowed. Required ordinary M2/M3 probes stay intact."
-    },
-    {
-      "id": "overwrite-dialog-accept01",
-      "status": "FAIL",
-      "scope": "Harness assertion selected the hidden StagingRoom/SaveMenu DeleteConfirm. The retained tree shows GameMenu/SaveMenu visible with DeleteConfirm hidden=false and visible=true; original NameBox callback completed. Cancellation/confirmed replacement were not reached. Driver fix restricts field lookup to a unique visible context."
-    },
-    {
-      "id": "C7d-overwrite-driver-hidden-copy",
-      "status": "FAIL",
-      "input": {
-        "run": "accept-01",
-        "build_sha256": "c54eebbf4c337bd0fcfc9bbcc6874a7c78535e3cd9d4b76c68eeb903929d1b9b"
-      },
-      "expected": "Assert original visible SaveMenu confirmation before cancellation",
-      "actual": "Visible GameMenu/SaveMenu DeleteConfirm exists, but the old driver field lookup selected hidden StagingRoom/SaveMenu; assertion stopped before cancellation. Source fix selects a unique visible context; subsequent run required. Initial save exact comparison PASS.",
-      "reproduce": "python -B client/tools/c7d_run.py <new-name> --scenario accept"
-    }
-  ],
   "contract_qualification": "The default/m4/c7c commands and self-tests validate schemas/references. Runtime cases above name the actual T128 private profile and rule links; they do not claim all synthetic C7 fixtures or original native directory/encoder behavior executed.",
+  "status": "PARTIAL",
+  "run": "C7d run 2",
+  "time_window_utc": {
+    "start": "2026-10-16T21:10:24Z",
+    "deadline": "2026-10-16T23:40:24Z"
+  },
+  "acceptance": {
+    "save_original_SaveMenu": "NOT RUN",
+    "LoadMenu_list_and_header": "NOT RUN",
+    "same_process_reload_equal": "NOT RUN",
+    "fresh_process_load_equal": "NOT RUN",
+    "quicksave_quickload_equal": "NOT RUN",
+    "refused_overwrite_old_intact": "NOT RUN",
+    "private_delete": "NOT RUN",
+    "round_autosave_trigger": "NOT RUN",
+    "owner_folders_untouched": "NOT RUN"
+  },
+  "visual_review": [],
+  "runtime_rule_cases": [],
   "requested_frames": {
     "GameMenu": {
-      "status": "PASS (captured and personally inspected)",
-      "run": "accept-01",
-      "physical": [
-        3834,
-        2120
-      ],
-      "frame": {
-        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-accept-01\\client\\out\\m4-frame-game-menu.png",
-        "bytes": 32516988,
-        "sha256": "1dc907ddeeef9ac88af5d73cf4ccd7db6333b8775f57e47598061109fe05fb0e"
-      },
-      "preview": {
-        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-accept-01\\client\\out\\m4-preview-game-menu.png",
-        "bytes": 1194534,
-        "sha256": "00c4ebd8da314503251b69a904350b93085a2639f3b74ce39d3ae422c893d99b"
-      },
-      "preview_size": [
-        1917,
-        1060
-      ]
+      "status": "NOT RUN"
     },
     "SaveMenu": {
-      "status": "PASS (captured and personally inspected)",
-      "run": "accept-01",
-      "physical": [
-        3834,
-        2120
-      ],
-      "frame": {
-        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-accept-01\\client\\out\\m4-frame-save-menu.png",
-        "bytes": 32516988,
-        "sha256": "b9ea4de77887412c546f26750f8d0e365dac67fbc3b6f8c70b47a053b7ac844f"
-      },
-      "preview": {
-        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-accept-01\\client\\out\\m4-preview-save-menu.png",
-        "bytes": 1057182,
-        "sha256": "85bc149bf9f56bcddeeb972a8e967be946b82266a8de24371855421cd06e9b13"
-      },
-      "preview_size": [
-        1917,
-        1060
-      ]
+      "status": "NOT RUN"
     },
     "LoadMenu": {
-      "status": "PASS (captured and personally inspected)",
-      "run": "fresh-02",
-      "physical": [
-        3834,
-        2120
-      ],
-      "frame": {
-        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-fresh-02\\client\\out\\m4-frame-load-menu.png",
-        "bytes": 32516988,
-        "sha256": "096c9b52d02f909979872a04bacb252a93afd1262beaa366774287927d8847f4"
-      },
-      "preview": {
-        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-fresh-02\\client\\out\\m4-preview-load-menu.png",
-        "bytes": 364722,
-        "sha256": "dde933e5950b4e5882ab72f98e73f6f3737beb0617f3890361aa0ec5f3f8e8f7"
-      },
-      "preview_size": [
-        1917,
-        1060
-      ]
+      "status": "NOT RUN"
     },
     "after_reload": {
-      "status": "NOT RUN",
-      "reason": "No completed accepted reload/HUD frame; failed LoadScreen is separate failure evidence."
+      "status": "NOT RUN"
     }
   },
+  "same_binary_receipts": {
+    "build": {
+      "status": "PASS",
+      "executable_sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84",
+      "compiled_inputs": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\compiled-inputs.json",
+        "bytes": 17131,
+        "sha256": "b27601de1e3337d38fffbfde655d73ce1d48da87a6ae89ff49d60ee181e11f0c"
+      },
+      "full_build": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\full-build.json",
+        "bytes": 274549,
+        "sha256": "ed830c1a988ea21707cd82bc1e2a0c7c8f52344b1d41a7bd4b7074d46d605b95"
+      },
+      "all_cpp_recompiled": 117,
+      "m4_input_included": true,
+      "inputs_verified": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\full-input-verification.json",
+        "bytes": 4357,
+        "sha256": "e1ba92fa20bdb2a1c7e7903b8ed4e3e04408192b901f5cd6e7d89ee4f9983d18"
+      }
+    },
+    "baseline": {
+      "status": "PASS",
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02.json",
+        "bytes": 9971,
+        "sha256": "8850eff2be3881296f9cd6836227f44d4f84cca79a68dbf86219a395603dd01a"
+      },
+      "executable_sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84",
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\c3g\\c4b-r2-baseline-02\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1010235863537,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\c3g\\c4b-r2-baseline-02\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1010253269941,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\c3g\\c4b-r2-baseline-02\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1010268110234,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ],
+        "matches_c3f": true
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m2": {
+        "complete": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 119,
+        "target": 125,
+        "gained": [
+          16,
+          71,
+          104
+        ],
+        "lost": [
+          1
+        ],
+        "addins_executed": 21,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\m2-r2-baseline-02\\c7d-observed.json",
+          "bytes": 1116583,
+          "sha256": "46a9994dd30afd9563653d7bb5b49aa10f5a28b4d1b85c06c1f020b93e8316c3"
+        }
+      },
+      "m3": {
+        "status": "BLOCKED",
+        "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: ...Core Files/Overrides/Includes/InfoTooltipInclude.lua:4482: CL8 operation refused while pending",
+        "decisions": 0,
+        "actions": 0,
+        "report": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\m2-r2-baseline-02-m3\\m3-ui-run.json",
+          "bytes": 556582,
+          "sha256": "2d45be80fb2c14e0c78f768b713a887c89ceb69798debac292e3a42a2fcda0ad"
+        },
+        "pending_observation": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\core\\runs\\r2-baseline-02-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        }
+      },
+      "qualification": "Exact inherited M3 BLOCKED boundary is required and preserved; this is not full M3 acceptance."
+    }
+  },
+  "historical_run1": {
+    "commit": "9f9148103f64f9cc192915052fd8e100356ed880",
+    "accepted_in_run2": false,
+    "note": "All inherited checks/runs remain historical unless explicitly named in same_binary_receipts with the final executable SHA256."
+  },
+  "role_boundary": "IMPLEMENTER 14a. No host/work/analysis reads, Firaxis EXE/DLL inspection, original game launch, Computer Use, RenderDoc/window control, .env reads, downloads, x86, direct script-to-core calls, owner-save content reads or writes. Original menu commands use only own-HWND messages and public CL10 adapters. Client save paths are fixed to the private E: root. Run2 explicitly requested before/after owner directory metadata hashes are collected by a separate audit, never by the client. No host code, vp-src, fixtures, pins or other-worktree modifications; requested main C7d status is the sole external write exception. Local commits only; no push/merge.",
+  "owner_listing_audit": {
+    "scope": "Separate explicitly requested metadata-only audit; no owner save contents read; client never lists owner folders.",
+    "before": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\owner-before.json",
+      "bytes": 21354,
+      "sha256": "6e256e4500b46aceb980bcc37db8decd3da246c53115e2b4597b820491bbb47b"
+    },
+    "before_native": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\owner-before-native.json",
+      "bytes": 21326,
+      "sha256": "80223dfdbfb8e443663524b1b4df8fa01c119b67c919e5b68d724e0f29a508d8"
+    },
+    "before_native_equal": true
+  },
+  "font_data_deployment": {
+    "receipt": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-font-tier.json",
+      "bytes": 16910,
+      "sha256": "77929671e0c53764cc3bb7fa18a3b5a28f69cfbbea652a66d92bd34a7f149607"
+    },
+    "regression_attempt": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-01.json",
+      "bytes": 1450,
+      "sha256": "394efed0449b062fd5cf2d24e1306221856800c6da73dc7e2bb25d2e461b4ddc"
+    },
+    "initial_m1": "706/707; active UI_4K/Fonts DDS absent; P2 59e42aa785516f92d00410df3d7c21308fb22ec617f78bf4c89439d473b3833b",
+    "resolution": "All 60 x2 DDS pages match unchanged M1/M2 manifest hashes. Only private profile mounts and mandatory source hashes changed; original game/launcher/assets/pins/fixtures untouched. Same binary then passes 707/707 and exact P2."
+  },
   "final_qualification": {
-    "status": "PARTIAL",
-    "native_work_stopped_utc": "2026-10-16T20:39:32.572431+00:00",
-    "last_complete_baseline": "fresh-03 / build 11",
-    "build12": "M1/self-test/exact P2/SV/M2 119/125/default-m4-c7c validators and self-tests PASS; M3 NOT RUN, stopped before core load at pointPixel memory gate",
-    "build13": "Compiled 16983612b35ee8f7b4d3117d885baa7995bdecc83f7d5ab3ce87b9f4b33defa7; required regressions and diagnostic-free M4 runtime NOT RUN",
-    "unbuilt_fix": "3785c6c src/m4_input.cpp visible original SaveMenu field lookup; no build 14 produced",
-    "remaining": "Full overwrite cancellation/failure/sibling/delete/quick sequence, same-process/fresh-process exact equality and accepted after-reload P2 frame",
-    "native_processes_remaining": 0,
-    "next_steps": [
-      "Run c7d_check.py with a fresh name for preserved build 13 once resource gates pass.",
-      "Build current source, complete all required per-build checks, then run c7d_run.py with fresh names and --scenario accept / --scenario fresh.",
-      "Compare saved before snapshots to both reload generations with c7d_compare.py, inspect P2 previews and update acceptance only from actual receipts."
-    ]
+    "status": "BASELINE PASS; ACCEPTANCE NOT RUN",
+    "executable_sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84",
+    "unbuilt_cpp_sources": [],
+    "baseline": "r2-baseline-02"
   },
   "branch": "codex/C7d",
   "launch_head": "272e0fa",
   "commits": [
+    "9f9148103f64f9cc192915052fd8e100356ed880 docs(C7d): record private save-load implementation and partial acceptance",
     "56ba9efc6de7cbbf5a3fbabf30aa304de0a1e37d chore(client): retain native save headers and explicit M4 qualification gaps",
     "58dd8ef8c2d885730b2d8c82fcb225e2b573dfdd chore(client): disclose source changes absent from the measured binary",
     "3785c6c9fc7f7ad966de77215f873d7e84c93888 fix(client): inspect the visible original save menu in M4 checks",
@@ -357,13 +349,13 @@
   "build": {
     "receipt": {
       "path": "E:\\civ5-c7d-20261016\\client-out\\build.json",
-      "bytes": 259767,
-      "sha256": "ea057df61114efab01a713cc8e0a61d3dc6a7aaa11a7a6b51ec30311071c4dd0"
+      "bytes": 274549,
+      "sha256": "ed830c1a988ea21707cd82bc1e2a0c7c8f52344b1d41a7bd4b7074d46d605b95"
     },
     "executable": {
       "path": "E:\\civ5-c7d-20261016\\client-out\\client.exe",
-      "bytes": 12139008,
-      "sha256": "16983612b35ee8f7b4d3117d885baa7995bdecc83f7d5ab3ce87b9f4b33defa7"
+      "bytes": 12140544,
+      "sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84"
     },
     "source_sha256": {
       "src/assets.cpp": "e67d8a8e1bb64fa5ed32f8aa80a95ac5348b1025dc489876ac288f35af049566",
@@ -415,7 +407,7 @@
       "src/m3_progress.cpp": "c11ccd6388d5e6c8a58a8e09186eb208486ea6b40d80a1a373c1cb76557504d4",
       "src/m3_providers.cpp": "db8fe2cdb436767d19ba5e1fb7e072bdee56ae37abfdd79b7b8970e527dcf5dc",
       "src/m4_autosave.cpp": "cc9f005199c10d861fa51959a6e8337bd4ab5a5c708f1f45bfa5c1ef9dd3e2f0",
-      "src/m4_input.cpp": "2a43ea013346b78dd6bbf2bbd2fa799f7f17be0001620dfe58c232e5711f823e",
+      "src/m4_input.cpp": "9337ff899085be3e18afc44a4e351286a783b3bef1f99b83a6000ea5510123c2",
       "src/m4_providers.cpp": "958c294e19cd69dc7fab205435e0e1dfc08ce1d19ffac435272171a299b3c988",
       "src/m4_reload.cpp": "c693f88f71f5270a67f3c91e451be11df5744765503619444a41d0f072d61b11",
       "src/m4_save.cpp": "0a08aee94b172bbe85ea73057e599036c5c343ff8c1aeb04906cbc96bc076c22",
@@ -659,9 +651,7 @@
       "src/ui.h": "37ae8bc19791efd8d6edd4ca189bd2edcfff97d98ba3008fc9f638cf24b48cdd",
       "src/vector_probe.h": "ec5bba35e155a62342510dd90d2a04effaf7acea1243d2bbf7a1351be3e6a0d1"
     },
-    "unbuilt_source_paths": [
-      "src/m4_input.cpp"
-    ]
+    "unbuilt_source_paths": []
   },
   "formal_vector_execution": {
     "status": "NOT RUN",
@@ -6185,6 +6175,330 @@
     },
     {
       "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-01.json",
+        "bytes": 1450,
+        "sha256": "394efed0449b062fd5cf2d24e1306221856800c6da73dc7e2bb25d2e461b4ddc"
+      },
+      "step": "r2-baseline-01",
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'E:\\\\civ5-c7d-20261016\\\\runs\\\\core\\\\runs\\\\checks-r2-baseline-01\\\\client\\\\out\\\\m2-r2-baseline-01\\\\m1.json'",
+      "executable": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-01\\client\\out\\client.exe",
+        "bytes": 12140544,
+        "sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84"
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "exit": 1,
+          "seconds": 170.34185528755188,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-01-m2.log",
+            "bytes": 694,
+            "sha256": "95aceede8c70a687d1dc281fddb70b79a3d07541c3ca19bf8ee0ef4a0327d312"
+          }
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02.json",
+        "bytes": 9971,
+        "sha256": "8850eff2be3881296f9cd6836227f44d4f84cca79a68dbf86219a395603dd01a"
+      },
+      "step": "r2-baseline-02",
+      "status": "PARTIAL",
+      "executable": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\client.exe",
+        "bytes": 12140544,
+        "sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\c3g\\c4b-r2-baseline-02\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1010235863537,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\c3g\\c4b-r2-baseline-02\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1010253269941,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\c3g\\c4b-r2-baseline-02\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1010268110234,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ],
+        "matches_c3f": true
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m2": {
+        "complete": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 119,
+        "target": 125,
+        "gained": [
+          16,
+          71,
+          104
+        ],
+        "lost": [
+          1
+        ],
+        "addins_executed": 21,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\m2-r2-baseline-02\\c7d-observed.json",
+          "bytes": 1116583,
+          "sha256": "46a9994dd30afd9563653d7bb5b49aa10f5a28b4d1b85c06c1f020b93e8316c3"
+        }
+      },
+      "m3": {
+        "status": "BLOCKED",
+        "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: ...Core Files/Overrides/Includes/InfoTooltipInclude.lua:4482: CL8 operation refused while pending",
+        "decisions": 0,
+        "actions": 0,
+        "report": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\m2-r2-baseline-02-m3\\m3-ui-run.json",
+          "bytes": 556582,
+          "sha256": "2d45be80fb2c14e0c78f768b713a887c89ceb69798debac292e3a42a2fcda0ad"
+        },
+        "pending_observation": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\core\\runs\\r2-baseline-02-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        }
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "exit": 0,
+          "seconds": 347.1054401397705,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-m2.log",
+            "bytes": 991,
+            "sha256": "9aefd9064c7c435fd18cf337c785cd7a4f43e86e16ed5e72baba5434985519c1"
+          }
+        },
+        {
+          "name": "sv",
+          "exit": 1,
+          "seconds": 4.271334886550903,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "exit": 0,
+          "seconds": 0.6185023784637451,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "exit": 0,
+          "seconds": 0.08469533920288086,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-m4",
+          "exit": 0,
+          "seconds": 0.18423891067504883,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-schema-m4.log",
+            "bytes": 275,
+            "sha256": "3fb31ec3617251711353611fa7a38097a20ec2aaf1e6d006a36699a5fa12532b"
+          }
+        },
+        {
+          "name": "schema-m4-self",
+          "exit": 0,
+          "seconds": 0.07705450057983398,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-schema-m4-self.log",
+            "bytes": 84,
+            "sha256": "12410c414217357678396df4103d7ea7be5855bf2e89e222586f95ecf2c277ad"
+          }
+        },
+        {
+          "name": "schema-c7c",
+          "exit": 0,
+          "seconds": 0.17211294174194336,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-schema-c7c.log",
+            "bytes": 270,
+            "sha256": "ebfeec8902537004a7e4325a666913c7aa0e37e57ec5ed62e61e4b90c23306b7"
+          }
+        },
+        {
+          "name": "schema-c7c-self",
+          "exit": 0,
+          "seconds": 0.0790095329284668,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-schema-c7c-self.log",
+            "bytes": 84,
+            "sha256": "49f4a5d73a88dcb4c70d3903d43ac3fa87a6d2c415a6882fe9c3bff7d1fa2470"
+          }
+        },
+        {
+          "name": "m3",
+          "exit": 0,
+          "seconds": 248.45268058776855,
+          "log": {
+            "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r2-baseline-02-m3.log",
+            "bytes": 958,
+            "sha256": "4fc5a03e3ae4419b0ed30447624b2a53de898aa785202c5fc321ed94b2ca8c31"
+          }
+        }
+      ]
+    },
+    {
+      "receipt": {
         "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-reload-01.json",
         "bytes": 9826,
         "sha256": "3688cb1993df19d301a7d7711bc11a6b83e69b93696aa5c8f30f454544ff7cea"
@@ -9705,18 +10019,7 @@
           ]
         }
       ],
-      "frontends": [
-        {
-          "receipt": {
-            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-fresh-03\\client\\out\\c7d-frontend.json",
-            "bytes": 2047653,
-            "sha256": "67597399a50a4dd05fb7f10ef53f22fd5be69023426594c7be2624b596b9f1d1"
-          },
-          "missing": [],
-          "next": null,
-          "header_reads": []
-        }
-      ],
+      "frontends": [],
       "autosave": [],
       "previews": [
         {
@@ -12101,6 +12404,14 @@
   "compressed_artifacts": [
     {
       "manifest": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-accept-01\\c7d-compressed-artifacts.json",
+        "bytes": 48792,
+        "sha256": "54def47e885cf5fe4ced8b62195d12fecd940a01766166b1c470e07a00843c8f"
+      },
+      "files": 81
+    },
+    {
+      "manifest": {
         "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-controls-01\\c7d-compressed-artifacts.json",
         "bytes": 76604,
         "sha256": "c7c1ca47e930dd5dfdcb88f67004ef2f34fe92832da7d9544604301ca582bea3"
@@ -12197,6 +12508,38 @@
     },
     {
       "manifest": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-accept-01\\c7d-compressed-artifacts.json",
+        "bytes": 29071,
+        "sha256": "0b7a571dca881c1a63f461901ca00210650fc10a5ffe75694f09e1b9e3651d24"
+      },
+      "files": 53
+    },
+    {
+      "manifest": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-fresh-03\\c7d-compressed-artifacts.json",
+        "bytes": 17815,
+        "sha256": "7403c267b403265aef682ce413ca12f3ff6e7623d3059e29034068634a3993c5"
+      },
+      "files": 32
+    },
+    {
+      "manifest": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-reload-02\\c7d-compressed-artifacts.json",
+        "bytes": 27971,
+        "sha256": "13542a312c68338cfa24695677593cb1265b7609145bf23257f0465c373aa837"
+      },
+      "files": 51
+    },
+    {
+      "manifest": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-reload-03\\c7d-compressed-artifacts.json",
+        "bytes": 29657,
+        "sha256": "c15c8ce6e48bf893a7f1ec7403ff0705d0904bd39bc7d3877d791fda3edb5950"
+      },
+      "files": 54
+    },
+    {
+      "manifest": {
         "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-save-01\\c7d-compressed-artifacts.json",
         "bytes": 22323,
         "sha256": "a3037448b1a1134d8cad50fd81fbb99242bc25c24626a00b1cb469172f0ed584"
@@ -12210,17 +12553,25 @@
         "sha256": "81e7a586656666a60337c2609f390802928779079f589dd285830c3c014b2571"
       },
       "files": 40
+    },
+    {
+      "manifest": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-save-03\\c7d-compressed-artifacts.json",
+        "bytes": 25061,
+        "sha256": "3c2eb7919da960b5f83f51d46ef57094ee6d6909703b67a102bde8d353e2cf9f"
+      },
+      "files": 46
     }
   ],
   "resources": {
-    "stored_bytes": 17651016466,
+    "stored_bytes": 14190504677,
     "gates": {
       "memory-gates": {
         "receipts": [
           {
             "path": "E:\\civ5-c7d-20261016\\client-out\\memory-gates.jsonl",
-            "bytes": 42396,
-            "sha256": "2f7e252b7136ddfc9d49702129922b7028f2211cabff0cc2d59b4e2c57511c6e"
+            "bytes": 61707,
+            "sha256": "1bd02210e22d4816a50699d01952a74a107b1b2bba2f931ed4ba3351684dc38d"
           },
           {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-accept-01\\client\\out\\core\\runs\\accept-01\\client\\out\\memory-gates.jsonl",
@@ -12326,6 +12677,26 @@
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-menus-01\\client\\out\\memory-gates.jsonl",
             "bytes": 379,
             "sha256": "80796ea97b362c08766d513a143d6d33de863f1776ca71b061f9b8ede05301df"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-01\\client\\out\\memory-gates.jsonl",
+            "bytes": 373,
+            "sha256": "1b562388d493a683803ca595a2ca145bb0d12b73d51ddd64173d1a0f60ac3cb9"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\core\\runs\\r2-baseline-02\\client\\out\\memory-gates.jsonl",
+            "bytes": 666,
+            "sha256": "e7f71fd0208686ee5e264e17cebece86dc1a81ca08938689e1f26f6a858f9de4"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\core\\runs\\r2-baseline-02-m3\\client\\out\\memory-gates.jsonl",
+            "bytes": 661,
+            "sha256": "2445d3e0f2d56efa9d12a6ee13b7537f613e02d8ce73e38c0ba9d17ac80ac17f"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\memory-gates.jsonl",
+            "bytes": 371,
+            "sha256": "ad651368685fea7f7ee1ef9243151d555906e972e576cd951717c71f6278a62a"
           },
           {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-reload-01\\client\\out\\core\\runs\\reload-01\\client\\out\\memory-gates.jsonl",
@@ -12463,20 +12834,20 @@
             "sha256": "a3920c20aab24fee04cab1731b2bf4df4d060570b493342dcffe5adfa83ffd94"
           }
         ],
-        "count": 776,
-        "aliases_deduplicated": 96,
-        "wait_seconds": 2880,
-        "passing_count": 728,
-        "waiting_count": 48,
-        "minimum_free_commit_mb": 2004.48828125,
-        "minimum_passing_free_commit_mb": 6240.75390625
+        "count": 980,
+        "aliases_deduplicated": 104,
+        "wait_seconds": 6720,
+        "passing_count": 868,
+        "waiting_count": 112,
+        "minimum_free_commit_mb": 516.1796875,
+        "minimum_passing_free_commit_mb": 6214.890625
       },
       "disk-gates": {
         "receipts": [
           {
             "path": "E:\\civ5-c7d-20261016\\client-out\\disk-gates.jsonl",
-            "bytes": 380394,
-            "sha256": "a7096b7383dcd11bee342813312e2ecf72b812734ebc7fbe3ce76d35a946fde8"
+            "bytes": 455295,
+            "sha256": "3b973ebd0dc5d0364da29b088baed6155b215688a6469fb1dfd5a84b3dc3877d"
           },
           {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-accept-01\\client\\out\\core\\runs\\accept-01\\client\\out\\disk-gates.jsonl",
@@ -12582,6 +12953,26 @@
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-menus-01\\client\\out\\disk-gates.jsonl",
             "bytes": 7595,
             "sha256": "6e375cb780f783f9ed73b3e7606dfaf21bca3a3fda9e6f01cf06c034471b1f24"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-01\\client\\out\\disk-gates.jsonl",
+            "bytes": 3184,
+            "sha256": "072dbe45e217c5798fb636610b4994bd6706ee3913228296c538455e14aee0c1"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\core\\runs\\r2-baseline-02\\client\\out\\disk-gates.jsonl",
+            "bytes": 3465,
+            "sha256": "5c8469578e0a1128e012f2a78997d9258f76d3d1c886581e02adac90ffdf3876"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\core\\runs\\r2-baseline-02-m3\\client\\out\\disk-gates.jsonl",
+            "bytes": 4623,
+            "sha256": "6ddba2cfdb9d75ebf16d9b5cc92274395f4ca05231321f9b1d102243885bc079"
+          },
+          {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r2-baseline-02\\client\\out\\disk-gates.jsonl",
+            "bytes": 7694,
+            "sha256": "7deaa7f37119b33aa6a17daf49c7855b423b892511d3b75af4482069ec88800d"
           },
           {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-reload-01\\client\\out\\core\\runs\\reload-01\\client\\out\\disk-gates.jsonl",
@@ -12719,13 +13110,13 @@
             "sha256": "1778c34cc53877f5207cc95303029b15f7f8755c150b440191a73c8ef1558cbe"
           }
         ],
-        "count": 4185,
-        "aliases_deduplicated": 96,
+        "count": 4805,
+        "aliases_deduplicated": 104,
         "wait_seconds": 0,
-        "passing_count": 4185,
+        "passing_count": 4805,
         "waiting_count": 0,
-        "minimum_free_c_gb": 109.702117919922,
-        "minimum_passing_free_c_gb": 109.702117919922,
+        "minimum_free_c_gb": 108.918510437012,
+        "minimum_passing_free_c_gb": 108.918510437012,
         "minimum_free_e_gb": 366.594142913818,
         "minimum_passing_free_e_gb": 366.594142913818
       },
