@@ -12,7 +12,8 @@ import subprocess
 from c4b_profile import identity, OUT, REPO
 from sv_gate import disk_gate
 
-STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
+STORAGE = Path(str(OUT) if REPO.name == 'civ5-c4p'
+               else 'D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
                else 'D:/civ5-c4i-20261012/runs' if REPO.name == 'civ5-c4i'
                else 'D:/civ5-c5b-20261012/runs' if REPO.name == 'civ5-c5b'
                else 'D:/civ5-c4m-20261012/runs' if REPO.name == 'civ5-c4m'
@@ -38,7 +39,7 @@ def copy_file(source, target):
 def archive_file(source, target):
     """Hard-link finished private run output; writable inputs still use copies."""
     source, target = Path(source).resolve(), Path(target).resolve()
-    if REPO.name not in ('civ5-c4m', 'civ5-c5d'):
+    if REPO.name not in ('civ5-c4m', 'civ5-c5d', 'civ5-c4p'):
         return copy_file(source, target)
     assert source.is_relative_to(STORAGE.resolve()) and target.is_relative_to(STORAGE.resolve())
     assert source.is_file() and not target.exists()
@@ -49,6 +50,12 @@ def archive_file(source, target):
 def large_directory(path):
     relative = path.relative_to(OUT)
     assert '..' not in relative.parts and relative.parts, 'private output path required'
+    if REPO.name == 'civ5-c4p':
+        assert path.resolve().is_relative_to(OUT.resolve()) and path.resolve().drive.upper() == 'C:'
+        assert not path.exists(), 'fresh run directory required'
+        disk_gate('prepare private run: ' + str(relative))
+        path.mkdir(parents=True)
+        return path.resolve()
     target = STORAGE / relative
     if path.parent.resolve() == target.parent.resolve():
         target = STORAGE / 'isolated' / relative
