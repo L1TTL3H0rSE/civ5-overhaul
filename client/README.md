@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C5d -->
+**C5d — PARTIAL, IMPLEMENTER 14a, relaunch r3, pinned CL8.** Fresh gates preserve M1 707/707, self-test, P2 `8f206612…`, SV 1068 outcomes and M2 **110/125** with all inherited 106 and 22 executed addins. T128 TopPanel numbers and 85 native locale checks pass. Original leader dispatch repeats the CL8 refusal at `PreGame.GetLeaderName(9)`: **0/2 UI answers, 0/5 actions; R129→H130 and client/standalone parity NOT RUN**. The first-pending state difference is now proved to be exactly the CL8 23-byte Demographics cache delta, without normalization. New runs/previews stay on C:. [Evidence](../stand/evidence/c5d-m3.json), [gaps](spec/c5d-open-questions.md).
+<!-- /C5d -->
+
 <!-- C4m -->
 **C4m — PARTIAL, pinned CL6.** Ordinary M2 improves from 95 to 106/125; 22 addins execute, 20 complete. M1 707/707, all 1068 inherited SV outcomes and C5b's exact T128 pending boundary remain. C4l/C6h behavior: 319 PASS, 44 NOT RUN. Three-frame P2 captures are stable; TopPanel overlap, loaded anchors and clipped minimap legend remain unresolved. [Evidence](../stand/evidence/c4m-m2.json), [remaining IDs and contracts](spec/c4m-open-questions.md).
 <!-- /C4m -->

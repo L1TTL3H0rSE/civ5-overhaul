@@ -128,6 +128,7 @@ class LuaHost : public Hooks {
     void pumpCoreCallbacks(bool update);
     void checkCoreBridges();
     void installCL6Providers();
+    void installCL8Providers();
     void checkCL6Providers();
     void checkCL5Commands();
     void sendResearch(const J &tuple);

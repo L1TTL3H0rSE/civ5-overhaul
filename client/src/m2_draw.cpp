@@ -15,7 +15,8 @@ std::string m2Ownership(Node *node) {
     }
     const char *screen[] = {"actioninfopanel.xml", "infocorner.xml", "newturn.xml", "turnprocessing.xml",
         "mpturnpanel.xml", "enemyunitpanel.xml", "minimappanel.xml", "techpanel.xml", "toppanel.xml",
-        "diplocorner.xml", "notificationpanel.xml", "unitpanel.xml", "ige_window.xml", "cityview.xml", "productionpopup.xml"};
+        "diplocorner.xml", "notificationpanel.xml", "unitpanel.xml", "ige_window.xml", "cityview.xml", "productionpopup.xml",
+        "leaderheadroot.xml", "discussiondialog.xml", "diplotrade.xml", "discussleader.xml"};
     for (int i = 0; i < sizeof(screen)/sizeof(*screen); ++i) if (source == screen[i]) return "screen-hud";
     const char *world[] = {"citybannermanager.xml", "unitflagmanager.xml", "yieldiconmanager.xml",
         "resourcemanager.xml", "plothelpmanager.xml", "plotpopup.xml"};

@@ -1,5 +1,6 @@
 #include "lua_host.h"
 #include "m2_surface.h"
+#include "m3.h"
 namespace c3 {
 int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
@@ -46,6 +47,20 @@ LuaHost::LuaHost(UI &u)
 }
 LuaHost::~LuaHost() {
     ui.hooks = NULL;
+    if (coreHandle && providerState["synchronous_gameevents_bridge"].boolean()) {
+        typedef int (__cdecl *Disconnect)(unsigned long long);
+        typedef const char *(__cdecl *Error)();
+        HMODULE library = GetModuleHandleA("civ5core64.dll");
+        Disconnect disconnect = (Disconnect)GetProcAddress(library, "civ5core_lua_disconnect_gameevents");
+        Error error = (Error)GetProcAddress(library, "civ5core_last_error");
+        J row = J::object(); row["explicit_disconnect"] = disconnect && disconnect(coreHandle) != 0;
+        if (!row["explicit_disconnect"].boolean()) {
+            row["error"] = error ? error() : "CL8 disconnect export missing";
+            row["fallback"] = "CL8 attached Lua-close hook disconnects before native teardown; no further client dispatch";
+        }
+        try { writeText("client/out/m2-cl8-teardown.json", row.dump()+"\n"); }
+        catch (const std::exception &e) { fprintf(stderr, "CL8 teardown receipt: %s\n", e.what()); }
+    }
     if (ui.vfs.profile["m2"].boolean()) stopCoreTrace(*this);
     lua_close(state);
     for (size_t i = 0; i < queries.size(); ++i) delete queries[i].statement;
@@ -318,6 +333,45 @@ void LuaHost::prepareCoreUI() {
     services["UI"] = luaL_ref(state, LUA_REGISTRYINDEX);
     lua_setglobal(state, "UI");
 }
+static int checkedLocaleKey(lua_State *L) {
+    // C4o's first argument uses Lua checked-string coercion. CL8 itself
+    // requires a string; numeric values after the key remain untouched.
+    int count = lua_gettop(L);
+    luaL_checkstring(L, 1);
+    lua_pushvalue(L, lua_upvalueindex(1)); lua_insert(L, 1);
+    lua_call(L, count, LUA_MULTRET);
+    return lua_gettop(L);
+}
+void LuaHost::installCL8Providers() {
+    require(coreHandle && contexts.empty() && !services.count("Locale"), "CL8 install must precede context capture");
+    // Keep the established non-number Locale receivers beside the native formatter.
+    lua_newtable(state); lua_newtable(state);
+    closure(state, NULL, "Locale", providerIndex);
+    lua_setfield(state, -2, "__index"); lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1); services["Locale"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "Locale");
+    typedef int (__cdecl *Install)(unsigned long long, lua_State *);
+    typedef const char *(__cdecl *Error)();
+    HMODULE library = GetModuleHandleA("civ5core64.dll");
+    Error error = (Error)GetProcAddress(library, "civ5core_last_error");
+    const char *names[] = {"civ5core_lua_install_pending", "civ5core_lua_install_locale", "civ5core_lua_install_city_select"};
+    effects["cl8_install_order"] = J::array();
+    for (int i = 0; i < 3; ++i) {
+        Install install = (Install)GetProcAddress(library, names[i]);
+        require(install && error, std::string("CL8 installer missing: ") + names[i]);
+        if (!install(coreHandle, state)) throw std::runtime_error(error());
+        effects["cl8_install_order"].add(names[i]);
+    }
+    lua_getglobal(state, "Locale"); lua_getfield(state, -1, "ConvertTextKey");
+    lua_pushcclosure(state, checkedLocaleKey, 1); lua_setfield(state, -2, "ConvertTextKey"); lua_pop(state, 1);
+    providerState["cl8_installed"] = true;
+    c4lGameEventsNamespace(*this, state); lua_setglobal(state, "GameEvents");
+    Install connect = (Install)GetProcAddress(library, "civ5core_lua_connect_gameevents");
+    require(connect != NULL, "CL8 GameEvents connection missing");
+    if (!connect(coreHandle, state)) throw std::runtime_error(error());
+    providerState["synchronous_gameevents_bridge"] = true;
+    effects["cl8_install_order"].add("civ5core_lua_connect_gameevents");
+}
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;
@@ -535,7 +589,15 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         else
             push(L, args[i]);
     }
-    int callbackResult = lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
+    std::string sourceName = basename(owner->source);
+    bool leader = sourceName == "leaderheadroot.xml" || sourceName == "discussiondialog.xml" || sourceName == "diplotrade.xml";
+    bool terminalKey = args.a.size() >= 2 && args[0].num() == WM_KEYDOWN &&
+        (args[1].num() == VK_ESCAPE || (args[1].num() == VK_RETURN && sourceName != "diplotrade.xml"));
+    bool interaction = (n->callbacks.count(0) && n->callbacks[0] == ref) ||
+        (terminalKey && n->handlers.count("input") && n->handlers["input"] == ref);
+    int callbackResult = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
+        !providerState["m3_response_inflight"].boolean() ? m3PendingCallback(*this, L, (int)args.a.size()) :
+        lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
     require(coreFailure.empty(), coreFailure);
     if (callbackResult) {
         std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";
@@ -749,7 +811,8 @@ int LuaHost::call(lua_State *L) {
     m2Trace(*h, "provider enter", record);
     try {
         int results = h->dispatch(L, n, name);
-        if (h->coreHandle && (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
+        if (h->coreHandle && !h->providerState["m3_pending"].boolean() && !h->providerState["command_inflight"].boolean() &&
+            (std::string(name) == "UIManager.QueuePopup" || std::string(name) == "UIManager.DequeuePopup"))
             h->syncCoreInput();
         J values = J::array();
         for (int i = lua_gettop(L) - results + 1; i <= lua_gettop(L); ++i) values.add(h->typed(L, i));
@@ -757,6 +820,15 @@ int LuaHost::call(lua_State *L) {
         h->calls[traceIndex]["return_arity"] = results;
         h->calls[traceIndex]["exit_sequence"] = h->sequence++;
         m2Trace(*h, "provider exit", h->calls[traceIndex]);
+        // Full database rows are already written and flushed to the live trace.
+        // Keeping a second object tree for every iterator step consumed >10 GiB
+        // before the first C5d frame. Retain identities/counts in the summary.
+        if (h->coreHandle && h->providerState["live_trace_enabled"].boolean() &&
+            (strncmp(name, "DBIterator.", 11) == 0 || strncmp(name, "GameInfoTable.", 14) == 0)) {
+            J &summary = h->calls[traceIndex];
+            summary.o.erase("args"); summary.o.erase("results");
+            summary["payload_trace"] = "m2-execution.jsonl: provider exit with this enter_sequence";
+        }
         return results;
     } catch (const std::exception &e) {
         h->calls[traceIndex]["diagnostic"] = e.what();
@@ -772,6 +844,25 @@ static Node *argumentControl(lua_State *L, int at) {
     Node *n = luaControl(L, at);
     require(n && n->alive, "destroyed control");
     return n;
+}
+static std::string localizedText(LuaHost &host, lua_State *L, Node *node, int at) {
+    int top = lua_gettop(L);
+    if (host.coreHandle && host.providerState["cl8_installed"].boolean()) {
+        // Lookup and control setters share the installed native formatter. Keep
+        // the original Lua values, including doubles, rather than reformatting.
+        lua_rawgeti(L, LUA_REGISTRYINDEX, host.services["Locale"]);
+        lua_getfield(L, -1, "ConvertTextKey"); lua_remove(L, -2);
+        for (int i = at; i <= top; ++i) lua_pushvalue(L, i);
+        int status = lua_pcall(L, top-at+1, 1, 0);
+        std::string value = lua_tostring(L, -1) ? lua_tostring(L, -1) : "CL8 formatter returned no string";
+        bool text = lua_type(L, -1) == LUA_TSTRING;
+        lua_settop(L, top);
+        require(status == 0 && text, value);
+        return value;
+    }
+    J args = J::array();
+    for (int i = at+1; i <= top; ++i) args.add(host.get(L, i));
+    return host.ui.localize(luaL_checkstring(L, at), args, node);
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (nativeEnabled() && name.substr(0, 8) == "Control.") {
@@ -940,13 +1031,16 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             return 1;
         }
         if (method == "SetText" || method == "LocalizeAndSetText") {
-            std::string s = luaL_checkstring(L, at);
-            if (method == "LocalizeAndSetText") {
-                J args = J::array();
-                for (int i = at + 1; i <= lua_gettop(L); ++i)
-                    args.add(get(L, i));
-                s = ui.localize(s, args, n);
+            // C4-BUTTONVALUE-02 is specific to ordinary Button, not Label/TextButton.
+            if (method == "SetText" && n->type == "Button") {
+                require(lua_gettop(L) <= at, "Button:SetText requires one explicit argument");
+                if (lua_gettop(L) == at) {
+                    const char *value = lua_tostring(L, at); ui.setText(n, value ? value : "");
+                }
+                return 0;
             }
+            std::string s = luaL_checkstring(L, at);
+            if (method == "LocalizeAndSetText") s = localizedText(*this, L, n, at);
             ui.setText(n, s);
             return 0;
         }
@@ -1097,10 +1191,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         throw std::runtime_error("UNKNOWN/unsupported control method " + method);
     }
     if (name == "Locale.ConvertTextKey" || name == "Locale.Lookup") {
-        J args = J::array();
-        for (int i = 2; i <= lua_gettop(L); ++i)
-            args.add(get(L, i));
-        std::string result = ui.localize(luaL_checkstring(L, 1), args, n);
+        std::string result = localizedText(*this, L, n, 1);
         lua_pushlstring(L, result.data(), result.size());
         return 1;
     }

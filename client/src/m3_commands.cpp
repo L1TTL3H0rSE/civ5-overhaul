@@ -49,6 +49,22 @@ std::string commandRequest(const J &legal, const J &stamp, unsigned long long ge
     return request;
 }
 void m3CommandSelfTest() {
+    J pending = parseJson("{\"phase\":\"diplomacy\",\"turn\":128,\"player\":0,\"next_sequence\":2,\"diplomacy\":{\"from\":9,\"state\":12},\"commands\":[{\"request\":\"1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -\"}]}");
+    J input = J::object(); input["stamp"] = m3PendingStamp(pending, 17); input["pending_request"] = pending["commands"][0]["request"];
+    require(m3PendingRequest(pending, input, 17, "") == input["pending_request"].str(), "C5d offered pending input");
+    for (int test = 0; test < 8; ++test) {
+        J changed = pending, received = input; unsigned long long generation = 17; std::string last;
+        if (test == 0) generation = 18;
+        if (test == 1) received["stamp"]["speaker"] = 16;
+        if (test == 2) received["stamp"]["state"] = 4;
+        if (test == 3) received["stamp"]["next_sequence"] = 3;
+        if (test == 4) received["pending_request"] = "1 2 128 diplomacy 0 -1 diplomacy_choice 16 0 -";
+        if (test == 5) last = input["pending_request"].str();
+        if (test == 6) changed["commands"].add(changed["commands"][0]);
+        if (test == 7) changed["phase"] = "human_active";
+        bool refused = false; try { m3PendingRequest(changed, received, generation, last); } catch (const std::exception &) { refused = true; }
+        require(refused, "C5d stale/duplicate/wrong-speaker client input must be refused before the original handler");
+    }
     require(!m3ReplyFailure(J(), true, "", false).empty(), "C5b NULL remains terminal without an error string");
     require(!m3ReplyFailure(parseJson("{\"status\":\"error\",\"error\":\"\"}"), false, "", false).empty(), "C5b error remains terminal without an error string");
     require(m3ReplyFailure(parseJson("{\"status\":\"rejected\"}"), false, "", false).empty(), "C5b rejection is not a poisoned core");

@@ -24,6 +24,7 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
     if (name == "UIManager.GetNamedContextCount" || name == "UIManager.GetNamedContextByIndex" || name == "UIManager.GetVisibleNamedContext") {
         std::vector<Node *> matches; std::string query = luaL_checkstring(L, 2);
         namedContexts(ui.root, query, matches); namedContexts(ui.tooltipContext, query, matches);
+        namedContexts(ui.leaderRoot, query, matches);
         if (name == "UIManager.GetNamedContextCount") { lua_pushinteger(L, matches.size()); return 1; }
         if (name == "UIManager.GetVisibleNamedContext") {
             for (size_t i = 0; i < matches.size(); ++i) if (matches[i]->visible()) { control(L, matches[i]); return 1; }

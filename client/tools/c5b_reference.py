@@ -37,7 +37,7 @@ class GuardedFunction:
         return self._function(*args)
 
 
-def guarded_replay(command, log, receipt, receipt_path):
+def guarded_replay(command, log, receipt, receipt_path, entry=None):
     # The provided runner's legacy C-only checks are augmented at its caller boundary.
     load = {'civ5core_open', 'civ5core_load_save'}
     write_abi = load | {'civ5core_submit', 'civ5core_end_turn', 'civ5core_end_turn_interactive', 'civ5core_save'}
@@ -101,7 +101,10 @@ def guarded_replay(command, log, receipt, receipt_path):
         sys.argv = list(map(str, command[1:]))
         with log.open('w', encoding='utf-8') as output, contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
             try:
-                runpy.run_path(str(command[1]), run_name='__main__')
+                if entry is None:
+                    runpy.run_path(str(command[1]), run_name='__main__')
+                else:
+                    raise SystemExit(entry())
             except SystemExit as result:
                 return result.code or 0
         return 0

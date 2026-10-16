@@ -1,0 +1,4308 @@
+{
+  "schema": "C5d-M3-1",
+  "status": "PARTIAL",
+  "branch": "codex/C5d",
+  "launch_head": "b88bc50683a601226fb407d3012445c2474c7676",
+  "started_utc": "2026-10-14T23:41:32Z",
+  "checkpoints": [
+    {
+      "step": "cl8-leader",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10521600,
+        "sha256": "0f72e0f4feaa1eb8233a7387e0325e7603eb489b5d1e15b58cdc4cf06e0cc716"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\build.json",
+        "bytes": 229458,
+        "sha256": "6b8adc1d20b5097c254a4120f9202a30d73ac347d19d6d9f8eb1907ceba19cc4"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-cl8-leader\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 447089018700,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-cl8-leader\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 447106207754,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-cl8-leader\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 447121773551,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "cl8-leader",
+            "--no-build"
+          ],
+          "exit": 1,
+          "seconds": 246.9285135269165,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-m2.log",
+            "bytes": 1465,
+            "sha256": "b5c9fe5f503517d96a9a464d0b7ef616f814366eb5609f4bb901e971f54427b5"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 4.19608211517334,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.18211102485656738,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.09507322311401367,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.07411694526672363,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07627248764038086,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.0876162052154541,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08456182479858398,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-cl8-leader-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        }
+      ],
+      "status": "FAIL",
+      "m2": {
+        "status": "NOT COMPLETED",
+        "reason": "Native process stopped before UI diagnostics; see retained core.log and live traces"
+      },
+      "core_log": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-cl8-leader\\core.log",
+        "bytes": 10083,
+        "sha256": "a7987f751539779c240140ec407fea366d9a59d57a7937710e1f6984f1b44ab0"
+      },
+      "storage_bytes": 1831473674
+    },
+    {
+      "step": "r2-base",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10598400,
+        "sha256": "dbd65a99f4b5c5e4a053a9282300653f50812e937c6ea71701ec5bed0010b925"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\build.json",
+        "bytes": 231751,
+        "sha256": "afecfbc144be4d0942585be775dc9b0b640d5822c7b5c902eb0b7102b9ff17f6"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-base\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 350325651281,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-base\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 350351788862,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-base\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 350374052104,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r2-base",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 427.79068422317505,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-m2.log",
+            "bytes": 898,
+            "sha256": "0854c62f9a74f65bb2fe1ef8436bcba0646724fd0bdda969975af67296e486cb"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 4.510288715362549,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.7510364055633545,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.11060690879821777,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.11705279350280762,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.06990957260131836,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.1814734935760498,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07908105850219727,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r2-base-m3",
+            "--no-build",
+            "--reuse-m1",
+            "r2-base",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 294.94351983070374,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-base-m3.log",
+            "bytes": 867,
+            "sha256": "26ef3ee3b7e4069265bb245cfc7a0e267571755cb13b63f2134c35e629f78ca3"
+          }
+        }
+      ],
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 109,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-base\\c5d-observed.json",
+          "bytes": 1398709,
+          "sha256": "e37a0e6fe5e11353297a30f9aca6bf5d2650aeb5e3c04bfe620bf591e9aeb059"
+        }
+      },
+      "frames": [
+        {
+          "controls_path": "client/out/m2-controls-frame-1.json",
+          "controls_sha256": "05e4298555952ac5342ee2358641c896007345502337e3a8ced08966d1bba2cc",
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 35226.772852,
+          "sha256": "84367817123319fbd09cd5862201d1495e9e8662affd20cabe35710a56657119"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-2.json",
+          "controls_sha256": "532542980a605852e549295e633d4609c62a139ee0ddc4e445b0e61924f9fb6d",
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 35238.4285836,
+          "sha256": "87e4c33570deed69be7c3e2defb470506afaa23b325ac1e76e47da0859cf1487"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-3.json",
+          "controls_sha256": "532542980a605852e549295e633d4609c62a139ee0ddc4e445b0e61924f9fb6d",
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 35249.7513902,
+          "sha256": "87e4c33570deed69be7c3e2defb470506afaa23b325ac1e76e47da0859cf1487"
+        }
+      ],
+      "m3_boundary": {
+        "observation": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\core\\runs\\r2-base-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "report": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-base-m3\\m3-ui-run.json",
+          "bytes": 504316,
+          "sha256": "0bc56fa45bb55b950c8954bdc5df831592e18c8e697b5cd89cef2f0f2040bd65"
+        }
+      },
+      "storage_bytes": 5688259236
+    },
+    {
+      "step": "r2-locale",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10601472,
+        "sha256": "617d8de2e011350c3259070cf1c9d5122519440745454cbfd765def9d5ff8ee9"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\build.json",
+        "bytes": 226935,
+        "sha256": "d22e581f5888e6dc870109d5dccc9bd0130fa450c4a0e7eb1bccf1dbfd1d75e9"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-locale\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 359295774396,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-locale\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 359322344895,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-locale\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 359345505933,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r2-locale",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 495.34458661079407,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-m2.log",
+            "bytes": 904,
+            "sha256": "f70ab35dcc3ecd901de1d066b90d6839fd60f74ee3c328e1d8de417834acd8d2"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 4.246169090270996,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.21321606636047363,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08065629005432129,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.09727835655212402,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07902145385742188,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.11684513092041016,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08411622047424316,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r2-locale-m3",
+            "--no-build",
+            "--reuse-m1",
+            "r2-locale",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 556.1987261772156,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-locale-m3.log",
+            "bytes": 873,
+            "sha256": "e9c750b7f00b79a80f9ba1c712dca0c555847bdebbe14eb818da454a0413e8e1"
+          }
+        }
+      ],
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 110,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-locale\\c5d-observed.json",
+          "bytes": 1399305,
+          "sha256": "6d4f442bf5be8c079978e5bc836e506d4ecd6a7e98377f477b66b7af7100ff85"
+        }
+      },
+      "frames": [
+        {
+          "controls_path": "client/out/m2-controls-frame-1.json",
+          "controls_sha256": "d61e906c326eefb48210f84a9952692d3e3e680c262071858dc6e72c123095c4",
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 36172.0634114,
+          "sha256": "f8932240b5b25bee18c2755ea40b443f13287a1828551cf9024afeea91b000da"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-2.json",
+          "controls_sha256": "d61e906c326eefb48210f84a9952692d3e3e680c262071858dc6e72c123095c4",
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 36183.7020215,
+          "sha256": "f8932240b5b25bee18c2755ea40b443f13287a1828551cf9024afeea91b000da"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-3.json",
+          "controls_sha256": "36bcb39a6fa5385a9cf17b20cfbff840461198c0935407328e997e51f7ce3f47",
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 36194.6855994,
+          "sha256": "37950b267d15cbd95093ce41cb67b664956f17e8e44404dcd4d261d696b04abf"
+        }
+      ],
+      "m3_boundary": {
+        "observation": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\core\\runs\\r2-locale-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "report": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-locale-m3\\m3-ui-run.json",
+          "bytes": 556752,
+          "sha256": "077447984f19c8754368cee7086c6dce1d92a1eafecab19bf770c2fd59b194a1"
+        }
+      },
+      "storage_bytes": 8200383952
+    },
+    {
+      "step": "r2-key",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10624512,
+        "sha256": "130e11382c33ae9c78ccc0d6471f831bc1765942d7d6a1365d24b294ce071691"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\build.json",
+        "bytes": 226888,
+        "sha256": "78c9efdb09df998b425475afea091835661a0708d9015bda16fb705b0520d19f"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-key\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 374991917005,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-key\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 375029147569,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r2-key\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 375065071016,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r2-key",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 685.8723938465118,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-m2.log",
+            "bytes": 895,
+            "sha256": "31bcc447ef84a7cb6fa6a8ad0244e50740aff27b5071d7a22c81e79da88501b5"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 5.7052295207977295,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 1.162726640701294,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.09385895729064941,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.23926138877868652,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08990788459777832,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.2156984806060791,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.0930027961730957,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r2-key-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        }
+      ],
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 110,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-key\\c5d-observed.json",
+          "bytes": 1434645,
+          "sha256": "c1120290d4a72f2e1a8ab970d7f76d3c4551f10084321fbb7aaa9dca7a7b3d13"
+        }
+      },
+      "frames": [
+        {
+          "controls_path": "client/out/m2-controls-frame-1.json",
+          "controls_sha256": "6212b91802e8f1965357254e846235ee0b8a9cc9f8c4cb250a617850a2158870",
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 37837.5096712,
+          "sha256": "13de5a641019d69ba11fd7792676a0e15d365d4f18bc4c8e3874d76aff0abdc0"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-2.json",
+          "controls_sha256": "6212b91802e8f1965357254e846235ee0b8a9cc9f8c4cb250a617850a2158870",
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 37853.9645106,
+          "sha256": "13de5a641019d69ba11fd7792676a0e15d365d4f18bc4c8e3874d76aff0abdc0"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-3.json",
+          "controls_sha256": "6212b91802e8f1965357254e846235ee0b8a9cc9f8c4cb250a617850a2158870",
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 37871.0592664,
+          "sha256": "13de5a641019d69ba11fd7792676a0e15d365d4f18bc4c8e3874d76aff0abdc0"
+        }
+      ],
+      "storage_bytes": 9492954923
+    },
+    {
+      "step": "r3-base",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10624512,
+        "sha256": "130e11382c33ae9c78ccc0d6471f831bc1765942d7d6a1365d24b294ce071691"
+      },
+      "build": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\build.json",
+        "bytes": 226888,
+        "sha256": "78c9efdb09df998b425475afea091835661a0708d9015bda16fb705b0520d19f"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r3-base\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 211902821189,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r3-base\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 211920436376,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c3g\\c4b-r3-base\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 211934981237,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ]
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r3-base",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 373.3867681026459,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-m2.log",
+            "bytes": 918,
+            "sha256": "892e6e69a4eec8aaf7afaf49b3384bb4b384b235b5f9d7997299a58b596ebbb8"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 4.581115484237671,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.7834522724151611,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07791399955749512,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.12709259986877441,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.0744791030883789,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.15975069999694824,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07857632637023926,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "r3-base-m3",
+            "--no-build",
+            "--reuse-m1",
+            "r3-base",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 256.6772699356079,
+          "log": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3-base-m3.log",
+            "bytes": 887,
+            "sha256": "adf0518131ff8647da2672281ecf09095ff5b0b9e69ce9ac47a8dc0da1573483"
+          }
+        }
+      ],
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 110,
+        "target": 125,
+        "addins_executed": 22,
+        "addins_completed": 20,
+        "ledger": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base\\c5d-observed.json",
+          "bytes": 1435118,
+          "sha256": "1913b687323016320ecf5e315c8886b58d96e531751ab14fc22f604a1b19454b"
+        }
+      },
+      "frames": [
+        {
+          "controls_path": "client/out/m2-controls-frame-1.json",
+          "controls_sha256": "51e70b09ae8a84f87a04314c658a654388517dab569597f386e05072b56fe652",
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 21347.6164707,
+          "sha256": "4db2b5ec52602b9fd07f847d138aed8fdc185b0012ec89c4384ca52df41ffd0e"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-2.json",
+          "controls_sha256": "51e70b09ae8a84f87a04314c658a654388517dab569597f386e05072b56fe652",
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 21357.9576385,
+          "sha256": "4db2b5ec52602b9fd07f847d138aed8fdc185b0012ec89c4384ca52df41ffd0e"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-3.json",
+          "controls_sha256": "49b55a86747adb726beb82c7572dab194a33b244813cf94306d0ba615504c473",
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 21367.0963866,
+          "sha256": "14ba2e03618be6e6ce899745725e857396d1d41d000a79e57853d3423b8d4b7e"
+        }
+      ],
+      "m3_boundary": {
+        "observation": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\core\\runs\\r3-base-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "original": {
+          "path": "D:\\civ5-c5b-20261012\\runs\\core\\runs\\c5b-ui-a\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        },
+        "report": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base-m3\\m3-ui-run.json",
+          "bytes": 556760,
+          "sha256": "a8f07c792f428ef68a0c8ec5f1ce2e1f0c3f0f9fb1bde56a6b8d8ff63bbd5fd8"
+        }
+      },
+      "storage_bytes": 2531006502
+    }
+  ],
+  "real_game_reference": "NOT RUN: elevated Steam",
+  "frontiers": {
+    "C5D-LOCALE-ARG": {
+      "status": "MEASURED",
+      "native_exit": 78,
+      "source": "CityStateStatusHelper.lua:541",
+      "call": [
+        "Locale.ConvertTextKey",
+        "TXT_KEY_AT_WAR_WITH",
+        "Monaco"
+      ],
+      "missing_argument": "2_Num",
+      "attempts": [
+        "cl8-bind",
+        "cl8-leader"
+      ],
+      "containment": "explicit Lua error, no replacement text"
+    },
+    "C5D-MEMORY": {
+      "status": "MEASURED",
+      "private_process_bytes": 10656743424,
+      "initial_summary_bytes": 386526562,
+      "source_fix": "8f1f593",
+      "fix_validation": "M2 109/125 completed and T128 pending reached on source 81a0fb3; no shader wait"
+    },
+    "C5D-PREGAME-PENDING": {
+      "status": "MEASURED",
+      "source": "game/Assets/Gameplay/Lua/GameplayUtilities.lua:24",
+      "provider": "PreGame.GetLeaderName(9)",
+      "trace_sequences": [
+        458902,
+        460224
+      ],
+      "contexts": [
+        "LeaderHeadRoot/DiscussionDialog",
+        "LeaderHeadRoot"
+      ],
+      "result": "core calls cannot reenter an engine operation",
+      "dependency": "CL8 allows PreGame.IsVictory only while pending; existing PreGame reads remain idle-only",
+      "answer_commands": 0,
+      "current_attempt": "r3-base-m3"
+    },
+    "C5D-TRADE-VALUATION": {
+      "status": "SOURCE-DERIVED; NOT REACHED",
+      "provider": "Player.GetTotalValueToMeNormal",
+      "dependency": "Cache-writing getter refused by CL8 pending contract"
+    },
+    "C5D-NOTIFICATION-RATIO": {
+      "status": "MEASURED",
+      "row": 16,
+      "receiver": "SmallScrollPanel:GetRatio",
+      "extent": [
+        80,
+        0
+      ],
+      "dependency": "Zero-height ratio not qualified; no invented 0/1 return"
+    }
+  },
+  "role_boundary": {
+    "role": "IMPLEMENTER 14a",
+    "complied": true,
+    "host_analysis_read": false,
+    "firaxis_executables_inspected": false,
+    "original_game_launched": false,
+    "computer_use": false,
+    "engine_source_edits": false,
+    "game_mod_lua_xml_edits": false,
+    "direct_gameplay_calls_from_input_driver": false,
+    "core_processes_at_once": 1,
+    "push_or_merge": false
+  },
+  "storage_bytes": 5362243696,
+  "commits": [
+    "0afd6022e94b036fd8c95be5bf1be08adcc35ab9 C5d: bind verified CL8 providers before client contexts",
+    "0e21102749399cc96bb6de8e6ff87b8584799088 C5d: retain native locale results and size original HUD text buttons",
+    "1dfebcb6007c1b75ddf665b1f7f5c7501ea3d576 C5d: connect synchronous GameEvents and clear boolean Button captions",
+    "c0d2713beedc1d9296154258d0ddc49b34e224e2 C5d: route original leader controls and AI progress through CL8",
+    "296754fe10f019c8736ff3e7d1b050ae301fb810 C5d: check native C4o formats and contain measured CL8 argument failure",
+    "8f1f593ee03f15e56c7ce681faefbf31d6029eac C5d: bound duplicate trace memory and initialize shaders before core load",
+    "753275f34372933111cffbd1dd70219c5245c92e C5d: validate pending input stamps and bound keyboard response transactions",
+    "b5014f0807def2edda749c83ab48474f79644a57 C5d: record CL8 integration and current resource-blocked measurements",
+    "a15626714be70300255e34e9dbfee8ce8cf8fb15 C5d: gate native city-selection audit writes before original UI calls",
+    "75dc10eb18728f11a38b83abe7e4dcf2524c4851 C5d: reserve private disk budget before each native checkpoint",
+    "8cc57043f1245da6259d239b315d25171c8c2606 C5d: preserve measured regressions when the later boundary run fails",
+    "81a0fb30738d4340f6ba3881286f3c3a6a632e60 C5d: retain bundle identities and measured startup evidence",
+    "8e94413b0dd1c48216e785093c13be80cd086f30 C5d: remeasure CL8 after reboot and retain T128 frame evidence",
+    "260b47520d90c67f3fa31e5df13f0235465d7bf6 C5d: drive the owned client window without taking desktop focus",
+    "956cb754d1f3bbc8d705a97f2b8bedc07379aaaa C5d: forward original HUD locale calls to the CL8 formatter",
+    "c88ee0be0d6e3bfcf04a4bcf1efafdf420ccd586 C5d: keep relaunch outputs on C inside the worktree",
+    "ccafdf4e1000a53065608b4939457a9eef82e590 C5d: verify the exact pending snapshot byte exception",
+    "43f968afc4f6615ffbdb1e68aa3e3b92de656e8d C5d: repeat the guarded CL5 reference in the private C workspace"
+  ],
+  "bundle": {
+    "source": "D:/civ5-cl8-20261012/out/cl8",
+    "files": {
+      "civ5core64.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\civ5core64.dll",
+        "bytes": 1622528,
+        "sha256": "742be288a0c64c37b491762d4e9192661600d9a7a8f05103824d80d054baf6a9"
+      },
+      "CvGameCore_Expansion2.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\CvGameCore_Expansion2.dll",
+        "bytes": 17363456,
+        "sha256": "365ad6348f59f3dc14902f6d2a775e3df9b94a15dc944a127ce48ab183d96f96"
+      },
+      "r1_lua.dll": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      },
+      "r1_lua.lib": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      },
+      "civ5host64.exe": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\civ5host64.exe",
+        "bytes": 1341952,
+        "sha256": "1154f9f23195acefd5233034855cd3726ff9b33caad0869ea49345df6e914288"
+      }
+    }
+  },
+  "inputs": {
+    "AutoSave_Post_0128 BC-0800.Civ5Save": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "modded.db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    "localization.db": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\core\\localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    }
+  },
+  "last_tested_source_commit": "956cb75",
+  "native_hud_T128": {
+    "values": {
+      "culture": 481,
+      "culture_per_turn": 12,
+      "faith": 725,
+      "faith_per_turn": 16,
+      "gold": 62,
+      "gold_per_turn": 14,
+      "happiness": 96,
+      "science_per_turn": 16,
+      "turn": 128,
+      "year": -800
+    },
+    "date": "800 BC",
+    "basis": "independent read-only core values; not substituted into controls; TopPanel update completion recorded separately",
+    "receipt": {
+      "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-key\\m2-core.json",
+      "bytes": 5612,
+      "sha256": "ee897c986904b63ccb9a82fc929bda4f534181b7705d15cda9aef2c4b8b59e65"
+    }
+  },
+  "leader_3d_scene": "NOT IMPLEMENTED; separate from required 2D leader UI",
+  "startup_only": {
+    "attempt": "cl8-locale-guard",
+    "addins_executed": 22,
+    "addins_chunks_completed": 20,
+    "basis": "m2-lua.json selected source identity and original root chunks; no final lifecycle or rendered acceptance"
+  },
+  "interrupted_attempts": [
+    {
+      "name": "cl8-locale-guard",
+      "status": "NOT RUN: interrupted by Windows Update reboot at 2026-10-15 04:29 Europe/Moscow; no completed native lifecycle",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10571776,
+        "sha256": "dd1d6c5c176212ef68aaa4a4047063ada7acdd090e605a30c5dd7f06ad1c3c27"
+      },
+      "m1": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-cl8-locale-guard\\m1.json",
+        "bytes": 1653,
+        "sha256": "da1ad41bbc5b940227cf576d3f73e693a6283e4ba8405789c8e9e099a71f854f"
+      },
+      "sv": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-cl8-locale-guard\\sv-wait-vectors.json",
+        "bytes": 594102,
+        "sha256": "8dbae038a898c2052449e5c73f80e6e3259721be5216f7b266d22e5413d4aa43"
+      },
+      "locale": {
+        "passed": 46,
+        "cases": 46,
+        "status": "PASS",
+        "receipt": {
+          "path": "D:\\civ5-c5d-20261015\\runs\\core\\runs\\cl8-locale-guard\\client\\out\\m3-locale-check.json",
+          "bytes": 7750,
+          "sha256": "96a0e5e50cdd7d715af9d1a2898298af18dc46e0d4397f2074f8f6d0f63045cc"
+        }
+      },
+      "last_memory_gate": {
+        "command": "D3DCompile vertex",
+        "free_commit_mb": 2871.55859375,
+        "time": 1792027742,
+        "wait_seconds": 60
+      },
+      "wait_samples": 72,
+      "wait_seconds_scheduled": 4320,
+      "m2_final_ledger": "NOT RUN: waiting before renderer and clean teardown",
+      "m3": "NOT RUN",
+      "TopPanel_numbers": "NOT RUN: original first update/frame has not executed",
+      "R129": "NOT RUN",
+      "H130": "NOT RUN",
+      "full_turn_parity": "NOT RUN",
+      "full_turn_repeat": "NOT RUN",
+      "wait_measurement": "Recovered full gate log after reboot; supersedes interim 41 waits"
+    },
+    {
+      "name": "r2-canonical",
+      "status": "NOT RUN: owner-ended launch left RUNNING receipt; repeated in r3",
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-reference-r2-canonical.json",
+        "bytes": 6159,
+        "sha256": "d735030c11a9e0d8b085d0a8c123211da5045737fdd4b5304ac21f1ec928b88b"
+      }
+    }
+  ],
+  "relaunch_r2": {
+    "started_utc": "2026-10-15T11:07:36Z",
+    "deadline_utc": "2026-10-15T17:07:36Z",
+    "launch_head": "81a0fb3",
+    "initial_worktree": "clean",
+    "unfinished_uncommitted_work": "none",
+    "prior_native_run": "NOT RUN; must repeat",
+    "bundle_reverified": true,
+    "initial_private_d_bytes": 3282331777,
+    "initial_free_commit_mb": 15146.03125,
+    "initial_free_c_gb": 71.6949195861816,
+    "initial_free_d_gb": 71.4014511108398,
+    "base_measurement": {
+      "checkpoint": "r2-base",
+      "source_commit": "81a0fb3",
+      "m2_count": 109,
+      "gained_contexts": [
+        30,
+        67,
+        95
+      ],
+      "decisions_completed": 0,
+      "actions_completed": 0,
+      "m3_status": "BLOCKED",
+      "m3_reason": "C5b original-controls input requires the visible focused client window",
+      "m3_report": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-base-m3\\m3-ui-run.json",
+        "bytes": 504316,
+        "sha256": "0bc56fa45bb55b950c8954bdc5df831592e18c8e697b5cd89cef2f0f2040bd65"
+      },
+      "AIProgress_errors": [
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 3043
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 3935
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 6086
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 7693
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 9191
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 11119
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 12773
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 13908
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 15584
+        },
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 16206
+        }
+      ],
+      "AI_UI_frames": 0,
+      "AI_UI_boundary": "Original TurnProcessing.lua:27 calls idle-only PreGame.IsMultiplayerGame; CL8 error copied; native turn continues",
+      "TopPanel_numbers": "FAIL: science +16 rendered; gold setter still used client formatter; other fields remain defaults",
+      "T128_pending_observation": "byte-equal to C5b",
+      "observed_process_private_bytes": 3204378624,
+      "memory_sample_scope": "one live CIM sample, not peak"
+    },
+    "leader_measurement": {
+      "checkpoint": "r2-locale-m3",
+      "executable": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+        "bytes": 10601472,
+        "sha256": "617d8de2e011350c3259070cf1c9d5122519440745454cbfd765def9d5ff8ee9"
+      },
+      "status": "BLOCKED",
+      "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: game/Assets/Gameplay/Lua/GameplayUtilities.lua:24: core calls cannot reenter an engine operation",
+      "report": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-locale-m3\\m3-ui-run.json",
+        "bytes": 556752,
+        "sha256": "077447984f19c8754368cee7086c6dce1d92a1eafecab19bf770c2fd59b194a1"
+      },
+      "dispatch": [
+        {
+          "error": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: game/Assets/Gameplay/Lua/GameplayUtilities.lua:24: core calls cannot reenter an engine operation",
+          "result": -1
+        }
+      ],
+      "messages": [
+        [
+          9,
+          12,
+          "Your friendship with TXT_KEY_CIV_NETHERLANDS_SHORT_DESC is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+          30,
+          -1
+        ]
+      ],
+      "button_attempts": 0,
+      "commands": [
+        {
+          "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+          "transport": "civ5core_end_turn_interactive",
+          "reply": {
+            "id": 1,
+            "status": "pending_decision",
+            "turn": 128,
+            "phase": "diplomacy"
+          }
+        }
+      ],
+      "core_close": true,
+      "teardown": {
+        "error": "core calls cannot reenter an engine operation",
+        "explicit_disconnect": false,
+        "fallback": "CL8 attached Lua-close hook disconnects before native teardown; no further client dispatch"
+      }
+    }
+  },
+  "frame_deliverables": [
+    {
+      "checkpoint": "r2-base",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-base\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "87e4c33570deed69be7c3e2defb470506afaa23b325ac1e76e47da0859cf1487"
+      },
+      "preview": {
+        "path": "D:\\civ5-c5d-20261015\\frames\\r2-base-T128-HUD-1917x1060.png",
+        "bytes": 133967,
+        "sha256": "cdb181cfa137819b51aa1f92eda1eea0a5bb34463a270ea852e2434e62e5072c"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r2-base-m3",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-base-m3\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "146a9a64d1164087d231803a90345c36bfbbbde9bdba38c4fd3932f961b7bb37"
+      },
+      "preview": {
+        "path": "D:\\civ5-c5d-20261015\\frames\\r2-base-m3-T128-HUD-1917x1060.png",
+        "bytes": 134189,
+        "sha256": "0023619896c9654b005997e4bee16cc5dd5fd02777897612cfc757d0ae2d1c4a"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r2-locale",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-locale\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "37950b267d15cbd95093ce41cb67b664956f17e8e44404dcd4d261d696b04abf"
+      },
+      "preview": {
+        "path": "D:\\civ5-c5d-20261015\\frames\\r2-locale-T128-HUD-1917x1060.png",
+        "bytes": 137188,
+        "sha256": "dc9e9492d79a048ee61a046671428c4254a6567309db1376820018ceb5d9d1a1"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r2-locale-m3",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-locale-m3\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "83da38200e5a142d075f20690a5b44fb18d55479a7051d78bb55dbb45b8bd7d1"
+      },
+      "preview": {
+        "path": "D:\\civ5-c5d-20261015\\frames\\r2-locale-m3-T128-HUD-1917x1060.png",
+        "bytes": 135484,
+        "sha256": "dd92ff59e799a611595c353ad70afc2c823708d5466f1dbae5627628865151e7"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r2-locale-m3",
+      "phase": "T128-leader-1-failed",
+      "source": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-locale-m3\\m3-frame-T128-leader-1-failed.png",
+        "bytes": 32516988,
+        "sha256": "83da38200e5a142d075f20690a5b44fb18d55479a7051d78bb55dbb45b8bd7d1"
+      },
+      "preview": {
+        "path": "D:\\civ5-c5d-20261015\\frames\\r2-locale-m3-T128-leader-1-failed-1917x1060.png",
+        "bytes": 135484,
+        "sha256": "dd92ff59e799a611595c353ad70afc2c823708d5466f1dbae5627628865151e7"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r2-key",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-key\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "13de5a641019d69ba11fd7792676a0e15d365d4f18bc4c8e3874d76aff0abdc0"
+      },
+      "preview": {
+        "path": "D:\\civ5-c5d-20261015\\frames\\r2-key-T128-HUD-1917x1060.png",
+        "bytes": 150170,
+        "sha256": "ff00a2f964ece97512d5f27fbaf3cde9204d7a828b318faa2d82dd2b15083061"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r3-base",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "14ba2e03618be6e6ce899745725e857396d1d41d000a79e57853d3423b8d4b7e"
+      },
+      "preview": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\frames\\r3-base-T128-HUD-1917x1060.png",
+        "bytes": 150264,
+        "sha256": "790cc48a22ab8d58c87f177a6f12e75b151ddfc9c61b80a78cd316affe854395"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r3-base-m3",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base-m3\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "a1ae3eef43b1945aef1116205371cf6196230c09e754c6033a7c7e6dcef65462"
+      },
+      "preview": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\frames\\r3-base-m3-T128-HUD-1917x1060.png",
+        "bytes": 150254,
+        "sha256": "f33c5ae4a952358185e5fd26f8a53d6d11925b0efaeacec4533ecfe29bc5f6ea"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r3-base-m3",
+      "phase": "T128-leader-1-failed",
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base-m3\\m3-frame-T128-leader-1-failed.png",
+        "bytes": 32516988,
+        "sha256": "a1ae3eef43b1945aef1116205371cf6196230c09e754c6033a7c7e6dcef65462"
+      },
+      "preview": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\frames\\r3-base-m3-T128-leader-1-failed-1917x1060.png",
+        "bytes": 150254,
+        "sha256": "f33c5ae4a952358185e5fd26f8a53d6d11925b0efaeacec4533ecfe29bc5f6ea"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r3-dump",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-dump\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "60442662ac348e110581aecc5eb0209d06c7b09f327f36933fe2be276b3b039a"
+      },
+      "preview": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\frames\\r3-dump-T128-HUD-1917x1060.png",
+        "bytes": 148571,
+        "sha256": "ebd2035798282393f64df1e8062c1ed8a72fd91983cc8b3f8a584cbee2559000"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "r3-dump",
+      "phase": "T128-leader-1-failed",
+      "source": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-dump\\m3-frame-T128-leader-1-failed.png",
+        "bytes": 32516988,
+        "sha256": "60442662ac348e110581aecc5eb0209d06c7b09f327f36933fe2be276b3b039a"
+      },
+      "preview": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\frames\\r3-dump-T128-leader-1-failed-1917x1060.png",
+        "bytes": 148571,
+        "sha256": "ebd2035798282393f64df1e8062c1ed8a72fd91983cc8b3f8a584cbee2559000"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    }
+  ],
+  "frame_reviews": [
+    {
+      "checkpoint": "r2-base",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16 appears; gold/supply retain 000 (+000), culture Policies: OFF, happiness Happiness: OFF, faith absent. Lower-right Next Turn/minimap frame is visible. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r2-base-m3",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16 appears; gold/supply retain 000 (+000), culture Policies: OFF, happiness Happiness: OFF, faith absent. Lower-right Next Turn/minimap frame is absent. This is loaded T128 BEFORE the loader resume. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r2-locale",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16 and gold +14/62 appear; culture/happiness/supply remain defaults and faith is absent. Lower-right Next Turn/minimap frame is absent. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r2-locale-m3",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16 and gold +14/62 appear; culture/happiness/supply remain defaults and faith is absent. Lower-right Next Turn/minimap frame is visible. This is loaded T128 BEFORE the loader resume. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r2-locale-m3",
+      "phase": "T128-leader-1-failed",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16 and gold +14/62 appear; culture/happiness/supply remain defaults and faith is absent. Lower-right Next Turn/minimap frame is visible. No leader panel or answer controls; image bytes equal the preceding T128 HUD capture. This is a failure frame, not leader UI acceptance. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r2-key",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16, culture +12, faith +16, gold +14/62, happiness 96% (27/14), supply 3/13 and 800 BC are visible. Lower-right Next Turn/minimap frame is absent. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r3-base",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16, culture +12, faith +16, gold +14/62, happiness 96% (27/14), supply 3/13 and 800 BC are visible. Lower-right Next Turn/minimap frame is visible. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r3-base-m3",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16, culture +12, faith +16, gold +14/62, happiness 96% (27/14), supply 3/13 and 800 BC are visible. Lower-right Next Turn/minimap frame is absent. This is loaded T128 BEFORE the loader resume. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r3-base-m3",
+      "phase": "T128-leader-1-failed",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16, culture +12, faith +16, gold +14/62, happiness 96% (27/14), supply 3/13 and 800 BC are visible. Lower-right Next Turn/minimap frame is absent. No leader panel or answer controls; image bytes equal the preceding T128 HUD capture. This is a failure frame, not leader UI acceptance. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r3-dump",
+      "phase": "T128-HUD",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16, culture +12, faith +16, gold +14/62, happiness 96% (27/14), supply 3/13 and 800 BC are visible. Lower-right Next Turn/minimap frame is absent. This is loaded T128 BEFORE the loader resume. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    },
+    {
+      "checkpoint": "r3-dump",
+      "phase": "T128-leader-1-failed",
+      "inspection": "Re-inspected at final r3 review, matched by preview filename and SHA-256. Science +16, culture +12, faith +16, gold +14/62, happiness 96% (27/14), supply 3/13 and 800 BC are visible. Lower-right Next Turn/minimap frame is absent. No leader panel or answer controls; image bytes equal the preceding T128 HUD capture. This is a failure frame, not leader UI acceptance. Raw TXT_KEY_IGE_IGE and cramped upper strip remain; on the fully numeric HUD the date/turn overlap that raw key. World/minimap are black in this HUD-only renderer. Leader 3D is separate and not implemented."
+    }
+  ],
+  "acceptance": {
+    "M3_turn": "FAIL: not reached",
+    "T128_decisions_via_original_controls": 0,
+    "T128_expected_decisions": 2,
+    "human_actions_via_original_controls": 0,
+    "expected_human_actions": 5,
+    "client_standalone_parity": "FAIL: R129/H130 client checkpoints NOT RUN",
+    "TopPanel_numbers_T128": "PASS",
+    "M2_complete": 110,
+    "M2_total": 125,
+    "M2_previous": 106,
+    "addins_executed": 22,
+    "addins_completed": 20,
+    "M1": "707/707 kept",
+    "SV": "915 PASS / 22 FAIL / 131 NOT RUN of 1068 kept",
+    "post_turn_HUD": "NOT RUN",
+    "full_script_repeat": "NOT RUN",
+    "pending_T128_exact_byte_exception": "PASS; exactly 23 CL8 offsets; no normalization",
+    "standalone_wire_reference_and_repeat": "PASS; separate from client acceptance"
+  },
+  "final_build": {
+    "executable": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\client.exe",
+      "bytes": 10624512,
+      "sha256": "130e11382c33ae9c78ccc0d6471f831bc1765942d7d6a1365d24b294ce071691"
+    },
+    "build": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\build.json",
+      "bytes": 226888,
+      "sha256": "78c9efdb09df998b425475afea091835661a0708d9015bda16fb705b0520d19f"
+    },
+    "source_commit": "956cb75",
+    "gates_checkpoint": "r3-base",
+    "M3_on_final_build": "Fresh r3-base-m3 and r3-dump both stop at original GetLeaderName(9); 0/2 answers, 0/5 actions"
+  },
+  "TopPanel_T128": {
+    "status": "PASS",
+    "controls": {
+      "AlarmHours": " 3",
+      "": " ",
+      "AlarmMinutes": " 0",
+      "ClockOptionsPanelClose": "Close",
+      "SciencePerTurn": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+      "ScienceTurns": "[COLOR_RESEARCH_STORED]7[ENDCOLOR]",
+      "CultureString": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+      "CultureTurns": "[COLOR:255:75:255:255]36[ENDCOLOR]",
+      "FaithString": "+16[ICON_PEACE]",
+      "FaithIcon": "[ICON_PROPHET_TP]",
+      "FaithTurns": "30",
+      "GoldPerTurn": "[COLOR:255:235:0:255]+14[ICON_GOLD]62[/COLOR]",
+      "HappinessString": "[ICON_HAPPINESS_1][COLOR_FONT_GREEN]96%[ENDCOLOR] ([COLOR_POSITIVE_TEXT]27[ENDCOLOR]/[COLOR_NEGATIVE_TEXT]14[ENDCOLOR])",
+      "GoldenAgeString": "[ICON_GOLDEN_AGE]",
+      "HappyTurns": "290",
+      "UnitSupplyString": "  [ICON_SILVER_FIST] 3/13",
+      "NavalSupplyString": "000 (+000)",
+      "CurrentTime": "15:05",
+      "CurrentDate": "800 BC",
+      "CurrentTurn": "Turn: 128",
+      "InternationalTradeRoutes": "[COLOR_POSITIVE_TEXT]0/1[ENDCOLOR] [ICON_INTERNATIONAL_TRADE]",
+      "LuxuryResources": "[ICON_TRADE]",
+      "Count": "[COLOR_POSITIVE_TEXT]2[ENDCOLOR]",
+      "TourismString": "+0 [ICON_TOURISM]",
+      "InstantYieldsIcon": "[ICON_CAPITAL]",
+      "GpTurns": "[COLOR:255:234:128:255]187[ENDCOLOR]",
+      "GpIcon": "[ICON_GREAT_MERCHANT]"
+    },
+    "all_recorded_callbacks_completed": true,
+    "callbacks": 4,
+    "raw_original_provider_calls": [
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetScienceTimes100",
+        "context": "InGame/TopPanel",
+        "line": 430,
+        "registered_aliases": [
+          "LuaTypes.Player.GetScienceTimes100"
+        ],
+        "sequence": 434248,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetScienceTimes100",
+        "context": "InGame/TopPanel",
+        "line": 430,
+        "registered_aliases": [
+          "LuaTypes.Player.GetScienceTimes100"
+        ],
+        "sequence": 434249,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 1634
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 16
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 15,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434250,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 15,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434251,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 16
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "16"
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetTotalJONSCulturePerTurnTimes100",
+        "context": "InGame/TopPanel",
+        "line": 528,
+        "registered_aliases": [
+          "LuaTypes.Player.GetTotalJONSCulturePerTurnTimes100"
+        ],
+        "sequence": 434486,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetTotalJONSCulturePerTurnTimes100",
+        "context": "InGame/TopPanel",
+        "line": 528,
+        "registered_aliases": [
+          "LuaTypes.Player.GetTotalJONSCulturePerTurnTimes100"
+        ],
+        "sequence": 434487,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 1200
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetJONSCultureTimes100",
+        "context": "InGame/TopPanel",
+        "line": 529,
+        "registered_aliases": [
+          "LuaTypes.Player.GetJONSCultureTimes100"
+        ],
+        "sequence": 434488,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetJONSCultureTimes100",
+        "context": "InGame/TopPanel",
+        "line": 529,
+        "registered_aliases": [
+          "LuaTypes.Player.GetJONSCultureTimes100"
+        ],
+        "sequence": 434489,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 48160
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "CalculateGoldRateTimes100",
+        "context": "InGame/TopPanel",
+        "line": 536,
+        "registered_aliases": [
+          "LuaTypes.Player.CalculateGoldRateTimes100"
+        ],
+        "sequence": 434490,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "CalculateGoldRateTimes100",
+        "context": "InGame/TopPanel",
+        "line": 536,
+        "registered_aliases": [
+          "LuaTypes.Player.CalculateGoldRateTimes100"
+        ],
+        "sequence": 434491,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 1400
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetGoldTimes100",
+        "context": "InGame/TopPanel",
+        "line": 536,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldTimes100"
+        ],
+        "sequence": 434492,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetGoldTimes100",
+        "context": "InGame/TopPanel",
+        "line": 536,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldTimes100"
+        ],
+        "sequence": 434493,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 6290
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetHappinessFromCitizenNeeds",
+        "context": "InGame/TopPanel",
+        "line": 555,
+        "registered_aliases": [
+          "LuaTypes.Player.GetHappinessFromCitizenNeeds"
+        ],
+        "sequence": 434500,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetHappinessFromCitizenNeeds",
+        "context": "InGame/TopPanel",
+        "line": 555,
+        "registered_aliases": [
+          "LuaTypes.Player.GetHappinessFromCitizenNeeds"
+        ],
+        "sequence": 434501,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 27
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetUnhappinessFromCitizenNeeds",
+        "context": "InGame/TopPanel",
+        "line": 556,
+        "registered_aliases": [
+          "LuaTypes.Player.GetUnhappinessFromCitizenNeeds"
+        ],
+        "sequence": 434502,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetUnhappinessFromCitizenNeeds",
+        "context": "InGame/TopPanel",
+        "line": 556,
+        "registered_aliases": [
+          "LuaTypes.Player.GetUnhappinessFromCitizenNeeds"
+        ],
+        "sequence": 434503,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 14
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetExcessHappiness",
+        "context": "InGame/TopPanel",
+        "line": 561,
+        "registered_aliases": [
+          "LuaTypes.Player.GetExcessHappiness"
+        ],
+        "sequence": 434508,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetExcessHappiness",
+        "context": "InGame/TopPanel",
+        "line": 561,
+        "registered_aliases": [
+          "LuaTypes.Player.GetExcessHappiness"
+        ],
+        "sequence": 434509,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 96
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetGoldenAgeTurns",
+        "context": "InGame/TopPanel",
+        "line": 600,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeTurns"
+        ],
+        "sequence": 434514,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetGoldenAgeTurns",
+        "context": "InGame/TopPanel",
+        "line": 600,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeTurns"
+        ],
+        "sequence": 434515,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 0
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetGoldenAgeProgressMeterTimes100",
+        "context": "InGame/TopPanel",
+        "line": 601,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeProgressMeterTimes100"
+        ],
+        "sequence": 434516,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetGoldenAgeProgressMeterTimes100",
+        "context": "InGame/TopPanel",
+        "line": 601,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeProgressMeterTimes100"
+        ],
+        "sequence": 434517,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 37800
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetGoldenAgeProgressThreshold",
+        "context": "InGame/TopPanel",
+        "line": 602,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeProgressThreshold"
+        ],
+        "sequence": 434518,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetGoldenAgeProgressThreshold",
+        "context": "InGame/TopPanel",
+        "line": 602,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeProgressThreshold"
+        ],
+        "sequence": 434519,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 4140
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 290
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434532,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434533,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 290
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "290"
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetTotalFaithPerTurnTimes100",
+        "context": "InGame/TopPanel",
+        "line": 635,
+        "registered_aliases": [
+          "LuaTypes.Player.GetTotalFaithPerTurnTimes100"
+        ],
+        "sequence": 434538,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetTotalFaithPerTurnTimes100",
+        "context": "InGame/TopPanel",
+        "line": 635,
+        "registered_aliases": [
+          "LuaTypes.Player.GetTotalFaithPerTurnTimes100"
+        ],
+        "sequence": 434539,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 1600
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetFaithTimes100",
+        "context": "InGame/TopPanel",
+        "line": 636,
+        "registered_aliases": [
+          "LuaTypes.Player.GetFaithTimes100"
+        ],
+        "sequence": 434540,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetFaithTimes100",
+        "context": "InGame/TopPanel",
+        "line": 636,
+        "registered_aliases": [
+          "LuaTypes.Player.GetFaithTimes100"
+        ],
+        "sequence": 434541,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 72500
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetFaithPurchaseType",
+        "context": "InGame/TopPanel",
+        "line": 642,
+        "registered_aliases": [
+          "LuaTypes.Player.GetFaithPurchaseType"
+        ],
+        "sequence": 434542,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetFaithPurchaseType",
+        "context": "InGame/TopPanel",
+        "line": 642,
+        "registered_aliases": [
+          "LuaTypes.Player.GetFaithPurchaseType"
+        ],
+        "sequence": 434543,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 0
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetFaithPurchaseIndex",
+        "context": "InGame/TopPanel",
+        "line": 643,
+        "registered_aliases": [
+          "LuaTypes.Player.GetFaithPurchaseIndex"
+        ],
+        "sequence": 434544,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetFaithPurchaseIndex",
+        "context": "InGame/TopPanel",
+        "line": 643,
+        "registered_aliases": [
+          "LuaTypes.Player.GetFaithPurchaseIndex"
+        ],
+        "sequence": 434545,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 0
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 30
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434880,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434881,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 30
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "30"
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 16
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434888,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 434889,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 16
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "16"
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "table"
+          }
+        ],
+        "called_name": "GetGoldenAgeTurns",
+        "context": "InGame/TopPanel",
+        "line": 296,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeTurns"
+        ],
+        "sequence": 436758,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "GetGoldenAgeTurns",
+        "context": "InGame/TopPanel",
+        "line": 296,
+        "registered_aliases": [
+          "LuaTypes.Player.GetGoldenAgeTurns"
+        ],
+        "sequence": 436759,
+        "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 0
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 187
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 437952,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 437953,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 187
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "187"
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 0
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 15,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 438000,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 15,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 438001,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatIntegerTimes100.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 0
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "0"
+          }
+        ],
+        "stage": "core return"
+      },
+      {
+        "arguments": [
+          {
+            "type": "number",
+            "value": 12
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          }
+        ],
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 438014,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stage": "core enter"
+      },
+      {
+        "called_name": "ToNumber",
+        "context": "InGame/TopPanel",
+        "line": 14,
+        "registered_aliases": [
+          "Locale.ToNumber"
+        ],
+        "sequence": 438015,
+        "source": "@mods/(1) Community Patch/Kit/Text/CPK.Text.FormatInteger.lua",
+        "stack_at_return": [
+          {
+            "type": "number",
+            "value": 12
+          },
+          {
+            "type": "string",
+            "value": "#,##0"
+          },
+          {
+            "type": "string",
+            "value": "12"
+          }
+        ],
+        "stage": "core return"
+      }
+    ],
+    "trace": {
+      "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-key\\m2-core-calls.jsonl",
+      "bytes": 26623617,
+      "sha256": "ce0861723f4828dba417eee667f2adbd742b364efb9018e30dcdaaf5edbacabc"
+    },
+    "locale_receipt": {
+      "path": "D:\\civ5-c5d-20261015\\runs\\m2-r2-key\\m3-locale-check.json",
+      "bytes": 13829,
+      "sha256": "cfadeea4e2dc7154c53e1aa85e63e16544a056ae57467f8256a96d4ccba1e437"
+    },
+    "locale_cases_passed": 85,
+    "limits": "Numeric T128 update only. Layout overlap and raw IGE caption remain; lower HUD visibility differs by frame. No original-game pixel acceptance.",
+    "r3_confirmation": {
+      "core": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base\\m2-core.json",
+        "bytes": 5864,
+        "sha256": "76f62c4e7a7fad03eb30131183f954c50e57e543a80dab2c3db4160c9e99455e"
+      },
+      "locale": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base\\m3-locale-check.json",
+        "bytes": 13829,
+        "sha256": "cfadeea4e2dc7154c53e1aa85e63e16544a056ae57467f8256a96d4ccba1e437"
+      },
+      "original_controls": {
+        "basis": "actual original TopPanel control text; defaults are not measured HUD values",
+        "controls": {
+          "SciencePerTurn": {
+            "text": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+            "visible": true
+          },
+          "CultureString": {
+            "text": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+            "visible": true
+          },
+          "FaithString": {
+            "text": "+16[ICON_PEACE]",
+            "visible": true
+          },
+          "GoldPerTurn": {
+            "text": "[COLOR:255:235:0:255]+14[ICON_GOLD]62[/COLOR]",
+            "visible": true
+          },
+          "HappinessString": {
+            "text": "[ICON_HAPPINESS_1][COLOR_FONT_GREEN]96%[ENDCOLOR] ([COLOR_POSITIVE_TEXT]27[ENDCOLOR]/[COLOR_NEGATIVE_TEXT]14[ENDCOLOR])",
+            "visible": true
+          },
+          "UnitSupplyString": {
+            "text": "  [ICON_SILVER_FIST] 3/13",
+            "visible": true
+          },
+          "CurrentTime": {
+            "text": "03:23",
+            "visible": true
+          },
+          "CurrentDate": {
+            "text": "800 BC",
+            "visible": true
+          },
+          "CurrentTurn": {
+            "text": "Turn: 128",
+            "visible": true
+          }
+        }
+      },
+      "numeric_callback_failures": 0,
+      "locale_passed": 85
+    }
+  },
+  "pending_prefix": {
+    "scope": "First T128 pending only; not full script repeat or R129/H130 parity",
+    "repeated_observation_bytes_equal": true,
+    "repeated_snapshot_bytes_equal": true,
+    "client_observation": {
+      "path": "D:\\civ5-c5d-20261015\\runs\\core\\runs\\r2-locale-m3\\client\\out\\run\\obs_step_1_p0.json",
+      "bytes": 399363,
+      "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+    },
+    "client_snapshot": {
+      "path": "D:\\civ5-c5d-20261015\\runs\\core\\runs\\r2-locale-m3\\client\\out\\run\\snap_step_1.json",
+      "bytes": 7086803,
+      "sha256": "f38978e8eec51475136988bd61e2153f37f8401359048a2682313a4573950772"
+    },
+    "retained_CL8_baseline_snapshot": {
+      "path": "D:\\civ5-cl8-20261012\\cl8\\snapshot-base-02\\core\\snap_step_1.json",
+      "bytes": 7086803,
+      "sha256": "056256a9e5b3480227b70c6264dfb1bcfc6a41ba4b0f7876a5dcc445976462a6"
+    },
+    "all_nonvolatile_keys_equal": true,
+    "client_volatile": {
+      "state_hash_game": "77caffe20cade7eb",
+      "state_hash_teams": "db7abe4805bfbba3",
+      "state_hash_players": "1f2288e10c769211"
+    },
+    "reference_volatile": {
+      "state_hash_game": "77caffe20cade7eb",
+      "state_hash_teams": "db7abe4805bfbba3",
+      "state_hash_players": "12e2f2aab57b597d"
+    },
+    "raw_byte_offset_proof": "PASS in r3-dump: exactly CL8 23-byte offset set; entire dump matches sealed military reproduction; first T128 pending only",
+    "normalization": false,
+    "proof_report": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\pending-byte-final.json",
+      "bytes": 6047,
+      "sha256": "c38868ed4bd7e2d6c60dfe3e220ac6c32e8cf9ec28739be97469956548284563"
+    }
+  },
+  "required_frames_not_run": [
+    "second T128 leader decision",
+    "R129",
+    "Library",
+    "fortify 1002",
+    "fortify 1003",
+    "fortify 1758",
+    "H130"
+  ],
+  "implementation_self_review": {
+    "kind": "Ponytail combined scope/complexity self-review; not independent review",
+    "checks": [
+      "native Lua argument types preserved; numeric-key coercion only per C4o",
+      "original button callbacks kept inside native pending transaction",
+      "unknown/stale/wrong-speaker decisions fail closed",
+      "failed original callback cannot be clicked as a successful leader screen",
+      "no duplicated gameplay state, source edits or fallback answer",
+      "one owned native core process; own HWND only; no foreground stealing",
+      "new C-only output roots preserve old D junctions and input hashes",
+      "snapshot exception requires completed native close and exact full byte comparison",
+      "standalone PASS and prefix repeatability never promote original UI acceptance",
+      "unchanged provided host runner retains output containment, fresh-name and native command guards",
+      "stage 9 deferred because prerequisite UI slices did not complete"
+    ],
+    "unverified": [
+      "original answer transaction runtime",
+      "FIFO second request and completion UI",
+      "Escape through an actual loaded original leader window",
+      "R129 controls and post-turn HUD"
+    ]
+  },
+  "relaunch_r3": {
+    "started_utc": "2026-10-16T00:15:21Z",
+    "deadline_utc": "2026-10-16T06:15:21Z",
+    "launch_head": "956cb75",
+    "initial_worktree": "five modified tracked deliverables plus untracked c5d_reference.py; inspected before work",
+    "uncommitted_review": {
+      "receipt": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\unfinished-evidence-review.json",
+        "bytes": 13364,
+        "sha256": "4efadb890ad2e6ed656e5651b6a67c348de8d5fc5054a0ea26155fa4eb7e4002"
+      },
+      "disposition": "Retained after artifact identity checks and fresh regression. Re-inspected all frame previews by filename/hash, corrected their lower-right HUD visibility and initial-before-resume phase descriptions. Finished the reference wrapper with a private C output root. Final review repaired accidental report encoding and restored its non-C5d tail byte-for-byte from HEAD.",
+      "prior_build": "completed; executable and every C++ build input verified unchanged; no interrupted compiler run identified",
+      "prior_reference": "r2-canonical RUNNING receipt = NOT RUN; fresh repetition required",
+      "relative_frame_resolution": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\unfinished-frame-resolution.json",
+        "bytes": 3452,
+        "sha256": "464039af67610e1565053112a88561288a8b466017547e2d6d35c1295597f33f"
+      },
+      "relative_frame_note": "The three apparent missing relative frame names in the first identity scan are per-run paths. All checkpoint frame files now resolved and hash-verified, not missing artifacts.",
+      "frame_review_final": "All eight unique preview images re-inspected by filename; three failed-leader images are byte-identical to the respective initial HUD capture. Final frame_reviews supersede intermediate descriptions."
+    },
+    "bundle_input_verification": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\verified-inputs.json",
+      "bytes": 3114,
+      "sha256": "6a1a6f60b50ad163e60ba5889d45724329e1c61358f02f82dcdcfc4c50d2cb63"
+    },
+    "regression_checkpoint": "r3-base",
+    "m3_prefix": {
+      "run": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-base-m3\\m3-ui-run.json",
+        "bytes": 556760,
+        "sha256": "a8f07c792f428ef68a0c8ec5f1ce2e1f0c3f0f9fb1bde56a6b8d8ff63bbd5fd8"
+      },
+      "repeat": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\m2-r3-dump\\m3-ui-run.json",
+        "bytes": 556768,
+        "sha256": "14a700a97d86ed9d4c65d316596296a26cbde59a6dc85b51ce2ed964ff5d0cbf"
+      },
+      "status": "BLOCKED",
+      "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: game/Assets/Gameplay/Lua/GameplayUtilities.lua:24: core calls cannot reenter an engine operation",
+      "foreground_at_start": false,
+      "decisions_completed": 0,
+      "actions_completed": 0,
+      "attempts": [],
+      "native_refused_calls": [
+        {
+          "arguments": [
+            {
+              "type": "number",
+              "value": 9
+            }
+          ],
+          "called_name": "GetLeaderName",
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "line": 24,
+          "registered_aliases": [
+            "PreGame.GetLeaderName"
+          ],
+          "sequence": 458902,
+          "source": "@game/Assets/Gameplay/Lua/GameplayUtilities.lua",
+          "stage": "core enter"
+        },
+        {
+          "arguments": [
+            {
+              "type": "number",
+              "value": 9
+            }
+          ],
+          "called_name": "GetLeaderName",
+          "context": "LeaderHeadRoot",
+          "line": 24,
+          "registered_aliases": [
+            "PreGame.GetLeaderName"
+          ],
+          "sequence": 460224,
+          "source": "@game/Assets/Gameplay/Lua/GameplayUtilities.lua",
+          "stage": "core enter"
+        }
+      ],
+      "pending_dispatch": [
+        {
+          "error": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: game/Assets/Gameplay/Lua/GameplayUtilities.lua:24: core calls cannot reenter an engine operation",
+          "result": -1
+        }
+      ],
+      "initial_resume": {
+        "origin": "inherited production loader Post-T128 continuation, outside five human actions",
+        "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+        "outcome": "pending_decision",
+        "reply": {
+          "status": "pending_decision",
+          "phase": "diplomacy",
+          "turn": 128,
+          "decision_kind": "diplomacy",
+          "id": 1
+        }
+      },
+      "AI_progress_error_count": 10,
+      "AI_progress_error_sample": [
+        {
+          "kind": "engine",
+          "name": "CL8.AIProgressError",
+          "payload": [
+            {
+              "name": "error",
+              "type": "string",
+              "value": "game/Assets/UI/InGame/TurnProcessing.lua:27: core calls cannot reenter an engine operation"
+            }
+          ],
+          "seq": 3043
+        }
+      ],
+      "AI_UI_frames": 0,
+      "prefix_repeat": {
+        "obs_step_1_p0.json": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\core\\runs\\r3-base-m3\\client\\out\\run\\obs_step_1_p0.json",
+            "bytes": 399363,
+            "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\core\\runs\\r3-dump\\client\\out\\run\\obs_step_1_p0.json",
+            "bytes": 399363,
+            "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+          }
+        },
+        "snap_step_1.json": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\core\\runs\\r3-base-m3\\client\\out\\run\\snap_step_1.json",
+            "bytes": 7086803,
+            "sha256": "f38978e8eec51475136988bd61e2153f37f8401359048a2682313a4573950772"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\runs\\core\\runs\\r3-dump\\client\\out\\run\\snap_step_1.json",
+            "bytes": 7086803,
+            "sha256": "f38978e8eec51475136988bd61e2153f37f8401359048a2682313a4573950772"
+          }
+        }
+      }
+    },
+    "pending_byte_check": {
+      "status": "PASS",
+      "scope": "first T128 pending only; client R129/H130 parity NOT RUN",
+      "report": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\pending-byte-final.json",
+        "bytes": 6047,
+        "sha256": "c38868ed4bd7e2d6c60dfe3e220ac6c32e8cf9ec28739be97469956548284563"
+      },
+      "byte_count": 23,
+      "offsets": [
+        [
+          38082661,
+          38082662
+        ],
+        [
+          38246626,
+          38246627
+        ],
+        [
+          38410591,
+          38410592
+        ],
+        [
+          38574556,
+          38574557
+        ],
+        [
+          38738525,
+          38738526
+        ],
+        [
+          38902490,
+          38902491
+        ],
+        [
+          39066455,
+          39066456
+        ],
+        [
+          39230424,
+          39230425
+        ],
+        [
+          39394393,
+          39394394
+        ],
+        [
+          39558358,
+          39558359
+        ],
+        [
+          39722323,
+          39722324
+        ],
+        [
+          39886288,
+          39886289
+        ],
+        [
+          40050257,
+          40050258
+        ],
+        [
+          40214226,
+          40214227
+        ],
+        [
+          40378191,
+          40378192
+        ],
+        [
+          40542156,
+          40542157
+        ],
+        [
+          40706125,
+          40706126
+        ],
+        [
+          40870094,
+          40870095
+        ],
+        [
+          41034063,
+          41034064
+        ],
+        [
+          41198028,
+          41198029
+        ],
+        [
+          41361997,
+          41361998
+        ],
+        [
+          41525966,
+          41525967
+        ],
+        [
+          41689935,
+          41689936
+        ]
+      ],
+      "all_other_bytes_equal": true,
+      "entire_dump_matches_CL8_military_reproduction": true,
+      "normalization": false,
+      "premature_attempt": {
+        "status": "NOT QUALIFIED: file compared before native writer closed; length changed during read",
+        "receipt": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\pending-byte-comparison.json",
+          "bytes": 3140,
+          "sha256": "a2e0862c7e9a0291d3521ad3edddfa9c566231e79d83c5deee81ff6ec13c690a"
+        },
+        "fix": "checker now requires completed native close receipt before comparison"
+      }
+    },
+    "storage_policy": "all new directories under C: worktree/client/out/c5d-r3; old D directories and junctions retained; original preview destination resolves to D so new previews use C per addendum",
+    "optional_stage9": "NOT RUN: required stages 4-8 remain blocked",
+    "retained_failures": [
+      {
+        "name": "r3-canonical-a",
+        "status": "NOT RUN: no native load; old D output-root guard refused new C location",
+        "receipt": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\c5d-reference-r3-canonical-a.json",
+          "bytes": 2891,
+          "sha256": "da13a26149ede2af2f0dd0dfb4227f37906e4db50637cfeb115eea89a8fe9673"
+        },
+        "resolution": "provided runner ROOT rebound only to the private C directory; containment and fresh-path checks retained; host sources unchanged"
+      }
+    ],
+    "external_engine_observation": {
+      "process": "civ5host64.exe",
+      "pid": 22756,
+      "worktree": "civ5-cl9",
+      "created_utc": "2026-10-16T00:46:32.674392Z",
+      "own_last_reference_completed_utc": "2026-10-16T00:46:26.861081Z",
+      "own_last_native_pid": 1704,
+      "own_last_native_exit": 0,
+      "action": "read-only process census; no more native launches; no interaction with external process"
+    },
+    "original_action_trace": [
+      {
+        "action": "first decision",
+        "control": "DiscussionDialog.BackButton",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "second decision",
+        "control": "DiploTrade.CancelButton",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "production notification",
+        "control": "NotificationPanel original notification row",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "Library",
+        "control": "CityView.Button",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "fortify Warrior 1002",
+        "control": "UnitPanel.UnitActionButton",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "fortify Pathfinder 1003",
+        "control": "UnitPanel.UnitActionButton",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "fortify Warrior 1758",
+        "control": "UnitPanel.UnitActionButton",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      },
+      {
+        "action": "End Turn",
+        "control": "ActionInfoPanel.EndTurnButton",
+        "Lua_handler": "NOT RUN",
+        "provider_call": "NOT RUN",
+        "player_v1_command": "none",
+        "reply": "none",
+        "state_delta": "NOT RUN: blocked before the original control"
+      }
+    ],
+    "unfinished_work_disposition": "All five originally modified deliverables reviewed and reconciled. Untracked reference wrapper completed, guarded, tested, run twice and committed. Nothing discarded.",
+    "completed_utc": "2026-10-16T00:50:02.061645+00:00"
+  },
+  "standalone_reference": {
+    "status": "PASS",
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\standalone-repeat-comparison.json",
+      "bytes": 11530,
+      "sha256": "a77ec5d28cfc2e2b64b375744963c5523c01304f87ab512b513a15e598e9d3f9"
+    },
+    "first": {
+      "status": "PASS",
+      "scope": "provided CL5 core replay versus separate civ5host64 only; not original-client UI or C5d client parity",
+      "run": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\run.json",
+        "bytes": 1489668,
+        "sha256": "d073cf8d7c06e8f1eb8b02e01a6331842114c6fcf31fbb69cbd5ad2aff27ed0f"
+      },
+      "admission": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\c5d-reference-r3-canonical-b.json",
+        "bytes": 6953,
+        "sha256": "bec89be883e04224d0007f2a208e6a2cf8138b5689fb5f644137c2209ecc64b9"
+      },
+      "commands": [
+        {
+          "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+          "kind": "end_turn",
+          "reply": {
+            "id": 3,
+            "status": "ok",
+            "turn": 129,
+            "phase": "human_active",
+            "error": null,
+            "native_result": {
+              "status": "declined"
+            }
+          },
+          "refusal_unchanged": null
+        },
+        {
+          "request": "1 4 129 human_active 0 -1 notification_dismiss 324 -1 -",
+          "kind": "notification_dismiss",
+          "reply": {
+            "id": 4,
+            "status": "rejected",
+            "turn": 129,
+            "phase": "human_active",
+            "error": "native MayUserDismiss refuses mandatory notification",
+            "native_result": null
+          },
+          "refusal_unchanged": "PASS"
+        },
+        {
+          "request": "1 5 129 human_active 0 -1 notification_activate 324 -1 -",
+          "kind": "notification_activate",
+          "reply": {
+            "id": 5,
+            "status": "ok",
+            "turn": 129,
+            "phase": "human_active",
+            "error": null,
+            "native_result": null
+          },
+          "refusal_unchanged": null
+        },
+        {
+          "request": "1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY",
+          "kind": "production_push",
+          "reply": {
+            "id": 6,
+            "status": "ok",
+            "turn": 129,
+            "phase": "human_active",
+            "error": null,
+            "native_result": null
+          },
+          "refusal_unchanged": null
+        },
+        {
+          "request": "1 7 129 human_active 0 1002 fortify -1 -1 -",
+          "kind": "fortify",
+          "reply": {
+            "id": 7,
+            "status": "ok",
+            "turn": 129,
+            "phase": "human_active",
+            "error": null,
+            "native_result": null
+          },
+          "refusal_unchanged": null
+        },
+        {
+          "request": "1 8 129 human_active 0 1003 fortify -1 -1 -",
+          "kind": "fortify",
+          "reply": {
+            "id": 8,
+            "status": "ok",
+            "turn": 129,
+            "phase": "human_active",
+            "error": null,
+            "native_result": null
+          },
+          "refusal_unchanged": null
+        },
+        {
+          "request": "1 9 129 human_active 0 1758 fortify -1 -1 -",
+          "kind": "fortify",
+          "reply": {
+            "id": 9,
+            "status": "ok",
+            "turn": 129,
+            "phase": "human_active",
+            "error": null,
+            "native_result": null
+          },
+          "refusal_unchanged": null
+        },
+        {
+          "request": "1 10 129 human_active 0 -1 end_turn -1 -1 -",
+          "kind": "end_turn",
+          "reply": {
+            "id": 10,
+            "status": "ok",
+            "turn": 130,
+            "phase": "human_active",
+            "error": null,
+            "native_result": null
+          },
+          "refusal_unchanged": null
+        }
+      ],
+      "answers": [
+        {
+          "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+          "speaker": 9,
+          "state": 12,
+          "reply": {
+            "id": 2,
+            "status": "ok",
+            "turn": 128,
+            "phase": "initial",
+            "error": null,
+            "native_result": null
+          }
+        },
+        {
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+          "speaker": 16,
+          "state": 4,
+          "reply": {
+            "id": 3,
+            "status": "ok",
+            "turn": 128,
+            "phase": "initial",
+            "error": null,
+            "native_result": {
+              "status": "declined"
+            }
+          }
+        }
+      ],
+      "checkpoints": {
+        "R129": {
+          "snapshot": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\snap_step_3.json",
+              "bytes": 7096380,
+              "sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\snap_step_3.json",
+              "bytes": 7096380,
+              "sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846"
+            }
+          },
+          "observation": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\obs_step_3_p0.json",
+              "bytes": 399155,
+              "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\obs_step_3_p0.json",
+              "bytes": 399155,
+              "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+            }
+          },
+          "snapshot_differences": []
+        },
+        "H130": {
+          "snapshot": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\snap_step_10.json",
+              "bytes": 7119354,
+              "sha256": "1544d443bbd8a2ef53bff8bf58381fcdbca369acb4f2dbfb361aa63a8d5ab2b4"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\snap_step_10.json",
+              "bytes": 7119354,
+              "sha256": "1544d443bbd8a2ef53bff8bf58381fcdbca369acb4f2dbfb361aa63a8d5ab2b4"
+            }
+          },
+          "observation": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\obs_step_10_p0.json",
+              "bytes": 399009,
+              "sha256": "30d11e80461115296043faf0da47f30a5fa2a2e85b785ed31fb2147d9ff38c08"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\obs_step_10_p0.json",
+              "bytes": 399009,
+              "sha256": "30d11e80461115296043faf0da47f30a5fa2a2e85b785ed31fb2147d9ff38c08"
+            }
+          },
+          "snapshot_differences": []
+        }
+      },
+      "journals": {
+        "combat.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\combat.jsonl",
+            "bytes": 28532,
+            "sha256": "54b1cbc43839aa693186a7fcd96151bc420f77d560814dfc9da728866fdf5091"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\combat.jsonl",
+            "bytes": 28532,
+            "sha256": "54b1cbc43839aa693186a7fcd96151bc420f77d560814dfc9da728866fdf5091"
+          }
+        },
+        "city_damage.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\city_damage.jsonl",
+            "bytes": 1579,
+            "sha256": "6ed5cb60f6e34e6200f9536c14f9a09236bd86e248ba4ab6223b429cc6406b1e"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\city_damage.jsonl",
+            "bytes": 1579,
+            "sha256": "6ed5cb60f6e34e6200f9536c14f9a09236bd86e248ba4ab6223b429cc6406b1e"
+          }
+        },
+        "diplomacy.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          }
+        },
+        "trade_actions.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\host\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          }
+        }
+      },
+      "normalization": false,
+      "original_UI_commands": 0,
+      "extra_scope": "Provided CL5 runner includes one correctly rejected mandatory notification dismissal and private v2 save/reload; no owner save writes"
+    },
+    "repeat": {
+      "status": "PASS",
+      "scope": "CL5 provided in-process/standalone wire replay and its repeat only; original C5d client parity NOT RUN",
+      "normalization": false,
+      "first": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\run.json",
+        "bytes": 1489668,
+        "sha256": "d073cf8d7c06e8f1eb8b02e01a6331842114c6fcf31fbb69cbd5ad2aff27ed0f"
+      },
+      "second": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\run.json",
+        "bytes": 1489649,
+        "sha256": "81493b4a3e85ed53df3e554265a25aecb8818e69fe440f1ef83e787944e8ec7e"
+      },
+      "second_exact_host_comparison": {
+        "R129": {
+          "snap_step_3.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\snap_step_3.json",
+              "bytes": 7096380,
+              "sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\snap_step_3.json",
+              "bytes": 7096380,
+              "sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846"
+            }
+          },
+          "obs_step_3_p0.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\obs_step_3_p0.json",
+              "bytes": 399155,
+              "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\obs_step_3_p0.json",
+              "bytes": 399155,
+              "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+            }
+          }
+        },
+        "H130": {
+          "snap_step_10.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\snap_step_10.json",
+              "bytes": 7119354,
+              "sha256": "1544d443bbd8a2ef53bff8bf58381fcdbca369acb4f2dbfb361aa63a8d5ab2b4"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\snap_step_10.json",
+              "bytes": 7119354,
+              "sha256": "1544d443bbd8a2ef53bff8bf58381fcdbca369acb4f2dbfb361aa63a8d5ab2b4"
+            }
+          },
+          "obs_step_10_p0.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\obs_step_10_p0.json",
+              "bytes": 399009,
+              "sha256": "30d11e80461115296043faf0da47f30a5fa2a2e85b785ed31fb2147d9ff38c08"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\obs_step_10_p0.json",
+              "bytes": 399009,
+              "sha256": "30d11e80461115296043faf0da47f30a5fa2a2e85b785ed31fb2147d9ff38c08"
+            }
+          }
+        }
+      },
+      "second_host_journals": {
+        "combat.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\combat.jsonl",
+            "bytes": 28532,
+            "sha256": "54b1cbc43839aa693186a7fcd96151bc420f77d560814dfc9da728866fdf5091"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\combat.jsonl",
+            "bytes": 28532,
+            "sha256": "54b1cbc43839aa693186a7fcd96151bc420f77d560814dfc9da728866fdf5091"
+          }
+        },
+        "city_damage.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\city_damage.jsonl",
+            "bytes": 1579,
+            "sha256": "6ed5cb60f6e34e6200f9536c14f9a09236bd86e248ba4ab6223b429cc6406b1e"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\city_damage.jsonl",
+            "bytes": 1579,
+            "sha256": "6ed5cb60f6e34e6200f9536c14f9a09236bd86e248ba4ab6223b429cc6406b1e"
+          }
+        },
+        "diplomacy.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          }
+        },
+        "trade_actions.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\host\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          }
+        }
+      },
+      "repeat_checkpoints": {
+        "R129": {
+          "snap_step_3.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\snap_step_3.json",
+              "bytes": 7096380,
+              "sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\snap_step_3.json",
+              "bytes": 7096380,
+              "sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846"
+            }
+          },
+          "obs_step_3_p0.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\obs_step_3_p0.json",
+              "bytes": 399155,
+              "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\obs_step_3_p0.json",
+              "bytes": 399155,
+              "sha256": "7d01a6e96f0f3815cc5987d51232ec0cafdcd347f65ba231516a1fe38f4696b6"
+            }
+          }
+        },
+        "H130": {
+          "snap_step_10.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\snap_step_10.json",
+              "bytes": 7119354,
+              "sha256": "1544d443bbd8a2ef53bff8bf58381fcdbca369acb4f2dbfb361aa63a8d5ab2b4"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\snap_step_10.json",
+              "bytes": 7119354,
+              "sha256": "1544d443bbd8a2ef53bff8bf58381fcdbca369acb4f2dbfb361aa63a8d5ab2b4"
+            }
+          },
+          "obs_step_10_p0.json": {
+            "equal": true,
+            "left": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\obs_step_10_p0.json",
+              "bytes": 399009,
+              "sha256": "30d11e80461115296043faf0da47f30a5fa2a2e85b785ed31fb2147d9ff38c08"
+            },
+            "right": {
+              "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\obs_step_10_p0.json",
+              "bytes": 399009,
+              "sha256": "30d11e80461115296043faf0da47f30a5fa2a2e85b785ed31fb2147d9ff38c08"
+            }
+          }
+        }
+      },
+      "repeat_journals": {
+        "combat.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\combat.jsonl",
+            "bytes": 28532,
+            "sha256": "54b1cbc43839aa693186a7fcd96151bc420f77d560814dfc9da728866fdf5091"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\combat.jsonl",
+            "bytes": 28532,
+            "sha256": "54b1cbc43839aa693186a7fcd96151bc420f77d560814dfc9da728866fdf5091"
+          }
+        },
+        "city_damage.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\city_damage.jsonl",
+            "bytes": 1579,
+            "sha256": "6ed5cb60f6e34e6200f9536c14f9a09236bd86e248ba4ab6223b429cc6406b1e"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\city_damage.jsonl",
+            "bytes": 1579,
+            "sha256": "6ed5cb60f6e34e6200f9536c14f9a09236bd86e248ba4ab6223b429cc6406b1e"
+          }
+        },
+        "diplomacy.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\diplomacy.jsonl",
+            "bytes": 281,
+            "sha256": "c0f9cd87aeeb17de4942b57843390ece8353be3a7ae6c4356cf53101712bfaf3"
+          }
+        },
+        "trade_actions.jsonl": {
+          "equal": true,
+          "left": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-b\\core\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          },
+          "right": {
+            "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference\\host\\work\\cl5\\r3-canonical-c\\core\\trade_actions.jsonl",
+            "bytes": 428,
+            "sha256": "77775a2e6d6fc655be5ebf3c9d74441a0d9dbb6be82b8084a0fb5b0716cbca03"
+          }
+        }
+      },
+      "command_outcomes_equal": true,
+      "reply_scope": "request/id/status/turn/phase/player/snapshot/error/native_result; process PID is separately retained in raw reports",
+      "first_exact_comparison": {
+        "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\reference-b-exact-comparison.json",
+        "bytes": 9504,
+        "sha256": "b374cf96962ac48c162ade81ede51e556cc9ca07c35c37d1db32eab1b0f5f932"
+      }
+    },
+    "does_not_qualify_client_UI": true,
+    "fresh_host_cl8_probe_canonical": "NOT RUN: client never reaches R129; published CL8 receipts used only for the sealed T128 byte exception"
+  },
+  "resource_gates": {
+    "scope": "r3 samples from client and reference caller admission logs; old waits retained separately",
+    "memory_sample_count": 43,
+    "disk_sample_count": 202,
+    "minimum_free_commit_mb": 23858.5546875,
+    "minimum_free_c_gb": 54.643180847168,
+    "minimum_free_d_gb": 64.9275436401367,
+    "wait_samples": 0,
+    "wait_seconds_scheduled": 0,
+    "waits": [],
+    "compiler_linker_runs": 0,
+    "reason": "completed original build/source/executable identity verified; Python tools and documentation changes only",
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\gates-final.json",
+      "bytes": 78611,
+      "sha256": "8408f9d5cf58677eab1e390067f86b7fcd6b313d60d6304b5e3ab963cb9c3206"
+    }
+  },
+  "storage_metrics": {
+    "new_C_namespace": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3",
+    "new_C_namespace_unique_logical_bytes": 5362243696,
+    "positive_C_output_growth_outside_namespace": 68944,
+    "source_status_and_final_receipts_reserve_bytes": 1048576,
+    "new_C_conservative_total_bytes": 5363361216,
+    "new_C_limit_bytes": 10737418240,
+    "retained_D_unique_logical_bytes": 10225567627,
+    "D_tree_files_and_mtimes_unchanged": true,
+    "D_new_run_directories": 0,
+    "D_new_junctions": 0,
+    "preview_policy": "old requested host/work/astra/20261015-c5d resolves to D and is untouched; new r3 previews on C per addendum",
+    "before_D_inventory": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\retained-d-inventory.json",
+      "bytes": 843888,
+      "sha256": "be369c6afe41296ac11aa44cbf3b16153f46a66ebb4ae295948bacd89fb57f49"
+    },
+    "receipt": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5d\\client\\out\\c5d-r3\\storage-final.json",
+      "bytes": 869,
+      "sha256": "bcb84faff3bf4984f5aff74213b12b7596ceffa20698a4eb116658b96d4600ed"
+    }
+  },
+  "storage_bytes_scope": "new r3 C namespace; full accounting in storage_metrics",
+  "assembled_parent_commit": "43f968afc4f6615ffbdb1e68aa3e3b92de656e8d"
+}

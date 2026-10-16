@@ -9,8 +9,10 @@
 #include "c6_world.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
+#include <memory>
 namespace c3 {
 void startCoreTrace(LuaHost &host);
+void m3CheckLocale(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 J m2DrawManifest(UI &ui);
 static double seconds() {
@@ -165,6 +167,8 @@ class Core {
         if (!install(handle, lua.state)) throw std::runtime_error(error());
         lua.coreHandle = handle;
         lua.installCL6Providers();
+        lua.installCL8Providers();
+        report["cl8_providers_installed_before_contexts"] = true;
         report["cl6_providers_installed_before_contexts"] = true;
         report["cl4_ui_installed_before_drain"] = true;
         require(lua.coreGlobals.count("Game") && lua.coreGlobals.count("Players") &&
@@ -209,10 +213,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     const char *values[] = {"2", "1", "0"};
     for (int i = 0; i < 3; ++i) require(getenv(vars[i]) && std::string(getenv(vars[i])) == values[i], std::string("M2 environment: ") + vars[i]);
     Core core;
-    core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     require(args.count("--install") && args.count("--mods"), "M2 requires --install and --mods");
     Vfs v(args.find("--install")->second, args.find("--mods")->second, "client/spec", profile);
     UI ui(v, physical.x, physical.y);
+    // Compile the two renderer shaders before retaining the full UI execution
+    // ledger and native game. Both shader and subsequent core-load gates remain.
+    std::auto_ptr<Renderer> rendererOwner;
+    if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
     core.bind(lua);
     lua.initializeCoreFramework();
@@ -246,6 +254,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
     }
     startCoreTrace(lua);
+    m3CheckLocale(lua);
     core.report["ui_state_basis"] = "own loaded renderer mode 1, initial hover service (0,0), known absent water resource; C6h XY basis, composed heights and native first-frame camera NOT VERIFIED";
     if (strategic.active()) core.report["ui_state_basis"] = strategicView ?
         "human-active T129; explicit diagnostic strategic view; native restoration NOT VERIFIED" :
@@ -292,8 +301,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n"); throw;
     }
     ui.loadContext("InGame", NULL);
+    if (args.count("--m3")) m3LoadDiplomacy(lua);
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
+    if (ui.leaderRoot) ui.initialize(ui.leaderRoot);
     diagnostics(ui, lua);
     J boundary = J::object(); boundary["schema"] = "C4-init-boundary-1";
     boundary["stage"] = "paired chunks completed; SequenceGameInitComplete not delivered";
@@ -342,7 +353,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.layout(ui.root);
         scene.prepare(ui,strategic.plots,camera);
     }
-    Renderer renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false);
+    Renderer &renderer = *rendererOwner;
+    if (args.count("--m3")) m3InstallProgress(lua, renderer);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
     if (strategicView) renderer.probe["world"]=scene.report;
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
@@ -398,14 +410,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
         resume["delivery"] = "Raw streams kept separate; no invented cross-buffer order or synchronous GameEvents replay";
         writeText("client/out/m3-resume.json", resume.dump()+"\n");
-        if (resume["status"].str() != "PASS") {
+        if (resume["status"].str() != "PASS" && !lua.providerState["m3_pending"].boolean()) {
             resume["original_popup"] = "NOT RUN: C5B-RESUME-UI / G12; attached-client synchronous script and pending-popup delivery are not connected by the pinned CL6 ABI";
             resume["R129"] = "NOT RUN"; resume["H130"] = "NOT RUN";
             writeText("client/out/m3-ui-run.json", resume.dump()+"\n");
             diagnostics(ui, lua);
             return 2; // Close attached Lua before cancelling the native continuation; no idle-only hide callbacks.
         }
-        lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump();
+        if (!lua.providerState["m3_pending"].boolean()) { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
         m3Interact(ui, lua, renderer); diagnostics(ui, lua);
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return 2;
     } else if (strategic.active()) {
@@ -414,6 +426,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         strategic.verifyReadOnly();
     }
     ui.destroy(ui.root);
+    if (ui.leaderRoot) ui.destroy(ui.leaderRoot);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
     return ui.missing.a.empty() && (!args.count("--m3") || lua.effects["m3_status"].str() == "PASS") ? 0 : 2;
 }

@@ -1,6 +1,6 @@
-"""Private D: run workspaces, reached through ignored worktree junctions.
+"""Private run workspaces, reached through ignored worktree junctions.
 
-Run from the real D: path so the unchanged client/out database guard still
+Run from the resolved path so the unchanged client/out database guard still
 rejects every reparse point on a writable path. Only hashed copies enter it.
 """
 import json
@@ -16,12 +16,13 @@ STORAGE = Path('D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
                else 'D:/civ5-c4i-20261012/runs' if REPO.name == 'civ5-c4i'
                else 'D:/civ5-c5b-20261012/runs' if REPO.name == 'civ5-c5b'
                else 'D:/civ5-c4m-20261012/runs' if REPO.name == 'civ5-c4m'
+               else str(OUT / 'c5d-r3/runs') if REPO.name == 'civ5-c5d'
                else 'D:/' + REPO.name + '-20261011/runs')
 
 
 def write(path, value):
     path = path.resolve()
-    assert path.is_relative_to(STORAGE.resolve()), 'D: run evidence only'
+    assert path.is_relative_to(STORAGE.resolve()), 'private run evidence only'
     data = json.dumps(value, indent=2) + '\n'
     if len(data.encode('utf-8')) >= 1 << 20:
         disk_gate('write ' + path.name)
@@ -37,7 +38,7 @@ def copy_file(source, target):
 def archive_file(source, target):
     """Hard-link finished private run output; writable inputs still use copies."""
     source, target = Path(source).resolve(), Path(target).resolve()
-    if REPO.name != 'civ5-c4m':
+    if REPO.name not in ('civ5-c4m', 'civ5-c5d'):
         return copy_file(source, target)
     assert source.is_relative_to(STORAGE.resolve()) and target.is_relative_to(STORAGE.resolve())
     assert source.is_file() and not target.exists()
@@ -52,7 +53,7 @@ def large_directory(path):
     if path.parent.resolve() == target.parent.resolve():
         target = STORAGE / 'isolated' / relative
     assert not path.exists() and not target.exists(), 'fresh run directory required'
-    disk_gate('prepare D: ' + str(relative))
+    disk_gate('prepare private run: ' + str(relative))
     target.mkdir(parents=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     quote = lambda p: "'" + str(p).replace("'", "''") + "'"
@@ -110,5 +111,5 @@ def prepare_run(name, profile_name):
     write(out / profile_name, profile)
     write(out / 'sv-storage.json', dict(source_profile=identity(source_profile),
         profile=identity(out / profile_name), copies=records, snapshot=identity(snapshot),
-        boundary='real D: cwd; unchanged writable-DB guard; private copies only'))
+        boundary='resolved private cwd; unchanged writable-DB guard; private copies only'))
     return root, out, profile

@@ -71,12 +71,14 @@ class M3Input {
         report["checkpoints"][name] = result; save(); return result;
     }
     void frame(const std::string &name) {
-        ui.layout(ui.root); renderer.begin(); ui.draw(renderer, ui.root);
+        ui.layout(ui.root); if (ui.leaderRoot) ui.layout(ui.leaderRoot);
+        renderer.begin(); ui.draw(renderer, ui.root);
         std::string path = "client/out/m3-frame-"+name+".png";
         renderer.screenshot(path); renderer.present();
         J row = J::object(); row["path"] = path; row["sha256"] = hash(readFile(path));
         row["physical"] = numbers(renderer.width, renderer.height); report["frames"][name] = row;
         writeText("client/out/m3-"+name+"-tree.json", ui.dump(ui.root).dump()+"\n"); save();
+        if (ui.leaderRoot) writeText("client/out/m3-"+name+"-leader-tree.json", ui.dump(ui.leaderRoot).dump()+"\n");
     }
     Node *find(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
         std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
@@ -106,7 +108,19 @@ class M3Input {
         row["expected_command"] = expected; row["gameplay_action"] = action;
         size_t calls = lua.calls.a.size(), commands = lua.effects["cl5_commands"].a.size();
         J before = readCore(lua, "civ5core_legal_commands");
-        row["stamp"] = commandStamp(before, lua.coreHandle); lua.providerState["command_input"] = row;
+        bool diplomacy = before["phase"].str() == "diplomacy"; row["diplomacy"] = diplomacy;
+        row["stamp"] = diplomacy ? m3PendingStamp(before, lua.coreHandle) : commandStamp(before, lua.coreHandle);
+        if (diplomacy) {
+            int matches = 0;
+            for (size_t i = 0; i < before["commands"].a.size(); ++i) {
+                const J &c = before["commands"][i];
+                if (c["type"].str() == "diplomacy_choice" && c["x"].dump() == before["diplomacy"]["from"].dump() && c["y"].num(-1) == 0) {
+                    row["pending_request"] = c["request"]; ++matches;
+                }
+            }
+            require(matches == 1, "C5d recorded Back/Refuse is not offered exactly once");
+        }
+        lua.providerState["command_input"] = row;
         Vec point(floor((control->rect.x+control->rect.w/2)*ui.scale), floor((control->rect.y+control->rect.h/2)*ui.scale));
         row["physical_click"] = point.json(); report["attempts"].add(row); save();
         try {
@@ -122,7 +136,7 @@ class M3Input {
                     manager["ctrl"] = (message.wParam&MK_CONTROL) != 0; manager["shift"] = (message.wParam&MK_SHIFT) != 0;
                     manager["num_pointers"] = 1;
                     input["mouse_pos"] = logical.json(); input["num_pointers"] = 1;
-                    lua.syncCoreInput(); windowInput(ui, message);
+                    if (!diplomacy) lua.syncCoreInput(); windowInput(ui, message);
                 }
                 TranslateMessage(&message); DispatchMessageW(&message);
             }
@@ -139,7 +153,7 @@ class M3Input {
             require(row["commands"][0]["outcome"].str() == "ok", "C5b command rejected, errored, or awaiting an unexpected mandatory choice");
             if (action) report["actions_completed"] = report["actions_completed"].num()+1;
             lua.providerState.o.erase("command_input");
-            lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+            if (!diplomacy) { lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
             row["status"] = "PASS"; report["attempts"].a.back() = row;
             checkpoint(name); frame(name);
         } catch (const std::exception &e) {
@@ -152,15 +166,33 @@ class M3Input {
   public:
     M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
     void run() {
-        report["schema"] = "C5b-original-controls-1"; report["status"] = "RUNNING"; report["actions_completed"] = 0;
+        report["schema"] = "C5d-original-controls-1"; report["status"] = "RUNNING"; report["actions_completed"] = 0;
+        report["decisions_completed"] = 0;
         report["attempts"] = J::array(); report["input_path"] = "PostMessageW(own HWND) -> shared windowInput -> UI::mouse -> original registered Lua handler";
         report["real_game_reference"] = "NOT RUN"; report["native_cross_buffer_timing"] = "NOT VERIFIED";
         try {
-            ShowWindow(renderer.window, SW_SHOW);
-            SetWindowTextW(renderer.window, L"C5b original controls - own client, M3 verification");
-            SetForegroundWindow(renderer.window);
-            require(IsWindowVisible(renderer.window) && GetForegroundWindow() == renderer.window,
-                "C5b original-controls input requires the visible focused client window");
+            ShowWindow(renderer.window, SW_SHOWNOACTIVATE);
+            SetWindowTextW(renderer.window, L"C5d original controls - own client, M3 verification");
+            // Posted input belongs to this HWND even while the owner uses another
+            // app. Keep real focus/modifier readback; never steal desktop focus.
+            require(IsWindowVisible(renderer.window), "C5d original-controls input requires the visible client window");
+            report["foreground_at_start"] = GetForegroundWindow() == renderer.window;
+            while (lua.providerState["m3_pending"].boolean()) {
+                int index = (int)report["decisions_completed"].num();
+                J legal = readCore(lua, "civ5core_legal_commands");
+                const int speakers[] = {9,16}, states[] = {12,4};
+                require(index < 2 && legal["turn"].num() == 128 && legal["diplomacy"]["from"].num() == speakers[index] &&
+                        legal["diplomacy"]["state"].num() == states[index], "C5d unexpected decision: "+legal["diplomacy"].dump());
+                std::string phase = "T128-leader-"+J(index+1).dump(); checkpoint(phase);
+                try { m3DispatchPending(lua); }
+                catch (...) { frame(phase+"-failed"); throw; }
+                frame(phase);
+                click(phase+"-answer", find(index == 0 ? "discussiondialog.xml" : "diplotrade.xml",
+                    index == 0 ? "BackButton" : "CancelButton",0,0,false,false), "diplomacy_choice", false);
+                report["decisions_completed"] = index+1; save();
+                m3ContinueTurn(lua);
+            }
+            lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump();
             J initial = checkpoint("R129"); frame("R129");
             require(initial["legal"]["turn"].num() == 129 && initial["legal"]["phase"].str() == "human_active", "C5b R129 checkpoint");
             J census = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; local c=assert(p:GetCapitalCity()); local us={}; for u in p:Units() do us[#us+1]={id=u:GetID(),owner=u:GetOwner(),x=u:GetX(),y=u:GetY(),type=GameInfo.Units[u:GetUnitType()].Type} end; local a; for id,v in pairs(GameInfoActions) do if v.Type=='MISSION_FORTIFY' then assert(not a); a=id end end; return {capital=c:GetID(),capital_name=c:GetName(),capital_x=c:GetX(),capital_y=c:GetY(),units=us,fortify=assert(a),library=GameInfo.Buildings.BUILDING_LIBRARY.ID,production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
@@ -211,6 +243,8 @@ class M3Input {
             report["status"] = "PASS";
         } catch (const std::exception &e) { report["status"] = "BLOCKED"; report["reason"] = e.what(); }
         report["commands"] = lua.effects["cl5_commands"]; report["remaining_actions"] = 5-report["actions_completed"].num();
+        report["pending_dispatch"] = lua.effects["cl8_pending_dispatch"]; report["pending_messages"] = lua.effects["cl8_pending_messages"];
+        report["continuations"] = lua.effects["cl8_continuations"]; report["response_refusals"] = lua.effects["cl8_response_refusals"];
         lua.effects["m3_status"] = report["status"]; save();
     }
 };
