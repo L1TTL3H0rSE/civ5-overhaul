@@ -1,0 +1,537 @@
+{
+  "schema": "A5-M2-REFERENCE-R2-1",
+  "status": "BLOCKED",
+  "run": 2,
+  "branch": "codex/A5-r2",
+  "base_head": "ef49f659c6de877f9491790cc3919c08b3d7296e",
+  "report_utc": "2026-10-16T19:26:12.872728+00:00",
+  "stop_observation_utc": "2026-10-16T19:22:25.245Z",
+  "first_action": {
+    "computer_use": "sky.list_windows succeeded through @oai/sky in node_repl",
+    "deviation": "Tool discovery and skill/API reads preceded the first native call. No standalone list_windows tool was exposed; discovery was not a native call failure. No UI input preceded or followed it."
+  },
+  "blocker": {
+    "kind": "external_desktop_activity_stop_rule",
+    "observed": "Cursor changed position without Astra input; foreground changed to Claude; Windows Quick Settings appeared in the 19:22:25 game-window observation. Game is covered.",
+    "attribution": "Actor/input mechanism not technically identified. Consistent with owner/manual input; stopped conservatively under explicit physical-input stop rule.",
+    "ui_input_count": 0,
+    "confirmation": "Asynchronous clarification requested; no response at report creation. No UI resumed."
+  },
+  "input": {
+    "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves\\single\\m2ref-T128-613bc25e.Civ5Save",
+    "expected_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "preflight_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "stop_time_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+  },
+  "preflight": {
+    "utc": "2026-10-16T19:20:29.824487Z",
+    "disks": [
+      {
+        "DeviceID": "C:",
+        "FreeSpace": 118571835392
+      },
+      {
+        "DeviceID": "E:",
+        "FreeSpace": 398107131904
+      }
+    ],
+    "free_commit_mb": 13936.375,
+    "no_existing_game": true,
+    "chatgpt_process_count": 18,
+    "steam_pids": [
+      18488
+    ],
+    "steam_elevation": "Owner/Fable reported non-elevated; not remeasured by Astra",
+    "capture_self_test": "PASS",
+    "compare_self_test": "PASS",
+    "non_game_printwindow": {
+      "window": {
+        "hwnd": 263714,
+        "pid": 16500,
+        "process": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "title": "Update on Vael-UI : r/vuejs - Google Chrome",
+        "client_rect": [
+          0,
+          0,
+          1920,
+          1078
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "dpi": 96
+      },
+      "client_rect": [
+        0,
+        0,
+        1920,
+        1078
+      ],
+      "screen_origin": [
+        0,
+        0
+      ],
+      "dpi": 96,
+      "utc": "2026-10-16T19:20:56.914452+00:00",
+      "finished_utc": "2026-10-16T19:20:56.995455+00:00",
+      "method": "printwindow",
+      "method_detail": "PrintWindow PW_CLIENTONLY | PW_RENDERFULLCONTENT",
+      "cursor_included": false,
+      "cursor_screen": [
+        701,
+        719
+      ],
+      "cursor_client": [
+        701,
+        719
+      ],
+      "path": "host\\work\\astra\\20261016-a5\\pretest-chrome-1.png",
+      "sha256": "4f00b21ec82aa159ee4cb157999509758e2709e95881b852792a0ee206bca22a",
+      "all_black": false,
+      "exact_profile_size": false
+    }
+  },
+  "profile": {
+    "expected": {
+      "client": [
+        3834,
+        2120
+      ],
+      "logical": [
+        1917,
+        1060
+      ],
+      "scale": 2,
+      "dpi": 144,
+      "windowed": true
+    },
+    "measured": {
+      "utc": "2026-10-16T19:22:16.4846269Z",
+      "pid": 27792,
+      "hwnd": 87426910,
+      "process": "CivilizationV_DX11.exe",
+      "client": [
+        1914,
+        1051
+      ],
+      "client_screen_origin": [
+        3,
+        26
+      ],
+      "dpi": 96,
+      "desktop": [
+        1920,
+        1080
+      ],
+      "windowed": true,
+      "logical": null,
+      "scale": null,
+      "dpi_awareness": "NOT MEASURED"
+    },
+    "matches_P2": false,
+    "scale_note": "Actual HUD/launcher scale not observed. No settings changed by Astra."
+  },
+  "launch_attempts": [
+    {
+      "attempt": 1,
+      "timeline": [
+        {
+          "inputHash": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+          "disks": [
+            {
+              "DeviceID": "C:",
+              "FreeSpace": 118576951296
+            },
+            {
+              "DeviceID": "E:",
+              "FreeSpace": 397705875456
+            }
+          ],
+          "event": "admission",
+          "freeCommitMB": 11805.1015625,
+          "utc": "2026-10-16T19:21:27.5911451Z",
+          "attempt": 1
+        },
+        {
+          "event": "launcher_started",
+          "pid": 28812,
+          "startUtc": "2026-10-16T19:21:27.6366017Z",
+          "utc": "2026-10-16T19:21:27.7030763Z"
+        },
+        {
+          "name": "CivilizationV_DX11",
+          "event": "game_seen",
+          "elapsedSeconds": 0.3750554,
+          "utc": "2026-10-16T19:21:28.0118947Z",
+          "startUtc": "2026-10-16T19:21:27.8143652Z",
+          "path": null,
+          "pid": 27792
+        },
+        {
+          "event": "monitor_complete",
+          "launcherAlive": true,
+          "elapsedSeconds": 65.169457,
+          "gamePids": [
+            27792
+          ],
+          "utc": "2026-10-16T19:22:32.8125789Z"
+        }
+      ],
+      "outcome": "Alive after 65.169457 seconds; early-exit retry condition did not apply",
+      "exit_code": null
+    }
+  ],
+  "loads_completed": 0,
+  "loads_requested": 2,
+  "loads": [],
+  "phase_finding": {
+    "status": "NOT MEASURED",
+    "first_presented_turn": null,
+    "first_idle_turn": null,
+    "date": null,
+    "phase": null,
+    "note": "No menu/load input issued. Run does not resolve the post-T128 to T129 discrepancy. CL0 historical T129 is not substituted as a run-2 observation."
+  },
+  "popups": {
+    "game": null,
+    "status": "NOT OBSERVED; do not interpret as no game popups",
+    "desktop": [
+      "Windows Quick Settings in stop screenshot"
+    ]
+  },
+  "visible_hud_inventory": {
+    "status": "NOT OBSERVED",
+    "top_panel_fields_and_numbers": null,
+    "active_player": null,
+    "selected_unit_and_panel": null,
+    "notifications": null,
+    "unit_actions": null,
+    "minimap_frame": null,
+    "end_turn_text": null,
+    "corners_EUI_InfoAddict": null,
+    "camera": null,
+    "animation": null
+  },
+  "pointer": {
+    "pretest_screen": [
+      701,
+      719
+    ],
+    "parked_on_title_bar": false,
+    "note": "No pointer action issued. Later screenshots visibly show changed position over the covering app; exact later coordinate not sampled."
+  },
+  "reference_pngs": [],
+  "stability": {
+    "status": "NOT RUN",
+    "stable": null,
+    "region_animation": null
+  },
+  "regions": {
+    "contract": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\client\\spec\\m2-hud-regions.json",
+      "bytes": 4385,
+      "sha256": "412f1f0a39a515caa3cd807f47bbe3acff487f500e46538e4e819ab28659a608"
+    },
+    "status": "NOT READY: physical geometry absent; actual viewport also differs from P2",
+    "region_hashes": [],
+    "resampling_or_masks_for_acceptance": false
+  },
+  "repeatability": "NOT RUN: 0/2 loads",
+  "step7": {
+    "status": "NOT RUN: step 5 did not succeed and no game reference exists",
+    "difference_list": [],
+    "client_reference_read_or_copied": false,
+    "client_reference_path": "E:\\civ5-moved\\previews\\c4t-HUD-T128.png",
+    "side_by_side": null,
+    "downscaled_reference": null
+  },
+  "options_capture": "SKIPPED",
+  "saves": {
+    "manifest_path": "E:\\civ5-a5-20261016\\saves-before.sha256",
+    "manifest_sha256": "eceebe8d3b7d98c89041a74b8102c28257e867cbffefb21afcfd9f5f2f88ad15",
+    "manifest_count": 63,
+    "preflight_count": 63,
+    "preflight_drift": [],
+    "manifest_normalization": "Backslash to slash; strip leading ./ from sha256sum relative path. Initial unnormalized in-memory comparison was corrected before launch; no live save changed.",
+    "stop_time_utc": "2026-10-16T19:24:01.0004620Z",
+    "stop_time_count": 63,
+    "stop_time_drift_from_preflight": [],
+    "stop_time_drift_from_manifest": [],
+    "post_exit_check": "NOT RUN: game remains alive",
+    "restored_or_deleted": false
+  },
+  "protected_files": {
+    "ini_stop_time_checks": [
+      {
+        "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\config.ini",
+        "unchanged": true,
+        "before": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+        "after": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d"
+      },
+      {
+        "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\UserSettings.ini",
+        "unchanged": true,
+        "before": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+        "after": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+      },
+      {
+        "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\GraphicsSettingsDX11.ini",
+        "unchanged": false,
+        "before": "fa4b10732dc318152b15c43f8a47362897d04b22a96147d4cc836c41dd53d7f9",
+        "after": "cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a"
+      }
+    ],
+    "graphics_observed_fields": {
+      "before": {
+        "FullScreen": 0,
+        "WindowResX": 3840,
+        "WindowResY": 2160
+      },
+      "at_stop": {
+        "FullScreen": 0,
+        "WindowResX": 1920,
+        "WindowResY": 1080
+      }
+    },
+    "graphics_drift_attribution": "Changed after ordinary launcher start; Astra did not edit any ini. Game/launcher/external actor not distinguished; do not attribute from hashes alone. No restoration.",
+    "launcher_before_sha256": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1",
+    "launcher_stop_sha256": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1"
+  },
+  "logs": {
+    "preflight_hashes": [
+      {
+        "name": "achievements_debug.log",
+        "mtime": "2026-10-12T19:54:15.9261679Z",
+        "sha256": "165ccefda90798dda5af182e67a72de075e907524d1919a21a2e36593ff67122",
+        "bytes": 32697
+      },
+      {
+        "name": "APP.log",
+        "mtime": "2026-10-12T19:53:48.6908208Z",
+        "sha256": "9ac7bbdb1365ea2fcb415799cf5745f620e8e5d620a2b3caeab87e2c2c3e069d",
+        "bytes": 37
+      },
+      {
+        "name": "CustomMods.log",
+        "mtime": "2026-10-12T20:34:17.8305293Z",
+        "sha256": "85f89c6504b12ef17cbd70efd4a587e9474ae12205459ca631288b2601bd8b1e",
+        "bytes": 43040
+      },
+      {
+        "name": "Database.log",
+        "mtime": "2026-10-12T19:55:33.670933Z",
+        "sha256": "8b27fc4c1e0b80ecc392745bb20aabdf1f15d8626d50f0c115646a4e2174ac36",
+        "bytes": 2233
+      },
+      {
+        "name": "Gamecore.log",
+        "mtime": "2026-10-07T10:16:56.4401589Z",
+        "sha256": "60d1713065ffcc77bd5dd8dd3ce1794547b5125e2d25d06351845508b2de09ed",
+        "bytes": 133
+      },
+      {
+        "name": "init_host.log",
+        "mtime": "2026-10-12T20:08:08.6326587Z",
+        "sha256": "328f10cbe67b5aee08c6fa15e4f684ad661fd470190e3a697b61ace8e33d1a02",
+        "bytes": 80
+      },
+      {
+        "name": "Localization.log",
+        "mtime": "2026-10-12T20:08:30.3625281Z",
+        "sha256": "aec4f1231cea676fe3479e60af721bb8ee95eeaa9feaf6d95a48038f8dd29523",
+        "bytes": 13313
+      },
+      {
+        "name": "Lua.log",
+        "mtime": "2026-10-12T20:34:17.6770384Z",
+        "sha256": "e66a5ad93a7e4ffc8a37af931449a7af020fd684ef691a3ed24e4e54747a747f",
+        "bytes": 67898
+      },
+      {
+        "name": "modding.log",
+        "mtime": "2026-10-12T19:55:23.4316395Z",
+        "sha256": "234fb0adc867cbfb1c3ddf08ccb90024f73b019216f9487e1a2b50f0822fa0f3",
+        "bytes": 84
+      },
+      {
+        "name": "net_message_debug.log",
+        "mtime": "2026-10-12T20:34:09.1287337Z",
+        "sha256": "3b0eb615dfcb8ec4f4ad40cebab8635db314d10c6bddbdbc001a8389d2238743",
+        "bytes": 258513
+      },
+      {
+        "name": "SteamCloud.log",
+        "mtime": "2026-10-12T20:08:02.195605Z",
+        "sha256": "12ed218f099ccfe3bd2d1ccb574f550949ef4a6d2758af2ae4965a99fd343cdc",
+        "bytes": 1872
+      },
+      {
+        "name": "stopwatch.log",
+        "mtime": "2026-10-12T20:08:03.3978993Z",
+        "sha256": "d3b3ba08b2e5fc0dd78b11e680a05128b70dac1eefcb4bffd4fddd6cbc15da0e",
+        "bytes": 49838
+      },
+      {
+        "name": "system_init.log",
+        "mtime": "2026-10-12T20:08:37.8478381Z",
+        "sha256": "72c002d1bb7222ff830728adce8917e58a3b566047ad47fdeeec571aa2c5e545",
+        "bytes": 6027
+      },
+      {
+        "name": "xml-perf.log",
+        "mtime": "2026-10-12T19:55:33.5578688Z",
+        "sha256": "a45409054fd82f2f7ef8fd9b6c3537d8dee967497ba6c9ab5983560ff62aa836",
+        "bytes": 7687
+      },
+      {
+        "name": "xml.log",
+        "mtime": "2026-10-12T19:55:33.670933Z",
+        "sha256": "96b71bcd2665dbed5d518dc88da7296eeadba577a7d555a491a9c1839e2dd9d7",
+        "bytes": 3691
+      }
+    ],
+    "post_exit_copies": [],
+    "post_exit_hashes": [],
+    "status": "NOT RUN: only after exit per brief; game still running"
+  },
+  "processes_at_stop": [
+    {
+      "ProcessId": 28812,
+      "ParentProcessId": 31304,
+      "Name": "pythonw.exe",
+      "ExecutablePath": "C:\\Python313\\pythonw.exe",
+      "CommandLine": "\"C:\\Python313\\pythonw.exe\" civ5_uiscale.pyw",
+      "CreationDate": "2026-10-16T22:21:27.683019+03:00"
+    },
+    {
+      "ProcessId": 27792,
+      "ParentProcessId": 28812,
+      "Name": "CivilizationV_DX11.exe",
+      "ExecutablePath": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe",
+      "CommandLine": "\"Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe\"",
+      "CreationDate": "2026-10-16T22:21:27.814365+03:00"
+    }
+  ],
+  "ordinary_exit": "NOT RUN after external-input stop; no kill, game and launcher remain alive",
+  "mechanism_blocked_proposals": [
+    {
+      "id": "MEASURE-C4A-SOURCES",
+      "status": "mechanism BLOCKED",
+      "proposal": "In a separately authorized analysis session, qualify an already available read-only native logging/debug surface for activated mods, import/include order, paired paths and context lifetimes. If none exposes those fields, request a separate measurement plan; screenshots and Enabled rows cannot supply order."
+    },
+    {
+      "id": "MEASURE-C4A-EVENTS",
+      "status": "mechanism BLOCKED",
+      "proposal": "Qualify an existing read-only native event logger against m2-event-sequence.md: producer, emission/delivery ordinal, typed payload, context and frame boundary. Existing Lua.log may document errors/profile but is not proof of the complete sequence. No hooks, injection, memory reads or installed edits were attempted."
+    },
+    {
+      "id": "MEASURE-C4A-STATE / CORE / API / MINIMAP / ASSETS / CONTROLS",
+      "status": "mechanism BLOCKED for typed native trace",
+      "proposal": "Separate screenshot-visible facts from provider returns, object identities, runtime types and callbacks. First prove a permitted read-only observer supplies each requested field; no API value is inferred from screen pixels."
+    },
+    {
+      "id": "MEASURE-C4A-REGIONS",
+      "status": "NOT READY",
+      "proposal": "After an accepted native state, resolve source/control instance geometry and clipping and seal it before comparison. m2-hud-regions.json declares memberships only and contains no physical rectangles; do not invent crops or resample for acceptance."
+    },
+    {
+      "id": "MEASURE-C4A-COMPOSITE",
+      "status": "mechanism BLOCKED",
+      "proposal": "Separately establish a verified reversible native UI-visibility route or authorized HUD-layer capture. No independent world-only plate or layer is available in this run; do not derive it from the HUD screenshot."
+    }
+  ],
+  "tools": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\client\\tools\\a4_capture.py",
+      "bytes": 10081,
+      "sha256": "db7119e7eb0a37140c5d3ab392fd84d3eb1f4c314cc2b52cc3fee6c60d50f8af"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\client\\tools\\a4_compare.py",
+      "bytes": 21086,
+      "sha256": "d37c2b8b29d2484ec4690652a51ac4264adcad0290d0c474c53822e4b16aaba3"
+    }
+  ],
+  "tool_fixes": [],
+  "implementation_changes": [],
+  "limits": [
+    "No original HUD observed or captured",
+    "No phase, controls, time or top-panel comparison conclusions",
+    "No native context/provider/event trace",
+    "No final post-exit safety claim",
+    "No game/mod/launcher/ini/save direct write, download, injection, process memory read, exe inspection, x86 host, kill, restore, push or merge"
+  ],
+  "artifacts": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\a5-blocked-preview-1280x720.png",
+      "bytes": 448479,
+      "sha256": "a8122a366daa8cfbaa662562171d29a1b22aa38ab3fad6323dcef4da804d1238"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\capture-self-test.txt",
+      "bytes": 65,
+      "sha256": "8b6006565fa676d8c789b728404e408f5bfde43da0469dd8dc063e800a3502af"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\compare-self-test.txt",
+      "bytes": 75,
+      "sha256": "9f37efeb2ac5f56ec730c2a937665d6f0a667403caacb1ed097df0ce64e93a39"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\finalize.py",
+      "bytes": 14599,
+      "sha256": "d266bfbb1780860862bbaec4d35047232425ad9e11d53ae0f37bb95e40388abf"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\launch-1.jsonl",
+      "bytes": 712,
+      "sha256": "725933c9af18adbc1ed6f45336fd3f6a7850469f01a3b601ff7a0d6f00351e06"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\launch-watch.ps1",
+      "bytes": 3048,
+      "sha256": "44f45aae19b725e73c7f49b801e9d8e6306a722b1c7b844f1685dab113b65a28"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\preflight.json",
+      "bytes": 11678,
+      "sha256": "717a42f9146bd150c117f09746d2949bee4011182dfa531e05f38cf7d40d1b16"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\pretest-chrome-1.json",
+      "bytes": 993,
+      "sha256": "3f42a9a7ab0ddbfbde21665f302087d720d4974e40f086ea03c49aa754f3a029"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\pretest-chrome-1.png",
+      "bytes": 129671,
+      "sha256": "4f00b21ec82aa159ee4cb157999509758e2709e95881b852792a0ee206bca22a"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\run1-impl-status.md",
+      "bytes": 8381,
+      "sha256": "8ca0f4da7e317631e056fad8936fb0f85c672cc7554b9102a713eea033ce8738"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\stop-external-desktop-192225.png",
+      "bytes": 243664,
+      "sha256": "0fa1c9be0caa9ac489d597b721c2e118947ce7feff1de79d62cfb26f5b666806"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\stop-observation.json",
+      "bytes": 496,
+      "sha256": "d24ed81ac16a83d727c8e1ad5375f064c7f7ad0dbb179f1fa185afc9e0fb22de"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\stop-time-checks.json",
+      "bytes": 9204,
+      "sha256": "5bdff7a8e532d508d5820fac4a791a8ffd2f55229b2ed78cb15d58e1feafa779"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-a5\\host\\work\\astra\\20261016-a5\\windows-before.json",
+      "bytes": 3277,
+      "sha256": "86a7b151df04b5933dda609c16570d6928a66ac372ca025c081d1a8f77cf944c"
+    }
+  ]
+}

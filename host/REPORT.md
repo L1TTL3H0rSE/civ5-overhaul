@@ -1,3 +1,15 @@
+# A5
+
+**A5 run 2 — BLOCKED, 16 October.** Computer Use and PrintWindow pre-test work; the owner-launcher game survived the first minute. Stopped before load after external desktop activity (cursor/foreground change and Windows Quick Settings, with zero Astra UI input; actor not identified). **0/2 loads; no M2 reference or T128/T129 conclusion.** Game client measured 1914×1051 / DPI 96, not P2. At 19:24:01 UTC all 63 saves, config.ini, UserSettings.ini and launcher retained hashes; GraphicsSettingsDX11.ini changed (window resolution 3840×2160 → 1920×1080), without an Astra edit or restoration. Game PID 27792 and launcher PID 28812 remain running; ordinary exit and post-exit logs/checks are outstanding. [Evidence](../stand/evidence/a5-m2-reference.json).
+
+One ordinary launch at 19:21:27 UTC; still alive after 65.17 seconds, so the first-minute exit/retry rule was not triggered. No MainMenu/Mods/load navigation was reached. All three observed dimensions are retained separately: desktop 1920×1080, game client 1914×1051, requested P2 client 3834×2120. Actual HUD scale and logical viewport are unknown. Capture/compare self-tests PASS; non-game PrintWindow PNG is non-black.
+
+The 19:22:25 screenshot shows another application and Windows Quick Settings covering the game. The screenshot and labelled 1280×720 preview are stop evidence, not a HUD reference. No game input, activation, window move, response, order, End Turn or save was issued. The input SHA256 is `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`. External activity cannot be attributed to a person by these observations alone; UI stopped conservatively under the explicit stop rule.
+
+First-idle phase/turn/date, popup list, HUD inventory, stability, repeatability, regions and step-7 differences are NOT MEASURED/NOT RUN. The region JSON has membership declarations but no sealed physical rectangles. No substitute frame, guessed crop, mask or resampling acceptance was used. Include/context order and event/provider trace remain mechanism BLOCKED: qualify an existing read-only native observer in a separate authorized session before promising those fields. An independent world-only plate/HUD-layer mechanism is also unresolved.
+
+Run data and previews: `host/work/astra/20261016-a5/` → E:. Hashes only in git. No tool defect was observed; no tool/implementation changes. Do not restore or delete saves/ini files: Fable owns any recovery. Post-exit safety and log copies require an ordinary exit after the stop condition is cleared.
+
 # C5f
 
 **PARTIAL — IMPLEMENTER under 14a, codex/C5f, frozen CL10.** Client integration only; no host code changes. M1 707/707 and exact P2 `8f206612...` kept, self-test PASS; SV 1068 keeps 915 PASS / 22 FAIL / 131 NOT RUN. Six requested contract suites and their self-tests pass. **M2 119/125** (was 117); IGE excluded, 21 addins execute / 19 complete.
