@@ -57,8 +57,9 @@ def main():
                     copy_file(source, target)
     executable = identity(out / 'client.exe')
     env = dict(os.environ, GIT_DIR=subprocess.check_output(['git', 'rev-parse', '--absolute-git-dir'], cwd=REPO, text=True).strip(),
-        CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0')
-    receipt = dict(step=args.step, runtime_root=str(root), executable=executable, build=identity(out / 'build.json'), commands=[], status='RUNNING')
+        CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0', CIV5_STATE_DUMP='1')
+    receipt = dict(step=args.step, runtime_root=str(root), executable=executable, build=identity(out / 'build.json'), commands=[], status='RUNNING',
+        environment={k:v for k,v in env.items() if k in ('CIV5_R1_JOURNAL_SUMMARY','CIV5_R1_JOURNAL_PERSISTENT','CIV5_R7_PERF','CIV5_STATE_DUMP')})
     destination = OUT / ('c5f-' + args.step + '.json')
     if args.existing:
         old = read(destination)
