@@ -6,10 +6,12 @@ python client/tools/contract_vectors.py --suite m4 --self-test
 """
 import argparse
 import copy
+import hashlib
 import json
 import math
 from pathlib import Path
 import re
+import struct
 
 FAMILIES = {"C2-" + x for x in (
     "LOAD", "ENV", "LIFETIME", "LAYOUT", "DEFAULTS", "STACK", "TEXT", "LOCALE",
@@ -84,6 +86,9 @@ C4S_FILES = {
     "c4s-texturebar": "C4-STEXTUREBAR", "c4s-bar": "C4-SBAR",
     "c4s-progress": "C4-SPROGRESS",
 }
+# C6i addendum: flat analyst documents under spec/3d; inherited inventories stay intact.
+C6I_FILES = {"c6i-" + name.lower() + "-vectors": "C6-" + name for name in (
+    "TERRAIN3D", "MATERIAL3D", "WATER3D", "RIVERROAD3D", "FOG3D", "FEATURE3D")}
 
 
 def require(condition, message):
@@ -176,7 +181,7 @@ def validate_document(doc, known_rules, known_assets):
                 ident + ": private analysis reference/address")
     if (family in C4J_FAMILIES or family in C4L_FILES.values() or family in C6H_FILES.values()
             or family in C5E_FILES.values() or family in C4O_FILES.values() or family in C4Q_FILES.values()
-            or family in C4S_FILES.values()):
+            or family in C4S_FILES.values() or family in C6I_FILES.values()):
         for rule, provenance in known_rules.items():
             if rule.startswith(family + "-") and provenance != "UNKNOWN":
                 covered = [v for v in vectors if rule in v["rules"]]
@@ -285,7 +290,7 @@ def self_test():
         if (doc["family"] not in C4J_FAMILIES and doc["family"] not in C4L_FILES.values()
                 and doc["family"] not in C6H_FILES.values() and doc["family"] not in C5E_FILES.values()
                 and doc["family"] not in C4O_FILES.values() and doc["family"] not in C4Q_FILES.values()
-                and doc["family"] not in C4S_FILES.values()):
+                and doc["family"] not in C4S_FILES.values() and doc["family"] not in C6I_FILES.values()):
             continue
         group = doc["family"] + "-02"
         group_rules = dict(rules, **{group: "BINARY"})
@@ -315,7 +320,8 @@ def self_test():
     if (public["family"].startswith("C7-") or public["family"] in C5C_FILES.values()
             or public["family"] in C4L_FILES.values() or public["family"] in C6H_FILES.values()
             or public["family"] in C5E_FILES.values() or public["family"] in C4O_FILES.values()
-            or public["family"] in C4Q_FILES.values() or public["family"] in C4S_FILES.values()):
+            or public["family"] in C4Q_FILES.values() or public["family"] in C4S_FILES.values()
+            or public["family"] in C6I_FILES.values()):
         # C7 groups use one evidence class consistently in all their vectors.
         public_rules = dict(rules, **{public["family"] + "-01": "CORPUS-public"})
         for vector in public["vectors"]:
@@ -326,11 +332,154 @@ def self_test():
     print(f"PASS: {len(documents)} synthetic family sets; {len(mutations) + 1 + extra_rejections} rejection cases; rule-name parsing. Schema only.")
 
 
+# C6i addendum: bounded arithmetic checks, not a renderer or asset loader.
+def c6i_arithmetic(vector):
+    inp, expected = vector["input"], vector["expected"]
+    operation = inp.get("operation")
+    def f32(value):
+        return struct.unpack("<f", struct.pack("<f", value))[0]
+    def weights(t):
+        require(type(t) in (int, float) and 0 <= t <= 1, "C6i cubic domain")
+        return [(1-t)**3/8, (7*t**3-12*t*t+6)/8,
+                (-7*t**3+9*t*t+3*t+1)/8, t**3/8]
+    if operation in {"cpu_grid", "grid_indices"}:
+        width, height = inp["extent" if operation == "cpu_grid" else "dimensions"]
+        step = inp["sample_step" if operation == "cpu_grid" else "index_step"]
+        require(all(type(x) is int for x in (width, height, step)) and
+                1 <= width <= 65 and 1 <= height <= 65 and 1 <= step <= 64, "C6i grid domain")
+        if operation == "cpu_grid":
+            nx, ny = (width+step-2)//step+1, (height+step-2)//step+1
+            require(expected["dimensions"] == [nx, ny] and expected["vertex_count"] == nx*ny and
+                    expected["x_samples"] == [min(i*step, width-1) for i in range(nx)] and
+                    expected["y_samples"] == [min(i*step, height-1) for i in range(ny)], "C6i CPU grid")
+        else:
+            indices = []
+            for block in range(1, width, 6*step):
+                for y in range(1, height, step):
+                    for x in range(block, min(block+6*step, width), step):
+                        tl, tr = (y-1)*width+x-1, (y-1)*width+min(x+step-1, width-1)
+                        bl, br = min(y+step-1, height-1)*width+x-1, min(y+step-1, height-1)*width+min(x+step-1, width-1)
+                        indices.extend([br, tr, bl, bl, tr, tl] if x%2 else [br, tr, tl, bl, br, tl])
+            digest = hashlib.sha256(struct.pack("<"+"H"*len(indices), *indices)).hexdigest()
+            require(expected["index_count"] == len(indices) and expected["triangles"] == len(indices)//3 and
+                    expected["first"] == indices[:12] and expected["last"] == indices[-12:] and
+                    expected["uint16_le_sha256"] == digest, "C6i grid connectivity")
+    elif operation == "bicubic_weights":
+        actual = weights(inp["t"])
+        require(len(expected["weights"]) == 4 and all(
+            math.isclose(a, b, rel_tol=0, abs_tol=0.00001)
+            for a, b in zip(actual, expected["weights"])), "C6i cubic weights")
+    elif operation == "bicubic_patch":
+        heights = inp["heights"]
+        require(len(heights) == 4 and all(len(row) == 4 for row in heights), "C6i patch shape")
+        u, v = weights(inp["u"]), weights(inp["v"])
+        actual = sum(v[j] * sum(u[i]*heights[j][i] for i in range(4)) for j in range(4))
+        require(math.isclose(actual, expected["height"], rel_tol=0, abs_tol=0.00001), "C6i patch height")
+    elif operation == "forest_batch":
+        count = inp["authored_count"]
+        require(type(count) is int and 0 <= count <= 10000, "C6i forest count domain")
+        actual = math.floor(f32(f32(count)*f32(1/90)) + 0.5)*90
+        require(expected["normalized_count"] == actual, "C6i forest batch")
+    elif operation == "core_fog":
+        actual = 1 if not inp["revealed"] else 0 if inp["visible"] else 2
+        require(expected["core_fog"] == actual, "C6i core fog domain")
+    elif operation == "atlas_cell":
+        index, columns, size = (inp[k] for k in ("portrait_index", "icons_per_row", "icon_size"))
+        require(all(type(x) is int for x in (index, columns, size)) and
+                index >= 0 and columns > 0 and size > 0, "C6i atlas input")
+        row, column = divmod(index, columns)
+        require((expected["row"], expected["column"], expected["pixel_origin"]) ==
+                (row, column, [column*size, row*size]), "C6i atlas cell")
+    else:
+        return 0
+    return 1
+
+
+def c6i_self_test():
+    examples = [
+        ({"operation": "cpu_grid", "extent": [10, 4], "sample_step": 8},
+         {"dimensions": [3, 2], "vertex_count": 6, "x_samples": [0, 8, 9], "y_samples": [0, 3]}),
+        ({"operation": "grid_indices", "dimensions": [2, 2], "index_step": 1},
+         {"index_count": 6, "triangles": 2, "first": [3, 1, 2, 2, 1, 0], "last": [3, 1, 2, 2, 1, 0],
+          "uint16_le_sha256": "69d90b2028701d1feeb0e8d15fddda99c72ca7baf30b4dc700031f7016854e63"}),
+        ({"operation": "bicubic_weights", "t": 0.5}, {"weights": [0.015625, 0.484375, 0.484375, 0.015625]}),
+        ({"operation": "bicubic_patch", "heights": [[12]*4 for _ in range(4)], "u": 0.25, "v": 0.75}, {"height": 12}),
+        ({"operation": "forest_batch", "authored_count": 45}, {"normalized_count": 90}),
+        ({"operation": "core_fog", "revealed": True, "visible": False}, {"core_fog": 2}),
+        ({"operation": "atlas_cell", "portrait_index": 15, "icons_per_row": 4, "icon_size": 64},
+         {"row": 3, "column": 3, "pixel_origin": [192, 192]}),
+    ]
+    for inp, expected in examples:
+        c6i_arithmetic({"input": inp, "expected": expected})
+        bad = copy.deepcopy(expected)
+        key = next(iter(bad))
+        bad[key] = [0, 0, 0, 0] if isinstance(bad[key], list) else bad[key] + 1
+        try:
+            c6i_arithmetic({"input": inp, "expected": bad})
+        except ValueError:
+            continue
+        raise AssertionError("C6i incorrect arithmetic accepted")
+    print(f"PASS: C6i {len(examples)} arithmetic examples and {len(examples)} incorrect-result rejections. No renderer.")
+
+
+def validate_c6i(spec):
+    spec /= "3d"
+    def read(name):
+        require(re.fullmatch(r"c6i-[a-z0-9-]+\.json", name), "C6i catalog filename")
+        path = spec / name
+        require(path.stat().st_size <= LIMIT, name + ": exceeds 1 MiB")
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    manifest = read("c6i-map-render.json")
+    catalog_names = {name for group in manifest["catalogs"].values() for name in group}
+    require(catalog_names == {row["path"] for row in manifest["catalog_integrity"]}, "C6i catalog inventory")
+    for row in manifest["catalog_integrity"]:
+        read(row["path"])
+        canonical = (spec / row["path"]).read_text(encoding="utf-8").encode("utf-8")
+        require(len(canonical) == row["bytes"] and hashlib.sha256(canonical).hexdigest() == row["sha256"],
+                row["path"] + ": catalog digest mismatch")
+    assets = {row["path"] for name in manifest["catalogs"]["asset_identities"] for row in read(name)["files"]}
+    for name in manifest["catalogs"]["asset_requests"]:
+        for row in read(name)["requests"]:
+            require(set(row["candidates"]) <= assets and (row["winner"] is None or
+                    row["winner"] in row["candidates"]), "C6i asset candidate reference")
+    rules = dict(re.findall(RULE_ROW, (spec / "c6i-contract.md").read_text(encoding="utf-8"), re.M))
+    declared = [r for f in manifest["families"] for r in f["rules"]]
+    require(rules == {r["id"]: r["provenance"] for r in declared}, "C6i manifest/contract rules")
+    require(len(rules) == manifest["rule_count"], "C6i rule count")
+    for rule in declared:
+        if rule["provenance"] == "BINARY":
+            require(len(set(rule["derivations"])) >= 2, "C6i binary derivations")
+        if rule["provenance"] == "UNKNOWN":
+            require(rule["proposal"].startswith("A6-C6I-"), "C6i UNKNOWN proposal")
+    paths = sorted(spec.glob("c6i-*-vectors.json"))
+    require({p.stem for p in paths} == set(C6I_FILES), "C6i family inventory")
+    total = arithmetic = 0
+    family_counts, rule_counts = {}, dict.fromkeys(rules, 0)
+    for path in paths:
+        doc = read(path.name)
+        require(doc["family"] == C6I_FILES[path.stem], "C6i family/filename mismatch")
+        count = validate_document(doc, rules, assets)
+        arithmetic += sum(c6i_arithmetic(v) for v in doc["vectors"])
+        total += count
+        family_counts[doc["family"]] = count
+        for vector in doc["vectors"]:
+            for rule in set(vector["rules"]):
+                rule_counts[rule] += 1
+        print(f"{path.stem}: {count} vectors")
+    require(total == manifest["vector_count"], "C6i vector count")
+    coverage = read("c6i-vector-coverage.json")
+    require(coverage["families"] == family_counts and coverage["total_vectors"] == total and
+            coverage["rules"] == [{"rule": r["id"], "provenance": r["provenance"],
+                                  "vectors": rule_counts[r["id"]]} for r in declared], "C6i coverage ledger")
+    print(f"PASS: {len(paths)} families, {total} vectors; {arithmetic} bounded arithmetic cases. "
+          "Catalog hashes/references and schema checked; native rendering NOT RUN.")
+
+
 def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -378,10 +527,19 @@ def main():
     elif args.suite == "c4s":
         FAMILIES = set(C4S_FILES.values())
         COMPUTATION = FAMILIES.copy()
+    elif args.suite == "c6i":
+        FAMILIES = set(C6I_FILES.values())
+        COMPUTATION = FAMILIES.copy()
+        RULE_ROW = RULE_ROW.replace("C[245]-[A-Z]+", "(?:C[245]-[A-Z]+|C6-[A-Z]+3D)")
     if args.self_test:
         self_test()
+        if args.suite == "c6i":
+            c6i_self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
+    if args.suite == "c6i":
+        validate_c6i(spec)
+        return
     if args.suite == "3d":
         spec /= "3d"
     prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l", "c6h": "c6h", "c5e": "c5e", "c4o": "c4o", "c7c": "c7c", "c4q": "c4q", "c4s": "c4s"}[args.suite]

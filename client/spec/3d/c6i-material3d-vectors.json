@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "family": "C6-MATERIAL3D",
+  "profile": "C6i pinned executable and installed DATA; analytical examples, no native pixels. Viewport/scale are schema context, not a physical calibration.",
+  "vectors": [
+    {
+      "id": "C6-MATERIAL3D.row-0-4-2",
+      "rules": [
+        "C6-MATERIAL3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "two installed TerrainDef.csv tables"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_row",
+        "table": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "continent": 4,
+        "material_id": 2
+      },
+      "expected": {
+        "row": {
+          "continent": 4,
+          "diffuse": "Euro_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        }
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.row-0-4-10",
+      "rules": [
+        "C6-MATERIAL3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "two installed TerrainDef.csv tables"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_row",
+        "table": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "continent": 4,
+        "material_id": 10
+      },
+      "expected": {
+        "row": {
+          "continent": 4,
+          "diffuse": "Euro_Mountain_Base_D.dds",
+          "heightmap": "Euro_Mountain_Base_H.dds",
+          "specmap": "Euro_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.15,
+          "projection": 0,
+          "material_id": 10
+        }
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.row-1-4-10",
+      "rules": [
+        "C6-MATERIAL3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "two installed TerrainDef.csv tables"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terraindef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_row",
+        "table": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+        "continent": 4,
+        "material_id": 10
+      },
+      "expected": {
+        "row": {
+          "continent": 4,
+          "diffuse": "Euro_Mountain_Base_D.dds",
+          "heightmap": "Euro_Mountain_Base_H.dds",
+          "specmap": "Euro_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.1,
+          "projection": 1,
+          "material_id": 10
+        }
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.row-1-0-0",
+      "rules": [
+        "C6-MATERIAL3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "two installed TerrainDef.csv tables"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terraindef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_row",
+        "table": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+        "continent": 0,
+        "material_id": 0
+      },
+      "expected": {
+        "row": {
+          "continent": 0,
+          "diffuse": null,
+          "heightmap": null,
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 0
+        }
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.row-0-0-0",
+      "rules": [
+        "C6-MATERIAL3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "two installed TerrainDef.csv tables"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_row",
+        "table": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "continent": 0,
+        "material_id": 0
+      },
+      "expected": {
+        "row": {
+          "continent": 0,
+          "diffuse": "Asia_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 0
+        }
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.projection-0-4-0",
+      "rules": [
+        "C6-MATERIAL3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "TerrainDef.csv header and row values"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_parameters",
+        "table": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "continent": 4,
+        "material_id": 0
+      },
+      "expected": {
+        "texture_scale": 0.013,
+        "projection": "horizontal",
+        "heightmap": "Marsh_H.dds",
+        "specmap": "Marsh_S.dds",
+        "world_uv_transform": null
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.projection-1-4-0",
+      "rules": [
+        "C6-MATERIAL3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "TerrainDef.csv header and row values"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::terraindef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_parameters",
+        "table": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+        "continent": 4,
+        "material_id": 0
+      },
+      "expected": {
+        "texture_scale": 0.007,
+        "projection": "horizontal",
+        "heightmap": "Marsh_H.dds",
+        "specmap": "Marsh_S.dds",
+        "world_uv_transform": null
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.projection-0-4-30",
+      "rules": [
+        "C6-MATERIAL3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "TerrainDef.csv header and row values"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_parameters",
+        "table": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "continent": 4,
+        "material_id": 30
+      },
+      "expected": {
+        "texture_scale": 0.004,
+        "projection": "horizontal",
+        "heightmap": "Euro_Shallow_Seas_H.dds",
+        "specmap": "Euro_Shallow_Seas_S.dds",
+        "world_uv_transform": null
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.projection-0-0-40",
+      "rules": [
+        "C6-MATERIAL3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "TerrainDef.csv header and row values"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "material_parameters",
+        "table": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "continent": 0,
+        "material_id": 40
+      },
+      "expected": {
+        "texture_scale": 0.05,
+        "projection": "vertical",
+        "heightmap": "Generic_Mesa_H.dds",
+        "specmap": "Generic_Mesa_S.dds",
+        "world_uv_transform": null
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.vfs-case-0",
+      "rules": [
+        "C6-MATERIAL3D-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C4j VFS rules and fresh mod descriptor identities"
+      ],
+      "assets": [
+        "mods/(2) Vox Populi/Assets/Models/Resources/HiddenAntiquitySite/hidden_antiquity_site.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_vfs",
+        "request": "hidden_antiquity_site.fxsxml"
+      },
+      "expected": {
+        "winner": "mods/(2) Vox Populi/Assets/Models/Resources/HiddenAntiquitySite/hidden_antiquity_site.fxsxml",
+        "candidates": [
+          "mods/(2) Vox Populi/Assets/Models/Resources/HiddenAntiquitySite/hidden_antiquity_site.fxsxml"
+        ],
+        "qualification": "C4j last existing Modding import (descriptor identity checked)"
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.vfs-case-1",
+      "rules": [
+        "C6-MATERIAL3D-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C4j VFS rules and fresh mod descriptor identities"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_vfs",
+        "request": "TerrainDef.csv"
+      },
+      "expected": {
+        "winner": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+        "candidates": [
+          "game/Assets/DLC/Shared/Terrain/TerrainDef.csv"
+        ],
+        "qualification": "C4j eligible loose mount order; graphics-loader reopening still conditional"
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.vfs-case-2",
+      "rules": [
+        "C6-MATERIAL3D-03"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C4j VFS rules and fresh mod descriptor identities"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::asia_tundra_d.dds",
+        "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk::asia_tundra_d.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_vfs",
+        "request": "Asia_Tundra_D.dds"
+      },
+      "expected": {
+        "winner": null,
+        "candidates": [
+          "game/Resource/DX9/TerrainTextures.fpk::asia_tundra_d.dds",
+          "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk::asia_tundra_d.dds"
+        ],
+        "qualification": "differing packed candidates; winner UNKNOWN"
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.lighting-sunlight_europe_terrain",
+      "rules": [
+        "C6-MATERIAL3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "lighting and screen-map texture identities"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::sunlight_europe_terrain.dds",
+        "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk::sunlight_europe_terrain.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "lighting_asset",
+        "request": "sunlight_europe_terrain.dds"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/DX9/TerrainTextures.fpk::sunlight_europe_terrain.dds",
+          "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk::sunlight_europe_terrain.dds"
+        ],
+        "sha256": [
+          "769b8b557c825e0b88057a7fdb1a41b8c151251e4d4c9759af2fefdbe296bd10",
+          "57b56a142bbf53b25f74623798dd1eff4ee810c5d09f2ce3e976499f52a92a00"
+        ],
+        "sun_direction": null,
+        "ambient": null
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.lighting-shadowlight_europe_terrain_2",
+      "rules": [
+        "C6-MATERIAL3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "lighting and screen-map texture identities"
+      ],
+      "assets": [
+        "game/Resource/DX9/Upgrade1Textures.fpk::shadowlight_europe_terrain_2.dds",
+        "game/Resource/DX9_Low/Upgrade1TexturesDX9Low.fpk::shadowlight_europe_terrain_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "lighting_asset",
+        "request": "shadowlight_europe_terrain_2.dds"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/DX9/Upgrade1Textures.fpk::shadowlight_europe_terrain_2.dds",
+          "game/Resource/DX9_Low/Upgrade1TexturesDX9Low.fpk::shadowlight_europe_terrain_2.dds"
+        ],
+        "sha256": [
+          "717f3bad3c7083101fb300592a323724dd332e7d78cdff6c22c9824e0abed0aa",
+          "0fcaeebe84466de0ed325e6389af921f5f4a8cba3e990c82d6831a1b91258cc7"
+        ],
+        "sun_direction": null,
+        "ambient": null
+      }
+    },
+    {
+      "id": "C6-MATERIAL3D.lighting-specscreenmap",
+      "rules": [
+        "C6-MATERIAL3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "lighting and screen-map texture identities"
+      ],
+      "assets": [
+        "game/Resource/DX9/TerrainTextures.fpk::specscreenmap.dds",
+        "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk::specscreenmap.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "lighting_asset",
+        "request": "specscreenmap.dds"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/DX9/TerrainTextures.fpk::specscreenmap.dds",
+          "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk::specscreenmap.dds"
+        ],
+        "sha256": [
+          "6f29e8b9c71a8e7ec4dd2983ac5fd46f45938635ec2bd2d1c113a6f40bc1455f",
+          "a2b7cbfb625941fb4c9a747f9fb267b34d917e550708f89742c39d71252b842c"
+        ],
+        "sun_direction": null,
+        "ambient": null
+      }
+    }
+  ]
+}

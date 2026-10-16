@@ -1,0 +1,2845 @@
+{
+  "schema": 1,
+  "family": "C6-TERRAIN3D",
+  "profile": "C6i pinned executable and installed DATA; analytical examples, no native pixels. Viewport/scale are schema context, not a physical calibration.",
+  "vectors": [
+    {
+      "id": "C6-TERRAIN3D.owner-rome",
+      "rules": [
+        "C6-TERRAIN3D-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h native world contract",
+        "C6h owner map profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "owner_anchor",
+        "grid": [
+          65,
+          33
+        ]
+      },
+      "expected": {
+        "world": [
+          -1120.07080078125,
+          -1440.9263916015625,
+          null,
+          1
+        ],
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap": [
+          false,
+          false
+        ],
+        "loaded_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.owner-rome-east",
+      "rules": [
+        "C6-TERRAIN3D-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h native world contract",
+        "C6h owner map profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "owner_anchor",
+        "grid": [
+          66,
+          33
+        ]
+      },
+      "expected": {
+        "world": [
+          -1056.07177734375,
+          -1440.9256591796875,
+          null,
+          1
+        ],
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap": [
+          false,
+          false
+        ],
+        "loaded_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.owner-rome-northeast",
+      "rules": [
+        "C6-TERRAIN3D-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h native world contract",
+        "C6h owner map profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "owner_anchor",
+        "grid": [
+          66,
+          34
+        ]
+      },
+      "expected": {
+        "world": [
+          -1088.07080078125,
+          -1385.5008544921875,
+          null,
+          1
+        ],
+        "dimensions": [
+          166,
+          118
+        ],
+        "wrap": [
+          false,
+          false
+        ],
+        "loaded_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.piece-v3-4",
+      "rules": [
+        "C6-TERRAIN3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "300 installed piece CSVs and 1200 referenced DDS identities"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Coast/Generic/Coast 21.csv",
+        "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H.dds",
+        "game/Assets/terrain/pieces/Coast/Generic/Coast 21_T1.dds",
+        "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Coast/Generic/Coast 21_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "piece_descriptor",
+        "source": "game/Assets/terrain/pieces/Coast/Generic/Coast 21.csv"
+      },
+      "expected": {
+        "version": 3,
+        "dimensions": [
+          4,
+          4
+        ],
+        "dependencies": [
+          {
+            "role": "H",
+            "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H.dds"
+          },
+          {
+            "role": "T1",
+            "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21_T1.dds"
+          },
+          {
+            "role": "H_BLEND",
+            "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H_BLEND.dds"
+          },
+          {
+            "role": "T_BLEND",
+            "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21_T_BLEND.dds"
+          }
+        ],
+        "mesh_subdivisions": null
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.piece-v3-10",
+      "rules": [
+        "C6-TERRAIN3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "300 installed piece CSVs and 1200 referenced DDS identities"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1.csv",
+        "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_H.dds",
+        "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_T1.dds",
+        "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "piece_descriptor",
+        "source": "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1.csv"
+      },
+      "expected": {
+        "version": 3,
+        "dimensions": [
+          10,
+          10
+        ],
+        "dependencies": [
+          {
+            "role": "H",
+            "path": "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_H.dds"
+          },
+          {
+            "role": "T1",
+            "path": "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_T1.dds"
+          },
+          {
+            "role": "H_BLEND",
+            "path": "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_H_BLEND.dds"
+          },
+          {
+            "role": "T_BLEND",
+            "path": "game/Assets/terrain/pieces/Desert Hill/Africa/Afri_Desert_Hill_2_1_T_BLEND.dds"
+          }
+        ],
+        "mesh_subdivisions": null
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.piece-v4-10",
+      "rules": [
+        "C6-TERRAIN3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "300 installed piece CSVs and 1200 referenced DDS identities"
+      ],
+      "assets": [
+        "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3.csv",
+        "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_H.dds",
+        "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_T1.dds",
+        "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_H_BLEND.dds",
+        "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_T_BLEND.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "piece_descriptor",
+        "source": "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3.csv"
+      },
+      "expected": {
+        "version": 4,
+        "dimensions": [
+          10,
+          10
+        ],
+        "dependencies": [
+          {
+            "role": "H",
+            "path": "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_H.dds"
+          },
+          {
+            "role": "T1",
+            "path": "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_T1.dds"
+          },
+          {
+            "role": "H_BLEND",
+            "path": "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_H_BLEND.dds"
+          },
+          {
+            "role": "T_BLEND",
+            "path": "game/Assets/terrain/pieces/Grass Hill/Asia/Asia_Grass_Hill_3_3_T_BLEND.dds"
+          }
+        ],
+        "mesh_subdivisions": null
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.compiled-category-0",
+      "rules": [
+        "C6-TERRAIN3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c6i-piece-library.json",
+        "C6I-TERRAIN-LIB"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "compiled_catalog",
+        "category": 0
+      },
+      "expected": {
+        "entry_count": 12,
+        "names": [
+          "Amer_Grass_1_1.csv",
+          "Amer_Grass_1_2.csv",
+          "Amer_Grass_1_3.csv",
+          "Asia_Grass_1_1.csv",
+          "Asia_Grass_1_2.csv",
+          "Asia_Grass_1_3.csv",
+          "Afri_Grass_1_1.csv",
+          "Afri_Grass_1_2.csv",
+          "Afri_Grass_1_3.csv",
+          "Grass 01.csv",
+          "Grass 02.csv",
+          "Grass 03.csv"
+        ],
+        "selection_is_native_draw": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.compiled-category-10",
+      "rules": [
+        "C6-TERRAIN3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c6i-piece-library.json",
+        "C6I-TERRAIN-LIB"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "compiled_catalog",
+        "category": 10
+      },
+      "expected": {
+        "entry_count": 36,
+        "names": [
+          "Amer_Mountain_1_1.csv",
+          "Amer_Mountain_1_2.csv",
+          "Amer_Mountain_2_1.csv",
+          "Amer_Mountain_2_2.csv",
+          "Amer_Mountain_3_1.csv",
+          "Amer_Mountain_3_2.csv",
+          "Amer_Mountain_3_3.csv",
+          "Amer_Mountain_3_4.csv",
+          "Amer_Mountain_3_5.csv",
+          "Asia_Moun_1_1.csv",
+          "Asia_Moun_1_2.csv",
+          "Asia_Moun_2_1.csv",
+          "Asia_Moun_2_2.csv",
+          "Asia_Moun_3_1.csv",
+          "Asia_Moun_3_2.csv",
+          "Asia_Moun_3_3.csv",
+          "Asia_Moun_3_4.csv",
+          "Asia_Moun_3_5.csv",
+          "Afri_Mountain_1_1.csv",
+          "Afri_Mountain_1_2.csv",
+          "Afri_Mountain_2_1.csv",
+          "Afri_Mountain_2_2.csv",
+          "Afri_Mountain_3_1.csv",
+          "Afri_Mountain_3_2.csv",
+          "Afri_Mountain_3_3.csv",
+          "Afri_Mountain_3_4.csv",
+          "Afri_Mountain_3_5.csv",
+          "Euro_Moun_1_1.csv",
+          "Euro_Moun_1_2.csv",
+          "Euro_Moun_2_1.csv",
+          "Euro_Moun_2_2.csv",
+          "Euro_Moun_3_1.csv",
+          "Euro_Moun_3_2.csv",
+          "Euro_Moun_3_3.csv",
+          "Euro_Moun_3_4.csv",
+          "Euro_Moun_3_5.csv"
+        ],
+        "selection_is_native_draw": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.compiled-category-13",
+      "rules": [
+        "C6-TERRAIN3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c6i-piece-library.json",
+        "C6I-TERRAIN-LIB"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "compiled_catalog",
+        "category": 13
+      },
+      "expected": {
+        "entry_count": 1,
+        "names": [
+          "Coast 21.csv"
+        ],
+        "selection_is_native_draw": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.compiled-category-27",
+      "rules": [
+        "C6-TERRAIN3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c6i-piece-library.json",
+        "C6I-TERRAIN-LIB"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "compiled_catalog",
+        "category": 27
+      },
+      "expected": {
+        "entry_count": 0,
+        "names": [],
+        "selection_is_native_draw": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-0",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 0,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.0,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-1",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 1,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.0007843137718737125,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-255",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 255,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 0.20000000298023224,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-9766",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 9766,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 7.659608364105225,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-15163",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 15163,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 11.892550468444824,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-15300",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 15300,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 12.000000953674316,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-23387",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 23387,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 18.34274673461914,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-32639",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 32639,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 25.599218368530273,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-57311",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 57311,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 44.94981002807617,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-62965",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 62965,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 49.38431930541992,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.raw-height-65535",
+      "rules": [
+        "C6-TERRAIN3D-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C6h C6-WORLD-05 and numeric profile"
+      ],
+      "assets": [
+        "corpus/client/spec/c6h-world-basis.json"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "source_height",
+        "raw_red_u16": 65535,
+        "world_z_scale": 0.20000000298023224
+      },
+      "expected": {
+        "z": 51.400001525878906,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      }
+    },
+    {
+      "id": "C6-TERRAIN3D.bicubic-gate-00",
+      "rules": [
+        "C6-TERRAIN3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-TESS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_gate",
+        "effective_advanced_gpu": false,
+        "effective_bicubic": false
+      },
+      "expected": {
+        "bicubic_draw_eligible": false,
+        "remaining_capability_gates": "already reflected in effective flags"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.bicubic-gate-01",
+      "rules": [
+        "C6-TERRAIN3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-TESS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_gate",
+        "effective_advanced_gpu": false,
+        "effective_bicubic": true
+      },
+      "expected": {
+        "bicubic_draw_eligible": false,
+        "remaining_capability_gates": "already reflected in effective flags"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.bicubic-gate-10",
+      "rules": [
+        "C6-TERRAIN3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-TESS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_gate",
+        "effective_advanced_gpu": true,
+        "effective_bicubic": false
+      },
+      "expected": {
+        "bicubic_draw_eligible": false,
+        "remaining_capability_gates": "already reflected in effective flags"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.bicubic-gate-11",
+      "rules": [
+        "C6-TERRAIN3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-TESS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_gate",
+        "effective_advanced_gpu": true,
+        "effective_bicubic": true
+      },
+      "expected": {
+        "bicubic_draw_eligible": true,
+        "remaining_capability_gates": "already reflected in effective flags"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0
+      },
+      "expected": {
+        "weights": [
+          0.125,
+          0.75,
+          0.125,
+          0.0
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p125",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.125
+      },
+      "expected": {
+        "weights": [
+          0.083740234375,
+          0.728271484375,
+          0.187744140625,
+          0.000244140625
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p25",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.25
+      },
+      "expected": {
+        "weights": [
+          0.052734375,
+          0.669921875,
+          0.275390625,
+          0.001953125
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p375",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.375
+      },
+      "expected": {
+        "weights": [
+          0.030517578125,
+          0.585205078125,
+          0.377685546875,
+          0.006591796875
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p5",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.5
+      },
+      "expected": {
+        "weights": [
+          0.015625,
+          0.484375,
+          0.484375,
+          0.015625
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p625",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.625
+      },
+      "expected": {
+        "weights": [
+          0.006591796875,
+          0.377685546875,
+          0.585205078125,
+          0.030517578125
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p75",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.75
+      },
+      "expected": {
+        "weights": [
+          0.001953125,
+          0.275390625,
+          0.669921875,
+          0.052734375
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-0p875",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 0.875
+      },
+      "expected": {
+        "weights": [
+          0.000244140625,
+          0.187744140625,
+          0.728271484375,
+          0.083740234375
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.weights-1",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_weights",
+        "t": 1
+      },
+      "expected": {
+        "weights": [
+          0.0,
+          0.125,
+          0.75,
+          0.125
+        ],
+        "tolerance": 1e-05
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-constant",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_patch",
+        "heights": [
+          [
+            12,
+            12,
+            12,
+            12
+          ],
+          [
+            12,
+            12,
+            12,
+            12
+          ],
+          [
+            12,
+            12,
+            12,
+            12
+          ],
+          [
+            12,
+            12,
+            12,
+            12
+          ]
+        ],
+        "u": 0.37,
+        "v": 0.83
+      },
+      "expected": {
+        "height": 12.000000000000002,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-ramp",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_patch",
+        "heights": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "u": 0.5,
+        "v": 0.5
+      },
+      "expected": {
+        "height": 7.5,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-corner",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_patch",
+        "heights": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "u": 0,
+        "v": 0
+      },
+      "expected": {
+        "height": 0.015625,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-asymmetric",
+      "rules": [
+        "C6-TERRAIN3D-06"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bicubic_patch",
+        "heights": [
+          [
+            0,
+            1,
+            4,
+            9
+          ],
+          [
+            3,
+            4,
+            7,
+            12
+          ],
+          [
+            6,
+            7,
+            10,
+            15
+          ],
+          [
+            9,
+            10,
+            13,
+            18
+          ]
+        ],
+        "u": 0.25,
+        "v": 0.75
+      },
+      "expected": {
+        "height": 7.109375,
+        "tolerance": 1e-05,
+        "loaded_owner_z_known": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-factor-1",
+      "rules": [
+        "C6-TERRAIN3D-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "hull_factors",
+        "supplied_factor": 1
+      },
+      "expected": {
+        "control_points": 16,
+        "domain": "quad",
+        "partition": "integer",
+        "triangle_winding": "counterclockwise",
+        "edge_factors": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "inside_factors": [
+          1,
+          1
+        ],
+        "triangles_per_hex": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-factor-2",
+      "rules": [
+        "C6-TERRAIN3D-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "hull_factors",
+        "supplied_factor": 2
+      },
+      "expected": {
+        "control_points": 16,
+        "domain": "quad",
+        "partition": "integer",
+        "triangle_winding": "counterclockwise",
+        "edge_factors": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "inside_factors": [
+          2,
+          2
+        ],
+        "triangles_per_hex": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-factor-4",
+      "rules": [
+        "C6-TERRAIN3D-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "hull_factors",
+        "supplied_factor": 4
+      },
+      "expected": {
+        "control_points": 16,
+        "domain": "quad",
+        "partition": "integer",
+        "triangle_winding": "counterclockwise",
+        "edge_factors": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "inside_factors": [
+          4,
+          4
+        ],
+        "triangles_per_hex": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.patch-factor-8",
+      "rules": [
+        "C6-TERRAIN3D-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CUBIC"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "hull_factors",
+        "supplied_factor": 8
+      },
+      "expected": {
+        "control_points": 16,
+        "domain": "quad",
+        "partition": "integer",
+        "triangle_winding": "counterclockwise",
+        "edge_factors": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "inside_factors": [
+          8,
+          8
+        ],
+        "triangles_per_hex": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-1-1-1",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          1,
+          1
+        ],
+        "sample_step": 1
+      },
+      "expected": {
+        "dimensions": [
+          1,
+          1
+        ],
+        "x_samples": [
+          0
+        ],
+        "y_samples": [
+          0
+        ],
+        "vertex_count": 1,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-2-2-1",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          2,
+          2
+        ],
+        "sample_step": 1
+      },
+      "expected": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "x_samples": [
+          0,
+          1
+        ],
+        "y_samples": [
+          0,
+          1
+        ],
+        "vertex_count": 4,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-65-65-1",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          65,
+          65
+        ],
+        "sample_step": 1
+      },
+      "expected": {
+        "dimensions": [
+          65,
+          65
+        ],
+        "x_samples": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "y_samples": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "vertex_count": 4225,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-65-65-2",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          65,
+          65
+        ],
+        "sample_step": 2
+      },
+      "expected": {
+        "dimensions": [
+          33,
+          33
+        ],
+        "x_samples": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64
+        ],
+        "y_samples": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64
+        ],
+        "vertex_count": 1089,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-65-65-3",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          65,
+          65
+        ],
+        "sample_step": 3
+      },
+      "expected": {
+        "dimensions": [
+          23,
+          23
+        ],
+        "x_samples": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          64
+        ],
+        "y_samples": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          64
+        ],
+        "vertex_count": 529,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-64-17-3",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          64,
+          17
+        ],
+        "sample_step": 3
+      },
+      "expected": {
+        "dimensions": [
+          22,
+          7
+        ],
+        "x_samples": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63
+        ],
+        "y_samples": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          16
+        ],
+        "vertex_count": 154,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-10-4-8",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          10,
+          4
+        ],
+        "sample_step": 8
+      },
+      "expected": {
+        "dimensions": [
+          3,
+          2
+        ],
+        "x_samples": [
+          0,
+          8,
+          9
+        ],
+        "y_samples": [
+          0,
+          3
+        ],
+        "vertex_count": 6,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-4-10-8",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          4,
+          10
+        ],
+        "sample_step": 8
+      },
+      "expected": {
+        "dimensions": [
+          2,
+          3
+        ],
+        "x_samples": [
+          0,
+          3
+        ],
+        "y_samples": [
+          0,
+          8,
+          9
+        ],
+        "vertex_count": 6,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-17-65-4",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          17,
+          65
+        ],
+        "sample_step": 4
+      },
+      "expected": {
+        "dimensions": [
+          5,
+          17
+        ],
+        "x_samples": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "y_samples": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32,
+          36,
+          40,
+          44,
+          48,
+          52,
+          56,
+          60,
+          64
+        ],
+        "vertex_count": 85,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.cpu-grid-65-9-64",
+      "rules": [
+        "C6-TERRAIN3D-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-CPUGRID"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "cpu_grid",
+        "extent": [
+          65,
+          9
+        ],
+        "sample_step": 64
+      },
+      "expected": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "x_samples": [
+          0,
+          64
+        ],
+        "y_samples": [
+          0,
+          8
+        ],
+        "vertex_count": 4,
+        "loaded_heights": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-2-2-1",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          2,
+          2
+        ],
+        "index_step": 1
+      },
+      "expected": {
+        "index_count": 6,
+        "triangles": 2,
+        "first": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          0
+        ],
+        "last": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          0
+        ],
+        "uint16_le_sha256": "69d90b2028701d1feeb0e8d15fddda99c72ca7baf30b4dc700031f7016854e63",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-3-2-1",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          3,
+          2
+        ],
+        "index_step": 1
+      },
+      "expected": {
+        "index_count": 12,
+        "triangles": 4,
+        "first": [
+          4,
+          1,
+          3,
+          3,
+          1,
+          0,
+          5,
+          2,
+          1,
+          4,
+          5,
+          1
+        ],
+        "last": [
+          4,
+          1,
+          3,
+          3,
+          1,
+          0,
+          5,
+          2,
+          1,
+          4,
+          5,
+          1
+        ],
+        "uint16_le_sha256": "3742a6aecb077f89ec560d0ab68f4eb2fd62b5359463046e052032493aacc58f",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-2-3-1",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          2,
+          3
+        ],
+        "index_step": 1
+      },
+      "expected": {
+        "index_count": 12,
+        "triangles": 4,
+        "first": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          4,
+          3,
+          2
+        ],
+        "last": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          4,
+          3,
+          2
+        ],
+        "uint16_le_sha256": "286f7a877f37b4966d247ba203c9ec537ab9122abbf0b7bd9e632f858ed613cc",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-4-4-1",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          4,
+          4
+        ],
+        "index_step": 1
+      },
+      "expected": {
+        "index_count": 54,
+        "triangles": 18,
+        "first": [
+          5,
+          1,
+          4,
+          4,
+          1,
+          0,
+          6,
+          2,
+          1,
+          5,
+          6,
+          1
+        ],
+        "last": [
+          14,
+          10,
+          9,
+          13,
+          14,
+          9,
+          15,
+          11,
+          14,
+          14,
+          11,
+          10
+        ],
+        "uint16_le_sha256": "d7b09396b01cf442e6b392640e2cbf315c18ea106b359039f2421e7182b9db70",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-9-3-1",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          9,
+          3
+        ],
+        "index_step": 1
+      },
+      "expected": {
+        "index_count": 96,
+        "triangles": 32,
+        "first": [
+          10,
+          1,
+          9,
+          9,
+          1,
+          0,
+          11,
+          2,
+          1,
+          10,
+          11,
+          1
+        ],
+        "last": [
+          25,
+          16,
+          24,
+          24,
+          16,
+          15,
+          26,
+          17,
+          16,
+          25,
+          26,
+          16
+        ],
+        "uint16_le_sha256": "68378426c1e5eebe848d48684980aedf1be4bb42815a491ade3aee786b3ede85",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-5-4-2",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          5,
+          4
+        ],
+        "index_step": 2
+      },
+      "expected": {
+        "index_count": 24,
+        "triangles": 8,
+        "first": [
+          12,
+          2,
+          10,
+          10,
+          2,
+          0,
+          14,
+          4,
+          12,
+          12,
+          4,
+          2
+        ],
+        "last": [
+          17,
+          12,
+          15,
+          15,
+          12,
+          10,
+          19,
+          14,
+          17,
+          17,
+          14,
+          12
+        ],
+        "uint16_le_sha256": "537f4236dc2e93946f08a9b68cd608c07ce979423e37d31523bf34a074128c71",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-23-23-3",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          23,
+          23
+        ],
+        "index_step": 3
+      },
+      "expected": {
+        "index_count": 384,
+        "triangles": 128,
+        "first": [
+          72,
+          3,
+          69,
+          69,
+          3,
+          0,
+          75,
+          6,
+          3,
+          72,
+          75,
+          3
+        ],
+        "last": [
+          527,
+          504,
+          524,
+          524,
+          504,
+          501,
+          528,
+          505,
+          504,
+          527,
+          528,
+          504
+        ],
+        "uint16_le_sha256": "f6a6555bccd0611fc4cc564b8155e7c1a922c1531aec3151d167eb41bd012aad",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-65-65-1",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          65,
+          65
+        ],
+        "index_step": 1
+      },
+      "expected": {
+        "index_count": 24576,
+        "triangles": 8192,
+        "first": [
+          66,
+          1,
+          65,
+          65,
+          1,
+          0,
+          67,
+          2,
+          1,
+          66,
+          67,
+          1
+        ],
+        "last": [
+          4223,
+          4158,
+          4222,
+          4222,
+          4158,
+          4157,
+          4224,
+          4159,
+          4158,
+          4223,
+          4224,
+          4158
+        ],
+        "uint16_le_sha256": "447b8a40ab53fd50f59b42e8e9cc74d366419cb0a133415146e176ced2db6d95",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-6-9-4",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          6,
+          9
+        ],
+        "index_step": 4
+      },
+      "expected": {
+        "index_count": 24,
+        "triangles": 8,
+        "first": [
+          28,
+          4,
+          24,
+          24,
+          4,
+          0,
+          29,
+          5,
+          28,
+          28,
+          5,
+          4
+        ],
+        "last": [
+          52,
+          28,
+          48,
+          48,
+          28,
+          24,
+          53,
+          29,
+          52,
+          52,
+          29,
+          28
+        ],
+        "uint16_le_sha256": "c8a615ac538d765b6994e12fa1f5d27a0138f91244b520d38c8e84d27af82ca9",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-TERRAIN3D.index-grid-9-6-3",
+      "rules": [
+        "C6-TERRAIN3D-12"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-TERRAIN-INDICES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "grid_indices",
+        "dimensions": [
+          9,
+          6
+        ],
+        "index_step": 3
+      },
+      "expected": {
+        "index_count": 36,
+        "triangles": 12,
+        "first": [
+          30,
+          3,
+          27,
+          27,
+          3,
+          0,
+          33,
+          6,
+          3,
+          30,
+          33,
+          3
+        ],
+        "last": [
+          51,
+          33,
+          30,
+          48,
+          51,
+          30,
+          53,
+          35,
+          51,
+          51,
+          35,
+          33
+        ],
+        "uint16_le_sha256": "7fc2a55643557e1c54da62a8ceafa9ae4f4d04772f25e40b569c2b3522eb097f",
+        "native_owner_mesh": false
+      },
+      "confidence": "high"
+    }
+  ]
+}

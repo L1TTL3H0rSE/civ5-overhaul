@@ -1,0 +1,669 @@
+{
+  "schema": "C6i-table-sources-1",
+  "provenance": "DATA",
+  "effective_database": {
+    "path": "owner/cache/Civ5DebugDatabase.db",
+    "sha256": "0e65f626fa4d588c9c10ba6c7ff503b2247c84007846a29b5f8bd10002ac27f7"
+  },
+  "source_candidates": [
+    {
+      "path": "game/Assets/Gameplay/XML/Terrain/CIV5Features.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/Terrain/CIV5Improvements.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/Terrain/CIV5Resources.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/Gameplay/XML/Terrain/CIV5Terrains.xml",
+      "tables": [
+        "Terrains",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Gameplay/XML/Terrain/CIV5Features.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Gameplay/XML/Terrain/CIV5Features_Expansion.xml",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Gameplay/XML/Terrain/CIV5Improvements.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Gameplay/XML/Terrain/CIV5Improvements_Expansion.xml",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Gameplay/XML/Terrain/CIV5Resources.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Features.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Features_Expansion2.xml",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Features_Inherited_Expansion2.xml",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Improvements.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Improvements_Inherited_Expansion2.xml",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Resources.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Resources_Expansion2.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Resources_Inherited_Expansion2.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/Gameplay/XML/Terrain/CIV5Terrains.xml",
+      "tables": [
+        "Terrains",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/HappinessInfo.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/AI/LeaderTableChanges.sql",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Art/CoreIconChanges.sql",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Art/CoreImprovementArtChanges.sql",
+      "tables": [
+        "ArtDefine_Landmarks"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Art/CoreNewImprovementArts.xml",
+      "tables": [
+        "ArtDefine_Landmarks",
+        "ArtDefine_LandmarkTypes"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/City/Buildings/BuildingTableChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/City/Buildings/NewBuildingTables.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/City/Projects/NewProjectTables.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/City/Projects/ProjectTableChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Civilizations/NewTraitTables.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Corporations/NewCorporationTables.xml",
+      "tables": [
+        "Resources",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Events/NewEventTables.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/FixTypeConstraints.sql",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Mod Support/NewContractTables.xml",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/NewCustomModOptions.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Policies/NewPolicyTables.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Religions/NewBeliefTables.xml",
+      "tables": [
+        "Terrains",
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Text/en_US/AI/CoreNewDiplomacyResponseText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Text/en_US/UI/CoreNewUIText.xml",
+      "tables": [
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Text/en_US/UI/CoreUITextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/UnitPromotions/NewPromotionTables.xml",
+      "tables": [
+        "Terrains"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Units/NewUnitTables.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/Units/UnitTableChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Features/CoreFeatureChanges.sql",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Features/FeatureTableChanges.sql",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Features/NewFeatureTables.xml",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Improvements/ImprovementTableChanges.sql",
+      "tables": [
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Improvements/NewImprovementTables.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Plots/NewPlotTables.xml",
+      "tables": [
+        "Features",
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Resources/CoreResourceChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Resources/NewResourceTables.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Resources/ResourceTableChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Terrains/CoreTerrainChanges.sql",
+      "tables": [
+        "Terrains"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Terrains/NewTerrainTables.xml",
+      "tables": [
+        "Terrains"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Database Changes/WorldMap/Terrains/TerrainTableChanges.sql",
+      "tables": [
+        "Terrains"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/CommunityOptions.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.xml",
+      "tables": [
+        "Terrains",
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/ImprovementArtChanges.sql",
+      "tables": [
+        "ArtDefine_Landmarks"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewIcons.xml",
+      "tables": [
+        "IconTextureAtlases"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewImprovementArts.xml",
+      "tables": [
+        "ArtDefine_Landmarks",
+        "ArtDefine_LandmarkTypes"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/NewResourceArts.xml",
+      "tables": [
+        "Resources",
+        "ArtDefine_Landmarks",
+        "ArtDefine_LandmarkTypes"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Art/ResourceArtChanges.sql",
+      "tables": [
+        "ArtDefine_Landmarks"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Barbarians/BarbarianSweeps.sql",
+      "tables": [
+        "Terrains",
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Beliefs/EnhancerChanges.sql",
+      "tables": [
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Beliefs/FollowerChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Civilizations/Inca.sql",
+      "tables": [
+        "Terrains"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Civilizations/Spain.sql",
+      "tables": [
+        "Terrains",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Policies/Authority.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Policies/Imperialism.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Policies/Industry.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Policies/Statecraft.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Beliefs/BeliefTextChanges.sql",
+      "tables": [
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Beliefs/NewBeliefText.xml",
+      "tables": [
+        "Features",
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/City/BuildingTextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Civilizations/CivilizationTextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Civilizations/NewCivilizationText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Concepts/ConceptTextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Concepts/NewConceptText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Corporations/NewCorporationText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/NewMapscriptText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Policies/PolicyTextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/UI/NewUIText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/UI/UITextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/UnitPromotions/NewPromotionText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/Units/NewMissionText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/WorldMap/ImprovementTextChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Text/en_US/WorldMap/NewImprovementText.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/Triggers.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Features/FeatureChanges.sql",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Features/NaturalWonderChanges.sql",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Improvements/BuildChanges.sql",
+      "tables": [
+        "Features"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Improvements/ImprovementChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Resources/NewResources.xml",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Resources/PreResourceChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Resources/ResourceChanges.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/Resources/ResourceSweeps.sql",
+      "tables": [
+        "Resources"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Database Changes/WorldMap/TerrainChanges.sql",
+      "tables": [
+        "Terrains"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Buildings/Civ5ArtDefines_Landmarks_Expansion.xml",
+      "tables": [
+        "art definitions; type from document"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/Buildings/Civ5ArtDefines_LandmarkTypes_Expansion.xml",
+      "tables": [
+        "art definitions; type from document"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion/StrategicView/Civ5ArtDefines_SV_Expansion_Features.xml",
+      "tables": [
+        "art definitions; type from document"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Features/Civ5ArtDefines_Landmarks_Upgrade1.xml",
+      "tables": [
+        "art definitions; type from document"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Features/Civ5ArtDefines_LandmarkTypes_Upgrade1.xml",
+      "tables": [
+        "art definitions; type from document"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Shared/StrategicView/Civ5ArtDefines_SV_Shared_Features.xml",
+      "tables": [
+        "art definitions; type from document"
+      ]
+    }
+  ],
+  "qualification": "Candidate XML/SQL sources are hashed; the update chain was not replayed. The database identity, not a guessed file precedence, qualifies the effective rows."
+}

@@ -1,0 +1,4281 @@
+{
+  "schema": "C6i-catalog-1",
+  "provenance": "DATA",
+  "pieces": [
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Geyser/Europe/Wonder_Euro_Geyser.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Geyser/Europe/Wonder_Euro_Geyser_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15420,
+          "red_max": 28013,
+          "red_first": 15420,
+          "red_center": 21845
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Geyser/Europe/Wonder_Euro_Geyser_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Geyser/Europe/Wonder_Euro_Geyser_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Geyser/Europe/Wonder_Euro_Geyser_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "7d88a943b191094215bf20d3ebd28922cda8432124fe8c8c9082577e4998d072",
+      "folder_category": "Wonder_Geyser",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Africa/Wonder_Afri_Gibraltar.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Africa/Wonder_Afri_Gibraltar_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14906,
+          "red_max": 41120,
+          "red_first": 15163,
+          "red_center": 36237
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Africa/Wonder_Afri_Gibraltar_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Africa/Wonder_Afri_Gibraltar_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Africa/Wonder_Afri_Gibraltar_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "751dc126ddef48c3a9e4129af4edca796cafe0f9b3dc7c327faffcb0151da04d",
+      "folder_category": "Wonder_Gibraltar",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/America/Wonder_Amer_Gibraltar.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/America/Wonder_Amer_Gibraltar_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14906,
+          "red_max": 41120,
+          "red_first": 15163,
+          "red_center": 36237
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/America/Wonder_Amer_Gibraltar_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/America/Wonder_Amer_Gibraltar_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/America/Wonder_Amer_Gibraltar_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "a326a7846f4e497fd2fe55a02582b3cbf8fea11168d020bf26e6294548c0ac5e",
+      "folder_category": "Wonder_Gibraltar",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Asia/Wonder_Asia_Gibraltar.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Asia/Wonder_Asia_Gibraltar_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14906,
+          "red_max": 41120,
+          "red_first": 15163,
+          "red_center": 36237
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Asia/Wonder_Asia_Gibraltar_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Asia/Wonder_Asia_Gibraltar_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Asia/Wonder_Asia_Gibraltar_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "ba744a32ff9bb25d80e2ee4da1170c40ecea904e5aa825f88ba0beb574e0a7e6",
+      "folder_category": "Wonder_Gibraltar",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Europe/Wonder_Euro_Gibraltar.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Europe/Wonder_Euro_Gibraltar_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14906,
+          "red_max": 41120,
+          "red_first": 15163,
+          "red_center": 36237
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Europe/Wonder_Euro_Gibraltar_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Europe/Wonder_Euro_Gibraltar_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Gibraltar/Europe/Wonder_Euro_Gibraltar_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "bdac01ae881912173ac8113b7af0d2d19840abcbcf7e9f343fabace0e8e131e3",
+      "folder_category": "Wonder_Gibraltar",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Africa/Afri_Kilimanjaro.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Africa/Afri_Kilimanjaro_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 13621,
+          "red_max": 40349,
+          "red_first": 14906,
+          "red_center": 38807
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Africa/Afri_Kilimanjaro_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Africa/Afri_Kilimanjaro_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Africa/Afri_Kilimanjaro_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "038c5d76eab9938c22887b0a5d655814a559156365e7ee5111325a512a9e4978",
+      "folder_category": "Wonder_Kilimanjaro",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/America/Amer_Kilimanjaro.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/America/Amer_Kilimanjaro_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 13621,
+          "red_max": 40349,
+          "red_first": 14906,
+          "red_center": 38807
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/America/Amer_Kilimanjaro_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/America/Amer_Kilimanjaro_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/America/Amer_Kilimanjaro_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "e09057c57a605dd15e5066fefac0fcf6dd67167d7763c7da94f1a651816a9e6c",
+      "folder_category": "Wonder_Kilimanjaro",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Asia/Asia_Kilimanjaro.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Asia/Asia_Kilimanjaro_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 13621,
+          "red_max": 40349,
+          "red_first": 14906,
+          "red_center": 38807
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Asia/Asia_Kilimanjaro_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Asia/Asia_Kilimanjaro_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Asia/Asia_Kilimanjaro_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "d4447f15d333c48c4e4bd74fb310b4b0bee464c82632de13cba4bb43b2b12aa5",
+      "folder_category": "Wonder_Kilimanjaro",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Europe/Kilimanjaro.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Europe/Kilimanjaro_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 13621,
+          "red_max": 40349,
+          "red_first": 14906,
+          "red_center": 38807
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Europe/Kilimanjaro_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Europe/Kilimanjaro_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Kilimanjaro/Europe/Kilimanjaro_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "cb403f6245c9f9dc36df8dad081c9c0475680ba727b2fbd0cebe9e1da8e3ea71",
+      "folder_category": "Wonder_Kilimanjaro",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Africa/Wonder_Afri_Volcano.csv",
+      "version": 3,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Africa/Wonder_Afri_Volcano_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 10280,
+          "red_max": 47288,
+          "red_first": 10280,
+          "red_center": 25700
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Africa/Wonder_Afri_Volcano_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Africa/Wonder_Afri_Volcano_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Africa/Wonder_Afri_Volcano_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "ca5774cf90b6e41569500066950f72893848925be1279a30c7208f5c8cc54dc9",
+      "folder_category": "Wonder_Krakatoa",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/America/Wonder_Amer_Volcano.csv",
+      "version": 3,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/America/Wonder_Amer_Volcano_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 10280,
+          "red_max": 47288,
+          "red_first": 10280,
+          "red_center": 25700
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/America/Wonder_Amer_Volcano_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/America/Wonder_Amer_Volcano_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/America/Wonder_Amer_Volcano_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "82b83e376657ab01ed1975b0210690d3282ae2a91f96c45898111f16f2e62bd6",
+      "folder_category": "Wonder_Krakatoa",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Asia/Wonder_Asia_Volcano.csv",
+      "version": 3,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Asia/Wonder_Asia_Volcano_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 10280,
+          "red_max": 47288,
+          "red_first": 10280,
+          "red_center": 25700
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Asia/Wonder_Asia_Volcano_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Asia/Wonder_Asia_Volcano_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Asia/Wonder_Asia_Volcano_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "2667d4271d9cf582db5185e6b7cd7c5dbd2fe00b874b4f16fe49361c1ddf0485",
+      "folder_category": "Wonder_Krakatoa",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Europe/volcano.csv",
+      "version": 3,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Europe/volcano_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 10280,
+          "red_max": 47288,
+          "red_first": 10280,
+          "red_center": 25700
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Europe/volcano_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Europe/volcano_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Krakatoa/Europe/volcano_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "8be2b87b87aa3f236869d21f476da2b5d3914edcc11ac31cbb3f01d3f6b35a0a",
+      "folder_category": "Wonder_Krakatoa",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Africa/Afri_Lake_Victoria.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Africa/Afri_Lake_Victoria_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 7453,
+          "red_max": 14906,
+          "red_first": 14906,
+          "red_center": 7967
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Africa/Afri_Lake_Victoria_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Africa/Afri_Lake_Victoria_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Africa/Afri_Lake_Victoria_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "f82167daf9aae1be3fd2ffe2edbb5e63ec0cb28779c5347d4158e25e2674bab4",
+      "folder_category": "Wonder_Lake_Victoria",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/America/Amer_Lake_Victoria.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/America/Amer_Lake_Victoria_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 7453,
+          "red_max": 14906,
+          "red_first": 14906,
+          "red_center": 7967
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/America/Amer_Lake_Victoria_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/America/Amer_Lake_Victoria_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/America/Amer_Lake_Victoria_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "16620603840395c15231b02885db1e79de76ce99a35fcbc852164801c45cfae0",
+      "folder_category": "Wonder_Lake_Victoria",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Asia/Asia_Lake_Victoria.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Asia/Asia_Lake_Victoria_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 7453,
+          "red_max": 14906,
+          "red_first": 14906,
+          "red_center": 7967
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Asia/Asia_Lake_Victoria_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Asia/Asia_Lake_Victoria_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Asia/Asia_Lake_Victoria_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "debd829d9682b8388c9feb68014e341e8fbc81b2e2c60839beb9629ca31615d8",
+      "folder_category": "Wonder_Lake_Victoria",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Europe/Lake_Victoria.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Europe/Lake_Victoria_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 7453,
+          "red_max": 14906,
+          "red_first": 14906,
+          "red_center": 7967
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Europe/Lake_Victoria_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Europe/Lake_Victoria_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Lake_Victoria/Europe/Lake_Victoria_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "113d2bbce958acfab00302389577e5ee9f7adc951e77c50a689fb112089b08bf",
+      "folder_category": "Wonder_Lake_Victoria",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mesa/Africa/Wonder_Afri_Mesa.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Africa/Wonder_Afri_Mesa_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 46774,
+          "red_first": 15163,
+          "red_center": 46517
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Africa/Wonder_Afri_Mesa_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Africa/Wonder_Afri_Mesa_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Africa/Wonder_Afri_Mesa_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "5a50aa5534e4fbda70d5001c4308390e6f7472f1b3ff447ed685424bcc78cedf",
+      "folder_category": "Wonder_Mesa",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mesa/America/Wonder_Amer_Mesa.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/America/Wonder_Amer_Mesa_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 46774,
+          "red_first": 15163,
+          "red_center": 46517
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/America/Wonder_Amer_Mesa_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/America/Wonder_Amer_Mesa_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/America/Wonder_Amer_Mesa_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "0a651a4da15fc967e2415aae8b1ea8dce14577b8bfee51f7828baff57c5ed66e",
+      "folder_category": "Wonder_Mesa",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mesa/Asia/Wonder_Asia_Mesa.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Asia/Wonder_Asia_Mesa_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 46774,
+          "red_first": 15163,
+          "red_center": 46517
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Asia/Wonder_Asia_Mesa_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Asia/Wonder_Asia_Mesa_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Asia/Wonder_Asia_Mesa_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "de654f198ae8b0caf68100f6dabb146da801032400b982aafbcb57623b4398ed",
+      "folder_category": "Wonder_Mesa",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mesa/Europe/Wonder_Euro_Mesa.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Europe/Wonder_Euro_Mesa_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 46774,
+          "red_first": 15163,
+          "red_center": 46517
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Europe/Wonder_Euro_Mesa_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Europe/Wonder_Euro_Mesa_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mesa/Europe/Wonder_Euro_Mesa_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "c0ddecc3e92f86eca7f82417fbe19f397d792bd40ca4afc146633fde9e30360f",
+      "folder_category": "Wonder_Mesa",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Africa/Afri_Kailash.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Africa/Afri_Kailash_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14647,
+          "red_max": 54207,
+          "red_first": 15160,
+          "red_center": 51904
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Africa/Afri_Kailash_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Africa/Afri_Kailash_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Africa/Afri_Kailash_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "a309ea4ff792ec83675ace1376f3ad4f7c329cebd090ab2c68e7507a43564c36",
+      "folder_category": "Wonder_Mt_Kailash",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/America/Amer_Kailash.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/America/Amer_Kailash_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14647,
+          "red_max": 54207,
+          "red_first": 15160,
+          "red_center": 51904
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/America/Amer_Kailash_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/America/Amer_Kailash_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/America/Amer_Kailash_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "13d8ab743190b528d9545c851c978328217a0be241db6ac43fcc55cd124c783c",
+      "folder_category": "Wonder_Mt_Kailash",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Asia/Asia_Kailash.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Asia/Asia_Kailash_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14647,
+          "red_max": 54207,
+          "red_first": 15160,
+          "red_center": 51904
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Asia/Asia_Kailash_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Asia/Asia_Kailash_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Asia/Asia_Kailash_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "5b5a4c4297e885e08001f037775aeb252a685c8cb36d75662658e248b3968b2d",
+      "folder_category": "Wonder_Mt_Kailash",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Europe/Kailash.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Europe/Kailash_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14647,
+          "red_max": 54207,
+          "red_first": 15160,
+          "red_center": 51904
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Europe/Kailash_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Europe/Kailash_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Kailash/Europe/Kailash_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "a6ed31a0b071fb8bca3285a29cc9ecd289b6e59fd4fd9d3ce0d243d65ca54c10",
+      "folder_category": "Wonder_Mt_Kailash",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Africa/Afri_Sinai.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Africa/Afri_Sinai_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14904,
+          "red_max": 51903,
+          "red_first": 15160,
+          "red_center": 48544
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Africa/Afri_Sinai_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Africa/Afri_Sinai_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Africa/Afri_Sinai_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "8fb1dac651bc4c6a71c1f496bf60af31c333bde2d9b08cfaaa2aa0675c5aa4f2",
+      "folder_category": "Wonder_Mt_Sinai",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/America/Amer_Sinai.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/America/Amer_Sinai_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14904,
+          "red_max": 51903,
+          "red_first": 15160,
+          "red_center": 48544
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/America/Amer_Sinai_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/America/Amer_Sinai_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/America/Amer_Sinai_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "2860fbf675dae5149665de689687b64ba22beb2025aa9cef65a20febf654712d",
+      "folder_category": "Wonder_Mt_Sinai",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Asia/Asia_Sinai.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Asia/Asia_Sinai_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14904,
+          "red_max": 51903,
+          "red_first": 15160,
+          "red_center": 48544
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Asia/Asia_Sinai_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Asia/Asia_Sinai_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Asia/Asia_Sinai_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "4a7a0661f5d8776b368b47331104eadb6d111518095927a10441fe9dd32ac216",
+      "folder_category": "Wonder_Mt_Sinai",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Europe/Sinai.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Europe/Sinai_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 14904,
+          "red_max": 51903,
+          "red_first": 15160,
+          "red_center": 48544
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Europe/Sinai_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Europe/Sinai_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Mt_Sinai/Europe/Sinai_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "2f4fa727e8f81ea0a58807d5cc7be41759186d8f5c991eba1b0661e0e5958c85",
+      "folder_category": "Wonder_Mt_Sinai",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Potosi/Africa/Afri_Cerro_de_Potosi.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Africa/Afri_Cerro_de_Potosi_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 62451,
+          "red_first": 15420,
+          "red_center": 56283
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Africa/Afri_Cerro_de_Potosi_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Africa/Afri_Cerro_de_Potosi_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Africa/Afri_Cerro_de_Potosi_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "68e5de03e9408414a77ad427d5377a234f0ac0dc3f4a34b5a2fb9fb28d0f5e1a",
+      "folder_category": "Wonder_Potosi",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Potosi/America/Amer_Cerro_de_Potosi.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/America/Amer_Cerro_de_Potosi_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 62451,
+          "red_first": 15420,
+          "red_center": 56283
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/America/Amer_Cerro_de_Potosi_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/America/Amer_Cerro_de_Potosi_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/America/Amer_Cerro_de_Potosi_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "8a0b0e7e6b108a66b09c884271088450d4b8bc65bf3b43789665195a9d89f7a0",
+      "folder_category": "Wonder_Potosi",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Potosi/Asia/Asia_Cerro_de_Potosi.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Asia/Asia_Cerro_de_Potosi_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 62451,
+          "red_first": 15420,
+          "red_center": 56283
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Asia/Asia_Cerro_de_Potosi_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Asia/Asia_Cerro_de_Potosi_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Asia/Asia_Cerro_de_Potosi_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "0c1c2b4032dd1220a8860be2700c31a0423bc056d9bdde43b333451a7cd6ee4a",
+      "folder_category": "Wonder_Potosi",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Potosi/Europe/Euro_Cerro_de_Potosi.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Europe/Euro_Cerro_de_Potosi_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15163,
+          "red_max": 62451,
+          "red_first": 15420,
+          "red_center": 56283
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Europe/Euro_Cerro_de_Potosi_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Europe/Euro_Cerro_de_Potosi_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Potosi/Europe/Euro_Cerro_de_Potosi_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "c8b675919fa39b19cd1ae60ddc6e44221f5f62588e2d87cde2a4d437fac349d2",
+      "folder_category": "Wonder_Potosi",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Reef/Africa/Wonder_Afri_Reef.csv",
+      "version": 4,
+      "dimensions": [
+        10,
+        10
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Africa/Wonder_Afri_Reef_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 10,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 9766,
+          "red_max": 14649,
+          "red_first": 9766,
+          "red_center": 10023
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Africa/Wonder_Afri_Reef_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Africa/Wonder_Afri_Reef_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Africa/Wonder_Afri_Reef_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "f69dba73fba4139d818b7f16ed59da322ae920de0c846c694414ff8155cafc8d",
+      "folder_category": "Wonder_Reef",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Reef/America/Wonder_Amer_Reef.csv",
+      "version": 4,
+      "dimensions": [
+        10,
+        10
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/America/Wonder_Amer_Reef_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 10,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 9766,
+          "red_max": 14649,
+          "red_first": 9766,
+          "red_center": 10023
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/America/Wonder_Amer_Reef_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/America/Wonder_Amer_Reef_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/America/Wonder_Amer_Reef_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "3949fcc15f4ec0760a5c317d04ad436822bb824ae4c4ce3a20361c0e99a8500d",
+      "folder_category": "Wonder_Reef",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Reef/Asia/Wonder_Asia_Reef.csv",
+      "version": 4,
+      "dimensions": [
+        10,
+        10
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Asia/Wonder_Asia_Reef_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 10,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 9766,
+          "red_max": 14649,
+          "red_first": 9766,
+          "red_center": 10023
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Asia/Wonder_Asia_Reef_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Asia/Wonder_Asia_Reef_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Asia/Wonder_Asia_Reef_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "ede835793f0b89fa6e300fd4d58691fb299418b1122c82e5cf0359d4b6daa1a2",
+      "folder_category": "Wonder_Reef",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Reef/Europe/Wonder_Reef.csv",
+      "version": 4,
+      "dimensions": [
+        10,
+        10
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Europe/Wonder_Reef_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 10,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 9766,
+          "red_max": 14649,
+          "red_first": 9766,
+          "red_center": 10023
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Europe/Wonder_Reef_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Europe/Wonder_Reef_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Reef/Europe/Wonder_Reef_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 512,
+            "height": 512,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "bcba07f369e7d1656fdfa45a7e524f73c65cdac51f759940384a1f8c65034571",
+      "folder_category": "Wonder_Reef",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Africa/Afri_Sri_Pada.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Africa/Afri_Sri_Pada_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 54719,
+          "red_first": 15160,
+          "red_center": 53696
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Africa/Afri_Sri_Pada_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Africa/Afri_Sri_Pada_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Africa/Afri_Sri_Pada_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "98e6e43aa62531cc3fd4e255e6b9d4f2894e55bbdcb649c4106c3923095db3a5",
+      "folder_category": "Wonder_Sri_Pada",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/America/Amer_Sri_Pada.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/America/Amer_Sri_Pada_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 54719,
+          "red_first": 15160,
+          "red_center": 53696
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/America/Amer_Sri_Pada_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/America/Amer_Sri_Pada_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/America/Amer_Sri_Pada_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "549a85f992991914b98826bbf1a6f5f51ed3ea1bcbc755ce710fd35d5aae5358",
+      "folder_category": "Wonder_Sri_Pada",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Asia/Asia_Sri_Pada.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Asia/Asia_Sri_Pada_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 54719,
+          "red_first": 15160,
+          "red_center": 53696
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Asia/Asia_Sri_Pada_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Asia/Asia_Sri_Pada_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Asia/Asia_Sri_Pada_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "03d7e123572d679fce3492ca5ed6eebd0a32cfaeba53bb4790682aaf5b1933c9",
+      "folder_category": "Wonder_Sri_Pada",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Europe/Sri_Pada.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Europe/Sri_Pada_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 54719,
+          "red_first": 15160,
+          "red_center": 53696
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Europe/Sri_Pada_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Europe/Sri_Pada_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Sri_Pada/Europe/Sri_Pada_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "a72c0168f0145cc2ae4dbaa8e7eb5e20d823c8b38b486b120bf10f58a7594164",
+      "folder_category": "Wonder_Sri_Pada",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Uluru/Africa/Afri_Uluru.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Africa/Afri_Uluru_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 31088,
+          "red_first": 15160,
+          "red_center": 30320
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Africa/Afri_Uluru_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Africa/Afri_Uluru_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Africa/Afri_Uluru_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "40be3e9839a011401039556d51c3d4c55d21a7ef1b384bef4f98a1d5216bea3e",
+      "folder_category": "Wonder_Uluru",
+      "folder_art_continent": "Africa",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Uluru/America/Amer_Uluru.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/America/Amer_Uluru_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 31088,
+          "red_first": 15160,
+          "red_center": 30320
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/America/Amer_Uluru_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/America/Amer_Uluru_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/America/Amer_Uluru_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "a181146619bb5e8f64e615f47f73420b33ab15dd3f2cf08dc36931d19f6e5dd1",
+      "folder_category": "Wonder_Uluru",
+      "folder_art_continent": "America",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Uluru/Asia/Asia_Uluru.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Asia/Asia_Uluru_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 31088,
+          "red_first": 15160,
+          "red_center": 30320
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Asia/Asia_Uluru_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Asia/Asia_Uluru_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Asia/Asia_Uluru_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "5464e56b2657a2aa5718c1b8e0843e0576c06c6732cfeddac2ecf6a577c33cfd",
+      "folder_category": "Wonder_Uluru",
+      "folder_art_continent": "Asia",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    },
+    {
+      "path": "game/Assets/terrain/pieces/Wonder_Uluru/Europe/Uluru.csv",
+      "version": 4,
+      "dimensions": [
+        4,
+        4
+      ],
+      "dependencies": [
+        {
+          "role": "H",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Europe/Uluru_H.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 4,
+            "fourcc": 36,
+            "rgb_bits": 0,
+            "masks": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "red_min": 15159,
+          "red_max": 31088,
+          "red_first": 15160,
+          "red_center": 30320
+        },
+        {
+          "role": "T1",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Europe/Uluru_T1.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 1,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "H_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Europe/Uluru_H_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        },
+        {
+          "role": "T_BLEND",
+          "path": "game/Assets/terrain/pieces/Wonder_Uluru/Europe/Uluru_T_BLEND.dds",
+          "exists": true,
+          "dds": {
+            "width": 128,
+            "height": 128,
+            "mips": 8,
+            "pixel_flags": 65,
+            "fourcc": 0,
+            "rgb_bits": 32,
+            "masks": [
+              16711680,
+              65280,
+              255,
+              4278190080
+            ]
+          }
+        }
+      ],
+      "source_sha256": "9d5d583a01fa3ffe41c2a8508b220045c761a7f84bde18d06ee0b664a3e06744",
+      "folder_category": "Wonder_Uluru",
+      "folder_art_continent": "Europe",
+      "compiled_catalog_member": true,
+      "selection_status": "candidate only; native mask, rotation, seed and blending UNKNOWN"
+    }
+  ]
+}

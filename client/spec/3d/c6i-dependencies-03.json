@@ -1,0 +1,6147 @@
+{
+  "schema": "C6i-catalog-1",
+  "provenance": "DATA",
+  "fxsxml": [
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Amber/hb_ind_mine_amber.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_IND_Mine_Amber.gr2",
+          "attributes": {
+            "file": "HB_IND_Mine_Amber.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Amber_DIFF.dds",
+          "attributes": {
+            "file": "Amber_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Aluminum_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Aluminum_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Amber/ind_mine_amber.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "IND_Mine_Amber.gr2",
+          "attributes": {
+            "file": "IND_Mine_Amber.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Amber_DIFF.dds",
+          "attributes": {
+            "file": "Amber_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "Aluminum_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Amber_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Amber_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Amber/pl_ind_mine_amber.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_IND_Mine_Amber.gr2",
+          "attributes": {
+            "file": "PL_IND_Mine_Amber.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Amber_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Amber_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Amber_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Amber_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_IND_Mine_Aluminum.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_IND_Mine_Aluminum.ftsxml",
+            "source": "Tool",
+            "model": "Object18",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Jade.gr2",
+          "attributes": {
+            "file": "Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_DIFF.dds",
+          "attributes": {
+            "file": "Jade_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Aluminum_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Aluminum_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/hb_med_mine_jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_MED_Mine_Jade.gr2",
+          "attributes": {
+            "file": "HB_MED_Mine_Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_DIFF.dds",
+          "attributes": {
+            "file": "Jade_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Aluminum_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Aluminum_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "HB_MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/med_mine_jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "MED_Mine_Jade.gr2",
+          "attributes": {
+            "file": "MED_Mine_Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_DIFF.dds",
+          "attributes": {
+            "file": "Jade_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "Jade_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Jade_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/pl_med_mine_jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_MED_Mine_Jade.gr2",
+          "attributes": {
+            "file": "PL_MED_Mine_Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Jade_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Jade_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Jade_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_MED_Mine_Aluminum.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_MED_Mine_Aluminum.ftsxml",
+            "source": "Tool",
+            "model": "Mine_Building04",
+            "state": "0,1,2,3"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/hb_ind_mine_jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_IND_Mine_Jade.gr2",
+          "attributes": {
+            "file": "HB_IND_Mine_Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_DIFF.dds",
+          "attributes": {
+            "file": "Jade_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Aluminum_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Aluminum_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/ind_mine_jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "IND_Mine_Jade.gr2",
+          "attributes": {
+            "file": "IND_Mine_Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_DIFF.dds",
+          "attributes": {
+            "file": "Jade_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "Jade_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Jade_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Jade/pl_ind_mine_jade.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_IND_Mine_Jade.gr2",
+          "attributes": {
+            "file": "PL_IND_Mine_Jade.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Jade_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Jade_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Jade_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Jade_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_IND_Mine_Aluminum.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_IND_Mine_Aluminum.ftsxml",
+            "source": "Tool",
+            "model": "Object18",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/olive.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Olive.gr2",
+          "attributes": {
+            "file": "Olive.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/plantation_mid_olive_hb.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Olive_HB.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Olive_HB.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/plantation_mid_olive.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Olive.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Olive.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/plantation_mid_olive_pil.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Olive_PIL.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Olive_PIL.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_PIL_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_PIL_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_Plantation_MID_Citrus_PIL.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_Plantation_MID_Citrus_PIL.ftsxml",
+            "source": "Tool",
+            "model": "Banana_group_08",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/plantation_ind_olive_hb.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Olive_HB.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Olive_HB.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/plantation_ind_olive.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Olive.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Olive.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Olives/plantation_ind_olive_pil.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Olive_PIL.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Olive_PIL.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_PIL_DIFF.dds",
+          "attributes": {
+            "file": "Olive_Trees_PIL_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Olive_Trees_SREF.dds",
+          "attributes": {
+            "file": "Olive_Trees_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_Plantation_MID_Citrus_PIL.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_Plantation_MID_Citrus_PIL.ftsxml",
+            "source": "Tool",
+            "model": "Banana_group_08",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/resource_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Resource_Perfume.gr2",
+          "attributes": {
+            "file": "Resource_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Perfume_DIFF.dds",
+          "attributes": {
+            "file": "Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PlantRes_Grnd_Decal_DIFF.dds",
+          "attributes": {
+            "file": "PlantRes_Grnd_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PlantRes_Grnd_Decal_H.dds",
+          "attributes": {
+            "file": "PlantRes_Grnd_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/hb_plantation_mid_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_MID_Perfume.gr2",
+          "attributes": {
+            "file": "HB_Plantation_MID_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Perfume_DIFF.dds",
+          "attributes": {
+            "file": "Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/plantation_mid_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Perfume.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Perfume_DIFF.dds",
+          "attributes": {
+            "file": "Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/pl_plantation_mid_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_MID_Perfume.gr2",
+          "attributes": {
+            "file": "PL_Plantation_MID_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Perfume_DIFF.dds",
+          "attributes": {
+            "file": "PL_Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_MID_Cotton.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_MID_Cotton.ftsxml",
+            "source": "Tool",
+            "model": "Cotton_group_07",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/hb_plantation_ind_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_IND_Perfume.gr2",
+          "attributes": {
+            "file": "HB_Plantation_IND_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Perfume_DIFF.dds",
+          "attributes": {
+            "file": "Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/plantation_ind_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Perfume.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Perfume_DIFF.dds",
+          "attributes": {
+            "file": "Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Perfume/pl_plantation_ind_perfume.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_IND_Perfume.gr2",
+          "attributes": {
+            "file": "PL_Plantation_IND_Perfume.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Perfume_DIFF.dds",
+          "attributes": {
+            "file": "PL_Perfume_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_IND_Cotton.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_IND_Cotton.ftsxml",
+            "source": "Tool",
+            "model": "Cotton_group_07",
+            "state": "0,1,2,3"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Coral/coral.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Coral.gr2",
+          "attributes": {
+            "file": "Coral.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Animation",
+          "file": "Coral_Built.gr2",
+          "attributes": {
+            "file": "Coral_Built.gr2",
+            "name": "Built",
+            "ec": "1000",
+            "source": "Max",
+            "layer": "None"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coral_Diff.dds",
+          "attributes": {
+            "file": "Coral_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coral_SREF.dds",
+          "attributes": {
+            "file": "Coral_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Decal_CoralReef_D.dds",
+          "attributes": {
+            "file": "Decal_CoralReef_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Decal_CoralReef_H.dds",
+          "attributes": {
+            "file": "Decal_CoralReef_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Decal_CoralReef_S.dds",
+          "attributes": {
+            "file": "Decal_CoralReef_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PearlFarm_DIFF.dds",
+          "attributes": {
+            "file": "PearlFarm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PearlFarm_SREF.dds",
+          "attributes": {
+            "file": "PearlFarm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Pearls_Workboat_DIFF.dds",
+          "attributes": {
+            "file": "Resource_Pearls_Workboat_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Pearls_Workboat_SREF.dds",
+          "attributes": {
+            "file": "Resource_Pearls_Workboat_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Shared_Seagull01_DIFF.dds",
+          "attributes": {
+            "file": "Shared_Seagull01_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Shared_Seagull01_SREF.dds",
+          "attributes": {
+            "file": "Shared_Seagull01_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "LandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "LandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Coral/coral_industrial.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Coral_Industrial.gr2",
+          "attributes": {
+            "file": "Coral_Industrial.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Animation",
+          "file": "Coral_Industrial_Built.gr2",
+          "attributes": {
+            "file": "Coral_Industrial_Built.gr2",
+            "name": "Built",
+            "ec": "1000",
+            "source": "Max",
+            "layer": "None"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "FishBoats_Industrial_DIFF.dds",
+          "attributes": {
+            "file": "FishBoats_Industrial_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "FishBoats_Industrial_SREF.dds",
+          "attributes": {
+            "file": "FishBoats_Industrial_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coral_Diff.dds",
+          "attributes": {
+            "file": "Coral_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coral_SREF.dds",
+          "attributes": {
+            "file": "Coral_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Decal_CoralReef_D.dds",
+          "attributes": {
+            "file": "Decal_CoralReef_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Decal_CoralReef_H.dds",
+          "attributes": {
+            "file": "Decal_CoralReef_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Decal_CoralReef_S.dds",
+          "attributes": {
+            "file": "Decal_CoralReef_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PearlFarm_DIFF.dds",
+          "attributes": {
+            "file": "PearlFarm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PearlFarm_SREF.dds",
+          "attributes": {
+            "file": "PearlFarm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Shared_Seagull01_DIFF.dds",
+          "attributes": {
+            "file": "Shared_Seagull01_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Shared_Seagull01_SREF.dds",
+          "attributes": {
+            "file": "Shared_Seagull01_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "LandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "LandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Lapis.gr2",
+          "attributes": {
+            "file": "Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "CityBase_SREF.dds",
+          "attributes": {
+            "file": "CityBase_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Iron_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Iron_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_ore_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_SREF.dds",
+          "attributes": {
+            "file": "Lapis_ore_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/hb_med_mine_lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_MED_Mine_Lapis.gr2",
+          "attributes": {
+            "file": "HB_MED_Mine_Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "HB_MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Iron_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Iron_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_ore_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_SREF.dds",
+          "attributes": {
+            "file": "Lapis_ore_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/med_mine_lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "MED_Mine_Lapis.gr2",
+          "attributes": {
+            "file": "MED_Mine_Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Lapis_Decal_D.dds",
+          "attributes": {
+            "file": "Mine_Lapis_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_ore_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_SREF.dds",
+          "attributes": {
+            "file": "Lapis_ore_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/pl_med_mine_lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_MED_Mine_Lapis.gr2",
+          "attributes": {
+            "file": "PL_MED_Mine_Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Mine_Lapis_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Mine_Lapis_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_MED_Mine_Iron.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_MED_Mine_Iron.ftsxml",
+            "source": "Tool",
+            "model": "Mine_Building04",
+            "state": "0,1,2,3"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/hb_ind_mine_lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_IND_Mine_Lapis.gr2",
+          "attributes": {
+            "file": "HB_IND_Mine_Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Iron_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Iron_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_ore_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_SREF.dds",
+          "attributes": {
+            "file": "Lapis_ore_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/ind_mine_lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "IND_Mine_Lapis.gr2",
+          "attributes": {
+            "file": "IND_Mine_Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Lapis_Decal_D.dds",
+          "attributes": {
+            "file": "Mine_Lapis_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_ore_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_ore_SREF.dds",
+          "attributes": {
+            "file": "Lapis_ore_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/LapisLazuli/pl_ind_mine_lapis.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_IND_Mine_Lapis.gr2",
+          "attributes": {
+            "file": "PL_IND_Mine_Lapis.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Lapis_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Lapis_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Mine_Lapis_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Mine_Lapis_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Resource_Irradiance.dds",
+          "attributes": {
+            "file": "Resource_Irradiance.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rubble_SREF.dds",
+          "attributes": {
+            "file": "Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resource_Environment_Sharp.dds",
+          "attributes": {
+            "file": "resource_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "resources_Environment_Dull.dds",
+          "attributes": {
+            "file": "resources_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_IND_Mine_Iron.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_IND_Mine_Iron.ftsxml",
+            "source": "Tool",
+            "model": "Object18",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/resource_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Resource_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "Resource_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_Alt_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_Alt_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/hb_plantation_mid_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_MID_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "HB_Plantation_MID_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_Alt_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_Alt_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/plantation_mid_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_Alt_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_Alt_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/pl_plantation_mid_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_MID_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "PL_Plantation_MID_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sugar_DIFF.dds",
+          "attributes": {
+            "file": "PL_Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_MID_Sugar.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_MID_Sugar.ftsxml",
+            "source": "Tool",
+            "model": "Sugar_group_07",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/hb_plantation_ind_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_IND_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "HB_Plantation_IND_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_Alt_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_Alt_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/plantation_ind_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_Alt_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_Alt_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Sugar/pl_plantation_ind_sugar_alt.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_IND_Sugar_Alt.gr2",
+          "attributes": {
+            "file": "PL_Plantation_IND_Sugar_Alt.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sugar_DIFF.dds",
+          "attributes": {
+            "file": "PL_Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_IND_Sugar.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_IND_Sugar.ftsxml",
+            "source": "Tool",
+            "model": "Sugar_group_07",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Maize/corn_decal.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Corn_Decal.gr2",
+          "attributes": {
+            "file": "Corn_Decal.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Corn_Random_D.dds",
+          "attributes": {
+            "file": "Corn_Random_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Corn_Random_H.dds",
+          "attributes": {
+            "file": "Corn_Random_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Corn_wisps_DIFF.dds",
+          "attributes": {
+            "file": "Corn_wisps_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Corn_wisps_SREF.dds",
+          "attributes": {
+            "file": "Corn_wisps_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Improvements_Cubelight.dds",
+          "attributes": {
+            "file": "Improvements_Cubelight.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "LandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "LandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Rice/Rice_decal.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Rice_Decal.gr2",
+          "attributes": {
+            "file": "Rice_Decal.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rice_Random_D.dds",
+          "attributes": {
+            "file": "Rice_Random_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rice_Random_H.dds",
+          "attributes": {
+            "file": "Rice_Random_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rice_wisps_DIFF.dds",
+          "attributes": {
+            "file": "Rice_wisps_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Rice_wisps_SREF.dds",
+          "attributes": {
+            "file": "Rice_wisps_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Improvements_Cubelight.dds",
+          "attributes": {
+            "file": "Improvements_Cubelight.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "LandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "LandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/resource_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Resource_Grapes.gr2",
+          "attributes": {
+            "file": "Resource_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Grnd_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Grapes_Grnd_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "CityBase_SREF.dds",
+          "attributes": {
+            "file": "CityBase_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PlantRes_Grnd_Decal_H.dds",
+          "attributes": {
+            "file": "PlantRes_Grnd_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plant_Resource_Shadows.dds",
+          "attributes": {
+            "file": "Plant_Resource_Shadows.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_DIFF.dds",
+          "attributes": {
+            "file": "Grapes_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_SREF.dds",
+          "attributes": {
+            "file": "Grapes_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/hb_plantation_mid_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_MID_Grapes.gr2",
+          "attributes": {
+            "file": "HB_Plantation_MID_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Grapes_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Grapes_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_DIFF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_SREF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/plantation_mid_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Grapes.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Grapes_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Grapes_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_DIFF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_SREF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/pl_plantation_mid_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_MID_Grapes.gr2",
+          "attributes": {
+            "file": "PL_Plantation_MID_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Cotton_DIFF.dds",
+          "attributes": {
+            "file": "PL_Cotton_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_MID_Grapes.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_MID_Grapes.ftsxml",
+            "source": "Tool",
+            "model": "Wine_group04",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/hb_plantation_ind_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_IND_Grapes.gr2",
+          "attributes": {
+            "file": "HB_Plantation_IND_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Grapes_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Grapes_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_DIFF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_SREF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/plantation_ind_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Grapes.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Grapes_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Grapes_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_DIFF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Grapes_Vineyard_SREF.dds",
+          "attributes": {
+            "file": "Grapes_Vineyard_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Assets/Models/Resources/Figs/pl_plantation_ind_grapes.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_IND_Grapes.gr2",
+          "attributes": {
+            "file": "PL_Plantation_IND_Grapes.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Cotton_SREF.dds",
+          "attributes": {
+            "file": "Cotton_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Cotton_DIFF.dds",
+          "attributes": {
+            "file": "PL_Cotton_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_IND_Grapes.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_IND_Grapes.ftsxml",
+            "source": "Tool",
+            "model": "Wine_group04",
+            "state": "0,1,2,3"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    }
+  ]
+}

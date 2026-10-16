@@ -1,0 +1,869 @@
+{
+  "schema": "C6i-materials-1",
+  "provenance": "DATA",
+  "tables": [
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/TerrainDef.csv",
+      "columns": [
+        "Continent ID",
+        "Diffuse",
+        "Heightmap",
+        "Specmap",
+        "BaseDominance",
+        "Texture Scale",
+        "Projection(0=horizontal 1=vertical)",
+        " ID (unique for continent)"
+      ],
+      "rows": [
+        {
+          "continent": 0,
+          "diffuse": "Asia_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 0,
+          "diffuse": "Worl_Ocean_Floor_D.dds",
+          "heightmap": "Worl_Ocean_Floor_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.1,
+          "projection": 0,
+          "material_id": 15
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Snow_D.dds",
+          "heightmap": "Generic_Snow_H.dds",
+          "specmap": "Generic_Snow_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 30
+        },
+        {
+          "continent": 0,
+          "diffuse": "Euro_Coast_D.dds",
+          "heightmap": "Euro_Coast_H.dds",
+          "specmap": "Euro_Coast_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.17,
+          "projection": 0,
+          "material_id": 5
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Mesa_D.dds",
+          "heightmap": "Generic_Mesa_H.dds",
+          "specmap": "Generic_Mesa_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.05,
+          "projection": 1,
+          "material_id": 40
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Mesa_D.dds",
+          "heightmap": "Euro_Desert_H.dds",
+          "specmap": "Generic_Mesa_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.027,
+          "projection": 0,
+          "material_id": 43
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Volcano_D.dds",
+          "heightmap": "Generic_Volcano_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.055,
+          "projection": 0,
+          "material_id": 41
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Reef_D.dds",
+          "heightmap": "Generic_Reef_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.04,
+          "projection": 0,
+          "material_id": 53
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Gibraltar_D.dds",
+          "heightmap": "Generic_Gibraltar_H.dds",
+          "specmap": "Euro_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.1,
+          "projection": 1,
+          "material_id": 54
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Mountain_Base_D.dds",
+          "heightmap": "Amer_Mountain_Base_H.dds",
+          "specmap": "Amer_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.07,
+          "projection": 0,
+          "material_id": 10
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Mountain_Top_D.dds",
+          "heightmap": "Euro_Mountain_Top_H.dds",
+          "specmap": "Amer_Mountain_Top_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.1,
+          "projection": 0,
+          "material_id": 35
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Desert_D.dds",
+          "heightmap": "Afri_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.013,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": "Generic_Tundra_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": "Generic_Tundra_Hill_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Crater_D.dds",
+          "heightmap": "Generic_Crater_H.dds",
+          "specmap": null,
+          "base_dominance": 1,
+          "texture_scale": 0.03,
+          "projection": 1,
+          "material_id": 51
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Mountain_Base_D.dds",
+          "heightmap": "Asia_Mountain_Base_H.dds",
+          "specmap": "Asia_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.09,
+          "projection": 0,
+          "material_id": 10
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Desert_D.dds",
+          "heightmap": "Euro_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.013,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Mountain_Base_D.dds",
+          "heightmap": "Afri_Mountain_Base_H.dds",
+          "specmap": "Afri_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.04,
+          "projection": 0,
+          "material_id": 10
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Desert_D.dds",
+          "heightmap": "Afri_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.013,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Mountain_Top_D.dds",
+          "heightmap": "Euro_Mountain_Top_H.dds",
+          "specmap": "Euro_Mountain_Top_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.1,
+          "projection": 0,
+          "material_id": 8
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Mountain_Base_D.dds",
+          "heightmap": "Euro_Mountain_Base_H.dds",
+          "specmap": "Euro_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.15,
+          "projection": 0,
+          "material_id": 10
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Desert_D.dds",
+          "heightmap": "Euro_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Shallow_Seas_D.dds",
+          "heightmap": "Euro_Shallow_Seas_H.dds",
+          "specmap": "Euro_Shallow_Seas_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.004,
+          "projection": 0,
+          "material_id": 30
+        },
+        {
+          "continent": 4,
+          "diffuse": "Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.013,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": "Generic_Tundra_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": "Generic_Tundra_Hill_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/TerrainModels.fpk::terraindef.csv",
+      "columns": [
+        "Continent ID",
+        "Diffuse",
+        "Heightmap",
+        "Specmap",
+        "BaseDominance",
+        "Texture Scale",
+        "Projection(0=horizontal 1=vertical)",
+        " ID (unique for continent)"
+      ],
+      "rows": [
+        {
+          "continent": 0,
+          "diffuse": null,
+          "heightmap": null,
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 0,
+          "diffuse": "Worl_Ocean_Floor_D.dds",
+          "heightmap": "Worl_Ocean_Floor_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.1,
+          "projection": 0,
+          "material_id": 15
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Snow_D.dds",
+          "heightmap": "Generic_Snow_H.dds",
+          "specmap": "Generic_Snow_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 30
+        },
+        {
+          "continent": 0,
+          "diffuse": "Euro_Coast_D.dds",
+          "heightmap": "Euro_Coast_H.dds",
+          "specmap": "Euro_Coast_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.17,
+          "projection": 0,
+          "material_id": 5
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Mesa_D.dds",
+          "heightmap": "Generic_Mesa_H.dds",
+          "specmap": "Generic_Mesa_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.03,
+          "projection": 1,
+          "material_id": 40
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Mesa_D.dds",
+          "heightmap": "Euro_Desert_H.dds",
+          "specmap": "Generic_Mesa_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 43
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Volcano_D.dds",
+          "heightmap": "Generic_Volcano_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.055,
+          "projection": 0,
+          "material_id": 41
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Reef_D.dds",
+          "heightmap": "Generic_Reef_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.04,
+          "projection": 0,
+          "material_id": 53
+        },
+        {
+          "continent": 0,
+          "diffuse": "Generic_Gibraltar_D.dds",
+          "heightmap": "Euro_Mountain_Base_H.dds",
+          "specmap": "Euro_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.2,
+          "projection": 1,
+          "material_id": 54
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Mountain_Base_D.dds",
+          "heightmap": "Amer_Mountain_Base_H.dds",
+          "specmap": "Amer_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.06,
+          "projection": 1,
+          "material_id": 10
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Mountain_Top_D.dds",
+          "heightmap": "Euro_Mountain_Top_H.dds",
+          "specmap": "Amer_Mountain_Top_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.1,
+          "projection": 0,
+          "material_id": 35
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Desert_D.dds",
+          "heightmap": "Afri_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": "Generic_Tundra_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": "Generic_Tundra_Hill_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        },
+        {
+          "continent": 1,
+          "diffuse": "Amer_Crater_D.dds",
+          "heightmap": "Generic_Crater_H.dds",
+          "specmap": null,
+          "base_dominance": 1,
+          "texture_scale": 0.03,
+          "projection": 1,
+          "material_id": 51
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Mountain_Base_D.dds",
+          "heightmap": "Asia_Mountain_Base_H.dds",
+          "specmap": "Asia_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.06,
+          "projection": 0,
+          "material_id": 10
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Desert_D.dds",
+          "heightmap": "Euro_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 2,
+          "diffuse": "Asia_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Mountain_Base_D.dds",
+          "heightmap": "Afri_Mountain_Base_H.dds",
+          "specmap": "Afri_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.01,
+          "projection": 1,
+          "material_id": 10
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Desert_D.dds",
+          "heightmap": "Afri_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 3,
+          "diffuse": "Afri_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Mountain_Top_D.dds",
+          "heightmap": "Euro_Mountain_Top_H.dds",
+          "specmap": "Euro_Mountain_Top_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.1,
+          "projection": 0,
+          "material_id": 8
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Mountain_Base_D.dds",
+          "heightmap": "Euro_Mountain_Base_H.dds",
+          "specmap": "Euro_Mountain_Base_S.dds",
+          "base_dominance": 1,
+          "texture_scale": 0.1,
+          "projection": 1,
+          "material_id": 10
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Grassland_D.dds",
+          "heightmap": "Euro_Grassland_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 2
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Desert_D.dds",
+          "heightmap": "Euro_Desert_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 26
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Plain_D.dds",
+          "heightmap": "Euro_Plain_H.dds",
+          "specmap": null,
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 27
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Shallow_Seas_D.dds",
+          "heightmap": "Euro_Shallow_Seas_H.dds",
+          "specmap": "Euro_Shallow_Seas_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.004,
+          "projection": 0,
+          "material_id": 30
+        },
+        {
+          "continent": 4,
+          "diffuse": "Marsh_D.dds",
+          "heightmap": "Marsh_H.dds",
+          "specmap": "Marsh_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.007,
+          "projection": 0,
+          "material_id": 0
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Tundra_D.dds",
+          "heightmap": "Generic_Tundra_H.dds",
+          "specmap": "Generic_Tundra_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.014,
+          "projection": 0,
+          "material_id": 44
+        },
+        {
+          "continent": 4,
+          "diffuse": "Euro_Tundra_Hill_D.dds",
+          "heightmap": "Generic_Tundra_Hill_H.dds",
+          "specmap": "Generic_Tundra_Hill_S.dds",
+          "base_dominance": 0,
+          "texture_scale": 0.056,
+          "projection": 0,
+          "material_id": 32
+        }
+      ]
+    }
+  ],
+  "key": [
+    "source_table",
+    "continent",
+    "material_id"
+  ],
+  "projection_labels": {
+    "0": "horizontal",
+    "1": "vertical"
+  },
+  "heightmap_is_normal_map": null,
+  "world_uv_transform": "UNKNOWN",
+  "sun_direction": null,
+  "ambient": null
+}

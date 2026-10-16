@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "family": "C6-FOG3D",
+  "profile": "C6i pinned executable and installed DATA; analytical examples, no native pixels. Viewport/scale are schema context, not a physical calibration.",
+  "vectors": [
+    {
+      "id": "C6-FOG3D.core-00",
+      "rules": [
+        "C6-FOG3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::GetActiveFogOfWarMode",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "core_fog",
+        "revealed": false,
+        "visible": false,
+        "debug": false
+      },
+      "expected": {
+        "core_fog": 1,
+        "lua_event": null,
+        "renderer_cache": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.core-10",
+      "rules": [
+        "C6-FOG3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::GetActiveFogOfWarMode",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "core_fog",
+        "revealed": true,
+        "visible": false,
+        "debug": false
+      },
+      "expected": {
+        "core_fog": 2,
+        "lua_event": null,
+        "renderer_cache": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.core-11",
+      "rules": [
+        "C6-FOG3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::GetActiveFogOfWarMode",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "core_fog",
+        "revealed": true,
+        "visible": true,
+        "debug": false
+      },
+      "expected": {
+        "core_fog": 0,
+        "lua_event": null,
+        "renderer_cache": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.core-01",
+      "rules": [
+        "C6-FOG3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::GetActiveFogOfWarMode",
+        "CvEnums.h FogOfWarModeTypes"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "vp-src/CvGameCoreDLLUtil/include/CvEnums.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "core_fog",
+        "revealed": false,
+        "visible": true,
+        "debug": false
+      },
+      "expected": {
+        "core_fog": 1,
+        "lua_event": null,
+        "renderer_cache": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.omitted-complete",
+      "rules": [
+        "C6-FOG3D-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 player observation",
+        "C6-FOG-01/02/07"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/client/spec/contracts/C6-FOG.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "observation_knowledge",
+        "context_qualification": {
+          "complete": true,
+          "unrestricted": true,
+          "viewer_valid": true
+        },
+        "plot_present": false,
+        "visible": null
+      },
+      "expected": {
+        "classification": "unrevealed",
+        "hidden_terrain_reconstructed": false
+      }
+    },
+    {
+      "id": "C6-FOG3D.omitted-incomplete",
+      "rules": [
+        "C6-FOG3D-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 player observation",
+        "C6-FOG-01/02/07"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/client/spec/contracts/C6-FOG.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "observation_knowledge",
+        "context_qualification": {
+          "complete": false,
+          "unrestricted": true,
+          "viewer_valid": true
+        },
+        "plot_present": false,
+        "visible": null
+      },
+      "expected": {
+        "classification": "UNKNOWN",
+        "hidden_terrain_reconstructed": false
+      }
+    },
+    {
+      "id": "C6-FOG3D.restricted",
+      "rules": [
+        "C6-FOG3D-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 player observation",
+        "C6-FOG-01/02/07"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/client/spec/contracts/C6-FOG.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "observation_knowledge",
+        "context_qualification": {
+          "complete": true,
+          "unrestricted": false,
+          "viewer_valid": true
+        },
+        "plot_present": false,
+        "visible": null
+      },
+      "expected": {
+        "classification": "UNKNOWN",
+        "hidden_terrain_reconstructed": false
+      }
+    },
+    {
+      "id": "C6-FOG3D.hidden-present",
+      "rules": [
+        "C6-FOG3D-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 player observation",
+        "C6-FOG-01/02/07"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/client/spec/contracts/C6-FOG.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "observation_knowledge",
+        "context_qualification": {
+          "complete": true,
+          "unrestricted": true,
+          "viewer_valid": true
+        },
+        "plot_present": true,
+        "visible": false
+      },
+      "expected": {
+        "classification": "revealed-hidden",
+        "hidden_terrain_reconstructed": false
+      }
+    },
+    {
+      "id": "C6-FOG3D.visible-present",
+      "rules": [
+        "C6-FOG3D-02"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 player observation",
+        "C6-FOG-01/02/07"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/client/spec/contracts/C6-FOG.md"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "observation_knowledge",
+        "context_qualification": {
+          "complete": true,
+          "unrestricted": true,
+          "viewer_valid": true
+        },
+        "plot_present": true,
+        "visible": true
+      },
+      "expected": {
+        "classification": "visible",
+        "hidden_terrain_reconstructed": false
+      }
+    },
+    {
+      "id": "C6-FOG3D.fluid-spawnfrequency",
+      "rules": [
+        "C6-FOG3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FluidFOWSettings.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/EffectData.fpk::fluidfowsettings.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_fog_setting",
+        "name": "SpawnFrequency"
+      },
+      "expected": {
+        "raw": "22",
+        "number": 22,
+        "units": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.fluid-fogheight",
+      "rules": [
+        "C6-FOG3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FluidFOWSettings.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/EffectData.fpk::fluidfowsettings.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_fog_setting",
+        "name": "FogHeight"
+      },
+      "expected": {
+        "raw": "11",
+        "number": 11,
+        "units": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.fluid-heightvariation",
+      "rules": [
+        "C6-FOG3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FluidFOWSettings.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/EffectData.fpk::fluidfowsettings.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_fog_setting",
+        "name": "HeightVariation"
+      },
+      "expected": {
+        "raw": "50.0f",
+        "number": 50.0,
+        "units": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.fluid-massandsizecorrelation",
+      "rules": [
+        "C6-FOG3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FluidFOWSettings.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/EffectData.fpk::fluidfowsettings.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_fog_setting",
+        "name": "MassAndSizeCorrelation"
+      },
+      "expected": {
+        "raw": ".5f",
+        "number": 0.5,
+        "units": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.fog-red",
+      "rules": [
+        "C6-FOG3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FogColor.csv",
+        "FogRamp and cloud texture identities"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::fogcolor.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "fog_color_channel",
+        "channel": 0
+      },
+      "expected": {
+        "byte": 146,
+        "normalized": 0.5725490196078431,
+        "color_space": null,
+        "blend_equation": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.fog-green",
+      "rules": [
+        "C6-FOG3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FogColor.csv",
+        "FogRamp and cloud texture identities"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::fogcolor.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "fog_color_channel",
+        "channel": 1
+      },
+      "expected": {
+        "byte": 182,
+        "normalized": 0.7137254901960784,
+        "color_space": null,
+        "blend_equation": null
+      }
+    },
+    {
+      "id": "C6-FOG3D.fog-blue",
+      "rules": [
+        "C6-FOG3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "FogColor.csv",
+        "FogRamp and cloud texture identities"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::fogcolor.csv"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "fog_color_channel",
+        "channel": 2
+      },
+      "expected": {
+        "byte": 243,
+        "normalized": 0.9529411764705882,
+        "color_space": null,
+        "blend_equation": null
+      }
+    }
+  ]
+}
