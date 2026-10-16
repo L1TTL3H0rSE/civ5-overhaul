@@ -51,6 +51,16 @@ enum PgQuery {
 #undef PG_ENUM
     PG_GetGameOption, PG_GetMapOption, PG_GetPitbossTurnTime, PG_IsVictory
 };
+bool cl10PregameRead(PgQuery query) {
+    // Exact selected-source closure in host/cl10_probe/audit.md, not a Get/Is rule.
+    switch(query) {
+    case PG_GetCivilization: case PG_GetCivilizationColor:
+    case PG_GetCivilizationShortDescription: case PG_GetGameSpeed:
+    case PG_GetLeaderName: case PG_IsInternetGame:
+    case PG_IsMultiplayerGame: case PG_IsVictory: return true;
+    default: return false;
+    }
+}
 int pregameQuery(lua_State* L) {
     int kind = (int)lua_tointeger(L, lua_upvalueindex(2));
     int integer = 0, type = 'i'; bool boolean = false, failed = false, found = true;
@@ -66,7 +76,7 @@ int pregameQuery(lua_State* L) {
     int option = numericOption ? lua_tointeger(L, 1) : 0;
     const char* key = (kind == PG_GetMapOption || (kind == PG_GetGameOption && !numericOption)) ? luaL_checkstring(L, 1) : NULL;
     try {
-        checkClientLua(bridgeHandle(L), L, kind==PG_IsVictory);
+        checkClientLua(bridgeHandle(L), L, cl10PregameRead((PgQuery)kind));
         requireCore(!usesSlot || (player >= 0 && player < MAX_PLAYERS), "PreGame slot outside loaded player domain");
         PlayerTypes p = (PlayerTypes)player;
         CvInterfacePtr<ICvPreGame1> pre(core->context->GetPreGame());

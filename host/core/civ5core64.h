@@ -151,6 +151,10 @@ CIV5CORE_API const char* civ5core_turn_timer(civ5core_handle handle);
  * Existing PreGame table identity/unrelated fields are retained. Option misses
  * return zero Lua results; missing base interfaces are errors. JSON is copied
  * native state in slot/provider order, not a reconstructed client lobby.
+ * CL10 admits exactly GetCivilization/GetCivilizationColor/
+ * GetCivilizationShortDescription/GetGameSpeed/GetLeaderName/IsInternetGame/
+ * IsMultiplayerGame/IsVictory in the installed pending/progress windows.
+ * Other PreGame methods and the aggregate civ5core_pregame remain idle-only.
  */
 CIV5CORE_API int civ5core_lua_install_pregame(civ5core_handle handle, lua_State* root);
 CIV5CORE_API const char* civ5core_pregame(civ5core_handle handle);

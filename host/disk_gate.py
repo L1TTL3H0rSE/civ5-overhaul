@@ -53,6 +53,9 @@ def wait(name, log):
     except ImportError:
         from memory_gate import check_deadline
     log = Path(log)
+    if os.environ.get('CIV5_CL10_ROOT'):
+        from host.cl10_probe.common import disk_wait
+        return disk_wait(name, log)
     if os.environ.get('CIV5_CL9_ROOT'):
         return wait_cl9(name, log, check_deadline)
     while True:
