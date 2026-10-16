@@ -50,3 +50,13 @@ The referenced new rules retain their own evidence class and area/source provena
 ## C4q addendum
 
 [C4q texture](c4q-texture.md) qualifies the BC missing-companion path beyond rule 06: independent VFS lookup for the companion, accepted base DDS fallback, retained marker and unpaired logical base size. It does not make same-source indices mandatory in the original loader or authorize manufacturing one. Base-failure pixels and GPU conformance remain open.
+
+## C4s addendum
+
+[TextureBar](c4s-texturebar.md) owns its embedded source extents and percent
+updates; ordinary Image StretchMode defaults must not be applied to it.
+Normalization still divides by logical texture dimensions. C4s identifies
+its native point/wrap lookup, conditional clipped smooth lookup, shader tint
+and ordinary screen-UI blend. Actual owner resource/dispatch and GPU output
+precision remain separately unqualified. This is not a
+global resolution of C2-TEXTURE-08/15 or a change to C2-SCALE-07/11.

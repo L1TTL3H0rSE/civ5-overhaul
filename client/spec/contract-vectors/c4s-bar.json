@@ -1,0 +1,1320 @@
+{
+  "schema": 1,
+  "family": "C4-SBAR",
+  "profile": "C4s ANALYST; finite bounded control submissions; UI behavior NOT RUN",
+  "vectors": [
+    {
+      "id": "C4-SBAR.bar-init-0",
+      "rules": [
+        "C4-SBAR-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "constructor then XML then initialization; no percent setter",
+        "size": [
+          4,
+          30
+        ],
+        "resolved_FGColor": null,
+        "resolved_BGColor": null
+      },
+      "expected": {
+        "direction": "Right",
+        "foreground_rgba": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "background_rgba": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "background_enabled": false,
+        "foreground_rect": [
+          0,
+          0,
+          4,
+          30
+        ],
+        "background_rect": [
+          0,
+          0,
+          4,
+          30
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-init-1",
+      "rules": [
+        "C4-SBAR-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "constructor then XML then initialization; no percent setter",
+        "size": [
+          4,
+          30
+        ],
+        "resolved_FGColor": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "resolved_BGColor": null
+      },
+      "expected": {
+        "direction": "Right",
+        "foreground_rgba": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "background_rgba": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "background_enabled": false,
+        "foreground_rect": [
+          0,
+          0,
+          4,
+          30
+        ],
+        "background_rect": [
+          0,
+          0,
+          4,
+          30
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-init-2",
+      "rules": [
+        "C4-SBAR-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "constructor then XML then initialization; no percent setter",
+        "size": [
+          4,
+          30
+        ],
+        "resolved_FGColor": null,
+        "resolved_BGColor": [
+          0,
+          0,
+          1,
+          0.25
+        ]
+      },
+      "expected": {
+        "direction": "Right",
+        "foreground_rgba": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "background_rgba": [
+          0,
+          0,
+          1,
+          0.25
+        ],
+        "background_enabled": true,
+        "foreground_rect": [
+          0,
+          0,
+          4,
+          30
+        ],
+        "background_rect": [
+          0,
+          0,
+          4,
+          30
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-direction-0",
+      "rules": [
+        "C4-SBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": null,
+        "xml_Color": "255,0,0,255"
+      },
+      "expected": {
+        "direction": "Right",
+        "foreground_rgba": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-direction-1",
+      "rules": [
+        "C4-SBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": "Left",
+        "xml_Color": "255,0,0,255"
+      },
+      "expected": {
+        "direction": "Left",
+        "foreground_rgba": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-direction-2",
+      "rules": [
+        "C4-SBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Up",
+        "xml_direction": "Right",
+        "xml_Color": "255,0,0,255"
+      },
+      "expected": {
+        "direction": "Up",
+        "foreground_rgba": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-up-5-0",
+      "rules": [
+        "C4-SBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE",
+        "UI-C4Q-BAR-PIECES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "size": [
+          4,
+          5
+        ],
+        "p": 0,
+        "background_enabled": true
+      },
+      "expected": {
+        "background_rect": [
+          0,
+          0,
+          4,
+          5
+        ],
+        "foreground_rect": [
+          0,
+          5,
+          4,
+          0
+        ],
+        "order": [
+          "background",
+          "foreground",
+          "children"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-up-5-0.5",
+      "rules": [
+        "C4-SBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE",
+        "UI-C4Q-BAR-PIECES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "size": [
+          4,
+          5
+        ],
+        "p": 0.5,
+        "background_enabled": true
+      },
+      "expected": {
+        "background_rect": [
+          0,
+          0,
+          4,
+          3
+        ],
+        "foreground_rect": [
+          0,
+          3,
+          4,
+          2
+        ],
+        "order": [
+          "background",
+          "foreground",
+          "children"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-up-5-1",
+      "rules": [
+        "C4-SBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE",
+        "UI-C4Q-BAR-PIECES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "size": [
+          4,
+          5
+        ],
+        "p": 1,
+        "background_enabled": true
+      },
+      "expected": {
+        "background_rect": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "foreground_rect": [
+          0,
+          0,
+          4,
+          5
+        ],
+        "order": [
+          "background",
+          "foreground",
+          "children"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-up-30-0",
+      "rules": [
+        "C4-SBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE",
+        "UI-C4Q-BAR-PIECES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "p": 0,
+        "background_enabled": true
+      },
+      "expected": {
+        "background_rect": [
+          0,
+          0,
+          4,
+          30
+        ],
+        "foreground_rect": [
+          0,
+          30,
+          4,
+          0
+        ],
+        "order": [
+          "background",
+          "foreground",
+          "children"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-up-30-0.5",
+      "rules": [
+        "C4-SBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE",
+        "UI-C4Q-BAR-PIECES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "p": 0.5,
+        "background_enabled": true
+      },
+      "expected": {
+        "background_rect": [
+          0,
+          0,
+          4,
+          15
+        ],
+        "foreground_rect": [
+          0,
+          15,
+          4,
+          15
+        ],
+        "order": [
+          "background",
+          "foreground",
+          "children"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.bar-up-30-1",
+      "rules": [
+        "C4-SBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-STATE",
+        "UI-C4Q-BAR-PIECES"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "size": [
+          4,
+          30
+        ],
+        "p": 1,
+        "background_enabled": true
+      },
+      "expected": {
+        "background_rect": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "foreground_rect": [
+          0,
+          0,
+          4,
+          30
+        ],
+        "order": [
+          "background",
+          "foreground",
+          "children"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.top-group-Science",
+      "rules": [
+        "C4-SBAR-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "TopPanel.xml progress groups"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "Science"
+      },
+      "expected": {
+        "shadow_id": "ScienceBarShadow",
+        "primary_id": "ScienceBar",
+        "class": "Bar",
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up",
+        "fg_alpha_bytes": [
+          128,
+          255
+        ],
+        "background_enabled": false,
+        "order": [
+          "black Box",
+          "BarShadow",
+          "Bar",
+          "decorative Boxes"
+        ],
+        "texturebar_second_piece": false
+      }
+    },
+    {
+      "id": "C4-SBAR.top-group-Culture",
+      "rules": [
+        "C4-SBAR-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "TopPanel.xml progress groups"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "Culture"
+      },
+      "expected": {
+        "shadow_id": "CultureBarShadow",
+        "primary_id": "CultureBar",
+        "class": "Bar",
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up",
+        "fg_alpha_bytes": [
+          128,
+          255
+        ],
+        "background_enabled": false,
+        "order": [
+          "black Box",
+          "BarShadow",
+          "Bar",
+          "decorative Boxes"
+        ],
+        "texturebar_second_piece": false
+      }
+    },
+    {
+      "id": "C4-SBAR.top-group-Faith",
+      "rules": [
+        "C4-SBAR-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "TopPanel.xml progress groups"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "Faith"
+      },
+      "expected": {
+        "shadow_id": "FaithBarShadow",
+        "primary_id": "FaithBar",
+        "class": "Bar",
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up",
+        "fg_alpha_bytes": [
+          128,
+          255
+        ],
+        "background_enabled": false,
+        "order": [
+          "black Box",
+          "BarShadow",
+          "Bar",
+          "decorative Boxes"
+        ],
+        "texturebar_second_piece": false
+      }
+    },
+    {
+      "id": "C4-SBAR.top-group-Happy",
+      "rules": [
+        "C4-SBAR-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "TopPanel.xml progress groups"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "Happy"
+      },
+      "expected": {
+        "shadow_id": "HappyBarShadow",
+        "primary_id": "HappyBar",
+        "class": "Bar",
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up",
+        "fg_alpha_bytes": [
+          128,
+          255
+        ],
+        "background_enabled": false,
+        "order": [
+          "black Box",
+          "BarShadow",
+          "Bar",
+          "decorative Boxes"
+        ],
+        "texturebar_second_piece": false
+      }
+    },
+    {
+      "id": "C4-SBAR.top-group-Gp",
+      "rules": [
+        "C4-SBAR-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "TopPanel.xml progress groups"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "group": "Gp"
+      },
+      "expected": {
+        "shadow_id": "GpBarShadow",
+        "primary_id": "GpBar",
+        "class": "Bar",
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up",
+        "fg_alpha_bytes": [
+          128,
+          255
+        ],
+        "background_enabled": false,
+        "order": [
+          "black Box",
+          "BarShadow",
+          "Bar",
+          "decorative Boxes"
+        ],
+        "texturebar_second_piece": false
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-ScienceBarShadow",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "ScienceBarShadow",
+        "p": 0.3880891799926758,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          18,
+          4,
+          12
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 128,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-ScienceBar",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "ScienceBar",
+        "p": 0.28401273488998413,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          21,
+          4,
+          9
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 255,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-CultureBarShadow",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "CultureBarShadow",
+        "p": 0.5466223955154419,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          14,
+          4,
+          16
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 128,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-CultureBar",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "CultureBar",
+        "p": 0.5333333611488342,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          14,
+          4,
+          16
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 255,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-FaithBarShadow",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "FaithBarShadow",
+        "p": 0.6175000071525574,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          11,
+          4,
+          19
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 128,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-FaithBar",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "FaithBar",
+        "p": 0.6041666865348816,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          12,
+          4,
+          18
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 255,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-HappyBarShadow",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "HappyBarShadow",
+        "p": 0.09444444626569748,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          27,
+          4,
+          3
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 128,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-HappyBar",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "HappyBar",
+        "p": 0.09130434691905975,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          27,
+          4,
+          3
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 255,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-GpBarShadow",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "GpBarShadow",
+        "p": 0.1733333319425583,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          25,
+          4,
+          5
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 128,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.retained-GpBar",
+      "rules": [
+        "C4-SBAR-05"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json inherited_top_panel"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "control_id": "GpBar",
+        "p": 0.1688888818025589,
+        "size": [
+          4,
+          30
+        ],
+        "direction": "Up"
+      },
+      "expected": {
+        "foreground_rect": [
+          0,
+          25,
+          4,
+          5
+        ],
+        "background_enabled": false,
+        "fg_alpha_byte": 255,
+        "receipt": "inherited C4q; no new runtime"
+      }
+    },
+    {
+      "id": "C4-SBAR.box-screen-color-0",
+      "rules": [
+        "C4-SBAR-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE",
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "box_rgba": [
+          1,
+          0.5,
+          0.25,
+          0.5
+        ],
+        "submitted_branch_opacity": 1,
+        "destination_rgba": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "stage": "emitted ordinary Box in screen UI pass"
+      },
+      "expected": {
+        "shader_output_rgba": [
+          1,
+          0.5,
+          0.25,
+          0.5
+        ],
+        "texture_lookup": false,
+        "mathematical_preconversion_rgba": [
+          0.5,
+          0.25,
+          0.125,
+          1.5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.box-screen-color-1",
+      "rules": [
+        "C4-SBAR-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE",
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "box_rgba": [
+          0.25,
+          1,
+          0.5,
+          1
+        ],
+        "submitted_branch_opacity": 0.5,
+        "destination_rgba": [
+          0.5,
+          0.25,
+          0,
+          0
+        ],
+        "stage": "emitted ordinary Box in screen UI pass"
+      },
+      "expected": {
+        "shader_output_rgba": [
+          0.25,
+          1,
+          0.5,
+          0.5
+        ],
+        "texture_lookup": false,
+        "mathematical_preconversion_rgba": [
+          0.375,
+          0.625,
+          0.25,
+          0.5
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SBAR.box-screen-color-2",
+      "rules": [
+        "C4-SBAR-07"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE",
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "box_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "submitted_branch_opacity": 1,
+        "destination_rgba": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "stage": "emitted ordinary Box in screen UI pass"
+      },
+      "expected": {
+        "shader_output_rgba": [
+          1,
+          1,
+          1,
+          1.0
+        ],
+        "texture_lookup": false,
+        "mathematical_preconversion_rgba": [
+          1.0,
+          1.0,
+          1.0,
+          2.0
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

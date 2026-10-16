@@ -67,6 +67,18 @@ this earlier failure. Those owner-context calls are NOT RUN, not inferred from
 the isolated vectors. The row remains incomplete until a safe deal provider
 is supplied. This joins row 16's `HasMadeProposal` as a separate host dependency.
 
+## C4s addendum — progress-control follow-on
+
+The analyst [C4s contract](c4s-contract.md) supplies TextureBar defaults,
+primary/second-piece geometry, source UVs, shadow tint/order and direct
+Size/Offset behavior for row 19. BuildMeter's source calls SetPercents(0,q);
+the recorded first percent alone does not determine its second piece or
+whether initialization was followed by a setter. Native lookup, conditional
+clipped smooth lookup, shader tint and screen-pass blend are qualified;
+actual owner resource/dispatch, GPU output precision and frame p/q history
+remain [explicit gates](c4s-unresolved.md). No new row-19 run or M2 count was
+produced. Row 103's final Bar completion is retained, not counted twice.
+
 ## Localization boundary
 
 C4q requires one empty string when a positional localization argument is

@@ -6,11 +6,13 @@ This is a static control/submission contract, not an original-client frame or
 permission to remove a remaining GPU diagnostic. No game or engine was run.
 
 TextureBar construction, both percent setters, source windows, draw order,
-color inputs, size/position mutation and native sampler request are **FOUND**.
+color inputs, size/position mutation, native shader/sampling and normal screen
+UI blend equation are **FOUND**.
 The ten TopPanel Bars use a different native class. Meter defaults are checked
-again; its complete radial raster remains open. Exact effective sampling and
-compositing in the owner's smooth profile still need the named observation
-below. These limitations prevent claiming exact final pixels or a new M2 PASS.
+again; its complete radial raster remains open. The conditional clip/smooth
+path is identified; the actual owner-frame dispatch/resource pair and GPU
+precision still need the named observation below. These limitations prevent
+claiming exact final pixels or a new M2 PASS.
 
 ## Evidence and scope
 
@@ -101,8 +103,8 @@ first, primary second, then normal children. Each piece carries its own RGBA
 and the binary32 product of inherited opacity and control BranchAlpha through
 the ordinary image path. Shadow is the same resource with its own tint/crop,
 not a blurred or displaced copy. Do not pre-bake opacity into the DDS or draw
-shadow over foreground. Final blend equation, target conversion and exact
-edge coverage are not newly qualified by these submission facts.
+shadow over foreground. The shader/blend rules below complete the arithmetic;
+target conversion and exact edge coverage remain separate limitations.
 
 **BINARY UI-C4S-MUTATION / UI-C4S-STATE.** The direct SetSize path updates
 control extent, anchoring and bounds but does not rebuild either embedded
@@ -116,12 +118,57 @@ or an unexamined texture-resource replacement API.
 **BINARY UI-C4S-PIPELINE / UI-C4S-RENDER.** TextureBar's native image sampler
 request maps to MIN_MAG_MIP_POINT and WRAP U/V/W; the image material carries
 that request for both packed texture and index resources. The enum meanings
-were cross-checked with the installed Microsoft SDK declarations. This does
-not prove which shader consumes the bindings in the owner profile. In
-particular sampler selection and the launcher's shader-group numbering are
-different namespaces. C2-SCALE-07/11's supported smooth lookup uses explicit
-clamped logical-texel taps; do not replace it with native wrapping or claim
-that a sampler request proves that TextureBar reaches that override.
+were cross-checked with the installed Microsoft SDK declarations. Sampler
+selection and the launcher's shader-group numbering are different namespaces;
+the program mapping was established separately as follows.
+
+## C4s addendum — shader, sampling and screen-pass blend
+
+**BINARY UI-C4S-PIPELINE.** Following the two image dispatch paths through
+batch registration, program selection and the embedded DX11 shaders identifies
+MenuShader's basic textured program for ordinary TextureBar drawing and its
+clipped textured program for clip dispatch. Queued/direct submission forms
+preserve this choice. Shader identities are in [data](c4s-data.json), without
+binary locations. The ordinary unit quad has white opaque vertex colors.
+
+For valid tile-indexed resources, the native programs use mip-zero point
+lookup. They select an index cell from floor(UV*indexExtent), retain the
+fractional position inside that cell, sample its center with WRAP, decode the
+tile number, and sample the corresponding atlas texel center. Tile zero is
+not an automatic transparent result. On aligned valid tile grids and exactly
+represented interior coordinates this selects
+`floor(UV*logicalExtent) modulo logicalExtent` on each axis. Thus negative
+Up/Left coordinates wrap in this native path. Regular unindexed resources
+use the bound point/wrap hardware sample with implicit LOD. GPU interpolation
+at boundaries, BC decoding precision and output quantization are not certified
+by these mathematical interior examples.
+
+**CORPUS repo/uiscale/civ5_uiscale.pyw:173-215,523-549;
+repo/uiscale/civ5_uismooth.py:86-150; BINARY UI-C4S-PIPELINE.** The clipped
+program corresponds to this launcher's smooth group4. When that replacement
+is applied, C2-SCALE-07/09/11 supplies clamped logical four-tap alpha-weighted
+lookup and scaled clip testing. Hardware WRAP does not affect those explicit
+loads. The helper does not select the ordinary unclipped program; with smooth
+off the native lookup remains. Do not infer dispatch from smooth=1 alone.
+
+**BINARY UI-C4S-PIPELINE.** Let T be the selected sample, C the piece tint,
+and a the submitted inherited/control branch opacity. The vertex/pixel stages
+produce RGB=T.rgb*C.rgb and alpha=T.a*(C.a*a). RGB is not premultiplied here.
+The two inspected normal screen-UI pass arrangements bind RGB ADD with
+SRC_ALPHA/INV_SRC_ALPHA, and alpha ADD with ONE/ONE, all RGBA writes enabled,
+alpha-to-coverage off and independent blending off. Before target conversion,
+with shader output S and prior destination D:
+
+`result.rgb = S.rgb*S.a + D.rgb*(1-S.a)`
+
+`result.a = S.a + D.a`
+
+The alpha channel therefore does not use the usual source-over alpha formula.
+Values above one in the vectors are pre-conversion results, not assertions
+about a particular target's clamp. This qualifies the ordinary screen pass;
+offscreen/custom passes and final color-space/output conversion remain outside
+the claim. Bar's embedded Boxes use the same shader family with a color-only
+pixel program: RGB=C.rgb, alpha=C.a*a, followed by this screen-pass blend.
 
 ## Owner inputs and expected row 19 behavior
 
@@ -171,10 +218,10 @@ does not override the constructor ShadowAlpha.
 ## Remaining boundary
 
 **UNKNOWN MEASURE-C4S-PIPELINE.** Capture the actual selected base/index
-resources, shader identity/override, sampler, blend, scissor and output format
+resources, actual shader/override dispatch, sampler, blend, scissor and output format
 for the original unchanged BuildMeter at 0, half and 1 plus the owner frame.
 Record both percentages and whether setters ran. This separates control
-state, source identity and effective sampling without selecting a candidate
+state, source identity and the applicable qualified sampling path without selecting a candidate
 by minimum image error. This task did not perform or authorize that run.
 
 **UNKNOWN MEASURE-C4S-METER.** Preserve C4-WIDGETS-15's radial raster gate.
@@ -183,6 +230,6 @@ unrepresentable huge inputs, resource failure/replacement and reconstruction
 after initialization are outside this bounded contract; propose explicit
 original-control state/command observations before extending it.
 
-Rule-indexed families and vectors are delivered separately in the next commit;
-the final [handoff](c4s-handoff.md), [unresolved ledger](c4s-unresolved.md) and
+Rule-indexed families and vectors are listed in [the family index](c4s-families.json);
+the [handoff](c4s-handoff.md), [unresolved ledger](c4s-unresolved.md) and
 [provenance](c4s-provenance.md) distinguish implementable state from pixel gates.
