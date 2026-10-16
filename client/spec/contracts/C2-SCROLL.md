@@ -28,3 +28,8 @@ advisor pixels have been validated.
 C4-CONTROL-15 closes declared ScrollBar/UpButton/DownButton ID export, including Civilopedia ScrollBar and LeftScrollBar. These are existing chrome controls, not clones or content children. This does not alter scrolling, clipping or duplicate-ID limits.
 
 The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.
+
+
+## C4q addendum
+
+[C4q Scroll](c4q-scroll.md) narrows the zero-geometry part of rule 11: stored ratio zero at zero/zero, automatic chrome hidden, finite normalized-value clamp and positive-size recovery. Zero wheel/arrow step arithmetic and nonfinite inputs remain open. NotificationPanel retains its source offset-18 branch.

@@ -1,0 +1,526 @@
+{
+  "schema": "C4q-families-1",
+  "role": "ANALYST; implementers receive client/spec only",
+  "files": [
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPList.xml",
+      "bytes": 4778,
+      "sha256": "6e9d41bb627a8b7e9838ed8ac29c28ce9f0a0a16b8b49426abeaacb43cc8a977"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "bytes": 9027,
+      "sha256": "453d3521804cd11dd807723560d81a86621182dce4aeba2e07b562b6174b7efd"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml",
+      "bytes": 115815,
+      "sha256": "47e3eab4e7cbf79baa8f781acdf58185045f99bb41ad20699e3f97ee580e873a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "bytes": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "bytes": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "bytes": 13885,
+      "sha256": "dec92e375dbbdbace34c90ccf67f02f587ea4b57214cf085a2c05c8d65731eca"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+      "bytes": 49138,
+      "sha256": "72d8ce60f5ebf28b360de59026f42375063d29c4f87ed238e451e0567330627a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "bytes": 10075,
+      "sha256": "adcbbfe06c5788ddd5d246daa10457f621dded823e6d12bfc35ba02c84653718"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+      "bytes": 23033,
+      "sha256": "e6cebdc850f0007b543b290d70078722c30e59e86f7f3ffec1fa7192b1446455"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "bytes": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiploRelationships.lua",
+      "bytes": 21998,
+      "sha256": "44f7c72b20525a017f1383fd2c1db68d81551b3d9866607c6a5221fbca2d8535"
+    },
+    {
+      "path": "db/modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "db/localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "game/CivilizationV_DX11.exe",
+      "bytes": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+    },
+    {
+      "path": "game/CvLocalizationWin32Final Release.dll",
+      "bytes": 822784,
+      "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4"
+    },
+    {
+      "path": "mods/(1) Community Patch/Assets/UI/Blank.dds",
+      "bytes": 132,
+      "sha256": "b690f8c884b069cd32c90d3a023198fea9fc894c5075545e87e2539b1323662c"
+    },
+    {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+      "bytes": 23234,
+      "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b"
+    },
+    {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+      "bytes": 23438,
+      "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04"
+    },
+    {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+      "bytes": 23558,
+      "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml",
+      "bytes": 22723,
+      "sha256": "a887e2ffbf90acafb7d7d70634843d57e3ac911ea0965005b75cf6b5dd87924e"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons_Expansion2.ggxml",
+      "bytes": 13177,
+      "sha256": "fefded85f3e738f10386e029a63c8ed466883cb08ef074ac0bf2998a98c55eeb"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/UI/Art/Fonts/Font Icons/FontIcons_DLC_07.ggxml",
+      "bytes": 893,
+      "sha256": "d4b7a74c6555aef4b4851a888a816109a24a87c837caa15e69ccc478e1683419"
+    },
+    {
+      "path": "mods/(1) Community Patch/Assets/FontIcons/CommunityFontIconAtlas.ggxml",
+      "bytes": 8419,
+      "sha256": "87ab0a67a8f833bb76e68be224e9111e3a44450c594c7098b60a0b13fdb6f8cc"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.xml",
+      "bytes": 8300,
+      "sha256": "3b1fc11584f89d3b56e541aafe0408ede9b79145ae2e3a86ba7769685babfc5e"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.lua",
+      "bytes": 21442,
+      "sha256": "1fcdbbdecfdd79d74321b931b0f0fd5d1db2cd80cd6c0e22ee30ea53321389c4"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml",
+      "bytes": 23731,
+      "sha256": "10da7a6ab6b3d240ec4b2291aad87cdecedf705aeaa0ed7fdd9f481736dfe3f0"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd",
+      "access": "read-only public interface declarations"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+      "bytes": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239",
+      "access": "read-only public interface declarations"
+    }
+  ],
+  "families": [
+    {
+      "id": "C4-QSTACK",
+      "file": "c4q-stack",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QSTACK-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-STACK-ATTACH"
+          ],
+          "behavior": "Attaching an inside child clears its growth-axis Center/Right or Center/Bottom anchor to Left or Top. Preserve perpendicular anchor, authored offsets and child order. An outside anchor on the growth axis exempts that axis from clearing. Applies to Stack attachment, not a blanket rewrite of all controls."
+        },
+        {
+          "id": "C4-QSTACK-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-STACK-FLOW",
+            "UI-C4Q-STACK-EXTENT",
+            "UI-C4Q-STACK-DRAW"
+          ],
+          "behavior": "Hidden children and children with width or height zero neither advance nor enter the size union and are skipped by Stack draw. Children outside either axis do not advance or enter Stack control size; eligible outside children draw from the ordinary anchored Stack origin. Descendant paint bounds remain distinct from control size."
+        },
+        {
+          "id": "C4-QSTACK-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-STACK-FLOW"
+          ],
+          "behavior": "Let growth g be Right=(1,0), Left=(-1,0), Bottom=(0,1), Top=(0,-1), cursor initially (0,0), child size s and resolved local offset o, growth padding p. Compute a=dot(g,s+o+p), delta=g*abs(a); return the old cursor as flow, advance cursor by delta, and replace flow with the new cursor only if a<0. This signed-offset rule includes the reversed leading gap; do not reverse children. No wrapping is qualified."
+        },
+        {
+          "id": "C4-QSTACK-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-STACK-EXTENT"
+          ],
+          "behavior": "For each participating child union the rectangle from flow to flow+s+abs(authored offset), starting with the zero rectangle. Stack control size is that union span. Offset-free forward stacks have sum(growth sizes)+(n-1)*padding; reversed stacks have sum(growth sizes)+n*padding. With offsets use the union, not either simplified sum. Outer/descendant bounds are a separate rectangle."
+        },
+        {
+          "id": "C4-QSTACK-05",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-STACK-ANCHOR",
+            "UI-C4Q-STACK-DRAW"
+          ],
+          "behavior": "Anchor the Stack using its computed control size and common anchor rules. Its flow origin is anchored origin plus width for Left, plus height for Top, unchanged for Right/Bottom. Draw each inside child at flow origin + flow + its resolved local offset. Perpendicular anchoring is preserved; do not discard Y offsets in a horizontal stack. Draw order remains child-list order."
+        },
+        {
+          "id": "C4-QSTACK-06",
+          "provenance": "CORPUS",
+          "evidence": [
+            "TopPanel.xml:38-153",
+            "TopPanel.lua:930-937,3074-3088",
+            "C2-INSTANCE-13/14"
+          ],
+          "behavior": "InfoStack is Right/padding 0/offset (4,6). DiploStack is right anchored Left/padding 10/offset (0,6). Original update calculates both sizes, reanchors, and sets each decorative bar width to its stack width+15. Repeated resource insertion at zero-based position 8 reverses insertion order there, including hidden direct children in the insertion index."
+        },
+        {
+          "id": "C4-QSTACK-07",
+          "provenance": "DATA",
+          "evidence": [
+            "c4q-data.json layout_scenarios",
+            "C4p retained control receipt",
+            "UI-C4Q-STACK-FLOW/EXTENT/ANCHOR"
+          ],
+          "behavior": "For the explicitly supplied C4p text/visibility/size scenario and selected source offsets, both widths calculate to 611; heights are Info 62 and Diplo 58; bar widths 626. Menu x=1879,y=0, Date x=1734,y=6, Turn x=1664,y=6. These are derived fixtures, not native measurements or constants. Preserve the full scenario conditions."
+        },
+        {
+          "id": "C4-QSTACK-08",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-HUD"
+          ],
+          "behavior": "Measure actual native control order, local/resolved offsets, stack/control/paint bounds and pixels with this source profile. Qualify wrapping, negative dimensions, changing anchors after attachment, invalid insertion indices and the independent IGE collision separately. Do not infer whole-HUD overlap freedom."
+        }
+      ]
+    },
+    {
+      "id": "C4-QTEXT",
+      "file": "c4q-text",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QTEXT-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-TEXTBUTTON-SIZE",
+            "UI-C7C-TEXTBUTTON-SET"
+          ],
+          "behavior": "TextButton:SetText rebuilds layout, assigns measured width and height to the control, then reanchors. It does not retain a previous fixed width or add generic button padding. This rule does not resize ordinary Button controls such as FaithIcon or GpIcon."
+        },
+        {
+          "id": "C4-QTEXT-02",
+          "provenance": "DATA",
+          "evidence": [
+            "c4q-data.json text_samples/fonts",
+            "loaded IconFontMapping/IconFontTextures"
+          ],
+          "behavior": "Use the hashed bitmap data: baseline TwCenMT14=10, TwCenMT16=12, TwCenMT20=13; respective line steps 19,21,27. Icon advances come from the joined icon font, not portrait dimensions. All 20 retained TopPanel text sizes match the supplied fresh calculations. IGE raw key is 142x13; source translation is 81x13 but absent from pinned DB."
+        },
+        {
+          "id": "C4-QTEXT-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-TEXT-METRICS",
+            "UI-TEXT-GLYPH",
+            "UI-C4L-TEXT-LAYOUT"
+          ],
+          "behavior": "Advance is per-glyph trunc(a+b+c), without pair kerning. Main label height uses main baseline/line step. With spacing s, ordinary glyph draw rectangle is (penX+a-s,penY+baseline-originY-s,width+2s,height+2s); spacing expands sampling and ink bounds, not advance. Icon quads may exceed main label height under C4-RICHTEXT-04."
+        },
+        {
+          "id": "C4-QTEXT-04",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-HUD"
+          ],
+          "behavior": "Capture the selected bitmap pages/style layers, actual native text/ink rectangles and scale-2 pixels. Non-bitmap/IME/ReduceOnTruncate and state-specific GPU sampling are not qualified by matching 20 logical sizes."
+        }
+      ]
+    },
+    {
+      "id": "C4-QBAR",
+      "file": "c4q-bar",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QBAR-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-BAR-PIECES",
+            "UI-C4Q-BAR-DRAW",
+            "UI-C4Q-BOX-DRAW"
+          ],
+          "behavior": "Bar contains two ordinary colored Box pieces. Draw background first only if BGColor enabled it, foreground next, then normal child traversal. Use source FG/BG colors and inherited/Bar branch alpha. No texture asset or special shadow object is implied by the control name."
+        },
+        {
+          "id": "C4-QBAR-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-BAR-PERCENT",
+            "UI-C4Q-BAR-PIECES"
+          ],
+          "behavior": "Clamp finite percent to [0,1] in binary32. For Up, let U=roundAwayFromZero(binary32((1-percent)*H)); background rectangle is (0,0,W,U), foreground (0,U,W,H-U). The percent, subtraction and product are binary32 before quantization. Foreground rectangle uses unfilled-height rounding, not independently rounded filled height."
+        },
+        {
+          "id": "C4-QBAR-03",
+          "provenance": "CORPUS",
+          "evidence": [
+            "TopPanel.xml:43-47,55-59,67-71,88-92,145-149"
+          ],
+          "behavior": "Each of the five progress groups has a black 6x30 Box, a 4x30 Up BarShadow at center/bottom with FG alpha 128, then a 4x30 Up Bar with FG alpha 255, then two decorative Boxes. No BGColor is supplied. Shadow is ordinary earlier sibling geometry, not GPU blur."
+        },
+        {
+          "id": "C4-QBAR-04",
+          "provenance": "DATA",
+          "evidence": [
+            "c4q-data.json bars",
+            "C4p retained control receipt",
+            "UI-BAR-PERCENT"
+          ],
+          "behavior": "The ten supplied binary32 percentages produce the listed foreground rectangles, including Science shadow (0,18,4,12), Science (0,21,4,9), Culture pair (0,14,4,16), Faith shadow (0,11,4,19)/front (0,12,4,18), Happy pair (0,27,4,3), GP pair (0,25,4,5)."
+        },
+        {
+          "id": "C4-QBAR-05",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-BAR"
+          ],
+          "behavior": "Later compare native/client draw-command order, colors, branch alpha, scissor and pixels at 0, half, 1 and the ten supplied values. GPU edge coverage, blend rounding and out-of-domain values are not established by static geometry."
+        }
+      ]
+    },
+    {
+      "id": "C4-QSCROLL",
+      "file": "c4q-scroll",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QSCROLL-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-SCROLL-ZERO"
+          ],
+          "behavior": "CalculateInternalSize seeds content extent C with viewport V, then expands with eligible children. Stored ratio is V/C if C is nonzero, otherwise V. Thus zero/zero is zero, zero/positive is zero, positive/empty is one. GetRatio returns that stored ratio; never synthesize one for zero/zero."
+        },
+        {
+          "id": "C4-QSCROLL-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-SCROLL-CHROME"
+          ],
+          "behavior": "For ratio 0 or ratio>=1, automatic chrome hides up/down buttons and slider; for 0<ratio<1 it shows them. With automatic chrome disabled, update the scroll-disabled bit instead and preserve explicit chrome visibility. A zero-sized shuttle can be set even while hidden; this does not establish safe wheel/step arithmetic."
+        },
+        {
+          "id": "C4-QSCROLL-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-SCROLL-VALUE"
+          ],
+          "behavior": "Finite SetValue clamps stored normalized value to [0,1], then sets translation floor((V-C)*clampedValue). Recalculation reapplies stored value without resetting it. Zero/zero translation is zero. A later resize recomputes ratio/translation from new C,V and the retained value. Out-of-range input follows a diagnostic path before clamping; do not infer handling of NaN or infinity."
+        },
+        {
+          "id": "C4-QSCROLL-04",
+          "provenance": "CORPUS",
+          "evidence": [
+            "NotificationPanel.lua:353-355,395-401"
+          ],
+          "behavior": "Source sets height from the empty SmallStack, reanchors, calculates internal size, then chooses X offset 18 when ratio<1, else 0. At ratio zero it takes offset 18 even with automatic chrome hidden. No source callback is suppressed or viewport height substituted."
+        },
+        {
+          "id": "C4-QSCROLL-05",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-SCROLL"
+          ],
+          "behavior": "Capture ratio, chrome flags, stored value and translations for zero/zero, zero/nonzero and positive recovery. Separately qualify wheel/arrow/shuttle step counts at zero, negative/nonfinite dimensions and scroll during resize; internal zero division in step arithmetic is not a public NaN-ratio contract."
+        }
+      ]
+    },
+    {
+      "id": "C4-QTEXTURE",
+      "file": "c4q-texture",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QTEXTURE-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-TEXTURE-COMPANION",
+            "UI-C4J-VFS"
+          ],
+          "behavior": "For a BC-tagged base texture, request stem-index.extension through the ordinary named-file VFS independently of the selected base source. Same-source identity is not a native prerequisite. Use C4j path/mount/import/package ordering for each name. A cache hit returns the retained resource without a new selection."
+        },
+        {
+          "id": "C4-QTEXTURE-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-TEXTURE-FALLBACK"
+          ],
+          "behavior": "If the companion lookup returns no file or companion texture creation returns no handle, retain the loaded base texture, use its own logical dimensions, alias companion handle to base, leave paired=false and retain the parsed marker. A valid companion gives paired=true and logical dimensions index dimensions times marker tile size. Missing companion does not take the base-failure diagnostic branch."
+        },
+        {
+          "id": "C4-QTEXTURE-03",
+          "provenance": "DATA",
+          "evidence": [
+            "c4q-data.json blank/blank_scan"
+          ],
+          "behavior": "Selected CP Blank.dds and the EUI loose duplicate have the same hash, 132 bytes, BC001, uncompressed RGBA8, 1x1 and zero alpha. Current scan: 147 FPK tables, no parse failures, no loose or packed Blank-index.dds. One different packed blank.dds exists but is not a license to replace the selected CP resource. Expected selected logical size is 1x1 with paired=false."
+        },
+        {
+          "id": "C4-QTEXTURE-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-TEXTURE-FALLBACK"
+          ],
+          "behavior": "Null/empty texture name returns no resource. Failure to load/create the base texture follows a load diagnostic and returns the manager fallback resource; it does not manufacture a blank matching requested dimensions. Exact fallback pixels/dimensions are not qualified here."
+        },
+        {
+          "id": "C4-QTEXTURE-05",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-TEXTURE"
+          ],
+          "behavior": "Later capture selected base/companion identities, logical dimensions, paired flag and pixels for the exact transparent Blank. Qualify malformed companion contents, device failure and manager fallback pixels separately; no original GPU sampler behavior is asserted by the source alpha bytes."
+        }
+      ]
+    },
+    {
+      "id": "C4-QNETWORK",
+      "file": "c4q-network",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QNETWORK-01",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-NET-MEMBERSHIP"
+          ],
+          "behavior": "IsPlayerConnected reads the session connection-member map and returns one boolean. Missing backend, missing session or absent member yields false. A present member yields true. Player human/alive/observer flags do not replace this lookup."
+        },
+        {
+          "id": "C4-QNETWORK-02",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-NET-SP-START",
+            "UI-C4Q-NET-MEMBERSHIP",
+            "ICvPreGame1.gameType",
+            "GameTypes.GAME_SINGLE_PLAYER"
+          ],
+          "behavior": "Successful ordinary mode-0 single-player startup creates a backend/session and adds local member 0 before returning. Local member selection explicitly chooses 0 for GAME_SINGLE_PLAYER. In the stable single-local-member profile, player 0 returns true and all other absent IDs false. Before session creation or after teardown all absent IDs return false. This rule does not cover hotseat/network/save-transition membership."
+        },
+        {
+          "id": "C4-QNETWORK-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-NET-PING"
+          ],
+          "behavior": "GetPingTime returns one integer -1 when no backend/member/transport is available, and also for the examined local transport mode even when member 0 exists. Real latency is supplied only through the separate network transport branch. Do not convert local -1 to zero milliseconds."
+        },
+        {
+          "id": "C4-QNETWORK-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-C4Q-NET-HOTJOIN",
+            "UI-C4Q-NET-SP-START"
+          ],
+          "behavior": "IsPlayerHotJoining returns one boolean: membership in either pending or joining collection. Constructor/reset empties both. In the stable ordinary SP profile with neither collection populated the result is false for every valid ID; connected membership alone does not imply hot-join."
+        },
+        {
+          "id": "C4-QNETWORK-05",
+          "provenance": "CORPUS",
+          "evidence": [
+            "MPList.lua:34,86,193,248",
+            "NotificationPanel.lua:1215-1233,1382,1448"
+          ],
+          "behavior": "MPList reads IsPlayerConnected, GetPingTime and IsPlayerHotJoining. Its visibility predicate is connected OR (human AND not observer); preserve this independent source fallback. NotificationPanel additionally reads local/player turn-slice tables; those dynamic tables are not specified as zero-filled SP stubs."
+        },
+        {
+          "id": "C4-QNETWORK-06",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-NETWORK"
+          ],
+          "behavior": "Capture these three reads for local 0, AI, observer and absent IDs before/after ordinary save load, without injecting connection state. Hotseat, live joining, nonintegral/invalid Lua inputs and NotificationPanel turn-slice telemetry need separate bounded evidence. No general Network facade is qualified."
+        }
+      ]
+    },
+    {
+      "id": "C4-QLOCALE",
+      "file": "c4q-locale",
+      "computational": true,
+      "rules": [
+        {
+          "id": "C4-QLOCALE-01",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CityStateStatusHelper.lua:25,535-541"
+          ],
+          "behavior": "Local L is Locale.ConvertTextKey. The at-war call supplies TXT_KEY_AT_WAR_WITH followed by one string: table.concat(wars, comma-space). It supplies no warscore argument; preserve this call and the original Lua."
+        },
+        {
+          "id": "C4-QLOCALE-02",
+          "provenance": "DATA",
+          "evidence": [
+            "c4q-data.json locale",
+            "localization.db LocalizedText"
+          ],
+          "behavior": "The exact en_US template references positional arguments 1_enemy and 2_Num. With only the joined enemy-list string, argument 1 exists and argument 2 is absent regardless of how many enemy names occur inside the first string. Descriptive suffix Num does not synthesize a numeric argument."
+        },
+        {
+          "id": "C4-QLOCALE-03",
+          "provenance": "BINARY",
+          "evidence": [
+            "UI-LOCALE-MISSING-ARGUMENT",
+            "UI-LOCALE-FORM-OUTPUT",
+            "UI-C4O-LOCALE-RETURN"
+          ],
+          "behavior": "A missing positive positional argument emits a native diagnostic and fails the entire evaluated form. toUTF8 returns length zero; the Lua wrapper returns one empty string, including for the exact key plus Monaco call. No partial prefix, raw key, raw token or default warscore is returned. This extends the existing C2-TEXT-19 application, not the set of accepted arbitrary argument types."
+        },
+        {
+          "id": "C4-QLOCALE-04",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "MEASURE-C4Q-LOCALE"
+          ],
+          "behavior": "CL8 currently rejects this argument path with the preserved C5d guard. A later host task must demonstrate safe contract behavior and a new receipt before removing the guard. Malformed/foreign argument types, alternate translations and native diagnostic UI side effects remain outside this bounded result."
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "families": 7,
+    "rules": 37,
+    "resolved_rules": 30,
+    "vectors": 152
+  }
+}

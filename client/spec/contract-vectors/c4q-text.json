@@ -1,0 +1,2002 @@
+{
+  "schema": 1,
+  "family": "C4-QTEXT",
+  "profile": "C4q bounded M2 causes; analyst expectations, not native execution",
+  "vectors": [
+    {
+      "id": "C4-QTEXT.set-0",
+      "rules": [
+        "C4-QTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTBUTTON-SIZE",
+        "UI-C7C-TEXTBUTTON-SET"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "old_size": [
+          100,
+          25
+        ],
+        "new_text": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+        "measured_layout": [
+          55,
+          12
+        ],
+        "control_type": "TextButton",
+        "initialized": true
+      },
+      "expected": {
+        "control_size": [
+          55,
+          12
+        ],
+        "reanchor": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXT.set-1",
+      "rules": [
+        "C4-QTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTBUTTON-SIZE",
+        "UI-C7C-TEXTBUTTON-SET"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "old_size": [
+          100,
+          25
+        ],
+        "new_text": "[COLOR_RESEARCH_STORED]7[ENDCOLOR]",
+        "measured_layout": [
+          7,
+          10
+        ],
+        "control_type": "TextButton",
+        "initialized": true
+      },
+      "expected": {
+        "control_size": [
+          7,
+          10
+        ],
+        "reanchor": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXT.set-2",
+      "rules": [
+        "C4-QTEXT-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTBUTTON-SIZE",
+        "UI-C7C-TEXTBUTTON-SET"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "old_size": [
+          100,
+          25
+        ],
+        "new_text": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+        "measured_layout": [
+          51,
+          12
+        ],
+        "control_type": "TextButton",
+        "initialized": true
+      },
+      "expected": {
+        "control_size": [
+          51,
+          12
+        ],
+        "reanchor": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXT.metrics-0",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 43,
+            "u": 314,
+            "v": 6,
+            "width": 9,
+            "height": 9,
+            "a": 1,
+            "b": 10,
+            "c": 0,
+            "originx": 1,
+            "originy": 10
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 54,
+            "u": 118,
+            "v": 34,
+            "width": 9,
+            "height": 12,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "FontIcons",
+            "ch": 2,
+            "u": 22,
+            "v": 0,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          55,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-1",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT14",
+        "text": "[COLOR_RESEARCH_STORED]7[ENDCOLOR]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT14",
+            "ch": 55,
+            "u": 141,
+            "v": 33,
+            "width": 8,
+            "height": 10,
+            "a": 0,
+            "b": 7,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          7,
+          10
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-2",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 43,
+            "u": 314,
+            "v": 6,
+            "width": 9,
+            "height": 9,
+            "a": 1,
+            "b": 10,
+            "c": 0,
+            "originx": 1,
+            "originy": 10
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 50,
+            "u": 6,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 1,
+            "b": 8,
+            "c": 0,
+            "originx": 1,
+            "originy": 11
+          },
+          {
+            "font": "FontIcons",
+            "ch": 6,
+            "u": 110,
+            "v": 0,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          51,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-3",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT14",
+        "text": "[COLOR:255:75:255:255]36[ENDCOLOR]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT14",
+            "ch": 51,
+            "u": 33,
+            "v": 33,
+            "width": 6,
+            "height": 9,
+            "a": 1,
+            "b": 7,
+            "c": 0,
+            "originx": 1,
+            "originy": 9
+          },
+          {
+            "font": "TwCenMT14",
+            "ch": 54,
+            "u": 114,
+            "v": 33,
+            "width": 7,
+            "height": 10,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 10
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          16,
+          10
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-4",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "+16[ICON_PEACE]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 43,
+            "u": 314,
+            "v": 6,
+            "width": 9,
+            "height": 9,
+            "a": 1,
+            "b": 10,
+            "c": 0,
+            "originx": 1,
+            "originy": 10
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 54,
+            "u": 118,
+            "v": 34,
+            "width": 9,
+            "height": 12,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "FontIcons",
+            "ch": 58,
+            "u": 44,
+            "v": 110,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          51,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-5",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT14",
+        "text": "30",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT14",
+            "ch": 51,
+            "u": 33,
+            "v": 33,
+            "width": 6,
+            "height": 9,
+            "a": 1,
+            "b": 7,
+            "c": 0,
+            "originx": 1,
+            "originy": 9
+          },
+          {
+            "font": "TwCenMT14",
+            "ch": 48,
+            "u": 438,
+            "v": 6,
+            "width": 7,
+            "height": 9,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          16,
+          10
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-6",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[COLOR:255:235:0:255]+14[ICON_GOLD]62[/COLOR]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 43,
+            "u": 314,
+            "v": 6,
+            "width": 9,
+            "height": 9,
+            "a": 1,
+            "b": 10,
+            "c": 0,
+            "originx": 1,
+            "originy": 10
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 52,
+            "u": 62,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "FontIcons",
+            "ch": 3,
+            "u": 44,
+            "v": 0,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 54,
+            "u": 118,
+            "v": 34,
+            "width": 9,
+            "height": 12,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 50,
+            "u": 6,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 1,
+            "b": 8,
+            "c": 0,
+            "originx": 1,
+            "originy": 11
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          69,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-7",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[ICON_HAPPINESS_1][COLOR_FONT_GREEN]96%[ENDCOLOR] ([COLOR_POSITIVE_TEXT]27[ENDCOLOR]/[COLOR_NEGATIVE_TEXT]14[ENDCOLOR])",
+        "glyph_metrics": [
+          {
+            "font": "FontIcons",
+            "ch": 31,
+            "u": 176,
+            "v": 44,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 57,
+            "u": 202,
+            "v": 34,
+            "width": 9,
+            "height": 12,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 54,
+            "u": 118,
+            "v": 34,
+            "width": 9,
+            "height": 12,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 37,
+            "u": 146,
+            "v": 6,
+            "width": 14,
+            "height": 11,
+            "a": 0,
+            "b": 14,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 40,
+            "u": 230,
+            "v": 6,
+            "width": 4,
+            "height": 15,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 50,
+            "u": 6,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 1,
+            "b": 8,
+            "c": 0,
+            "originx": 1,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 55,
+            "u": 146,
+            "v": 34,
+            "width": 9,
+            "height": 12,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 47,
+            "u": 426,
+            "v": 6,
+            "width": 8,
+            "height": 16,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 52,
+            "u": 62,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 41,
+            "u": 258,
+            "v": 6,
+            "width": 4,
+            "height": 15,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          109,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-8",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[ICON_GOLDEN_AGE]",
+        "glyph_metrics": [
+          {
+            "font": "FontIcons",
+            "ch": 35,
+            "u": 22,
+            "v": 66,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          22,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-9",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT14",
+        "text": "290",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT14",
+            "ch": 50,
+            "u": 6,
+            "v": 33,
+            "width": 7,
+            "height": 9,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          },
+          {
+            "font": "TwCenMT14",
+            "ch": 57,
+            "u": 195,
+            "v": 33,
+            "width": 7,
+            "height": 10,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          },
+          {
+            "font": "TwCenMT14",
+            "ch": 48,
+            "u": 438,
+            "v": 6,
+            "width": 7,
+            "height": 9,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          24,
+          10
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-10",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "  [ICON_SILVER_FIST] 3/13",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "FontIcons",
+            "ch": 111,
+            "u": 0,
+            "v": 220,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 51,
+            "u": 34,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 47,
+            "u": 426,
+            "v": 6,
+            "width": 8,
+            "height": 16,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 51,
+            "u": 34,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          67,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-11",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": " ",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-12",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "05:41",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 48,
+            "u": 454,
+            "v": 6,
+            "width": 9,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 53,
+            "u": 90,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 58,
+            "u": 230,
+            "v": 34,
+            "width": 3,
+            "height": 6,
+            "a": 1,
+            "b": 3,
+            "c": 0,
+            "originx": 1,
+            "originy": 6
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 52,
+            "u": 62,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          39,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-13",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "800 BC",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 56,
+            "u": 174,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 48,
+            "u": 454,
+            "v": 6,
+            "width": 9,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 48,
+            "u": 454,
+            "v": 6,
+            "width": 9,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 66,
+            "u": 454,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 67,
+            "u": 482,
+            "v": 34,
+            "width": 10,
+            "height": 11,
+            "a": 0,
+            "b": 10,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          48,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-14",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "Turn: 128",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 84,
+            "u": 454,
+            "v": 62,
+            "width": 6,
+            "height": 11,
+            "a": 0,
+            "b": 7,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 117,
+            "u": 370,
+            "v": 118,
+            "width": 7,
+            "height": 7,
+            "a": 0,
+            "b": 7,
+            "c": 0,
+            "originx": 0,
+            "originy": 7
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 114,
+            "u": 286,
+            "v": 118,
+            "width": 5,
+            "height": 7,
+            "a": 0,
+            "b": 5,
+            "c": 0,
+            "originx": 0,
+            "originy": 7
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 110,
+            "u": 174,
+            "v": 118,
+            "width": 7,
+            "height": 7,
+            "a": 0,
+            "b": 7,
+            "c": 0,
+            "originx": 0,
+            "originy": 7
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 58,
+            "u": 230,
+            "v": 34,
+            "width": 3,
+            "height": 6,
+            "a": 1,
+            "b": 3,
+            "c": 0,
+            "originx": 1,
+            "originy": 6
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 50,
+            "u": 6,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 1,
+            "b": 8,
+            "c": 0,
+            "originx": 1,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 56,
+            "u": 174,
+            "v": 34,
+            "width": 8,
+            "height": 11,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          60,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-15",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[COLOR_POSITIVE_TEXT]0/1[ENDCOLOR] [ICON_INTERNATIONAL_TRADE]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 48,
+            "u": 454,
+            "v": 6,
+            "width": 9,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 47,
+            "u": 426,
+            "v": 6,
+            "width": 8,
+            "height": 16,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 12
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 49,
+            "u": 482,
+            "v": 6,
+            "width": 4,
+            "height": 11,
+            "a": 2,
+            "b": 7,
+            "c": 0,
+            "originx": 2,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "FontIcons",
+            "ch": 114,
+            "u": 66,
+            "v": 220,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          52,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-16",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[ICON_TRADE]",
+        "glyph_metrics": [
+          {
+            "font": "FontIcons",
+            "ch": 59,
+            "u": 66,
+            "v": 110,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          22,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-17",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "+0 [ICON_TOURISM]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT16",
+            "ch": 43,
+            "u": 314,
+            "v": 6,
+            "width": 9,
+            "height": 9,
+            "a": 1,
+            "b": 10,
+            "c": 0,
+            "originx": 1,
+            "originy": 10
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 48,
+            "u": 454,
+            "v": 6,
+            "width": 9,
+            "height": 11,
+            "a": 0,
+            "b": 9,
+            "c": 0,
+            "originx": 0,
+            "originy": 11
+          },
+          {
+            "font": "TwCenMT16",
+            "ch": 32,
+            "u": 6,
+            "v": 6,
+            "width": 0,
+            "height": 0,
+            "a": 0,
+            "b": 4,
+            "c": 0,
+            "originx": 0,
+            "originy": 0
+          },
+          {
+            "font": "FontIcons",
+            "ch": 113,
+            "u": 44,
+            "v": 220,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          46,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-18",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT16",
+        "text": "[ICON_CAPITAL]",
+        "glyph_metrics": [
+          {
+            "font": "FontIcons",
+            "ch": 54,
+            "u": 198,
+            "v": 88,
+            "width": 22,
+            "height": 22,
+            "a": 0,
+            "b": 22,
+            "c": 0,
+            "originx": 0,
+            "originy": 22
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          22,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.metrics-19",
+      "rules": [
+        "C4-QTEXT-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json text_samples/fonts",
+        "loaded IconFontMapping/IconFontTextures"
+      ],
+      "assets": [
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+        "db/modded.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "font": "TwCenMT14",
+        "text": "[COLOR:255:234:128:255]187[ENDCOLOR]",
+        "glyph_metrics": [
+          {
+            "font": "TwCenMT14",
+            "ch": 49,
+            "u": 465,
+            "v": 6,
+            "width": 3,
+            "height": 9,
+            "a": 1,
+            "b": 6,
+            "c": 0,
+            "originx": 1,
+            "originy": 9
+          },
+          {
+            "font": "TwCenMT14",
+            "ch": 56,
+            "u": 168,
+            "v": 33,
+            "width": 7,
+            "height": 9,
+            "a": 0,
+            "b": 8,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          },
+          {
+            "font": "TwCenMT14",
+            "ch": 55,
+            "u": 141,
+            "v": 33,
+            "width": 8,
+            "height": 10,
+            "a": 0,
+            "b": 7,
+            "c": 0,
+            "originx": 0,
+            "originy": 9
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          22,
+          10
+        ]
+      }
+    },
+    {
+      "id": "C4-QTEXT.ink-TwCenMT14",
+      "rules": [
+        "C4-QTEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-LAYOUT",
+        "UI-TEXT-GLYPH",
+        "UI-TEXT-METRICS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "glyph": {
+          "ch": 65,
+          "u": 411,
+          "v": 33,
+          "width": 9,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 10
+        },
+        "baseline": 10,
+        "spacing": 6,
+        "pen": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "advance": 8,
+        "quad": [
+          -6,
+          -6,
+          21,
+          22
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXT.ink-TwCenMT16",
+      "rules": [
+        "C4-QTEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-LAYOUT",
+        "UI-TEXT-GLYPH",
+        "UI-TEXT-METRICS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "glyph": {
+          "ch": 65,
+          "u": 426,
+          "v": 34,
+          "width": 10,
+          "height": 12,
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        "baseline": 12,
+        "spacing": 6,
+        "pen": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "advance": 10,
+        "quad": [
+          -6,
+          -6,
+          22,
+          24
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXT.ink-TwCenMT20",
+      "rules": [
+        "C4-QTEXT-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4L-TEXT-LAYOUT",
+        "UI-TEXT-GLYPH",
+        "UI-TEXT-METRICS"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "glyph": {
+          "ch": 65,
+          "u": 38,
+          "v": 70,
+          "width": 12,
+          "height": 13,
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "originx": 0,
+          "originy": 13
+        },
+        "baseline": 13,
+        "spacing": 6,
+        "pen": [
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "advance": 12,
+        "quad": [
+          -6,
+          -6,
+          24,
+          25
+        ]
+      },
+      "confidence": "high"
+    }
+  ]
+}

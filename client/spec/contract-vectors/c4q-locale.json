@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "family": "C4-QLOCALE",
+  "profile": "C4q bounded M2 causes; analyst expectations, not native execution",
+  "vectors": [
+    {
+      "id": "C4-QLOCALE.source-0",
+      "rules": [
+        "C4-QLOCALE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CityStateStatusHelper.lua:25,535-541"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "wars": [
+          "Monaco"
+        ]
+      },
+      "expected": {
+        "call": "Locale.ConvertTextKey",
+        "arguments": [
+          "TXT_KEY_AT_WAR_WITH",
+          "Monaco"
+        ],
+        "argument_count_after_key": 1
+      }
+    },
+    {
+      "id": "C4-QLOCALE.source-1",
+      "rules": [
+        "C4-QLOCALE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CityStateStatusHelper.lua:25,535-541"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "wars": [
+          "Monaco",
+          "Venice"
+        ]
+      },
+      "expected": {
+        "call": "Locale.ConvertTextKey",
+        "arguments": [
+          "TXT_KEY_AT_WAR_WITH",
+          "Monaco, Venice"
+        ],
+        "argument_count_after_key": 1
+      }
+    },
+    {
+      "id": "C4-QLOCALE.source-2",
+      "rules": [
+        "C4-QLOCALE-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CityStateStatusHelper.lua:25,535-541"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "wars": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "expected": {
+        "call": "Locale.ConvertTextKey",
+        "arguments": [
+          "TXT_KEY_AT_WAR_WITH",
+          "A, B, C"
+        ],
+        "argument_count_after_key": 1
+      }
+    },
+    {
+      "id": "C4-QLOCALE.template-0",
+      "rules": [
+        "C4-QLOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json locale",
+        "localization.db LocalizedText"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "key": "TXT_KEY_AT_WAR_WITH",
+        "language": "en_US",
+        "arguments": [
+          "Monaco"
+        ]
+      },
+      "expected": {
+        "required_positions": [
+          1,
+          2
+        ],
+        "supplied_positions": [
+          1
+        ],
+        "missing_position": 2,
+        "missing_selector": "2_Num"
+      }
+    },
+    {
+      "id": "C4-QLOCALE.template-1",
+      "rules": [
+        "C4-QLOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json locale",
+        "localization.db LocalizedText"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "key": "TXT_KEY_AT_WAR_WITH",
+        "language": "en_US",
+        "arguments": [
+          "Monaco, Venice"
+        ]
+      },
+      "expected": {
+        "required_positions": [
+          1,
+          2
+        ],
+        "supplied_positions": [
+          1
+        ],
+        "missing_position": 2,
+        "missing_selector": "2_Num"
+      }
+    },
+    {
+      "id": "C4-QLOCALE.template-2",
+      "rules": [
+        "C4-QLOCALE-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json locale",
+        "localization.db LocalizedText"
+      ],
+      "assets": [
+        "db/localization.db"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "key": "TXT_KEY_AT_WAR_WITH",
+        "language": "en_US",
+        "arguments": [
+          "A, B, C"
+        ]
+      },
+      "expected": {
+        "required_positions": [
+          1,
+          2
+        ],
+        "supplied_positions": [
+          1
+        ],
+        "missing_position": 2,
+        "missing_selector": "2_Num"
+      }
+    },
+    {
+      "id": "C4-QLOCALE.empty-result-0",
+      "rules": [
+        "C4-QLOCALE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-RETURN",
+        "UI-LOCALE-FORM-OUTPUT",
+        "UI-LOCALE-MISSING-ARGUMENT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll",
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "resolved_template": "At war with {1_enemy} (Warscore: {2_Num})",
+        "arguments": [
+          "Monaco"
+        ]
+      },
+      "expected": {
+        "return_values": [
+          ""
+        ],
+        "utf8_length": 0,
+        "missing_argument_diagnostic": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QLOCALE.empty-result-1",
+      "rules": [
+        "C4-QLOCALE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-RETURN",
+        "UI-LOCALE-FORM-OUTPUT",
+        "UI-LOCALE-MISSING-ARGUMENT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll",
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "resolved_template": "prefix {1_x} suffix",
+        "arguments": []
+      },
+      "expected": {
+        "return_values": [
+          ""
+        ],
+        "utf8_length": 0,
+        "missing_argument_diagnostic": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QLOCALE.empty-result-2",
+      "rules": [
+        "C4-QLOCALE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-RETURN",
+        "UI-LOCALE-FORM-OUTPUT",
+        "UI-LOCALE-MISSING-ARGUMENT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll",
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "resolved_template": "{1_a}/{2_b}/{3_c}",
+        "arguments": [
+          "A",
+          "B"
+        ]
+      },
+      "expected": {
+        "return_values": [
+          ""
+        ],
+        "utf8_length": 0,
+        "missing_argument_diagnostic": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QLOCALE.empty-result-3",
+      "rules": [
+        "C4-QLOCALE-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4O-LOCALE-RETURN",
+        "UI-LOCALE-FORM-OUTPUT",
+        "UI-LOCALE-MISSING-ARGUMENT"
+      ],
+      "assets": [
+        "game/CvLocalizationWin32Final Release.dll",
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "resolved_template": "[COLOR_NEGATIVE_TEXT]At war with {1_enemy} (Warscore: {2_Num})[ENDCOLOR]",
+        "arguments": [
+          "Monaco, Venice"
+        ]
+      },
+      "expected": {
+        "return_values": [
+          ""
+        ],
+        "utf8_length": 0,
+        "missing_argument_diagnostic": true
+      },
+      "confidence": "high"
+    }
+  ]
+}

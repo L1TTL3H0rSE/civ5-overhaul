@@ -1,0 +1,4731 @@
+{
+  "schema": "C4q-data-1",
+  "role": "ANALYST; implementers receive client/spec only",
+  "files": [
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPList.xml",
+      "bytes": 4778,
+      "sha256": "6e9d41bb627a8b7e9838ed8ac29c28ce9f0a0a16b8b49426abeaacb43cc8a977"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "bytes": 9027,
+      "sha256": "453d3521804cd11dd807723560d81a86621182dce4aeba2e07b562b6174b7efd"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml",
+      "bytes": 115815,
+      "sha256": "47e3eab4e7cbf79baa8f781acdf58185045f99bb41ad20699e3f97ee580e873a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "bytes": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "bytes": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "bytes": 13885,
+      "sha256": "dec92e375dbbdbace34c90ccf67f02f587ea4b57214cf085a2c05c8d65731eca"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+      "bytes": 49138,
+      "sha256": "72d8ce60f5ebf28b360de59026f42375063d29c4f87ed238e451e0567330627a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "bytes": 10075,
+      "sha256": "adcbbfe06c5788ddd5d246daa10457f621dded823e6d12bfc35ba02c84653718"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+      "bytes": 23033,
+      "sha256": "e6cebdc850f0007b543b290d70078722c30e59e86f7f3ffec1fa7192b1446455"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "bytes": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiploRelationships.lua",
+      "bytes": 21998,
+      "sha256": "44f7c72b20525a017f1383fd2c1db68d81551b3d9866607c6a5221fbca2d8535"
+    },
+    {
+      "path": "db/modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "db/localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "game/CivilizationV_DX11.exe",
+      "bytes": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+    },
+    {
+      "path": "game/CvLocalizationWin32Final Release.dll",
+      "bytes": 822784,
+      "sha256": "9b783bc3828f3e56b9a117cd59fb4e8957b485da24569deb01a988db4c50eac4"
+    },
+    {
+      "path": "mods/(1) Community Patch/Assets/UI/Blank.dds",
+      "bytes": 132,
+      "sha256": "b690f8c884b069cd32c90d3a023198fea9fc894c5075545e87e2539b1323662c"
+    },
+    {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+      "bytes": 23234,
+      "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b"
+    },
+    {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+      "bytes": 23438,
+      "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04"
+    },
+    {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+      "bytes": 23558,
+      "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml",
+      "bytes": 22723,
+      "sha256": "a887e2ffbf90acafb7d7d70634843d57e3ac911ea0965005b75cf6b5dd87924e"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons_Expansion2.ggxml",
+      "bytes": 13177,
+      "sha256": "fefded85f3e738f10386e029a63c8ed466883cb08ef074ac0bf2998a98c55eeb"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/UI/Art/Fonts/Font Icons/FontIcons_DLC_07.ggxml",
+      "bytes": 893,
+      "sha256": "d4b7a74c6555aef4b4851a888a816109a24a87c837caa15e69ccc478e1683419"
+    },
+    {
+      "path": "mods/(1) Community Patch/Assets/FontIcons/CommunityFontIconAtlas.ggxml",
+      "bytes": 8419,
+      "sha256": "87ab0a67a8f833bb76e68be224e9111e3a44450c594c7098b60a0b13fdb6f8cc"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.xml",
+      "bytes": 8300,
+      "sha256": "3b1fc11584f89d3b56e541aafe0408ede9b79145ae2e3a86ba7769685babfc5e"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/IGE_Window.lua",
+      "bytes": 21442,
+      "sha256": "1fcdbbdecfdd79d74321b931b0f0fd5d1db2cd80cd6c0e22ee30ea53321389c4"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/Localization/IGE_EN_US.xml",
+      "bytes": 23731,
+      "sha256": "10da7a6ab6b3d240ec4b2291aad87cdecedf705aeaa0ed7fdd9f481736dfe3f0"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+      "bytes": 90250,
+      "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd",
+      "access": "read-only public interface declarations"
+    },
+    {
+      "path": "vp-src/CvGameCoreDLLUtil/include/CvEnums.h",
+      "bytes": 108480,
+      "sha256": "3dbc2fd222fd7f3f8435058305774ab0eef23cfc1deb617f231f9f24bc1cf239",
+      "access": "read-only public interface declarations"
+    }
+  ],
+  "source_winners": {
+    "mplist.xml": {
+      "path": "game/Assets/UI/InGame/WorldView/MPList.xml",
+      "bytes": 4778,
+      "sha256": "6e9d41bb627a8b7e9838ed8ac29c28ce9f0a0a16b8b49426abeaacb43cc8a977",
+      "mount": "Assets",
+      "rank": 0
+    },
+    "diplorelationships.xml": {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "bytes": 9027,
+      "sha256": "453d3521804cd11dd807723560d81a86621182dce4aeba2e07b562b6174b7efd",
+      "mount": "game/Assets/DLC/Expansion2/Expansion2.Civ5Pkg:Expansion2:GameplaySkin",
+      "rank": 8
+    },
+    "notificationpanel.xml": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.xml",
+      "bytes": 115815,
+      "sha256": "47e3eab4e7cbf79baa8f781acdf58185045f99bb41ad20699e3f97ee580e873a",
+      "mount": "Modding",
+      "query_index": 1721
+    },
+    "toppanel.lua": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "bytes": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c",
+      "mount": "Modding",
+      "query_index": 1697
+    },
+    "unitpanel.lua": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "bytes": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51",
+      "mount": "Modding",
+      "query_index": 1729
+    },
+    "unitpanel.xml": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "bytes": 13885,
+      "sha256": "dec92e375dbbdbace34c90ccf67f02f587ea4b57214cf085a2c05c8d65731eca",
+      "mount": "Modding",
+      "query_index": 1730
+    },
+    "citystatestatushelper.xml": null,
+    "citystatestatushelper.lua": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateStatusHelper.lua",
+      "bytes": 49138,
+      "sha256": "72d8ce60f5ebf28b360de59026f42375063d29c4f87ed238e451e0567330627a",
+      "mount": "Modding",
+      "query_index": 1703
+    },
+    "toppanel.xml": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "bytes": 10075,
+      "sha256": "adcbbfe06c5788ddd5d246daa10457f621dded823e6d12bfc35ba02c84653718",
+      "mount": "Modding",
+      "query_index": 1698
+    },
+    "mplist.lua": {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+      "bytes": 23033,
+      "sha256": "e6cebdc850f0007b543b290d70078722c30e59e86f7f3ffec1fa7192b1446455",
+      "mount": "Modding",
+      "query_index": 421
+    },
+    "notificationpanel.lua": {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "bytes": 79755,
+      "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9",
+      "mount": "Modding",
+      "query_index": 1720
+    },
+    "diplorelationships.lua": {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/DiploRelationships.lua",
+      "bytes": 21998,
+      "sha256": "44f7c72b20525a017f1383fd2c1db68d81551b3d9866607c6a5221fbca2d8535",
+      "mount": "Modding",
+      "query_index": 1612
+    }
+  },
+  "fonts": {
+    "TwCenMT14": {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "2",
+        "spacing": "6",
+        "count": "195",
+        "height": "14",
+        "ascent": "12",
+        "descent": "4"
+      },
+      "texture_extent": {
+        "width": "512",
+        "height": "512"
+      },
+      "glyphs": {
+        "32": {
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        "46": {
+          "ch": 46,
+          "u": 384,
+          "v": 6,
+          "width": 2,
+          "height": 2,
+          "a": 1,
+          "b": 2,
+          "c": 0,
+          "originx": 1,
+          "originy": 2
+        },
+        "48": {
+          "ch": 48,
+          "u": 438,
+          "v": 6,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        "49": {
+          "ch": 49,
+          "u": 465,
+          "v": 6,
+          "width": 3,
+          "height": 9,
+          "a": 1,
+          "b": 6,
+          "c": 0,
+          "originx": 1,
+          "originy": 9
+        },
+        "50": {
+          "ch": 50,
+          "u": 6,
+          "v": 33,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        "51": {
+          "ch": 51,
+          "u": 33,
+          "v": 33,
+          "width": 6,
+          "height": 9,
+          "a": 1,
+          "b": 7,
+          "c": 0,
+          "originx": 1,
+          "originy": 9
+        },
+        "54": {
+          "ch": 54,
+          "u": 114,
+          "v": 33,
+          "width": 7,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 10
+        },
+        "55": {
+          "ch": 55,
+          "u": 141,
+          "v": 33,
+          "width": 8,
+          "height": 10,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        "56": {
+          "ch": 56,
+          "u": 168,
+          "v": 33,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        "57": {
+          "ch": 57,
+          "u": 195,
+          "v": 33,
+          "width": 7,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        "65": {
+          "ch": 65,
+          "u": 411,
+          "v": 33,
+          "width": 9,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 10
+        },
+        "86": {
+          "ch": 86,
+          "u": 6,
+          "v": 87,
+          "width": 9,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        }
+      }
+    },
+    "TwCenMT16": {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "2",
+        "spacing": "6",
+        "count": "195",
+        "height": "16",
+        "ascent": "14",
+        "descent": "4"
+      },
+      "texture_extent": {
+        "width": "512",
+        "height": "512"
+      },
+      "glyphs": {
+        "32": {
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        "37": {
+          "ch": 37,
+          "u": 146,
+          "v": 6,
+          "width": 14,
+          "height": 11,
+          "a": 0,
+          "b": 14,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "40": {
+          "ch": 40,
+          "u": 230,
+          "v": 6,
+          "width": 4,
+          "height": 15,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "41": {
+          "ch": 41,
+          "u": 258,
+          "v": 6,
+          "width": 4,
+          "height": 15,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "43": {
+          "ch": 43,
+          "u": 314,
+          "v": 6,
+          "width": 9,
+          "height": 9,
+          "a": 1,
+          "b": 10,
+          "c": 0,
+          "originx": 1,
+          "originy": 10
+        },
+        "46": {
+          "ch": 46,
+          "u": 398,
+          "v": 6,
+          "width": 3,
+          "height": 3,
+          "a": 1,
+          "b": 3,
+          "c": 0,
+          "originx": 1,
+          "originy": 3
+        },
+        "47": {
+          "ch": 47,
+          "u": 426,
+          "v": 6,
+          "width": 8,
+          "height": 16,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        "48": {
+          "ch": 48,
+          "u": 454,
+          "v": 6,
+          "width": 9,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "49": {
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        "50": {
+          "ch": 50,
+          "u": 6,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 1,
+          "b": 8,
+          "c": 0,
+          "originx": 1,
+          "originy": 11
+        },
+        "51": {
+          "ch": 51,
+          "u": 34,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "52": {
+          "ch": 52,
+          "u": 62,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "53": {
+          "ch": 53,
+          "u": 90,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "54": {
+          "ch": 54,
+          "u": 118,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        "55": {
+          "ch": 55,
+          "u": 146,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "56": {
+          "ch": 56,
+          "u": 174,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "57": {
+          "ch": 57,
+          "u": 202,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "58": {
+          "ch": 58,
+          "u": 230,
+          "v": 34,
+          "width": 3,
+          "height": 6,
+          "a": 1,
+          "b": 3,
+          "c": 0,
+          "originx": 1,
+          "originy": 6
+        },
+        "65": {
+          "ch": 65,
+          "u": 426,
+          "v": 34,
+          "width": 10,
+          "height": 12,
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        "66": {
+          "ch": 66,
+          "u": 454,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "67": {
+          "ch": 67,
+          "u": 482,
+          "v": 34,
+          "width": 10,
+          "height": 11,
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "84": {
+          "ch": 84,
+          "u": 454,
+          "v": 62,
+          "width": 6,
+          "height": 11,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "86": {
+          "ch": 86,
+          "u": 6,
+          "v": 90,
+          "width": 10,
+          "height": 11,
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        "110": {
+          "ch": 110,
+          "u": 174,
+          "v": 118,
+          "width": 7,
+          "height": 7,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 7
+        },
+        "114": {
+          "ch": 114,
+          "u": 286,
+          "v": 118,
+          "width": 5,
+          "height": 7,
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "originx": 0,
+          "originy": 7
+        },
+        "117": {
+          "ch": 117,
+          "u": 370,
+          "v": 118,
+          "width": 7,
+          "height": 7,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 7
+        }
+      }
+    },
+    "TwCenMT20": {
+      "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "5",
+        "spacing": "6",
+        "count": "195",
+        "height": "20",
+        "ascent": "18",
+        "descent": "5"
+      },
+      "texture_extent": {
+        "width": "512",
+        "height": "512"
+      },
+      "glyphs": {
+        "32": {
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        "46": {
+          "ch": 46,
+          "u": 454,
+          "v": 6,
+          "width": 3,
+          "height": 3,
+          "a": 1,
+          "b": 4,
+          "c": 0,
+          "originx": 1,
+          "originy": 3
+        },
+        "65": {
+          "ch": 65,
+          "u": 38,
+          "v": 70,
+          "width": 12,
+          "height": 13,
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "originx": 0,
+          "originy": 13
+        },
+        "86": {
+          "ch": 86,
+          "u": 198,
+          "v": 102,
+          "width": 12,
+          "height": 13,
+          "a": 0,
+          "b": 12,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        }
+      }
+    },
+    "FontIcons": {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "79",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      },
+      "texture_extent": {
+        "width": "256",
+        "height": "256"
+      },
+      "glyphs": {
+        "2": {
+          "ch": 2,
+          "u": 22,
+          "v": 0,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "3": {
+          "ch": 3,
+          "u": 44,
+          "v": 0,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "6": {
+          "ch": 6,
+          "u": 110,
+          "v": 0,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "31": {
+          "ch": 31,
+          "u": 176,
+          "v": 44,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "32": {
+          "ch": 32,
+          "u": 198,
+          "v": 44,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "35": {
+          "ch": 35,
+          "u": 22,
+          "v": 66,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "46": {
+          "ch": 46,
+          "u": 22,
+          "v": 88,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "54": {
+          "ch": 54,
+          "u": 198,
+          "v": 88,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "58": {
+          "ch": 58,
+          "u": 44,
+          "v": 110,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "59": {
+          "ch": 59,
+          "u": 66,
+          "v": 110,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "65": {
+          "ch": 65,
+          "u": 198,
+          "v": 110,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "86": {
+          "ch": 86,
+          "u": 176,
+          "v": 154,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "111": {
+          "ch": 111,
+          "u": 0,
+          "v": 220,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "113": {
+          "ch": 113,
+          "u": 44,
+          "v": 220,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "114": {
+          "ch": 114,
+          "u": 66,
+          "v": 220,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      }
+    },
+    "FontIcons_Expansion2": {
+      "path": "game/Assets/DLC/Expansion2/UI/Fonts/Font Icons/FontIcons_Expansion2.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "79",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      },
+      "texture_extent": {
+        "width": "256",
+        "height": "256"
+      },
+      "glyphs": {
+        "32": {
+          "ch": 32,
+          "u": 198,
+          "v": 44,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "46": {
+          "ch": 46,
+          "u": 22,
+          "v": 88,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "65": {
+          "ch": 65,
+          "u": 198,
+          "v": 110,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "86": {
+          "ch": 86,
+          "u": 176,
+          "v": 154,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      }
+    },
+    "FontIcons_DLC_07": {
+      "path": "game/Assets/DLC/Shared/UI/Art/Fonts/Font Icons/FontIcons_DLC_07.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "2",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      },
+      "texture_extent": {
+        "width": "44",
+        "height": "22"
+      },
+      "glyphs": {}
+    },
+    "CommunityFontIconAtlas": {
+      "path": "mods/(1) Community Patch/Assets/FontIcons/CommunityFontIconAtlas.ggxml",
+      "metrics": {
+        "fudgeadv": "0",
+        "ascadj": "-6",
+        "spacing": "0",
+        "count": "79",
+        "height": "0",
+        "ascent": "0",
+        "descent": "0"
+      },
+      "texture_extent": {
+        "width": "256",
+        "height": "192"
+      },
+      "glyphs": {
+        "46": {
+          "ch": 46,
+          "u": 22,
+          "v": 96,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        "65": {
+          "ch": 65,
+          "u": 220,
+          "v": 120,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      }
+    }
+  },
+  "icons": {
+    "ICON_RESEARCH": {
+      "font": "FontIcons",
+      "glyph": 2
+    },
+    "ICON_GOLD": {
+      "font": "FontIcons",
+      "glyph": 3
+    },
+    "ICON_CULTURE": {
+      "font": "FontIcons",
+      "glyph": 6
+    },
+    "ICON_HAPPINESS_1": {
+      "font": "FontIcons",
+      "glyph": 31
+    },
+    "ICON_GOLDEN_AGE": {
+      "font": "FontIcons",
+      "glyph": 35
+    },
+    "ICON_CAPITAL": {
+      "font": "FontIcons",
+      "glyph": 54
+    },
+    "ICON_PEACE": {
+      "font": "FontIcons",
+      "glyph": 58
+    },
+    "ICON_TRADE": {
+      "font": "FontIcons",
+      "glyph": 59
+    },
+    "ICON_SILVER_FIST": {
+      "font": "FontIcons",
+      "glyph": 111
+    },
+    "ICON_TOURISM": {
+      "font": "FontIcons",
+      "glyph": 113
+    },
+    "ICON_INTERNATIONAL_TRADE": {
+      "font": "FontIcons",
+      "glyph": 114
+    }
+  },
+  "text_samples": [
+    {
+      "id": "SciencePerTurn",
+      "font": "TwCenMT16",
+      "text": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+      "calculated_size": [
+        55,
+        12
+      ],
+      "c4p_size": [
+        55,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 43,
+          "u": 314,
+          "v": 6,
+          "width": 9,
+          "height": 9,
+          "a": 1,
+          "b": 10,
+          "c": 0,
+          "originx": 1,
+          "originy": 10
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 54,
+          "u": 118,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "FontIcons",
+          "ch": 2,
+          "u": 22,
+          "v": 0,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "ScienceTurns",
+      "font": "TwCenMT14",
+      "text": "[COLOR_RESEARCH_STORED]7[ENDCOLOR]",
+      "calculated_size": [
+        7,
+        10
+      ],
+      "c4p_size": [
+        7,
+        10
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT14",
+          "ch": 55,
+          "u": 141,
+          "v": 33,
+          "width": 8,
+          "height": 10,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        }
+      ]
+    },
+    {
+      "id": "CultureString",
+      "font": "TwCenMT16",
+      "text": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+      "calculated_size": [
+        51,
+        12
+      ],
+      "c4p_size": [
+        51,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 43,
+          "u": 314,
+          "v": 6,
+          "width": 9,
+          "height": 9,
+          "a": 1,
+          "b": 10,
+          "c": 0,
+          "originx": 1,
+          "originy": 10
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 50,
+          "u": 6,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 1,
+          "b": 8,
+          "c": 0,
+          "originx": 1,
+          "originy": 11
+        },
+        {
+          "font": "FontIcons",
+          "ch": 6,
+          "u": 110,
+          "v": 0,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "CultureTurns",
+      "font": "TwCenMT14",
+      "text": "[COLOR:255:75:255:255]36[ENDCOLOR]",
+      "calculated_size": [
+        16,
+        10
+      ],
+      "c4p_size": [
+        16,
+        10
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT14",
+          "ch": 51,
+          "u": 33,
+          "v": 33,
+          "width": 6,
+          "height": 9,
+          "a": 1,
+          "b": 7,
+          "c": 0,
+          "originx": 1,
+          "originy": 9
+        },
+        {
+          "font": "TwCenMT14",
+          "ch": 54,
+          "u": 114,
+          "v": 33,
+          "width": 7,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 10
+        }
+      ]
+    },
+    {
+      "id": "FaithString",
+      "font": "TwCenMT16",
+      "text": "+16[ICON_PEACE]",
+      "calculated_size": [
+        51,
+        12
+      ],
+      "c4p_size": [
+        51,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 43,
+          "u": 314,
+          "v": 6,
+          "width": 9,
+          "height": 9,
+          "a": 1,
+          "b": 10,
+          "c": 0,
+          "originx": 1,
+          "originy": 10
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 54,
+          "u": 118,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "FontIcons",
+          "ch": 58,
+          "u": 44,
+          "v": 110,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "FaithTurns",
+      "font": "TwCenMT14",
+      "text": "30",
+      "calculated_size": [
+        16,
+        10
+      ],
+      "c4p_size": [
+        16,
+        10
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT14",
+          "ch": 51,
+          "u": 33,
+          "v": 33,
+          "width": 6,
+          "height": 9,
+          "a": 1,
+          "b": 7,
+          "c": 0,
+          "originx": 1,
+          "originy": 9
+        },
+        {
+          "font": "TwCenMT14",
+          "ch": 48,
+          "u": 438,
+          "v": 6,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        }
+      ]
+    },
+    {
+      "id": "GoldPerTurn",
+      "font": "TwCenMT16",
+      "text": "[COLOR:255:235:0:255]+14[ICON_GOLD]62[/COLOR]",
+      "calculated_size": [
+        69,
+        12
+      ],
+      "c4p_size": [
+        69,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 43,
+          "u": 314,
+          "v": 6,
+          "width": 9,
+          "height": 9,
+          "a": 1,
+          "b": 10,
+          "c": 0,
+          "originx": 1,
+          "originy": 10
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 52,
+          "u": 62,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "FontIcons",
+          "ch": 3,
+          "u": 44,
+          "v": 0,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 54,
+          "u": 118,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 50,
+          "u": 6,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 1,
+          "b": 8,
+          "c": 0,
+          "originx": 1,
+          "originy": 11
+        }
+      ]
+    },
+    {
+      "id": "HappinessString",
+      "font": "TwCenMT16",
+      "text": "[ICON_HAPPINESS_1][COLOR_FONT_GREEN]96%[ENDCOLOR] ([COLOR_POSITIVE_TEXT]27[ENDCOLOR]/[COLOR_NEGATIVE_TEXT]14[ENDCOLOR])",
+      "calculated_size": [
+        109,
+        12
+      ],
+      "c4p_size": [
+        109,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "FontIcons",
+          "ch": 31,
+          "u": 176,
+          "v": 44,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 57,
+          "u": 202,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 54,
+          "u": 118,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 37,
+          "u": 146,
+          "v": 6,
+          "width": 14,
+          "height": 11,
+          "a": 0,
+          "b": 14,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 40,
+          "u": 230,
+          "v": 6,
+          "width": 4,
+          "height": 15,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 50,
+          "u": 6,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 1,
+          "b": 8,
+          "c": 0,
+          "originx": 1,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 55,
+          "u": 146,
+          "v": 34,
+          "width": 9,
+          "height": 12,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 47,
+          "u": 426,
+          "v": 6,
+          "width": 8,
+          "height": 16,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 52,
+          "u": 62,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 41,
+          "u": 258,
+          "v": 6,
+          "width": 4,
+          "height": 15,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        }
+      ]
+    },
+    {
+      "id": "GoldenAgeString",
+      "font": "TwCenMT16",
+      "text": "[ICON_GOLDEN_AGE]",
+      "calculated_size": [
+        22,
+        12
+      ],
+      "c4p_size": [
+        22,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "FontIcons",
+          "ch": 35,
+          "u": 22,
+          "v": 66,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "HappyTurns",
+      "font": "TwCenMT14",
+      "text": "290",
+      "calculated_size": [
+        24,
+        10
+      ],
+      "c4p_size": [
+        24,
+        10
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT14",
+          "ch": 50,
+          "u": 6,
+          "v": 33,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        {
+          "font": "TwCenMT14",
+          "ch": 57,
+          "u": 195,
+          "v": 33,
+          "width": 7,
+          "height": 10,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        {
+          "font": "TwCenMT14",
+          "ch": 48,
+          "u": 438,
+          "v": 6,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        }
+      ]
+    },
+    {
+      "id": "UnitSupplyString",
+      "font": "TwCenMT16",
+      "text": "  [ICON_SILVER_FIST] 3/13",
+      "calculated_size": [
+        67,
+        12
+      ],
+      "c4p_size": [
+        67,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "FontIcons",
+          "ch": 111,
+          "u": 0,
+          "v": 220,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 51,
+          "u": 34,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 47,
+          "u": 426,
+          "v": 6,
+          "width": 8,
+          "height": 16,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 51,
+          "u": 34,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        }
+      ]
+    },
+    {
+      "id": "space-label",
+      "font": "TwCenMT16",
+      "text": " ",
+      "calculated_size": [
+        4,
+        12
+      ],
+      "c4p_size": [
+        4,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        }
+      ]
+    },
+    {
+      "id": "CurrentTime",
+      "font": "TwCenMT16",
+      "text": "05:41",
+      "calculated_size": [
+        39,
+        12
+      ],
+      "c4p_size": [
+        39,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 48,
+          "u": 454,
+          "v": 6,
+          "width": 9,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 53,
+          "u": 90,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 58,
+          "u": 230,
+          "v": 34,
+          "width": 3,
+          "height": 6,
+          "a": 1,
+          "b": 3,
+          "c": 0,
+          "originx": 1,
+          "originy": 6
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 52,
+          "u": 62,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        }
+      ]
+    },
+    {
+      "id": "CurrentDate",
+      "font": "TwCenMT16",
+      "text": "800 BC",
+      "calculated_size": [
+        48,
+        12
+      ],
+      "c4p_size": [
+        48,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 56,
+          "u": 174,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 48,
+          "u": 454,
+          "v": 6,
+          "width": 9,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 48,
+          "u": 454,
+          "v": 6,
+          "width": 9,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 66,
+          "u": 454,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 67,
+          "u": 482,
+          "v": 34,
+          "width": 10,
+          "height": 11,
+          "a": 0,
+          "b": 10,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        }
+      ]
+    },
+    {
+      "id": "CurrentTurn",
+      "font": "TwCenMT16",
+      "text": "Turn: 128",
+      "calculated_size": [
+        60,
+        12
+      ],
+      "c4p_size": [
+        60,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 84,
+          "u": 454,
+          "v": 62,
+          "width": 6,
+          "height": 11,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 117,
+          "u": 370,
+          "v": 118,
+          "width": 7,
+          "height": 7,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 7
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 114,
+          "u": 286,
+          "v": 118,
+          "width": 5,
+          "height": 7,
+          "a": 0,
+          "b": 5,
+          "c": 0,
+          "originx": 0,
+          "originy": 7
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 110,
+          "u": 174,
+          "v": 118,
+          "width": 7,
+          "height": 7,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 7
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 58,
+          "u": 230,
+          "v": 34,
+          "width": 3,
+          "height": 6,
+          "a": 1,
+          "b": 3,
+          "c": 0,
+          "originx": 1,
+          "originy": 6
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 50,
+          "u": 6,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 1,
+          "b": 8,
+          "c": 0,
+          "originx": 1,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 56,
+          "u": 174,
+          "v": 34,
+          "width": 8,
+          "height": 11,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        }
+      ]
+    },
+    {
+      "id": "InternationalTradeRoutes",
+      "font": "TwCenMT16",
+      "text": "[COLOR_POSITIVE_TEXT]0/1[ENDCOLOR] [ICON_INTERNATIONAL_TRADE]",
+      "calculated_size": [
+        52,
+        12
+      ],
+      "c4p_size": [
+        52,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 48,
+          "u": 454,
+          "v": 6,
+          "width": 9,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 47,
+          "u": 426,
+          "v": 6,
+          "width": 8,
+          "height": 16,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 12
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 49,
+          "u": 482,
+          "v": 6,
+          "width": 4,
+          "height": 11,
+          "a": 2,
+          "b": 7,
+          "c": 0,
+          "originx": 2,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "FontIcons",
+          "ch": 114,
+          "u": 66,
+          "v": 220,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "LuxuryResources",
+      "font": "TwCenMT16",
+      "text": "[ICON_TRADE]",
+      "calculated_size": [
+        22,
+        12
+      ],
+      "c4p_size": [
+        22,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "FontIcons",
+          "ch": 59,
+          "u": 66,
+          "v": 110,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "TourismString",
+      "font": "TwCenMT16",
+      "text": "+0 [ICON_TOURISM]",
+      "calculated_size": [
+        46,
+        12
+      ],
+      "c4p_size": [
+        46,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT16",
+          "ch": 43,
+          "u": 314,
+          "v": 6,
+          "width": 9,
+          "height": 9,
+          "a": 1,
+          "b": 10,
+          "c": 0,
+          "originx": 1,
+          "originy": 10
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 48,
+          "u": 454,
+          "v": 6,
+          "width": 9,
+          "height": 11,
+          "a": 0,
+          "b": 9,
+          "c": 0,
+          "originx": 0,
+          "originy": 11
+        },
+        {
+          "font": "TwCenMT16",
+          "ch": 32,
+          "u": 6,
+          "v": 6,
+          "width": 0,
+          "height": 0,
+          "a": 0,
+          "b": 4,
+          "c": 0,
+          "originx": 0,
+          "originy": 0
+        },
+        {
+          "font": "FontIcons",
+          "ch": 113,
+          "u": 44,
+          "v": 220,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "InstantYieldsIcon",
+      "font": "TwCenMT16",
+      "text": "[ICON_CAPITAL]",
+      "calculated_size": [
+        22,
+        12
+      ],
+      "c4p_size": [
+        22,
+        12
+      ],
+      "glyphs": [
+        {
+          "font": "FontIcons",
+          "ch": 54,
+          "u": 198,
+          "v": 88,
+          "width": 22,
+          "height": 22,
+          "a": 0,
+          "b": 22,
+          "c": 0,
+          "originx": 0,
+          "originy": 22
+        }
+      ]
+    },
+    {
+      "id": "GpTurns",
+      "font": "TwCenMT14",
+      "text": "[COLOR:255:234:128:255]187[ENDCOLOR]",
+      "calculated_size": [
+        22,
+        10
+      ],
+      "c4p_size": [
+        22,
+        10
+      ],
+      "glyphs": [
+        {
+          "font": "TwCenMT14",
+          "ch": 49,
+          "u": 465,
+          "v": 6,
+          "width": 3,
+          "height": 9,
+          "a": 1,
+          "b": 6,
+          "c": 0,
+          "originx": 1,
+          "originy": 9
+        },
+        {
+          "font": "TwCenMT14",
+          "ch": 56,
+          "u": 168,
+          "v": 33,
+          "width": 7,
+          "height": 9,
+          "a": 0,
+          "b": 8,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        },
+        {
+          "font": "TwCenMT14",
+          "ch": 55,
+          "u": 141,
+          "v": 33,
+          "width": 8,
+          "height": 10,
+          "a": 0,
+          "b": 7,
+          "c": 0,
+          "originx": 0,
+          "originy": 9
+        }
+      ]
+    }
+  ],
+  "layout_scenarios": [
+    {
+      "id": "TopPanelInfoStack",
+      "growth": "Right",
+      "padding": 0,
+      "flow_origin": [
+        4,
+        6
+      ],
+      "children": [
+        {
+          "id": "SciencePerTurn",
+          "source_child_index": 0,
+          "size": [
+            55,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+          "flow": 0,
+          "expected_rect": [
+            4.0,
+            6.0,
+            55,
+            12
+          ],
+          "c4p_rect": [
+            4,
+            6,
+            55,
+            12
+          ]
+        },
+        {
+          "id": "ScienceTurns",
+          "source_child_index": 1,
+          "size": [
+            7,
+            10
+          ],
+          "offset": [
+            0.0,
+            9.0
+          ],
+          "text": "[COLOR_RESEARCH_STORED]7[ENDCOLOR]",
+          "flow": 55.0,
+          "expected_rect": [
+            59.0,
+            15.0,
+            7,
+            10
+          ],
+          "c4p_rect": [
+            59,
+            6,
+            7,
+            10
+          ]
+        },
+        {
+          "id": "ScienceBox",
+          "source_child_index": 2,
+          "size": [
+            6,
+            30
+          ],
+          "offset": [
+            0.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": 62.0,
+          "expected_rect": [
+            66.0,
+            0.0,
+            6,
+            30
+          ],
+          "c4p_rect": [
+            66,
+            6,
+            6,
+            30
+          ]
+        },
+        {
+          "id": "anonymous-4",
+          "source_child_index": 4,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 68.0,
+          "expected_rect": [
+            72.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "CultureString",
+          "source_child_index": 5,
+          "size": [
+            51,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+          "flow": 78.0,
+          "expected_rect": [
+            82.0,
+            6.0,
+            51,
+            12
+          ],
+          "c4p_rect": [
+            82,
+            6,
+            51,
+            12
+          ]
+        },
+        {
+          "id": "CultureTurns",
+          "source_child_index": 6,
+          "size": [
+            16,
+            10
+          ],
+          "offset": [
+            0.0,
+            9.0
+          ],
+          "text": "[COLOR:255:75:255:255]36[ENDCOLOR]",
+          "flow": 129.0,
+          "expected_rect": [
+            133.0,
+            15.0,
+            16,
+            10
+          ],
+          "c4p_rect": [
+            133,
+            6,
+            16,
+            10
+          ]
+        },
+        {
+          "id": "CultureBox",
+          "source_child_index": 7,
+          "size": [
+            6,
+            30
+          ],
+          "offset": [
+            0.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": 145.0,
+          "expected_rect": [
+            149.0,
+            0.0,
+            6,
+            30
+          ],
+          "c4p_rect": [
+            149,
+            6,
+            6,
+            30
+          ]
+        },
+        {
+          "id": "anonymous-8",
+          "source_child_index": 8,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 151.0,
+          "expected_rect": [
+            155.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "FaithString",
+          "source_child_index": 9,
+          "size": [
+            51,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "+16[ICON_PEACE]",
+          "flow": 161.0,
+          "expected_rect": [
+            165.0,
+            6.0,
+            51,
+            12
+          ],
+          "c4p_rect": [
+            165,
+            6,
+            51,
+            12
+          ]
+        },
+        {
+          "id": "FaithIcon",
+          "source_child_index": 10,
+          "size": [
+            45,
+            45
+          ],
+          "offset": [
+            -7,
+            -17
+          ],
+          "text": "[ICON_PROPHET_TP]",
+          "flow": 212.0,
+          "expected_rect": [
+            209.0,
+            -11,
+            45,
+            45
+          ],
+          "c4p_rect": [
+            216,
+            6,
+            45,
+            45
+          ]
+        },
+        {
+          "id": "FaithTurns",
+          "source_child_index": 11,
+          "size": [
+            16,
+            10
+          ],
+          "offset": [
+            -12,
+            9
+          ],
+          "text": "30",
+          "flow": 250.0,
+          "expected_rect": [
+            242.0,
+            15,
+            16,
+            10
+          ],
+          "c4p_rect": [
+            261,
+            6,
+            16,
+            10
+          ]
+        },
+        {
+          "id": "FaithBox",
+          "source_child_index": 12,
+          "size": [
+            6,
+            30
+          ],
+          "offset": [
+            0.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": 254.0,
+          "expected_rect": [
+            258.0,
+            0.0,
+            6,
+            30
+          ],
+          "c4p_rect": [
+            277,
+            6,
+            6,
+            30
+          ]
+        },
+        {
+          "id": "anonymous-13",
+          "source_child_index": 13,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 260.0,
+          "expected_rect": [
+            264.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "GoldPerTurn",
+          "source_child_index": 14,
+          "size": [
+            69,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "[COLOR:255:235:0:255]+14[ICON_GOLD]62[/COLOR]",
+          "flow": 270.0,
+          "expected_rect": [
+            274.0,
+            6.0,
+            69,
+            12
+          ],
+          "c4p_rect": [
+            293,
+            6,
+            69,
+            12
+          ]
+        },
+        {
+          "id": "anonymous-15",
+          "source_child_index": 15,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 339.0,
+          "expected_rect": [
+            343.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "HappinessString",
+          "source_child_index": 16,
+          "size": [
+            109,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "[ICON_HAPPINESS_1][COLOR_FONT_GREEN]96%[ENDCOLOR] ([COLOR_POSITIVE_TEXT]27[ENDCOLOR]/[COLOR_NEGATIVE_TEXT]14[ENDCOLOR])",
+          "flow": 349.0,
+          "expected_rect": [
+            353.0,
+            6.0,
+            109,
+            12
+          ],
+          "c4p_rect": [
+            372,
+            6,
+            109,
+            12
+          ]
+        },
+        {
+          "id": "anonymous-17",
+          "source_child_index": 17,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 458.0,
+          "expected_rect": [
+            462.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "GoldenAgeString",
+          "source_child_index": 18,
+          "size": [
+            22,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "[ICON_GOLDEN_AGE]",
+          "flow": 468.0,
+          "expected_rect": [
+            472.0,
+            6.0,
+            22,
+            12
+          ],
+          "c4p_rect": [
+            491,
+            6,
+            22,
+            12
+          ]
+        },
+        {
+          "id": "HappyTurns",
+          "source_child_index": 19,
+          "size": [
+            24,
+            10
+          ],
+          "offset": [
+            0.0,
+            9.0
+          ],
+          "text": "290",
+          "flow": 490.0,
+          "expected_rect": [
+            494.0,
+            15.0,
+            24,
+            10
+          ],
+          "c4p_rect": [
+            513,
+            6,
+            24,
+            10
+          ]
+        },
+        {
+          "id": "HappyBox",
+          "source_child_index": 20,
+          "size": [
+            6,
+            30
+          ],
+          "offset": [
+            0.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": 514.0,
+          "expected_rect": [
+            518.0,
+            0.0,
+            6,
+            30
+          ],
+          "c4p_rect": [
+            537,
+            6,
+            6,
+            30
+          ]
+        },
+        {
+          "id": "anonymous-21",
+          "source_child_index": 21,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 520.0,
+          "expected_rect": [
+            524.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "UnitSupplyString",
+          "source_child_index": 22,
+          "size": [
+            67,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "  [ICON_SILVER_FIST] 3/13",
+          "flow": 530.0,
+          "expected_rect": [
+            534.0,
+            6.0,
+            67,
+            12
+          ],
+          "c4p_rect": [
+            553,
+            6,
+            67,
+            12
+          ]
+        },
+        {
+          "id": "anonymous-26",
+          "source_child_index": 26,
+          "size": [
+            10.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": 597.0,
+          "expected_rect": [
+            601.0,
+            6.0,
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "id": "anonymous-27",
+          "source_child_index": 27,
+          "size": [
+            4,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": " ",
+          "flow": 607.0,
+          "expected_rect": [
+            611.0,
+            6.0,
+            4,
+            12
+          ]
+        }
+      ],
+      "calculated_size": [
+        611.0,
+        62
+      ],
+      "stack_rect": [
+        4,
+        6,
+        611.0,
+        62
+      ],
+      "background_width": 626.0
+    },
+    {
+      "id": "TopPanelDiploStack",
+      "growth": "Left",
+      "padding": 10,
+      "flow_origin": [
+        1917,
+        6
+      ],
+      "children": [
+        {
+          "id": "MenuButton",
+          "source_child_index": 0,
+          "size": [
+            28,
+            28
+          ],
+          "offset": [
+            0.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": -38.0,
+          "expected_rect": [
+            1879.0,
+            0.0,
+            28,
+            28
+          ],
+          "c4p_rect": [
+            1228,
+            6,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "CivilopediaButton",
+          "source_child_index": 1,
+          "size": [
+            28,
+            28
+          ],
+          "offset": [
+            0.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": -76.0,
+          "expected_rect": [
+            1841.0,
+            0.0,
+            28,
+            28
+          ],
+          "c4p_rect": [
+            1266,
+            6,
+            28,
+            28
+          ]
+        },
+        {
+          "id": "CurrentTime",
+          "source_child_index": 2,
+          "size": [
+            39,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "05:41",
+          "flow": -125.0,
+          "expected_rect": [
+            1792.0,
+            6.0,
+            39,
+            12
+          ],
+          "c4p_rect": [
+            1304,
+            6,
+            39,
+            12
+          ]
+        },
+        {
+          "id": "CurrentDate",
+          "source_child_index": 3,
+          "size": [
+            48,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "800 BC",
+          "flow": -183.0,
+          "expected_rect": [
+            1734.0,
+            6.0,
+            48,
+            12
+          ],
+          "c4p_rect": [
+            1353,
+            6,
+            48,
+            12
+          ]
+        },
+        {
+          "id": "CurrentTurn",
+          "source_child_index": 4,
+          "size": [
+            60,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "Turn: 128",
+          "flow": -253.0,
+          "expected_rect": [
+            1664.0,
+            6.0,
+            60,
+            12
+          ],
+          "c4p_rect": [
+            1411,
+            6,
+            60,
+            12
+          ]
+        },
+        {
+          "id": "InternationalTradeRoutes",
+          "source_child_index": 6,
+          "size": [
+            52,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "[COLOR_POSITIVE_TEXT]0/1[ENDCOLOR] [ICON_INTERNATIONAL_TRADE]",
+          "flow": -315.0,
+          "expected_rect": [
+            1602.0,
+            6.0,
+            52,
+            12
+          ],
+          "c4p_rect": [
+            1481,
+            6,
+            52,
+            12
+          ]
+        },
+        {
+          "id": "LuxuryResources",
+          "source_child_index": 7,
+          "size": [
+            22,
+            12
+          ],
+          "offset": [
+            -6.0,
+            0.0
+          ],
+          "text": "[ICON_TRADE]",
+          "flow": -341.0,
+          "expected_rect": [
+            1570.0,
+            6.0,
+            22,
+            12
+          ],
+          "c4p_rect": [
+            1543,
+            6,
+            22,
+            12
+          ]
+        },
+        {
+          "id": "ResourceImage-0",
+          "size": [
+            45,
+            45
+          ],
+          "offset": [
+            -18,
+            -13
+          ],
+          "texture": "VPResourceAtlas_045.dds",
+          "source_child_index": "insert-at-8; final retained order",
+          "flow": -378.0,
+          "expected_rect": [
+            1521.0,
+            -7,
+            45,
+            45
+          ]
+        },
+        {
+          "id": "ResourceImage-1",
+          "size": [
+            45,
+            45
+          ],
+          "offset": [
+            -18,
+            -13
+          ],
+          "texture": "Resources360.dds",
+          "source_child_index": "insert-at-8; final retained order",
+          "flow": -415.0,
+          "expected_rect": [
+            1484.0,
+            -7,
+            45,
+            45
+          ]
+        },
+        {
+          "id": "ResourceImage-2",
+          "size": [
+            45,
+            45
+          ],
+          "offset": [
+            -18,
+            -13
+          ],
+          "texture": "Resources360.dds",
+          "source_child_index": "insert-at-8; final retained order",
+          "flow": -452.0,
+          "expected_rect": [
+            1447.0,
+            -7,
+            45,
+            45
+          ]
+        },
+        {
+          "id": "anonymous-8",
+          "source_child_index": 8,
+          "size": [
+            1.0,
+            1.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": null,
+          "flow": -463.0,
+          "expected_rect": [
+            1454.0,
+            6.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "id": "TourismString",
+          "source_child_index": 9,
+          "size": [
+            46,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "+0 [ICON_TOURISM]",
+          "flow": -519.0,
+          "expected_rect": [
+            1398.0,
+            6.0,
+            46,
+            12
+          ],
+          "c4p_rect": [
+            1751,
+            6,
+            46,
+            12
+          ]
+        },
+        {
+          "id": "InstantYieldsIcon",
+          "source_child_index": 10,
+          "size": [
+            22,
+            12
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "text": "[ICON_CAPITAL]",
+          "flow": -551.0,
+          "expected_rect": [
+            1366.0,
+            6.0,
+            22,
+            12
+          ],
+          "c4p_rect": [
+            1807,
+            6,
+            22,
+            12
+          ]
+        },
+        {
+          "id": "GpBox",
+          "source_child_index": 11,
+          "size": [
+            6,
+            30
+          ],
+          "offset": [
+            -9.0,
+            -6.0
+          ],
+          "text": null,
+          "flow": -558.0,
+          "expected_rect": [
+            1350.0,
+            0.0,
+            6,
+            30
+          ],
+          "c4p_rect": [
+            1839,
+            6,
+            6,
+            30
+          ]
+        },
+        {
+          "id": "GpTurns",
+          "source_child_index": 12,
+          "size": [
+            22,
+            10
+          ],
+          "offset": [
+            -14.0,
+            9.0
+          ],
+          "text": "[COLOR:255:234:128:255]187[ENDCOLOR]",
+          "flow": -576.0,
+          "expected_rect": [
+            1327.0,
+            15.0,
+            22,
+            10
+          ],
+          "c4p_rect": [
+            1855,
+            6,
+            22,
+            10
+          ]
+        },
+        {
+          "id": "GpIcon",
+          "source_child_index": 13,
+          "size": [
+            30,
+            30
+          ],
+          "offset": [
+            -5,
+            -8
+          ],
+          "text": "[ICON_GREAT_MERCHANT]",
+          "flow": -611.0,
+          "expected_rect": [
+            1301.0,
+            -2,
+            30,
+            30
+          ],
+          "c4p_rect": [
+            1887,
+            6,
+            30,
+            30
+          ]
+        }
+      ],
+      "calculated_size": [
+        611.0,
+        58
+      ],
+      "stack_rect": [
+        1306.0,
+        6,
+        611.0,
+        58
+      ],
+      "background_width": 626.0
+    }
+  ],
+  "bars": [
+    {
+      "id": "ScienceBarShadow",
+      "percent_binary32": 0.3880891799926758,
+      "foreground_local_rect": [
+        0,
+        18,
+        4,
+        12
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "ScienceBar",
+      "percent_binary32": 0.28401273488998413,
+      "foreground_local_rect": [
+        0,
+        21,
+        4,
+        9
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "CultureBarShadow",
+      "percent_binary32": 0.5466223955154419,
+      "foreground_local_rect": [
+        0,
+        14,
+        4,
+        16
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "CultureBar",
+      "percent_binary32": 0.5333333611488342,
+      "foreground_local_rect": [
+        0,
+        14,
+        4,
+        16
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "FaithBarShadow",
+      "percent_binary32": 0.6175000071525574,
+      "foreground_local_rect": [
+        0,
+        11,
+        4,
+        19
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "FaithBar",
+      "percent_binary32": 0.6041666865348816,
+      "foreground_local_rect": [
+        0,
+        12,
+        4,
+        18
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "HappyBarShadow",
+      "percent_binary32": 0.09444444626569748,
+      "foreground_local_rect": [
+        0,
+        27,
+        4,
+        3
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "HappyBar",
+      "percent_binary32": 0.09130434691905975,
+      "foreground_local_rect": [
+        0,
+        27,
+        4,
+        3
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "GpBarShadow",
+      "percent_binary32": 0.1733333319425583,
+      "foreground_local_rect": [
+        0,
+        25,
+        4,
+        5
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "GpBar",
+      "percent_binary32": 0.1688888818025589,
+      "foreground_local_rect": [
+        0,
+        25,
+        4,
+        5
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    }
+  ],
+  "c4p_receipt": {
+    "artifact": "m2-controls-frame-1.json",
+    "sha256": "b975c6d3868d396955f4799c8fb0a49e68b6021123e0bc903e251f08b4015c81",
+    "physical_viewport": [
+      3834,
+      2120
+    ],
+    "scale": 2,
+    "qualification": "retained client result, NOT original-client measurement"
+  },
+  "limits": [
+    "Layout values are calculations from native contracts plus frozen C4p text/visibility/size inputs, not an executed original frame.",
+    "Faith offsets selected by the sole matching ICON_PROPHET_TP source branch; GpIcon uses the matching text-icon branch.",
+    "No engine or game executed; GPU pixels and actual selected font pages require later measurement."
+  ],
+  "blank_scan": {
+    "loose": [
+      {
+        "path": "game/Assets/DLC/UI_bc1/Art/Blank.dds",
+        "bytes": 132,
+        "sha256": "b690f8c884b069cd32c90d3a023198fea9fc894c5075545e87e2539b1323662c"
+      },
+      {
+        "path": "mods/(1) Community Patch/Assets/UI/Blank.dds",
+        "bytes": 132,
+        "sha256": "b690f8c884b069cd32c90d3a023198fea9fc894c5075545e87e2539b1323662c"
+      }
+    ],
+    "packages": [
+      {
+        "path": "game/Resource/Common/AncientWondersModels.fpk",
+        "bytes": 1920596,
+        "entries": 81,
+        "table_sha256": "72c1be7357327a31c686a4cc7b4865e736b8f189ae16917d07c8eb121be8eb73"
+      },
+      {
+        "path": "game/Resource/Common/BabylonianModels.fpk",
+        "bytes": 6271324,
+        "entries": 118,
+        "table_sha256": "4ea1a5de5db4937ab78fa56d61b5d5eba83c404973742927e7ccf88236ee6216"
+      },
+      {
+        "path": "game/Resource/Common/BuildingModels.fpk",
+        "bytes": 1036700,
+        "entries": 65,
+        "table_sha256": "d4ebf94d4a466b872fbc3be294532fcc381c6cc8d0b272ab45856fd1e7398e47"
+      },
+      {
+        "path": "game/Resource/Common/CityModels.fpk",
+        "bytes": 2168828,
+        "entries": 46,
+        "table_sha256": "75065747274f611e2c5e20d4055e721b29fa65cd62ca08432b0fe6b9b4f64cf2"
+      },
+      {
+        "path": "game/Resource/Common/ConquestDeluxeModels.fpk",
+        "bytes": 59441184,
+        "entries": 616,
+        "table_sha256": "2d9413494fdb257e3f167669cbc054decd98e89fab1dea58abae10dbfb0c56af"
+      },
+      {
+        "path": "game/Resource/Common/DenmarkModels.fpk",
+        "bytes": 15917924,
+        "entries": 198,
+        "table_sha256": "385a5102111fc3162506669789e101eb4d0c53036201a4d48b0032b2c24d7f6a"
+      },
+      {
+        "path": "game/Resource/Common/EffectData.fpk",
+        "bytes": 3223616,
+        "entries": 383,
+        "table_sha256": "04a25b82830ef4e778d7ecb16f83e75de4ecdcda7d1df1cac744888c84852d0f"
+      },
+      {
+        "path": "game/Resource/Common/Expansion1LeaderModels.fpk",
+        "bytes": 97869540,
+        "entries": 684,
+        "table_sha256": "a3e1f0a1c89457392501753e433c3cdcd0b735198bbd477e55a8e0987cbfd983"
+      },
+      {
+        "path": "game/Resource/Common/Expansion1Models.fpk",
+        "bytes": 31847164,
+        "entries": 2117,
+        "table_sha256": "1ceb950bdd472b7d1c2cf38b601aed66945cfd9c98d9c233ea0ff5fb99f0c866"
+      },
+      {
+        "path": "game/Resource/Common/Expansion2LeaderModels.fpk",
+        "bytes": 93135540,
+        "entries": 675,
+        "table_sha256": "53cbb2d870a56053da7c7d212cf49ed278cdff55666bb250c7a71808aac35476"
+      },
+      {
+        "path": "game/Resource/Common/Expansion2Models.fpk",
+        "bytes": 37167148,
+        "entries": 2694,
+        "table_sha256": "8ec9ae68fc9d0a06de5ef7d183bfd98fc66ec5000f04da3f14828b07fa6a6b32"
+      },
+      {
+        "path": "game/Resource/Common/FeatureModels.fpk",
+        "bytes": 126860,
+        "entries": 52,
+        "table_sha256": "656e2699aadbe3f0636ce1388f930abce4ad5b490dcbac552face420d5bbda49"
+      },
+      {
+        "path": "game/Resource/Common/HutsBarbarianFortModels.fpk",
+        "bytes": 1155956,
+        "entries": 38,
+        "table_sha256": "26c6758caf19c2395e0bf19e3b68b016e9efcc5004f2c0652c10ff4a900fff8d"
+      },
+      {
+        "path": "game/Resource/Common/ImprovementModels.fpk",
+        "bytes": 15523868,
+        "entries": 616,
+        "table_sha256": "3499ea430b8f53cd41681bd1379e19d1639399d864f41daea077ae493bfc94c5"
+      },
+      {
+        "path": "game/Resource/Common/IncanModels.fpk",
+        "bytes": 9892824,
+        "entries": 73,
+        "table_sha256": "9ca595f4cde9960e821d890b171dfdf5e76dd8c47c226163974d82977a5ebe8b"
+      },
+      {
+        "path": "game/Resource/Common/KoreaModels.fpk",
+        "bytes": 15971164,
+        "entries": 136,
+        "table_sha256": "05b7f2d24e485cbfffb6583e2ff4939e74a9dc468c1da66931e03b1f772d9512"
+      },
+      {
+        "path": "game/Resource/Common/LeaderModels.fpk",
+        "bytes": 214830992,
+        "entries": 1411,
+        "table_sha256": "4cd69d69f2b21ae7034f8e8adce9414d1e6186b2139a7cadac2091736d7aa6ab"
+      },
+      {
+        "path": "game/Resource/Common/MiscData.fpk",
+        "bytes": 8122048,
+        "entries": 240,
+        "table_sha256": "c00555a338dcd6aa7e73b8d796990cf7417041e1d2a58759ae36ea3f116067a9"
+      },
+      {
+        "path": "game/Resource/Common/MongolModels.fpk",
+        "bytes": 12268312,
+        "entries": 133,
+        "table_sha256": "198b828e5e5963dd00ffe5020482a00f81004cd641a9ae8a66ae3f0ea9476be3"
+      },
+      {
+        "path": "game/Resource/Common/PolynesiaModels.fpk",
+        "bytes": 14831936,
+        "entries": 176,
+        "table_sha256": "bdbbb52f3bbc96ca74f403f8650972373bee06547e0ed738739ad2f5cb2b6684"
+      },
+      {
+        "path": "game/Resource/Common/SoundData.fpk",
+        "bytes": 107085916,
+        "entries": 3757,
+        "table_sha256": "09d2ce1dbd40e4cbad958fe3ad28cad380921cac7049af5a70e302257b374c79"
+      },
+      {
+        "path": "game/Resource/Common/SpanishModels.fpk",
+        "bytes": 14193232,
+        "entries": 302,
+        "table_sha256": "2da7b3dd51cc6c8c76519f72544d90f6ad4ab200a3eec441e543bd68cf84529b"
+      },
+      {
+        "path": "game/Resource/Common/TempModels.fpk",
+        "bytes": 4355324,
+        "entries": 115,
+        "table_sha256": "25f7e46d6b4008ae7318f01ab863e55816c6552896b4cfcee1a2cbadfb113301"
+      },
+      {
+        "path": "game/Resource/Common/TerrainModels.fpk",
+        "bytes": 12503036,
+        "entries": 34,
+        "table_sha256": "06d6b338e5602accea24ed12b684ea98544a84220906ca92e9d2f88e2cd76f5a"
+      },
+      {
+        "path": "game/Resource/Common/UnitModels.fpk",
+        "bytes": 62730908,
+        "entries": 4246,
+        "table_sha256": "a40a9c9e210588258ad760056394021f039504caef756f39b5a302e04ad43f47"
+      },
+      {
+        "path": "game/Resource/Common/Upgrade1Models.fpk",
+        "bytes": 1085160,
+        "entries": 87,
+        "table_sha256": "8bafc33ce2de241a71565030f7f3ad24c93beeb4ff7870758b2dfdc1e6a5c399"
+      },
+      {
+        "path": "game/Resource/Common/WonderModels.fpk",
+        "bytes": 6189600,
+        "entries": 78,
+        "table_sha256": "365f68ac67506a8c24194d4bd303bfaff6986f5cecc2e66d8631a322b032499c"
+      },
+      {
+        "path": "game/Resource/DX9/AmericanWashingtonTextures.fpk",
+        "bytes": 13617700,
+        "entries": 66,
+        "table_sha256": "c8eb3cd64d6896328afd1785791066ccd4645e03fb0b244bb949e0a0b85ff66d"
+      },
+      {
+        "path": "game/Resource/DX9/AncientWondersTextures.fpk",
+        "bytes": 6114624,
+        "entries": 94,
+        "table_sha256": "a239413794563a1502ae3a9d52da8b6daebf6b319d1229d3048f307f44a175ce"
+      },
+      {
+        "path": "game/Resource/DX9/ArabiaHarunAl-RashidTextures.fpk",
+        "bytes": 19712752,
+        "entries": 85,
+        "table_sha256": "7e2c876ebf570c6609305f142b6429b1dffed8be74b90f5741647e6d141fb9b2"
+      },
+      {
+        "path": "game/Resource/DX9/AssyriaAshurbanipalTextures.fpk",
+        "bytes": 11009048,
+        "entries": 49,
+        "table_sha256": "62cc00c043b86613531e446836b4a26757f5797addfdbd80f339882f7071e504"
+      },
+      {
+        "path": "game/Resource/DX9/AustriaMariaTheresaTextures.fpk",
+        "bytes": 10050636,
+        "entries": 68,
+        "table_sha256": "acf7219fa232b64d6c8dcbd1f758de0bc5cd2c856bc6a46544864728db97b659"
+      },
+      {
+        "path": "game/Resource/DX9/AztecMontezumaTextures.fpk",
+        "bytes": 20390872,
+        "entries": 87,
+        "table_sha256": "f632e9316fc1346d3fda4ed49c007d9fd518977605c94ed4f0cb74e9b995e4cc"
+      },
+      {
+        "path": "game/Resource/DX9/BabylonianNebuchadnezzarTextures.fpk",
+        "bytes": 20449704,
+        "entries": 122,
+        "table_sha256": "c19e6c4e56e3490adbf878e47a72ae453e19dbc001c4c72078ec45d7a2c4f2cf"
+      },
+      {
+        "path": "game/Resource/DX9/BrazilPedroTextures.fpk",
+        "bytes": 8208264,
+        "entries": 48,
+        "table_sha256": "f1d48a2fe24782ab5f3f23478f8658fb52346c75a406f93bdc853a0727809390"
+      },
+      {
+        "path": "game/Resource/DX9/BuildingTextures.fpk",
+        "bytes": 5189688,
+        "entries": 64,
+        "table_sha256": "78ef03a898688088f79ca242d813908a08a502234ff09509595c396e942af939"
+      },
+      {
+        "path": "game/Resource/DX9/ByzantiumEmpressTheodoraTextures.fpk",
+        "bytes": 6404076,
+        "entries": 59,
+        "table_sha256": "a36c91e5ea30b9f14136f111bbc46060c2a68e3fa65d143a22bc6347e093b81e"
+      },
+      {
+        "path": "game/Resource/DX9/CarthageDidoTextures.fpk",
+        "bytes": 6086316,
+        "entries": 61,
+        "table_sha256": "35f231a43fd2a83452ba156cfe291aab54d744f6ce9e12e4a7d743e115722c51"
+      },
+      {
+        "path": "game/Resource/DX9/CeltsBoudiccaTextures.fpk",
+        "bytes": 15733500,
+        "entries": 61,
+        "table_sha256": "b9dd1e20b41399836271d4620139d9a13ebe0423cc6c1cdb185e2664e63feb7d"
+      },
+      {
+        "path": "game/Resource/DX9/ChineseWuTextures.fpk",
+        "bytes": 12847808,
+        "entries": 67,
+        "table_sha256": "20a2925b6c8565789553838fb862e7669099dcdb3287e63737301d20a9fb442e"
+      },
+      {
+        "path": "game/Resource/DX9/CityTextures.fpk",
+        "bytes": 5515184,
+        "entries": 50,
+        "table_sha256": "91fb9df1d4df840f94433b09b3ccd34262ac8a2b958d7017e5fa8a9451e2f1e1"
+      },
+      {
+        "path": "game/Resource/DX9/ConquestDeluxeTextures.fpk",
+        "bytes": 60822224,
+        "entries": 403,
+        "table_sha256": "1686bd5512de8bc671b516704aba04ca829af971fab860e4b730c897e85978b9"
+      },
+      {
+        "path": "game/Resource/DX9/DecalTextures.fpk",
+        "bytes": 9642748,
+        "entries": 75,
+        "table_sha256": "d5b50a2c0ad382163e269869291614c127883e6c2aa32b58c768d32210651207"
+      },
+      {
+        "path": "game/Resource/DX9/DenmarkTextures.fpk",
+        "bytes": 23177044,
+        "entries": 170,
+        "table_sha256": "bec3bd8447af258547bac90ffeeb87440d7d82620730763d26105e5b4bb4afd1"
+      },
+      {
+        "path": "game/Resource/DX9/EffectTextures.fpk",
+        "bytes": 15195772,
+        "entries": 190,
+        "table_sha256": "7537849f009f9af1d929b4511f8ee193d97aa55b592f1d537da0c37778c5943b"
+      },
+      {
+        "path": "game/Resource/DX9/EgyptianRamessesTextures.fpk",
+        "bytes": 13749212,
+        "entries": 80,
+        "table_sha256": "6de04792880357e907457b694324f366d1fb94c688929358a05f8dda33852f49"
+      },
+      {
+        "path": "game/Resource/DX9/EnglandElizabethTextures.fpk",
+        "bytes": 16234572,
+        "entries": 63,
+        "table_sha256": "0b40244be15716d0ec452ca1bb4bab61656f66c6f26d4d797fb916323d055b66"
+      },
+      {
+        "path": "game/Resource/DX9/EthiopiaHaileSelassieTextures.fpk",
+        "bytes": 10505080,
+        "entries": 67,
+        "table_sha256": "5b2e12a000674e7c0bf606ed63376b73c6c326c09fd08347ee84b68f1495eb2c"
+      },
+      {
+        "path": "game/Resource/DX9/EthiopiaHaileSelassieXP2Textures.fpk",
+        "bytes": 10505080,
+        "entries": 67,
+        "table_sha256": "5b2e12a000674e7c0bf606ed63376b73c6c326c09fd08347ee84b68f1495eb2c"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion1BuildingsTextures.fpk",
+        "bytes": 14183952,
+        "entries": 119,
+        "table_sha256": "347508afefc95105720a4e12346a992f094ec0f8bce016a7e09301306f266103"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion1EffectsTextures.fpk",
+        "bytes": 1729344,
+        "entries": 11,
+        "table_sha256": "f577c26cba7aaddecbe2437c6ae0574f93fb9a0b3edc4eba32cd7dd08e21645f"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion1UITextures.fpk",
+        "bytes": 86168056,
+        "entries": 726,
+        "table_sha256": "ec4132e0d125066244812a9a996da0201ebab240c3dbe9c6d5ef55eb80f0618d"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion1UnitsTextures.fpk",
+        "bytes": 13327668,
+        "entries": 122,
+        "table_sha256": "9fe9345068ac36de542ed81e4d4423f75f2c6c161948b0ef504e120a4edd66ab"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion2BuildingsTextures.fpk",
+        "bytes": 21936172,
+        "entries": 218,
+        "table_sha256": "2dda1545519619567a5441cc61ac829e840f3151ba255231cd33accd37ed76c6"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion2EffectsTextures.fpk",
+        "bytes": 99320,
+        "entries": 5,
+        "table_sha256": "8ec42c4a3489d044df15214e4bae83c780faef954878dded10515f0c7c8edda9"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion2UITextures.fpk",
+        "bytes": 128219376,
+        "entries": 1467,
+        "table_sha256": "e59d7cbc22a37e2af732731d8296555554fd5b2231bfd23b41901d3cf6702f89"
+      },
+      {
+        "path": "game/Resource/DX9/Expansion2UnitsTextures.fpk",
+        "bytes": 19783508,
+        "entries": 178,
+        "table_sha256": "52ef1abd8297a0afc8f37df4f06a004db6ba11f16cd6646bb9d7538434b4dc14"
+      },
+      {
+        "path": "game/Resource/DX9/FeatureTextures.fpk",
+        "bytes": 1050152,
+        "entries": 8,
+        "table_sha256": "5ae669f0507fbc9301bcaac86eb5698a736d6b88441a26b22802aaf594aef2f6"
+      },
+      {
+        "path": "game/Resource/DX9/FrenchNapoleonTextures.fpk",
+        "bytes": 18253308,
+        "entries": 86,
+        "table_sha256": "411da00e0b5338d3c65fb458385d65d4aad6a2fe66441a78cc93265dda7f0285"
+      },
+      {
+        "path": "game/Resource/DX9/GermanBismarckTextures.fpk",
+        "bytes": 15862328,
+        "entries": 71,
+        "table_sha256": "543d01e893a7d0f8c0ed185e5ba967d34e86535e642c80057637774610bae707"
+      },
+      {
+        "path": "game/Resource/DX9/GreeceAlexanderTextures.fpk",
+        "bytes": 21878764,
+        "entries": 87,
+        "table_sha256": "9072fe5f9861dcabf2da9b420ccc921f5cee89dda2e06117f79c0e2033b68edf"
+      },
+      {
+        "path": "game/Resource/DX9/HunsAttilaTextures.fpk",
+        "bytes": 16537988,
+        "entries": 58,
+        "table_sha256": "8f3cfc0f7d33791c629c0984f90e093ea9bcf482f08d792b52fe3afa886b63e8"
+      },
+      {
+        "path": "game/Resource/DX9/HutsBarbarianFortTextures.fpk",
+        "bytes": 3549012,
+        "entries": 53,
+        "table_sha256": "0611aba945cf2420e3cb4b84442677c665c60dc6291440c1958c72c85d2549a5"
+      },
+      {
+        "path": "game/Resource/DX9/ImprovementTextures.fpk",
+        "bytes": 14666416,
+        "entries": 209,
+        "table_sha256": "ee5af6ae44180343f9a321053e7deeba7d4f1ac84a18514e8fbd627cb88e377b"
+      },
+      {
+        "path": "game/Resource/DX9/IncanPachacutiTextures.fpk",
+        "bytes": 13452664,
+        "entries": 65,
+        "table_sha256": "2454371faa35a901e4dc30d3e27618197aca87d794a40627aa86fe442b6db41e"
+      },
+      {
+        "path": "game/Resource/DX9/IndianGandhiTextures.fpk",
+        "bytes": 14282792,
+        "entries": 87,
+        "table_sha256": "ac75df08123ba3500f0f41b7b7504d0733c8ee2286235c243119c8f5365d37ca"
+      },
+      {
+        "path": "game/Resource/DX9/IndonesiaGajahTextures.fpk",
+        "bytes": 9481428,
+        "entries": 50,
+        "table_sha256": "dc666ceafb00025ee7a8150fafc7fdd98f986b1a42f46a94bfc830b81b53e2f3"
+      },
+      {
+        "path": "game/Resource/DX9/IroquoisHiawathaTextures.fpk",
+        "bytes": 18942904,
+        "entries": 91,
+        "table_sha256": "c443351cf5a6261c21f6f01a169c9c5df255d15a1d5b21e61ea39175c3085ca4"
+      },
+      {
+        "path": "game/Resource/DX9/JapaneseOdaNobunugaTextures.fpk",
+        "bytes": 12529328,
+        "entries": 74,
+        "table_sha256": "6c96cc0477154c26b48c09776209ca0971af8b09ae340b54dde3f15ac9031359"
+      },
+      {
+        "path": "game/Resource/DX9/KoreaTextures.fpk",
+        "bytes": 13419268,
+        "entries": 128,
+        "table_sha256": "8b970a0f6da3cc604775f91b68c5384daeb05c9e081d8edf9e19bdaeef11acd6"
+      },
+      {
+        "path": "game/Resource/DX9/LeadersTextures.fpk",
+        "bytes": 268,
+        "entries": 1,
+        "table_sha256": "90394f81b1ee43871ca46e4953cce1227ff080005be174fa4b1c86ed358b6cdc"
+      },
+      {
+        "path": "game/Resource/DX9/MayaPacalTheGreatTextures.fpk",
+        "bytes": 11240432,
+        "entries": 60,
+        "table_sha256": "f28ff0460981b7e9b93a2bd0d2f253b29416df661b1953723f7f6298c369ca22"
+      },
+      {
+        "path": "game/Resource/DX9/MiscTextures.fpk",
+        "bytes": 74828624,
+        "entries": 598,
+        "table_sha256": "137a1965889377d127bae18d545226314518e88e305e734e97ab4e4eb9384b80"
+      },
+      {
+        "path": "game/Resource/DX9/MongolGehghis_KhanTextures.fpk",
+        "bytes": 14699520,
+        "entries": 146,
+        "table_sha256": "c3d9bb7d41aa213f7d43c2544fc5c6585bfaec5754a18dbffe4dae59f4e31656"
+      },
+      {
+        "path": "game/Resource/DX9/MoroccoAlmansurTextures.fpk",
+        "bytes": 7215252,
+        "entries": 58,
+        "table_sha256": "2bab62be46bfe63b5564a60b7c7d3ba8a3010da67b54cb3d4ad696cf6d24cd3e"
+      },
+      {
+        "path": "game/Resource/DX9/NetherlandsWilliamOfOrangeTextures.fpk",
+        "bytes": 9845744,
+        "entries": 69,
+        "table_sha256": "f87bce1f545b9e73e6f145266d0d82666f1b347f811fa815e9a4b0087481028a"
+      },
+      {
+        "path": "game/Resource/DX9/OttomanSuliemanTextures.fpk",
+        "bytes": 17131224,
+        "entries": 100,
+        "table_sha256": "f0b0cef3489bca2e18dee8a9c99f5a96217b8e0f3cd56418a64ddd457565cae6"
+      },
+      {
+        "path": "game/Resource/DX9/PersiaDariusTextures.fpk",
+        "bytes": 11012568,
+        "entries": 61,
+        "table_sha256": "aff46bac19d412bf180535c7c31720cf7191b97e02ff7760b431aebca164271a"
+      },
+      {
+        "path": "game/Resource/DX9/PolandCasimirTextures.fpk",
+        "bytes": 10136660,
+        "entries": 64,
+        "table_sha256": "67151ca519edcabdcda1f81a9836b093883a8b8768184bf4ebdb185a38265eea"
+      },
+      {
+        "path": "game/Resource/DX9/PolynesiaTextures.fpk",
+        "bytes": 20564876,
+        "entries": 183,
+        "table_sha256": "58a18243f7a950deadb528be19d2e13f892b11e3d37f855554a9b1e190b52210"
+      },
+      {
+        "path": "game/Resource/DX9/PortugalMariaTextures.fpk",
+        "bytes": 11026160,
+        "entries": 71,
+        "table_sha256": "bdd2a2490fdebe52957ca11b6607feae67c78378b0f868fa46fd43d4227f8793"
+      },
+      {
+        "path": "game/Resource/DX9/RomanCaesarTextures.fpk",
+        "bytes": 12103868,
+        "entries": 56,
+        "table_sha256": "5fb892f89ce0018153c7e6c1e68bb08a424d69ca2c4e5fe2cc7b8e16d031f5bc"
+      },
+      {
+        "path": "game/Resource/DX9/RussianCatherineTextures.fpk",
+        "bytes": 18949504,
+        "entries": 90,
+        "table_sha256": "d17929c84660b06f439b6322715de7fbff94138239c3e2a6bf43d7bc9ef3452d"
+      },
+      {
+        "path": "game/Resource/DX9/ShoshonePocatelloTextures.fpk",
+        "bytes": 11382556,
+        "entries": 52,
+        "table_sha256": "f42b2e5b99abd3917ff89c4d2de29a1d11529b46bc6d51e0d79113f3ba118cf3"
+      },
+      {
+        "path": "game/Resource/DX9/SiamRamkhamaengTextures.fpk",
+        "bytes": 17110788,
+        "entries": 63,
+        "table_sha256": "2fa0f6ed0379872b7012fafca051726f737973499ded89d1117015e9e667428e"
+      },
+      {
+        "path": "game/Resource/DX9/SonghaiAskiaTextures.fpk",
+        "bytes": 19680592,
+        "entries": 66,
+        "table_sha256": "6c63130872c8a1f448c62e7e17c4e71dabb4e3c23e57633a25d148ed0fbe1ada"
+      },
+      {
+        "path": "game/Resource/DX9/SpainIsabellaExp1Textures.fpk",
+        "bytes": 11218552,
+        "entries": 48,
+        "table_sha256": "1ee358a5362ab1c8dd19d0e0f4ed2b611c802d483d462f3c184098f656358fa0"
+      },
+      {
+        "path": "game/Resource/DX9/SpainIsabellaTextures.fpk",
+        "bytes": 33251352,
+        "entries": 230,
+        "table_sha256": "4ba7df5a38ead929cfd589667818152868f6b33ec42eb9f0a37516671ff8ed82"
+      },
+      {
+        "path": "game/Resource/DX9/SteamPunkTextures.fpk",
+        "bytes": 9167808,
+        "entries": 10,
+        "table_sha256": "51e022a2e2f8d6e8e09302a76c757f938465b7aa05e2b308bd2fdbc321279801"
+      },
+      {
+        "path": "game/Resource/DX9/StrategicViewTextures.fpk",
+        "bytes": 11055992,
+        "entries": 201,
+        "table_sha256": "468ccaf283758b34cb725e558c48eef68b04df5dc4113a360ac97d93aa377686"
+      },
+      {
+        "path": "game/Resource/DX9/SwedenGustavusAdolphusTextures.fpk",
+        "bytes": 13006532,
+        "entries": 41,
+        "table_sha256": "23f1f25436b10f86440aa3b69efbab84e986bace6d13483e11dade33588e08f1"
+      },
+      {
+        "path": "game/Resource/DX9/TerrainTextures.fpk",
+        "bytes": 93140280,
+        "entries": 126,
+        "table_sha256": "f52935752a7547c41ca21270aae4d67c396c397f6ea32917d7f6e7b2074cb805"
+      },
+      {
+        "path": "game/Resource/DX9/UITextures.fpk",
+        "bytes": 162125240,
+        "entries": 1421,
+        "table_sha256": "c82b76fd1d3e793738282fa7338319a62afc3ad445a717c9f546b5df70ae64eb"
+      },
+      {
+        "path": "game/Resource/DX9/UnitsTextures.fpk",
+        "bytes": 39344924,
+        "entries": 372,
+        "table_sha256": "60bb1ef1faeea9e879f8f1541a62b0a4839746be95db03c7851030e9d4c48a45"
+      },
+      {
+        "path": "game/Resource/DX9/Upgrade1Textures.fpk",
+        "bytes": 43093844,
+        "entries": 394,
+        "table_sha256": "2adb6db8e4e7428b6023cb6d3ba82d7bbaf5603c32b31347c7109d30999ba5a8"
+      },
+      {
+        "path": "game/Resource/DX9/VeniceDandoloTextures.fpk",
+        "bytes": 14430644,
+        "entries": 53,
+        "table_sha256": "ae66e8a46c53d28d1aadfbfaa0cd50fb428f045b4a353d13cbbd1701c705980e"
+      },
+      {
+        "path": "game/Resource/DX9/WonderTextures.fpk",
+        "bytes": 10653632,
+        "entries": 134,
+        "table_sha256": "d28c8251bcb713559996342890ba44ff70856b1344fc76e731e89cd130435b85"
+      },
+      {
+        "path": "game/Resource/DX9/ZuluShakaTextures.fpk",
+        "bytes": 14285024,
+        "entries": 73,
+        "table_sha256": "3246b6c2eaa3e319ecdd8897459adde30c1993fc7a34eb81e9cab7c1494d1caa"
+      },
+      {
+        "path": "game/Resource/DX9_Low/AmericanWashingtonTexturesDX9Low.fpk",
+        "bytes": 183084,
+        "entries": 11,
+        "table_sha256": "19445a43db93f7466fa18e331e2ec19ec06f993eb3ee41474c5cfe620904ddfb"
+      },
+      {
+        "path": "game/Resource/DX9_Low/ArabiaHarunAl-RashidTexturesDX9Low.fpk",
+        "bytes": 166436,
+        "entries": 10,
+        "table_sha256": "52e263473d242fdc62ba8b2eb60db601070110116c0335c5c7bcdbd7ef03b94f"
+      },
+      {
+        "path": "game/Resource/DX9_Low/AssyriaAshurbanipalTexturesDX9Low.fpk",
+        "bytes": 166472,
+        "entries": 10,
+        "table_sha256": "8c7e5d78a76a382bef77ee30fe6cfccb2784f922ea8be4e800b44f79c1eb7030"
+      },
+      {
+        "path": "game/Resource/DX9_Low/AustriaMariaTheresaTexturesDX9Low.fpk",
+        "bytes": 166396,
+        "entries": 10,
+        "table_sha256": "822832f9ba363fb24157ea1621b0410eb3b758b276a602ba9366d9289e91069c"
+      },
+      {
+        "path": "game/Resource/DX9_Low/AztecMontezumaTexturesDX9Low.fpk",
+        "bytes": 166436,
+        "entries": 10,
+        "table_sha256": "1959cbc2e6823ca4e2d3c96ad7fc2259526187dc0a98d60ed0de1e28456db827"
+      },
+      {
+        "path": "game/Resource/DX9_Low/BabylonianNebuchadnezzarTexturesDX9Low.fpk",
+        "bytes": 166484,
+        "entries": 10,
+        "table_sha256": "81d994f336667c268a782e7a77096a590ce8e8d5e57c9fc3b02ba6603c041a3d"
+      },
+      {
+        "path": "game/Resource/DX9_Low/BrazilPedroTexturesDX9Low.fpk",
+        "bytes": 166396,
+        "entries": 10,
+        "table_sha256": "57279b220cda030ef9d5763d4eb11f09942c47399774bb25f22a1e10b6499e9b"
+      },
+      {
+        "path": "game/Resource/DX9_Low/ByzantiumEmpressTheodoraTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "0a319f7b13b062209d6b8b6be2785fd6e4130438bd0d6c64a24601930e106544"
+      },
+      {
+        "path": "game/Resource/DX9_Low/CarthageDidoTexturesDX9Low.fpk",
+        "bytes": 199656,
+        "entries": 12,
+        "table_sha256": "05a254864e61e1d6970544869802e3b023bb2c06cb44267547b15e01cdb7df91"
+      },
+      {
+        "path": "game/Resource/DX9_Low/CeltsBoudiccaTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "4107eea92e0b1e6957145c1da5d90565b251ebc1d5cc3de8b638515071c80ea7"
+      },
+      {
+        "path": "game/Resource/DX9_Low/ChineseWuTexturesDX9Low.fpk",
+        "bytes": 166364,
+        "entries": 10,
+        "table_sha256": "c2e5aed10af025246fbc07ecb1b4badf63a902e64dbe520e5bd16fa0285f87c9"
+      },
+      {
+        "path": "game/Resource/DX9_Low/CityTexturesDX9Low.fpk",
+        "bytes": 99820,
+        "entries": 6,
+        "table_sha256": "cd08fde11e365f0c0ca187deebe23965c3f327dff7b1f7023bf28fedab8b0be1"
+      },
+      {
+        "path": "game/Resource/DX9_Low/DenmarkTexturesDX9Low.fpk",
+        "bytes": 166436,
+        "entries": 10,
+        "table_sha256": "f65cda5c72673f7aaef6755e8093d77b2ed5ecb029dc4b2c602ae8e14bd39041"
+      },
+      {
+        "path": "game/Resource/DX9_Low/EgyptianRamessesTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "478bddf6c4917b3bbc06c981bed13380f14ae3486c3aa2fc515a1e1029e98dff"
+      },
+      {
+        "path": "game/Resource/DX9_Low/EnglandElizabethTexturesDX9Low.fpk",
+        "bytes": 166436,
+        "entries": 10,
+        "table_sha256": "5ca259aa7bf268b7525b239c441ff102581c4b2a3aa21cafb483daff751dc9e5"
+      },
+      {
+        "path": "game/Resource/DX9_Low/EthiopiaHaileSelassieTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "b6d6698818df3df3587bbed50dc2f33777453cb03be4195633699bd81c937d0c"
+      },
+      {
+        "path": "game/Resource/DX9_Low/EthiopiaHaileSelassieXP2TexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "b6d6698818df3df3587bbed50dc2f33777453cb03be4195633699bd81c937d0c"
+      },
+      {
+        "path": "game/Resource/DX9_Low/FrenchNapoleonTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "058f13715b76a9802b9f838bd569f12919616c4519b4dbb35492f807db86962b"
+      },
+      {
+        "path": "game/Resource/DX9_Low/GermanBismarckTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "9349553b3b8eda8b19f75d50ef71a3803cce947cdfd63d0c46fbe0b95c01b63f"
+      },
+      {
+        "path": "game/Resource/DX9_Low/GreeceAlexanderTexturesDX9Low.fpk",
+        "bytes": 324076,
+        "entries": 12,
+        "table_sha256": "9c099eed1d37036737da58de4d10a7c9853688c9fbec5932bd2554f8406c6d0f"
+      },
+      {
+        "path": "game/Resource/DX9_Low/HunsAttilaTexturesDX9Low.fpk",
+        "bytes": 183040,
+        "entries": 11,
+        "table_sha256": "506310994d62b785c081e05bde8a4c765b6239c95b96c8331ac94a43ef4f95ec"
+      },
+      {
+        "path": "game/Resource/DX9_Low/IndianGandhiTexturesDX9Low.fpk",
+        "bytes": 166404,
+        "entries": 10,
+        "table_sha256": "e76c8485f40caa3d95d72358600fd8c4d1067bacad99d71c05d9f20329a0df0d"
+      },
+      {
+        "path": "game/Resource/DX9_Low/IndonesiaGajahTexturesDX9Low.fpk",
+        "bytes": 166396,
+        "entries": 10,
+        "table_sha256": "73e29c605be3ccded8a401f3b7ce78573f005d2a0b1868286ca4b70dec699ed3"
+      },
+      {
+        "path": "game/Resource/DX9_Low/IroquoisHiawathaTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "f19c4b9947af6fb3ab3beab970222c46cd04012a9b68392b29c658a9a46e6085"
+      },
+      {
+        "path": "game/Resource/DX9_Low/JapaneseOdaNobunugaTexturesDX9Low.fpk",
+        "bytes": 166392,
+        "entries": 10,
+        "table_sha256": "74dcd93bd900af4382cd4cbe9970e649d5cc5f25f57f3c062f807f6299c258ab"
+      },
+      {
+        "path": "game/Resource/DX9_Low/KoreaTexturesDX9Low.fpk",
+        "bytes": 199696,
+        "entries": 12,
+        "table_sha256": "1204214c6c43ed602c660ac4957e6d39a184e310766363cae5fd630fd70cbb09"
+      },
+      {
+        "path": "game/Resource/DX9_Low/MayaPacalTheGreatTexturesDX9Low.fpk",
+        "bytes": 199664,
+        "entries": 12,
+        "table_sha256": "5c8e2e3502785a73028a155bf80d15227e07a0eb1309c7dc7fa148e8b3fbb234"
+      },
+      {
+        "path": "game/Resource/DX9_Low/MiscTexturesDX9Low.fpk",
+        "bytes": 232952,
+        "entries": 14,
+        "table_sha256": "abd23d898daf49ab53e794bdb395d168253d2127708c178b8469b8a5f63ef50a"
+      },
+      {
+        "path": "game/Resource/DX9_Low/MongolGehghis_KhanTexturesDX9Low.fpk",
+        "bytes": 767612,
+        "entries": 14,
+        "table_sha256": "bcb42a71ca163d53af1841bd6d7ce08a827ce5412741aa30aa8b2801d31e9044"
+      },
+      {
+        "path": "game/Resource/DX9_Low/MoroccoAlmansurTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "be01241475d73f584a4754ad2d76d89b089ebecf3022da456765c98cbe9c2903"
+      },
+      {
+        "path": "game/Resource/DX9_Low/NetherlandsWilliamOfOrangeTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "a09b36bf865566bc74e9768116c4ec8fba19c51a0c3e6ff0096b529c7ded282c"
+      },
+      {
+        "path": "game/Resource/DX9_Low/OttomanSuliemanTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "934ec48c2ef8d8a9adbb1448248a437631834d4e9b6c2ceb4139f7224ff93342"
+      },
+      {
+        "path": "game/Resource/DX9_Low/PersiaDariusTexturesDX9Low.fpk",
+        "bytes": 166404,
+        "entries": 10,
+        "table_sha256": "e2b8ab78710084bec7b2e960c6c5ad5c0d0e0d8b71b7292fe695a98189be5a55"
+      },
+      {
+        "path": "game/Resource/DX9_Low/PolandCasimirTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "72ecad6b16c6e4d9220d4f7837d4da85ac1a929d9a9a99b271d97680981490f7"
+      },
+      {
+        "path": "game/Resource/DX9_Low/PolynesiaTexturesDX9Low.fpk",
+        "bytes": 166444,
+        "entries": 10,
+        "table_sha256": "1db2665488dd43e6801adbef4937cca30712be1a621f509b47f65671d065f14b"
+      },
+      {
+        "path": "game/Resource/DX9_Low/PortugalMariaTexturesDX9Low.fpk",
+        "bytes": 166404,
+        "entries": 10,
+        "table_sha256": "b3a39773c1cd1ee97f39ac39cde71e9dfe3a68d5303693175ae36fe3baaeb41f"
+      },
+      {
+        "path": "game/Resource/DX9_Low/RomanCaesarTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "692900292ed4ebed53fd1f761dfdefe26d4f28a34ff65efe73a60e478da889ed"
+      },
+      {
+        "path": "game/Resource/DX9_Low/RussianCatherineTexturesDX9Low.fpk",
+        "bytes": 166436,
+        "entries": 10,
+        "table_sha256": "40d7cb2619ee2f69270bc6184e6b2122d893a923fda45fd9fcfdde8ea6b4468e"
+      },
+      {
+        "path": "game/Resource/DX9_Low/ShoshonePocatelloTexturesDX9Low.fpk",
+        "bytes": 166436,
+        "entries": 10,
+        "table_sha256": "ad881448c455ea7eca9e4c9284d41ad9c6384d8125aa52d9f1be958039846c5e"
+      },
+      {
+        "path": "game/Resource/DX9_Low/SiamRamkhamaengTexturesDX9Low.fpk",
+        "bytes": 166472,
+        "entries": 10,
+        "table_sha256": "1b8eee4114ec83016ccecfb86666f31eaec035faf80d245c9f8d2c2e40cdc3c6"
+      },
+      {
+        "path": "game/Resource/DX9_Low/SonghaiAskiaTexturesDX9Low.fpk",
+        "bytes": 166396,
+        "entries": 10,
+        "table_sha256": "fa953edd2063dc5ee7d99120a9b16940a4d58e9cd2cb5a6c88cba4a8ff3ae848"
+      },
+      {
+        "path": "game/Resource/DX9_Low/SpainIsabellaExp1TexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "ec04be1a7f70a3e34c1310a960d0c1c2cbc00d3ebf7c915c1d998058cca14785"
+      },
+      {
+        "path": "game/Resource/DX9_Low/SpainIsabellaTexturesDX9Low.fpk",
+        "bytes": 366128,
+        "entries": 22,
+        "table_sha256": "d50110a27850838b86a82aa435da4d6bbad7b7262b2184cdc14929c124d8259d"
+      },
+      {
+        "path": "game/Resource/DX9_Low/SwedenGustavusAdolphusTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "8325c835560b00ddafa8ad31f2df34867760a786be7d2fe062c67f824cd7277f"
+      },
+      {
+        "path": "game/Resource/DX9_Low/TerrainTexturesDX9Low.fpk",
+        "bytes": 12073500,
+        "entries": 45,
+        "table_sha256": "34a60a84e891fa001cd7be132177042b14f1576e9a57d8305a512a5ca8da3218"
+      },
+      {
+        "path": "game/Resource/DX9_Low/UITexturesDX9Low.fpk",
+        "bytes": 33304,
+        "entries": 2,
+        "table_sha256": "54366893ae21fb912ea053fda3e1a2b63f72d6a83358923c5c167df7704a5d1d"
+      },
+      {
+        "path": "game/Resource/DX9_Low/Upgrade1TexturesDX9Low.fpk",
+        "bytes": 49952,
+        "entries": 3,
+        "table_sha256": "c748447c663a96becb73b222ca7c5a145bf54924c847ce3138c7329ee1867c1d"
+      },
+      {
+        "path": "game/Resource/DX9_Low/VeniceDandoloTexturesDX9Low.fpk",
+        "bytes": 166432,
+        "entries": 10,
+        "table_sha256": "c6dde1bf4b83f84c5fa56ea8cb2b257bf35bd44f520d6dcea48757ffc774a278"
+      },
+      {
+        "path": "game/Resource/DX9_Low/ZuluShakaTexturesDX9Low.fpk",
+        "bytes": 166396,
+        "entries": 10,
+        "table_sha256": "d95bf0ab6cf3f015aaf25d3a0b40160d02538d1cd8c46337566f7c9e7c570c7a"
+      }
+    ],
+    "matches": [
+      {
+        "package": "game/Resource/DX9/MiscTextures.fpk",
+        "name": "blank.dds",
+        "bytes": 212,
+        "sha256": "537a1d57bd01f7963a9352d7909cd98b5514cad5b247f23830803016b90b1a12"
+      }
+    ],
+    "errors": []
+  },
+  "blank": {
+    "selected": "mods/(1) Community Patch/Assets/UI/Blank.dds",
+    "width": 1,
+    "height": 1,
+    "format": "uncompressed RGBA8",
+    "alpha": 0,
+    "marker": "BC001",
+    "companion_request": "Blank-index.dds",
+    "companion_matches": 0,
+    "lookup_result": "base resource accepted; logical size 1x1; paired=false; companion handle aliases base; marker retained"
+  },
+  "locale": {
+    "query": "SELECT * FROM LocalizedText WHERE Tag = 'TXT_KEY_AT_WAR_WITH'",
+    "rows": [
+      {
+        "Language": "en_US",
+        "Tag": "TXT_KEY_AT_WAR_WITH",
+        "Text": "[COLOR_NEGATIVE_TEXT]At war with {1_enemy} (Warscore: {2_Num})[ENDCOLOR]",
+        "Gender": null,
+        "Plurality": null
+      }
+    ],
+    "call": "Locale.ConvertTextKey",
+    "arguments": [
+      "TXT_KEY_AT_WAR_WITH",
+      "Monaco"
+    ],
+    "native_return_values": [
+      ""
+    ],
+    "missing_argument": "2_Num",
+    "argument_count_after_key": 1,
+    "scope": "exact retained C5d call; a joined nonempty enemy list has the same missing argument"
+  },
+  "ige": {
+    "query": "SELECT * FROM LocalizedText WHERE Tag = 'TXT_KEY_IGE_IGE'",
+    "row_count": 0,
+    "xml_offset": [
+      340,
+      6
+    ],
+    "font": "TwCenMT20",
+    "cases": [
+      {
+        "text": "TXT_KEY_IGE_IGE",
+        "size": [
+          142,
+          13
+        ],
+        "rect": [
+          1435,
+          6,
+          142,
+          13
+        ],
+        "qualification": "first is retained missing-key state; second is source translation, NOT present in pinned database"
+      },
+      {
+        "text": "[ICON_CAPITAL] IGE [ICON_CAPITAL]",
+        "size": [
+          81,
+          13
+        ],
+        "rect": [
+          1496,
+          6,
+          81,
+          13
+        ],
+        "qualification": "first is retained missing-key state; second is source translation, NOT present in pinned database"
+      }
+    ],
+    "finding": "Both supplied rectangles intersect source-authored resource-image rectangles in the frozen TopPanel scenario. This is a separate cross-context placement/DB issue; stack fixes alone cannot certify an overlap-free whole HUD."
+  },
+  "network": {
+    "profile": "successful ordinary single-player mode-0 startup, GameTypes.GAME_SINGLE_PLAYER; no teardown or injected network events",
+    "local_member_id": 0,
+    "calls": [
+      {
+        "name": "Network.IsPlayerConnected",
+        "arg": 0,
+        "returns": [
+          true
+        ]
+      },
+      {
+        "name": "Network.IsPlayerConnected",
+        "arg": 1,
+        "returns": [
+          false
+        ]
+      },
+      {
+        "name": "Network.IsPlayerConnected",
+        "arg": 63,
+        "returns": [
+          false
+        ]
+      },
+      {
+        "name": "Network.GetPingTime",
+        "arg": 0,
+        "returns": [
+          -1
+        ]
+      },
+      {
+        "name": "Network.GetPingTime",
+        "arg": 1,
+        "returns": [
+          -1
+        ]
+      },
+      {
+        "name": "Network.IsPlayerHotJoining",
+        "arg": 0,
+        "returns": [
+          false
+        ]
+      },
+      {
+        "name": "Network.IsPlayerHotJoining",
+        "arg": 1,
+        "returns": [
+          false
+        ]
+      }
+    ],
+    "absence_profile": "no backend/session/member => IsPlayerConnected false; no backend => GetPingTime -1",
+    "limits": [
+      "Do not derive membership from IsHuman/IsAlive/active-player flags.",
+      "Hotseat, network sessions, live transitions and malformed Lua arguments are outside this profile.",
+      "NotificationPanel turn-slice tables are separate dynamic telemetry, not MPList reads."
+    ]
+  }
+}

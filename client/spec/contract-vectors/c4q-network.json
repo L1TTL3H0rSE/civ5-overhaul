@@ -1,0 +1,661 @@
+{
+  "schema": 1,
+  "family": "C4-QNETWORK",
+  "profile": "C4q bounded M2 causes; analyst expectations, not native execution",
+  "vectors": [
+    {
+      "id": "C4-QNETWORK.membership-0",
+      "rules": [
+        "C4-QNETWORK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-MEMBERSHIP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "backend": false,
+        "session": false,
+        "members": [],
+        "player": 0
+      },
+      "expected": {
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.membership-1",
+      "rules": [
+        "C4-QNETWORK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-MEMBERSHIP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "backend": true,
+        "session": false,
+        "members": [],
+        "player": 0
+      },
+      "expected": {
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.membership-2",
+      "rules": [
+        "C4-QNETWORK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-MEMBERSHIP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "backend": true,
+        "session": true,
+        "members": [
+          0
+        ],
+        "player": 0
+      },
+      "expected": {
+        "return_values": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.membership-3",
+      "rules": [
+        "C4-QNETWORK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-MEMBERSHIP"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "backend": true,
+        "session": true,
+        "members": [
+          0
+        ],
+        "player": 1
+      },
+      "expected": {
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.single-player-0",
+      "rules": [
+        "C4-QNETWORK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "GameTypes.GAME_SINGLE_PLAYER",
+        "ICvPreGame1.gameType",
+        "UI-C4Q-NET-MEMBERSHIP",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "phase": "successful ordinary SP startup complete",
+        "game_type": "GAME_SINGLE_PLAYER",
+        "player": 0
+      },
+      "expected": {
+        "members": [
+          0
+        ],
+        "return_values": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.single-player-1",
+      "rules": [
+        "C4-QNETWORK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "GameTypes.GAME_SINGLE_PLAYER",
+        "ICvPreGame1.gameType",
+        "UI-C4Q-NET-MEMBERSHIP",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "phase": "successful ordinary SP startup complete",
+        "game_type": "GAME_SINGLE_PLAYER",
+        "player": 1
+      },
+      "expected": {
+        "members": [
+          0
+        ],
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.single-player-22",
+      "rules": [
+        "C4-QNETWORK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "GameTypes.GAME_SINGLE_PLAYER",
+        "ICvPreGame1.gameType",
+        "UI-C4Q-NET-MEMBERSHIP",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "phase": "successful ordinary SP startup complete",
+        "game_type": "GAME_SINGLE_PLAYER",
+        "player": 22
+      },
+      "expected": {
+        "members": [
+          0
+        ],
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.single-player-63",
+      "rules": [
+        "C4-QNETWORK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "GameTypes.GAME_SINGLE_PLAYER",
+        "ICvPreGame1.gameType",
+        "UI-C4Q-NET-MEMBERSHIP",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "phase": "successful ordinary SP startup complete",
+        "game_type": "GAME_SINGLE_PLAYER",
+        "player": 63
+      },
+      "expected": {
+        "members": [
+          0
+        ],
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.single-player--1",
+      "rules": [
+        "C4-QNETWORK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "GameTypes.GAME_SINGLE_PLAYER",
+        "ICvPreGame1.gameType",
+        "UI-C4Q-NET-MEMBERSHIP",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "phase": "successful ordinary SP startup complete",
+        "game_type": "GAME_SINGLE_PLAYER",
+        "player": -1
+      },
+      "expected": {
+        "members": [
+          0
+        ],
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.ping-0",
+      "rules": [
+        "C4-QNETWORK-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-PING"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "transport_mode": "local",
+        "members": [
+          0
+        ],
+        "player": 0
+      },
+      "expected": {
+        "return_values": [
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.ping-1",
+      "rules": [
+        "C4-QNETWORK-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-PING"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "transport_mode": "local",
+        "members": [
+          0
+        ],
+        "player": 1
+      },
+      "expected": {
+        "return_values": [
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.ping-63",
+      "rules": [
+        "C4-QNETWORK-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-PING"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "transport_mode": "local",
+        "members": [
+          0
+        ],
+        "player": 63
+      },
+      "expected": {
+        "return_values": [
+          -1
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.hotjoin-0",
+      "rules": [
+        "C4-QNETWORK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-HOTJOIN",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "player": 0,
+        "pending": [],
+        "joining": []
+      },
+      "expected": {
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.hotjoin-1",
+      "rules": [
+        "C4-QNETWORK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-HOTJOIN",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "player": 1,
+        "pending": [],
+        "joining": []
+      },
+      "expected": {
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.hotjoin-2",
+      "rules": [
+        "C4-QNETWORK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-HOTJOIN",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "player": 63,
+        "pending": [],
+        "joining": []
+      },
+      "expected": {
+        "return_values": [
+          false
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.hotjoin-3",
+      "rules": [
+        "C4-QNETWORK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-HOTJOIN",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "player": 2,
+        "pending": [
+          2
+        ],
+        "joining": []
+      },
+      "expected": {
+        "return_values": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.hotjoin-4",
+      "rules": [
+        "C4-QNETWORK-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-NET-HOTJOIN",
+        "UI-C4Q-NET-SP-START"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "player": 3,
+        "pending": [],
+        "joining": [
+          3
+        ]
+      },
+      "expected": {
+        "return_values": [
+          true
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QNETWORK.source-visible-0",
+      "rules": [
+        "C4-QNETWORK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "MPList.lua:34,86,193,248",
+        "NotificationPanel.lua:1215-1233,1382,1448"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPList.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "connected": true,
+        "human": false,
+        "observer": false
+      },
+      "expected": {
+        "can_show_player": true
+      }
+    },
+    {
+      "id": "C4-QNETWORK.source-visible-1",
+      "rules": [
+        "C4-QNETWORK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "MPList.lua:34,86,193,248",
+        "NotificationPanel.lua:1215-1233,1382,1448"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPList.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "connected": false,
+        "human": true,
+        "observer": false
+      },
+      "expected": {
+        "can_show_player": true
+      }
+    },
+    {
+      "id": "C4-QNETWORK.source-visible-2",
+      "rules": [
+        "C4-QNETWORK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "MPList.lua:34,86,193,248",
+        "NotificationPanel.lua:1215-1233,1382,1448"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPList.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "connected": false,
+        "human": false,
+        "observer": false
+      },
+      "expected": {
+        "can_show_player": false
+      }
+    },
+    {
+      "id": "C4-QNETWORK.source-visible-3",
+      "rules": [
+        "C4-QNETWORK-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "MPList.lua:34,86,193,248",
+        "NotificationPanel.lua:1215-1233,1382,1448"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Core Files/Overrides/MPList.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "connected": false,
+        "human": true,
+        "observer": true
+      },
+      "expected": {
+        "can_show_player": false
+      }
+    }
+  ]
+}

@@ -13,3 +13,8 @@ not permissions to substitute false merely because a method returns bool.
 The supplied SP state in vectors is a declared one-participant session.
 The native session service and the engine's shared PreGame have different
 ownership. No engine was run to obtain these vectors.
+
+
+## C4q addendum
+
+[C4q Network](c4q-network.md) adds connection-map, local transport ping and pending/joining membership reads for successful ordinary single-player startup. A native SP session can contain local member 0. Existing wait/kick rules and vectors remain unchanged; broader session transitions are still separate.

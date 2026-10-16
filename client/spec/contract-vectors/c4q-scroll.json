@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "family": "C4-QSCROLL",
+  "profile": "C4q bounded M2 causes; analyst expectations, not native execution",
+  "vectors": [
+    {
+      "id": "C4-QSCROLL.ratio-0",
+      "rules": [
+        "C4-QSCROLL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-ZERO"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 0,
+        "child_extent": 0
+      },
+      "expected": {
+        "content_height": 0,
+        "ratio": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.ratio-1",
+      "rules": [
+        "C4-QSCROLL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-ZERO"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 0,
+        "child_extent": 60
+      },
+      "expected": {
+        "content_height": 60,
+        "ratio": 0.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.ratio-2",
+      "rules": [
+        "C4-QSCROLL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-ZERO"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 100,
+        "child_extent": 0
+      },
+      "expected": {
+        "content_height": 100,
+        "ratio": 1.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.ratio-3",
+      "rules": [
+        "C4-QSCROLL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-ZERO"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 100,
+        "child_extent": 200
+      },
+      "expected": {
+        "content_height": 200,
+        "ratio": 0.5
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.ratio-4",
+      "rules": [
+        "C4-QSCROLL-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-ZERO"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 100,
+        "child_extent": 100
+      },
+      "expected": {
+        "content_height": 100,
+        "ratio": 1.0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.chrome-0",
+      "rules": [
+        "C4-QSCROLL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-CHROME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "ratio": 0,
+        "automatic": true,
+        "explicit_visible": true
+      },
+      "expected": {
+        "chrome_visible": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.chrome-1",
+      "rules": [
+        "C4-QSCROLL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-CHROME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "ratio": 1,
+        "automatic": true,
+        "explicit_visible": true
+      },
+      "expected": {
+        "chrome_visible": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.chrome-2",
+      "rules": [
+        "C4-QSCROLL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-CHROME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "ratio": 0.5,
+        "automatic": true,
+        "explicit_visible": false
+      },
+      "expected": {
+        "chrome_visible": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.chrome-3",
+      "rules": [
+        "C4-QSCROLL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-CHROME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "ratio": 0,
+        "automatic": false,
+        "explicit_visible": true
+      },
+      "expected": {
+        "chrome_visible": true,
+        "scroll_disabled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.chrome-4",
+      "rules": [
+        "C4-QSCROLL-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-CHROME"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "ratio": 0.5,
+        "automatic": false,
+        "explicit_visible": false
+      },
+      "expected": {
+        "chrome_visible": false,
+        "scroll_disabled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.value-0",
+      "rules": [
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 0,
+        "content_height": 0,
+        "value": -2
+      },
+      "expected": {
+        "stored_value": 0,
+        "translation": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.value-1",
+      "rules": [
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 0,
+        "content_height": 0,
+        "value": 0.5
+      },
+      "expected": {
+        "stored_value": 0.5,
+        "translation": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.value-2",
+      "rules": [
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 0,
+        "content_height": 0,
+        "value": 2
+      },
+      "expected": {
+        "stored_value": 1,
+        "translation": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.value-3",
+      "rules": [
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 0,
+        "content_height": 100,
+        "value": 0.25
+      },
+      "expected": {
+        "stored_value": 0.25,
+        "translation": -25
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.value-4",
+      "rules": [
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 100,
+        "content_height": 200,
+        "value": 0.333
+      },
+      "expected": {
+        "stored_value": 0.333,
+        "translation": -34
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.value-5",
+      "rules": [
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "viewport_height": 100,
+        "content_height": 200,
+        "value": 2
+      },
+      "expected": {
+        "stored_value": 1,
+        "translation": -100
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.recovery",
+      "rules": [
+        "C4-QSCROLL-01",
+        "C4-QSCROLL-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-SCROLL-VALUE",
+        "UI-C4Q-SCROLL-ZERO"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "value": 0.75,
+        "geometry_sequence": [
+          [
+            0,
+            0
+          ],
+          [
+            100,
+            200
+          ],
+          [
+            200,
+            200
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "ratios": [
+          0,
+          0.5,
+          1,
+          0
+        ],
+        "translations": [
+          0,
+          -75,
+          0,
+          0
+        ],
+        "stored_values": [
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSCROLL.producer-0",
+      "rules": [
+        "C4-QSCROLL-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "NotificationPanel.lua:353-355,395-401"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calculated_ratio": 0
+      },
+      "expected": {
+        "offset_x": 18,
+        "callback_continues": true
+      }
+    },
+    {
+      "id": "C4-QSCROLL.producer-1",
+      "rules": [
+        "C4-QSCROLL-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "NotificationPanel.lua:353-355,395-401"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calculated_ratio": 0.5
+      },
+      "expected": {
+        "offset_x": 18,
+        "callback_continues": true
+      }
+    },
+    {
+      "id": "C4-QSCROLL.producer-2",
+      "rules": [
+        "C4-QSCROLL-04"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "NotificationPanel.lua:353-355,395-401"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calculated_ratio": 1
+      },
+      "expected": {
+        "offset_x": 0,
+        "callback_continues": true
+      }
+    }
+  ]
+}
