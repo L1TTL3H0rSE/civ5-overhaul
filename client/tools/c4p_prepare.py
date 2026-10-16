@@ -16,7 +16,7 @@ def main():
     assert REPO.name == 'civ5-c4p'
     assert subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() == 'codex/C4p'
     OUT.mkdir(exist_ok=True)
-    assert OUT.resolve().drive.upper() == 'C:'
+    assert OUT.resolve().drive.upper() == 'E:'
     disk_gate('C4p immutable deployment')
     evidence = json.loads((REPO / 'stand/evidence/cl8-attached-client.json').read_text())
     expected = {Path(r['path']).name: r['sha256'] for r in evidence['final_bundle']}
@@ -69,7 +69,7 @@ def main():
         profiles.append(dict(source=before, copy=identity(OUT / name)))
     write(OUT / 'm2-deployment.json', records)
     write(OUT / 'c4p-preparation.json', dict(profiles=profiles, copies=records,
-        boundary='C5d DATA, nine-mod profile and source winners preserved; private C: copies only.'))
+        boundary='C5d DATA, nine-mod profile and source winners preserved; private E: copies only.'))
     assert {n: identity(BUNDLE / n) for n in names} == bundle
     print('PASS CL8 hashes, shared Lua import, protected save and C5d DATA/profile copies')
 

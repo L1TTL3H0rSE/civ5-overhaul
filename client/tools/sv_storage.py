@@ -10,20 +10,25 @@ import shutil
 import subprocess
 
 from c4b_profile import identity, OUT, REPO
-from sv_gate import disk_gate
+from sv_gate import C4P, disk_gate
 
-STORAGE = Path(str(OUT) if REPO.name == 'civ5-c4p'
+STORAGE = Path(str(OUT) if C4P
                else 'D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
                else 'D:/civ5-c4i-20261012/runs' if REPO.name == 'civ5-c4i'
                else 'D:/civ5-c5b-20261012/runs' if REPO.name == 'civ5-c5b'
                else 'D:/civ5-c4m-20261012/runs' if REPO.name == 'civ5-c4m'
                else str(OUT / 'c5d-r3/runs') if REPO.name == 'civ5-c5d'
                else 'D:/' + REPO.name + '-20261011/runs')
+C4P_RUNS = Path('E:/civ5-c4p-20261016/runs')
+
+
+def private_path(path):
+    return path.is_relative_to(STORAGE.resolve()) or (C4P and path.is_relative_to(C4P_RUNS))
 
 
 def write(path, value):
     path = path.resolve()
-    assert path.is_relative_to(STORAGE.resolve()), 'private run evidence only'
+    assert private_path(path), 'private run evidence only'
     data = json.dumps(value, indent=2) + '\n'
     if len(data.encode('utf-8')) >= 1 << 20:
         disk_gate('write ' + path.name)
@@ -39,9 +44,9 @@ def copy_file(source, target):
 def archive_file(source, target):
     """Hard-link finished private run output; writable inputs still use copies."""
     source, target = Path(source).resolve(), Path(target).resolve()
-    if REPO.name not in ('civ5-c4m', 'civ5-c5d', 'civ5-c4p'):
+    if not C4P and REPO.name not in ('civ5-c4m', 'civ5-c5d'):
         return copy_file(source, target)
-    assert source.is_relative_to(STORAGE.resolve()) and target.is_relative_to(STORAGE.resolve())
+    assert private_path(source) and private_path(target)
     assert source.is_file() and not target.exists()
     os.link(source, target)
     assert source.samefile(target)
@@ -50,13 +55,16 @@ def archive_file(source, target):
 def large_directory(path):
     relative = path.relative_to(OUT)
     assert '..' not in relative.parts and relative.parts, 'private output path required'
-    if REPO.name == 'civ5-c4p':
-        assert path.resolve().is_relative_to(OUT.resolve()) and path.resolve().drive.upper() == 'C:'
-        assert not path.exists(), 'fresh run directory required'
-        disk_gate('prepare private run: ' + str(relative))
-        path.mkdir(parents=True)
-        return path.resolve()
-    target = STORAGE / relative
+    if C4P:
+        assert path.resolve().drive.upper() == 'E:'
+        if OUT == OUT.resolve():
+            assert not path.exists(), 'fresh run directory required'
+            disk_gate('prepare resolved private run: ' + str(relative))
+            path.mkdir(parents=True)
+            return path
+        target = C4P_RUNS / relative
+    else:
+        target = STORAGE / relative
     if path.parent.resolve() == target.parent.resolve():
         target = STORAGE / 'isolated' / relative
     assert not path.exists() and not target.exists(), 'fresh run directory required'
@@ -80,12 +88,13 @@ def relocate(value, old, new):
     return value
 
 
-def prepare_run(name, profile_name):
+def prepare_run(name, profile_name, extra_profiles=()):
     root = large_directory(OUT / 'core/runs' / name)
     out = root / 'client/out'
     out.mkdir(parents=True)
     source_profile = OUT / profile_name
-    profile = json.loads(source_profile.read_text())
+    profiles = {n: json.loads((OUT / n).read_text()) for n in (profile_name, *extra_profiles)}
+    profile = profiles[profile_name]
     paths = set()
 
     def collect(value):
@@ -96,7 +105,8 @@ def prepare_run(name, profile_name):
         elif isinstance(value, str) and (value == str(OUT) or value.startswith(str(OUT) + '\\')):
             paths.add(Path(value))
 
-    collect(profile)
+    for item in profiles.values():
+        collect(item)
     records = []
     for source in sorted(paths):
         target = out / source.relative_to(OUT)
@@ -115,7 +125,8 @@ def prepare_run(name, profile_name):
     shutil.copy2(snapshot, root / 'client/src/sv_snapshot.lua')
     assert identity(snapshot)['sha256'] == identity(root / 'client/src/sv_snapshot.lua')['sha256']
     profile = relocate(profile, OUT, out)
-    write(out / profile_name, profile)
+    for n, item in profiles.items():
+        write(out / n, relocate(item, OUT, out))
     write(out / 'sv-storage.json', dict(source_profile=identity(source_profile),
         profile=identity(out / profile_name), copies=records, snapshot=identity(snapshot),
         boundary='resolved private cwd; unchanged writable-DB guard; private copies only'))

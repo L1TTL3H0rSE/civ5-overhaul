@@ -1,11 +1,21 @@
 """C6b recovery disk gate; preserve artifacts and wait without deleting anything."""
 import json
 import msvcrt
+import os
 from pathlib import Path
 import subprocess
 import time
 
 LOG = Path(__file__).resolve().parents[1] / 'out/disk-gates.jsonl'
+C4P = Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
+if C4P:
+    # Inherited by the native gate, compiler and shader compiler subprocesses.
+    os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'
+    temp = LOG.parent / 'c4p-temp'
+    assert temp.resolve().drive.upper() == 'E:', 'C4p outputs require the owner E: junction'
+    temp.mkdir(exist_ok=True)
+    os.environ['TEMP'] = os.environ['TMP'] = str(temp.resolve())
+    os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 
 
 def record(row):
@@ -22,16 +32,18 @@ def record(row):
 
 
 def disk_gate(command):
+    drive, minimum_c, minimum_output = ('E', 30, 100) if C4P else ('D', 10, 60)
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
-            '(Get-PSDrive C).Free/1GB; (Get-PSDrive D).Free/1GB'],
+            '(Get-PSDrive C).Free/1GB; (Get-PSDrive ' + drive + ').Free/1GB'],
             capture_output=True, text=True, check=True)
         free, free_d = (float(v.replace(',', '.')) for v in result.stdout.split())
         assert free >= 0 and free_d >= 0, 'invalid free-space result'
-        wait = 0 if free >= 10 and free_d >= 60 else 60
-        row = dict(command=command, time=time.time(), free_c_gb=free, free_d_gb=free_d, wait_seconds=wait)
+        wait = 0 if free >= minimum_c and free_d >= minimum_output else 60
+        row = dict(command=command, time=time.time(), free_c_gb=free, wait_seconds=wait)
+        row['free_' + drive.lower() + '_gb'] = free_d
         record(row)
-        print(f'DISK {command}: C {free:.1f}, D {free_d:.1f} GB; ' + ('WAIT 60 s' if wait else 'PASS'), flush=True)
+        print(f'DISK {command}: C {free:.1f}, {drive} {free_d:.1f} GB; ' + ('WAIT 60 s' if wait else 'PASS'), flush=True)
         if not wait:
             return
         time.sleep(wait)
