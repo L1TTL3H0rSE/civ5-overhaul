@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C7d -->
+**C7d — PARTIAL, IMPLEMENTER 14a, frozen CL10.** The original GameMenu/SaveMenu saves T128 as a verified private `.c5rt`; observation, native UI, HUD and present hash-bound journals match before/after saving. Private LoadMenu list/header/time/mod providers and original sort/filter/Escape/Return controls are measured. Same-process/fresh-process equality, overwrite/delete and quicksave acceptance remain incomplete; implemented paths and failed attempts are distinguished in the evidence. Completed baselines retain M1 707/707, exact P2, SV 1068, M2 119/125 and C5f's exact first leader-callback stop. Owner folders are untouched; M4-P1 round triggers remain NOT RUN. [Evidence](../stand/evidence/c7d-saveload.json), [limits](spec/c7d-open-questions.md).
+<!-- /C7d -->
+
 **C5f — PARTIAL, frozen CL10, IMPLEMENTER 14a.** Tutorial settings are supplied from a private verified INI copy before load; CL4/CL6/CL8 and CL9/CL10 root installers run before contexts. M2 is **119/125** (was 117), IGE excluded; M1 707/707, self-test, exact P2 and SV 1068 outcomes are preserved. XML `: upper` is supported and AI listener failures are isolated and copied explicitly. The first original leader callback now reaches `GetOpinionTable`, which CL10 refuses while pending: **0/2 decisions, 0/5 actions; full UI M3 and R129/H130 parity NOT RUN**. See [evidence](../stand/evidence/c5f-m3.json) and [remaining contracts](spec/c5f-open-questions.md).
 
 <!-- C4t -->

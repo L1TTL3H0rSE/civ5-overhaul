@@ -1,3 +1,15 @@
+# C7d
+
+**PARTIAL — IMPLEMENTER 14a, codex/C7d, frozen CL10; T128 idle human persistence only.** Original GameMenu → SaveMenu writes a verified private v2 checkpoint, with visible failures and no owner-folder fallback. Exact before/after save observation, native UI, HUD and the present hash-bound journals match. Same-process/fresh-process equality, overwrite/delete and quicksave/quickload remain unqualified: attempts stopped at the documented UI/driver boundaries, then resource gates prevented further verification. No reload success is inferred from a closed menu or a zero-result Lua save call.
+
+The client validates the fixed private root, path encoding, devices/streams/reparse ancestors and published identities; confirmed replacement uses a new sibling and atomic verified list publication. Private header/mod/DLC/time providers use CL9 v2 metadata. Reload closes contexts and listeners, prepares CL9, closes Lua/core and builds fresh DATA/core/Lua/HUD/strategic state. The unchanged LoadScreen uses native option setters/readback and original Continue. Failure returns a cold original LoadMenu. These implemented paths require their separate runtime receipts before acceptance.
+
+Completed per-build baselines preserve M1 707/707, self-test, exact P2 `8f206612...`, SV 915/22/131, ordinary M2 119/125 and the exact C5f first pending leader-callback stop. The extended strategic lifecycle remains separately 117/125 due to inherited `GameViewTypes`/resource-hit errors. No M3 decisions or actions and no M4 rounds are claimed. Owner options 2/20 and M4-P1 policy are wired; round triggering is NOT RUN.
+
+The measured saves predate exclusion of the inherited mutating bridge-selection diagnostic from M4. The current binary and any unbuilt source fixes are explicitly identified in the evidence; completed historical baselines are not presented as qualification of a newer binary.
+
+Role boundary complied with: no analysis artifacts, original executable/DLL inspection, original game, x86, Computer Use, downloads or script-to-core calls. Owner Saves/ModdedSaves were never listed or accessed. Large artifacts stay in the task's private E: root, with verified lossless archives for completed runs; all attempts and waits are retained. [Evidence](../stand/evidence/c7d-saveload.json), [gaps](../client/spec/c7d-open-questions.md).
+
 # C5f
 
 **PARTIAL — IMPLEMENTER under 14a, codex/C5f, frozen CL10.** Client integration only; no host code changes. M1 707/707 and exact P2 `8f206612...` kept, self-test PASS; SV 1068 keeps 915 PASS / 22 FAIL / 131 NOT RUN. Six requested contract suites and their self-tests pass. **M2 119/125** (was 117); IGE excluded, 21 addins execute / 19 complete.
