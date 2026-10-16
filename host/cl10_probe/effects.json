@@ -1,0 +1,73 @@
+{
+  "scope": "Source effects for the loaded VP database and selected Lua argument shapes. Native line references in this file use the private patched host/work/cl10/vp-x64/CvGameCoreDLL_Expansion2 tree from the recorded 21-patch recipe; audit.json separately gives unpatched repository entrypoint lines/hashes. Read-only describes engine gameplay/cache state, not temporary strings, Lua result tables, SQLite cursors or UI iteration cursors. This file grants no permission. Existing CL8/CL9 read classifications retain their inherited qualification, including CL9's explicitly scoped read-cache patch.",
+  "groups": [
+    {
+      "effect": "read-only",
+      "calls": "Game.AnyoneHasWonder Game.GetBaseUnitUpgradeCost Game.GetBorderPromiseDuration Game.GetBuildingYieldChange Game.GetBuildingYieldModifier Game.GetExpansionPromiseDuration Game.GetMilitaryPromiseDuration Game.GetNumCities Game.GetStartEra Game.GetTotalPopulation Game.IsBeliefValid Game.IsCorporationFounded Game.IsHideOpinionTable Game.IsProcessingMessages Game.IsWorldWonderClass",
+      "evidence": "Lua/CvLuaGame.cpp:1084,1096,1207,1515,2287,2327,2345,2562,2569,2575,3250,3311,3859,4001,4246; CvGame.cpp:5206,5228,7947,13997; CvGameCoreUtils.cpp:1340; CvCorporationClasses.cpp:1920; CvBeliefClasses.cpp:2151",
+      "reason": "Counters, loaded definitions/options, local cost arithmetic and religion/corporation membership scans. GetBaseUnitUpgradeCost uses the no-player overload path. IsProcessingMessages requires the host service and has no new provider/permission. IsBeliefValid reads religion ownership and city status; it does not change beliefs."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.CountNumBuildings Player.GetBuildingClassCount Player.GetBuildingClassMaking Player.GetCivilizationBuilding Player.GetCorporation Player.GetCultureBombBoost Player.GetHighestUnitLevel Player.GetImprovementCount Player.GetNegativeArchaeologyPoints Player.GetNegativeReligiousConversionPoints Player.GetNumTimesAccomplishmentCompleted Player.GetReformationFollowerReduction Player.GetTotalPopulation Player.GetTradeBuildingModifier Player.HasReachedEra Player.HasTech Player.IsFreePromotion Player.IsHasDefensivePactWithPlayer",
+      "evidence": "Lua/CvLuaPlayer.cpp:2309,5913,6011,8609,10582,10619,10637,11802,11813,12325,13514,18119,19304; CvPlayer.cpp:11507,17841,18400,30367,35710,38779,40002,40178,40354,40453,50341,50565; CvDiplomacyAI.cpp:7798,8085",
+      "reason": "Stored counters/arrays, loaded civilization/trait definitions, founded-corporation field and team tech/era/pact reads. CountNumBuildings is read-only ONLY for the selected one-building-argument call in EUI_tooltip_library.lua:431. Its optional recount=true path writes UpdateNumBuildings and remains refused while pending."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.GetMinorCivTrait Player.GetMinorCivUniqueUnit Player.GetPermanentAlly Player.GetUnitSpawnCounter Player.GetTurnLastPledgedProtectionByMajor Player.IsMinorCivHasUniqueUnit Player.IsMinorCivUnitSpawningDisabled Player.IsQuestInfluenceDisabled Player.IsMarried Player.IsNoAlly Player.IsProtectingMinor Player.IsMinorPermanentWar Player.IsFriends Player.IsAllies Player.IsAllyAtWar Player.GetJerkTurnsRemaining Player.GetPeaceBlockedTurns Player.IsPeaceBlocked",
+      "evidence": "CvMinorCivAI.cpp:4841,4848,11244,11250,12521,12536,13133,13194,13551,13606,15922,15932,15958,16175,16232,16274,16295",
+      "reason": "Stored minor identity/unique-unit/relationship fields, team war state and turn arithmetic. Peace-blocked checks use the existing team war/peace query, not a declaration or mutation."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.GetActiveQuestForPlayer Player.GetExplorePercent Player.GetMinorCivContestValueForLeader Player.GetMinorCivContestValueForPlayer Player.GetQuestData1 Player.GetQuestData2 Player.GetQuestSpyMissionString Player.GetQuestTurnsRemaining Player.GetRewardString Player.GetTargetCityString Player.GetXQuestBuildingRemaining Player.IsGlobalQuest Player.IsPersonalQuest Player.IsMinorCivContestLeader Player.IsProxyWarActiveForMajor Player.IsThreateningBarbariansEventActiveForPlayer Player.QuestSpyActionsRemaining Player.IsMinorCivActiveQuestForPlayer Player.IsMinorCivDisplayedQuestForPlayer",
+      "evidence": "CvMinorCivAI.cpp:147,1099,1245,1316,1360,5834,5851,6089,6125,7362,7387,7481,7748,7765,7798,7814,7855,7871,7889,9705; Lua/CvLuaPlayer.cpp:9316,9336,9359,9370; CvCultureClasses.cpp:4291; CvCity.cpp:2795; CvCity.h:1029; CvMinorCivAI.cpp:7481,7544",
+      "reason": "Scans existing quests, scores, city buildings and spy action counts; constructs only local display strings. Contest tourism uses city GetStaticYield through the default bUseCachedValue=true overload, not yield recomputation. Threatening barbarians counts existing adjacent units without pathfinding."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.GetCurrentCapitalFoodBonus Player.GetCurrentOtherCityFoodBonus Player.GetCurrentScienceFriendshipBonusTimes100 Player.GetCurrentSpawnEstimate Player.GetMinorCivCurrentCultureBonus Player.GetMinorCivCurrentFaithBonus Player.GetMinorCivCurrentGoldBonus Player.GetMinorCivCurrentHappinessBonus Player.GetMinorCivCurrentScienceBonus Player.GetMinorCivFriendshipAnchorWithMajor Player.GetMinorCivFriendshipWithMajor",
+      "evidence": "CvMinorCivAI.cpp:10562,10637,10661,12739,12798,12914,12936,12947,12970,12993,13031,13055,13079,13500,13532",
+      "reason": "Relationship fields, loaded bonuses, local arithmetic and owned-plot scans. Spawn estimate uses half the configured random range without consuming RNG. GetFriendshipChangePerTurnTimes100 is deliberately excluded: it calls CanMajorBullyGold and writes caches."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.CanRequestCoopWar Player.GetDenouncedPlayerCounter Player.GetDoFCounter Player.IsActHostileTowardsHuman Player.IsAskedToStopConverting Player.IsAskedToStopDigging Player.IsDenounceMessageTooSoon Player.IsDoFMessageTooSoon Player.IsDontSettleMessageTooSoon Player.IsStopSpyingMessageTooSoon Player.IsFriendDeclaredWarOnUs Player.IsFriendDenouncedUs Player.MoveRequestTooSoon",
+      "evidence": "CvDiplomacyAI.cpp:4178,4211,4261,4294,5280,5350,6247,6642,6737,6857,8949,40854,41959,42002; CvPlayer.cpp:20852",
+      "reason": "Current diplomacy flags, stored military/opinion/proximity scores and turn arithmetic. IsInTerribleShapeForWar is a stored boolean. Cooperative-war availability delegates to existing canDeclareWar query hooks; it never declares war."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.GetBuildingProductionNeeded Player.GetProjectProductionNeeded Player.GetUnitProductionNeeded Player.GetUnitUpgradeCost Player.GetGoldenAgeLength Player.GetScalingNationalPopulationRequired Player.GetSpecificUnitType Player.GetBlastGAP Player.GetBlastTourism Player.GetBlastTourismTurns Player.GetDiscoverScience Player.GetTradeGold Player.GetTradeWLTKDTurns Player.GetTreatiseCulture Player.GetNumPuppetCities Player.GetNumWorldWonders Player.GetNumPoliciesPurchasedInBranch Player.GetNumFollowerPrimaryReligion Player.GetNumGlobalFollowerPrimaryReligion",
+      "evidence": "CvPlayer.cpp:9452,15221,15322,15500,15567,25227,36225,46957,49886,49898,49938,49955,49981,50011,50052,50088; CvBuildingClasses.h:1333; CvReligionClasses.cpp:2215,3742,4146,4211; Lua/CvLuaPlayer.cpp:2322,7458; CvCultureClasses.cpp:4291; CvCity.h:1029",
+      "reason": "Local costs/modifiers and iteration over existing buildings, policies, followers and yield history. GetAllBuildingsHere returns the maintained vector. Tourism reads static city yield in its default overload. No production enqueue, purchase, great-person expenditure or religion mutation occurs."
+    },
+    {
+      "effect": "read-only",
+      "calls": "Player.GetEspionageSpies Player.GetRecentIntrigueInfo Player.HasRecentIntrigueAbout Player.GetWarmongerPreviewString Player.GetLiberationPreviewString",
+      "evidence": "CvEspionageClasses.cpp:251,3263,4064,4206,6283,6290; CvCity.cpp:7956,26013; CvDiplomacyAI.cpp:54199,54667,55069,55179; Lua/CvLuaPlayer.cpp:17162,17514,17527,17668,17685",
+      "reason": "Existing spy names/state, local network-point/security arithmetic and local preview text. Warmonger/liberation previews read precomputed city economic values and diplomacy strengths; they do not capture/liberate cities or update diplomacy penalties."
+    }
+  ],
+  "exceptions": {
+    "Player.GetTotalValueToMeNormal": "CvDealAI.cpp:832 GetDealValue changes deal valuation fields/duration; CvDealAI.cpp:63-65 Serialize has no cache fields. Original native implementation is called, without normalization.",
+    "Player.GetTotalValueToMe": "CvDealAI.cpp:832 GetDealValue changes deal valuation fields/duration; trade item values can also populate the native cache.",
+    "Player.IsTradeItemValuedImpossible": "CvDealAI.cpp:923,1205 GetTradeItemValue writes the valuation map and its turn slice.",
+    "Deal.GetRenewDealMessage": "Lua/CvLuaDeal.cpp:215 calls IsDealWithHumanAcceptable and GetDiploStringForMessage. CvDiplomacyAI.cpp:41942 assigns the retained m_strDiploText; CvGame.cpp:5957 lazily creates the diplo-response query and uses explicit-seeded response selection. Original valuation/text-cache effects are retained.",
+    "Player.GetUnhappinessForecast": "Lua/CvLuaPlayer.cpp:4876 calls CvPlayer.cpp:22154 DoUpdateTotalUnhappiness and restores the previous total only; intermediate cache effects remain native.",
+    "Game.SetAdvisorRecommenderCity": "Lua/CvLuaGame.cpp:2200 calls CvAdvisorRecommender.cpp:53 UpdateCityRecommendations, rebuilding recommendation vectors and invoking native sanity checks.",
+    "Player.CanMajorBullyGold": "CvMinorCivAI.cpp:14012 CalculateBullyScore uses CvPlayer.cpp:32576 GetMilitaryMight/updateMightStatistics and CvMinorCivAI.cpp:13939 GetBullyRelevantPlots path caches.",
+    "Player.GetMajorBullyValue": "Uses the same CalculateBullyScore military-might/path-cache closure as CanMajorBullyGold.",
+    "Player.CanMajorStartProtection": "CvMinorCivAI.cpp:12364 CanMajorProtect can consult closest-city, military-might and trade-path caches.",
+    "Player.CountAggressiveMilitaryScore": "CvDiplomacyAI.cpp:12373 -> CvPlot.cpp:7177 IsCloseToCity -> CvPlayer.cpp:41711 GetCityDistanceInPlots -> CvGame.cpp:13822 GetClosestCityDistanceInPlots -> CvDistanceMap.cpp:123 GetDistance/Update.",
+    "Player.GetFriendshipChangePerTurnTimes100": "CvMinorCivAI.cpp:10390 calls CanMajorBullyGold; inherits the military-might/path-cache writes even though the returned value is an influence rate.",
+    "Game.GetName": "Native CvLuaGame.cpp:1686 raises NYI; no usable value. Remains refused.",
+    "Game.GetResearchPercent": "Conditional compatibility call; no matching native CvLuaGame registration in the selected VP source. Remains unavailable/refused.",
+    "Player.GetOpinionTable": "Large opinion-composition closure, including optional GetDiploModifier GameEvents (CvDiplomacyAI.cpp:49420). Complete transitive effect qualification is NOT RUN; remains refused.",
+    "Deal.ResetIterator": "Mutates only the existing UI iteration cursor; inherited CL8 permission, no new gameplay mutation.",
+    "Deal.GetNextItem": "Advances only the existing UI iteration cursor; inherited CL8 permission, no new gameplay mutation.",
+    "UI.GetScratchDeal": "Returns the native scratch object, allocating/publishing it if absent. Selected sources cache this object during initialization. Diplomacy/progress permission is inherited; CL9 mandatory UI wrapper refuses a fresh lookup. Measurements retain the preallocated object.",
+    "Game.IsCustomModOption": "CustomMods::getOption can initialize its cache, but CvDllDatabaseUtility.cpp:130 calls preloadCache before a loaded UI window. Loaded lookup does not insert an absent key."
+  }
+}

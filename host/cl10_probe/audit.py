@@ -24,8 +24,35 @@ OUT = ROOT/'host/cl10_probe'
 PREGAME = set('GetLeaderName GetCivilization GetCivilizationShortDescription GetCivilizationColor GetGameSpeed IsInternetGame IsMultiplayerGame IsVictory'.split())
 EXTRA_READS = {'Game.IsNetworkMultiPlayer', 'Player.GetDominantPolicyBranchForTitle', 'Player.IsTurnActive'}
 CACHE = {'Player.GetTotalValueToMe', 'Player.GetTotalValueToMeNormal',
-         'Player.IsTradeItemValuedImpossible', 'Deal.GetRenewDealMessage'}
-KNOWN_WRITES = CACHE | {'Player.GetMilitaryMight', 'Player.GetUnhappinessForecast'}
+         'Player.IsTradeItemValuedImpossible', 'Deal.GetRenewDealMessage',
+         'Player.GetUnhappinessForecast','Game.SetAdvisorRecommenderCity',
+         'Player.CanMajorBullyGold','Player.GetMajorBullyValue','Player.CanMajorStartProtection','Player.CountAggressiveMilitaryScore','Player.GetFriendshipChangePerTurnTimes100'}
+KNOWN_WRITES = CACHE | {'Player.GetMilitaryMight'}
+COMPATIBILITY_PLAYER=set('GetMinorCivCurrentHealthBonus GetCurrentCultureBonus GetAllActivePlayerPerkTypes GetBestUnitUpgrade GetPerksForUnit GetFreePerksForUnit HasPerk GetAffinityLevel GetAffinityScoreTowardsNextLevel CalculateAffinityScoreNeededForNextLevel GetDominantAffinityType'.split())
+COMPATIBILITY_DEAL=set('AddAlliance AddCooperationAgreement AddFavorTrade AddResearchPerTurnTrade'.split())
+# Explicit source-reviewed effects; none of these names grants a permission.
+MUTATORS=set('''Deal.AddCityTrade Deal.AddDeclarationOfFriendship Deal.AddDefensivePact
+ Deal.AddMapTrade Deal.AddPeaceTreaty Deal.AddResearchAgreement Deal.AddResourceTrade
+ Deal.AddRevokeVassalageTrade Deal.AddTechTrade Deal.AddThirdPartyPeace Deal.AddThirdPartyWar
+ Deal.AddVassalageTrade Deal.AddVoteCommitment Deal.ChangeResourceTrade Deal.RemoveCityTrade
+ Deal.RemoveResourceTrade Deal.RemoveTechTrade Deal.RemoveThirdPartyPeace Deal.RemoveThirdPartyWar
+ Deal.RemoveVoteCommitment Deal.SetFromPlayer Deal.SetToPlayer Deal.SetSurrenderingPlayer Deal.SetDemandingPlayer Deal.SetRequestingPlayer Game.CityPurchaseBuilding
+ Game.CityPurchaseProject Game.CityPurchaseUnit Game.CityPushOrder Game.DoControl
+ Game.SelectedCitiesGameNetMessage Game.SetExeWantForceResyncValue Player.AddNotification
+ Player.DoBeginDiploWithHuman Player.DoEventChoice Player.DoTradeScreenOpened
+ UI.AddPopup UI.ChangeStartDiploRepeatCount UI.ClearSelectedCities UI.DoDemand
+ UI.DoFinalizePlayerDeal UI.DoSelectCityAtPlot UI.DoWhatDoesAIWant UI.DoWhatWillAIGive
+ UI.LoadCurrentDeal UI.LoadProposedDeal UI.LookAt UI.LookAtSelectionPlot UI.OnHumanDemand
+ UI.OnHumanOpenedTradeScreen UI.SelectCity UI.SelectUnit UI.SetCityScreenViewingMode
+ UI.SetRepeatActionPlayer UI.UpdateCityScreen UI.decTurnTimerSemaphore UI.incTurnTimerSemaphore'''.split())
+REVIEWED_READS=set('''Deal.GetDemandingPlayer Deal.GetRequestingPlayer Team.GetNameKey
+ Team.GetNumCities Team.GetNumTurnsLockedIntoWar Team.GetTurnsSinceMeetingTeam Team.IsDefensivePact
+ Team.IsHasResearchAgreement Team.IsHuman Game.IsCustomModOption Game.IsBuildingRecommended
+ Game.IsUnitRecommended Game.IsProjectRecommended Locale.Compare Locale.IsNilOrEmpty Locale.Length
+ Locale.Lookup Locale.Substring Locale.ToLower Locale.ToUpper Locale.TruncateString
+ UI.AltKeyDown UI.CtrlKeyDown UI.GetHeadSelectedCity UI.GetHeadSelectedUnit UI.GetLastSelectedUnit
+ UI.GetNumCurrentDeals UI.GetUnitPortraitIcon UI.HasMadeProposal UI.IsAIRequestingConcessions
+ UI.IsCityScreenUp UI.ProposedDealExists UI.ShiftKeyDown'''.split())
 
 
 def read(path):
@@ -46,6 +73,8 @@ def lists(path, symbol):
 
 
 def main():
+    effects=read(OUT/'effects.json')
+    reviewed={name:group for group in effects['groups'] for name in group['calls'].split()}
     vfs = read(ROOT/'client/spec/vfs-winners.json')
     diplo = read(ROOT/'client/spec/c5e-diplo.json')
     windows = read(ROOT/'client/spec/c7c-windows.json')['windows']
@@ -94,35 +123,47 @@ def main():
                 pending.append(dict(path=target, group=group))
     registered = defaultdict(set)
     native_sources = []
+    entrypoints={}
     for kind in ('Game','Player','Team','Deal','City','League','Unit','Plot','TeamTech'):
         path = VP/'Lua'/('CvLua'+kind+'.cpp'); data=path.read_bytes()
         native_sources.append(dict(path='vp-src/CvGameCoreDLL_Expansion2/Lua/'+path.name, sha256=hashlib.sha256(data).hexdigest()))
+        for line,text in enumerate(data.decode('utf-8',errors='replace').splitlines(),1):
+            match=re.match(r'int CvLua'+kind+r'::l(\w+)\(',text)
+            if match:entrypoints[kind+'.'+match[1]]=dict(source=native_sources[-1]['path'],line=line)
         for name in re.findall(r'\bMethod\((\w+)\)', data.decode('utf-8',errors='replace')):
             registered[name].add(kind)
     old = lists(ROOT/'host/core/lua_bridge_pending.cpp', 'const Cl8ReadList cl8Reads')
     choice = old | lists(ROOT/'host/core/lua_bridge_choices.cpp', 'const Cl8ReadList cl9Reads')
-    common = {'PreGame.IsVictory','Locale.ConvertTextKey','Locale.ToNumber','UI.GetScratchDeal',
-              'UI.GetLeaderHeadRootUp','UI.GetOfferTradeRepeatCount'}
+    common = {'PreGame.IsVictory','Locale.ConvertTextKey','Locale.ToNumber'}
+    diplo_ui_reads={'UI.GetScratchDeal','UI.GetLeaderHeadRootUp','UI.GetOfferTradeRepeatCount'}
     answers = set('Game.DoFromUIDiploEvent Player.DoTradeScreenClosed UI.RequestLeaveLeader UI.DoProposeDeal UI.DoEqualizeDealWithHuman Deal.AddGoldTrade Deal.ChangeGoldTrade Deal.AddGoldPerTurnTrade Deal.ChangeGoldPerTurnTrade Deal.AddAllowEmbassy Deal.AddOpenBorders Deal.RemoveByType'.split())
     helpers = {'UI.SetLeaderHeadRootUp','Deal.ClearItems','UI.SetOfferTradeRepeatCount'}
     sites = defaultdict(set)
     aliases = {}
-    # Fixed-point aliases include local Locale.ConvertTextKey abbreviations.
+    def captured_native(name):
+        match=re.match(r'^(Players\[\*\]|[\w]*[Pp]layer|player)\.(\w+)$',name)
+        if match and 'Player' in registered.get(match[2],set()):return 'Player.'+match[2]
+        return name
+    # Branch unions retain both cached quest closures. Never infer execution
+    # from a property-presence check or a reference alone.
     for source in sources.values():
-        ts=source['tokens']; alias={}
+        ts=source['tokens']; alias=defaultdict(set)
         for ref in source['refs']:
             i=ref['start']
             if not ref['call'] and i>=2 and ts[i-1].value=='=' and ts[i-2].kind=='id':
-                if re.match(r'^(Game|PreGame|Locale|UI)\.',ref['name']):alias[ts[i-2].value]=ref['name']
-        aliases[source['path']]=alias
+                name=captured_native(ref['name'])
+                if re.match(r'^(Game|PreGame|Locale|UI|Player|Team|Deal)\.',name):alias[ts[i-2].value].add(name)
+        aliases[source['path']]={k:sorted(v) for k,v in alias.items()}
         for ref in source['refs']:
-            name = alias.get(ref['name'],ref['name'])
+          for name in alias.get(ref['name'],{captured_native(ref['name'])}):
             kind=None; method=re.split(r'[.:]',name)[-1]
-            direct=re.match(r'^(PreGame|Game|UI|Locale)[.:](\w+)$',name)
+            direct=re.match(r'^(PreGame|Game|UI|Locale|Player|Team|Deal)[.:](\w+)$',name)
             if direct: candidates={direct[1]}; method=direct[2]
             elif ':' in name:
                 receiver=name.rsplit(':',1)[0].lower()
                 candidates=registered.get(method,set())
+                if not candidates and method in COMPATIBILITY_PLAYER and receiver in ('minorplayer','cityowner','g_activeplayer','player'):candidates={'Player'}
+                if not candidates and method in COMPATIBILITY_DEAL and receiver=='g_deal':candidates={'Deal'}
                 if not candidates: continue
                 hints = [('city','City'),('cities','City'),('teamtech','TeamTech'),('team','Team'),('deal','Deal'),('league','League'),('unit','Unit'),('plot','Plot'),('player','Player')]
                 hinted=next((k for token,k in hints if token in receiver and k in candidates),None)
@@ -132,22 +173,38 @@ def main():
                 if kind not in ('PreGame','Game','Player','Team','Deal','UI','Locale'):continue
                 sites[kind+'.'+method].add((source['path'], ref['line'], ref['call'],
                     'direct' if direct else 'registered receiver candidates' if len(candidates)>1 else 'native receiver'))
+          if ref['name']=='g_deal[*]' and ref['call'] and source['path'].endswith('/EUI_core_library.lua'):
+            for method in ('SetFromPlayer','SetToPlayer','SetSurrenderingPlayer','SetDemandingPlayer','SetRequestingPlayer'):
+                sites['Deal.'+method].add((source['path'],ref['line'],True,'finite keys saved at lines 49-53, restored by PopScratchDeal'))
     rows=[]
     for name in sorted(sites):
         effect = ('writes-cache' if name in KNOWN_WRITES else
-                  'read-only' if name in old|choice|common|EXTRA_READS or name.startswith('PreGame.') else
-                  'mutates' if name in answers|helpers else 'UNQUALIFIED (refused)')
+                  'mutates' if name in {'Deal.ResetIterator','Deal.GetNextItem'} else
+                  'read-only' if name in old|choice|common|diplo_ui_reads|EXTRA_READS|REVIEWED_READS or name in reviewed or name.startswith('PreGame.') else
+                  'mutates' if name in answers|helpers|MUTATORS else 'UNQUALIFIED (refused)')
         current = ('read: diplomacy/progress/choice' if name in old|common else
                    'read: choice only' if name in choice else
+                   'read: diplomacy/progress; REFUSED choice UI wrapper' if name in diplo_ui_reads else
                    'answer: explicit shared command' if name in answers else
-                   'UI/response preparation only' if name in helpers else 'REFUSED / provider absent')
+                   'UI/response preparation only' if name in helpers else
+                   'mandatory answer transaction only' if name in {'Game.CityPushOrder','Player.DoEventChoice'} else
+                   'choice UI window only' if name in {'UI.GetHeadSelectedCity','UI.IsCityScreenUp','UI.DoSelectCityAtPlot','UI.incTurnTimerSemaphore','UI.decTurnTimerSemaphore'} else
+                   'outside native pending lists; client-owned or absent' if name.startswith(('UI.','Locale.')) else
+                   'REFUSED')
         new = ('read: diplomacy/progress/choice' if name in EXTRA_READS or name in {'PreGame.'+n for n in PREGAME} else
-               'native cache effect: pending diplomacy UI only' if name in CACHE else current)
-        rows.append(dict(call=name,effect=effect,current=current,new=new,sites=[dict(source=s,line=l,call=c,resolution=r) for s,l,c,r in sorted(sites[name])]))
+               'native cache effect: pending diplomacy/choice UI; refused progress/hooks' if name in CACHE else
+               'idle native ICvGameDeals1; refused pending/progress/hooks' if name in {'UI.HasMadeProposal','UI.ProposedDealExists'} else
+               'ASCII after native text-key resolution; Unicode REFUSED' if name in {'Locale.ToUpper','Locale.ToLower'} else current)
+        note=effects['exceptions'].get(name)
+        if name in {'Player.'+n for n in COMPATIBILITY_PLAYER}|{'Deal.'+n for n in COMPATIBILITY_DEAL}:
+            current=new='UNAVAILABLE: conditional compatibility branch; no selected VP registration'
+            note='Source envelope includes the compatibility branch; no native effect or runtime acceptance is claimed.'
+        if name in reviewed:note=reviewed[name]['evidence']+'; '+reviewed[name]['reason']
+        rows.append(dict(call=name,effect=effect,current=current,new=new,native_entrypoint=entrypoints.get(name),native_effect_note=note,sites=[dict(source=s,line=l,call=c,resolution=r) for s,l,c,r in sorted(sites[name])]))
     result=dict(schema='CL10-source-audit-1',base='a9b38d1aa3c24b35d10300e217861c12d60aacaa',
         scope='Conservative complete selected-file/include closure; conditional helpers and cached references included. Receiver ambiguity is explicit. UNQUALIFIED never grants permission. Runtime reachable sites are measured separately.',
         roots=roots,sources=[{k:(sorted(v) if k=='groups' else v) for k,v in s.items() if k not in ('tokens','refs')} for s in sorted(sources.values(),key=lambda s:s['path'])],
-        includes=edges,native_sources=native_sources,rows=rows)
+        includes=edges,captured_aliases=aliases,native_sources=native_sources,effect_scope=effects['scope'],rows=rows)
     assert {r['call'].split('.')[1] for r in rows if r['call'].startswith('PreGame.')}==PREGAME
     for call, suffix, line in [('PreGame.GetLeaderName','GameplayUtilities.lua',24),
         ('PreGame.IsMultiplayerGame','TurnProcessing.lua',27),
@@ -157,6 +214,7 @@ def main():
     (OUT/'audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     lines=['# CL10 selected original source audit','',result['scope'],'',
         'C4j winners and C5e/C7c hashes are checked before scanning. Line numbers use normalized newlines. The JSON retains every occurrence and receiver-resolution qualification. No executable inspection. New verdicts below are the proposed CL10 scope; measured results are separate.','',
+        'Native effect evidence and argument-shape limits: [effects.json](effects.json); per-call exceptions and every source occurrence: [audit.json](audit.json). '+result['effect_scope'],'',
         '| Call | Source:line (all occurrences) | Effect | CL8/CL9 verdict | CL10 verdict |','|---|---|---|---|---|']
     for row in rows:
         refs=defaultdict(list)
