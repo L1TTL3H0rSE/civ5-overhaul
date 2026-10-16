@@ -1,10 +1,11 @@
 #include "vector_probe.h"
 namespace c3 {
 void c4pSelfTest(UI &base) {
-    UI ui(base.vfs, 1920, 1060, 2, false); MenuProbe p(ui);
+    bool assets = !base.vfs.install.empty();
+    UI ui(base.vfs, 1920, 1060, 2, assets); MenuProbe p(ui);
     p.lua.providerState["native_surface"] = true;
-    p.context = ui.create(parseXml("<Context ID='C4p' ColorSet='Beige_Black_Alpha'><Button ID='Button'/>"
-        "<Label ID='Name' String='Name'/></Context>"), NULL, NULL, "C4p"); p.start();
+    p.context = ui.create(parseXml(assets ? "<Context ID='C4p' ColorSet='Beige_Black_Alpha'><Button ID='Button'/>"
+        "<Label ID='Name' String='Name'/></Context>" : "<Context ID='C4p'><Button ID='Button'/></Context>"), NULL, NULL, "C4p"); p.start();
     require(p.run("Locale.GetHotKeyDescription('KB_F10',true,{},0)").dump() ==
         "[{\"type\":\"string\",\"value\":\"F10\"}]", "C4o exact F10, ignored modifiers");
     require(p.run("Locale.GetHotKeyDescription()").a.empty() && p.run("Locale.GetHotKeyDescription('')").a.empty() &&
@@ -17,6 +18,7 @@ void c4pSelfTest(UI &base) {
         "C4o Button stores float RGBA without clamping");
     require(!p.run("pcall(function() Controls.Button:SetColor({x=1,y=0/0,z=1,w=1}) end)")[0]["value"].boolean(),
         "C4o Button rejects nonfinite color components");
+    if (!assets) return;
     const char *names[] = {"White", "COLOR_NEGATIVE_TEXT", "Green_Chat", "White"};
     Node *label = p.context->controls["Name"];
     for (int i = 0; i < 4; ++i) {

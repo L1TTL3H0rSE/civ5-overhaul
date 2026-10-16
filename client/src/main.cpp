@@ -29,7 +29,7 @@ int main(int argc, char **argv) {
             m3CommandSelfTest();
             m3ProviderSelfTest();
             modEnableSelfTest();
-            Vfs v("", "", "client/spec", profile);
+            Vfs v(args.count("--install") ? args["--install"] : "", args.count("--mods") ? args["--mods"] : "", "client/spec", profile);
             require(physicalSize("3834x2120").json().dump() == "[3834,2120]", "physical size parser");
             const char *badSizes[] = {"1", "0x2", "-1x2", "2x0", "2x3tail", "2x3x4", "16385x2", "4294967297x1"};
             for (unsigned i = 0; i < sizeof(badSizes) / sizeof(*badSizes); ++i) {
