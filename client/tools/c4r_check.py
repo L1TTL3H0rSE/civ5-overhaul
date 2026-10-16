@@ -139,8 +139,14 @@ def main():
         assert m3['status'] == 'BLOCKED'
         assert 'GameplayUtilities.lua:24: core calls cannot reenter an engine operation' in m3['reason']
         assert m3['decisions_completed'] == 0 and m3['actions_completed'] == 0
+        first = m3['checkpoints']['T128-leader-1']['legal']
+        assert first['turn'] == 128 and first['phase'] == 'diplomacy'
+        assert first['diplomacy']['from'] == 9 and first['diplomacy']['state'] == 12
+        assert len(m3['pending_messages']) == 1 and m3['pending_messages'][0][:2] == [9, 12]
+        assert len(m3['pending_dispatch']) == 1 and m3['pending_dispatch'][0]['result'] == -1
         record['m3_boundary'] = dict(status='KEPT', observation=observation,
-            report=identity(m3dir / 'm3-ui-run.json'), reason=m3['reason'])
+            report=identity(m3dir / 'm3-ui-run.json'), reason=m3['reason'],
+            turn=first['turn'], speaker=first['diplomacy']['from'], state=first['diplomacy']['state'])
         record['status'] = 'PASS'
     finally:
         record['storage_bytes'] = usage()

@@ -1,3 +1,63 @@
+# C4r
+
+**PARTIAL — IMPLEMENTER 14a, `codex/C4r`, pinned final CL8.** Fresh baseline
+115/125 becomes **116/125**, preserving all inherited completed contexts.
+22/22 addins execute; 20 root chunks complete, with descendant failures retained.
+The requested 119/125 target is **not met**. See [evidence](../stand/evidence/c4r-m2.json)
+and [explicit gaps](../client/spec/c4r-open-questions.md).
+
+- **103:** Stack axis-anchor normalization, signed offsets/flow, reversed extents
+  and ordinary Bar Box pieces implemented. TopPanel text-value rectangles do not
+  intersect. The frozen C4q geometry has 611-unit stacks, 626-unit bars and Menu
+  at x=1879; clock width can change the live right-stack positions. The separate
+  raw `TXT_KEY_IGE_IGE` caption is 142 units wide and still covers resources.
+- **16:** zero/zero ScrollPanel ratio is 0; automatic chrome, finite clamping and
+  retained values pass 20/20 Lua cases. Original source takes offset 18, then
+  reaches `UI.HasMadeProposal` at NotificationPanel.lua:1591. A real native deal
+  provider is required; the context remains incomplete.
+- **19:** independent companion VFS lookup and missing/invalid-index base fallback
+  pass. The exact selected CP Blank.dds loads as a transparent 1x1 texture. All
+  original lifecycle phases complete, but three BuildMeter TextureBars expose
+  `UNKNOWN C4-PROGRESS-11 raster/crop/shadow`; the row stays incomplete.
+- **20:** explicit ordinary-SP member map `{0}`, local ping -1 and empty joining
+  collections pass 21/21 Lua cases. Owner MPList reads connected(1)=false, then
+  stops at `UI.ProposedDealExists`. Its later player-0/ping/hot-join reads are
+  NOT RUN in that context; no empty deal state is fabricated.
+- **71:** 10/10 client-Lua formatter cases return exactly one empty string plus a
+  diagnostic for the missing argument. Production formatting already did this.
+  C4q requires retaining the pinned CL8 fatal-call guard; native completion is
+  NOT RUN until a safe host receipt exists.
+
+Remaining IDs: **7, 16, 19, 20, 35, 71, 76, 104, 110**. Rows 7/35/104 retain
+engine ownership; 76/110 remain source-deferred. C5D-PREGAME-PENDING is untouched.
+Each accepted row binary has M1 **707/707**, self-test exit 0, P2 `8f206612...`,
+SV **915 PASS / 22 FAIL / 131 NOT RUN** with unchanged per-ID outcomes, C4
+**1607/0/233**, and all default/C4o/C7c/C4q schema suites/self-tests passing.
+Final C4q execution is **147 PASS / 0 FAIL / 5 NOT RUN**: full FPK rescan and four
+generic manager fallback cases are unexecuted coverage, not passes. The exact
+C5d T128 observation `10fcc525...` and first speaker 9/state 12 dispatch failure
+at GameplayUtilities.lua:24 remain, with zero answers/actions.
+
+All six final P2 frames (3834x2120) were inspected through 1917x1060 previews;
+each triple is pixel- and PNG-stable. The ordinary T128 world field/minimap are
+black. The declared-camera SV capture shows terrain/resources/borders/cities/
+units, while its minimap remains black and partly reveals the underlying map.
+Both keep the raw IGE collision, cramped left city labels and absent BuildMeter
+draws/city banners. SV uses a diagnostic camera with city banners disabled;
+restored native placement/fog/pixels remain unqualified. Complete visible
+control lists with values, actual geometry and all frame hashes are in evidence.
+T128 PNG `3a073011...`, preview `e01cd428...`; SV PNG `bf414424...`, preview
+`ce8ff02d...`. The SV read-only receipt retains T128, no commands/resume, and
+unchanged protected inputs. All output occupies **18.313 GiB** on E:; no gate
+waits, minimum free commit **17930.5 MiB**, C: **62.719 GiB**, E: **475.945 GiB**.
+
+Five separate local row commits; no push/merge. All run data and previews stay
+on E:. IMPLEMENTER role boundary complied with: no host analysis reads,
+Firaxis binary inspection, original game, x86 engine, Computer Use, downloads,
+installed-data edits or private .env reads. Only the explicitly requested
+impl-status.md is written in the main worktree. Original GPU/pixel equivalence
+is NOT RUN; self-review is not an independent review.
+
 # C4q
 
 **PARTIAL — ANALYST 14a, `codex/C4q`; implementers receive `client/spec` only.**
