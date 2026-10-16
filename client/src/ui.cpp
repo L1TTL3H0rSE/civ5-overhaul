@@ -1386,6 +1386,10 @@ void uiSelfTest() {
             "C4l truncation resets the pen at explicit newline and stops at first rejected glyph");
     Locale locale;
     require(locale.lookup("{plain:upper}", J::array()) == "PLAIN" && locale.diagnostic.empty(), "named upper needs no positional argument");
+    require(locale.lookup("{plain: upper}", J::array()) == "PLAIN", "C7 case transform permits the published leading space");
+    bool unicodeRefused = false;
+    try { locale.lookup("{\xC3\xA9: upper}", J::array()); } catch (const std::exception &) { unicodeRefused = true; }
+    require(unicodeRefused, "XML case must not pretend to convert unsupported non-ASCII text");
     require(locale.lookup("prefix {1_Name} suffix", J::array()).empty() && locale.diagnostic == "missing positional argument 1",
             "absent argument empties entire form with diagnostic");
     require(anchor(101, 20, 0, 'C', false) == 41 && anchor(101, 104, 0, 'C', false) == -2, "anchor ties");

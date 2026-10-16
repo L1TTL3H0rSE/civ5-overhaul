@@ -59,6 +59,9 @@ std::string Locale::lookup(const std::string &key, const J &args, int depth) con
         std::string value = argString(arg);
         if (colon != std::string::npos) {
             std::string mode = spec.substr(colon + 1);
+            // C4-LOCALEBRIDGE-03 / C7-CASE-01 use the literal ": upper" spelling.
+            size_t modeStart = mode.find_first_not_of(" \t\r\n");
+            if (modeStart != std::string::npos) mode.erase(0, modeStart);
             if (mode == "upper") {
                 for (size_t i = 0; i < value.size(); ++i) {
                     require((unsigned char)value[i] < 128, "UNKNOWN non-ASCII language case conversion");
