@@ -21,10 +21,13 @@
 static ModRegistry activatedMods;
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
+#include "cl9_perf.h"
 #include "save_history.h"
-#define R1_ICV(name) r1_call(name);
+#define R1_ICV(name) cl9perf::Scope cl9InterfaceScope(cl9perf::Interface); r1_call(name);
+#define CL9_SCOPE(name) cl9perf::Scope cl9PhaseScope(cl9perf::name);
 #else
 #define R1_ICV(name)
+#define CL9_SCOPE(name)
 #endif
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
@@ -343,6 +346,7 @@ struct ScriptSystem : ScriptSystemStubs {
     void DestroyArgs(ICvEngineScriptSystemArgs1* a) override { R1_ICV("script.DestroyArgs") delete (Args*)a; }
     // GameEvents[name].<how>(args...) -> handled, value
     bool hook(const char* name, const char* how, ICvEngineScriptSystemArgs1* args, int& handled) {
+        CL9_SCOPE(BaseLua)
         lua_State* T = state();
         int top = lua_gettop(T);
         lua_getglobal(T, "GameEvents"); lua_getfield(T, -1, name); lua_getfield(T, -1, how);
@@ -1323,7 +1327,7 @@ struct Engine : EngineStubs {
     }
     void update(ICvGame1* game) {
         ++g.nativeUpdateSerial; g.insideNativeUpdate = true;
-        game->Update();
+        { CL9_SCOPE(NativeUpdate) game->Update(); }
         g.insideNativeUpdate = false;
         if (!g.introductions.empty()) ui.diploActive = true;
         if (greetingPlayer < 0 || !g.errMsg.empty()) return;
@@ -1586,6 +1590,7 @@ static int stateHashEvery = 1;
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
+    CL9_SCOPE(Snapshot)
     if (!strcmp(g.arg("diagnostics", "full"), "final") && strcmp(name, "final")) return true;
     ICvGame1* game = ctx->GetGame();
     ICvMap1* map = ctx->GetMap();
@@ -2220,6 +2225,9 @@ static int runHost(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
+#ifdef CIV5_HOST_X64
+    r1_journal_configure();
+#endif
     if (argc > 1 && (!strcmp(argv[1], "--db-read") || !strcmp(argv[1], "--db-bind"))) {
         extern int databaseReadMain(int, char**);
         return databaseReadMain(argc, argv); // isolated read-only database probe; no VP/game initialisation

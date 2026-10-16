@@ -292,6 +292,13 @@ CIV5CORE_API const char* civ5core_take_autosave_requests(civ5core_handle handle)
  * fresh Lua root. Failure after this preparation cannot resume the old game.
  */
 CIV5CORE_API const char* civ5core_lua_prepare_reload(civ5core_handle handle,lua_State* root);
+/* Optional CIV5_R7_PERF=1 wall-time attribution; healthy idle calls only. Returns
+ * counters before optionally resetting them. Instrumented times include timer cost.
+ * Scopes never span a fiber yield; self times are exclusive of nested scopes.
+ * CIV5_CL9_FAST_JOURNAL=1 caches SUMMARY at generation open, reset at close.
+ * Without that opt-in the historical dynamic environment semantics are unchanged.
+ */
+CIV5CORE_API const char* civ5core_performance(civ5core_handle handle,int reset);
 #ifdef __cplusplus
 }
 #endif

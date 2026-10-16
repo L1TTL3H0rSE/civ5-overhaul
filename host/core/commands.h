@@ -119,6 +119,7 @@ struct CoreCommandList {
 };
 
 static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int nextSequence) {
+    CL9_SCOPE(Legal)
     if (nextSequence <= 0) throw std::runtime_error("legal command sequence exhausted");
     CvInterfacePtr<ICvGame1> game(ctx->GetGame());
     int turn = game->GetGameTurn(), active = game->GetActivePlayer();

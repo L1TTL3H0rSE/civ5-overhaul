@@ -91,7 +91,9 @@ def main():
             ('lua_connect_gameevents',c.c_int,[c.c_uint64,c.c_void_p]),
             ('lua_disconnect_gameevents',c.c_int,[c.c_uint64]),
             ('lua_set_ai_progress',c.c_int,[c.c_uint64,c.c_void_p,c.c_int]),
-            ('localize',c.c_char_p,[c.c_uint64,c.c_char_p,c.c_void_p,c.c_uint32,c.c_int])):
+            ('localize',c.c_char_p,[c.c_uint64,c.c_char_p,c.c_void_p,c.c_uint32,c.c_int]),
+            ('performance',c.c_char_p,[c.c_uint64,c.c_int]),
+            ('set_tutorial_settings',c.c_int,[c.c_uint64,c.c_char_p])):
             cl3.signature(core.dll,'civ5core_'+name,result,arguments)
         refused=[('lua_attach',(core.state,)),('lua_init_framework',(core.state,)),
             ('lua_push_head_unit',(core.state,)),('lua_push_selection_plot',(core.state,)),
@@ -100,6 +102,7 @@ def main():
             ('lua_push_unit_combat_infos',(core.state,)),('lua_connect_gameevents',(core.state,)),
             ('lua_set_ai_progress',(core.state,0)),('load_save',(cl3.encoded(save),)),
             ('localize',(b'TXT_KEY_CIV_ROME_SHORT_DESC',None,0,1)),('close',()),
+            ('performance',(0,)),('set_tutorial_settings',(cl3.encoded(WORK/'tutorial-02/UserSettings.ini'),)),
             ('begin_mandatory_choice',()),('lua_dispatch_pending',(core.state,0)),
             ('lua_pending_response',(core.state,0))]
         refused += [(name,()) for name in ('ui_read','ui_notifications','ui_request_minimap',

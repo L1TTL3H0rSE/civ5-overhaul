@@ -380,6 +380,7 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         requireCore(journalSize < sizeof journal, "journal environment path too long");
         core->hadJournal = journalSize != 0; if (journalSize) core->previousJournal = journal;
         requireCore(SetEnvironmentVariableA("CIV5_R1_JOURNAL", (out + "\\calls.jsonl").c_str()) != FALSE, "cannot set journal destination");
+        r1_journal_configure();
         g = Run(); g.args["out"] = out; g.args["db"] = dbPath; g.args["text"] = textPath;
         g.args["dll"] = dll; g.args["mode"] = "load"; g.args["session"] = "core"; g_logDir = out;
         if (options->mods_registry && *options->mods_registry) {
@@ -653,3 +654,13 @@ extern "C" const char* civ5core_begin_mandatory_choice(civ5core_handle id) {
 
 #include "lua_bridge.cpp"
 #include "private_services.cpp"
+
+extern "C" const char* civ5core_performance(civ5core_handle id,int reset) {
+    coreError.clear();
+    try {
+        checkLoaded(id);requireCore(reset==0 || reset==1,"performance reset must be zero or one");
+        coreJson="{\"enabled\":"+cl3events::boolean(perfEnabled())+",\"phases\":"+cl9perf::json()
+            +",\"journal_groups\":"+r1_perf_json()+"}";
+        if(reset) r1_perf_reset();return coreJson.c_str();
+    } catch(const std::exception& error) {coreError=error.what();return NULL;}
+}

@@ -12,7 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--name', required=True)
     parser.add_argument('--jobs', type=int, choices=[2], required=True)
-    parser.add_argument('commands', nargs='+', choices=['host','civ5core64','cl4_native','cl9_city','r1_closed_data','save',
+    parser.add_argument('commands', nargs='+', choices=['host','civ5core64','cl4_native','cl9_city','r1_closed_data','save','r1_journal',
         'civ5host64-link-final','civ5core64-link-final','CvGameCore_Expansion2-link-final'])
     args=parser.parse_args(); configure()
     recipe=cl3.read(BUNDLE/'build.json')
