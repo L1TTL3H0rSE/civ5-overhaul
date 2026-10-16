@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "task": "A6 run 2",
+  "status": "BLOCKED",
+  "role": "ANALYST 14a",
+  "branch": "codex/A6-r2",
+  "base_commit": "b9a7167fa0e712eaeae3bd710d958ee6e8e08f05",
+  "blocker": "Requested P2 profile not established; live graphics configuration and desktop are 1920x1080. No replacement profile or settings change was authorized.",
+  "computer_use": {
+    "sky_list_windows": "PASS",
+    "literal_first_action": "NOT MET",
+    "preliminary_unavailable_claim": "RETRACTED",
+    "ui_inputs": 0
+  },
+  "requested_profile": {
+    "physical_client": [
+      3834,
+      2120
+    ],
+    "logical": [
+      1917,
+      1060
+    ],
+    "scale": 2
+  },
+  "preflight_profile": {
+    "observed_utc": "2026-10-16T21:13:40.0906220Z",
+    "desktop": [
+      1920,
+      1080
+    ],
+    "virtual_desktop": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "system_dpi": 96,
+    "graphics_lines": [
+      "FullScreen = 0",
+      "WindowResX = 1920",
+      "WindowResY = 1080"
+    ],
+    "launcher_lines": [
+      "scale = 2",
+      "smooth = 1"
+    ],
+    "a5_report_sha256": "98e0f6456139086578773a46e5fce40bd5772237e26eba2452c00ce98f8e0115",
+    "game_processes": [],
+    "chatgpt_process_count": 18
+  },
+  "actual_game_profile": null,
+  "disk_and_memory_sample": {
+    "observed_utc": "2026-10-16T21:13:17.9893279Z",
+    "C_free_bytes": 117202739200,
+    "E_free_bytes": 445167869952,
+    "free_commit_mb": 5896.69921875,
+    "launch_attempted": false,
+    "reason": "P2 profile prerequisite not met; no game launch authorized with a replacement profile"
+  },
+  "renderdoc": {
+    "launched": false,
+    "settings_applied": false,
+    "trigger": null,
+    "captures": [],
+    "replay": "NOT RUN",
+    "bc1_probe": "NOT RUN"
+  },
+  "pipeline": {
+    "resolved": 0,
+    "total_observation_groups": 12,
+    "total_is_contract_rule_count": false,
+    "state": "UNKNOWN"
+  },
+  "sources": {
+    "textures_identified": 0,
+    "visible_texture_total": null
+  },
+  "measurements": [
+    {
+      "id": "MEASURE-C2E-PIPELINE",
+      "status": "NOT RUN",
+      "capture_id": null,
+      "resolved_rules": [],
+      "values": null
+    },
+    {
+      "id": "MEASURE-C2E-BC1",
+      "status": "NOT RUN",
+      "capture_id": null,
+      "resolved_rules": [],
+      "values": null
+    },
+    {
+      "id": "MEASURE-C2E-SOURCES",
+      "status": "NOT RUN",
+      "capture_id": null,
+      "resolved_rules": [],
+      "values": null
+    },
+    {
+      "id": "MEASURE-C2E-CLIP",
+      "status": "NOT RUN",
+      "capture_id": null,
+      "resolved_rules": [],
+      "values": null
+    },
+    {
+      "id": "MEASURE-C4A-COMPOSITE",
+      "status": "NOT RUN",
+      "capture_id": null,
+      "resolved_rules": [],
+      "values": null
+    }
+  ],
+  "isolated_clip_fixtures": "NOT RUN",
+  "part_b": {
+    "status": "NOT RUN",
+    "hud_captures": 0,
+    "strategic_view_captures": 0,
+    "strategic_view_input": null,
+    "idle_phase": "NOT ESTABLISHED"
+  },
+  "part_c": {
+    "status": "NOT RUN",
+    "proposal_groups": 12,
+    "resolved_rules": 0
+  },
+  "save_manifest_sha256": "eceebe8d3b7d98c89041a74b8102c28257e867cbffefb21afcfd9f5f2f88ad15",
+  "save_counts": {
+    "baseline": 63,
+    "before": 63,
+    "after": 63
+  },
+  "input_save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+  "baseline_save_drift": {
+    "changed": [
+      {
+        "path": "auto/AutoSave_Post_0128 BC-0800.Civ5Save",
+        "before": "678a87a39670b0649c15af0e8959c117857123affbdf6745523334d5d53325a9",
+        "after": "f6fdecab645f2d7ea332c6683f2063be2f5ae2aa182213c84b277a56f5a2078a"
+      }
+    ],
+    "new": [],
+    "deleted": []
+  },
+  "run_save_drift": {
+    "changed": [],
+    "new": [],
+    "deleted": []
+  },
+  "protected_sha256_before": {
+    "config.ini": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+    "UserSettings.ini": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+    "GraphicsSettingsDX11.ini": "cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a",
+    "civ5_uiscale.pyw": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1",
+    "civ5_uiscale.ini": "951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51",
+    "civ5_uismooth.py": "6f5aaaa7ac417ee2900a9f3f66c83e73f620b7fc4de8575120412bd8756de7ed"
+  },
+  "protected_sha256_after": {
+    "config.ini": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+    "UserSettings.ini": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+    "GraphicsSettingsDX11.ini": "cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a",
+    "civ5_uiscale.pyw": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1",
+    "civ5_uiscale.ini": "951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51",
+    "civ5_uismooth.py": "6f5aaaa7ac417ee2900a9f3f66c83e73f620b7fc4de8575120412bd8756de7ed"
+  },
+  "run_protected_drift": {
+    "changed": [],
+    "new": [],
+    "deleted": []
+  },
+  "validation": [
+    {
+      "suite": "c2",
+      "families": 67,
+      "vectors": 1840,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "3d",
+      "families": 8,
+      "vectors": 303,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "sv",
+      "families": 18,
+      "vectors": 1068,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "m4",
+      "families": 9,
+      "vectors": 191,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c5c",
+      "families": 7,
+      "vectors": 200,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c4l",
+      "families": 8,
+      "vectors": 222,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c6h",
+      "families": 3,
+      "vectors": 141,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c5e",
+      "families": 5,
+      "vectors": 112,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c4o",
+      "families": 7,
+      "vectors": 347,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c7c",
+      "families": 8,
+      "vectors": 277,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c4q",
+      "families": 7,
+      "vectors": 152,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c4s",
+      "families": 3,
+      "vectors": 141,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    },
+    {
+      "suite": "c6i",
+      "families": 6,
+      "vectors": 185,
+      "schema_references": "PASS",
+      "self_test": "PASS",
+      "native_rendering": "NOT RUN"
+    }
+  ],
+  "validation_limit": "Schema/references and self-tests; C6i also 58 bounded arithmetic cases. Native rendering NOT RUN.",
+  "new_vectors": 0,
+  "measured_amendments": []
+}
