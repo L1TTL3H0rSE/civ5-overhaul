@@ -1,3 +1,42 @@
+# CL10 pending UI reads
+
+CL10 adds the exact [audited permission delta](core/README.md#cl10). Eight
+loaded ICvPreGame1 getters and three native pure reads are admitted in the
+published pending/progress windows. Eleven original cache-writing UI methods
+are admitted only in returned diplomacy/mandatory UI windows, including their
+existing answer transactions; they remain refused in AI progress and
+synchronous hooks. Gameplay mutation still requires the existing shared
+commands. `cache_reads` is a separate published list, never a wildcard.
+
+`UI.HasMadeProposal` returns the real ICvGameDeals1 integer target and
+`UI.ProposedDealExists` its real boolean; both are idle-only. The additive mod
+property installer reads an explicit private database and includes active
+UI-only mods. It does not open owner data implicitly or install itself in the
+client. Its property query currently returns false both for no match and SQL
+failure; malformed-schema/SQL-error refusal remains unqualified. Missing
+positional arguments in the attached Locale formatter return
+one empty string plus a diagnostic. Old C ABI localization and standalone
+formatting keep their meaning. Case conversion is qualified only for resolved
+ASCII; non-ASCII refuses and CL-C4O-CASE remains PARTIAL.
+
+The [CL10 evidence](../stand/evidence/cl10-pending-reads.json) distinguishes
+raw snapshot byte deltas from live cache effects, separate-process replay
+from client controls, marked copies from owner occurrences, and final-bundle
+regressions from earlier attempts. No normalization is permitted. A zero raw
+delta does not imply that nonserialized caches were unchanged. An unchanged
+client run that stops before its first original answer does not establish M3
+acceptance, even when the attached engine probe reaches R129.
+
+CL10 output is confined to E:/civ5-cl10-20261016 through owned junctions, below
+80 GiB. Before builds/loads/large writes require C free >=30 GiB and E free
+>=100 GiB; compiler/load free commit >=6144 MiB and 43-civ link >=8192 MiB.
+One native slot, jobs <=2, failed gates wait/recheck every 60 seconds. CL5/CL8/CL9
+pending regressions run first, with exact input/binary receipts. Missing
+inputs, unsafe inherited cleanup/termination and unadmitted rows are named
+NOT RUN. Existing tests use their historical defaults unless `--cl10` is
+explicitly requested. No installed data, reference bundle or VP source is
+modified, and no original-game/x86 engine execution is part of this evidence.
+
 # CL9 mandatory choices and private persistence
 
 CL9 adds opt-in services; existing exports and standalone callers retain their

@@ -1,6 +1,6 @@
 # CL3 in-process gamecore integration
 
-The additive attached-client extensions are documented in [CL8](#cl8) and [CL9](#cl9).
+The additive attached-client extensions are documented in [CL8](#cl8), [CL9](#cl9) and [CL10](#cl10).
 
 `civ5core64.dll` runs the existing x64 host adapters and VP gamecore inside the
 caller's process. The public C ABI is [civ5core64.h](civ5core64.h). It supports one
@@ -1266,3 +1266,134 @@ root. Compiler/load commit is >=6144 MiB; the 43-civ link requires >=8192 MiB.
 Use jobs 2 with one heavy/native step at a time. A failed gate waits 60 seconds
 and records each recheck. Normal owner loads keep SUMMARY=2, PERSISTENT=1 and
 PERF=0; only the measured performance runs vary those settings.
+
+## CL10
+
+CL10 supplies bounded pending UI reads and idle HUD providers. The exact
+[source table](../cl10_probe/audit.md), [machine-readable occurrences](../cl10_probe/audit.json)
+and [native effect qualifications](../cl10_probe/effects.json) cover the C4j
+winners, their selected includes and the CL9 mandatory-choice sources. This is
+a conservative file closure, including conditional compatibility branches;
+it does not claim that every site executes in one callback. The final
+[evidence](../../stand/evidence/cl10-pending-reads.json) separates engine probes,
+unchanged-client execution, old-bundle attempts and final-bundle regressions.
+
+### Exact permission delta
+
+Installed PreGame admits exactly `GetCivilization`, `GetCivilizationColor`,
+`GetCivilizationShortDescription`, `GetGameSpeed`, `GetLeaderName`,
+`IsInternetGame`, `IsMultiplayerGame`, and `IsVictory` during returned diplomacy,
+mandatory choices and AI progress. Their existing loaded `ICvPreGame1` bodies,
+return arity, IDs and missing-option rules are unchanged. The aggregate
+`civ5core_pregame` stays idle-only. All 39 installed PreGame operations outside
+this list, including `IsHotSeatGame` and `GetSlotStatus`, remain refused in
+those windows. `IsHotSeat` and menu setters are not supplied by this bridge.
+
+The three additional pure native reads are `Game.IsNetworkMultiPlayer`,
+`Player.GetDominantPolicyBranchForTitle`, and `Player.IsTurnActive`. They extend
+the existing shared read list. Permission is never inferred from a method
+prefix, and source classification by itself does not grant permission.
+
+The following eleven methods call their original native implementation, with
+its cache effects, in the returned diplomacy or mandatory-choice UI window:
+
+- `Player.GetTotalValueToMeNormal`, `Player.GetTotalValueToMe`,
+  `Player.IsTradeItemValuedImpossible`, `Deal.GetRenewDealMessage`.
+- `Player.GetUnhappinessForecast`, `Game.SetAdvisorRecommenderCity`.
+- `Player.CanMajorBullyGold`, `Player.GetMajorBullyValue`,
+  `Player.CanMajorStartProtection`, `Player.CountAggressiveMilitaryScore`,
+  `Player.GetFriendshipChangePerTurnTimes100`.
+
+These are published separately as `cache_reads`, not inserted into `reads`.
+They remain refused during AI progress and synchronous GameEvents hooks. The
+existing answer transactions, staged ClearItems restrictions, gameplay
+mutator refusals and sequence/legality checks remain in force. A mandatory
+popup uses the scratch object retained before opening; CL9 still refuses a
+fresh `UI.GetScratchDeal` lookup in that window.
+
+`CvDealAI::GetDealValue` changes deal valuation fields; trade item valuation
+writes the value map/turn slice. Unhappiness forecast recomputes intermediate
+unhappiness, restoring only its saved total. Advisor city selection rebuilds
+recommendation vectors. Bully/protection/friendship reads can update military
+might and path caches; aggression scoring can update the closest-city map.
+The raw snapshot measures serialized state, not every live heap cache:
+`CvDealAI::Serialize` itself has no serialized fields. A zero-byte snapshot
+delta therefore does not establish absence of native cache writes. No
+snapshot normalization, changed baseline or VP patch is used by CL10.
+
+### Idle providers and formatting
+
+The existing UI installer now supplies `UI.HasMadeProposal(player)` as the
+native integer recipient (or -1), and `UI.ProposedDealExists(from,to)` as the
+native boolean from `ICvGameDeals1`. Both are idle-only; IDs must be integral
+0..63 with exact argument counts. No invented empty proposal state is used.
+
+`civ5core_lua_install_mod_properties(handle, root, database)` installs
+`Modding.AnyActivatedModsContainPropertyValue` on the attached idle root.
+The caller supplies a private Mods/ModProperties database copy. It opens
+read-only, validates activated ID/version identities, requires all loaded
+gameplay mods, and also queries additional active UI-only mods. The native
+query joins both ID and version, binds the requested name/value, and returns
+one boolean. Other Modding entries survive. No implicit owner database is
+opened; the unchanged client has not adopted this new installer.
+The installer validates activated identities, but does not validate the
+`ModProperties` schema. Self-review found that a prepare/bind/step failure in
+the property query currently returns `false`, indistinguishable from no match
+(`lua_bridge_mods.cpp:33`). The marked valid-schema probe passes; malformed
+schema and SQL-error refusal remain NOT RUN and need a follow-up fix.
+
+The installed Locale bridge uses additive `Civ5CL10Localize`: a missing
+positional argument returns exactly one empty string for the whole formatted
+result and records `CL10.Locale.MissingArgument`. Nested and forwarded
+arguments follow this rule too. Existing `Civ5CL7Localize`, the copied
+`civ5core_localize` API and ordinary standalone formatting retain their prior
+meaning. This is not general recovery for every malformed format string.
+
+`Locale.ToUpper`/`ToLower` resolve native text keys first and implement only
+the qualified ASCII case mapping. Non-ASCII resolved text returns a Lua error;
+exact historical Unicode/locale tables remain unavailable. CL-C4O-CASE stays
+PARTIAL; no current OS/Unicode mapping is substituted. Locale is usable in the
+existing safe read windows, with normal attachment/lifecycle guards.
+
+### Reproduction and remaining boundaries
+
+`host/cl10_probe` owns the audited lists and probes. `pregame.py` compares idle,
+pending, progress and marked mandatory values and enumerates every unlisted
+PreGame function. `cache.py` measures every before/after raw byte, refuses the
+unlisted native inventory, and replays the same reads/answers in a separate
+stdio host. `cache_contexts.py` checks mandatory reads and hook refusals.
+`providers.py` checks the real providers, argument/phase refusals and formatter.
+The snapshot export and `cl10_cache_probe` protocol require
+`CIV5_CL10_READ_LAB=1`; ordinary host callers do not receive this protocol.
+Read indices outside 1..11 and malformed indices refuse.
+
+`client.py build --name NAME` invokes the unchanged `python client/build.py`.
+After `prepare_client.py`, `client.py m3 --name NAME --reuse-m1 M1_NAME` invokes
+the unchanged C5d driver with `--no-build --resume --m3`. Tracked client sources
+are hashed before/after. The frozen C4i whole Mods DB blob was unavailable;
+the separate CL10 preparation qualifies current DATA query/order equivalence
+and all selected source identities, without weakening the old blob guard.
+It does not prove original activation chronology or client acceptance.
+
+The CL9 handoff remains bounded: Maya, original capture/OCC/legacy liberation,
+complete CityView/project purchase and original endgame producers are not
+qualified by these new reads. M4-G10/G11 are not closed by a cache probe.
+The audit leaves `Player.GetOpinionTable` transitively unqualified/refused,
+native NYI `Game.GetName` refused and absent compatibility methods unavailable.
+The opinion closure calls three `GetScenarioDiploModifier1/2/3` script
+accumulators and, conditionally, `GetDiploModifier`; it needs callback-effect
+qualification as well as review of its native score helpers.
+
+Final regressions use `regressions.py --workers 1 --bundle host/out/cl10` and
+an explicit UTC admission deadline and `--only` selection (excluding the
+unavailable frozen CL2 bundle). The evidence retains the full command.
+Prepare every input before starting; CL5
+interactive/cancel, CL8 pending/original handlers/progress and CL9 pending
+rows run first. `--cl10` enables only the named permission deltas; historical
+defaults are preserved. Missing-input, unsafe cleanup/termination and
+budget-unadmitted rows are named NOT RUN. All output/copies live under
+`E:/civ5-cl10-20261016` through this worktree's junctions, total below 80 GiB.
+Before compilers/loads require free commit >=6144 MiB, before the 43-civ link
+>=8192 MiB, and before builds/loads/large writes C free >=30 GiB and E free
+>=100 GiB. Failed gates record 60-second waits. Jobs are capped at 2, with one
+native slot and SUMMARY=2, PERSISTENT=1, PERF=0 for owner-save copies.

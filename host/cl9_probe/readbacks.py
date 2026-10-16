@@ -14,7 +14,8 @@ from host.check_r2_save import inspect_save,sha
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--name',required=True)
-    parser.add_argument('--case',default='league_vote');args=parser.parse_args();configure();cl3.WORK=WORK/'snapshot-04'
+    parser.add_argument('--case',default='league_vote');parser.add_argument('--cl10',action='store_true')
+    args=parser.parse_args();configure();cl3.WORK=WORK/'snapshot-04'
     os.environ['CIV5_CL9_LAB_CASE']=args.case
     out=WORK/args.name;out.mkdir();save=WORK/'inputs/astra-cl0-20261010.Civ5Save'
     mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
@@ -56,7 +57,7 @@ def main():
         report['pending_reads']=core.execute(code,1)[0]
         assert report['idle_reads']==report['pending_reads'],'pending getter values differ'
         report['operations']=core.json('choice_lua_operations')
-        report['refusals']=refusal_inventory(core,report['operations'])
+        report['refusals']=refusal_inventory(core,report['operations'],args.cl10)
         assert scope(0)==0,'Read-cache scope leaked after pending refusals'
         report['pending_after']=checkpoint('pending-after')
         assert report['pending_before']['raw_sha256']==report['pending_after']['raw_sha256'],'pending reads changed native v2 payload'

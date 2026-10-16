@@ -151,6 +151,10 @@ CIV5CORE_API const char* civ5core_turn_timer(civ5core_handle handle);
  * Existing PreGame table identity/unrelated fields are retained. Option misses
  * return zero Lua results; missing base interfaces are errors. JSON is copied
  * native state in slot/provider order, not a reconstructed client lobby.
+ * CL10 admits exactly GetCivilization/GetCivilizationColor/
+ * GetCivilizationShortDescription/GetGameSpeed/GetLeaderName/IsInternetGame/
+ * IsMultiplayerGame/IsVictory in the installed pending/progress windows.
+ * Other PreGame methods and the aggregate civ5core_pregame remain idle-only.
  */
 CIV5CORE_API int civ5core_lua_install_pregame(civ5core_handle handle, lua_State* root);
 CIV5CORE_API const char* civ5core_pregame(civ5core_handle handle);
@@ -226,13 +230,24 @@ CIV5CORE_API int civ5core_lua_disconnect_gameevents(civ5core_handle handle);
  * Human decision waits invoke no progress callback and retain CL5's no-deadline rule.
  */
 CIV5CORE_API int civ5core_lua_set_ai_progress(civ5core_handle handle,lua_State* root,int callback_index);
-/* Install native loaded-language Locale.ConvertTextKey and Locale.ToNumber on
- * the attached root's existing table (or create it). Other entries survive.
+/* Install native loaded-language Locale.ConvertTextKey, ToNumber, ToUpper and
+ * ToLower on the attached root's existing table (or create it). Other entries survive.
  * ToNumber accepts the common #/0/comma/decimal grammar, including "#,##0";
  * unsupported patterns and nonfinite values produce Lua errors. These are
  * explicitly read-only operations in CL8 pending/progress/hook windows.
+ * CL10 missing positional arguments return one empty string plus a diagnostic.
+ * CL10 case conversion resolves text keys first, then admits ASCII only.
+ * Unicode case conversion is refused: historical ICU tables are unqualified.
+ * The separate civ5core_localize ABI keeps its historical behavior.
  */
 CIV5CORE_API int civ5core_lua_install_locale(civ5core_handle handle,lua_State* root);
+/* CL10 idle-only Modding.AnyActivatedModsContainPropertyValue. Supply a private
+ * Mods/ModProperties database copy whose activated ID/version pairs include the
+ * loaded core registry; UI-only activated mods also participate in the query.
+ * Opens read-only; preserves other entries in the Modding table.
+ * No implicit owner database, activation inference, or client installation.
+ */
+CIV5CORE_API int civ5core_lua_install_mod_properties(civ5core_handle handle,lua_State* root,const char* database);
 /* Shared player_v1 city_select: owned plot, native production prompt when empty,
  * selected city/plot and city-screen timer semaphore. Requires idle or returned
  * mandatory human choice, never pending diplomacy. JSON is the command reply.

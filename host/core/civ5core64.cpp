@@ -13,7 +13,8 @@ namespace {
 struct Core {
     HMODULE module, zlib;
     ICvGameContext1* context;
-    Database::Connection db, text;
+    Database::Connection db, text, modProperties;
+    bool modPropertiesReady;
     Cl4Engine engine;
     cl3events::Queue events;
     bool initialized, localized, loaded, attachmentReady, busy, failed, humanPhase, pendingDiplomacy;
@@ -32,7 +33,7 @@ struct Core {
     bool choiceOnly, reloadPrepared;
     uint32_t interactiveTimeout;
     std::string interactiveReply;
-    Core() : module(NULL), zlib(NULL), context(NULL), initialized(false), localized(false), loaded(false), attachmentReady(false),
+    Core() : module(NULL), zlib(NULL), context(NULL), modPropertiesReady(false), initialized(false), localized(false), loaded(false), attachmentReady(false),
         busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1),
         turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), reloadPrepared(false), interactiveTimeout(0) {}
 };
@@ -292,7 +293,7 @@ void destroyCore() {
         Shutdown shutdown = (Shutdown)GetProcAddress(closing->module, "?Shutdown@Localization@@YA_NXZ");
         if (!shutdown || !shutdown()) coreError = "Localization shutdown failed";
     }
-    closing->text.Close(); closing->db.Close();
+    closing->modProperties.Close(); closing->text.Close(); closing->db.Close();
     if (closing->module) FreeLibrary(closing->module);
     if (closing->zlib) FreeLibrary(closing->zlib);
     r1_close_logs();
@@ -654,6 +655,7 @@ extern "C" const char* civ5core_begin_mandatory_choice(civ5core_handle id) {
 
 #include "lua_bridge.cpp"
 #include "private_services.cpp"
+#include "../cl10_probe/snapshot.cpp"
 
 extern "C" const char* civ5core_performance(civ5core_handle id,int reset) {
     coreError.clear();

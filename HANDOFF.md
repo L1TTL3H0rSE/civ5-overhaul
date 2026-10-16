@@ -13,6 +13,10 @@
 <!-- /C4s addendum -->
 
 
+<!-- CL10 -->
+**CL10 — PARTIAL, ENGINE, `codex/CL10`.** The audit covers 456 operation names / 2582 sites in 34 selected files. Eight native PreGame getters and three pure native reads are admitted in the audited windows; eleven original cache-writing calls retain their native effects in returned UI windows. The final engine probe answers both T128 decisions and reaches R129: all 44 before/after snapshots and final R129 match standalone replay exactly, without normalization. The 22 diplomacy and 11 marked mandatory readings each change 0 serialized bytes; this does not prove unchanged nonserialized caches. The unchanged C5d client stops during T128 HUD initialization at TutorialEngine.lua:543 / Game.GetTutorialLevel, because its CL9 tutorial service is unconfigured: 0/2 original answers, 0/5 actions. Final native regressions: **73 PASS / 0 FAIL / 87 NOT RUN of 160**. Full Unicode case, complete GetOpinionTable effects and the named unreached CL9 paths remain unqualified. [Evidence](stand/evidence/cl10-pending-reads.json), [source audit](host/cl10_probe/audit.md), [client trace](host/cl10_probe/client-check.md), [core contract](host/core/README.md#cl10).
+<!-- /CL10 -->
+
 <!-- C4r -->
 **C4r — PARTIAL, IMPLEMENTER 14a, `codex/C4r`, pinned final CL8.** Fresh M2 **116/125** (was 115); 22/22 addins execute, 20 root chunks complete. Row 103 numeric value overlap is fixed; raw IGE (142 logical units) still covers resources. Rows 16/19/20 pass their contracted client cause but expose native deal/TextureBar dependencies; row 71 keeps the required fatal-call guard. Remaining IDs: **7, 16, 19, 20, 35, 71, 76, 104, 110**; target 119/125 is not met. M1 707/707, self-test/P2 `8f206612...`, SV 915/22/131 and the exact C5d T128 observation/first leader stop are kept. C4q client execution: 147/0/5; unverified cases remain NOT RUN. Five local row commits; all run data/previews on E:, no push/merge. [Evidence](stand/evidence/c4r-m2.json), [gaps](client/spec/c4r-open-questions.md), [report](host/REPORT.md#c4r).
 <!-- /C4r -->

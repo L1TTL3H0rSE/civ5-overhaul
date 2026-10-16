@@ -15,6 +15,7 @@ from host.cl4_probe.run import Input
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl8')
+    parser.add_argument('--cl10',action='store_true',help='explicit CL10 audited PreGame/cache-read profile')
     args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
     out.mkdir();os.environ.update(cl3.ENVIRONMENT,CIV5_CL8_ROOT='D:/civ5-cl8-20261012',
@@ -42,11 +43,14 @@ def main():
         reply=core.json('end_turn_interactive',90000)
         assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==9
         before=core.json('observe');legal=core.json('legal_commands')
-        report['native']=native_refusals(core,core.json('pending_lua_operations'))
+        report['native']=native_refusals(core,core.json('pending_lua_operations'),args.cl10)
         report['abi']=abi_refusals(core,out)
+        core.execute('CL10AuditedProfile='+str(args.cl10).lower())
         report['providers']=core.execute('''local allowed={GetScratchDeal=true,GetLeaderHeadRootUp=true,
           SetLeaderHeadRootUp=true,GetOfferTradeRepeatCount=true,RequestLeaveLeader=true,
           DoProposeDeal=true,DoEqualizeDealWithHuman=true,IsVictory=true}
+          if CL10AuditedProfile then for _,name in ipairs({'GetCivilization','GetCivilizationColor',
+            'GetCivilizationShortDescription','GetGameSpeed','GetLeaderName','IsInternetGame','IsMultiplayerGame'}) do allowed[name]=true end end
           local args={SelectUnit={CL8Unit,true,0,0},DoSelectCityAtPlot={CL8Plot},SetCityScreenUp={true},
             SetOfferTradeRepeatCount={0},GetGameOption={0},GetMapOption={'missing'}}
           local rows={}
