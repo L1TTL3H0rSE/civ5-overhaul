@@ -1,3 +1,40 @@
+# C4q
+
+**PARTIAL — ANALYST 14a, `codex/C4q`; implementers receive `client/spec` only.**
+Five bounded M2 cause contracts; row 103 overlap **FOUND**. M2 remains **115/125**.
+The deliverables are [contract/data](../client/spec/c4q-contract.md),
+[per-row handoff](../client/spec/c4q-handoff.md),
+[unresolved proposals](../client/spec/c4q-unresolved.md) and
+[provenance](../client/spec/c4q-provenance.md).
+
+- 103: native Stack axis-anchor normalization, signed flow, reversed padding,
+  extent union and draw placement; 20 font sizes match retained C4p exactly;
+  ordinary colored Box pieces qualify the ten Bar submissions. The frozen
+  scenario puts Menu at x=1879,y=0 and computes bar widths 626. Original pixels
+  remain unmeasured; IGE's separate placement still intersects resource-image
+  rectangles, so no whole-HUD overlap-free acceptance is claimed.
+- 16: zero/zero Scroll ratio is 0, automatic chrome hidden, finite values clamp
+  and survive resize; original Lua takes offset 18. Zero step arithmetic remains open.
+- 19: missing companion index accepts the selected base DDS at 1x1, unpaired,
+  marker retained. Independent companion VFS lookup; fresh 147 FPK tables and
+  loose sources contain no Blank-index.dds. No substitute asset.
+- 20: connection map semantics; successful ordinary SP startup contains member 0,
+  so connected(0)=true, absent members=false, ping=-1, empty hot-join=false.
+- 71: exact source key plus one enemy string misses 2_Num; native returns one
+  empty string after diagnostic. Current CL8 guard stays until a safe host receipt.
+
+Seven computational families, 37 rules (30 resolved/7 UNKNOWN), 152 new vectors.
+All 11 suites and all 11 self-tests pass schema/reference checks. All 140 inherited
+vector files (4701 vectors) remain byte-identical; no UI/game execution implied.
+Ghidra 11.0.3: 27 invocations/74 completed export records, private project on E,
+MAXMEM=3G. REA: 6 static/session calls; deep request rejected the junction during
+admission; complete evidence saved, close succeeded. All 29 gates passed, zero
+waits; minima free commit 22650.01 MiB, C 65.31 GiB, E 508.66 GiB.
+No monitor, kills, downloads, game/engine/native DLL run, fixture/pin/data changes,
+CEG or live memory. CL9 untouched. Three local commits; no push/merge.
+The provenance records two recovered Ghidra inspection limitations and a helper
+bytecode cache moved into the analysis directory without deletion.
+
 # C4p
 
 **PARTIAL — IMPLEMENTER 14a, `codex/C4p`, relaunch r2, pinned final CL8.**
