@@ -26,7 +26,7 @@ def main():
     parser.add_argument('runs', nargs='+')
     args = parser.parse_args()
     active = subprocess.check_output(['powershell', '-NoProfile', '-Command',
-        'Get-Process client,civ5host64 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Path'], text=True)
+        "Get-Process | Where-Object { $_.ProcessName -in @('client','civ5host64') } | Select-Object -ExpandProperty Path"], text=True)
     for name in args.runs:
         assert name.replace('-', '').isalnum()
         root = (STORAGE / 'runs/core/runs' / name).resolve(strict=True)

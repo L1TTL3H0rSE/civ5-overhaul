@@ -40,6 +40,16 @@ def assemble(notes):
     build = read(OUT / 'build.json')
     assert build['completed'] and build['executable_sha256'] == result['build']['executable']['sha256']
     result['build']['source_sha256'] = {k.replace('\\', '/'): v for k, v in build['inputs'].items() if k.replace('\\', '/').startswith('src/')}
+    families = {row['family'] for row in read(REPO / 'client/spec/c7a-vector-coverage.json')['families']}
+    result['formal_vector_execution'] = dict(status='NOT RUN',
+        reason='The m4/c7c validators check schemas. C7d runtime scenarios below are separate measured inputs; no formal vector receives inferred execution credit.',
+        documents=[])
+    for path in sorted((REPO / 'client/spec/contract-vectors').glob('*.json')):
+        document = read(path)
+        if document.get('family') in families or path.name.startswith('c7c-'):
+            result['formal_vector_execution']['documents'].append(dict(source=identity(path),
+                family=document['family'], profile=document['profile'],
+                vectors=[dict(id=vector['id'], rules=vector['rules'], status='NOT RUN') for vector in document['vectors']]))
     result['checks'] = []
     result['runs'] = []
     for path in sorted(OUT.glob('c7d-*.json')):
@@ -83,9 +93,15 @@ def assemble(notes):
         for p in sorted((STORAGE / 'runs/core/runs').glob('*/c7d-compressed-artifacts.json'))]
     result['resources'] = dict(stored_bytes=usage(), gates={})
     for kind in ('memory-gates', 'disk-gates', 'native-process-waits'):
-        paths = sorted(STORAGE.rglob(kind + '.jsonl'))
+        aliases = sorted(STORAGE.rglob(kind + '.jsonl'))
+        unique = {}
+        for path in aliases:
+            stat = path.stat()
+            unique.setdefault((stat.st_dev, stat.st_ino), path.resolve())
+        paths = sorted(unique.values())
         rows = [json.loads(line) for path in paths for line in path.read_text().splitlines() if line.strip()]
         summary = dict(receipts=[identity(p) for p in paths], count=len(rows),
+            aliases_deduplicated=len(aliases)-len(paths),
             wait_seconds=sum(r.get('wait_seconds', 0) for r in rows))
         for key in ('free_commit_mb', 'free_c_gb', 'free_e_gb'):
             values = [r[key] for r in rows if key in r]

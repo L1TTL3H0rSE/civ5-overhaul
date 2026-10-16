@@ -400,6 +400,12 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     }
     lifecycle(lua, "Events.SequenceGameInitComplete");
     if(loadScreen) {
+        // Loading is the foreground view. Addins created during InGame init
+        // must not intercept its visible Continue button from later siblings.
+        auto &children=ui.root->children;
+        auto position=std::find(children.begin(),children.end(),loadScreen);
+        require(position!=children.end(),"private LoadScreen lost its presentation parent");
+        children.erase(position);children.push_back(loadScreen);
         SvScene loading;
         try { m4Interact(ui,lua,*rendererOwner,loading,"continue"); }
         catch(...) {
