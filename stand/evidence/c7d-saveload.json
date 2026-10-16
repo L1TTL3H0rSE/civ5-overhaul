@@ -19,24 +19,28 @@
     "Original-game pixel parity, Unicode input/case folding, path-race attacks, busy/pending save refusal and corrupt/incompatible reload are NOT RUN.",
     "The global quickload hotkey is separate from the original LoadMenu QuickSave-row route.",
     "Ordinary M2 and extended strategic-view lifecycle remain separate ledgers.",
-    "Each acceptance item remains NOT RUN until an explicit final-binary receipt is recorded."
+    "Each acceptance item remains NOT RUN until an explicit final-binary receipt is recorded.",
+    "The native resource-gate loop does not pump WM_CLOSE; the verified own client may remain alive after the cutoff. No unobserved exit or later result receives acceptance credit."
   ],
   "reproduction": [
-    "python -B client/tools/c7d_prepare.py (initial fresh preparation only; never overwrite an existing task root)",
-    "python -B client/build.py",
+    "Use the frozen CL10 bundle and private E: root; apply every resource gate and run one native process at a time.",
+    "python -B client/tools/c7d_prepare.py (only initial fresh preparation; never overwrite an existing task root)",
+    "python -B client/build.py (full input list and SHA receipt required)",
+    "python -B client/tools/c7d_fonts.py (one-time private P2 profile deployment; all selected x2 DDS must match immutable manifest hashes)",
+    "python -B client/tools/c7d_check.py <fresh-name> (complete same-binary baseline before M4 acceptance)",
     "python -B client/tools/c7d_run.py <fresh-name> --scenario reload",
-    "python -B client/tools/c7d_run.py <fresh-name> --scenario accept",
-    "python -B client/tools/c7d_run.py <fresh-name> --scenario fresh",
-    "python -B client/tools/c7d_check.py <fresh-name>",
-    "python -B client/tools/c7d_compare.py <before.json> <after.json> <save.client.json> <private-output.json>",
-    "python -B client/tools/c7d_previews.py <closed-private-output-directory>"
+    "python -B client/tools/c7d_compare.py <before.json> <after.json> <save.client.json> <private-output.json> (require equal=true)",
+    "python -B client/tools/c7d_run.py <fresh-name> --scenario fresh (original LoadMenu, LoadScreen and Continue; then compare)",
+    "python -B client/tools/c7d_run.py <fresh-name> --scenario accept (quick route, overwrite refusal and private delete; then compare)",
+    "python -B client/tools/c7d_previews.py <closed-private-output-directory> (view all four requested final-binary images)"
   ],
   "contract_qualification": "The default/m4/c7c commands and self-tests validate schemas/references. Runtime cases above name the actual T128 private profile and rule links; they do not claim all synthetic C7 fixtures or original native directory/encoder behavior executed.",
   "status": "PARTIAL",
   "run": "C7d run 2",
   "time_window_utc": {
     "start": "2026-10-16T21:10:24Z",
-    "deadline": "2026-10-16T23:40:24Z"
+    "deadline": "2026-10-16T23:40:24Z",
+    "cutoff": "2026-10-16T23:38:04.061174+00:00"
   },
   "acceptance": {
     "save_original_SaveMenu": "NOT RUN",
@@ -47,7 +51,7 @@
     "refused_overwrite_old_intact": "NOT RUN",
     "private_delete": "NOT RUN",
     "round_autosave_trigger": "NOT RUN",
-    "owner_folders_untouched": "NOT RUN"
+    "owner_folders_untouched": "FAIL: before/after listing differs; no cause attribution"
   },
   "visual_review": [],
   "runtime_rule_cases": [],
@@ -292,7 +296,12 @@
   "historical_run1": {
     "commit": "9f9148103f64f9cc192915052fd8e100356ed880",
     "accepted_in_run2": false,
-    "note": "All inherited checks/runs remain historical unless explicitly named in same_binary_receipts with the final executable SHA256."
+    "note": "All inherited checks/runs remain historical unless explicitly named in same_binary_receipts with the final executable SHA256.",
+    "status_snapshot": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\run1-impl-status.md",
+      "bytes": 19555,
+      "sha256": "c6a49c7f6917542b4ab68d6f8ad0e0da6e977f3bc4ab8cedadcaf15757c9a98e"
+    }
   },
   "role_boundary": "IMPLEMENTER 14a. No host/work/analysis reads, Firaxis EXE/DLL inspection, original game launch, Computer Use, RenderDoc/window control, .env reads, downloads, x86, direct script-to-core calls, owner-save content reads or writes. Original menu commands use only own-HWND messages and public CL10 adapters. Client save paths are fixed to the private E: root. Run2 explicitly requested before/after owner directory metadata hashes are collected by a separate audit, never by the client. No host code, vp-src, fixtures, pins or other-worktree modifications; requested main C7d status is the sole external write exception. Local commits only; no push/merge.",
   "owner_listing_audit": {
@@ -307,7 +316,65 @@
       "bytes": 21326,
       "sha256": "80223dfdbfb8e443663524b1b4df8fa01c119b67c919e5b68d724e0f29a508d8"
     },
-    "before_native_equal": true
+    "before_native_equal": true,
+    "after": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\owner-after.json",
+      "bytes": 21329,
+      "sha256": "5e75d33abf5e1792268f1ab9e4c55528b212447f5336710e35feb7394a145a47"
+    },
+    "equal": false,
+    "differences": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\owner-listing-differences.json",
+      "bytes": 640,
+      "sha256": "4aad9c38c439d0f7377f4edf19fa55a9dc217f52221a2589cee82816d82e4068"
+    },
+    "folders": [
+      {
+        "root": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\Saves",
+        "entries": 18,
+        "listing_sha256": "9115c09800aeec912697d6b94d461039597ad4e4436d232dc5e7b914e7044e0a"
+      },
+      {
+        "root": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves",
+        "entries": 67,
+        "listing_sha256": "54ba111463c170c3ba0ebc27313ae9d2620386fe4c1d30f34e5d400198356362"
+      }
+    ],
+    "before_folders": [
+      {
+        "root": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\Saves",
+        "entries": 18,
+        "listing_sha256": "9115c09800aeec912697d6b94d461039597ad4e4436d232dc5e7b914e7044e0a"
+      },
+      {
+        "root": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves",
+        "entries": 67,
+        "listing_sha256": "8dfc752af56f8da12c6a50661bda1f0017fcdc22f087b3bd9dc07be927045142"
+      }
+    ],
+    "metadata_differences": [
+      {
+        "root": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\ModdedSaves",
+        "path": "single\\auto\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "before": {
+          "path": "single\\auto\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "directory": false,
+          "reparse": false,
+          "bytes": 1843319,
+          "mtime_ns": 1792184093778464300,
+          "attributes": 32
+        },
+        "after": {
+          "path": "single\\auto\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "directory": false,
+          "reparse": false,
+          "bytes": 1843328,
+          "mtime_ns": 1791587780318334700,
+          "attributes": 32
+        }
+      }
+    ],
+    "qualification": "FAIL: directory listings differ. No owner save contents opened; cause is not attributed. This is not an assertion that the C7d client wrote the changed file."
   },
   "font_data_deployment": {
     "receipt": {
@@ -324,14 +391,107 @@
     "resolution": "All 60 x2 DDS pages match unchanged M1/M2 manifest hashes. Only private profile mounts and mandatory source hashes changed; original game/launcher/assets/pins/fixtures untouched. Same binary then passes 707/707 and exact P2."
   },
   "final_qualification": {
-    "status": "BASELINE PASS; ACCEPTANCE NOT RUN",
+    "status": "BASELINE PASS; SAVE/LOAD ACCEPTANCE NOT RUN AT BUDGET CUTOFF",
     "executable_sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84",
     "unbuilt_cpp_sources": [],
     "baseline": "r2-baseline-02"
   },
+  "self_review": "Ponytail self-review: the only new tracked implementation in run2 is the bounded private font-profile helper. It verifies immutable manifest hashes and retains profile backups; it never changes installed DATA or C++ behavior. Measured final-binary M1/P2 and the full baseline cover its outcome. This is not independent review.",
+  "run2_launch_head": "9f9148103f64f9cc192915052fd8e100356ed880",
+  "launch_head_scope": "The assembler launch_head=272e0fa is the original C7d branch origin. run2_launch_head names this invocation; inherited commits and receipts are historical unless explicitly qualified.",
+  "unfinished_runtime": {
+    "status": "BLOCKED BEFORE M4 INPUT",
+    "captured_utc": "2026-10-16T23:38:04.061174+00:00",
+    "name": "r2-reload-01",
+    "scenario": "reload",
+    "pid": 27096,
+    "thread": 25724,
+    "executable": {
+      "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r2-reload-01\\client\\out\\client.exe",
+      "bytes": 12140544,
+      "sha256": "38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84"
+    },
+    "load_success": true,
+    "close_success": null,
+    "receipt_exists": false,
+    "m4_ui_exists": false,
+    "generations_exist": false,
+    "comparison_json_exists": false,
+    "last_gate": {
+      "command": "C6d D3DCompile vertex",
+      "free_commit_mb": 3548.58203125,
+      "time": 1792193827,
+      "wait_seconds": 60
+    },
+    "snapshots": [
+      {
+        "live_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r2-reload-01\\client\\out\\m2-core.json",
+        "snapshot": {
+          "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\cutoff\\runtime-m2-core.json",
+          "bytes": 6553,
+          "sha256": "56bfed31105615631544bf44e7ca6945a119c2143c1845a4bea64514b1e44581"
+        }
+      },
+      {
+        "live_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r2-reload-01\\client\\out\\memory-gates.jsonl",
+        "snapshot": {
+          "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\cutoff\\runtime-memory-gates.jsonl",
+          "bytes": 6160,
+          "sha256": "b2ac5680b61527a972034ae4d171d1d4ace882f2eef3ab5d98fbd47a1e257b5d"
+        }
+      },
+      {
+        "live_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r2-reload-01\\client\\out\\c7d-process.log",
+        "snapshot": {
+          "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\cutoff\\runtime-c7d-process.log",
+          "bytes": 95614,
+          "sha256": "7898294e16c3e13f8001080fb9b7dee0f054cd2ed5ee22bddfed51b547ae45eb"
+        }
+      }
+    ],
+    "normal_close_request": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\graceful-close-request.json",
+      "bytes": 491,
+      "sha256": "6a952358c9b374608094d4386bf69f96d9082a592dc973e6bf2b067fb4b39edc"
+    },
+    "disposition": "Normal WM_CLOSE queued only to verified own PID/path/thread/class; gate does not pump messages. No process termination. Exit/close_success not measured."
+  },
+  "run2_resources": {
+    "receipt": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run2\\cutoff\\run2-resource-gates.json",
+      "bytes": 253841,
+      "sha256": "213b9555c342aebc4ebfd5d726340761f207fc3e8266bbdfce5495f73d12b2aa"
+    },
+    "stored_bytes": 15071338172,
+    "free_c_gib": 108.90938568115234,
+    "free_e_gib": 416.64742279052734,
+    "build_waits": 64,
+    "build_wait_seconds": 3840,
+    "m4_waits_requested": 53,
+    "m4_wait_seconds_requested": 3180,
+    "counts": {
+      "memory-gates": {
+        "checks": 265,
+        "waits": 117,
+        "wait_seconds_requested": 7020
+      },
+      "disk-gates": {
+        "checks": 654,
+        "waits": 0,
+        "wait_seconds_requested": 0
+      },
+      "native-process-waits": {
+        "checks": 0,
+        "waits": 0,
+        "wait_seconds_requested": 0
+      }
+    },
+    "timing_note": "Requested wait totals include the last in-progress 60-second M4 wait; build waits completed."
+  },
   "branch": "codex/C7d",
   "launch_head": "272e0fa",
   "commits": [
+    "e256de75e696f4cc2e05a0030a249a2414338bce test(C7d): qualify final CL10 binary with immutable P2 font inputs",
     "9f9148103f64f9cc192915052fd8e100356ed880 docs(C7d): record private save-load implementation and partial acceptance",
     "56ba9efc6de7cbbf5a3fbabf30aa304de0a1e37d chore(client): retain native save headers and explicit M4 qualification gaps",
     "58dd8ef8c2d885730b2d8c82fcb225e2b573dfdd chore(client): disclose source changes absent from the measured binary",
@@ -12564,7 +12724,7 @@
     }
   ],
   "resources": {
-    "stored_bytes": 14190504677,
+    "stored_bytes": 15071343379,
     "gates": {
       "memory-gates": {
         "receipts": [
@@ -12804,6 +12964,11 @@
             "sha256": "8d9444e729e03249c639478a12ee18142e3a88214b33029d99fc38954a0c3f62"
           },
           {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r2-reload-01\\client\\out\\memory-gates.jsonl",
+            "bytes": 6263,
+            "sha256": "8987afbafdcfed3359445f9c038fe1cf1bae949f12893747245e93c6931590cc"
+          },
+          {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-reload-01\\client\\out\\memory-gates.jsonl",
             "bytes": 1185,
             "sha256": "1073ea7b81b1cb673baf459c3c984a7498b4edb3e0e27318948598d3316c3693"
@@ -12834,11 +12999,11 @@
             "sha256": "a3920c20aab24fee04cab1731b2bf4df4d060570b493342dcffe5adfa83ffd94"
           }
         ],
-        "count": 980,
-        "aliases_deduplicated": 104,
-        "wait_seconds": 6720,
-        "passing_count": 868,
-        "waiting_count": 112,
+        "count": 1042,
+        "aliases_deduplicated": 105,
+        "wait_seconds": 9960,
+        "passing_count": 876,
+        "waiting_count": 166,
         "minimum_free_commit_mb": 516.1796875,
         "minimum_passing_free_commit_mb": 6214.890625
       },
@@ -12846,8 +13011,8 @@
         "receipts": [
           {
             "path": "E:\\civ5-c7d-20261016\\client-out\\disk-gates.jsonl",
-            "bytes": 455295,
-            "sha256": "3b973ebd0dc5d0364da29b088baed6155b215688a6469fb1dfd5a84b3dc3877d"
+            "bytes": 457218,
+            "sha256": "cc133ce6636027e241c23b20f6ac0de0890d34e416e70953c5ac533104b18831"
           },
           {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-accept-01\\client\\out\\core\\runs\\accept-01\\client\\out\\disk-gates.jsonl",
@@ -13080,6 +13245,11 @@
             "sha256": "eb51a94b7c348b0b5fa073b749674e992db2cea37f9707cb6c396d833207c6f6"
           },
           {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r2-reload-01\\client\\out\\disk-gates.jsonl",
+            "bytes": 2787,
+            "sha256": "ba2518d119cf744c5ef7b6a1a8de500eafd30784c18e9e2c72dcf1b57c5cb3cd"
+          },
+          {
             "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-reload-01\\client\\out\\disk-gates.jsonl",
             "bytes": 4294,
             "sha256": "9d0cd318224345f5662e251de05d7db1a095f0abb6c826901183197609ffb202"
@@ -13110,10 +13280,10 @@
             "sha256": "1778c34cc53877f5207cc95303029b15f7f8755c150b440191a73c8ef1558cbe"
           }
         ],
-        "count": 4805,
-        "aliases_deduplicated": 104,
+        "count": 4839,
+        "aliases_deduplicated": 105,
         "wait_seconds": 0,
-        "passing_count": 4805,
+        "passing_count": 4839,
         "waiting_count": 0,
         "minimum_free_c_gb": 108.918510437012,
         "minimum_passing_free_c_gb": 108.918510437012,

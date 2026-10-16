@@ -4,13 +4,34 @@ Implementer under 14a. No analysis artifacts, original executable or Firaxis
 binaries were opened or inspected. This task uses the supplied contracts and
 CL10 public ABI only. Original game and Computer Use were not launched.
 
+- **Run 2 acceptance:** final binary `38b4097d…` has a complete same-binary
+  baseline, including all 117 compiled C++ inputs. The first reload attempt is
+  held at the required 6144 MiB shader gate after T128 load. Final-binary save,
+  list/header interactions, same/fresh/quick reload comparisons, overwrite
+  refusal, delete and four menu/reload frames remain NOT RUN. Run 1 results are
+  historical only; the final task status records the cutoff and active waiter.
+- **Resource scheduling:** passing the gate before core load does not reserve
+  headroom for later shader compilation. This run passed at 7882 MiB before
+  the retained core library, then waited after loading/render preparation.
+  Waits are retained; no process is killed and no gate is lowered.
+- **P2 font deployment:** the active Fonts directory can lack DDS under the
+  owner's other scale setting. The private profile now uses stored x2 pages
+  only after exact comparison with all 60 immutable manifest hashes. Installed
+  files remain unchanged; future fresh profiles need this verified deployment.
+- **Owner-directory proof:** the separate metadata audit finds Saves unchanged,
+  but ModdedSaves has one changed T128 autosave entry (size and modification
+  time). No file contents were read and the cause is not attributed. The
+  requested unchanged-listing proof FAILS; C7d client paths remain private.
+- **Shutdown while gated:** normal WM_CLOSE was queued only to our verified
+  PID/path/thread/class at the cutoff. The native memory gate does not pump
+  messages; process exit and close_success remain unmeasured. No forced kill.
 - **Q-C7C-FILELIST:** native zero-based keys conflict with the original menus'
   `ipairs`. The explicitly named private-dense-v1 profile presents only our
   private published checkpoints, using dense keys for those unchanged menus.
   This is a private-format adaptation, not original file-list conformance.
 - **Original pixels:** no original-game capture is authorized. Inspection of
   our P2 frames can identify missing art/controls, but cannot certify pixel parity.
-  The selected cold LoadMenu visibly has empty circular icons and one green
+  Historical run 1 cold LoadMenu frames have empty circular icons and one green
   rectangle. Its raw `TXT_KEY_ERA_0/1` captions come from the supplied immutable
   CL2 `Eras.Description` rows; no DATA/pin or localization replacement was made.
 - **M3 / M4 rounds:** C5f's first leader-callback refusal remains authoritative.
