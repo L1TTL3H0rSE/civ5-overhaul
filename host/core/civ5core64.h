@@ -236,9 +236,12 @@ CIV5CORE_API int civ5core_lua_set_ai_progress(civ5core_handle handle,lua_State* 
  * unsupported patterns and nonfinite values produce Lua errors. These are
  * explicitly read-only operations in CL8 pending/progress/hook windows.
  * CL10 missing positional arguments return one empty string plus a diagnostic.
- * CL10 case conversion resolves text keys first, then admits ASCII only.
- * Unicode case conversion is refused: historical ICU tables are unqualified.
- * The separate civ5core_localize ABI keeps its historical behavior.
+ * CL11 case conversion resolves text keys first, then uses generated Unicode
+ * 5.1.0 full-string mappings through UTF-16, without normalization. The loaded
+ * formatter locale is en_US; general dictionary/locale switching is not supplied.
+ * Malformed UTF-8, embedded Lua NUL and over-limit results refuse. The same
+ * upper/lower modes extend civ5core_localize and native String formatting;
+ * existing modes and CL10 missing-argument handling keep their meanings.
  */
 CIV5CORE_API int civ5core_lua_install_locale(civ5core_handle handle,lua_State* root);
 /* CL10 idle-only Modding.AnyActivatedModsContainPropertyValue. Supply a private

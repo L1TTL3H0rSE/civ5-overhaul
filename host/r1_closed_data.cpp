@@ -7,6 +7,7 @@
 #include <iomanip>
 #include <locale>
 #include <float.h>
+#include "cl11_case.h"
 
 static std::vector<Localization::SingleFormString> localizationForms(const Localization::SharedString& base) {
     size_t bytes; const char* text=base.GetString(bytes); std::vector<Localization::SingleFormString> forms;
@@ -30,6 +31,7 @@ struct LookupOrigin {
 };
 
 static Database::Connection* textDatabase = NULL;
+static std::string formatterLocale="en_US";
 // R1's dictionary is shared by calling this DLL export, never a second host-local copy.
 __declspec(dllexport) bool Localization::Initialize(const wchar_t* icu, Database::Connection& db,
     const char* table, const char* language, bool disableFallback) {
@@ -43,6 +45,7 @@ __declspec(dllexport) bool Localization::Initialize(const wchar_t* icu, Database
     row.Release();
     if (!db.Execute(row, "SELECT Tag, Text FROM Language_en_US LIMIT 1") || !row.Step()) return false;
     textDatabase = &db;
+    formatterLocale=language;
     return true;
 }
 
@@ -240,19 +243,14 @@ static std::string trimText(const std::string& text) {
     return begin == std::string::npos ? "" : text.substr(begin, end - begin + 1);
 }
 #include "cl7_localization.h"
-struct Cl10UnsupportedCase {};
 static bool cl10MissingArgumentEmpty=false;
 static std::string argumentText(const Localization::ParameterArgument& arg, const std::string& transform) {
-    if(cl10MissingArgumentEmpty && arg.m_type==Localization::ParameterArgument::ARGTYPE_STRING
+    if(arg.m_type==Localization::ParameterArgument::ARGTYPE_STRING
         && (transform=="upper" || transform=="lower")) {
-        std::string text=arg.m_str->toUTF8();
-        for(size_t i=0;i<text.size();++i) {
-            unsigned char value=(unsigned char)text[i];
-            if(value>=128) throw Cl10UnsupportedCase();
-            if(transform=="upper" && value>='a' && value<='z') text[i]=(char)(value-'a'+'A');
-            if(transform=="lower" && value>='A' && value<='Z') text[i]=(char)(value-'A'+'a');
-        }
-        return text;
+        size_t bytes;const char* base=arg.m_str->GetBaseString(bytes);
+        cl11case::decode(std::string(base,bytes));
+        const char* text=arg.m_str->toUTF8(bytes);
+        return cl11case::map(std::string(text,bytes),transform=="upper",formatterLocale.c_str());
     }
     if(transform.compare(0,7,"plural ")==0 || transform.compare(0,7,"gender ")==0) return cl7Choice(arg,transform);
     if (arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform == "textkey")) return arg.m_str->toUTF8();
@@ -404,7 +402,8 @@ static const char* localizeText(const char* key,const civ5core_text_argument* ar
     size_t bytes; const char* value=text.toUTF8(bytes,form); result.assign(value,bytes); return result.c_str();
 }
 extern "C" __declspec(dllexport) const char* Civ5CL7Localize(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
-    return localizeText(key,args,count,form);
+    try { return localizeText(key,args,count,form); }
+    catch(const cl11case::InvalidText&) { r1_call("CL11.Locale.InvalidUTF8Case");return NULL; }
 }
 extern "C" __declspec(dllexport) const char* Civ5CL10Localize(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
     struct Scope {
@@ -414,5 +413,16 @@ extern "C" __declspec(dllexport) const char* Civ5CL10Localize(const char* key,co
     } scope;
     try { return localizeText(key,args,count,form); }
     catch(const Cl10MissingArgument&) { return ""; }
-    catch(const Cl10UnsupportedCase&) { r1_call("CL10.Locale.UnqualifiedUnicodeCase");return NULL; }
+    catch(const cl11case::InvalidText&) { r1_call("CL11.Locale.InvalidUTF8Case");return NULL; }
+}
+// Test-only scoped formatter locale. Does not switch the loaded en_US dictionary.
+extern "C" __declspec(dllexport) const char* Civ5CL11CaseProbe(const char* key,const civ5core_text_argument* args,uint32_t count,int form,const char* locale) {
+    char lab[8]={0};
+    if(GetEnvironmentVariableA("CIV5_CL11_CASE_LAB",lab,sizeof lab)!=1 || lab[0]!='1' || !locale || strlen(locale)>64) return NULL;
+    struct Scope {
+        std::string previous;
+        Scope(const char* locale):previous(formatterLocale) { formatterLocale=locale; }
+        ~Scope() { formatterLocale=previous; }
+    } scope(locale);
+    return Civ5CL10Localize(key,args,count,form);
 }
