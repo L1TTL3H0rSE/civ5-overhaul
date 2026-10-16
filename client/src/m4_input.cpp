@@ -183,9 +183,12 @@ class M4Input {
         report["input"].add(row);record();
     }
     Node *field(const std::string &source,const std::string &id) {
+        Node *found=NULL;
         for(auto it=lua.contexts.begin();it!=lua.contexts.end();++it)
-            if(basename(it->first->source)==source && it->first->controls.count(id)) return it->first->controls[id];
-        throw std::runtime_error("original field missing: "+source+"/"+id);
+            if(it->first->visible() && basename(it->first->source)==source && it->first->controls.count(id)) {
+                require(found==NULL,"ambiguous visible original menu field");found=it->first->controls[id];
+            }
+        require(found!=NULL,"original field missing: "+source+"/"+id);return found;
     }
     static bool textBelow(Node *n,const std::string &text) {
         if(n->text==text) return true;

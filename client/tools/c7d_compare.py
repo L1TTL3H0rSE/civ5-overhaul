@@ -40,7 +40,7 @@ def compare(reference, target, saved):
     result['all_journal_inventory_differences'] = {name: dict(before=before['journals'].get(name), after=after['journals'].get(name))
         for name in sorted(before['journals'].keys() | after['journals'].keys())
         if before['journals'].get(name) != after['journals'].get(name)}
-    result['scope'] = 'Exact exposed state and every hash-bound present journal. The public header does not enumerate the 23 absent journal names at T128; no independent 25-name coverage claim.'
+    result['scope'] = 'Exact exposed state and every hash-bound present journal. The public header does not enumerate absent journal names; no independent 25-name coverage claim.'
     result['equal'] = all(result['fields'][name]['equal'] for name in ('observation', 'ui', 'hud')) and all(
         row['equal'] for row in result['hash_bound_present_journals'].values())
     return result
