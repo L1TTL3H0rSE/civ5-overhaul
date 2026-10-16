@@ -1,0 +1,1786 @@
+{
+  "schema": 1,
+  "family": "C6-FEATURE3D",
+  "profile": "C6i pinned executable and installed DATA; analytical examples, no native pixels. Viewport/scale are schema context, not a physical calibration.",
+  "vectors": [
+    {
+      "id": "C6-FEATURE3D.db-terrain_grass",
+      "rules": [
+        "C6-FEATURE3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "hashed effective Terrains/Features/Resources tables"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "db_art_tags",
+        "table": "per_terrain",
+        "symbol": "TERRAIN_GRASS"
+      },
+      "expected": {
+        "id": 0,
+        "tags": {
+          "ArtDefineTag": "ART_DEF_TERRAIN_GRASS"
+        },
+        "chosen_variant": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.db-feature_oasis",
+      "rules": [
+        "C6-FEATURE3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "hashed effective Terrains/Features/Resources tables"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "db_art_tags",
+        "table": "per_feature",
+        "symbol": "FEATURE_OASIS"
+      },
+      "expected": {
+        "id": 3,
+        "tags": {
+          "ArtDefineTag": "ART_DEF_FEATURE_OASIS"
+        },
+        "chosen_variant": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.db-resource_iron",
+      "rules": [
+        "C6-FEATURE3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "hashed effective Terrains/Features/Resources tables"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "db_art_tags",
+        "table": "per_resource",
+        "symbol": "RESOURCE_IRON"
+      },
+      "expected": {
+        "id": 0,
+        "tags": {
+          "ArtDefineTag": "ART_DEF_RESOURCE_IRON",
+          "AltArtDefineTag": "ART_DEF_RESOURCE_IRON_MARSH",
+          "ArtDefineTagHeavy": "ART_DEF_RESOURCE_IRON_HEAVY",
+          "AltArtDefineTagHeavy": "ART_DEF_RESOURCE_IRON_HEAVY_MARSH"
+        },
+        "chosen_variant": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.db-resource_paper",
+      "rules": [
+        "C6-FEATURE3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "hashed effective Terrains/Features/Resources tables"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "db_art_tags",
+        "table": "per_resource",
+        "symbol": "RESOURCE_PAPER"
+      },
+      "expected": {
+        "id": 56,
+        "tags": {
+          "ArtDefineTag": "ART_DEF_RESOURCE_FUR",
+          "AltArtDefineTag": null,
+          "ArtDefineTagHeavy": null,
+          "AltArtDefineTagHeavy": null
+        },
+        "chosen_variant": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.join-art_def_feature_oasis",
+      "rules": [
+        "C6-FEATURE3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "ArtDefine_Landmarks effective rows"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "exact_landmark_candidates",
+        "resource_art_tag": "ART_DEF_FEATURE_OASIS"
+      },
+      "expected": {
+        "catalog_row_ids": [
+          185
+        ],
+        "draw_all_candidates": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.join-art_def_resource_iron",
+      "rules": [
+        "C6-FEATURE3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "ArtDefine_Landmarks effective rows"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "exact_landmark_candidates",
+        "resource_art_tag": "ART_DEF_RESOURCE_IRON"
+      },
+      "expected": {
+        "catalog_row_ids": [
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          208
+        ],
+        "draw_all_candidates": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.join-art_def_feature_forest",
+      "rules": [
+        "C6-FEATURE3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "ArtDefine_Landmarks effective rows"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "exact_landmark_candidates",
+        "resource_art_tag": "ART_DEF_FEATURE_FOREST"
+      },
+      "expected": {
+        "catalog_row_ids": [],
+        "draw_all_candidates": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.join-art_def_resource_all",
+      "rules": [
+        "C6-FEATURE3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "ArtDefine_Landmarks effective rows"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "exact_landmark_candidates",
+        "resource_art_tag": "ART_DEF_RESOURCE_ALL"
+      },
+      "expected": {
+        "catalog_row_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          320,
+          321,
+          322,
+          326,
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          414,
+          415,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453,
+          454,
+          455,
+          457,
+          459,
+          461,
+          462,
+          463,
+          498,
+          499,
+          500,
+          501,
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          514,
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530,
+          531,
+          532,
+          533,
+          534,
+          535,
+          536,
+          537,
+          538,
+          539,
+          540,
+          541,
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          548,
+          549
+        ],
+        "draw_all_candidates": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.join-art_def_resource_fur",
+      "rules": [
+        "C6-FEATURE3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "ArtDefine_Landmarks effective rows"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "exact_landmark_candidates",
+        "resource_art_tag": "ART_DEF_RESOURCE_FUR"
+      },
+      "expected": {
+        "catalog_row_ids": [],
+        "draw_all_candidates": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.fxsxml-iron",
+      "rules": [
+        "C6-FEATURE3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "declared FXSXML references and hashed candidate closure"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::iron.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "declared_dependencies",
+        "source": "game/Resource/Common/MiscData.fpk::iron.fxsxml"
+      },
+      "expected": {
+        "references": [
+          {
+            "kind": "Mesh",
+            "file": "Iron.gr2"
+          },
+          {
+            "kind": "Texture",
+            "file": "CityBase_SREF.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Generic_Grey_8.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Iron_Decal_DIFF.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Iron_ore_Decal_H.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Resource_Irradiance.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "iron_ore_DIFF.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "iron_ore_SREF.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "resource_Environment_Sharp.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "resources_Environment_Dull.dds"
+          }
+        ],
+        "declared_reference_count": 10,
+        "native_active_choice": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.fxsxml-oasis_snapshot",
+      "rules": [
+        "C6-FEATURE3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "declared FXSXML references and hashed candidate closure"
+      ],
+      "assets": [
+        "game/Resource/Common/HutsBarbarianFortModels.fpk::oasis_snapshot.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "declared_dependencies",
+        "source": "game/Resource/Common/HutsBarbarianFortModels.fpk::oasis_snapshot.fxsxml"
+      },
+      "expected": {
+        "references": [
+          {
+            "kind": "Mesh",
+            "file": "Oasis_snapshot.gr2"
+          },
+          {
+            "kind": "Texture",
+            "file": "Oasis_DIFF.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Oasis_SREF.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Oasis_snap_Decal_D.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Oasis_snap_Decal_S.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Oasis_snap_decal_H.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Improvements_Cubelight.dds"
+          }
+        ],
+        "declared_reference_count": 7,
+        "native_active_choice": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.fxsxml-feature_marsh",
+      "rules": [
+        "C6-FEATURE3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "declared FXSXML references and hashed candidate closure"
+      ],
+      "assets": [
+        "game/Resource/Common/FeatureModels.fpk::feature_marsh.fxsxml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "declared_dependencies",
+        "source": "game/Resource/Common/FeatureModels.fpk::feature_marsh.fxsxml"
+      },
+      "expected": {
+        "references": [
+          {
+            "kind": "Mesh",
+            "file": "Feature_Marsh.gr2"
+          },
+          {
+            "kind": "Animation",
+            "file": "Feature_Marsh_Idle.gr2"
+          },
+          {
+            "kind": "Animation",
+            "file": "Feature_Marsh_Worked.gr2"
+          },
+          {
+            "kind": "Texture",
+            "file": "Feature_Marsh.dds"
+          },
+          {
+            "kind": "Texture",
+            "file": "Sunlight_America.dds"
+          }
+        ],
+        "declared_reference_count": 5,
+        "native_active_choice": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.art-forest-0",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Forest/Europe/forest_europe_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_europe_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_overlay_europe_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "forest",
+        "art_continent_slot": 0
+      },
+      "expected": {
+        "model": "forest_europe_2.gr2",
+        "texture": "forest_europe_2.dds",
+        "overlay": "forest_overlay_europe_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.art-forest-1",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Forest/America/forest_america_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_america_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_overlay_america_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "forest",
+        "art_continent_slot": 1
+      },
+      "expected": {
+        "model": "forest_america_2.gr2",
+        "texture": "forest_america_2.dds",
+        "overlay": "forest_overlay_america_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.art-forest-2",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Forest/Asia/forest_asia_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_asia_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_overlay_asia_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "forest",
+        "art_continent_slot": 2
+      },
+      "expected": {
+        "model": "forest_asia_2.gr2",
+        "texture": "forest_asia_2.dds",
+        "overlay": "forest_overlay_asia_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.art-forest-3",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Forest/Africa/forest_africa_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_africa_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_overlay_africa_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "forest",
+        "art_continent_slot": 3
+      },
+      "expected": {
+        "model": "forest_africa_2.gr2",
+        "texture": "forest_africa_2.dds",
+        "overlay": "forest_overlay_africa_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.art-forest-4",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Forest/Europe/forest_europe_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_europe_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::forest_overlay_europe_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "forest",
+        "art_continent_slot": 4
+      },
+      "expected": {
+        "model": "forest_europe_2.gr2",
+        "texture": "forest_europe_2.dds",
+        "overlay": "forest_overlay_europe_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.art-jungle-0",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Jungle/Europe/jungle_europe_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::jungle_europe_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::jungle_overlay_europe_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "jungle",
+        "art_continent_slot": 0
+      },
+      "expected": {
+        "model": "jungle_europe_2.gr2",
+        "texture": "jungle_europe_2.dds",
+        "overlay": "jungle_overlay_europe_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.art-jungle-4",
+      "rules": [
+        "C6-FEATURE3D-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-ART"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Assets/DLC/Shared/Terrain/Jungle/Europe/jungle_europe_2.gr2",
+        "game/Resource/DX9/Upgrade1Textures.fpk::jungle_europe_2.dds",
+        "game/Resource/DX9/Upgrade1Textures.fpk::jungle_overlay_europe_2.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_art_slots",
+        "kind": "jungle",
+        "art_continent_slot": 4
+      },
+      "expected": {
+        "model": "jungle_europe_2.gr2",
+        "texture": "jungle_europe_2.dds",
+        "overlay": "jungle_overlay_europe_2.dds"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-0",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 0
+      },
+      "expected": {
+        "normalized_count": 0,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-1",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 1
+      },
+      "expected": {
+        "normalized_count": 0,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-44",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 44
+      },
+      "expected": {
+        "normalized_count": 0,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-45",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 45
+      },
+      "expected": {
+        "normalized_count": 90,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-46",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 46
+      },
+      "expected": {
+        "normalized_count": 90,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-89",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 89
+      },
+      "expected": {
+        "normalized_count": 90,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-90",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 90
+      },
+      "expected": {
+        "normalized_count": 90,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-134",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 134
+      },
+      "expected": {
+        "normalized_count": 90,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-135",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 135
+      },
+      "expected": {
+        "normalized_count": 180,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-179",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 179
+      },
+      "expected": {
+        "normalized_count": 180,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-180",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 180
+      },
+      "expected": {
+        "normalized_count": 180,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-359",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 359
+      },
+      "expected": {
+        "normalized_count": 360,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-360",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 360
+      },
+      "expected": {
+        "normalized_count": 360,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-361",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 361
+      },
+      "expected": {
+        "normalized_count": 360,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.batch-10000",
+      "rules": [
+        "C6-FEATURE3D-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "C6I-FOREST-BATCH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe",
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "forest_batch",
+        "authored_count": 10000
+      },
+      "expected": {
+        "normalized_count": 9990,
+        "trees_per_plot": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C6-FEATURE3D.forest-setting-random_trees_per_tile",
+      "rules": [
+        "C6-FEATURE3D-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "forests.xml",
+        "eight forest/jungle _2 model graphs"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_forest_setting",
+        "name": "random_trees_per_tile"
+      },
+      "expected": {
+        "value": 360,
+        "per_plot_interpretation": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.forest-setting-overlay_alpha",
+      "rules": [
+        "C6-FEATURE3D-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "forests.xml",
+        "eight forest/jungle _2 model graphs"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_forest_setting",
+        "name": "overlay_alpha"
+      },
+      "expected": {
+        "value": 0.6,
+        "per_plot_interpretation": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.forest-setting-space_between",
+      "rules": [
+        "C6-FEATURE3D-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "forests.xml",
+        "eight forest/jungle _2 model graphs"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_forest_setting",
+        "name": "space_between"
+      },
+      "expected": {
+        "value": 1.33,
+        "per_plot_interpretation": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.forest-setting-num_tiles",
+      "rules": [
+        "C6-FEATURE3D-06"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "forests.xml",
+        "eight forest/jungle _2 model graphs"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::forests.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "authored_forest_setting",
+        "name": "num_tiles"
+      },
+      "expected": {
+        "value": 4,
+        "per_plot_interpretation": null
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.ice-farsamples",
+      "rules": [
+        "C6-FEATURE3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "IceSettings.xml and IceSettings_Low.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/Ice/IceSettings.xml",
+        "game/Assets/terrain/Ice/IceSettings_Low.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ice_profile_setting",
+        "name": "FarSamples"
+      },
+      "expected": {
+        "high": 48,
+        "low": 16,
+        "terrain_tessellation": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.ice-nearsamples",
+      "rules": [
+        "C6-FEATURE3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "IceSettings.xml and IceSettings_Low.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/Ice/IceSettings.xml",
+        "game/Assets/terrain/Ice/IceSettings_Low.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ice_profile_setting",
+        "name": "NearSamples"
+      },
+      "expected": {
+        "high": 16,
+        "low": 8,
+        "terrain_tessellation": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.ice-latticevertsperhex",
+      "rules": [
+        "C6-FEATURE3D-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "IceSettings.xml and IceSettings_Low.xml"
+      ],
+      "assets": [
+        "game/Assets/terrain/Ice/IceSettings.xml",
+        "game/Assets/terrain/Ice/IceSettings_Low.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "ice_profile_setting",
+        "name": "LatticeVertsPerHex"
+      },
+      "expected": {
+        "high": 12.0,
+        "low": 8.0,
+        "terrain_tessellation": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.icon-resource_iron",
+      "rules": [
+        "C6-FEATURE3D-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Resources and IconTextureAtlases"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db",
+        "game/Resource/DX9/UITextures.fpk::resources512.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "atlas_cell",
+        "portrait_index": 0,
+        "icons_per_row": 8,
+        "icon_size": 64,
+        "atlas": "RESOURCE_ATLAS"
+      },
+      "expected": {
+        "column": 0,
+        "row": 0,
+        "pixel_origin": [
+          0,
+          0
+        ],
+        "filename": "Resources512.dds",
+        "is_3d_model": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.icon-resource_wheat",
+      "rules": [
+        "C6-FEATURE3D-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Resources and IconTextureAtlases"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db",
+        "game/Resource/DX9/UITextures.fpk::resources512.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "atlas_cell",
+        "portrait_index": 6,
+        "icons_per_row": 8,
+        "icon_size": 64,
+        "atlas": "RESOURCE_ATLAS"
+      },
+      "expected": {
+        "column": 6,
+        "row": 0,
+        "pixel_origin": [
+          384,
+          0
+        ],
+        "filename": "Resources512.dds",
+        "is_3d_model": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.icon-resource_coal",
+      "rules": [
+        "C6-FEATURE3D-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Resources and IconTextureAtlases"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db",
+        "game/Resource/DX9/UITextures.fpk::resources512.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "atlas_cell",
+        "portrait_index": 2,
+        "icons_per_row": 8,
+        "icon_size": 64,
+        "atlas": "RESOURCE_ATLAS"
+      },
+      "expected": {
+        "column": 2,
+        "row": 0,
+        "pixel_origin": [
+          128,
+          0
+        ],
+        "filename": "Resources512.dds",
+        "is_3d_model": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.icon-resource_rice",
+      "rules": [
+        "C6-FEATURE3D-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Resources and IconTextureAtlases"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db",
+        "mods/(2) Vox Populi/Assets/Atlases/Resources/VPResourceAtlas_064.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "atlas_cell",
+        "portrait_index": 13,
+        "icons_per_row": 4,
+        "icon_size": 64,
+        "atlas": "RESOURCE_ATLAS_VP"
+      },
+      "expected": {
+        "column": 1,
+        "row": 3,
+        "pixel_origin": [
+          64,
+          192
+        ],
+        "filename": "VPResourceAtlas_064.dds",
+        "is_3d_model": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.icon-resource_paper",
+      "rules": [
+        "C6-FEATURE3D-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Resources and IconTextureAtlases"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db",
+        "mods/(2) Vox Populi/Assets/Atlases/Resources/VPResourceAtlas_064.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "atlas_cell",
+        "portrait_index": 15,
+        "icons_per_row": 4,
+        "icon_size": 64,
+        "atlas": "RESOURCE_ATLAS_VP"
+      },
+      "expected": {
+        "column": 3,
+        "row": 3,
+        "pixel_origin": [
+          192,
+          192
+        ],
+        "filename": "VPResourceAtlas_064.dds",
+        "is_3d_model": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.icon-resource_coral",
+      "rules": [
+        "C6-FEATURE3D-08"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Resources and IconTextureAtlases"
+      ],
+      "assets": [
+        "owner/cache/Civ5DebugDatabase.db",
+        "mods/(2) Vox Populi/Assets/Atlases/Resources/VPResourceAtlas_064.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "atlas_cell",
+        "portrait_index": 8,
+        "icons_per_row": 4,
+        "icon_size": 64,
+        "atlas": "RESOURCE_ATLAS_VP"
+      },
+      "expected": {
+        "column": 0,
+        "row": 2,
+        "pixel_origin": [
+          0,
+          128
+        ],
+        "filename": "VPResourceAtlas_064.dds",
+        "is_3d_model": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.iron-revealed",
+      "rules": [
+        "C6-FEATURE3D-09"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::getResourceType(team)",
+        "CL4/CL5 observer exclusion"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "corpus/host/observation.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_resource",
+        "team_filtered_value": "RESOURCE_IRON",
+        "raw_unrestricted_value": "RESOURCE_IRON"
+      },
+      "expected": {
+        "render_resource_candidate": "RESOURCE_IRON",
+        "use_unrestricted_fallback": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.resource-suppressed",
+      "rules": [
+        "C6-FEATURE3D-09"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::getResourceType(team)",
+        "CL4/CL5 observer exclusion"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "corpus/host/observation.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_resource",
+        "team_filtered_value": null,
+        "raw_unrestricted_value": "RESOURCE_IRON"
+      },
+      "expected": {
+        "render_resource_candidate": null,
+        "use_unrestricted_fallback": false
+      }
+    },
+    {
+      "id": "C6-FEATURE3D.team-value-unavailable",
+      "rules": [
+        "C6-FEATURE3D-09"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::getResourceType(team)",
+        "CL4/CL5 observer exclusion"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp",
+        "corpus/host/observation.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_resource",
+        "team_filtered_value": "UNKNOWN",
+        "raw_unrestricted_value": "RESOURCE_IRON"
+      },
+      "expected": {
+        "render_resource_candidate": "UNKNOWN",
+        "use_unrestricted_fallback": false
+      }
+    }
+  ]
+}

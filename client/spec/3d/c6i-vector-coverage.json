@@ -1,0 +1,251 @@
+{
+  "schema": "C6i-vector-coverage-1",
+  "families": {
+    "C6-TERRAIN3D": 62,
+    "C6-MATERIAL3D": 15,
+    "C6-WATER3D": 17,
+    "C6-RIVERROAD3D": 25,
+    "C6-FOG3D": 16,
+    "C6-FEATURE3D": 50
+  },
+  "rules": [
+    {
+      "rule": "C6-TERRAIN3D-01",
+      "provenance": "CORPUS",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-TERRAIN3D-02",
+      "provenance": "DATA",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-TERRAIN3D-03",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-TERRAIN3D-04",
+      "provenance": "CORPUS",
+      "vectors": 11
+    },
+    {
+      "rule": "C6-TERRAIN3D-05",
+      "provenance": "BINARY",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-TERRAIN3D-06",
+      "provenance": "BINARY",
+      "vectors": 13
+    },
+    {
+      "rule": "C6-TERRAIN3D-07",
+      "provenance": "BINARY",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-TERRAIN3D-08",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-TERRAIN3D-09",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-TERRAIN3D-10",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-TERRAIN3D-11",
+      "provenance": "BINARY",
+      "vectors": 10
+    },
+    {
+      "rule": "C6-TERRAIN3D-12",
+      "provenance": "BINARY",
+      "vectors": 10
+    },
+    {
+      "rule": "C6-MATERIAL3D-01",
+      "provenance": "DATA",
+      "vectors": 5
+    },
+    {
+      "rule": "C6-MATERIAL3D-02",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-MATERIAL3D-03",
+      "provenance": "CORPUS",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-MATERIAL3D-04",
+      "provenance": "DATA",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-MATERIAL3D-05",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-MATERIAL3D-06",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-MATERIAL3D-07",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-WATER3D-01",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-WATER3D-02",
+      "provenance": "DATA",
+      "vectors": 5
+    },
+    {
+      "rule": "C6-WATER3D-03",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-WATER3D-04",
+      "provenance": "CORPUS-public",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-WATER3D-05",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-WATER3D-06",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-RIVERROAD3D-01",
+      "provenance": "CORPUS-public",
+      "vectors": 9
+    },
+    {
+      "rule": "C6-RIVERROAD3D-02",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-RIVERROAD3D-03",
+      "provenance": "DATA",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-RIVERROAD3D-04",
+      "provenance": "DATA",
+      "vectors": 5
+    },
+    {
+      "rule": "C6-RIVERROAD3D-05",
+      "provenance": "CORPUS",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-RIVERROAD3D-06",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-FOG3D-01",
+      "provenance": "CORPUS-public",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-FOG3D-02",
+      "provenance": "CORPUS",
+      "vectors": 5
+    },
+    {
+      "rule": "C6-FOG3D-03",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-FOG3D-04",
+      "provenance": "DATA",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-FOG3D-05",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-FEATURE3D-01",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-FEATURE3D-02",
+      "provenance": "DATA",
+      "vectors": 5
+    },
+    {
+      "rule": "C6-FEATURE3D-03",
+      "provenance": "DATA",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-FEATURE3D-04",
+      "provenance": "BINARY",
+      "vectors": 7
+    },
+    {
+      "rule": "C6-FEATURE3D-05",
+      "provenance": "BINARY",
+      "vectors": 15
+    },
+    {
+      "rule": "C6-FEATURE3D-06",
+      "provenance": "DATA",
+      "vectors": 4
+    },
+    {
+      "rule": "C6-FEATURE3D-07",
+      "provenance": "DATA",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-FEATURE3D-08",
+      "provenance": "DATA",
+      "vectors": 6
+    },
+    {
+      "rule": "C6-FEATURE3D-09",
+      "provenance": "CORPUS-public",
+      "vectors": 3
+    },
+    {
+      "rule": "C6-FEATURE3D-10",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    },
+    {
+      "rule": "C6-FEATURE3D-11",
+      "provenance": "UNKNOWN",
+      "vectors": 0
+    }
+  ],
+  "total_vectors": 185,
+  "runtime": "NOT RUN",
+  "meaning": "At least three cases per resolved rule group and ten per family; UNKNOWN groups have no passing vectors."
+}

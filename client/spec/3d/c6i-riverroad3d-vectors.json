@@ -1,0 +1,922 @@
+{
+  "schema": 1,
+  "family": "C6-RIVERROAD3D",
+  "profile": "C6i pinned executable and installed DATA; analytical examples, no native pixels. Viewport/scale are schema context, not a physical calibration.",
+  "vectors": [
+    {
+      "id": "C6-RIVERROAD3D.river-flags-0",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 0
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": false,
+            "flow": null
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-1",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 1
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": true,
+            "flow": "north"
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": false,
+            "flow": null
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-9",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 9
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": true,
+            "flow": "south"
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": false,
+            "flow": null
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-2",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 2
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": true,
+            "flow": "southwest"
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": false,
+            "flow": null
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-18",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 18
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": true,
+            "flow": "northeast"
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": false,
+            "flow": null
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-4",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 4
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": true,
+            "flow": "southeast"
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-36",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 36
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": true,
+            "flow": "northwest"
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-56",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 56
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": false,
+            "flow": null
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": false,
+            "flow": null
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.river-flags-63",
+      "rules": [
+        "C6-RIVERROAD3D-01"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvWorldBuilderMapLoader river conversion",
+        "CvPlot river setters and getters"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvWorldBuilderMapLoader.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_presence_flow",
+        "map_flags": 63
+      },
+      "expected": {
+        "edges": [
+          {
+            "property": "IsWOfRiver",
+            "present": true,
+            "flow": "south"
+          },
+          {
+            "property": "IsNWOfRiver",
+            "present": true,
+            "flow": "northeast"
+          },
+          {
+            "property": "IsNEOfRiver",
+            "present": true,
+            "flow": "northwest"
+          }
+        ],
+        "world_geometry": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.road-parts-reg",
+      "rules": [
+        "C6-RIVERROAD3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "RoadsandRails_new.gr2 model graph"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Decals/RoadsandRails_new.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "route_asset_parts",
+        "name_group": "reg"
+      },
+      "expected": {
+        "names": [
+          "RR_reg",
+          "Road_reg"
+        ],
+        "world_width": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.road-parts-pl",
+      "rules": [
+        "C6-RIVERROAD3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "RoadsandRails_new.gr2 model graph"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Decals/RoadsandRails_new.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "route_asset_parts",
+        "name_group": "PL"
+      },
+      "expected": {
+        "names": [
+          "RR_PL3",
+          "Road_PL3",
+          "RR_PL2",
+          "Road_PL2",
+          "Road_PL1",
+          "RR_PL1"
+        ],
+        "world_width": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.road-parts-hb",
+      "rules": [
+        "C6-RIVERROAD3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "RoadsandRails_new.gr2 model graph"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Decals/RoadsandRails_new.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "route_asset_parts",
+        "name_group": "HB"
+      },
+      "expected": {
+        "names": [
+          "Road_HB4",
+          "Road_HB3",
+          "Road_HB2",
+          "RR_HB4",
+          "RR_HB3",
+          "RR_HB2",
+          "Road_HB1",
+          "RR_HB1"
+        ],
+        "world_width": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.road-parts-trade",
+      "rules": [
+        "C6-RIVERROAD3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "RoadsandRails_new.gr2 model graph"
+      ],
+      "assets": [
+        "game/Assets/DLC/Shared/Decals/RoadsandRails_new.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "route_asset_parts",
+        "name_group": "Trade"
+      },
+      "expected": {
+        "names": [
+          "Road_Trade",
+          "RR_Trade"
+        ],
+        "world_width": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.bridge-ind_bridge_end2",
+      "rules": [
+        "C6-RIVERROAD3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Bridges.gr2 model graph"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::bridges.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bridge_part",
+        "name": "IND_Bridge_End2"
+      },
+      "expected": {
+        "present": true,
+        "shader": "BuildingShader",
+        "texture_names": [
+          "Bridges_DIFF.dds",
+          "Bridges_SREF.dds"
+        ],
+        "world_placement": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.bridge-ind_bridge_mid",
+      "rules": [
+        "C6-RIVERROAD3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Bridges.gr2 model graph"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::bridges.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bridge_part",
+        "name": "IND_Bridge_Mid"
+      },
+      "expected": {
+        "present": true,
+        "shader": "BuildingShader",
+        "texture_names": [
+          "Bridges_DIFF.dds",
+          "Bridges_SREF.dds"
+        ],
+        "world_placement": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.bridge-anc_bridge_end2",
+      "rules": [
+        "C6-RIVERROAD3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "Bridges.gr2 model graph"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::bridges.gr2"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "bridge_part",
+        "name": "ANC_Bridge_End2"
+      },
+      "expected": {
+        "present": true,
+        "shader": "BuildingShader",
+        "texture_names": [
+          "Bridges_DIFF.dds",
+          "Bridges_SREF.dds"
+        ],
+        "world_placement": null
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.decal-detail_road",
+      "rules": [
+        "C6-RIVERROAD3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "decal_filenames.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::decal_filenames.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "decal_group",
+        "group": "Detail_Road"
+      },
+      "expected": {
+        "entries": [
+          {
+            "name": "Detail_Road_01",
+            "priority": 0.6
+          }
+        ],
+        "draw_order_known": false
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.decal-main_road",
+      "rules": [
+        "C6-RIVERROAD3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "decal_filenames.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::decal_filenames.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "decal_group",
+        "group": "Main_Road"
+      },
+      "expected": {
+        "entries": [
+          {
+            "name": "Main_Road_01",
+            "priority": 0.7
+          }
+        ],
+        "draw_order_known": false
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.decal-floodplains_endcap1",
+      "rules": [
+        "C6-RIVERROAD3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "decal_filenames.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::decal_filenames.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "decal_group",
+        "group": "Floodplains_EndCap1"
+      },
+      "expected": {
+        "entries": [
+          {
+            "name": "Floodplains_01",
+            "albedo": "assets/Decals/Floodplains/floodplains_D_Endcap1.dds",
+            "heightmap": "assets/Decals/Floodplains/floodplains_H_Endcap1.dds",
+            "priority": 0.4
+          }
+        ],
+        "draw_order_known": false
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.decal-riverbank",
+      "rules": [
+        "C6-RIVERROAD3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "decal_filenames.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::decal_filenames.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "decal_group",
+        "group": "Riverbank"
+      },
+      "expected": {
+        "entries": [
+          {
+            "name": "Riverbank_01",
+            "albedo": "assets/Decals/Riverbanks/riverbank_D.dds",
+            "heightmap": "assets/Decals/grey.dds",
+            "priority": 0.4
+          }
+        ],
+        "draw_order_known": false
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.decal-riverbank_endcap2",
+      "rules": [
+        "C6-RIVERROAD3D-04"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "decal_filenames.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/MiscData.fpk::decal_filenames.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "decal_group",
+        "group": "Riverbank_EndCap2"
+      },
+      "expected": {
+        "entries": [
+          {
+            "name": "Floodplains_01",
+            "albedo": "assets/Decals/Riverbanks/riverbank_D_Endcap2.dds",
+            "heightmap": "assets/Decals/grey.dds",
+            "priority": 0.4
+          }
+        ],
+        "draw_order_known": false
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.v2-visible",
+      "rules": [
+        "C6-RIVERROAD3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 observation projection and observation_details.h",
+        "C6-FOG knowledge boundary"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/host/observation_details.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_observation_coverage",
+        "version": 2,
+        "visible": true,
+        "current": {
+          "river_edges": {
+            "east": true,
+            "southeast": false,
+            "southwest": false
+          },
+          "route_pillaged": false
+        },
+        "remembered_route": 0
+      },
+      "expected": {
+        "river_topology_available": true,
+        "river_flow_available": false,
+        "remembered_route": 0,
+        "pillage_available": true
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.v1-visible",
+      "rules": [
+        "C6-RIVERROAD3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 observation projection and observation_details.h",
+        "C6-FOG knowledge boundary"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/host/observation_details.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_observation_coverage",
+        "version": 1,
+        "visible": true,
+        "current": {
+          "route_pillaged": false
+        },
+        "remembered_route": 0
+      },
+      "expected": {
+        "river_topology_available": false,
+        "river_flow_available": false,
+        "remembered_route": 0,
+        "pillage_available": true
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.v2-hidden",
+      "rules": [
+        "C6-RIVERROAD3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 observation projection and observation_details.h",
+        "C6-FOG knowledge boundary"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/host/observation_details.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_observation_coverage",
+        "version": 2,
+        "visible": false,
+        "current": null,
+        "remembered_route": 0
+      },
+      "expected": {
+        "river_topology_available": false,
+        "river_flow_available": false,
+        "remembered_route": 0,
+        "pillage_available": false
+      }
+    },
+    {
+      "id": "C6-RIVERROAD3D.v2-incomplete",
+      "rules": [
+        "C6-RIVERROAD3D-05"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "CL4/CL5 observation projection and observation_details.h",
+        "C6-FOG knowledge boundary"
+      ],
+      "assets": [
+        "corpus/host/observation.h",
+        "corpus/host/observation_details.h"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "river_observation_coverage",
+        "version": 2,
+        "visible": true,
+        "current": {
+          "river_edges": {
+            "east": null,
+            "southeast": false,
+            "southwest": false
+          },
+          "route_pillaged": false
+        },
+        "remembered_route": 0
+      },
+      "expected": {
+        "river_topology_available": false,
+        "river_flow_available": false,
+        "remembered_route": 0,
+        "pillage_available": true
+      }
+    }
+  ]
+}

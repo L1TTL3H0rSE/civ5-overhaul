@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "family": "C6-WATER3D",
+  "profile": "C6i pinned executable and installed DATA; analytical examples, no native pixels. Viewport/scale are schema context, not a physical calibration.",
+  "vectors": [
+    {
+      "id": "C6-WATER3D.style-default",
+      "rules": [
+        "C6-WATER3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_style",
+        "style": "Default"
+      },
+      "expected": {
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2244,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        },
+        "world_water_z": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.style-grass",
+      "rules": [
+        "C6-WATER3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_style",
+        "style": "Grass"
+      },
+      "expected": {
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        },
+        "world_water_z": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.style-mountain",
+      "rules": [
+        "C6-WATER3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_style",
+        "style": "Mountain"
+      },
+      "expected": {
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.24,
+            "Offset": 1.5,
+            "Character": 6,
+            "TerrainType": 65535
+          },
+          "LowBeach": {
+            "Height": 0.18,
+            "Offset": 1.5,
+            "Character": 6,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19,
+            "Offset": 0,
+            "Character": 6
+          }
+        },
+        "world_water_z": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.style-defaultshallows",
+      "rules": [
+        "C6-WATER3D-01"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_style",
+        "style": "DefaultShallows"
+      },
+      "expected": {
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.11,
+            "Offset": 1.5,
+            "Character": 65535,
+            "TerrainType": 65535
+          },
+          "LowBeach": {
+            "Height": 0.09,
+            "Offset": 1.5,
+            "Character": 65535,
+            "TerrainType": 65535
+          },
+          "Waterline": {
+            "Height": 0.1,
+            "Offset": 0,
+            "Character": 65535
+          }
+        },
+        "world_water_z": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.character-0",
+      "rules": [
+        "C6-WATER3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml character list",
+        "nine CoastCharacterSpline text assets"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+        "game/Resource/Common/TerrainModels.fpk::coastcharacterspline_01_water.txt"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_character",
+        "declared_index": 0
+      },
+      "expected": {
+        "filename": "CoastCharacterSpline_01_Water.txt",
+        "world_transform": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.character-1",
+      "rules": [
+        "C6-WATER3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml character list",
+        "nine CoastCharacterSpline text assets"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+        "game/Resource/Common/TerrainModels.fpk::coastcharacterspline_01_surf.txt"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_character",
+        "declared_index": 1
+      },
+      "expected": {
+        "filename": "CoastCharacterSpline_01_Surf.txt",
+        "world_transform": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.character-2",
+      "rules": [
+        "C6-WATER3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml character list",
+        "nine CoastCharacterSpline text assets"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+        "game/Resource/Common/TerrainModels.fpk::coastcharacterspline_01_beach.txt"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_character",
+        "declared_index": 2
+      },
+      "expected": {
+        "filename": "CoastCharacterSpline_01_Beach.txt",
+        "world_transform": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.character-6",
+      "rules": [
+        "C6-WATER3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml character list",
+        "nine CoastCharacterSpline text assets"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+        "game/Resource/Common/TerrainModels.fpk::coastcharacterspline_03_water.txt"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_character",
+        "declared_index": 6
+      },
+      "expected": {
+        "filename": "CoastCharacterSpline_03_Water.txt",
+        "world_transform": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.character-8",
+      "rules": [
+        "C6-WATER3D-02"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "CoastStyles.xml character list",
+        "nine CoastCharacterSpline text assets"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+        "game/Resource/Common/TerrainModels.fpk::coastcharacterspline_03_beach.txt"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "coast_character",
+        "declared_index": 8
+      },
+      "expected": {
+        "filename": "CoastCharacterSpline_03_Beach.txt",
+        "world_transform": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.asset-waterbumps16",
+      "rules": [
+        "C6-WATER3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "water, river and shoreline asset identities"
+      ],
+      "assets": [
+        "game/Resource/Common/TerrainModels.fpk::waterbumps16.lean"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "water_asset",
+        "request": "waterbumps16.lean"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/Common/TerrainModels.fpk::waterbumps16.lean"
+        ],
+        "winner": "game/Resource/Common/TerrainModels.fpk::waterbumps16.lean",
+        "sampling_parameters": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.asset-waterdepthcolor_new",
+      "rules": [
+        "C6-WATER3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "water, river and shoreline asset identities"
+      ],
+      "assets": [
+        "game/Resource/DX9/Upgrade1Textures.fpk::waterdepthcolor_new.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "water_asset",
+        "request": "waterdepthcolor_new.dds"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/DX9/Upgrade1Textures.fpk::waterdepthcolor_new.dds"
+        ],
+        "winner": "game/Resource/DX9/Upgrade1Textures.fpk::waterdepthcolor_new.dds",
+        "sampling_parameters": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.asset-wave_coastline_all",
+      "rules": [
+        "C6-WATER3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "water, river and shoreline asset identities"
+      ],
+      "assets": [
+        "game/Resource/DX9/EffectTextures.fpk::wave_coastline_all.dds"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "water_asset",
+        "request": "Wave_Coastline_ALL.dds"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/DX9/EffectTextures.fpk::wave_coastline_all.dds"
+        ],
+        "winner": "game/Resource/DX9/EffectTextures.fpk::wave_coastline_all.dds",
+        "sampling_parameters": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.asset-riverrough_new16",
+      "rules": [
+        "C6-WATER3D-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "water, river and shoreline asset identities"
+      ],
+      "assets": [
+        "game/Resource/Common/Upgrade1Models.fpk::riverrough_new16.lean"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "water_asset",
+        "request": "riverrough_new16.lean"
+      },
+      "expected": {
+        "candidates": [
+          "game/Resource/Common/Upgrade1Models.fpk::riverrough_new16.lean"
+        ],
+        "winner": "game/Resource/Common/Upgrade1Models.fpk::riverrough_new16.lean",
+        "sampling_parameters": null
+      }
+    },
+    {
+      "id": "C6-WATER3D.coast-lake",
+      "rules": [
+        "C6-WATER3D-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::isLake/updateWaterFlags",
+        "CvPlot::isWater"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_lake_fact",
+        "terrain": "TERRAIN_COAST",
+        "is_water": true,
+        "core_lake_fact": true
+      },
+      "expected": {
+        "lake": true,
+        "derive_lake_from_terrain": false
+      }
+    },
+    {
+      "id": "C6-WATER3D.coast-ocean",
+      "rules": [
+        "C6-WATER3D-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::isLake/updateWaterFlags",
+        "CvPlot::isWater"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_lake_fact",
+        "terrain": "TERRAIN_COAST",
+        "is_water": true,
+        "core_lake_fact": false
+      },
+      "expected": {
+        "lake": false,
+        "derive_lake_from_terrain": false
+      }
+    },
+    {
+      "id": "C6-WATER3D.coast-unavailable",
+      "rules": [
+        "C6-WATER3D-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::isLake/updateWaterFlags",
+        "CvPlot::isWater"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_lake_fact",
+        "terrain": "TERRAIN_COAST",
+        "is_water": true,
+        "core_lake_fact": null
+      },
+      "expected": {
+        "lake": null,
+        "derive_lake_from_terrain": false
+      }
+    },
+    {
+      "id": "C6-WATER3D.land",
+      "rules": [
+        "C6-WATER3D-04"
+      ],
+      "provenance": "CORPUS-public",
+      "evidence": [
+        "CvPlot::isLake/updateWaterFlags",
+        "CvPlot::isWater"
+      ],
+      "assets": [
+        "vp-src/CvGameCoreDLL_Expansion2/CvPlot.cpp"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "operation": "qualified_lake_fact",
+        "terrain": "TERRAIN_GRASS",
+        "is_water": false,
+        "core_lake_fact": false
+      },
+      "expected": {
+        "lake": false,
+        "derive_lake_from_terrain": false
+      }
+    }
+  ]
+}
