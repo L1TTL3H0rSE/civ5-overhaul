@@ -1,3 +1,21 @@
+# C4u
+
+**DONE — analytical deliverables, 17 October 2026; ANALYST 14a.** Branch `codex/C4u`, launch base `d575102fdda28952450124ba7472c781d102a433`. The first A5 real-game reference is converted into a phase contract, 21 ordered gap groups and 13 implementer handoff items. This is not M2 pixel acceptance or a live client qualification.
+
+- Phases: R0 loading, transient R1 T128/NEXT TURN, automatic R1-prime PLEASE WAIT/AI processing, R2 France discussion. Both native loads never idle at T128. Capture UTC intervals and nine original PrintWindow hashes are exported. First available R1 is the HUD target; R2 is the leader target.
+- Gap registry: **16 M2 + 3 stage3/C6 + 2 stage4/S-track**, all 21 mapped to original Lua/control or explicit non-Lua scene presentation owners. Each has source/hash, provider and data dependencies, completion/failure evidence, source-derived UI-unit geometry, acceptance and UNKNOWN measurement proposal.
+- Important corrections: final C4t is **117/125**, C5f **119/125**. NotificationPanel already completes in C5f; InfoAddict/Squads/Vassal are completed addins. C4t already binds production/pip/mission textures and updates its clock. Lower R2 small rows likely belong to city-state MinorStack; separate notification payload membership remains UNKNOWN.
+- Visual scope: R1/R2 geometry and semantics are specified without redistributing pixels. No sealed A5 region masks, independent composite plate, synchronized time/hover, native P2 comparison or original Back execution is claimed. C5f's first-decision boundary and the M1 707/707 regression gate are retained.
+- Validation: all **13 schema/reference suites + 13 self-tests PASS**, checking **5,179** existing vectors. Zero vectors/tool-code changes. The pre-existing M2 contract is an unchanged prefix; only the A5 measurement addendum was appended. All new git files are below 1 MiB; gap JSON is approximately 284 KiB. Historical live SV/native-ledger FAIL/NOT RUN counts are preserved, not relabelled by schema results.
+- Source limits: read-only installed Lua/XML through own loaders and existing contract/evidence text. All overlapping installed source hashes match C4a. The requested C4g private UI archive is absent; tracked public C4g/native-surface exports were used instead. Exact native runtime source/atlas winners, notification IDs and internal state remain UNKNOWN.
+- Role/scope: no source implementation, game/client/engine launch, Computer Use, executable/Firaxis DLL inspection, download, installed mod/save/config edit or game-pixel copy. Scratch stays in the E: analysis junction. A6 and C7d-r2 processes/windows/outputs were not touched. Main workspace remains read-only except the explicitly requested pipeline status file; no .env read. Local commits only, no push/merge.
+
+Deliverables: [phases](../client/spec/c4u-reference-phases.md), [gaps](../client/spec/c4u-hud-gaps.md), [JSON](../client/spec/c4u-hud-gaps.json), [handoff](../client/spec/c4u-handoff.md), [A5 contract addendum](../client/spec/m2-hud-contract.md#c4u-addendum--a5-measurement-addendum-to-7), [open questions](../client/spec/c4u-open-questions.md).
+
+Commit sequence: `0edd14e` phases; `fff7b3a` gap registry; `2c1328d` handoff/addendum; the fourth C4u commit adds this report, the HANDOFF paragraph and open questions. Exact final commit IDs and status are recorded in the requested `host/work/pipeline/C4u/impl-status.md` in the main workspace.
+
+Self-review: the specification preserves source ownership and existing rules, distinguishes measured facts from source-derived geometry and UNKNOWNs, and adds no speculative vectors or implementation machinery. The private C4g note gap and live/P2 acceptance limits remain explicit.
+
 # A5
 
 **PARTIAL — run 6, Full-HD scale-1 native capture.** Two loads reached the allowed first-popup stopping state. Six required client-area PrintWindow PNGs and three extra early HUD PNGs were captured, plus loading transitions, two side-by-side comparisons and a labelled 1280×720 preview. This is useful phase/visual evidence, **not a stable idle M2 acceptance reference**.
