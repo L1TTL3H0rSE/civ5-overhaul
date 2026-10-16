@@ -1,3 +1,39 @@
+# C4s
+
+**PARTIAL — ANALYST 14a, `codex/C4s`; implementers receive client/spec only.**
+TextureBar is FOUND at control/submission level: default Right, initialized
+full source despite p=q=0, four-direction crop, independent second percent,
+shadow enable/tint/order, logical UV normalization and direct Size/Offset
+mutation. Native point/wrap, conditional clipped smooth lookup, shader
+tint/alpha and normal screen UI blending are qualified; owner resource/dispatch
+and final GPU precision remain open. Bar is a separate Box-based class; Meter defaults/half geometry are
+rechecked, with radial raster still open.
+
+- Row19: three BuildMeters need per-instance q and setter history; p=0 alone
+  does not authorize hiding or empty success. Both measured FrameButtons
+  candidate pairs are logical64x256. No owner q or package winner was invented.
+- Row103: retain C4r's completed Bar submissions; no second context gain.
+  Rows13/28 retain their Meter radial gate. No new M2 run: **116/125** is the
+  inherited receipt, not a C4s result.
+- Three computational families, **34 rules / 30 resolved / 141 vectors**.
+  Every resolved rule has >=3 cases. All 12 suites and all 12 self-tests pass;
+  **147 old vector files / 4,853 vectors byte-identical**. Document validation
+  and boundary/source self-checks only; no native or client renderer execution.
+- Ghidra11.0.3: **21 completed headless batches**, MAXMEM3G. All project/raw
+  artifacts stay in the E: analysis junction. **Zero gate waits**; minimum
+  free commit20,924.59 MiB, C113.14 GiB, E482.13 GiB. REA: zero opened targets
+  or native queries; live wrapper temp path is outside the task root on C:.
+  Empty get_evidence_bundle saved and close_binary succeeded. No monitor left.
+- No game/engine, patch, CEG, process-memory read, download/npm, fixture/pin,
+  asset/mod/save/launcher, main or concurrent CL9 code changes. Three local
+  deliverable commits; no push/merge. Requested pipeline status is written
+  separately under C4s in the owner's main checkout.
+
+[Contract](../client/spec/c4s-contract.md) ·
+[row handoff](../client/spec/c4s-handoff.md) ·
+[unresolved](../client/spec/c4s-unresolved.md) ·
+[provenance](../client/spec/c4s-provenance.md).
+
 # C4r
 
 **PARTIAL — IMPLEMENTER 14a, `codex/C4r`, pinned final CL8.** Fresh baseline
