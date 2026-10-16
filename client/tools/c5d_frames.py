@@ -8,14 +8,17 @@ from PIL import Image
 
 from c4b_profile import OUT, REPO, identity
 from sv_gate import disk_gate
+from sv_storage import STORAGE
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkpoints', nargs='+')
     args = parser.parse_args()
-    target = REPO / 'host/work/astra/20261015-c5d'
-    assert target.resolve() == Path('D:/civ5-c5d-20261015/frames')
+    # The r3 addendum moves all new output to C:; the old preview junction stays.
+    target = STORAGE.parent / 'frames'
+    assert target.resolve().is_relative_to(OUT.resolve())
+    target.mkdir(parents=True, exist_ok=True)
     evidence_path = REPO / 'stand/evidence/c5d-m3.json'
     evidence = json.loads(evidence_path.read_text(encoding='utf-8'))
     rows = evidence.setdefault('frame_deliverables', [])
