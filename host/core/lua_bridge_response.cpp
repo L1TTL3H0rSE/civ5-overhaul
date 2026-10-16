@@ -33,6 +33,7 @@ int cl8OfferRepeat(lua_State* L) {
     try {
         checkClientLua(bridgeHandle(L),L,true);
         if(lua_toboolean(L,lua_upvalueindex(2))) {
+            requireCore(!core->engine.opinionRead,"CL11 offer mutation refused during opinion callbacks");
             requireCore(lua_gettop(L)==1,"SetOfferTradeRepeatCount requires one integer");
             value=cl8Integer(L,1);
             if(core->busy) {
@@ -62,6 +63,7 @@ extern "C" int civ5core_lua_pending_response(civ5core_handle id,lua_State* L,int
     coreError.clear(); bool entered=false,rootUp=false;
     try {
         checkClientLua(id,L,true);
+        requireCore(!core->engine.opinionRead,"CL11 pending response refused during opinion callbacks");
         requireCore(core->engine.pendingLuaEnabled && core->turnFiber && core->pendingDiplomacy && g.diplomacyFrom>=0,
                     "pending response requires returned interactive diplomacy");
         requireCore(!core->engine.response.active,"nested pending response is refused");

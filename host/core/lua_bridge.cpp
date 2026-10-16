@@ -57,6 +57,7 @@ extern "C" int civ5core_lua_push_scratch_deal(civ5core_handle id, lua_State* L) 
     coreError.clear();
     try {
         checkClientLua(id, L, true);
+        requireCore(!core->engine.opinionRead,"CL11 scratch publication refused during opinion callbacks");
         core->engine.ui.publishScratchDeal();
         CvInterfacePtr<ICvDeal1> deal(core->engine.ui.GetScratchDeal());
         requireCore(deal.get() != NULL, "DLL scratch deal missing after allocation");
