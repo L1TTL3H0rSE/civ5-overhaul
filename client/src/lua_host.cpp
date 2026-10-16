@@ -373,6 +373,12 @@ void LuaHost::installCL8Providers() {
     if (!connect(coreHandle, state)) throw std::runtime_error(error());
     providerState["synchronous_gameevents_bridge"] = true;
     effects["cl8_install_order"].add("civ5core_lua_connect_gameevents");
+    require(!services.count("Modding"), "CL10 Modding install must precede context capture");
+    lua_newtable(state); lua_newtable(state);
+    closure(state, NULL, "Modding", providerIndex);
+    lua_setfield(state, -2, "__index"); lua_setmetatable(state, -2);
+    lua_pushvalue(state, -1); services["Modding"] = luaL_ref(state, LUA_REGISTRYINDEX);
+    lua_setglobal(state, "Modding");
 }
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))

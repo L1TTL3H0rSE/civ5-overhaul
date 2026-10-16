@@ -1,0 +1,893 @@
+{
+  "schema": "C5f-M3-1",
+  "status": "PARTIAL",
+  "branch": "codex/C5f",
+  "launch_head": "c3f97be",
+  "checkpoints": [
+    {
+      "step": "cl10-install",
+      "runtime_root": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install",
+      "executable": {
+        "path": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\client.exe",
+        "bytes": 11520512,
+        "sha256": "3ae4a6c0c1961470501e8338c61b061c9516d5089a845869b5e47dc88b72747b"
+      },
+      "build": {
+        "path": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\build.json",
+        "bytes": 253397,
+        "sha256": "dc1ec1d2f0bed0226d2da6be7b06c221179f67c86d82f6efe2952606db39fa29"
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "cl10-install",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 340.4521985054016,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-m2.log",
+            "bytes": 985,
+            "sha256": "b25ef0b429631b0eb0f57f9fec3f47516ff7f21a19c3ba42afdc3a412deb4609"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 4.050838470458984,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.6711299419403076,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08408212661743164,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.11886405944824219,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07639598846435547,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.14943194389343262,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08027267456054688,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "schema-c7c",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c7c"
+          ],
+          "exit": 0,
+          "seconds": 0.16577601432800293,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c7c.log",
+            "bytes": 270,
+            "sha256": "ebfeec8902537004a7e4325a666913c7aa0e37e57ec5ed62e61e4b90c23306b7"
+          }
+        },
+        {
+          "name": "schema-c7c-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c7c",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07340049743652344,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c7c-self.log",
+            "bytes": 84,
+            "sha256": "49f4a5d73a88dcb4c70d3903d43ac3fa87a6d2c415a6882fe9c3bff7d1fa2470"
+          }
+        },
+        {
+          "name": "schema-c4q",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4q"
+          ],
+          "exit": 0,
+          "seconds": 0.1553189754486084,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c4q.log",
+            "bytes": 241,
+            "sha256": "b0533de860aee5ff27a87af3cee19c9f25d368a9555b05100e9a4a63b695a261"
+          }
+        },
+        {
+          "name": "schema-c4q-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4q",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07906270027160645,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c4q-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "schema-c4s",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4s"
+          ],
+          "exit": 0,
+          "seconds": 0.11213088035583496,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c4s.log",
+            "bytes": 152,
+            "sha256": "a6989b360fd377038b005a5329df5cd8fd3aec7996fd921c4acee6b2a8040c97"
+          }
+        },
+        {
+          "name": "schema-c4s-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4s",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07354068756103516,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-schema-c4s-self.log",
+            "bytes": 84,
+            "sha256": "418d0df0525e2f4287a6aede28f4ce96d594e13e82aef63e64bb24cff081f47e"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "cl10-install-m3",
+            "--no-build",
+            "--reuse-m1",
+            "cl10-install",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 242.81992554664612,
+          "log": {
+            "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-m3.log",
+            "bytes": 952,
+            "sha256": "4f119eacd6660a69262ac77dd83c9c86c7d8e7884a5c6426272256aaaf1bb796"
+          }
+        }
+      ],
+      "status": "PARTIAL",
+      "previous_attempt": {
+        "path": "E:\\civ5-c5f-20261016\\client-out\\c5f-cl10-install-before-resume.json",
+        "bytes": 8649,
+        "sha256": "eb87a57b17576a4d0a986f484712e65926af2acead54433780d0fb363ad9c6b2"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\c3g\\c4b-cl10-install\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 733456725961,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\c3g\\c4b-cl10-install\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 733473546081,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\c3g\\c4b-cl10-install\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 733488319497,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ],
+        "matches_c3f": true
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m2": {
+        "complete": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 118,
+        "target": 125,
+        "gained": [
+          16,
+          71
+        ],
+        "lost": [
+          1
+        ],
+        "addins_executed": 21,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\m2-cl10-install\\c5f-observed.json",
+          "bytes": 1110755,
+          "sha256": "179e967483cd0ac1b568a3c0bd8ce4a30fd4f79e0d5ac096d087b2cbec8ecda3"
+        }
+      },
+      "frames": [
+        {
+          "controls_path": "client/out/m2-controls-frame-1.json",
+          "controls_sha256": "27f349fad309135fa790fc906b8eadfa6be021ee68ad515ec8bf46ce5a1b851b",
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 73486.7800341,
+          "sha256": "59f3fd8893aaa3819339acade5c07d97170a3321783892b39c541ba4e1ce3252"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-2.json",
+          "controls_sha256": "27f349fad309135fa790fc906b8eadfa6be021ee68ad515ec8bf46ce5a1b851b",
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 73497.4998011,
+          "sha256": "59f3fd8893aaa3819339acade5c07d97170a3321783892b39c541ba4e1ce3252"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-3.json",
+          "controls_sha256": "af5151d4e8d8a0c05856edef73164267641e61baa5a571a3d1a728d1ea5fa214",
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 73506.3321276,
+          "sha256": "26fb1c254c22cdd4aa0817f94bf38108f89451822cf35318cef9b16b0d9c4cce"
+        }
+      ],
+      "m3": {
+        "status": "BLOCKED",
+        "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: ...Core Files/Overrides/Includes/InfoTooltipInclude.lua:4482: CL8 operation refused while pending",
+        "decisions": 0,
+        "actions": 0,
+        "report": {
+          "path": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\m2-cl10-install-m3\\m3-ui-run.json",
+          "bytes": 556582,
+          "sha256": "1c55af41728b47332c3a5cdaed7bcb04f1dc8cd91e927154526aa5ca0538adf6"
+        },
+        "pending_observation": {
+          "path": "E:\\civ5-c5f-20261016\\runs\\core\\runs\\checks-cl10-install\\client\\out\\core\\runs\\cl10-install-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        }
+      },
+      "storage_bytes": 2850598898
+    }
+  ],
+  "milestone": {
+    "decisions": 0,
+    "actions": 0,
+    "R129": "NOT RUN",
+    "H130": "NOT RUN",
+    "parity": "NOT RUN",
+    "blocker": "C5F-OPINION-PENDING: original InfoTooltipInclude.lua:4482 calls Player.GetOpinionTable; CL10 refuses pending"
+  },
+  "preparation": {
+    "profiles": [
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\c3c-profile.json",
+          "bytes": 570872,
+          "sha256": "9e4687ae590009904c036e9240e530db0cec47c73b85061129873bf47315dead"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\c3c-profile.json",
+          "bytes": 570872,
+          "sha256": "9e4687ae590009904c036e9240e530db0cec47c73b85061129873bf47315dead"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\m2-profile.json",
+          "bytes": 2183416,
+          "sha256": "ccda4c603d21862a3d99b30d6a4f18f00ac4b40ad87266e4ba6a2e535e155f2e"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\m2-profile.json",
+          "bytes": 2183942,
+          "sha256": "e31bdceea54399bb5a1b9845587cf11fc9191a53a2a37436ac5548a215fff52c"
+        }
+      }
+    ],
+    "copies": [
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\civ5core64.dll",
+          "bytes": 1852416,
+          "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\civ5core64.dll",
+          "bytes": 1852416,
+          "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\civ5host64.exe",
+          "bytes": 1401856,
+          "sha256": "094a862e339f4d5a153d26501b1aa612eb1dbb272263d29723092c421b676329"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\civ5host64.exe",
+          "bytes": 1401856,
+          "sha256": "094a862e339f4d5a153d26501b1aa612eb1dbb272263d29723092c421b676329"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\CvGameCore_Expansion2.dll",
+          "bytes": 17369600,
+          "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\CvGameCore_Expansion2.dll",
+          "bytes": 17369600,
+          "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "8c0e4040704ef0b9d324094d22238c9bb2cf5cc816b0d7cc8d5bb1f695a14d65"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\r1_sqlite.dll",
+          "bytes": 477184,
+          "sha256": "8c0e4040704ef0b9d324094d22238c9bb2cf5cc816b0d7cc8d5bb1f695a14d65"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\zlib1.dll",
+          "bytes": 120814,
+          "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\civ5core64.lib",
+          "bytes": 19306,
+          "sha256": "6c78ad56a3a727094b9348f38dd4310b9eff508f1acb63548662b35c15cc1813"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\civ5core64.lib",
+          "bytes": 19306,
+          "sha256": "6c78ad56a3a727094b9348f38dd4310b9eff508f1acb63548662b35c15cc1813"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\host-amd64.manifest",
+          "bytes": 509,
+          "sha256": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\host-amd64.manifest",
+          "bytes": 509,
+          "sha256": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\r1_lua.lib",
+          "bytes": 24188,
+          "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\r1_lua.lib",
+          "bytes": 24188,
+          "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Civ5CoreDatabase-8ccd10bbd095.db",
+          "bytes": 2304000,
+          "sha256": "8ccd10bbd095806692079e00c4ef60f67b4afe30ce3abdbba53f5ed9c3620117"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Civ5CoreDatabase-8ccd10bbd095.db",
+          "bytes": 2304000,
+          "sha256": "8ccd10bbd095806692079e00c4ef60f67b4afe30ce3abdbba53f5ed9c3620117"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Civ5DebugDatabase-0feb99dc6dd9.db",
+          "bytes": 8223744,
+          "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Civ5DebugDatabase-0feb99dc6dd9.db",
+          "bytes": 8223744,
+          "sha256": "0feb99dc6dd96975aa9d66f556ac7e7a02853ecc27ed38ec15f8dfac3f1fe65c"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Civ5DebugDatabase-d8a50c5a386b.db",
+          "bytes": 7582720,
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Civ5DebugDatabase-d8a50c5a386b.db",
+          "bytes": 7582720,
+          "sha256": "d8a50c5a386b3c650791d15fb336af2aaa657e704ec8ca3076d54df77dea49bd"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Civ5ModsDatabase.db",
+          "bytes": 1286144,
+          "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Civ5ModsDatabase.db",
+          "bytes": 1286144,
+          "sha256": "ca97ef5ad26ea3dea40e0b76f5d79e983576bbd2c74c7a5c90f38e9dc0ebb9bb"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Civ5UserHistoryDatabase-d9391c435f12.db",
+          "bytes": 12288,
+          "sha256": "d9391c435f128cd8f8906822ebfa71ae4653614c14cee0e809fd837639c03f8f"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Civ5UserHistoryDatabase-d9391c435f12.db",
+          "bytes": 12288,
+          "sha256": "d9391c435f128cd8f8906822ebfa71ae4653614c14cee0e809fd837639c03f8f"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Localization-Merged-1d9a25c639a5.db",
+          "bytes": 50404352,
+          "sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Localization-Merged-1d9a25c639a5.db",
+          "bytes": 50404352,
+          "sha256": "1d9a25c639a5a643e13162a069b6142d9f684ebc353a415621753f6afdcec549"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\data\\Localization-Merged-cda6013aa7f1.db",
+          "bytes": 53531648,
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\data\\Localization-Merged-cda6013aa7f1.db",
+          "bytes": 53531648,
+          "sha256": "cda6013aa7f1441870360819a90ae8cf9c2434c4f870fe3d6e447e78b5702b01"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\userdata\\civ5_uiscale-1.db",
+          "bytes": 12288,
+          "sha256": "aaae6be62f37045f037685ce81297e66f64fe94a87231222f292e83d4f67182a"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\userdata\\civ5_uiscale-1.db",
+          "bytes": 12288,
+          "sha256": "aaae6be62f37045f037685ce81297e66f64fe94a87231222f292e83d4f67182a"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+          "bytes": 3072,
+          "sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+          "bytes": 3072,
+          "sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\userdata\\Enhanced User Interface Options-1.db",
+          "bytes": 3072,
+          "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\userdata\\Enhanced User Interface Options-1.db",
+          "bytes": 3072,
+          "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\userdata\\civ5_uiscale-1.db",
+          "bytes": 12288,
+          "sha256": "a6bfd04c1f3c6282bd983be5a227e3c2302e99196a36ce0bbdd96ca7a32137b4"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\userdata\\civ5_uiscale-1.db",
+          "bytes": 12288,
+          "sha256": "a6bfd04c1f3c6282bd983be5a227e3c2302e99196a36ce0bbdd96ca7a32137b4"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+          "bytes": 3072,
+          "sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\userdata\\df3333a4-44be-4fc3-9143-21706ff451d5-1.db",
+          "bytes": 3072,
+          "sha256": "1b36fbd3619715451a12ee39ca42b0588ff9f749ec9e1a784dd7cc206c685912"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\userdata\\Enhanced User Interface Options-1.db",
+          "bytes": 3072,
+          "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\userdata\\Enhanced User Interface Options-1.db",
+          "bytes": 3072,
+          "sha256": "5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\modded.db",
+          "bytes": 7582720,
+          "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\localization.db",
+          "bytes": 53561344,
+          "sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\localization.db",
+          "bytes": 53561344,
+          "sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\probe-mods.json",
+          "bytes": 975,
+          "sha256": "71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\probe-mods.json",
+          "bytes": 975,
+          "sha256": "71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\mods-input.db",
+          "bytes": 1286144,
+          "sha256": "326e112debeb34c3aa62d7093d08544ef15f5f807bdef9c13f6b94855f2456f7"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\mods-input.db",
+          "bytes": 1286144,
+          "sha256": "326e112debeb34c3aa62d7093d08544ef15f5f807bdef9c13f6b94855f2456f7"
+        }
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\core\\session-mods.db",
+          "bytes": 1286144,
+          "sha256": "71d1624ec63fa02329bf45dbf9eef58d87ac3035bd06b9d63c46b883848cd5be"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\session-mods.db",
+          "bytes": 1286144,
+          "sha256": "71d1624ec63fa02329bf45dbf9eef58d87ac3035bd06b9d63c46b883848cd5be"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Dev\\_Personal\\_Mods\\civ5\\host\\work\\pipeline\\CL0\\game-session\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "bytes": 1842543,
+          "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "bytes": 1842543,
+          "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+        }
+      },
+      {
+        "source": {
+          "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\UserSettings.ini",
+          "bytes": 1582,
+          "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\core\\UserSettings.ini",
+          "bytes": 1582,
+          "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+        },
+        "loader": "Corpus"
+      },
+      {
+        "source": {
+          "path": "E:\\civ5-cl10-20261016\\client-runtime\\client\\out\\m2-source-freeze.json",
+          "bytes": 673231,
+          "sha256": "93759582fc9e995bdef56cb7ede492a8e08aa092f0dcd86f683fe7c135664109"
+        },
+        "copy": {
+          "path": "E:\\civ5-c5f-20261016\\client-out\\m2-source-freeze.json",
+          "bytes": 673231,
+          "sha256": "93759582fc9e995bdef56cb7ede492a8e08aa092f0dcd86f683fe7c135664109"
+        }
+      }
+    ],
+    "source": "Preserved CL10 runtime. C4t output was deleted. No historical input or pin replaced.",
+    "bundle": {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-c5f\\stand\\evidence\\cl10-pending-reads.json",
+      "bytes": 266580,
+      "sha256": "d07438d11327e5db849093453da037957d9e4bd8ee1e31c780ea375a80239473"
+    }
+  },
+  "real_game_reference": "NOT RUN: original game prohibited; elevated Steam"
+}
