@@ -56,6 +56,7 @@ def assemble(notes):
                 vectors=[dict(id=vector['id'], rules=vector['rules'], status='NOT RUN') for vector in document['vectors']]))
     result['checks'] = []
     result['runs'] = []
+    result['saved_headers'] = {}
     for path in sorted(OUT.glob('c7d-*.json')):
         value = read(path)
         if not isinstance(value, dict):
@@ -73,6 +74,19 @@ def assemble(notes):
         assert output.resolve().is_relative_to(STORAGE)
         row = dict(receipt=identity(path), **{k: value[k] for k in ('name', 'scenario', 'executable', 'exit', 'seconds', 'log')})
         row['ui'] = [ui_summary(p) for p in sorted(output.rglob('m4-ui.json'))]
+        for ui in row['ui']:
+            for kind in ('save', 'quick'):
+                saved = ui.get(kind)
+                if not saved or saved['path'] in result['saved_headers']:
+                    continue
+                sidecar = Path(saved['path'] + '.client.json').resolve(strict=True)
+                assert sidecar.is_relative_to(STORAGE / 'saves')
+                record = identity(sidecar)
+                assert record['sha256'] == saved['client_sha256']
+                metadata = read(sidecar)
+                assert metadata['checkpoint_sha256'] == saved['sha256']
+                result['saved_headers'][saved['path']] = dict(publication=saved, sidecar=record,
+                    **{key: metadata[key] for key in ('native_header', 'producer', 'strategic')})
         row['cores'] = []
         for core_path in sorted(output.rglob('m2-core.json')):
             core = read(core_path)
@@ -107,10 +121,16 @@ def assemble(notes):
         summary = dict(receipts=[identity(p) for p in paths], count=len(rows),
             aliases_deduplicated=len(aliases)-len(paths),
             wait_seconds=sum(r.get('wait_seconds', 0) for r in rows))
+        passed = [row for row in rows if not row.get('wait_seconds', 0)]
+        summary['passing_count'] = len(passed)
+        summary['waiting_count'] = len(rows) - len(passed)
         for key in ('free_commit_mb', 'free_c_gb', 'free_e_gb'):
             values = [r[key] for r in rows if key in r]
             if values:
                 summary['minimum_' + key] = min(values)
+            values = [r[key] for r in passed if key in r]
+            if values:
+                summary['minimum_passing_' + key] = min(values)
         result['resources']['gates'][kind] = summary
     assert result['resources']['stored_bytes'] < 30 * 1024**3
     return result
