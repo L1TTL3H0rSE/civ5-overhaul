@@ -1,0 +1,194 @@
+{
+  "task": "CL9 D4 private persistence",
+  "status": "PASS",
+  "scope": "Attached client-role Lua root; private H131 and marked mandatory policy checkpoint",
+  "build": {
+    "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-build-private-01.json",
+    "bytes": 35325,
+    "sha256": "43aa5ace8f751ccd0689c464e02a1c44320bccc0314c451a6ab33c7fe3c76a4f"
+  },
+  "binaries": [
+    {
+      "path": "E:\\civ5-cl9-20261016\\host\\out\\cl9\\civ5host64.exe",
+      "bytes": 1350144,
+      "sha256": "7d689ce17ebb23f2aea07ef6c9fff0c133abfe033fe7eed9be5fcc60787848da"
+    },
+    {
+      "path": "E:\\civ5-cl9-20261016\\host\\out\\cl9\\civ5core64.dll",
+      "bytes": 1784832,
+      "sha256": "4c04639c3b87e5ce42bacc04d5b43f7d3ba95ead5d6141908765c7f707654074"
+    },
+    {
+      "path": "E:\\civ5-cl9-20261016\\host\\out\\cl9\\CvGameCore_Expansion2.dll",
+      "bytes": 17367552,
+      "sha256": "d1662e069c74f2174dd300fa039b1e2cb8ce980660653f5508b8d18e6b6b14c1"
+    },
+    {
+      "path": "E:\\civ5-cl9-20261016\\host\\out\\cl9\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "healthy": {
+    "receipt": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-save-reload-01\\run.json",
+      "bytes": 4322460,
+      "sha256": "746654aec7cbe4338fd8c85c0d295b0801d5ac95eb41978bcebe78a8df38521b"
+    },
+    "seconds": 393.3575787000009,
+    "input": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "input_after": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "refusals": [
+      {
+        "case": "metadata-collision",
+        "error": "private output must be a new file"
+      },
+      {
+        "case": "journal-directory-collision",
+        "error": "private output must be a new file"
+      },
+      {
+        "case": "overwrite",
+        "error": "private output must be a new file"
+      },
+      {
+        "case": "escape",
+        "error": "private path escapes the caller's declared root"
+      },
+      {
+        "case": "traversal",
+        "error": "private path has an empty, traversal or trailing-dot/space component"
+      },
+      {
+        "case": "device",
+        "error": "private path names a Windows device"
+      },
+      {
+        "case": "stream",
+        "error": "private path has a stream or reserved character"
+      },
+      {
+        "case": "reparse-escape",
+        "error": "private path parent is absent, not a directory or a reparse point"
+      },
+      {
+        "case": "import-overwrite",
+        "error": "private output must be a new file"
+      },
+      {
+        "case": "corrupt-header",
+        "error": "private header magic, length or SHA256 mismatch"
+      },
+      {
+        "case": "incompatible-identity",
+        "error": "private reload identity differs: db_sha256"
+      },
+      {
+        "case": "corrupt-journal",
+        "error": "private journal companion SHA256 mismatch"
+      }
+    ],
+    "autosave": {
+      "initial": {
+        "status": "NOT RUN",
+        "occurrences": 0,
+        "reason": "No natural producer occurrence in this owner continuation"
+      },
+      "postTurn": {
+        "status": "PASS",
+        "occurrences": 4,
+        "reason": "Native requests delivered at healthy human boundaries"
+      }
+    },
+    "journal_history": {
+      "JournalUnitMessageSequence": {
+        "status": "NOT RUN",
+        "count": 0,
+        "reason": "No nonzero history at this owner checkpoint"
+      },
+      "JournalProductionRefundCount": {
+        "status": "PASS",
+        "count": 1,
+        "reason": "Nonzero checkpoint history restored with exact continuation"
+      }
+    },
+    "same_process": "PASS",
+    "fresh_process": "PASS",
+    "exact_observation_and_journal_bytes": true
+  },
+  "mandatory": {
+    "receipt": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-choice-checkpoint-01\\run.json",
+      "bytes": 3863482,
+      "sha256": "adc97e3fa4a8cd98fdad7d77f6dab79e7a726b8f03a91131b9247e4fa61fefe3"
+    },
+    "marked": true,
+    "input": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\inputs\\astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    "input_after": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\inputs\\astra-cl0-20261010.Civ5Save",
+      "bytes": 1983032,
+      "sha256": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+    },
+    "callback_refusals": [
+      {
+        "name": "save_private",
+        "refused": true,
+        "error": "private service refused during diplomacy or an answer callback"
+      },
+      {
+        "name": "read_save_header",
+        "refused": true,
+        "error": "private file service refused inside an answer callback"
+      },
+      {
+        "name": "import_save_copy",
+        "refused": true,
+        "error": "private file service refused inside an answer callback"
+      },
+      {
+        "name": "validate_reload",
+        "refused": true,
+        "error": "private service refused during diplomacy or an answer callback"
+      },
+      {
+        "name": "load_private",
+        "refused": true,
+        "error": "core calls cannot reenter an engine operation"
+      },
+      {
+        "name": "enable_autosave_requests",
+        "refused": true,
+        "error": "core calls cannot reenter an engine operation"
+      },
+      {
+        "name": "take_autosave_requests",
+        "refused": true,
+        "error": "private service refused during diplomacy or an answer callback"
+      },
+      {
+        "name": "lua_prepare_reload",
+        "refused": true,
+        "error": "private service refused during diplomacy or an answer callback"
+      }
+    ],
+    "exact_observation_and_journal_bytes": true
+  },
+  "limits": [
+    "Natural initial AutoSave producer NOT RUN; no occurrence in this continuation",
+    "Nonzero unit-message sequence history NOT RUN; checkpoint count is zero",
+    "Private v2 requires matching producer identities and hash-bound metadata/journal companions",
+    "Engine-role harness; client LoadMenu rendering and client retention are not acceptance"
+  ]
+}

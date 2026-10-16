@@ -256,6 +256,42 @@ CIV5CORE_API const char* civ5core_begin_mandatory_choice(civ5core_handle handle)
 CIV5CORE_API int civ5core_lua_install_choices(civ5core_handle handle,lua_State* root);
 CIV5CORE_API const char* civ5core_lua_choice_response(civ5core_handle handle,lua_State* state,int callback_index);
 CIV5CORE_API const char* civ5core_choice_lua_operations(civ5core_handle handle);
+/* CL9 private persistence. Absolute local-drive paths use lossless Windows ANSI;
+ * private-root ancestors must exist and be ordinary directories. Outputs must be
+ * inside that root and new, including .pending/.tmp/.metadata/.journals companions. No implicit
+ * owner folders, overwrite, deletion, cloud or map-preview service.
+ * save_private: healthy active human, idle or mandatory choice; v2 and hash-bound
+ * metadata, borrowed JSON or NULL/error. A publication failure retains new files.
+ * read_save_header: header/file-integrity only, no native load or decompression.
+ * import_save_copy: original layout-8 source copied verbatim into the private root.
+ */
+CIV5CORE_API const char* civ5core_save_private(civ5core_handle handle,const char* private_root,const char* path);
+CIV5CORE_API const char* civ5core_read_save_header(const char* private_root,const char* path);
+CIV5CORE_API const char* civ5core_import_save_copy(const char* private_root,const char* source,const char* path);
+/* Fresh generation only, before Lua attachment. Restore hash-bound gameplay
+ * journal companions; preserve new native-load diagnostics as .jsonl.load files.
+ * The original load_save remains unchanged and does not consume companions.
+ */
+CIV5CORE_API int civ5core_load_private(civ5core_handle handle,const char* private_root,const char* path);
+/* Prevalidate header/current identities and fresh database/registry hashes while
+ * the old game remains healthy. Native compressed payload validation still occurs
+ * at the new load. Never rewrite a producer identity to cross core/EXE boundaries.
+ */
+CIV5CORE_API int civ5core_validate_reload(civ5core_handle handle,const char* private_root,const char* path,
+    const char* database,const char* localization,const char* mods_registry);
+/* Enable once before load. Take only at a saving-permitted human boundary. Each
+ * native AutoSave(initial,postTurn) request retains its original turn/player and
+ * sequence; client chooses cadence/retention. This service never writes a save.
+ */
+CIV5CORE_API int civ5core_enable_autosave_requests(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_take_autosave_requests(civ5core_handle handle);
+/* Disconnect GameEvents, pending response/leader state, AI progress, city input
+ * and Locale in that order. Then only lua_close and core close remain usable.
+ * Caller closes contexts first, calls this at a healthy human boundary, closes
+ * Lua/core, creates fresh DB copies, opens/loads a fresh generation and attaches a
+ * fresh Lua root. Failure after this preparation cannot resume the old game.
+ */
+CIV5CORE_API const char* civ5core_lua_prepare_reload(civ5core_handle handle,lua_State* root);
 #ifdef __cplusplus
 }
 #endif

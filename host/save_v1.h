@@ -187,6 +187,7 @@ static void inflateRuntimeSave(const unsigned char* data, unsigned size, unsigne
     if (!valid || ended) throw std::runtime_error("runtime save corrupt zlib stream or length");
 }
 
+static bool retainFailedPrivateSave=false;
 static void writeNewRuntimeSave(const char* path, const std::vector<unsigned char>& bytes) {
     std::string temporary = std::string(path) + ".tmp";
     HANDLE file = CreateFileA(temporary.c_str(), GENERIC_WRITE, 0, NULL, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
@@ -197,7 +198,7 @@ static void writeNewRuntimeSave(const char* path, const std::vector<unsigned cha
     if (!CloseHandle(file)) ok = false;
     if (ok) ok = MoveFileExA(temporary.c_str(), path, MOVEFILE_WRITE_THROUGH) != FALSE;
     if (!ok) {
-        DeleteFileA(temporary.c_str());
+        if(!retainFailedPrivateSave) DeleteFileA(temporary.c_str());
         throw std::runtime_error("runtime save write/flush/publish failed (destination must be new)");
     }
 }
@@ -284,6 +285,12 @@ bool writeRuntimeSave(ICvGameContext1* ctx, const char* path, std::string& error
         printf("runtime save v%u: turn %d player %d, %u bytes -> %s\n", runtimeSaveVersion, turn, player, (unsigned)bytes.size(), path);
         return true;
     } catch (const std::exception& e) { error = e.what(); return false; }
+}
+
+bool writePrivateRuntimeSave(ICvGameContext1* ctx,const char* path,std::string& error) {
+    struct Retain {bool previous;Retain():previous(retainFailedPrivateSave) {retainFailedPrivateSave=true;}
+        ~Retain() {retainFailedPrivateSave=previous;}} retain;
+    return writeRuntimeSave(ctx,path,error,-1);
 }
 
 struct RuntimeSaveHeader {

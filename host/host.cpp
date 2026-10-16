@@ -33,6 +33,7 @@ bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);      
 bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, const char*, std::string&);
 void configureRuntimeSaveVersion(unsigned);
 bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&, int completedAITurn);
+bool writePrivateRuntimeSave(ICvGameContext1*,const char*,std::string&);
 #endif
 static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
 

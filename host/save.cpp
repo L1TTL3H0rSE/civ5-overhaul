@@ -260,6 +260,7 @@ static bool readSaveStreams(ICvGameContext1* ctx, std::vector<unsigned char>& pr
 
 #ifdef CIV5_HOST_X64
 #include "save_v1.h"
+#include "private_save_io.cpp"
 #endif
 
 // CONTRACT.md: false + error = the load stage fails with that message; the DLL's own asserts fail it on their own

@@ -29,12 +29,12 @@ struct Core {
     void* turnFiber;
     void* callerFiber;
     bool convertedThread, cancelTurn, turnFinished;
-    bool choiceOnly;
+    bool choiceOnly, reloadPrepared;
     uint32_t interactiveTimeout;
     std::string interactiveReply;
     Core() : module(NULL), zlib(NULL), context(NULL), initialized(false), localized(false), loaded(false), attachmentReady(false),
         busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1),
-        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), interactiveTimeout(0) {}
+        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), reloadPrepared(false), interactiveTimeout(0) {}
 };
 Core* core = NULL;
 civ5core_handle generation = 0;
@@ -45,9 +45,10 @@ char attachedKey;
 void requireCore(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
 }
-void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
+void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false, bool allowPrepared = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+    requireCore(allowPrepared || !core->reloadPrepared,"old generation is prepared for reload; close Lua then core");
     requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && (core->engine.hooks.executing || core->engine.progressExecuting)), "core calls cannot reenter an engine operation");
 }
 void checkLoaded(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
@@ -527,7 +528,7 @@ extern "C" const char* civ5core_end_turn(civ5core_handle id, uint32_t timeout,
         return result;
     } catch (const std::exception& error) { if (entered) { coreTurnControl = NULL; core->failed = true; } coreError = error.what(); return NULL; }
 }
-extern "C" int civ5core_save(civ5core_handle id, const char* path) {
+static int saveCoreCheckpoint(civ5core_handle id, const char* path, bool retainFailed) {
     coreError.clear();
     try {
         checkLoaded(id,core && core->turnFiber && core->pendingDiplomacy && g.diplomacyFrom<0); CoreOperation operation; ensureBoundary();
@@ -539,15 +540,18 @@ extern "C" int civ5core_save(civ5core_handle id, const char* path) {
         requireCore(GetFileAttributesA(save.c_str()) == INVALID_FILE_ATTRIBUTES, "save output already exists");
         requireCore(snapshot(core->context, "final"), "save checkpoint audit failed");
         configureRuntimeSaveVersion(2);
-        if (!writeRuntimeSave(core->context, save.c_str(), coreError, -1)) throw std::runtime_error(coreError);
+        bool saved=retainFailed?writePrivateRuntimeSave(core->context,save.c_str(),coreError):writeRuntimeSave(core->context,save.c_str(),coreError,-1);
+        if (!saved) throw std::runtime_error(coreError);
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
+extern "C" int civ5core_save(civ5core_handle id,const char* path) {return saveCoreCheckpoint(id,path,false);}
 extern "C" const char* civ5core_drain_events(civ5core_handle id) {
     coreError.clear();
     try {
         requireCore(core && id && core->id == id, "invalid or closed core handle");
         requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+        requireCore(!core->reloadPrepared,"old generation is prepared for reload; close Lua then core");
         coreJson = core->events.drain();
         return coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
@@ -555,7 +559,7 @@ extern "C" const char* civ5core_drain_events(civ5core_handle id) {
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();
     try {
-        checkHandle(id, core && core->turnFiber); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
+        checkHandle(id, core && core->turnFiber, false, true); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume/close must use the original caller fiber");
             core->cancelTurn = true;
@@ -648,3 +652,4 @@ extern "C" const char* civ5core_begin_mandatory_choice(civ5core_handle id) {
 }
 
 #include "lua_bridge.cpp"
+#include "private_services.cpp"
