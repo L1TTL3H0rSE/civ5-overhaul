@@ -1,7 +1,7 @@
 # C3c independent C++ / Win32 / D3D11 client
 
 <!-- C5d -->
-**C5d — PARTIAL, IMPLEMENTER 14a, verified CL8.** Native locale, pending-response, city-selection and synchronous GameEvents providers are connected before contexts; the original leader-control driver and budgeted AI UI adapter are implemented. Native C4o locale checks pass 46/46, but M3 and rendered TopPanel numbers are **NOT RUN** while the current M2 process waits at the required memory gate. M1 remains 707/707, self-test and P2 `8f206612…`; SV retains 915/22/131 of 1068. [Evidence](../stand/evidence/c5d-m3.json), [measured gaps and current limits](spec/c5d-open-questions.md).
+**C5d — PARTIAL, IMPLEMENTER 14a, relaunch r3, pinned CL8.** Fresh gates preserve M1 707/707, self-test, P2 `8f206612…`, SV 1068 outcomes and M2 **110/125** with all inherited 106 and 22 executed addins. T128 TopPanel numbers and 85 native locale checks pass. Original leader dispatch repeats the CL8 refusal at `PreGame.GetLeaderName(9)`: **0/2 UI answers, 0/5 actions; R129→H130 and client/standalone parity NOT RUN**. The first-pending state difference is now proved to be exactly the CL8 23-byte Demographics cache delta, without normalization. New runs/previews stay on C:. [Evidence](../stand/evidence/c5d-m3.json), [gaps](spec/c5d-open-questions.md).
 <!-- /C5d -->
 
 <!-- C4m -->

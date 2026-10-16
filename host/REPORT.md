@@ -1,24 +1,63 @@
 # C5d
 
-**PARTIAL — IMPLEMENTER under 14a, `codex/C5d`, verified final CL8 bundle.**
-Native providers are installed before contexts. Original leader source selection,
-pending dispatch/response transactions and budgeted AI UI delivery are wired.
-Native Locale matches 46 C4o/CL7 receipt cases. Original RelationsPanel exposed
-CL8 exit 78 on missing `2_Num`; the exact call now raises an explicit Lua error
-without replacement text. All failed attempts remain preserved.
+**PARTIAL — IMPLEMENTER 14a, `codex/C5d`, relaunch r3, pinned final CL8.**
+Fresh `r3-base` gates retain M1 707/707, self-test PASS and all three P2 hashes
+`8f206612…`; SV retains 915 PASS / 22 FAIL / 131 NOT RUN of 1068.
+Default/C5e/C4o suites and self-tests pass. M2 is **110/125**, preserving all
+inherited 106; gained rows are 28/30/67/95. All 22 addins execute, 20 complete.
 
-The current M2 attempt waits before D3DCompile at the mandatory 6144 MiB memory
-gate. **M3, R129/H130 parity, final M2 ledger and frames remain NOT RUN.** A later
-source commit reduces duplicate database trace retention and creates the renderer
-before core load; it is not yet built or runtime-qualified. M1 is 707/707 with
-self-test PASS and unchanged three P2 hashes; SV retains 915 PASS / 22 FAIL /
-131 NOT RUN, and default/C5e/C4o document checks pass. Original-game reference:
-NOT RUN. [Evidence](../stand/evidence/c5d-m3.json),
+T128 original TopPanel numeric callbacks complete: science +16, gold +14/62,
+happiness 96% (27/14), culture +12, faith +16, supply 3/13 and 800 BC.
+Native locale checks pass 85/85. There is no client number formatter or
+replacement caption. TopPanel's full context remains outside the complete
+ledger because its progress-bar raster diagnostics persist. Turn/date overlap
+the raw IGE key; lower-right HUD visibility differs between inspected frames.
+World/minimap are black in this HUD-only renderer. Leader 3D remains separate,
+NOT IMPLEMENTED. Astra original-game reference is NOT RUN; no game was launched.
+
+**M3 remains blocked: 0/2 original UI answers, 0/5 human actions.** Two fresh
+prefixes, `r3-base-m3` and `r3-dump`, load all four selected original leader
+chunks and reach `(9,12)` without needing foreground focus. Native dispatch
+then returns -1: unchanged DiscussionDialog/LeaderHeadRoot reaches
+`GameplayUtilities.lua:24 -> PreGame.GetLeaderName(9)`, which CL8 refuses while
+pending. No answer, click, default response or continuation is supplied. Both
+failure frames lack a leader panel and response controls. Original
+TurnProcessing also encounters idle-only `PreGame.IsMultiplayerGame()`:
+ten copied AIProgress errors per run, zero rendered AI UI frames; the native
+turn still reaches the first decision. The later TradeLogic valuation-cache
+boundary remains source-derived, not a measured second-dialogue failure.
+
+The exact first-pending byte exception now **PASSES**: equal 50,350,267-byte
+length, exactly the 23 published CL8 offsets, all other bytes equal, and the
+entire client dump equals the sealed military-cache reproduction. Observations
+match; snapshot JSON differs only at `volatile.state_hash_players`. Both r3
+client prefixes repeat byte-for-byte. No normalization is applied. A first
+comparison overlapped the still-active writer; its failed receipt is retained
+as unqualified. The checker now requires successful native close. This bounded
+proof does not qualify client R129/H130 parity, post-turn HUD or the full script.
+
+The interrupted r2 standalone receipt is NOT RUN. The provided CL5 reference
+was rerun twice on C:. Both references reach H130; their per-command outcomes,
+R129/H130 full snapshot bytes and observation bytes repeat exactly. Each also
+matches its separate host replay, including four gameplay journals through H130.
+These exact comparisons use no normalization and are recorded in the evidence.
+They never count as original-client UI actions. The runner's private-root
+containment/freshness checks remain enabled; only the runner's output root is
+relocated, with no host source edits. The existing D: input copies remain
+hash-preserved. Remaining stage-9 C4o receivers are not attempted before the
+required dialogue/action/parity slices complete.
+
+Role boundary complied with: no host analysis, Firaxis executable inspection,
+Computer Use, engine/VP/source-Lua/XML changes, shadow gameplay state or direct
+gameplay calls from the input driver. The inherited loader resume is explicitly
+outside the five human actions. New runs and previews are under worktree
+`client/out/c5d-r3` on C:; the old D: directories/junctions are preserved.
+New C output is bounded by 5.00 GiB; retained D output is 9.52 GiB and its
+file inventory/mtimes are unchanged. R3 records 43 memory and 202 disk samples,
+zero waits; minimum free commit 23,858.55 MiB, C 54.64 GiB, D 64.93 GiB.
+One native core at a time; no kills, deletions, downloads, push or merge.
+[Evidence](../stand/evidence/c5d-m3.json),
 [gaps](../client/spec/c5d-open-questions.md).
-
-No host analysis, Firaxis executable inspection, original-game launch, source
-Lua/XML patch, native-core implementation edit or direct gameplay call from the
-input script was used. Runtime files remain in the ignored private D: workspace.
 
 # C7c
 
