@@ -1,9 +1,42 @@
 #include "lua_host.h"
 #include "m2_surface.h"
 #include "m3.h"
+#include <float.h>
 namespace c3 {
+J singlePlayerNetworkSession(int gameType) {
+    require(gameType == 0, "C4-QNETWORK: only ordinary single-player startup is qualified");
+    J session=J::object(); session["backend"]=session["session"]=true;
+    session["transport_mode"]="local"; session["members"]=J::array(); session["members"].add(0);
+    session["pending"]=session["joining"]=J::array();
+    return session;
+}
+static bool networkMember(const J &members, int player) {
+    for(size_t i=0;i<members.a.size();++i) if(members[i].num()==player) return true;
+    return false;
+}
 int LuaHost::nativeSessionCall(lua_State *L, const std::string &name) {
     if (!nativeEnabled()) return -1;
+    if(name=="Network.IsPlayerConnected" || name=="Network.GetPingTime" || name=="Network.IsPlayerHotJoining") {
+        double value=luaL_checknumber(L,1);
+        require(_finite(value) && value==floor(value) && value>=INT_MIN && value<=INT_MAX,
+                "C4-QNETWORK: integral player ID required");
+        int player=(int)value; const J &session=providerState["c4q_network_session"];
+        if(coreHandle && session["session"].boolean()) {
+            std::ostringstream generation; generation<<coreHandle;
+            require(session["generation"].str()==generation.str(),"C4-QNETWORK: stale session generation");
+        }
+        bool present=session["backend"].boolean() && session["session"].boolean();
+        J result;
+        if(name=="Network.GetPingTime") {
+            require(!present || session["transport_mode"].str()=="local", "C4-QNETWORK: network latency provider unqualified");
+            result=-1;
+        } else if(name=="Network.IsPlayerConnected") result=present && networkMember(session["members"],player);
+        else result=present && (networkMember(session["pending"],player) || networkMember(session["joining"],player));
+        J read=J::object(); read["name"]=name; read["player"]=player; read["value"]=result;
+        if(!effects.has("c4q_network_reads")) effects["c4q_network_reads"]=J::array();
+        effects["c4q_network_reads"].add(read);
+        push(L,result); return 1;
+    }
     if (coreHandle && (name == "UI.WaitingForRemotePlayers" || name == "Network.IsPlayerKicked")) {
         const J &session = providerState["c5b_session"];
         std::ostringstream generation; generation << coreHandle;

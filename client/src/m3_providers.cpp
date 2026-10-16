@@ -1,6 +1,7 @@
 #include "m3.h"
 #include "lua_host.h"
 namespace c3 {
+J singlePlayerNetworkSession(int gameType);
 static J nativeRead(LuaHost &host, lua_State *L, const std::string &code) {
     int top = lua_gettop(L), rc = luaL_loadstring(L, code.c_str());
     if (!rc) rc = lua_pcall(L, 0, 1, 0);
@@ -55,6 +56,13 @@ void m3InitializeSession(LuaHost &host) {
     session["native_identity"] = native;
     session["initialization"] = "C4-SPSESSION-01/02: new local single-player session; one connected client participant; reset wait and all 64 kick flags";
     host.effects["c5b_session_reset"] = session;
+    const J &mode=host.ui.vfs.profile["initial_pregame"]["game_type"];
+    require(mode.type==J::Number && mode.num()==0,"C4-QNETWORK: explicit ordinary SP mode required");
+    J &network=host.providerState["c4q_network_session"];
+    network=singlePlayerNetworkSession((int)mode.num()); network["generation"]=generation.str();
+    network["phase"]="successful ordinary SP startup complete";
+    network["native_identity"]=native;
+    host.effects["c4q_network_startup"]=network;
 }
 static J unitArtCandidates(const std::string &base,bool cultural,const J &suffix) {
     J candidates=J::array();

@@ -23,9 +23,12 @@ void UI::composite(Node *n) {
     const Xml &x = n->xml;
     bool checkbox = n->type == "CheckBox" || n->type == "RadioButton";
     bool native = vfs.profile["m2"].boolean() || vfs.profile["provider_state"]["native_surface"].boolean();
-    if (native && n->type == "Bar") {
-        // Color recipients are retained even while the Bar raster/crop contract is unresolved.
-        Xml image; embedded(n, image, "Image"); embedded(n, image, "Image");
+    if (n->type == "Bar") {
+        Xml foreground, background;
+        foreground.attr["Color"] = x.get("FGColor", "255,255,255,255");
+        background.attr["Color"] = x.get("BGColor", "0,0,0,255");
+        background.attr["Hidden"] = x.has("BGColor") ? "0" : "1";
+        embedded(n, foreground, "Box"); embedded(n, background, "Box");
     }
     if (checkbox) {
         n->size = pair(x.get("ButtonSize", "32,32"), screen);
@@ -74,6 +77,10 @@ void UI::composite(Node *n) {
         if (bar) n->bar = embedded(n, *bar, "Slider");
         if (up) n->up = embedded(n, *up, "Button");
         if (down) n->down = embedded(n, *down, "Button");
+        if (!n->autoScrollBar && n->hideScrollBar) {
+            Node *chrome[] = {n->bar, n->up, n->down};
+            for (int i = 0; i < 3; ++i) if (chrome[i]) chrome[i]->hidden = true;
+        }
         if (!instanceConstruction && n->owner) {
             Node *chrome[] = {n->bar, n->up, n->down};
             for (int i = 0; i < 3; ++i) if (chrome[i] && !chrome[i]->id.empty()) n->owner->controls[chrome[i]->id] = chrome[i];
@@ -112,6 +119,10 @@ void UI::setValue(Node *n, double value) {
 }
 void UI::setScroll(Node *n, double value) {
     require(_finite(value), "scroll finite value required");
+    if (value < 0 || value > 1) {
+        issue("ScrollPanel.SetScrollValue", "C4-QSCROLL-03: normalized value clamped", n);
+        missing.a.back()["status"] = "DIAGNOSTIC";
+    }
     n->value = std::max(0., std::min(1., value));
     double translation = floor((along(n->size, n->vertical) - along(n->internal, n->vertical)) * n->value);
     n->translation = n->vertical ? Vec(0, translation) : Vec(translation, 0);
@@ -127,13 +138,15 @@ void UI::calculateScroll(Node *n) {
             content = std::max(content, along(c->size, n->vertical) + fabs(along(c->offset, n->vertical)));
     }
     extent(n->internal, n->vertical, content);
-    bool overflow = content > viewport;
-    n->scrollRatio = content > 0 ? (float)(viewport / content) : 0;
-    n->scrollRatioKnown = content > 0;
+    require(_finite(viewport) && _finite(content) && viewport >= 0 && content >= 0,
+            "UNKNOWN negative/nonfinite ScrollPanel geometry");
+    n->scrollRatio = (float)(content != 0 ? viewport / content : viewport);
+    n->scrollRatioKnown = true;
+    bool overflow = n->scrollRatio > 0 && n->scrollRatio < 1;
     Node *chrome[] = {n->up, n->down, n->bar};
     for (int i = 0; i < 3; ++i) if (chrome[i]) {
         if (n->autoScrollBar) chrome[i]->hidden = !overflow;
-        else { chrome[i]->hidden = n->hideScrollBar; chrome[i]->disabled = !overflow; }
+        else chrome[i]->disabled = !overflow;
     }
     if (n->bar && viewport > 0 && content > 0) {
         double track = viewport - (n->up ? along(n->up->size, n->vertical) : 0) -

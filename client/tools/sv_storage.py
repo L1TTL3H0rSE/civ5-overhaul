@@ -19,7 +19,9 @@ STORAGE = Path(str(OUT) if C4P
                else 'D:/civ5-c4m-20261012/runs' if REPO.name == 'civ5-c4m'
                else str(OUT / 'c5d-r3/runs') if REPO.name == 'civ5-c5d'
                else 'D:/' + REPO.name + '-20261011/runs')
-C4P_RUNS = Path('E:/civ5-c4p-20261016/runs')
+C4P_RUNS = Path(os.environ.get('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4p-20261016/runs'))
+if C4P:
+    assert C4P_RUNS.resolve().drive.upper() == 'E:', 'private runs require E:'
 
 
 def private_path(path):

@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C4r -->
+**C4r — PARTIAL, IMPLEMENTER 14a, pinned final CL8.** M2 is **116/125** (was 115); 22/22 addins execute, 20 root chunks complete. TopPanel numeric values no longer overlap; the raw 142-unit IGE caption still intersects resources. Scroll ratio, DDS companion fallback and SP Network reads pass their client-Lua cases, exposing later deal-provider/TextureBar stops; the native locale guard remains. C4q execution: 147 PASS / 0 FAIL / 5 NOT RUN. M1 707/707, self-test/P2 `8f206612…`, SV 915/22/131 and C5d's exact T128 first-dispatch boundary are retained. The 119-context target is not met. [Evidence](../stand/evidence/c4r-m2.json), [remaining IDs and limits](spec/c4r-open-questions.md).
+<!-- /C4r -->
+
 <!-- C4p -->
 **C4p — PARTIAL, IMPLEMENTER 14a, relaunch r2, pinned final CL8.** M2 is **115/125** (was 110), preserving every inherited complete context; 22/22 addins execute and 20 root chunks complete. Gains: 14/37/77/78/118. Covered F10, tint/palette, era portraits, CL8 numeric patterns, declared Denmark/Mongol Paks and normal-mode ArtInfo are exercised through original Lua/DATA. M1 remains 707/707, self-test/P2 `8f206612…`; C4 1607/0/233 and SV 915/22/131 are retained. The first T128 leader-dispatch boundary remains engine-owned; no UI answer or gameplay action is claimed. All run data and previews use E:. [Evidence](../stand/evidence/c4p-m2.json), [remaining causes and visual limits](spec/c4p-open-questions.md).
 <!-- /C4p -->
