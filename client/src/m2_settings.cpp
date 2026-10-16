@@ -8,6 +8,9 @@ static bool gameOption(const std::string &key) {
 int LuaHost::nativeSettingsCall(lua_State *L, const std::string &name) {
     if (!nativeEnabled()) return -1;
     if (name.substr(0, 8) == "PreGame.") {
+        // A cold private LoadMenu has no loaded game. Use the existing bounded
+        // FrontEnd setup provider until the next core generation is attached.
+        if (providerState["cold_frontend"].boolean() && !coreHandle && pregameProvider(name)) return -1;
         std::string method = name.substr(8);
         if (method == "IsEarthMap") { lua_pushboolean(L, 0); return 1; }
         if (method == "SetEarthMap") return 0;

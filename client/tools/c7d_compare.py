@@ -23,6 +23,7 @@ def compare(reference, target, saved):
     result = dict(reference=identity(reference), target=identity(target), checkpoint_metadata=identity(saved), fields={})
     for name in ('observation', 'ui', 'hud', 'hud_controls'):
         a, b = before[name], after[name]
+        assert isinstance(a, dict) and a and isinstance(b, dict) and b, 'missing exposed state: ' + name
         row = dict(equal=a == b, before_sha256=digest(a), after_sha256=digest(b))
         if isinstance(a, dict) and isinstance(b, dict):
             row['different_keys'] = [k for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)]
@@ -30,6 +31,7 @@ def compare(reference, target, saved):
     metadata = client['native_header']['metadata']
     assert client['native_header']['format'] == 'c5rt' and client['native_header']['layout'] == 2
     bound = {k.removeprefix('journal.'): v for k, v in metadata.items() if k.startswith('journal.')}
+    assert bound, 'no hash-bound journal inventory exposed; equality is unqualified'
     result['hash_bound_present_journals'] = {}
     for name, expected in bound.items():
         a, b = before['journals'].get(name), after['journals'].get(name)

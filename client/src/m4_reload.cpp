@@ -57,17 +57,20 @@ static J frontList(const std::map<std::string,std::string> &args,const J &initia
     require(!failure.empty() || profile["private_selection"].type==J::String,"fresh LoadMenu needs a published private manual checkpoint");
     Vfs v(args.find("--install")->second,args.find("--mods")->second,"client/spec",profile);
     UI ui(v,physical.x,physical.y);Renderer renderer((unsigned)physical.x,(unsigned)physical.y,ui.scale,false);
-    LuaHost lua(ui);SvScene scene;
+    LuaHost lua(ui);SvScene scene;lua.bootstrap();
     ui.bootstrapTooltips();
     Node *root=ui.create(parseXml("<Context ID='SinglePlayerScreen' Size='Full,Full'/>"),NULL,NULL,"SinglePlayerScreen");
     Xml declaration=parseXml("<Context ID='LoadMenu' FileName='LoadMenu' Hidden='1'/>");
     Node *menu=ui.loadContext("LoadMenu",root,&declaration);ui.initialize(root);ui.queue(menu,57);lua.pump();ui.layout(root);
     if(!failure.empty()) m4Error(lua,failure);
-    m4Interact(ui,lua,renderer,scene,failure.empty()?"select":args.count("--m4-error-preview")?"recover-test":"recover");
+    std::string interactionFailure;
+    try { m4Interact(ui,lua,renderer,scene,failure.empty()?"select":args.count("--m4-error-preview")?"recover-test":"recover"); }
+    catch(const std::exception &e) { interactionFailure=e.what(); }
     J result=J::object();result["next"]=lua.providerState["m4_load_request"];result["client"]=lua.providerState["m4_load_client"];
     result["ui"]=jsonFile("client/out/m4-ui.json");result["missing"]=ui.missing;result["calls"]=lua.calls;
     writeText("client/out/c7d-frontend.json",result.dump()+"\n");
     ui.destroy(ui.root);if(ui.tooltipContext) ui.destroy(ui.tooltipContext);
+    require(interactionFailure.empty(),interactionFailure);
     return result;
 }
 int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec physical) {
