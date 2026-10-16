@@ -573,19 +573,28 @@ Texture &Vfs::texture(const std::string &request) {
     Texture *&t = images[p];
     if (!t) {
         Texture a = decodeDds(read(p));
+        a.header["paired"] = false;
         if (a.tile) {
-            std::string indexName = basename(p);
-            indexName = indexName.substr(0, indexName.size() - 4) + "-index.dds";
-            std::string indexPath = p.substr(0, p.size() - 4) + "-index.dds";
-            bool known = false;
-            const std::vector<J> &c = candidates[indexName];
-            for (size_t i = 0; i < c.size(); ++i)
-                if (c[i]["path"].str() == indexPath)
-                    known = true;
-            if (profile.type != J::Null) known = true; // The same-source index is read and validated below.
-            require(known, "selected tiled texture lacks same-source index " + p);
-            Texture idx = decodeDds(read(indexPath));
-            a = reconstruct(a, idx);
+            size_t dot = request.find_last_of('.');
+            require(dot != std::string::npos, "tiled texture extension missing");
+            std::string indexName = request.substr(0, dot) + "-index" + request.substr(dot);
+            a.header["companion_request"] = indexName;
+            bool known = profile.type != J::Null ? resolveMounted(mounts, rootEntries, indexName).type != J::Null
+                                                : !candidates[basename(indexName)].empty();
+            if (known) {
+                // A companion has its own VFS winner. Identity failures remain fatal;
+                // only a failed companion descriptor falls back to the decoded base.
+                std::string indexPath = resolve(indexName);
+                Bytes bytes = read(indexPath);
+                a.header["companion_source"] = indexPath;
+                try {
+                    Texture result = reconstruct(a, decodeDds(bytes));
+                    result.tile = a.tile; result.header = a.header; result.header["paired"] = true;
+                    a = result;
+                } catch (const std::runtime_error &e) {
+                    a.header["companion_failure"] = e.what();
+                }
+            }
         }
         t = new Texture(a);
     }

@@ -1,5 +1,6 @@
 #include "vector_probe.h"
 namespace c3 {
+J c4qTextureVector(Vfs &v, const J &in);
 static Vec qvec(const J &v) { return v.type == J::Array ? Vec(v[0].num(), v[1].num()) : Vec(); }
 static std::string qpair(Vec v) { return J(v.x).dump()+","+J(v.y).dump(); }
 static Node *qchild(UI &ui, Node *parent, const J &row, int index) {
@@ -14,6 +15,7 @@ static const Xml *qfind(const Xml &x, const std::string &id) {
     return NULL;
 }
 J c4qVector(Vfs &v, const std::string &family, const J &in) {
+    if(family=="C4-QTEXTURE") return c4qTextureVector(v,in);
     UI ui(v,3834,2120,2,true); MenuProbe p(ui); p.lua.providerState["native_surface"]=true;
     p.context=ui.create(parseXml("<Context ID='C4q'/>"),NULL,NULL,"C4q");
     J out=J::object();
