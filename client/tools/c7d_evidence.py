@@ -40,6 +40,10 @@ def assemble(notes):
     build = read(OUT / 'build.json')
     assert build['completed'] and build['executable_sha256'] == result['build']['executable']['sha256']
     result['build']['source_sha256'] = {k.replace('\\', '/'): v for k, v in build['inputs'].items() if k.replace('\\', '/').startswith('src/')}
+    result['build']['working_source_sha256'] = {
+        name: identity(REPO / 'client' / name)['sha256'] for name in result['build']['source_sha256']}
+    result['build']['unbuilt_source_paths'] = [name for name, digest in result['build']['source_sha256'].items()
+        if result['build']['working_source_sha256'][name] != digest]
     families = {row['family'] for row in read(REPO / 'client/spec/c7a-vector-coverage.json')['families']}
     result['formal_vector_execution'] = dict(status='NOT RUN',
         reason='The m4/c7c validators check schemas. C7d runtime scenarios below are separate measured inputs; no formal vector receives inferred execution credit.',
