@@ -1,3 +1,9 @@
+# C4t
+
+**C4t A - IGE excluded from the client.** The single ID/version list feeds client activation, VFS and addin selection. M2 stays **116/125**; **21/22 addins execute, 19 complete**. The IGE TopPanel button is gone and value rectangles do not overlap. M1 707/707, exact P2 `8f206612...`, SV 915/22/131 and the C5d T128 first-leader boundary are kept. Installed mods and core inputs are unchanged. TextureBar remains part B. [Evidence](../stand/evidence/c4t-m2.json), [limits](../client/spec/c4t-open-questions.md).
+
+<!-- /C4t -->
+
 # C4s
 
 **PARTIAL — ANALYST 14a, `codex/C4s`; implementers receive client/spec only.**

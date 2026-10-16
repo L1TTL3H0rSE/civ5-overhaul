@@ -84,6 +84,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         J rows = J::array(), row;
         try {
             while (query->next(row)) {
+                if (clientModExcluded(ui.vfs.profile, row["ModID"], row["Version"])) continue;
                 J mod = J::object(); mod["ID"] = row["ModID"]; mod["Version"] = row["Version"]; rows.add(mod);
             }
         } catch (...) { delete query; throw; }
@@ -96,6 +97,9 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         J rows = modRows(ui.vfs.profile.has("c4j_vfs") ?
             "SELECT * FROM ModEntryPoints inner join Mods on ModEntryPoints.ModID = Mods.ModID and ModEntryPoints.Version = Mods.Version WHERE Mods.Activated = 1 AND ModEntryPoints.Type = ?" :
             "SELECT e.* FROM ModEntryPoints e JOIN Mods m ON e.ModID=m.ModID AND e.Version=m.Version WHERE m.Activated=1 AND e.Type=?", args);
+        for (size_t i = 0; i < rows.a.size();)
+            if (clientModExcluded(ui.vfs.profile, rows[i]["ModID"], rows[i]["Version"])) rows.a.erase(rows.a.begin() + i);
+            else ++i;
         if (nativeEnabled()) effects["addin_declarations"][args[0].str()] = rows;
         int id = (int)iterators.size(); iterators.push_back(rows); iteratorPositions.push_back(0);
         closure(L, n, "ScenarioIterator." + J(id).dump()); return 1;

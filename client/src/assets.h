@@ -81,4 +81,8 @@ J eligibleMounts(const J &registered, const J &profile);
 J resolveMounted(const J &mounts, const J &root, const std::string &request);
 J enumerateLua(const J &mounts, const J &root);
 void assetSelfTest();
+J clientModExclusions();
+bool clientModExcluded(const J &profile, const J &id, const J &version);
+J selectClientMods(const J &profile);
+void clientModSelectionSelfTest();
 } // namespace c3

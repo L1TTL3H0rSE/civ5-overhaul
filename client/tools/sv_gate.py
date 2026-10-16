@@ -8,9 +8,13 @@ import time
 
 LOG = Path(__file__).resolve().parents[1] / 'out/disk-gates.jsonl'
 C4R = Path(__file__).resolve().parents[2].name == 'civ5-c4r'
+C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
+if C4T:
+    os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4t-20261016/runs')
+    os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C4R:
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4r-20261016/runs')
-C4P = C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
+C4P = C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
 if C4P:
     # Inherited by the native gate, compiler and shader compiler subprocesses.
     os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'
@@ -35,6 +39,18 @@ def record(row):
 
 
 def disk_gate(command):
+    if command == 'core' and os.environ.get('CIV5_C4T_SINGLE_CORE') == '1':
+        while True:
+            active = subprocess.run(['powershell', '-NoProfile', '-Command',
+                'Get-Process client,civ5host64 -ErrorAction SilentlyContinue | Select-Object Id,Path | ConvertTo-Json -Compress'],
+                capture_output=True, text=True)
+            assert not active.stderr.strip(), 'native process gate query failed: ' + active.stderr
+            if not active.stdout.strip():
+                break
+            with (LOG.parent / 'native-process-waits.jsonl').open('a', encoding='utf-8') as log:
+                log.write(json.dumps(dict(time=time.time(), wait_seconds=60, active=active.stdout.strip())) + '\n')
+            print('NATIVE CORE WAIT 60 s: ' + active.stdout.strip(), flush=True)
+            time.sleep(60)
     drive, minimum_c, minimum_output = ('E', 30, 100) if C4P else ('D', 10, 60)
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
