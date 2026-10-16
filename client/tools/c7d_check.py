@@ -45,12 +45,19 @@ def main():
         assert identity(out / 'client.exe')['sha256'] == expected['sha256']
     else:
         assert not args.recorded_build
+        build_source = OUT
+        runtime_receipt = OUT / ('c7d-run-' + args.step + '.json')
+        if runtime_receipt.exists():
+            runtime = read(runtime_receipt)
+            build_source = (Path(runtime['cwd']) / 'client/out').resolve(strict=True)
+            assert build_source.is_relative_to(STORAGE)
+            assert identity(build_source / 'client.exe')['sha256'] == runtime['executable']['sha256']
         root, out, _ = prepare_run('checks-' + args.step, 'm2-profile.json', ('c3c-profile.json', 'sv-profile.json'))
         (root / 'client/tools').mkdir()
         for source in (REPO / 'client/tools').glob('*.py'):
             copy_file(source, root / 'client/tools' / source.name)
         for name in ('client.exe', 'r1_lua.dll', 'build.json', 'm2-source-freeze.json', 'm2-deployment.json', 'sv-camera.json', 'sv-c4f-camera.json'):
-            copy_file(OUT / name, out / name)
+            copy_file((build_source if name in ('client.exe', 'build.json') else OUT) / name, out / name)
         for folder in ('data', 'userdata'):
             (out / folder).mkdir(exist_ok=True)
             for source in (OUT / folder).glob('*.db'):

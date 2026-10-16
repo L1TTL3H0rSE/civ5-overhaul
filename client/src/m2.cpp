@@ -279,7 +279,13 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     core.bind(lua);
     lua.initializeCoreFramework();
     c4pInstallArtInfo(lua);
-    lua.checkCoreBridges();
+    if(!args.count("--m4")) lua.checkCoreBridges();
+    else {
+        J skipped=J::object();skipped["status"]="NOT RUN";
+        skipped["reason"]="Mutating CL4 selection qualification is excluded from persistence sessions; ordinary M2/M3 checks retain it.";
+        lua.effects["cl4_bridge_check"]=skipped;
+        writeText("client/out/m2-bridge-check.json",skipped.dump()+"\n");
+    }
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"core_busy\":false,\"city_screen_up\":false}");
     // Client-owned capture state is distinct from the save and copied native gameplay state.
     lua.providerState["native_ui"] = parseJson("{\"popup_counter\":0,\"end_turn_counter\":0,\"cycle_selection_counter\":0,\"repeat_action_player\":-1,\"start_diplo_repeat_count\":0,\"offer_trade_repeat_count\":0,\"has_moved_unit\":false,\"no_selection_list_cycle\":false,\"force_discussion_mode_quit_on_back\":false,\"dont_show_popups\":false,\"city_screen_viewing_mode\":false,\"multiplayer_lobby_mode\":0,\"focused\":false,\"ctrl\":false,\"alt\":false,\"shift\":false,\"num_pointers\":0,\"mouse_pos\":[0,0],\"mouse_delta\":[0,0]}");

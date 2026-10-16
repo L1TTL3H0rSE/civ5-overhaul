@@ -43,7 +43,8 @@ static void archive(const std::string &label) {
     do {
         std::string name=utf8(data.cFileName);
         if(data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) continue;
-        bool owned=name.find("m2-")==0 || name.find("m3-")==0 || name.find("m4-")==0 || name.find("sv-")==0 || name.find("mod-properties")==0;
+        bool owned=name.find("m2-")==0 || name.find("m3-")==0 || name.find("m4-")==0 || name.find("sv-")==0 || name.find("mod-properties")==0 ||
+            name=="c7d-loadscreen.json" || name=="c7d-loadscreen-options.json" || name=="c7d-frontend.json";
         if(!owned || name.find("profile.json")!=std::string::npos || name=="m2-source-freeze.json" || name=="m2-deployment.json" || name=="sv-storage.json") continue;
         require(!(data.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT),"generation output reparse refused");paths.push_back(name);
     }while(FindNextFileW(search,&data));DWORD end=GetLastError();FindClose(search);require(end==ERROR_NO_MORE_FILES,"generation enumeration failed");
