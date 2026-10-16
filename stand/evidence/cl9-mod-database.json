@@ -1,6 +1,6 @@
 {
   "task": "CL9 delivery 1",
-  "status": "PASS",
+  "status": "PARTIAL",
   "snapshot": {
     "schema": "cl9-snapshot-1",
     "language": "en_US",
@@ -248,5 +248,153 @@
       "directory": "host/work/cl9/snapshot-03",
       "reason": "probe did not normalize SQL column TAG case"
     }
-  ]
+  ],
+  "ige_status": "PASS",
+  "qualification_scope": "IGE repair, all declared-action inventory, source preservation and 1224-table equality are measured. Historical execution of every SQL action and dynamic addin DB effect is not proven.",
+  "r4_clarification": "The earlier PASS denoted the bounded snapshot repair; it does not close the full delivery-1 action-execution audit. Final-bundle native readback is linked from cl9-m4-engine.json.",
+  "text_metadata": {
+    "status": "PASS",
+    "receipt": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-final-snapshot-metadata\\run.json",
+      "bytes": 4945,
+      "sha256": "f539a785c84aede53c71273827c664d514f2d9df82fc202209ee4cf31ff99f2b"
+    },
+    "schema": {
+      "removed": [],
+      "added": [
+        [
+          "index",
+          "sqlite_autoindex_Language_zh_CN_1",
+          "Language_zh_CN",
+          null
+        ],
+        [
+          "table",
+          "Language_zh_CN",
+          "Language_zh_CN",
+          "CREATE TABLE \"Language_zh_CN\"(Tag TEXT PRIMARY KEY, Text TEXT, Gender TEXT, Plurality TEXT)"
+        ]
+      ],
+      "reason": "Only the audited missing language table and its index are added."
+    },
+    "tables": [
+      {
+        "name": "LanguagePriorities",
+        "before": {
+          "rows": 1,
+          "sha256": "a202af076ab352f607a6e01d9e1963ac3861c43b032a104abd78031ce173209a"
+        },
+        "after": {
+          "rows": 1,
+          "sha256": "a202af076ab352f607a6e01d9e1963ac3861c43b032a104abd78031ce173209a"
+        },
+        "equal": true
+      },
+      {
+        "name": "Languages",
+        "before": {
+          "rows": 1,
+          "sha256": "326141cf1fb339d8029aea644450a0a5e5e27ba38f00a7ade0533d4e06eee2c8"
+        },
+        "after": {
+          "rows": 1,
+          "sha256": "326141cf1fb339d8029aea644450a0a5e5e27ba38f00a7ade0533d4e06eee2c8"
+        },
+        "equal": true
+      },
+      {
+        "name": "ScannedFiles",
+        "before": {
+          "rows": 15,
+          "sha256": "9b70ab8305c9c39c172c23204bc037ba5acafa5ef042acc292a18d74070ce0f3"
+        },
+        "after": {
+          "rows": 15,
+          "sha256": "9b70ab8305c9c39c172c23204bc037ba5acafa5ef042acc292a18d74070ce0f3"
+        },
+        "equal": true
+      },
+      {
+        "name": "SpokenLanguages",
+        "before": {
+          "rows": 1,
+          "sha256": "712bca8b339450fc966221bb7354ddcc2bfb144751ef1c65ca13a4812ff936f0"
+        },
+        "after": {
+          "rows": 1,
+          "sha256": "712bca8b339450fc966221bb7354ddcc2bfb144751ef1c65ca13a4812ff936f0"
+        },
+        "equal": true
+      },
+      {
+        "name": "sqlite_sequence",
+        "before": {
+          "rows": 7,
+          "sha256": "9f81e1623d895686538e7b0fbfa31de47ec941a8a646421c581120032010b8c2"
+        },
+        "after": {
+          "rows": 8,
+          "sha256": "6fe9937d13c267e08559523875d1effc8d4e994c7bd13d3359698c682713d3cc"
+        },
+        "equal": false,
+        "changes": [
+          {
+            "table": "Language_DE_DE",
+            "before": 152,
+            "after": 336,
+            "inserted_rows": 184
+          },
+          {
+            "table": "Language_ES_ES",
+            "before": 150,
+            "after": 344,
+            "inserted_rows": 194
+          },
+          {
+            "table": "Language_FR_FR",
+            "before": 152,
+            "after": 344,
+            "inserted_rows": 192
+          },
+          {
+            "table": "Language_IT_IT",
+            "before": 152,
+            "after": 347,
+            "inserted_rows": 195
+          },
+          {
+            "table": "Language_JA_JP",
+            "before": 0,
+            "after": 196,
+            "inserted_rows": 196
+          },
+          {
+            "table": "Language_RU_RU",
+            "before": 152,
+            "after": 347,
+            "inserted_rows": 195
+          }
+        ],
+        "reason": "SQLite AUTOINCREMENT counters advance by exactly the inserted language-row counts; no gameplay data changes."
+      },
+      {
+        "name": "sqlite_stat1",
+        "before": {
+          "rows": 12,
+          "sha256": "d2aea637d88feb6f0caf89d9ad5f835264f2c705bfb74249d8bfb541f3bc877c"
+        },
+        "after": {
+          "rows": 12,
+          "sha256": "d2aea637d88feb6f0caf89d9ad5f835264f2c705bfb74249d8bfb541f3bc877c"
+        },
+        "equal": true
+      }
+    ]
+  },
+  "non_localization_xml_scope": {
+    "actions": 102,
+    "table_element_entries": 748,
+    "status": "NOT RUN",
+    "reason": "D1: 102 XML actions containing non-language entries are inventoried only; per-row/schema execution is unproved. Raw Table/DeleteMissingReferences element labels in the old audit are XML directives, not SQL table names, so their exists:false values do not prove missing database tables."
+  }
 }

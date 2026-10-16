@@ -116,6 +116,7 @@ def original_calls(core, full=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--bundle', type=Path, default=ROOT/'host/out/cl8')
     parser.add_argument('--ai-progress', action='store_true')
     parser.add_argument('--full-handlers', action='store_true')
     args = parser.parse_args()
@@ -124,7 +125,7 @@ def main():
     out.mkdir()
     os.environ.update(cl3.ENVIRONMENT, CIV5_CL8_ROOT='D:/civ5-cl8-20261012',
                       CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
-    bundle = (ROOT/'host/out/cl8').resolve()
+    bundle = args.bundle.resolve()
     save = cl3.WORK/cl3.SAVE
     mods = out/'mods.json'
     cl3.write(mods, cl3.registry(save))

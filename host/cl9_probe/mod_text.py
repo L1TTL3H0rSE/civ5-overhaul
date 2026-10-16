@@ -1,4 +1,5 @@
 """One attached client root reads the repaired dictionary and native formatter."""
+import argparse
 import ctypes as c
 import json
 import sqlite3
@@ -8,8 +9,11 @@ from stand.save_registry import registry
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--name', default='mod-text-01')
+    args = parser.parse_args()
     configure()
-    out = WORK/'mod-text-01'
+    out = WORK/args.name
     memory_gate.disk_wait('CL9 mod text probe', WORK/'disk-gates.jsonl')
     out.mkdir()
     save = WORK/'inputs'/cl3.SAVE

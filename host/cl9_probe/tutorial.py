@@ -76,6 +76,7 @@ def main():
             ready=json.loads(child.stdout.readline()); assert ready['status']=='ready',ready
             child.stdin.write(b'tutorial_level\n');child.stdin.flush()
             native=json.loads(child.stdout.readline());assert native==dict(available=True,level=0),native
+            memory_gate.disk_wait('CL9 tutorial standalone close snapshots',WORK/'disk-gates.jsonl')
             child.stdin.write(b'1 1 close\n');child.stdin.flush()
             closed=json.loads(child.stdout.readline());assert closed['status']=='closed',closed
             assert child.wait()==0

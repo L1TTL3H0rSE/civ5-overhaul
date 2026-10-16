@@ -1,6 +1,8 @@
 """Compact, hash-linked qualification; never promote an unfinished native receipt."""
 import argparse
 from collections import Counter
+import hashlib
+import json
 from pathlib import Path
 from common import ROOT, WORK, cl3
 from choice_matrix import CASES
@@ -49,11 +51,17 @@ def receipt(name):
             observation_bytes_equal=all(r.get('observation_bytes_equal', True) for r in host['comparisons']),
             gameplay_journals={k:v['bytes_equal'] for k,v in host['all_journal_identities'].items()
                               if k not in ('calls.jsonl', 'core_requests.jsonl')})
+        if host.get('state13_ack_prompt_pairs'):
+            row['host']['reply_cadence']=[dict(id=p['id'],from_state=p['from_state'],to_state=p['to_state'],
+                standalone_status=p['host']['status'],attached_answer_status=p['attached_answer']['status'],
+                attached_prompt_status=p['attached_prompt']['status'],pending_boundary=p['boundary'])
+                for p in host['state13_ack_prompt_pairs']]
         if status == 'PASS':
             assert host['status'] == 'PASS' and row['host']['observation_bytes_equal']
             assert all(row['host']['gameplay_journals'].values())
     for key in ('marked', 'case', 'response', 'operations', 'idle_before', 'idle_after',
-                'pending_before', 'pending_after', 'popup_lifecycle', 'existing_network_provider_guard', 'seconds'):
+                'pending_before', 'pending_after', 'popup_lifecycle', 'existing_network_provider_guard', 'seconds',
+                'retained_core', 'original_run_status', 'original_error', 'harness'):
         if key in result:
             row[key] = result[key]
     if 'idle_reads' in result:
@@ -107,9 +115,21 @@ def main():
             'host/cl5_native.cpp','host/cl9_probe/lab.cpp','host/cl9_probe/choice_reads.lua',
             'host/cl9_probe/readbacks.py','host/cl9_probe/choices.py','host/cl9_probe/report_choices.py')],
         reconciliation=cl3.info(ROOT/'host/cl9_probe/reconciled-m4.md'))
+    # Each receipt already hash-links the full result. Store identical operation
+    # catalogs once so repeated qualification does not exceed the git file cap.
+    catalogs = {}
+    for row in [*(a for v in variants.values() for a in v['attempts']),
+                *report['checks'].values(), report['organic']]:
+        operations = row.pop('operations', None)
+        if operations is not None:
+            digest = hashlib.sha256(json.dumps(operations, sort_keys=True).encode()).hexdigest()
+            catalogs.setdefault(digest, operations)
+            row['operations_catalog_sha256'] = digest
+    report['operation_catalogs'] = catalogs
     path=ROOT/'stand/evidence/cl9-mandatory-choices.json'
-    cl3.write(path, report)
-    assert path.stat().st_size <= 1024**2
+    data = (json.dumps(report, indent=2, ensure_ascii=False)+'\n').encode()
+    assert len(data) <= 1024**2, 'Compact choice evidence exceeds git file cap'
+    path.write_bytes(data)
     print(report['status'], report['kind_counts'], report['variant_counts'])
 
 

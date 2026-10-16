@@ -1,3 +1,98 @@
+# CL9
+
+**STATUS: PARTIAL — ENGINE M4, `codex/CL9`, relaunch r4.**
+The [engine evidence](../stand/evidence/cl9-m4-engine.json),
+[choice evidence](../stand/evidence/cl9-mandatory-choices.json),
+[core contract](core/README.md#cl9) and
+[18-row reconciliation](cl9_probe/reconciled-m4.md) separate measured engine
+behavior from client/window acceptance. An in-flight native step is NOT RUN
+until its receipt completes.
+
+D1 restored all 196 English IGE strings by applying eight missing XML actions in
+declared order to a new disposable snapshot. All 1224 non-localization tables
+and schemas compare equal. Nine active mods, 453 declared actions and 22 addins
+were audited. The completed historical cache does not prove execution of 281
+SQL declarations; two declared files are absent. Dynamic addin database effects
+and an exhaustive replay of missing SQL actions remain open. The published
+snapshot identity is shared by the core and client; no installed mod or pinned
+snapshot was changed.
+The pinned localization database itself lacks the IGE rows; extraction and
+formatting preserve that omission. Why the historical merged cache omitted
+those actions cannot be established without its missing execution history.
+The six non-localization metadata tables in the text DB were also compared:
+five are identical; `sqlite_sequence` advances by exactly the inserted language
+row counts. The Chinese language table and its index are the only schema additions.
+The 102 XML actions with non-language entries are inventoried without proving
+their row/schema execution. Raw `Table`/`DeleteMissingReferences` element labels
+in the earlier audit are XML directives, not evidence of absent SQL tables.
+
+D2 reads the owner's copied `UserSettings.ini [TutorialSettings] TutorialLevel=0`
+and supplies one integer to the original Tutorial Lua. Original TutorialEngine.lua
+and standalone readback passed on the final bundle.
+
+D3's final-bundle matrix passes 24 answer variants covering 19 kinds, with eight
+named kinds NOT RUN.
+The bounded attached-root harness invokes original answer calls/bodies and
+compares with standalone `player_v1` execution. It does not qualify full popup
+population or rendered client behavior. The readback receipt compares 222 values,
+3092 refused native operations, 39 refused ABI calls and raw v2 state before/after
+reads. These values cover 188 distinct allowed names; 197 other names have no
+direct idle/pending value comparison and remain individually NOT RUN.
+Nine native popup producers and separate free/faith reward refusal sets
+passed on their recorded D3 binaries. Great person, faith great person and
+religion found were additionally repeated on the final bundle: all PASS
+(180.6 / 148.3 / 155.9 s). The other six producer proofs retain their archived
+D3 identities. Organic T139-T189 reached policy T143 and player event T178; a fresh standalone
+replay passed 175 comparisons and exact gameplay journal bytes. Three state-41
+to state-13 ACK/prompt pairs are recorded explicitly; the original failed replay
+is retained. Early failed lab/producer
+attempts remain on disk with their reasons; later passes do not erase them.
+
+D4 supplies private v2 publication, bounded header metadata, verified
+original-save import, ordered old-root teardown, fresh-generation loading with
+exact gameplay journal companions, and deferred native AutoSave requests.
+H131 same/fresh-process reload and H132 continuation passed with exact observations
+and persisted gameplay/callback journals, including nonzero production-refund history.
+The final-bundle repeat
+took 418.722 s (the earlier D4 build took 393.358 s). The marked
+mandatory-policy checkpoint and eight private callback refusals also passed.
+The real AI-diplomacy boundary refuses six private services and still permits
+a healthy H129 save afterward. A separate hash-anchored command-trace check
+confirms all fields beyond C7b's required fresh sequence/ID.
+Native postTurn AutoSave requests were delivered at healthy boundaries; natural
+initial requests and nonzero unit-message history were not reached. See the
+[private-save evidence](../stand/evidence/cl9-save-reload.json). Final-bundle
+IGE, Tutorial, pending readbacks, all 24 choice variants and both save/reload
+scenarios passed. The final one-slot ledger has 37 PASS, 0 FAIL and 93 NOT RUN
+of 130 named rows. All 19 primary CL5/CL6/CL7/CL8 rows passed; subsequent command
+cases were admitted as time allowed. Frozen CL2 was excluded because its second
+database copy precedes its disk gate. The 40 safe historical unit checks passed;
+237 cleanup/termination tests remain individually NOT RUN.
+Its canonical CL5 scenario also passed ten human turns H130-H140 with v2 reload
+in the same process and a separate fresh-process replay. This remains an engine
+harness result, separate from rendered-client M4 acceptance.
+
+D5 measured three H129-H132 rounds per mode: end-turn C ABI wall time fell from
+12.176 / 12.236 / 19.196 s to 8.131 / 8.168 / 10.802 s (mean 14.536 to 9.034 s,
+37.85%). Process CPU moved in the same direction. Nine before/after/profile
+comparisons preserve exact observation and gameplay journal bytes. Twelve
+SUMMARY/persistent/fast journal controls preserve exact call-journal bytes.
+The complete measured harness rounds, including admission and Python policy
+work, were 24.897 / 14.251 / 32.675 s before and 16.766 / 10.204 / 20.645 s after
+(mean 23.941 to 15.871 s). These have a wider boundary than the C ABI timings.
+Profiles identify tens of millions of mostly Fireworks call records as our
+dominant overhead; native-update self is about 4 s and includes uncovered
+adapters. The 50-90 s range was not reproduced on these rounds. The optimization
+is opt-in and changes no gameplay; no pure-DLL CPU attribution is claimed.
+See [AI evidence](../stand/evidence/cl9-ai-performance.json).
+
+Outputs use the preserved E: junctions; no new D: output. Gates require C free
+>=30 GiB, E free >=100 GiB, combined private E usage <80 GiB and free commit
+>=6144 MiB (43-civ link >=8192 MiB). One heavy/native step runs at a time,
+compiler jobs budget 2. Failed admission waits are recorded at 60-second cadence.
+Interrupted runs and inherited deletion/termination tests remain named NOT RUN.
+The final status is also written to the explicitly requested MAIN pipeline path.
+
 # C7c
 
 **STATUS: PARTIAL — ANALYST under14a, `codex/C7c`. Implementers receive

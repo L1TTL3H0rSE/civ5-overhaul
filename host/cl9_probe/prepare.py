@@ -1,4 +1,4 @@
-"""Copy frozen CL8 build inputs to C: and relocate only private build outputs."""
+"""Copy frozen CL8 inputs through E: junctions and relocate private build outputs."""
 import json
 from pathlib import Path
 import shutil

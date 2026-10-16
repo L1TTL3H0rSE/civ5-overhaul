@@ -895,5 +895,59 @@
       "bytes": 967,
       "sha256": "27b832e4d775755c5195637e9d0c450b01a3b391ba86f865ad9201c339553b6c"
     }
-  ]
+  ],
+  "complete_gameplay_journals": {
+    "receipt": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-final-performance-journals\\run.json",
+      "bytes": 26060,
+      "sha256": "4b8ad00eba02a988d219bac808992b0f7a28c7526aeb355f5675c0eb6aa7fe73"
+    },
+    "includes_commands": true,
+    "comparisons": [
+      {
+        "run": "after",
+        "files": 13,
+        "all_bytes_equal": true
+      },
+      {
+        "run": "profile-before",
+        "files": 13,
+        "all_bytes_equal": true
+      },
+      {
+        "run": "profile-after",
+        "files": 13,
+        "all_bytes_equal": true
+      }
+    ]
+  },
+  "complete_round_wall": {
+    "scope": "Complete measured harness round including admission waits and Python policy work; distinct from end-turn C ABI timing.",
+    "before": {
+      "seconds": [
+        24.89722769999935,
+        14.251036299996485,
+        32.67523430000438
+      ],
+      "mean_seconds": 23.94116610000007,
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-before\\run.json",
+        "bytes": 310819,
+        "sha256": "6fad254508da252059865728082e75c9235ac5a8fc7e1cbf3b2c7877cdaff2ec"
+      }
+    },
+    "after": {
+      "seconds": [
+        16.76590379999834,
+        10.203662500003702,
+        20.644812899998215
+      ],
+      "mean_seconds": 15.871459733333419,
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-after\\run.json",
+        "bytes": 310774,
+        "sha256": "580fef3c414bf418b73a711dcb30ef50decb1af84456220d64f5338a1b742832"
+      }
+    }
+  }
 }

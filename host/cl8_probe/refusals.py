@@ -14,11 +14,12 @@ from host.cl4_probe.run import Input
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',type=Path,required=True)
-    out=parser.parse_args().out.resolve()
+    parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl8')
+    args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
     out.mkdir();os.environ.update(cl3.ENVIRONMENT,CIV5_CL8_ROOT='D:/civ5-cl8-20261012',
         CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
-    save=cl3.WORK/cl3.SAVE;mods=out/'mods.json';cl3.write(mods,cl3.registry(save));bundle=(ROOT/'host/out/cl8').resolve()
+    save=cl3.WORK/cl3.SAVE;mods=out/'mods.json';cl3.write(mods,cl3.registry(save));bundle=args.bundle.resolve()
     report=dict(status='RUNNING',input=cl3.info(save),binaries=[cl3.info(bundle/n) for n in
         ('civ5core64.dll','civ5host64.exe','CvGameCore_Expansion2.dll','r1_lua.dll')])
     core=Client(bundle,out)
