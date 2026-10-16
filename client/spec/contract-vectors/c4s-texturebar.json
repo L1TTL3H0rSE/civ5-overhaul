@@ -1,0 +1,4427 @@
+{
+  "schema": 1,
+  "family": "C4-STEXTUREBAR",
+  "profile": "C4s ANALYST; finite bounded control submissions; UI behavior NOT RUN",
+  "vectors": [
+    {
+      "id": "C4-STEXTUREBAR.constructor-percent-direction",
+      "rules": [
+        "C4-STEXTUREBAR-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "constructor",
+        "probe": "state"
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "direction": "Right"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.constructor-colors",
+      "rules": [
+        "C4-STEXTUREBAR-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "constructor",
+        "probe": "piece colors"
+      },
+      "expected": {
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stored_shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "shadow_enabled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.constructor-layout",
+      "rules": [
+        "C4-STEXTUREBAR-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "constructor",
+        "probe": "layout"
+      },
+      "expected": {
+        "size": [
+          0,
+          0
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "texture_offset": [
+          0,
+          0
+        ],
+        "primary_placement": [
+          0,
+          0
+        ],
+        "secondary_placement": [
+          0,
+          0
+        ],
+        "branch_alpha": 1
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shadow-color-alone",
+      "rules": [
+        "C4-STEXTUREBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_before": false,
+        "attributes": {
+          "ShadowColor": "255,255,255,99"
+        }
+      },
+      "expected": {
+        "shadow_enabled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shadow-false-after-color",
+      "rules": [
+        "C4-STEXTUREBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_before": false,
+        "attributes": {
+          "ShadowColor": "255,255,255,99",
+          "HasShadow": "0"
+        }
+      },
+      "expected": {
+        "shadow_enabled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shadow-false-after-style",
+      "rules": [
+        "C4-STEXTUREBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_before": true,
+        "attributes": {
+          "HasShadow": "false"
+        }
+      },
+      "expected": {
+        "shadow_enabled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shadow-false-fresh",
+      "rules": [
+        "C4-STEXTUREBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_before": false,
+        "attributes": {
+          "HasShadow": "false"
+        }
+      },
+      "expected": {
+        "shadow_enabled": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shadow-t-prefix",
+      "rules": [
+        "C4-STEXTUREBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_before": false,
+        "attributes": {
+          "HasShadow": "True"
+        }
+      },
+      "expected": {
+        "shadow_enabled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shadow-one-prefix",
+      "rules": [
+        "C4-STEXTUREBAR-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_before": false,
+        "attributes": {
+          "HasShadow": "1"
+        }
+      },
+      "expected": {
+        "shadow_enabled": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Right-None",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": null
+      },
+      "expected": {
+        "direction": "Right"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Right-Right",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": "Right"
+      },
+      "expected": {
+        "direction": "Right"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Right-u",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": "u"
+      },
+      "expected": {
+        "direction": "Up"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Right-DOWN",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": "DOWN"
+      },
+      "expected": {
+        "direction": "Down"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Right-left",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Right",
+        "xml_direction": "left"
+      },
+      "expected": {
+        "direction": "Left"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Up-Right",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Up",
+        "xml_direction": "Right"
+      },
+      "expected": {
+        "direction": "Up"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Left-unknown",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Left",
+        "xml_direction": "unknown"
+      },
+      "expected": {
+        "direction": "Up"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.direction-Down-garbage",
+      "rules": [
+        "C4-STEXTUREBAR-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction_before": "Down",
+        "xml_direction": "garbage"
+      },
+      "expected": {
+        "direction": "Down"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.initialize-0",
+      "rules": [
+        "C4-STEXTUREBAR-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize after Texture lookup",
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "texture_offset": [
+          0,
+          0
+        ],
+        "shadow_enabled": true
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "primary_source": [
+          0,
+          0,
+          64,
+          256
+        ],
+        "secondary_source": [
+          0,
+          0,
+          64,
+          256
+        ],
+        "same_resource": true,
+        "shadow_enabled": true,
+        "percent_setters_called": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.initialize-1",
+      "rules": [
+        "C4-STEXTUREBAR-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize after Texture lookup",
+        "size": [
+          46,
+          45
+        ],
+        "texture_logical_extent": [
+          46,
+          45
+        ],
+        "texture_offset": [
+          0,
+          0
+        ],
+        "shadow_enabled": false
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "primary_destination": [
+          0,
+          0,
+          46,
+          45
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          46,
+          45
+        ],
+        "primary_source": [
+          0,
+          0,
+          46,
+          45
+        ],
+        "secondary_source": [
+          0,
+          0,
+          46,
+          45
+        ],
+        "same_resource": true,
+        "shadow_enabled": false,
+        "percent_setters_called": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.initialize-2",
+      "rules": [
+        "C4-STEXTUREBAR-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize after Texture lookup",
+        "size": [
+          80,
+          10
+        ],
+        "texture_logical_extent": [
+          256,
+          32
+        ],
+        "texture_offset": [
+          16,
+          4
+        ],
+        "shadow_enabled": true
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "primary_destination": [
+          0,
+          0,
+          80,
+          10
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          80,
+          10
+        ],
+        "primary_source": [
+          16,
+          4,
+          256,
+          32
+        ],
+        "secondary_source": [
+          16,
+          4,
+          256,
+          32
+        ],
+        "same_resource": true,
+        "shadow_enabled": true,
+        "percent_setters_called": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-0",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": -0.25,
+        "active_extent": 64,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0,
+        "binary32_product": 0.0,
+        "rounded_extent": 0,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-1",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 1.25,
+        "active_extent": 64,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 1,
+        "binary32_product": 64.0,
+        "rounded_extent": 64,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-2",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 0.5,
+        "active_extent": 5,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "binary32_product": 2.5,
+        "rounded_extent": 3,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-3",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 0.49999997,
+        "active_extent": 1,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0.4999999701976776,
+        "binary32_product": 0.4999999701976776,
+        "rounded_extent": 0,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-4",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 0.5,
+        "active_extent": 1,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "binary32_product": 0.5,
+        "rounded_extent": 1,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-5",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 0.50000006,
+        "active_extent": 1,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0.5000000596046448,
+        "binary32_product": 0.5000000596046448,
+        "rounded_extent": 1,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-6",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 0.10000000149011612,
+        "active_extent": 5,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0.10000000149011612,
+        "binary32_product": 0.5,
+        "rounded_extent": 1,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.quantize-7",
+      "rules": [
+        "C4-STEXTUREBAR-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "supplied_p": 0.4999999850988388,
+        "active_extent": 1,
+        "q_before": 0.75,
+        "shadow_before": true
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "binary32_product": 0.5,
+        "rounded_extent": 1,
+        "q_after": 0.75,
+        "shadow_after": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Right-0",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Right",
+        "p": 0,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0,
+        "primary_destination": [
+          0,
+          0,
+          0,
+          7
+        ],
+        "primary_source": [
+          2,
+          3,
+          0,
+          32
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          0.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Right-0.5",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Right",
+        "p": 0.5,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "primary_destination": [
+          0,
+          0,
+          3,
+          7
+        ],
+        "primary_source": [
+          2,
+          3,
+          3,
+          32
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          0.1875,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Right-1",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Right",
+        "p": 1,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 1,
+        "primary_destination": [
+          0,
+          0,
+          5,
+          7
+        ],
+        "primary_source": [
+          2,
+          3,
+          5,
+          32
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          0.3125,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Down-0",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Down",
+        "p": 0,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0,
+        "primary_destination": [
+          0,
+          0,
+          5,
+          0
+        ],
+        "primary_source": [
+          2,
+          3,
+          16,
+          0
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          1.0,
+          0.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Down-0.5",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Down",
+        "p": 0.5,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "primary_destination": [
+          0,
+          0,
+          5,
+          4
+        ],
+        "primary_source": [
+          2,
+          3,
+          16,
+          4
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          1.0,
+          0.125
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Down-1",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Down",
+        "p": 1,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 1,
+        "primary_destination": [
+          0,
+          0,
+          5,
+          7
+        ],
+        "primary_source": [
+          2,
+          3,
+          16,
+          7
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          1.0,
+          0.21875
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Left-0",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Left",
+        "p": 0,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0,
+        "primary_destination": [
+          5.0,
+          0,
+          0,
+          7
+        ],
+        "primary_source": [
+          2.0,
+          3,
+          0,
+          32
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          0.0,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Left-0.5",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Left",
+        "p": 0.5,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "primary_destination": [
+          2.0,
+          0,
+          3,
+          7
+        ],
+        "primary_source": [
+          -1.0,
+          3,
+          3,
+          32
+        ],
+        "primary_uv_origin_extent": [
+          -0.0625,
+          0.09375,
+          0.1875,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Left-1",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Left",
+        "p": 1,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 1,
+        "primary_destination": [
+          0.0,
+          0,
+          5,
+          7
+        ],
+        "primary_source": [
+          -3.0,
+          3,
+          5,
+          32
+        ],
+        "primary_uv_origin_extent": [
+          -0.1875,
+          0.09375,
+          0.3125,
+          1.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Up-0",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "p": 0,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0,
+        "primary_destination": [
+          0,
+          7.0,
+          5,
+          0
+        ],
+        "primary_source": [
+          2,
+          3.0,
+          16,
+          0
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          0.09375,
+          1.0,
+          0.0
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Up-0.5",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "p": 0.5,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 0.5,
+        "primary_destination": [
+          0,
+          3.0,
+          5,
+          4
+        ],
+        "primary_source": [
+          2,
+          -1.0,
+          16,
+          4
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          -0.03125,
+          1.0,
+          0.125
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.crop-Up-1",
+      "rules": [
+        "C4-STEXTUREBAR-06",
+        "C4-STEXTUREBAR-10",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "p": 1,
+        "size": [
+          5,
+          7
+        ],
+        "texture_logical_extent": [
+          16,
+          32
+        ],
+        "texture_offset": [
+          2,
+          3
+        ],
+        "phase": "initialized then SetPercent"
+      },
+      "expected": {
+        "stored_p": 1,
+        "primary_destination": [
+          0,
+          0.0,
+          5,
+          7
+        ],
+        "primary_source": [
+          2,
+          -4.0,
+          16,
+          7
+        ],
+        "primary_uv_origin_extent": [
+          0.125,
+          -0.125,
+          1.0,
+          0.21875
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.two-percent-0",
+      "rules": [
+        "C4-STEXTUREBAR-07",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "direction": "Down",
+        "p": 0,
+        "q": 0.5,
+        "shadow_before": false,
+        "secondary_destination_before": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "stored_p": 0,
+        "stored_q": 0.5,
+        "shadow_enabled": true,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          0
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          32
+        ],
+        "secondary_geometry_retained": false,
+        "order_of_setters": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.two-percent-1",
+      "rules": [
+        "C4-STEXTUREBAR-07",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "direction": "Down",
+        "p": 0.75,
+        "q": 0.25,
+        "shadow_before": false,
+        "secondary_destination_before": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "stored_p": 0.75,
+        "stored_q": 0.25,
+        "shadow_enabled": true,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          48
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          16
+        ],
+        "secondary_geometry_retained": false,
+        "order_of_setters": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.two-percent-2",
+      "rules": [
+        "C4-STEXTUREBAR-07",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "direction": "Down",
+        "p": 0.25,
+        "q": 0,
+        "shadow_before": true,
+        "secondary_destination_before": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "stored_p": 0.25,
+        "stored_q": 0,
+        "shadow_enabled": false,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          16
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "secondary_geometry_retained": true,
+        "order_of_setters": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.two-percent-3",
+      "rules": [
+        "C4-STEXTUREBAR-07",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "direction": "Down",
+        "p": 0,
+        "q": 1,
+        "shadow_before": false,
+        "secondary_destination_before": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "stored_p": 0,
+        "stored_q": 1,
+        "shadow_enabled": true,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          0
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "secondary_geometry_retained": false,
+        "order_of_setters": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.two-percent-4",
+      "rules": [
+        "C4-STEXTUREBAR-07",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "direction": "Down",
+        "p": 0,
+        "q": -0.5,
+        "shadow_before": true,
+        "secondary_destination_before": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "stored_p": 0,
+        "stored_q": 0,
+        "shadow_enabled": false,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          0
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "secondary_geometry_retained": true,
+        "order_of_setters": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.two-percent-5",
+      "rules": [
+        "C4-STEXTUREBAR-07",
+        "C4-STEXTUREBAR-14"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "size": [
+          64,
+          64
+        ],
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "direction": "Down",
+        "p": 1,
+        "q": 2,
+        "shadow_before": false,
+        "secondary_destination_before": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "stored_p": 1,
+        "stored_q": 1,
+        "shadow_enabled": true,
+        "primary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "secondary_destination": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "secondary_geometry_retained": false,
+        "order_of_setters": [
+          "primary",
+          "secondary"
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.draw-0",
+      "rules": [
+        "C4-STEXTUREBAR-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_enabled": true,
+        "inherited_opacity": 1,
+        "branch_alpha": 1,
+        "parent_origin": [
+          10,
+          20
+        ],
+        "anchored_control_origin": [
+          -7,
+          70
+        ],
+        "primary_placement": [
+          0,
+          32
+        ],
+        "secondary_placement": [
+          0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.38823530077934265
+        ]
+      },
+      "expected": {
+        "order": [
+          "secondary",
+          "primary",
+          "children"
+        ],
+        "piece_branch_opacity": 1.0,
+        "primary_origin": [
+          3,
+          122
+        ],
+        "secondary_origin": [
+          3,
+          90
+        ],
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.38823530077934265
+        ],
+        "opacity_baked_into_texture": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.draw-1",
+      "rules": [
+        "C4-STEXTUREBAR-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_enabled": true,
+        "inherited_opacity": 0.5,
+        "branch_alpha": 0.25,
+        "parent_origin": [
+          100,
+          200
+        ],
+        "anchored_control_origin": [
+          3,
+          4
+        ],
+        "primary_placement": [
+          12,
+          0
+        ],
+        "secondary_placement": [
+          0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.38823530077934265
+        ]
+      },
+      "expected": {
+        "order": [
+          "secondary",
+          "primary",
+          "children"
+        ],
+        "piece_branch_opacity": 0.125,
+        "primary_origin": [
+          115,
+          204
+        ],
+        "secondary_origin": [
+          103,
+          204
+        ],
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.38823530077934265
+        ],
+        "opacity_baked_into_texture": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.draw-2",
+      "rules": [
+        "C4-STEXTUREBAR-08"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "shadow_enabled": false,
+        "inherited_opacity": 0.25,
+        "branch_alpha": 0.5,
+        "parent_origin": [
+          0,
+          0
+        ],
+        "anchored_control_origin": [
+          7,
+          8
+        ],
+        "primary_placement": [
+          0,
+          0
+        ],
+        "secondary_placement": [
+          0,
+          0
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.38823530077934265
+        ]
+      },
+      "expected": {
+        "order": [
+          "primary",
+          "children"
+        ],
+        "piece_branch_opacity": 0.125,
+        "primary_origin": [
+          7,
+          8
+        ],
+        "secondary_origin": null,
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.38823530077934265
+        ],
+        "opacity_baked_into_texture": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.resize-0",
+      "rules": [
+        "C4-STEXTUREBAR-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Down",
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "initial_size": [
+          64,
+          64
+        ],
+        "p": 0.5,
+        "new_size": [
+          80,
+          100
+        ],
+        "operations": [
+          {
+            "call": "SetSizeVal",
+            "args": [
+              80,
+              100
+            ]
+          },
+          {
+            "call": "SetPercent",
+            "args": [
+              0.5
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "immediately_after_size": {
+          "control_size": [
+            80,
+            100
+          ],
+          "primary_destination": [
+            0,
+            0,
+            64,
+            32
+          ],
+          "primary_source": [
+            0,
+            0,
+            64,
+            32
+          ]
+        },
+        "after_percent": {
+          "stored_p": 0.5,
+          "primary_destination": [
+            0,
+            0,
+            64,
+            50
+          ],
+          "primary_source": [
+            0,
+            0,
+            64,
+            50
+          ],
+          "primary_uv_origin_extent": [
+            0.0,
+            0.0,
+            1.0,
+            0.1953125
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.resize-1",
+      "rules": [
+        "C4-STEXTUREBAR-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Right",
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "initial_size": [
+          64,
+          64
+        ],
+        "p": 0.25,
+        "new_size": [
+          100,
+          80
+        ],
+        "operations": [
+          {
+            "call": "SetSizeVal",
+            "args": [
+              100,
+              80
+            ]
+          },
+          {
+            "call": "SetPercent",
+            "args": [
+              0.25
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "immediately_after_size": {
+          "control_size": [
+            100,
+            80
+          ],
+          "primary_destination": [
+            0,
+            0,
+            16,
+            64
+          ],
+          "primary_source": [
+            0,
+            0,
+            16,
+            256
+          ]
+        },
+        "after_percent": {
+          "stored_p": 0.25,
+          "primary_destination": [
+            0,
+            0,
+            25,
+            64
+          ],
+          "primary_source": [
+            0,
+            0,
+            25,
+            256
+          ],
+          "primary_uv_origin_extent": [
+            0.0,
+            0.0,
+            0.390625,
+            1.0
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.resize-2",
+      "rules": [
+        "C4-STEXTUREBAR-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "direction": "Up",
+        "texture_logical_extent": [
+          64,
+          256
+        ],
+        "initial_size": [
+          5,
+          7
+        ],
+        "p": 0.5,
+        "new_size": [
+          9,
+          11
+        ],
+        "operations": [
+          {
+            "call": "SetSizeVal",
+            "args": [
+              9,
+              11
+            ]
+          },
+          {
+            "call": "SetPercent",
+            "args": [
+              0.5
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "immediately_after_size": {
+          "control_size": [
+            9,
+            11
+          ],
+          "primary_destination": [
+            0,
+            3.0,
+            5,
+            4
+          ],
+          "primary_source": [
+            0,
+            -4.0,
+            64,
+            4
+          ]
+        },
+        "after_percent": {
+          "stored_p": 0.5,
+          "primary_destination": [
+            0,
+            5.0,
+            5,
+            6
+          ],
+          "primary_source": [
+            0,
+            -6.0,
+            64,
+            6
+          ],
+          "primary_uv_origin_extent": [
+            0.0,
+            -0.0234375,
+            1.0,
+            0.0234375
+          ]
+        }
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.offset-0",
+      "rules": [
+        "C4-STEXTUREBAR-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset_request": [
+          3.75,
+          4.25
+        ],
+        "source_before": [
+          2,
+          -32,
+          64,
+          32
+        ],
+        "uv_before": [
+          0.03125,
+          -0.125,
+          1,
+          0.125
+        ],
+        "operations": [
+          {
+            "call": "SetOffsetVal",
+            "args": [
+              3.75,
+              4.25
+            ]
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "stored_offset": [
+          3,
+          4
+        ],
+        "source_after": [
+          2,
+          -32,
+          64,
+          32
+        ],
+        "uv_after": [
+          0.03125,
+          -0.125,
+          1,
+          0.125
+        ],
+        "percent_replayed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.offset-1",
+      "rules": [
+        "C4-STEXTUREBAR-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset_request": [
+          -0.25,
+          -7.1
+        ],
+        "source_before": [
+          2,
+          -32,
+          64,
+          32
+        ],
+        "uv_before": [
+          0.03125,
+          -0.125,
+          1,
+          0.125
+        ],
+        "operations": [
+          {
+            "call": "SetOffsetVal",
+            "args": [
+              -0.25,
+              -7.1
+            ]
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "stored_offset": [
+          -1,
+          -8
+        ],
+        "source_after": [
+          2,
+          -32,
+          64,
+          32
+        ],
+        "uv_after": [
+          0.03125,
+          -0.125,
+          1,
+          0.125
+        ],
+        "percent_replayed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.offset-2",
+      "rules": [
+        "C4-STEXTUREBAR-09"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "offset_request": [
+          0,
+          0
+        ],
+        "source_before": [
+          2,
+          -32,
+          64,
+          32
+        ],
+        "uv_before": [
+          0.03125,
+          -0.125,
+          1,
+          0.125
+        ],
+        "operations": [
+          {
+            "call": "SetOffsetVal",
+            "args": [
+              0,
+              0
+            ]
+          },
+          {
+            "call": "ReprocessAnchoring",
+            "args": []
+          }
+        ]
+      },
+      "expected": {
+        "stored_offset": [
+          0,
+          0
+        ],
+        "source_after": [
+          2,
+          -32,
+          64,
+          32
+        ],
+        "uv_after": [
+          0.03125,
+          -0.125,
+          1,
+          0.125
+        ],
+        "percent_replayed": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.sampler-request-0",
+      "rules": [
+        "C4-STEXTUREBAR-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR",
+        "UI-C4S-RENDER",
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resource_kind": "valid regular DDS",
+        "stage": "native material request before effective shader interpretation"
+      },
+      "expected": {
+        "primary_sampler": {
+          "filter": "MIN_MAG_MIP_POINT",
+          "address_u": "WRAP",
+          "address_v": "WRAP",
+          "address_w": "WRAP"
+        },
+        "secondary_sampler_same": true,
+        "packed_index_sampler_same": true,
+        "effective_owner_sampling": "select by dispatch/profile under rules18-22; owner frame not observed"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.sampler-request-1",
+      "rules": [
+        "C4-STEXTUREBAR-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR",
+        "UI-C4S-RENDER",
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resource_kind": "valid BC004 base/index pair",
+        "stage": "native material request before effective shader interpretation"
+      },
+      "expected": {
+        "primary_sampler": {
+          "filter": "MIN_MAG_MIP_POINT",
+          "address_u": "WRAP",
+          "address_v": "WRAP",
+          "address_w": "WRAP"
+        },
+        "secondary_sampler_same": true,
+        "packed_index_sampler_same": true,
+        "effective_owner_sampling": "select by dispatch/profile under rules18-22; owner frame not observed"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.sampler-request-2",
+      "rules": [
+        "C4-STEXTUREBAR-11"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR",
+        "UI-C4S-RENDER",
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resource_kind": "valid BC001 base/index pair",
+        "stage": "native material request before effective shader interpretation"
+      },
+      "expected": {
+        "primary_sampler": {
+          "filter": "MIN_MAG_MIP_POINT",
+          "address_u": "WRAP",
+          "address_v": "WRAP",
+          "address_w": "WRAP"
+        },
+        "secondary_sampler_same": true,
+        "packed_index_sampler_same": true,
+        "effective_owner_sampling": "select by dispatch/profile under rules18-22; owner frame not observed"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.build-source-call-0",
+      "rules": [
+        "C4-STEXTUREBAR-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UnitPanel.xml:143",
+        "UnitPanel.lua:335-364"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "item_resolves": true,
+        "production_stored": 50,
+        "production_needed": 100
+      },
+      "expected": {
+        "calls": [
+          {
+            "name": "SetPercents",
+            "arguments": [
+              0,
+              0.5
+            ]
+          }
+        ],
+        "declaration": {
+          "Size": "64,64",
+          "Direction": "Down",
+          "Texture": "64x64FrameButtons.dds",
+          "HasShadow": "1",
+          "ShadowColor": "White,99"
+        },
+        "renderer_must_not_recompute_gameplay": true
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.build-source-call-1",
+      "rules": [
+        "C4-STEXTUREBAR-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UnitPanel.xml:143",
+        "UnitPanel.lua:335-364"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "item_resolves": true,
+        "production_stored": 150,
+        "production_needed": 100
+      },
+      "expected": {
+        "calls": [
+          {
+            "name": "SetPercents",
+            "arguments": [
+              0,
+              -0.5
+            ]
+          }
+        ],
+        "declaration": {
+          "Size": "64,64",
+          "Direction": "Down",
+          "Texture": "64x64FrameButtons.dds",
+          "HasShadow": "1",
+          "ShadowColor": "White,99"
+        },
+        "renderer_must_not_recompute_gameplay": true
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.build-source-call-2",
+      "rules": [
+        "C4-STEXTUREBAR-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UnitPanel.xml:143",
+        "UnitPanel.lua:335-364"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "item_resolves": true,
+        "production_stored": -10,
+        "production_needed": 100
+      },
+      "expected": {
+        "calls": [
+          {
+            "name": "SetPercents",
+            "arguments": [
+              0,
+              1
+            ]
+          }
+        ],
+        "declaration": {
+          "Size": "64,64",
+          "Direction": "Down",
+          "Texture": "64x64FrameButtons.dds",
+          "HasShadow": "1",
+          "ShadowColor": "White,99"
+        },
+        "renderer_must_not_recompute_gameplay": true
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.build-source-call-3",
+      "rules": [
+        "C4-STEXTUREBAR-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UnitPanel.xml:143",
+        "UnitPanel.lua:335-364"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "item_resolves": true,
+        "production_stored": 50,
+        "production_needed": 0
+      },
+      "expected": {
+        "calls": [
+          {
+            "name": "SetPercents",
+            "arguments": [
+              0,
+              0
+            ]
+          }
+        ],
+        "declaration": {
+          "Size": "64,64",
+          "Direction": "Down",
+          "Texture": "64x64FrameButtons.dds",
+          "HasShadow": "1",
+          "ShadowColor": "White,99"
+        },
+        "renderer_must_not_recompute_gameplay": true
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.build-source-call-4",
+      "rules": [
+        "C4-STEXTUREBAR-12"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "UnitPanel.xml:143",
+        "UnitPanel.lua:335-364"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "item_resolves": false,
+        "production_stored": 50,
+        "production_needed": 100
+      },
+      "expected": {
+        "calls": [],
+        "declaration": {
+          "Size": "64,64",
+          "Direction": "Down",
+          "Texture": "64x64FrameButtons.dds",
+          "HasShadow": "1",
+          "ShadowColor": "White,99"
+        },
+        "renderer_must_not_recompute_gameplay": true
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.framebuttons-source-0",
+      "rules": [
+        "C4-STEXTUREBAR-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json texture_candidates"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "candidate_pair": "each measured 64x64framebuttons pair",
+        "source_extent": [
+          64,
+          0
+        ]
+      },
+      "expected": {
+        "index_extent": [
+          16,
+          64
+        ],
+        "tile_edge": 4,
+        "logical_extent": [
+          64,
+          256
+        ],
+        "uv_extent": [
+          1,
+          0.0
+        ],
+        "package_winner": "not newly qualified"
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.framebuttons-source-32",
+      "rules": [
+        "C4-STEXTUREBAR-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json texture_candidates"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "candidate_pair": "each measured 64x64framebuttons pair",
+        "source_extent": [
+          64,
+          32
+        ]
+      },
+      "expected": {
+        "index_extent": [
+          16,
+          64
+        ],
+        "tile_edge": 4,
+        "logical_extent": [
+          64,
+          256
+        ],
+        "uv_extent": [
+          1,
+          0.125
+        ],
+        "package_winner": "not newly qualified"
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.framebuttons-source-64",
+      "rules": [
+        "C4-STEXTUREBAR-13"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4s-data.json texture_candidates"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "candidate_pair": "each measured 64x64framebuttons pair",
+        "source_extent": [
+          64,
+          64
+        ]
+      },
+      "expected": {
+        "index_extent": [
+          16,
+          64
+        ],
+        "tile_edge": 4,
+        "logical_extent": [
+          64,
+          256
+        ],
+        "uv_extent": [
+          1,
+          0.25
+        ],
+        "package_winner": "not newly qualified"
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.unread-or-noop-attributes-0",
+      "rules": [
+        "C4-STEXTUREBAR-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR",
+        "UI-C4S-RENDER",
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "attributes": {
+          "Color": "0,255,0,255"
+        },
+        "texture_resource": "existing valid resource",
+        "shadow_color_before": [
+          1,
+          1,
+          1,
+          0.5
+        ]
+      },
+      "expected": {
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "resource_shared": true,
+        "texturebar_geometry_policy_unchanged": true,
+        "native_sampler_request_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.unread-or-noop-attributes-1",
+      "rules": [
+        "C4-STEXTUREBAR-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR",
+        "UI-C4S-RENDER",
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "attributes": {
+          "ShadowAlpha": "0.1",
+          "ShadowTexture": "different.dds"
+        },
+        "texture_resource": "existing valid resource",
+        "shadow_color_before": [
+          1,
+          1,
+          1,
+          0.5
+        ]
+      },
+      "expected": {
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "resource_shared": true,
+        "texturebar_geometry_policy_unchanged": true,
+        "native_sampler_request_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.unread-or-noop-attributes-2",
+      "rules": [
+        "C4-STEXTUREBAR-15"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-TEXTUREBAR",
+        "UI-C4S-RENDER",
+        "UI-C4S-STATE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "attributes": {
+          "StretchMode": "None",
+          "Sampler": "Linear"
+        },
+        "texture_resource": "existing valid resource",
+        "shadow_color_before": [
+          1,
+          1,
+          1,
+          0.5
+        ]
+      },
+      "expected": {
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "resource_shared": true,
+        "texturebar_geometry_policy_unchanged": true,
+        "native_sampler_request_unchanged": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.program-0",
+      "rules": [
+        "C4-STEXTUREBAR-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "ordinary",
+        "queued": false,
+        "class": "TextureBar",
+        "mask": false
+      },
+      "expected": {
+        "program": "basic textured",
+        "shader_family": "MenuShader",
+        "launcher_smooth_group": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.program-1",
+      "rules": [
+        "C4-STEXTUREBAR-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "clip",
+        "queued": false,
+        "class": "TextureBar",
+        "mask": false
+      },
+      "expected": {
+        "program": "clipped textured",
+        "shader_family": "MenuShader",
+        "launcher_smooth_group": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.program-2",
+      "rules": [
+        "C4-STEXTUREBAR-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "clip",
+        "queued": true,
+        "class": "TextureBar",
+        "mask": false
+      },
+      "expected": {
+        "program": "clipped textured",
+        "shader_family": "MenuShader",
+        "launcher_smooth_group": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.program-3",
+      "rules": [
+        "C4-STEXTUREBAR-18"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "ordinary",
+        "queued": true,
+        "class": "TextureBar",
+        "mask": false
+      },
+      "expected": {
+        "program": "basic textured",
+        "shader_family": "MenuShader",
+        "launcher_smooth_group": null
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-0",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          0.0625,
+          0.0625
+        ],
+        "logical_extent": [
+          8,
+          8
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          0,
+          0
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-1",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          0.1875,
+          0.4375
+        ],
+        "logical_extent": [
+          8,
+          8
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          1,
+          3
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-2",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          -0.0625,
+          -0.0625
+        ],
+        "logical_extent": [
+          8,
+          8
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          7,
+          7
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-3",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          1.0625,
+          1.0625
+        ],
+        "logical_extent": [
+          8,
+          8
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          0,
+          0
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-4",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          -1.0625,
+          2.1875
+        ],
+        "logical_extent": [
+          8,
+          8
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          7,
+          1
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-5",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          0.0078125,
+          0.001953125
+        ],
+        "logical_extent": [
+          64,
+          256
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          0,
+          0
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-6",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          -0.0078125,
+          -0.123046875
+        ],
+        "logical_extent": [
+          64,
+          256
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          63,
+          224
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-point-7",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "path": "native valid tile-indexed",
+        "uv": [
+          0.9921875,
+          0.123046875
+        ],
+        "logical_extent": [
+          64,
+          256
+        ],
+        "stage": "interior logical texel selection before BC decoding"
+      },
+      "expected": {
+        "logical_texel": [
+          63,
+          31
+        ],
+        "mip": 0,
+        "logical_interpolation": false,
+        "address": "WRAP"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-tile-0",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "decoded_tile_number": 0,
+        "in_tile_texel": [
+          0,
+          0
+        ],
+        "tile_edge": 4,
+        "atlas_extent": [
+          16,
+          16
+        ]
+      },
+      "expected": {
+        "atlas_texel": [
+          0,
+          0
+        ],
+        "skip_zero_tile": false,
+        "mip": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-tile-1",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "decoded_tile_number": 1,
+        "in_tile_texel": [
+          1,
+          2
+        ],
+        "tile_edge": 4,
+        "atlas_extent": [
+          16,
+          16
+        ]
+      },
+      "expected": {
+        "atlas_texel": [
+          5,
+          2
+        ],
+        "skip_zero_tile": false,
+        "mip": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.native-tile-2",
+      "rules": [
+        "C4-STEXTUREBAR-19"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "decoded_tile_number": 7,
+        "in_tile_texel": [
+          3,
+          1
+        ],
+        "tile_edge": 4,
+        "atlas_extent": [
+          16,
+          16
+        ]
+      },
+      "expected": {
+        "atlas_texel": [
+          15,
+          5
+        ],
+        "skip_zero_tile": false,
+        "mip": 0
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shader-color-0",
+      "rules": [
+        "C4-STEXTUREBAR-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selected_sample_rgba": [
+          1,
+          0.5,
+          0.25,
+          1
+        ],
+        "piece_tint": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "submitted_branch_opacity": 1,
+        "vertex_color": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "shader_output_rgba": [
+          1.0,
+          0.5,
+          0.25,
+          0.5
+        ],
+        "stage": "before blend and target conversion",
+        "rgb_premultiplied_here": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shader-color-1",
+      "rules": [
+        "C4-STEXTUREBAR-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selected_sample_rgba": [
+          0.25,
+          0.5,
+          1,
+          0.5
+        ],
+        "piece_tint": [
+          0.5,
+          1,
+          0.25,
+          0.5
+        ],
+        "submitted_branch_opacity": 0.5,
+        "vertex_color": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "shader_output_rgba": [
+          0.125,
+          0.5,
+          0.25,
+          0.125
+        ],
+        "stage": "before blend and target conversion",
+        "rgb_premultiplied_here": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shader-color-2",
+      "rules": [
+        "C4-STEXTUREBAR-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selected_sample_rgba": [
+          1,
+          0.5,
+          0.25,
+          0
+        ],
+        "piece_tint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "submitted_branch_opacity": 1,
+        "vertex_color": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "shader_output_rgba": [
+          1.0,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "stage": "before blend and target conversion",
+        "rgb_premultiplied_here": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.shader-color-3",
+      "rules": [
+        "C4-STEXTUREBAR-20"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "selected_sample_rgba": [
+          0.5,
+          0.25,
+          1,
+          0.5
+        ],
+        "piece_tint": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "submitted_branch_opacity": 0,
+        "vertex_color": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "shader_output_rgba": [
+          0.5,
+          0.25,
+          1.0,
+          0.0
+        ],
+        "stage": "before blend and target conversion",
+        "rgb_premultiplied_here": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.screen-blend-0",
+      "rules": [
+        "C4-STEXTUREBAR-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pass": "ordinary screen UI",
+        "source_shader_rgba": [
+          1,
+          0.5,
+          0.25,
+          0.5
+        ],
+        "destination_rgba": [
+          0,
+          0.25,
+          0.5,
+          0.25
+        ]
+      },
+      "expected": {
+        "mathematical_preconversion_rgba": [
+          0.5,
+          0.375,
+          0.375,
+          0.75
+        ],
+        "rgb_factors": [
+          "SRC_ALPHA",
+          "INV_SRC_ALPHA"
+        ],
+        "alpha_factors": [
+          "ONE",
+          "ONE"
+        ],
+        "operations": [
+          "ADD",
+          "ADD"
+        ],
+        "write_mask": "RGBA",
+        "alpha_to_coverage": false,
+        "target_clamp_or_quantization": "not applied in this vector"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.screen-blend-1",
+      "rules": [
+        "C4-STEXTUREBAR-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pass": "ordinary screen UI",
+        "source_shader_rgba": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "destination_rgba": [
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "expected": {
+        "mathematical_preconversion_rgba": [
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "rgb_factors": [
+          "SRC_ALPHA",
+          "INV_SRC_ALPHA"
+        ],
+        "alpha_factors": [
+          "ONE",
+          "ONE"
+        ],
+        "operations": [
+          "ADD",
+          "ADD"
+        ],
+        "write_mask": "RGBA",
+        "alpha_to_coverage": false,
+        "target_clamp_or_quantization": "not applied in this vector"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.screen-blend-2",
+      "rules": [
+        "C4-STEXTUREBAR-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pass": "ordinary screen UI",
+        "source_shader_rgba": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "destination_rgba": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "expected": {
+        "mathematical_preconversion_rgba": [
+          1,
+          0,
+          0,
+          1.5
+        ],
+        "rgb_factors": [
+          "SRC_ALPHA",
+          "INV_SRC_ALPHA"
+        ],
+        "alpha_factors": [
+          "ONE",
+          "ONE"
+        ],
+        "operations": [
+          "ADD",
+          "ADD"
+        ],
+        "write_mask": "RGBA",
+        "alpha_to_coverage": false,
+        "target_clamp_or_quantization": "not applied in this vector"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.screen-blend-3",
+      "rules": [
+        "C4-STEXTUREBAR-21"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-PIPELINE"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "pass": "ordinary screen UI",
+        "source_shader_rgba": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "destination_rgba": [
+          0.25,
+          0.25,
+          0.25,
+          0.75
+        ]
+      },
+      "expected": {
+        "mathematical_preconversion_rgba": [
+          0.375,
+          0.375,
+          0.375,
+          1.25
+        ],
+        "rgb_factors": [
+          "SRC_ALPHA",
+          "INV_SRC_ALPHA"
+        ],
+        "alpha_factors": [
+          "ONE",
+          "ONE"
+        ],
+        "operations": [
+          "ADD",
+          "ADD"
+        ],
+        "write_mask": "RGBA",
+        "alpha_to_coverage": false,
+        "target_clamp_or_quantization": "not applied in this vector"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-STEXTUREBAR.owner-sampling-0",
+      "rules": [
+        "C4-STEXTUREBAR-22"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/uiscale/civ5_uismooth.py:86-150"
+      ],
+      "assets": [
+        "repo/uiscale/civ5_uismooth.py",
+        "repo/uiscale/civ5_uiscale.pyw"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "ordinary",
+        "smooth_replacement_applied": false,
+        "path": "valid tile-indexed TextureBar"
+      },
+      "expected": {
+        "lookup": "C4-STEXTUREBAR-19 native point wrap",
+        "explicit_loads": false,
+        "sampler_can_override_explicit_load_addressing": false
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.owner-sampling-1",
+      "rules": [
+        "C4-STEXTUREBAR-22"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/uiscale/civ5_uismooth.py:86-150"
+      ],
+      "assets": [
+        "repo/uiscale/civ5_uismooth.py",
+        "repo/uiscale/civ5_uiscale.pyw"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "ordinary",
+        "smooth_replacement_applied": true,
+        "path": "valid tile-indexed TextureBar"
+      },
+      "expected": {
+        "lookup": "C4-STEXTUREBAR-19 native point wrap",
+        "explicit_loads": false,
+        "sampler_can_override_explicit_load_addressing": false
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.owner-sampling-2",
+      "rules": [
+        "C4-STEXTUREBAR-22"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/uiscale/civ5_uismooth.py:86-150"
+      ],
+      "assets": [
+        "repo/uiscale/civ5_uismooth.py",
+        "repo/uiscale/civ5_uiscale.pyw"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "clip",
+        "smooth_replacement_applied": false,
+        "path": "valid tile-indexed TextureBar"
+      },
+      "expected": {
+        "lookup": "C4-STEXTUREBAR-19 native point wrap",
+        "explicit_loads": false,
+        "sampler_can_override_explicit_load_addressing": false
+      }
+    },
+    {
+      "id": "C4-STEXTUREBAR.owner-sampling-3",
+      "rules": [
+        "C4-STEXTUREBAR-22"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "repo/uiscale/civ5_uismooth.py:86-150"
+      ],
+      "assets": [
+        "repo/uiscale/civ5_uismooth.py",
+        "repo/uiscale/civ5_uiscale.pyw"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "dispatch": "clip",
+        "smooth_replacement_applied": true,
+        "path": "valid tile-indexed TextureBar"
+      },
+      "expected": {
+        "lookup": "C2-SCALE-07 clamped alpha-weighted four taps",
+        "explicit_loads": true,
+        "sampler_can_override_explicit_load_addressing": false
+      }
+    }
+  ]
+}

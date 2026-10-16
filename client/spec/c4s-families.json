@@ -1,0 +1,401 @@
+{
+  "schema": "C4s-families-1",
+  "role": "ANALYST; implementers receive client/spec only",
+  "files": [
+    {
+      "path": "db/localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "db/modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/CityStateGreetingPopup.xml",
+      "bytes": 6899,
+      "sha256": "95fce964cad0c7ab2d303994ffc2f8e6fbebf1650bc2a91b2f9681ea39e252d3"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "bytes": 9027,
+      "sha256": "453d3521804cd11dd807723560d81a86621182dce4aeba2e07b562b6174b7efd"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_context.xml",
+      "bytes": 5652,
+      "sha256": "b2a0fee157ac113e8e091e338c11ccd2a23dc8246134388c59a166533de47b80"
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitList.xml",
+      "bytes": 7305,
+      "sha256": "6521eea174a240b5a62e004969c10eec847c747762c24b69eb227380c85ab97c"
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitMemberOverlay.xml",
+      "bytes": 562,
+      "sha256": "cbc84701fa0765c91de9d61f42b6f232fa8886bb8296143635310756137de27e"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+      "bytes": 2968,
+      "sha256": "ccd77722a3087314f6dc71f56ae82bff1e8ef885d54b5dc301f4f8ff4d3caf80"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "bytes": 6604,
+      "sha256": "5efa549540384208614b172ef0c994dde35f025d25471947efd991f53c162769"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.xml",
+      "bytes": 2862,
+      "sha256": "e12dbfb43f7bf21b2990cb4016bd99ac977450ab35e1efb4086cfd76ff4f4d38"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "bytes": 10892,
+      "sha256": "664741cad02c3bb46895c8f14bfddd2ea9e8fe740edffe776d6b8dab3f9d785d"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.xml",
+      "bytes": 150876,
+      "sha256": "297c2e94fc58b3079edd9074f00aff6c66166ab1d84f3da303ca45d8405d829b"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "bytes": 17206,
+      "sha256": "99bd3543bd438642e70f56d8328cdb1acd2830faf87cf0d375dd1ce6ab446cce"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "bytes": 78196,
+      "sha256": "22af2b7da66e735ebe98fe0f1d6f607d9d99992fc691ab89fe04108e25a0dee8"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GPList.xml",
+      "bytes": 14781,
+      "sha256": "0225021d2ab631e77064499623e16d1f492bb853096cdec01e29d8d90c76413e"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/MilitaryOverview.xml",
+      "bytes": 15321,
+      "sha256": "ed67fa5ec1c12b5a59b677cecef770c59af45e987ffc1d1f3cda28bf0f29b28b"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.xml",
+      "bytes": 33293,
+      "sha256": "2eb2f6d3e03ed7a4b0f3b216399c5c603779e56b4bc06ada827f9b8cb57b4324"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "bytes": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "bytes": 10075,
+      "sha256": "adcbbfe06c5788ddd5d246daa10457f621dded823e6d12bfc35ba02c84653718"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "bytes": 16377,
+      "sha256": "b35e3ae28ea9d77e8e648257533b59fd84e47edd5eb814b2b875177e8f8e9b57"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.xml",
+      "bytes": 26290,
+      "sha256": "d5795155426821d5640f790bfe342dce8a45e2ba45e191493d7b26e059c87c95"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "bytes": 36134,
+      "sha256": "8c3a232b7220809994d0a4b290a08f6ab2076d0cf835942de1e90a394e8c6e0d"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.xml",
+      "bytes": 4813,
+      "sha256": "34fff37c24ee3602ffc0c19236f29c3573db79c6a259ca768e8d5f62da0e7b7a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "bytes": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "bytes": 13885,
+      "sha256": "dec92e375dbbdbace34c90ccf67f02f587ea4b57214cf085a2c05c8d65731eca"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "bytes": 6624,
+      "sha256": "2851a54c42e7737c9c799f962ad7865ff211da23e29b94c81c1f4d3cf4239c51"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ProductionPopup.xml",
+      "bytes": 19160,
+      "sha256": "d507b2876a518750e515528529dc0c88c7566f45310693131a03c2a1a4e888fc"
+    },
+    {
+      "path": "game/CivilizationV_DX11.exe",
+      "bytes": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "identity_source": "copied executable; static only"
+    },
+    {
+      "path": "repo/uiscale/civ5_uiscale.pyw",
+      "bytes": 34287,
+      "sha256": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1"
+    },
+    {
+      "path": "repo/uiscale/civ5_uismooth.py",
+      "bytes": 9811,
+      "sha256": "6f5aaaa7ac417ee2900a9f3f66c83e73f620b7fc4de8575120412bd8756de7ed"
+    },
+    {
+      "path": "sdk/10.0.19041.0/um/d3d11.h",
+      "bytes": 542074,
+      "sha256": "638d8b76d1e4670a8a29a708fc0d0a123e7ada587b08f44d33867509e3ece4f7"
+    }
+  ],
+  "families": [
+    {
+      "family": "C4-STEXTUREBAR",
+      "contract": "contracts/c4s-texturebar.md",
+      "vectors": "contract-vectors/c4s-texturebar.json",
+      "computational": true,
+      "vector_count": 96,
+      "rules": [
+        {
+          "id": "C4-STEXTUREBAR-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR; UI-C4S-IMAGE",
+          "vectors": 3
+        },
+        {
+          "id": "C4-STEXTUREBAR-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR",
+          "vectors": 6
+        },
+        {
+          "id": "C4-STEXTUREBAR-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR",
+          "vectors": 8
+        },
+        {
+          "id": "C4-STEXTUREBAR-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR; UI-C4S-IMAGE",
+          "vectors": 3
+        },
+        {
+          "id": "C4-STEXTUREBAR-05",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR",
+          "vectors": 8
+        },
+        {
+          "id": "C4-STEXTUREBAR-06",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR",
+          "vectors": 12
+        },
+        {
+          "id": "C4-STEXTUREBAR-07",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR",
+          "vectors": 6
+        },
+        {
+          "id": "C4-STEXTUREBAR-08",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR; UI-C4S-IMAGE",
+          "vectors": 3
+        },
+        {
+          "id": "C4-STEXTUREBAR-09",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-MUTATION; UI-C4S-STATE",
+          "vectors": 6
+        },
+        {
+          "id": "C4-STEXTUREBAR-10",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-IMAGE",
+          "vectors": 12
+        },
+        {
+          "id": "C4-STEXTUREBAR-11",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR; UI-C4S-RENDER; UI-C4S-PIPELINE",
+          "vectors": 3
+        },
+        {
+          "id": "C4-STEXTUREBAR-12",
+          "provenance": "CORPUS",
+          "evidence": "UnitPanel.xml:143; UnitPanel.lua:335-364",
+          "vectors": 5
+        },
+        {
+          "id": "C4-STEXTUREBAR-13",
+          "provenance": "DATA",
+          "evidence": "c4s-data.json texture_candidates; texture-and-font-formats.md",
+          "vectors": 3
+        },
+        {
+          "id": "C4-STEXTUREBAR-14",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR",
+          "vectors": 18
+        },
+        {
+          "id": "C4-STEXTUREBAR-15",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-TEXTUREBAR; UI-C4S-RENDER; UI-C4S-STATE",
+          "vectors": 3
+        },
+        {
+          "id": "C4-STEXTUREBAR-16",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4S-PIPELINE",
+          "vectors": 0
+        },
+        {
+          "id": "C4-STEXTUREBAR-17",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4S-MUTATION",
+          "vectors": 0
+        },
+        {
+          "id": "C4-STEXTUREBAR-18",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-PIPELINE",
+          "vectors": 4
+        },
+        {
+          "id": "C4-STEXTUREBAR-19",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-PIPELINE",
+          "vectors": 11
+        },
+        {
+          "id": "C4-STEXTUREBAR-20",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-PIPELINE; UI-C4S-IMAGE",
+          "vectors": 4
+        },
+        {
+          "id": "C4-STEXTUREBAR-21",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-PIPELINE",
+          "vectors": 4
+        },
+        {
+          "id": "C4-STEXTUREBAR-22",
+          "provenance": "CORPUS",
+          "evidence": "repo/uiscale/civ5_uiscale.pyw:173-215,523-549; repo/uiscale/civ5_uismooth.py:86-150; C2-SCALE-07/09/11; C4-STEXTUREBAR-18",
+          "vectors": 4
+        }
+      ]
+    },
+    {
+      "family": "C4-SBAR",
+      "contract": "contracts/c4s-bar.md",
+      "vectors": "contract-vectors/c4s-bar.json",
+      "computational": true,
+      "vector_count": 30,
+      "rules": [
+        {
+          "id": "C4-SBAR-01",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-STATE",
+          "vectors": 3
+        },
+        {
+          "id": "C4-SBAR-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-STATE; UI-C4A-PROGRESS-XML",
+          "vectors": 3
+        },
+        {
+          "id": "C4-SBAR-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-STATE; UI-C4Q-BAR-PIECES; UI-C4Q-BAR-DRAW",
+          "vectors": 6
+        },
+        {
+          "id": "C4-SBAR-04",
+          "provenance": "CORPUS",
+          "evidence": "TopPanel.xml:43-47,55-59,67-71,88-92,145-149",
+          "vectors": 5
+        },
+        {
+          "id": "C4-SBAR-05",
+          "provenance": "DATA",
+          "evidence": "c4s-data.json inherited_top_panel; c4q-data.json bars",
+          "vectors": 10
+        },
+        {
+          "id": "C4-SBAR-06",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4Q-BAR; MEASURE-C4S-PIPELINE",
+          "vectors": 0
+        },
+        {
+          "id": "C4-SBAR-07",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-PIPELINE; UI-C4S-STATE",
+          "vectors": 3
+        }
+      ]
+    },
+    {
+      "family": "C4-SPROGRESS",
+      "contract": "contracts/c4s-progress.md",
+      "vectors": "contract-vectors/c4s-progress.json",
+      "computational": true,
+      "vector_count": 15,
+      "rules": [
+        {
+          "id": "C4-SPROGRESS-01",
+          "provenance": "CORPUS",
+          "evidence": "c4s-data.json screen_hud and m2_context_controls; M2 manifests; selected XML",
+          "vectors": 3
+        },
+        {
+          "id": "C4-SPROGRESS-02",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-METER; UI-C4C-METER",
+          "vectors": 3
+        },
+        {
+          "id": "C4-SPROGRESS-03",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-METER; C4-WIDGETS-13",
+          "vectors": 4
+        },
+        {
+          "id": "C4-SPROGRESS-04",
+          "provenance": "BINARY",
+          "evidence": "UI-C4S-METER; UI-C4C-METER; C4-WIDGETS-14",
+          "vectors": 5
+        },
+        {
+          "id": "C4-SPROGRESS-05",
+          "provenance": "UNKNOWN",
+          "evidence": "MEASURE-C4S-METER; C4-WIDGETS-15",
+          "vectors": 0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "families": 3,
+    "rules": 34,
+    "resolved_rules": 30,
+    "vectors": 141
+  }
+}

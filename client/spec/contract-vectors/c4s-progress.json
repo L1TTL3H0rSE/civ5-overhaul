@@ -1,0 +1,655 @@
+{
+  "schema": 1,
+  "family": "C4-SPROGRESS",
+  "profile": "C4s ANALYST; finite bounded control submissions; UI behavior NOT RUN",
+  "vectors": [
+    {
+      "id": "C4-SPROGRESS.inventory-Bar",
+      "rules": [
+        "C4-SPROGRESS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "c4s-data.json screen_hud and m2_context_controls"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "scope": "M2 selected screen HUD",
+        "control_class": "Bar"
+      },
+      "expected": {
+        "declarations": 10,
+        "broader_context_declarations": 37,
+        "ids": [
+          "ScienceBarShadow",
+          "ScienceBar",
+          "CultureBarShadow",
+          "CultureBar",
+          "FaithBarShadow",
+          "FaithBar",
+          "HappyBarShadow",
+          "HappyBar",
+          "GpBarShadow",
+          "GpBar"
+        ],
+        "live_instance_count": "not established by declarations"
+      }
+    },
+    {
+      "id": "C4-SPROGRESS.inventory-TextureBar",
+      "rules": [
+        "C4-SPROGRESS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "c4s-data.json screen_hud and m2_context_controls"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "scope": "M2 selected screen HUD",
+        "control_class": "TextureBar"
+      },
+      "expected": {
+        "declarations": 5,
+        "broader_context_declarations": 29,
+        "ids": [
+          "XPMeter",
+          "BuildMeter",
+          "GrowthMeter",
+          "HealthMeter",
+          "WorkerProgressBar"
+        ],
+        "live_instance_count": "not established by declarations"
+      }
+    },
+    {
+      "id": "C4-SPROGRESS.inventory-Meter",
+      "rules": [
+        "C4-SPROGRESS-01"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "c4s-data.json screen_hud and m2_context_controls"
+      ],
+      "assets": [
+        "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+        "mods/(1) Community Patch/Core Files/Overrides/TechPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "scope": "M2 selected screen HUD",
+        "control_class": "Meter"
+      },
+      "expected": {
+        "declarations": 3,
+        "broader_context_declarations": 8,
+        "ids": [
+          "EndTurnTimeMeter",
+          "EndTurnTimeMeter_TurnEnded",
+          "ResearchMeter"
+        ],
+        "live_instance_count": "not established by declarations"
+      }
+    },
+    {
+      "id": "C4-SPROGRESS.meter-defaults-0",
+      "rules": [
+        "C4-SPROGRESS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_primary_color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "xml_ShadowAlpha": null,
+        "xml_HasShadow": false,
+        "xml_ShadowColor": null
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stored_shadow_alpha": 0.5,
+        "shadow_enabled": false,
+        "enabled_shadow_rgba": null,
+        "four_half_images_share_texture": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-defaults-1",
+      "rules": [
+        "C4-SPROGRESS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_primary_color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "xml_ShadowAlpha": null,
+        "xml_HasShadow": true,
+        "xml_ShadowColor": "0,0,0,100"
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "primary_rgba": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stored_shadow_alpha": 0.5,
+        "shadow_enabled": true,
+        "enabled_shadow_rgba": [
+          1,
+          1,
+          1,
+          0.5
+        ],
+        "four_half_images_share_texture": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-defaults-2",
+      "rules": [
+        "C4-SPROGRESS-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "resolved_primary_color": [
+          1,
+          0.5,
+          0.25,
+          0.25
+        ],
+        "xml_ShadowAlpha": 0.75,
+        "xml_HasShadow": true,
+        "xml_ShadowColor": "255,255,255,99"
+      },
+      "expected": {
+        "p": 0,
+        "q": 0,
+        "primary_rgba": [
+          1,
+          0.5,
+          0.25,
+          0.25
+        ],
+        "stored_shadow_alpha": 0.75,
+        "shadow_enabled": true,
+        "enabled_shadow_rgba": [
+          1,
+          0.5,
+          0.25,
+          0.75
+        ],
+        "four_half_images_share_texture": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-halves-100",
+      "rules": [
+        "C4-SPROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize",
+        "size": [
+          100,
+          100
+        ],
+        "shadow_enabled": true
+      },
+      "expected": {
+        "half_extent": [
+          50,
+          100
+        ],
+        "right_placement": [
+          50,
+          0
+        ],
+        "primary_right_source_origin": [
+          50,
+          0
+        ],
+        "shadow_right_source_origin": [
+          50.0,
+          0
+        ],
+        "left_placement": [
+          0,
+          0
+        ],
+        "left_source_origin": [
+          0,
+          0
+        ],
+        "final_radial_coverage": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-halves-5",
+      "rules": [
+        "C4-SPROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize",
+        "size": [
+          5,
+          7
+        ],
+        "shadow_enabled": true
+      },
+      "expected": {
+        "half_extent": [
+          3,
+          7
+        ],
+        "right_placement": [
+          3,
+          0
+        ],
+        "primary_right_source_origin": [
+          3,
+          0
+        ],
+        "shadow_right_source_origin": [
+          2.5,
+          0
+        ],
+        "left_placement": [
+          0,
+          0
+        ],
+        "left_source_origin": [
+          0,
+          0
+        ],
+        "final_radial_coverage": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-halves-269",
+      "rules": [
+        "C4-SPROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize",
+        "size": [
+          269,
+          7
+        ],
+        "shadow_enabled": true
+      },
+      "expected": {
+        "half_extent": [
+          135,
+          7
+        ],
+        "right_placement": [
+          135,
+          0
+        ],
+        "primary_right_source_origin": [
+          135,
+          0
+        ],
+        "shadow_right_source_origin": [
+          134.5,
+          0
+        ],
+        "left_placement": [
+          0,
+          0
+        ],
+        "left_source_origin": [
+          0,
+          0
+        ],
+        "final_radial_coverage": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-halves-220",
+      "rules": [
+        "C4-SPROGRESS-03"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "phase": "initialize",
+        "size": [
+          220,
+          220
+        ],
+        "shadow_enabled": true
+      },
+      "expected": {
+        "half_extent": [
+          110,
+          220
+        ],
+        "right_placement": [
+          110,
+          0
+        ],
+        "primary_right_source_origin": [
+          110,
+          0
+        ],
+        "shadow_right_source_origin": [
+          110.0,
+          0
+        ],
+        "left_placement": [
+          0,
+          0
+        ],
+        "left_source_origin": [
+          0,
+          0
+        ],
+        "final_radial_coverage": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-order-0",
+      "rules": [
+        "C4-SPROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER",
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "p": 0,
+        "q": 0,
+        "shadow_enabled": true,
+        "inherited_opacity": 0.5,
+        "branch_alpha": 0.5
+      },
+      "expected": {
+        "submission_order": [
+          "right_shadow",
+          "right_primary",
+          "children"
+        ],
+        "branch_opacity": 0.25,
+        "visible_radial_pixels": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-order-1",
+      "rules": [
+        "C4-SPROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER",
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "p": 0.25,
+        "q": 0.75,
+        "shadow_enabled": true,
+        "inherited_opacity": 0.5,
+        "branch_alpha": 0.5
+      },
+      "expected": {
+        "submission_order": [
+          "right_shadow",
+          "left_shadow",
+          "right_primary",
+          "children"
+        ],
+        "branch_opacity": 0.25,
+        "visible_radial_pixels": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-order-2",
+      "rules": [
+        "C4-SPROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER",
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "p": 0.5,
+        "q": 0.25,
+        "shadow_enabled": true,
+        "inherited_opacity": 0.5,
+        "branch_alpha": 0.5
+      },
+      "expected": {
+        "submission_order": [
+          "right_shadow",
+          "right_primary",
+          "left_primary",
+          "children"
+        ],
+        "branch_opacity": 0.25,
+        "visible_radial_pixels": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-order-3",
+      "rules": [
+        "C4-SPROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER",
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "p": 1,
+        "q": 1,
+        "shadow_enabled": true,
+        "inherited_opacity": 0.5,
+        "branch_alpha": 0.5
+      },
+      "expected": {
+        "submission_order": [
+          "right_shadow",
+          "left_shadow",
+          "right_primary",
+          "left_primary",
+          "children"
+        ],
+        "branch_opacity": 0.25,
+        "visible_radial_pixels": "unqualified"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-SPROGRESS.meter-order-4",
+      "rules": [
+        "C4-SPROGRESS-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4S-METER",
+        "UI-C4C-METER"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scale": 1,
+        "p": 0.75,
+        "q": 0,
+        "shadow_enabled": false,
+        "inherited_opacity": 0.5,
+        "branch_alpha": 0.5
+      },
+      "expected": {
+        "submission_order": [
+          "right_primary",
+          "left_primary",
+          "children"
+        ],
+        "branch_opacity": 0.25,
+        "visible_radial_pixels": "unqualified"
+      },
+      "confidence": "high"
+    }
+  ]
+}

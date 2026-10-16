@@ -31,3 +31,12 @@ Flip initialization-rate vectors use exactly representable ratios. The
 Speed/(FrameCount-1) formula expresses the normalized rate; bitwise rounding
 of nonrepresentable ratios and phase-to-frame conversion are not asserted.
 The two original sheets/speeds remain in rule 03 and the frontier inventory.
+
+## C4s addendum
+
+[C4s progress](c4s-progress.md) freshly confirms rules 12/13 and the bounded
+draw ordering of rule 14 for the same executable identity. The screen-HUD
+Meter declarations are ResearchMeter and two EndTurnTimeMeter variants;
+ShadowColor is not their shadow-alpha input. Rule 15 remains open. This check
+does not transfer Meter defaults to [TextureBar](c4s-texturebar.md), which has
+a working ShadowColor reader and a different crop/second-piece state machine.

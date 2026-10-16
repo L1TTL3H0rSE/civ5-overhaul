@@ -37,3 +37,18 @@ Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
 ## C4q addendum
 
 [C4q Bar](c4q-bar.md) narrows rule 11 for the ten ordinary TopPanel Bar siblings: colored Box pieces, optional BGColor, Up foreground geometry and source draw order. GPU blending/coverage, TextureBar cropping and Meter shaders are not newly qualified. The original vectors remain unchanged.
+
+## C4s addendum
+
+[TextureBar](c4s-texturebar.md) narrows rules 10/11 with constructor/XML
+defaults, independent primary/second crop state, all four directions, UV
+normalization, shadow enable/order/color, direct Size/Offset mutation and the
+native sampler request. Initialized p=0 is not a SetPercent(0) draw; Up/Left
+source intervals end at TextureOffset. [Bar](c4s-bar.md) qualifies its distinct
+defaults and preserves C4q; [progress](c4s-progress.md) rechecks Meter defaults
+and half geometry. C4s also links the native shader and conditional clipped
+smooth lookup and qualifies the ordinary screen-UI blend equation. Actual
+owner resource/dispatch, GPU output precision, invalid inputs and
+Meter radial pixels retain named UNKNOWN proposals. Existing rules/vectors
+remain historical evidence; the [C4s contract](../c4s-contract.md) states the
+bounded replacement for each previously open control-state question.
