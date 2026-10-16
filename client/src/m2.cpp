@@ -13,6 +13,7 @@
 namespace c3 {
 void startCoreTrace(LuaHost &host);
 void m3CheckLocale(LuaHost &host);
+void c4pInstallArtInfo(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 J m2DrawManifest(UI &ui);
 static double seconds() {
@@ -224,6 +225,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     LuaHost lua(ui);
     core.bind(lua);
     lua.initializeCoreFramework();
+    c4pInstallArtInfo(lua);
     lua.checkCoreBridges();
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"core_busy\":false,\"city_screen_up\":false}");
     // Client-owned capture state is distinct from the save and copied native gameplay state.

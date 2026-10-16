@@ -3,6 +3,12 @@ namespace c3 {
 int LuaHost::unicodeCall(lua_State *L, const std::string &name) {
     if (!nativeEnabled() || name.substr(0, 7) != "Locale.") return -1;
     std::string method = name.substr(7);
+    if (method == "GetHotKeyDescription") {
+        if (!lua_gettop(L)) return 0;
+        std::string key = luaL_checkstring(L, 1);
+        if (key != "KB_F10") return 0;
+        lua_pushliteral(L, "F10"); return 1;
+    }
     if (method == "IsNilOrEmpty" && lua_isnoneornil(L, 1)) { lua_pushboolean(L, 1); return 1; }
     if (method == "ToNumber" || method == "ToCurrency" || method == "ToRomanNumeral" || method == "ToSpellout" || method == "ToOrdinal") {
         double value = luaL_checknumber(L, 1); std::string pattern = method == "ToNumber" ? luaL_checkstring(L, 2) : "";

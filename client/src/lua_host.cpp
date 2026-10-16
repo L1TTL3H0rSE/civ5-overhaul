@@ -7,6 +7,7 @@ int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
 void c4lGameEventsNamespace(LuaHost &host, lua_State *L);
+void c4pInstallNumberFormat(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 static void callsite(lua_State *L, J &record) {
     lua_Debug where;
@@ -364,6 +365,7 @@ void LuaHost::installCL8Providers() {
     }
     lua_getglobal(state, "Locale"); lua_getfield(state, -1, "ConvertTextKey");
     lua_pushcclosure(state, checkedLocaleKey, 1); lua_setfield(state, -2, "ConvertTextKey"); lua_pop(state, 1);
+    c4pInstallNumberFormat(*this);
     providerState["cl8_installed"] = true;
     c4lGameEventsNamespace(*this, state); lua_setglobal(state, "GameEvents");
     Install connect = (Install)GetProcAddress(library, "civ5core_lua_connect_gameevents");
@@ -1046,10 +1048,16 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         }
         if (method == "SetColorByName") {
             std::string palette = luaL_checkstring(L, at);
-            require(n->type == "Label" && n->assigned && (palette == "Green_Chat" || palette == "Magenta_Chat"),
+            require(n->type == "Label" && n->assigned && (nativeEnabled() || palette == "Green_Chat" || palette == "Magenta_Chat"),
                     "UNKNOWN named palette outside initialized C2f label contract");
-            require(ui.palettes.count(palette) && ui.palettes[palette].size() == 4, "named font palette missing");
-            for (int i = 0; i < 4; ++i) n->palette[i] = ui.palettes[palette][i];
+            if (ui.palettes.count(palette)) {
+                require(ui.palettes[palette].size() == 4, "named font palette requires four colors");
+                for (int i = 0; i < 4; ++i) n->palette[i] = ui.palettes[palette][i];
+            } else {
+                // C4o's unchanged loose-XML registrations: miss copies the context default, never a scalar color.
+                require(nativeEnabled() && n->owner, "named font palette missing");
+                for (int i = 0; i < 4; ++i) n->palette[i] = n->owner->palette[i];
+            }
             ui.calculate(n); return 0;
         }
         if (method == "GetText") {

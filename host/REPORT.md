@@ -1,3 +1,61 @@
+# C4p
+
+**PARTIAL — IMPLEMENTER 14a, `codex/C4p`, relaunch r2, pinned final CL8.**
+Fresh main/C5d baseline is 110/125; final original-Lua/DATA M2 is **115/125**,
+preserving all inherited 110. Gained rows **14/37/77/78/118**. All 22 addins
+execute; 20 root chunks complete. Remaining IDs are **7,16,19,20,35,71,76,103,104,110**.
+
+F10, Button RGBA, palette fallback, era portraits and CL8 grouping/literal-percent
+receivers execute. Eligible declared Denmark and Mongol Paks supply their exact
+DATA; ArtInfo is built from actual SQL/seven hashed XML sources with flags2 and
+scale/count 1/1. All six registries match C4j plus C4l's explicit correction.
+Original art startup mode remains unobserved. Inherited TextButton bounds and
+the original stack/reanchor/bar-width sequence are verified; no source injection.
+
+M1 **707/707**, self-test and three P2 `8f206612…` hashes remain. C4 is
+**1607 PASS / 0 FAIL / 233 NOT RUN of 1840**; SV is **915/22/131 of 1068**,
+unchanged. Default/c4o/c7c suites/self-tests pass as schema validation only.
+Final executable is `b302e72314ea1c397f15d69b256ad1d23703f98719ad3e236c51d442586638e2`.
+All 134 current build inputs match. One Lua and the CL8 install order are retained.
+
+The exact C5d T128 pending observation remains
+`10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c`.
+First leader dispatch still stops at `GameplayUtilities.lua:24 ->
+PreGame.GetLeaderName(9)`. **0 UI answers / 0 actions**; C5D-PREGAME-PENDING,
+later decisions and turn/parity acceptance are not C4p completions.
+
+All six P2 previews were personally inspected: three normal HUD and three SV,
+1917x1060 previews from 3834x2120 originals, each phase byte/pixel stable.
+There are **93 drawn viewport HUD controls per frame**, with values and hashes
+in evidence and per-frame JSON. Normal hash `8cf1e9ca…`; SV hash `2d023cab…`.
+SV is a read-only T128 capture: resume NOT CALLED, no commands, state unchanged,
+with the inherited declared C6 camera.
+
+Visible numbers include science +16/7, culture +12/36, faith +16/30, gold +14/62,
+happiness 96% (27/14), supply 3/13, trade 0/1, resources 2/0/2, tourism +0,
+GP 187, Turn 128 and 800 BC. **Full HUD/no-overlap acceptance is not met**:
+normal world and minimap are black, SV minimap is empty, city-name banners and
+progress bars are absent, turn/resources overlap raw `TXT_KEY_IGE_IGE`, and
+notification border markers are superposed. Original-game pixel comparison is NOT RUN.
+
+Independent later causes remain: zero-height scroll ratio (16), BC-tagged
+Blank.dds's missing required index (19), real Network.IsPlayerConnected state
+(20), CL8 locale missing argument (71), and explicit raster/stack limits (103).
+Engine-owned 7/35/104 and deferred 76/110 remain. See the precise contracts and
+next measurements in [C4p gaps](../client/spec/c4p-open-questions.md).
+
+Resource policy is C>=30/E>=100 GiB and free commit>=6144 MiB; all own heavy/native
+steps were serial. 258 memory/736 disk admissions, **zero actual waits**; minima
+19998.66 MiB free commit, C65.90/E513.67 GiB. Owned E file allocation is about
+12.815 GiB, below 80 GiB. Existing E junction retained; new runs/previews and status
+bytes are on E. The requested main-tree status path is a file symlink.
+
+14a complied: no host analysis, Firaxis binary inspection, original game, x86,
+Computer Use, downloads, protected edits, deletion, process killing, push or merge.
+All failed setup/test attempts are retained and distinguished from completed runs.
+Review is implementer/Ponytail self-review, not independent acceptance.
+[Evidence](../stand/evidence/c4p-m2.json), [previews](work/astra/20261016-c4p/).
+
 # C5d
 
 **PARTIAL — IMPLEMENTER 14a, `codex/C5d`, relaunch r3, pinned final CL8.**

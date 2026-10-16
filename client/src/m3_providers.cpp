@@ -85,6 +85,39 @@ static J iconPair(const J &unit, const J &art, bool portrait) {
     require(source[index].type == J::Number && source[atlas].type == J::String, "C4l icon pair unavailable");
     J result = J::array(); result.add(source[index]); result.add(source[atlas]); return result;
 }
+static J eraUnitArt(const std::string &base, int current, const J &eras, int last, const J &rows, J &attempts) {
+    std::map<int, std::string> prefixes;
+    for (size_t i = 0; i < eras.a.size(); ++i) {
+        require(eras[i]["ID"].type == J::Number && eras[i]["ArtPrefix"].type == J::String, "C4o era metadata required");
+        std::string prefix = eras[i]["ArtPrefix"].str(); size_t begin = prefix.find_first_not_of(" \t\r\n"), end = prefix.find_last_not_of(" \t\r\n");
+        prefix = begin == std::string::npos ? "" : prefix.substr(begin, end-begin+1);
+        for (size_t c = 0; c < prefix.size(); ++c) {
+            require((unsigned char)prefix[c] < 128, "C4o bounded ASCII era ArtPrefix required");
+            if (prefix[c] >= 'a' && prefix[c] <= 'z') prefix[c] -= 'a'-'A';
+        }
+        prefixes[(int)eras[i]["ID"].num()] = prefix;
+    }
+    require(current >= 0 && prefixes.count(current), "C4o real owner-team era missing from DATA");
+    std::map<std::string, J> art;
+    for (size_t i = 0; i < rows.a.size(); ++i) if (!art.count(rows[i]["Type"].str())) art[rows[i]["Type"].str()] = rows[i];
+    J selected; int matched = -1; attempts = J::array();
+    for (int era = current; era >= 0; --era) {
+        require(prefixes.count(era), "C4o era registry gap");
+        std::string name = base + "_" + prefixes[era]; attempts.add(name);
+        if (art.count(name)) { selected = art[name]; matched = era; break; }
+    }
+    if (current >= last && matched < current) {
+        std::string name = base + "_LATE"; attempts.add(name);
+        if (art.count(name)) selected = art[name];
+    }
+    if (selected.type == J::Null) { attempts.add(base); if (art.count(base)) selected = art[base]; }
+    if (selected.type == J::Null) {
+        attempts.add("ART_DEF_UNIT_SPEARMAN");
+        if (art.count("ART_DEF_UNIT_SPEARMAN")) selected = art["ART_DEF_UNIT_SPEARMAN"];
+    }
+    require(selected.type == J::Object, "MEASURE-C4O-UNIT-ERA: no requested or fallback art record");
+    return unitArtRow(selected);
+}
 J c4lUnitIconsVector(Vfs &base,const J &in) {
     J out=J::object(),unit,art;
     if(in.has("SQL_PortraitIndex")) {
@@ -108,8 +141,8 @@ J c4lUnitIconsVector(Vfs &base,const J &in) {
 int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait) {
     require(host.coreHandle && host.coreFailure.empty() && owner >= 0 && owner < 64, "C4l icon requires a live owner");
     J unit = host.dataRow("Units", type);
-    require(unit.type == J::Object && unit["UnitArtInfoEraVariation"].type == J::Number && unit["UnitArtInfoEraVariation"].num() == 0,
-        "MEASURE-C4L-UNIT-ART-ERA: only loaded no-era unit art is qualified");
+    require(unit.type == J::Object && unit["UnitArtInfoEraVariation"].type == J::Number, "C4o loaded unit art metadata required");
+    bool eraVariation = unit["UnitArtInfoEraVariation"].num() != 0;
     J native = nativeRead(host, L, "local p=assert(Players["+J(owner).dump()+"]); assert(p:GetID()=="+J(owner).dump()+"); return {civilization=p:GetCivilizationType(),minor=p:IsMinorCiv(),minor_type=p:IsMinorCiv() and p:GetMinorCivType() or -1}");
     require(native["civilization"].type == J::Number && native["minor"].type == J::Bool, "C4l real owner identity missing");
     require(unit["UnitArtInfoCulturalVariation"].type == J::Number && unit["UnitArtInfo"].type == J::String,
@@ -120,8 +153,19 @@ int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait) 
         require(civ["ArtStyleSuffix"].type == J::String, "C4l owner art suffix provider missing");
         native["art_suffix"] = civ["ArtStyleSuffix"];
     }
-    J candidates = unitArtCandidates(unit["UnitArtInfo"].str(), unit["UnitArtInfoCulturalVariation"].num()!=0, native["art_suffix"]);
-    J art = findUnitArt(host.dataView(), candidates);
+    J candidates, art;
+    if (eraVariation) {
+        require(unit["UnitArtInfoCulturalVariation"].num() == 0, "MEASURE-C4O-UNIT-ERA: combined culture/era remains unqualified");
+        J team = nativeRead(host, L, "local p=assert(Players["+J(owner).dump()+"]); local id=p:GetTeam(); local t=assert(Teams[id]); return {team=id,era=t:GetCurrentEra()}");
+        require(team["team"].type == J::Number && team["era"].type == J::Number, "C4o real owner-team era required");
+        native["team"] = team["team"]; native["era"] = team["era"];
+        art = eraUnitArt(unit["UnitArtInfo"].str(), (int)team["era"].num(),
+            host.dataView().query("SELECT ID,ArtPrefix FROM Eras ORDER BY ID"), host.define("LAST_UNIT_ART_ERA"),
+            host.dataView().query("SELECT * FROM ArtDefine_UnitInfos ORDER BY rowid"), candidates);
+    } else {
+        candidates = unitArtCandidates(unit["UnitArtInfo"].str(), unit["UnitArtInfoCulturalVariation"].num()!=0, native["art_suffix"]);
+        art = findUnitArt(host.dataView(), candidates);
+    }
     J result = iconPair(unit, art, portrait), trace = J::object();
     trace["unit_type"] = type; trace["owner"] = owner; trace["native_owner"] = native;
     trace["candidates"] = candidates; trace["resolved_art"] = art; trace["portrait"] = portrait; trace["result"] = result;
@@ -130,6 +174,19 @@ int m3UnitIcon(LuaHost &host, lua_State *L, int type, int owner, bool portrait) 
     host.push(L, result[0]); host.push(L, result[1]); return 2;
 }
 void m3ProviderSelfTest() {
+    J eraData = jsonFile("client/spec/c4o-unit-art.json");
+    require(eraData["selections"].a.size() == 120, "C4o 120 DATA projections required");
+    for (size_t i = 0; i < eraData["selections"].a.size(); ++i) {
+        const J &test = eraData["selections"][i]; J unit, attempts;
+        for (size_t u = 0; u < eraData["units"].a.size(); ++u)
+            if (eraData["units"][u]["ID"].num() == test["unit_id"].num()) unit = eraData["units"][u];
+        require(unit.type == J::Object, "C4o projection unit present");
+        J art = eraUnitArt(unit["UnitArtInfo"].str(), (int)test["owner_team_era"].num(), eraData["eras"],
+            (int)eraData["last_unit_art_era"].num(), eraData["art"], attempts);
+        require(attempts.dump() == test["attempts"].dump() && art["Type"].str() == test["selected_art"].str(), "C4o candidate order/selection");
+        require(iconPair(unit, art, true).dump() == test["portrait"].dump() && iconPair(unit, art, false).dump() == test["flag"].dump(),
+            "C4o independent era portrait/flag overrides");
+    }
     J session; sessionReset(session, 0); sessionWait(session, true);
     require(!session["waiting"].boolean() && session["kicked"].a.size() == 64, "C4l explicit SP reset/wait");
     session["members"].add(1); sessionWait(session, true); require(session["waiting"].boolean(), "C4l two eligible participants wait");

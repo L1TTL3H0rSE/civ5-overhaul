@@ -49,7 +49,8 @@ def check(step, build=True):
     shutil.copytree(OUT / 'vectors', directory / 'vectors', copy_function=copy_file)
     vectors = vector_accounting(REPO / 'client/spec/contract-vectors', directory / 'vectors', 707)
     write(directory / 'vector-accounting.json', vectors)
-    run('self-test', [OUT / 'client.exe', '--self-test', '--profile', OUT / 'c3c-profile.json'], (0, 1))
+    run('self-test', [OUT / 'client.exe', '--self-test', '--profile', OUT / 'c3c-profile.json',
+                      '--install', GAME, '--mods', MODS], (0, 1))
     started = run('capture', [OUT / 'client.exe', '--install', GAME, '--mods', MODS,
         '--profile', OUT / 'c3c-profile.json', '--physical', '3834x2120', '--m1',
         '--screenshot', directory / 'menu.png'], (0, 2))

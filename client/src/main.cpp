@@ -3,6 +3,7 @@
 #include "m3.h"
 #include "sv.h"
 using namespace c3;
+namespace c3 { void c4pSelfTest(UI &ui); }
 static Vec physicalSize(const std::string &value) {
     unsigned w = 0, h = 0;
     char extra;
@@ -28,7 +29,7 @@ int main(int argc, char **argv) {
             m3CommandSelfTest();
             m3ProviderSelfTest();
             modEnableSelfTest();
-            Vfs v("", "", "client/spec", profile);
+            Vfs v(args.count("--install") ? args["--install"] : "", args.count("--mods") ? args["--mods"] : "", "client/spec", profile);
             require(physicalSize("3834x2120").json().dump() == "[3834,2120]", "physical size parser");
             const char *badSizes[] = {"1", "0x2", "-1x2", "2x0", "2x3tail", "2x3x4", "16385x2", "4294967297x1"};
             for (unsigned i = 0; i < sizeof(badSizes) / sizeof(*badSizes); ++i) {
@@ -39,6 +40,7 @@ int main(int argc, char **argv) {
             UI odd(v, 3839, 2159, 2, false);
             require(odd.screen.json().dump() == "[1920,1080]" && odd.scale == 2, "C2-SCALE odd size ceiling");
             UI ui(v, 3840, 2160, 2, false);
+            c4pSelfTest(ui);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));
             Node *b = ui.create(parseXml("<Context ID='B'><Instance Name='Row'><Box ID='RowRoot' Size='10,20'/></Instance>"
                 "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);

@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C4p -->
+**C4p — PARTIAL, IMPLEMENTER 14a, relaunch r2, pinned final CL8.** M2 is **115/125** (was 110), preserving every inherited complete context; 22/22 addins execute and 20 root chunks complete. Gains: 14/37/77/78/118. Covered F10, tint/palette, era portraits, CL8 numeric patterns, declared Denmark/Mongol Paks and normal-mode ArtInfo are exercised through original Lua/DATA. M1 remains 707/707, self-test/P2 `8f206612…`; C4 1607/0/233 and SV 915/22/131 are retained. The first T128 leader-dispatch boundary remains engine-owned; no UI answer or gameplay action is claimed. All run data and previews use E:. [Evidence](../stand/evidence/c4p-m2.json), [remaining causes and visual limits](spec/c4p-open-questions.md).
+<!-- /C4p -->
+
 <!-- C5d -->
 **C5d — PARTIAL, IMPLEMENTER 14a, relaunch r3, pinned CL8.** Fresh gates preserve M1 707/707, self-test, P2 `8f206612…`, SV 1068 outcomes and M2 **110/125** with all inherited 106 and 22 executed addins. T128 TopPanel numbers and 85 native locale checks pass. Original leader dispatch repeats the CL8 refusal at `PreGame.GetLeaderName(9)`: **0/2 UI answers, 0/5 actions; R129→H130 and client/standalone parity NOT RUN**. The first-pending state difference is now proved to be exactly the CL8 23-byte Demographics cache delta, without normalization. New runs/previews stay on C:. [Evidence](../stand/evidence/c5d-m3.json), [gaps](spec/c5d-open-questions.md).
 <!-- /C5d -->
