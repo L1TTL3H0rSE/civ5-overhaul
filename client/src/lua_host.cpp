@@ -1046,10 +1046,16 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         }
         if (method == "SetColorByName") {
             std::string palette = luaL_checkstring(L, at);
-            require(n->type == "Label" && n->assigned && (palette == "Green_Chat" || palette == "Magenta_Chat"),
+            require(n->type == "Label" && n->assigned && (nativeEnabled() || palette == "Green_Chat" || palette == "Magenta_Chat"),
                     "UNKNOWN named palette outside initialized C2f label contract");
-            require(ui.palettes.count(palette) && ui.palettes[palette].size() == 4, "named font palette missing");
-            for (int i = 0; i < 4; ++i) n->palette[i] = ui.palettes[palette][i];
+            if (ui.palettes.count(palette)) {
+                require(ui.palettes[palette].size() == 4, "named font palette requires four colors");
+                for (int i = 0; i < 4; ++i) n->palette[i] = ui.palettes[palette][i];
+            } else {
+                // C4o's unchanged loose-XML registrations: miss copies the context default, never a scalar color.
+                require(nativeEnabled() && n->owner, "named font palette missing");
+                for (int i = 0; i < 4; ++i) n->palette[i] = n->owner->palette[i];
+            }
             ui.calculate(n); return 0;
         }
         if (method == "GetText") {
