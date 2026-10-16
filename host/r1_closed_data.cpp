@@ -240,12 +240,32 @@ static std::string trimText(const std::string& text) {
     return begin == std::string::npos ? "" : text.substr(begin, end - begin + 1);
 }
 #include "cl7_localization.h"
+struct Cl10UnsupportedCase {};
+static bool cl10MissingArgumentEmpty=false;
 static std::string argumentText(const Localization::ParameterArgument& arg, const std::string& transform) {
+    if(cl10MissingArgumentEmpty && arg.m_type==Localization::ParameterArgument::ARGTYPE_STRING
+        && (transform=="upper" || transform=="lower")) {
+        std::string text=arg.m_str->toUTF8();
+        for(size_t i=0;i<text.size();++i) {
+            unsigned char value=(unsigned char)text[i];
+            if(value>=128) throw Cl10UnsupportedCase();
+            if(transform=="upper" && value>='a' && value<='z') text[i]=(char)(value-'a'+'A');
+            if(transform=="lower" && value>='A' && value<='Z') text[i]=(char)(value-'A'+'a');
+        }
+        return text;
+    }
     if(transform.compare(0,7,"plural ")==0 || transform.compare(0,7,"gender ")==0) return cl7Choice(arg,transform);
     if (arg.m_type == Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform == "textkey")) return arg.m_str->toUTF8();
     if(arg.m_type!=Localization::ParameterArgument::ARGTYPE_STRING && (transform.empty() || transform=="number" || transform.compare(0,7,"number ")==0))
         return cl7Number(arg,transform.size()>6?trimText(transform.substr(7)):"",transform.empty());
     r1_unsupported("Localization::String::toUTF8.transform", r1_quote(transform.c_str()).c_str());
+}
+struct Cl10MissingArgument {};
+static void checkTextArgument(unsigned long index,size_t count,const std::string& key,const char* operation) {
+    if(index<=count) return;
+    if(!cl10MissingArgumentEmpty) r1_unsupported(operation,r1_quote(key.c_str()).c_str());
+    r1_call("CL10.Locale.MissingArgument",r1_quote(key.c_str()).c_str());
+    throw Cl10MissingArgument();
 }
 static std::string composeReferences(const char* text, unsigned depth, const std::vector<Localization::ParameterArgument>& arguments) {
     if (depth == 32) r1_unsupported("Localization::String::toUTF8.reference_depth");
@@ -268,9 +288,10 @@ static std::string composeReferences(const char* text, unsigned depth, const std
             char* suffix; unsigned long index = strtoul(key.c_str(), &suffix, 10);
             size_t colon = key.find(':');
             std::string label = key.substr(0, colon);
-            if (!index || index > arguments.size() || (*suffix && *suffix != '_' && *suffix != ':') ||
+            if (!index || (*suffix && *suffix != '_' && *suffix != ':') ||
                 label.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos)
                 r1_unsupported("Localization::String::toUTF8.argument", r1_quote(key.c_str()).c_str());
+            checkTextArgument(index,arguments.size(),key,"Localization::String::toUTF8.argument");
             std::string transform=colon==std::string::npos?"":trimText(key.substr(colon+1));
             std::string value=argumentText(arguments[index-1],transform);
             composed += transform.compare(0,7,"plural ")==0 || transform.compare(0,7,"gender ")==0 ? composeReferences(value.c_str(),depth+1,arguments):value;
@@ -286,9 +307,10 @@ static std::string composeReferences(const char* text, unsigned depth, const std
             parameter.erase(parameter.size() - 1);
             if (!parameter.empty() && parameter[0] == '@') parameter.erase(0, 1);
             char* suffix; unsigned long index = strtoul(parameter.c_str(), &suffix, 10);
-            if (!index || index > arguments.size() || (*suffix && *suffix != '_') ||
+            if (!index || (*suffix && *suffix != '_') ||
                 parameter.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != std::string::npos)
                 r1_unsupported("Localization::String::toUTF8.invocation_argument", r1_quote(key.c_str()).c_str());
+            checkTextArgument(index,arguments.size(),key,"Localization::String::toUTF8.invocation_argument");
             LookupOrigin origin("adapter composeReferences local name");
             Localization::String nested = Localization::Lookup(name.c_str());
             std::vector<Localization::ParameterArgument> forwarded(1, arguments[index - 1]);
@@ -364,7 +386,7 @@ Localization::String Localization::Lookup(const char* key) {
     return result;
 }
 
-extern "C" __declspec(dllexport) const char* Civ5CL7Localize(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
+static const char* localizeText(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
     static std::string result;
     if(!key || count>32 || (count && !args) || form<1) return NULL;
     Localization::String text=Localization::Lookup(key);
@@ -380,4 +402,17 @@ extern "C" __declspec(dllexport) const char* Civ5CL7Localize(const char* key,con
         else return NULL;
     }
     size_t bytes; const char* value=text.toUTF8(bytes,form); result.assign(value,bytes); return result.c_str();
+}
+extern "C" __declspec(dllexport) const char* Civ5CL7Localize(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
+    return localizeText(key,args,count,form);
+}
+extern "C" __declspec(dllexport) const char* Civ5CL10Localize(const char* key,const civ5core_text_argument* args,uint32_t count,int form) {
+    struct Scope {
+        bool previous;
+        Scope():previous(cl10MissingArgumentEmpty) { cl10MissingArgumentEmpty=true; }
+        ~Scope() { cl10MissingArgumentEmpty=previous; }
+    } scope;
+    try { return localizeText(key,args,count,form); }
+    catch(const Cl10MissingArgument&) { return ""; }
+    catch(const Cl10UnsupportedCase&) { r1_call("CL10.Locale.UnqualifiedUnicodeCase");return NULL; }
 }
