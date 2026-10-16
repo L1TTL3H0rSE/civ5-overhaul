@@ -57,6 +57,35 @@ extern "C" __declspec(dllexport) const char* Civ5CL5Command(int player, int enti
         if (entity != -1 || x < 0 || y != -1 || strcmp(symbol,"-") || !n || !cl5Notification(n,x)) return "notification lookup ID absent or dismissed";
         if (type == "notification_dismiss" && !n->MayUserDismiss(x)) return "native MayUserDismiss refuses mandatory notification";
         if (execute) { if (type == "notification_activate") n->Activate(x); else n->Dismiss(x,true); }
+    } else if(type=="great_person_choice" || type=="faith_great_person_choice") {
+        bool faith=type=="faith_great_person_choice";
+        CvUnitEntry* unit=id>=0 && id<GC.getNumUnitInfos()?GC.getUnitInfo((UnitTypes)id):NULL;
+        if(entity!=-1 || x!=-1 || y!=-1 || !cl5Symbol(unit,symbol)
+            || unit->GetSpecialUnitType()!=GC.getInfoTypeForString("SPECIALUNIT_PEOPLE")
+            || (faith?p.GetNumFaithGreatPeople():p.GetNumFreeGreatPeople())<=0
+            || !p.canTrainUnit((UnitTypes)id,true,true,true,false)) return "great-person choice counter, unit or native eligibility refused";
+        // GetGreatPersonSpawnCity may populate city rank caches. Its capital fallback
+        // proves a spawn city exists without invoking that state-writing query in preflight.
+        if(!p.getCapitalCity() || p.getCapitalCity()->getOwner()!=player) return "great-person choice has no owned spawn capital";
+        if(unit->IsFoundReligion() && (!p.GetReligions()->HasCreatedPantheon()
+            || (faith && !p.GetReligions()->HasCreatedReligion() && game.GetGameReligions()->GetNumReligionsStillToFound()==0)))
+            return "prophet choice religion prerequisites absent";
+        if(faith) {
+            const char* units[]={"UNIT_MERCHANT","UNIT_SCIENTIST","UNIT_WRITER","UNIT_ARTIST","UNIT_MUSICIAN","UNIT_GREAT_GENERAL","UNIT_GREAT_ADMIRAL","UNIT_ENGINEER"};
+            const char* branches[]={"POLICY_BRANCH_COMMERCE","POLICY_BRANCH_RATIONALISM","POLICY_BRANCH_AESTHETICS","POLICY_BRANCH_AESTHETICS","POLICY_BRANCH_AESTHETICS","POLICY_BRANCH_HONOR","POLICY_BRANCH_EXPLORATION","POLICY_BRANCH_TRADITION"};
+            for(unsigned i=0;i<sizeof units/sizeof *units;++i) if(!strcmp(symbol,units[i])) {
+                int branch=GC.getInfoTypeForString(branches[i],true);
+                if(branch<0 || !p.GetPlayerPolicies()->IsPolicyBranchFinished((PolicyBranchTypes)branch))
+                    return "faith great-person source policy prerequisite absent";
+            }
+        }
+        if(execute) {
+            int beforeUnits=p.getNumUnits(),beforeRewards=faith?p.GetNumFaithGreatPeople():p.GetNumFreeGreatPeople();
+            if(faith) net.ResponseFaithGreatPersonChoice((PlayerTypes)player,(UnitTypes)id);
+            else net.ResponseGreatPersonChoice((PlayerTypes)player,(UnitTypes)id);
+            if(p.getNumUnits()!=beforeUnits+1 || (faith?p.GetNumFaithGreatPeople():p.GetNumFreeGreatPeople())!=beforeRewards-1)
+                return "great-person response did not spawn one unit and consume one reward";
+        }
     } else if (type == "research_choice") {
         if (entity < 0 || entity > 1 || x < 0 || y < -1 || y >= MAX_MAJOR_CIVS || (x > 0 && y != -1)) return "invalid research discover/steal/shift tuple";
         bool clear = strcmp(symbol,"NO_TECH") == 0;

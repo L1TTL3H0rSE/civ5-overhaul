@@ -1,6 +1,6 @@
 namespace {
-void checkHudUi(civ5core_handle id) {
-    checkUi(id);
+void checkHudUi(civ5core_handle id, bool pending=false) {
+    checkUi(id,pending);
     requireCore(core->engine.ui.hudUiEnabled, "install CL6 HUD UI before using its state");
 }
 int hudCityScreen(lua_State* L) {
@@ -12,7 +12,7 @@ int hudCityScreen(lua_State* L) {
 int hudSemaphore(lua_State* L) {
     bool failed = false;
     try {
-        checkClientLua(bridgeHandle(L), L); checkHudUi(bridgeHandle(L));
+        checkClientLua(bridgeHandle(L), L,cl9ChoiceWindow()); checkHudUi(bridgeHandle(L),cl9ChoiceWindow());
         Cl4UserInterface& ui = core->engine.ui;
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         if (lua_toboolean(L, lua_upvalueindex(2))) {
@@ -29,7 +29,7 @@ int hudSemaphore(lua_State* L) {
 int hudPopup(lua_State* L) {
     bool value = false, failed = false;
     try {
-        checkClientLua(bridgeHandle(L), L); checkHudUi(bridgeHandle(L));
+        checkClientLua(bridgeHandle(L), L,cl9ChoiceWindow()); checkHudUi(bridgeHandle(L),cl9ChoiceWindow());
         value = core->engine.ui.isPopupUp();
     } catch (const std::exception& error) { coreError = error.what(); failed = true; }
     if (failed) return luaL_error(L, "%s", coreError.c_str());
@@ -66,7 +66,7 @@ extern "C" int civ5core_lua_install_hud_ui(civ5core_handle id, lua_State* L) {
 extern "C" int civ5core_ui_set_city_screen(civ5core_handle id, int up) {
     coreError.clear();
     try {
-        checkHudUi(id); requireCore(up == 0 || up == 1, "city screen flag must be 0 or 1");
+        checkHudUi(id,cl9ChoiceWindow()); requireCore(up == 0 || up == 1, "city screen flag must be 0 or 1");
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         if (game->IsCityScreenBlocked()) return 2;
         Cl4UserInterface& ui = core->engine.ui;

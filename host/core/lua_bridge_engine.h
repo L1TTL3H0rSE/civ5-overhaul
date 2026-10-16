@@ -1,6 +1,7 @@
 #pragma once
 #include "lua_gameevents.h"
 #include "lua_response_state.h"
+#include "lua_autosave_state.h"
 
 struct Cl4FrameworkScript : ScriptSystem {
     lua_State* root;
@@ -39,11 +40,16 @@ struct Cl4Engine : Engine {
     Cl8ScriptSystem hooks;
     Cl8PendingResponse response;
     bool frameworkActive;
+    bool autosaveEnabled;
+    unsigned autosaveSequence;
+    std::deque<Cl9AutoSaveRequest> autosaveRequests;
     bool pendingLuaEnabled, leaderRootUp;
+    bool choiceLuaEnabled, choiceResponseActive, choiceResponseInvalid;
+    std::vector<std::string> choiceRequests;
     bool progressExecuting;
     int progressRef;
     std::deque<Cl8LeaderMessage> leaderMessages;
-    Cl4Engine() : frameworkActive(false), pendingLuaEnabled(false), leaderRootUp(false), progressExecuting(false), progressRef(LUA_NOREF) {}
+    Cl4Engine() : frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), progressExecuting(false), progressRef(LUA_NOREF) {}
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message,
                                          LeaderheadAnimationTypes animation, int data) override {
         Engine::GameplayDiplomacyAILeaderMessage(player, state, message, animation, data);
@@ -57,6 +63,13 @@ struct Cl4Engine : Engine {
     bool shiftKey() override { return ui.clientUiEnabled ? ui.shift : Engine::shiftKey(); }
     bool ctrlKey() override { return ui.clientUiEnabled ? ui.ctrl : Engine::ctrlKey(); }
     void AutoSave(bool initial, bool postTurn) override {
+        if(autosaveEnabled) {
+            if(autosaveRequests.size()>=4096 || autosaveSequence==UINT_MAX) {
+                fail("CL9 autosave request queue exceeded its bound");return;
+            }
+            CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+            autosaveRequests.push_back(Cl9AutoSaveRequest(initial,postTurn,game->GetGameTurn(),game->GetActivePlayer(),++autosaveSequence));
+        }
         if (ui.clientUiEnabled) {
             cl3events::Event event("engine", "engine.AutoSave");
             event.arg("initial", "bool", cl3events::boolean(initial));

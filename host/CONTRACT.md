@@ -1,3 +1,62 @@
+# CL9 mandatory choices and private persistence
+
+CL9 adds opt-in services; existing exports and standalone callers retain their
+contracts. [Core API and exact boundaries](core/README.md#cl9),
+[measured evidence](../stand/evidence/cl9-m4-engine.json) and the
+[18-row launch reconciliation](cl9_probe/reconciled-m4.md) distinguish supplied
+engine behavior from original-window/client acceptance. Overall CL9 remains
+PARTIAL where named occurrences or historical mod-action execution are unproved.
+
+- The disposable repaired snapshot publishes one database/text/dictionary
+  identity for core and client. IGE has 196 English rows; gameplay table/schema
+  equality is checked independently. SQL declarations without an execution log,
+  absent declared files and dynamic addin DB effects are not silently called
+  applied. Installed mods and the old pinned pair remain inputs.
+- Tutorial reads the caller's copied `UserSettings.ini [TutorialSettings]`
+  integer once before load. The original Lua service receives one integer;
+  absent/invalid configuration is an error, never a default success value.
+- Install `civ5core_lua_install_choices` before contexts cache native bindings.
+  At a returned mandatory-choice pause only the published read/answer/UI list
+  is permitted. Original answer calls map to individual shared `player_v1`
+  commands. Policy/tenet messages remain separate from ideology messages.
+  Forbidden calls, nested responses and Lua errors invalidate the staged
+  handler. A multi-call handler submits in order and stops at the first native
+  refusal; earlier accepted commands are not rolled back. Opening a choice
+  itself neither accepts a command nor advances its sequence/protocol phase.
+- Free and faith great-person rewards use distinct validated verbs and consume
+  one corresponding reward. Maya Long Count, archaeology and the other named
+  unreached original popup paths remain NOT RUN. Full popup population is not
+  inferred from a successful answer handler or a native producer.
+- Private v2 saves require a healthy active human checkpoint or returned
+  mandatory choice. Caller paths must be new and contained within an explicit
+  ordinary local directory. Overwrite, traversal, device/stream paths, reparse
+  ancestors and sidecar collisions refuse. Publication failures retain new
+  artifacts. Exact gameplay/callback journal bytes and presence are retained in
+  hash-bound `.journals` companions; private load preserves its new load
+  diagnostics as `.jsonl.load` before restoring the checkpoint journals.
+  Metadata is bound to the checkpoint hash; header inspection does
+  not claim native payload validation. Original-save import makes a verified
+  copy. The engine supplies no owner save directory or retention policy.
+- Prevalidate reload while the old generation is healthy. Close client
+  contexts, then disconnect GameEvents, pending state, AI progress, city
+  selection/input and Locale in order. Close Lua/core and open a fresh native
+  generation with fresh database copies/root. Old bindings and handles refuse.
+  Native AutoSave requests retain their flags, originating turn/player and
+  sequence, and are delivered only where saving is permitted; the client owns
+  cadence and retention.
+- AI measurements separate uninstrumented wall/CPU comparisons from optional
+  phase attribution. `CIV5_CL9_FAST_JOURNAL=1` fixes SUMMARY for one generation;
+  absent that opt-in, historical per-call environment semantics remain.
+  Native-update self time includes uncovered adapter work. Only exact equal
+  observations/gameplay journals qualify an overhead change.
+
+The r4 output policy overrides historical placement instructions below: E:
+outputs through the preserved worktree junctions, C free >=30 GiB, E free
+>=100 GiB, combined task E usage <80 GiB; no new D writes. Compiler/load commit
+>=6144 MiB, 43-civ link >=8192 MiB, jobs 2 and one native/heavy step at a time.
+Failed gates record a 60-second wait before each recheck. Missing inputs,
+interrupted runs and inherited deletion/termination tests stay named NOT RUN.
+
 # CL8 attached-client engine surface
 
 CL8 is additive and opt-in. [The core contract](core/README.md#cl8) specifies
@@ -309,7 +368,7 @@ to be leak-free.
 
 The active WorldInfo's nonserialized `EstimatedNumCities` rule is restored from
 its current Worlds row after reading. The owner's copied T128 has WorldSize5,
-custom grid166×118 and database estimate132. A fresh old reader leaves estimate0;
+custom grid166Г—118 and database estimate132. A fresh old reader leaves estimate0;
 its T136 end_turn then divides by zero in religious belief scoring. The new
 reader restores132 without changing the scoring formula or saved grid/stream.
 `diagnostics.world_estimated_cities` uses the read-only native Lua getter and is
@@ -330,7 +389,7 @@ maxed class/count, consolation rule and culture. `AddNotification(WONDER_BEATEN)
 must then show the exact culture delta before the engine clears the bank.
 The end-turn guard accepts that reset only with a new matching event, native
 coverage, unchanged city/building identity, a zero resulting bank and exact
-integer rounding. All previous progress/decay checks remain. T128→T129 Rome
+integer rounding. All previous progress/decay checks remain. T128в†’T129 Rome
 loses Great Library production 29633/100 and receives 97 culture (100% then
 33%, each native integer division); ordinary turn culture arrives separately.
 Other consolation yields are not qualified and retain the strict refusal.
@@ -400,7 +459,7 @@ retain their existing engine-owned turn behavior; no general mission API is clai
 
 The owner T128 also supplies Worker1628's saved BUILD_ROAD (mission33/build0,
 push turn127) at (68,35). Through T131 it remains queued with `needs_order=false`;
-at T132 the visible route changes -1→0, the queue empties and `needs_order=true`.
+at T132 the visible route changes -1в†’0, the queue empties and `needs_order=true`.
 B1 issued no replacement order to that worker before completion. This is the
 measured engine-owned BUILD continuation represented by the existing mission,
 route and readiness observation, separate from the explicit MOVE_TO command.
@@ -542,7 +601,7 @@ and both player observations. Close/save is refused until the decision completes
 The native `BLANK_DISCUSSION` response has only Back; its message is journaled and
 that acknowledgment closes without selecting another gameplay decision.
 
-Both answers complete 52→53 through Rust and the independent fog auditor. Accept
+Both answers complete 52в†’53 through Rust and the independent fog auditor. Accept
 changes both `IsDoF` getters from 0 to 1; decline keeps both at 0. An attempted close
 is refused, the valid response still works, then skip/save/exit0 pass. No default
 diplomatic answer was added to B1. Other leader states retain the existing unsupported
@@ -777,7 +836,7 @@ ordered call-prefix repeatability, not a state/gameplay determinism claim. The r
 must be read together. No destructor/teardown is attempted after unsupported state.
 
 Current R1, iteration 4: DONE through DoGameStarted on tiny_map.lua, exit 0, with two identical
-fresh-process summary journals. Mandate §0.9 permits isolated x64 runs during the owner's game;
+fresh-process summary journals. Mandate В§0.9 permits isolated x64 runs during the owner's game;
 the x86 engine restriction remains. Missing named Database getters follow the measured x86 contract:
 case-sensitive names, numeric zero/false/NULL with error 25; lookup-only operations preserve the
 previous error. Every missing-column read is journaled. R2 adds measured form-1 named and positional

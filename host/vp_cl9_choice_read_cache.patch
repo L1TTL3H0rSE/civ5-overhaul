@@ -1,0 +1,37 @@
+--- a/CvGameCoreDLL_Expansion2/CvCity.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCity.cpp
+@@ -23613,6 +23613,18 @@
+ 
+ //	--------------------------------------------------------------------------------
+ /// Base yield rate from Great Works
++#ifdef CIV5_HOST_X64
++// CL9 opt-in Lua reads compute a missing value without changing saved caches.
++// The ordinary DLL/standalone path keeps its existing lazy-cache behavior.
++static bool cl9ReadOnlyYieldCache = false;
++extern "C" __declspec(dllexport) int Civ5CL9ReadOnlyYieldCache(int enabled)
++{
++    int previous = cl9ReadOnlyYieldCache ? 1 : 0;
++    cl9ReadOnlyYieldCache = enabled != 0;
++    return previous;
++}
++#endif
++
+ int CvCity::GetBaseYieldRateFromGreatWorksTimes100(YieldTypes eIndex) const
+ {
+ 	VALIDATE_OBJECT();
+@@ -23620,7 +23632,14 @@
+ 	PRECONDITION(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+ 
+ 	if (m_GwYieldCache[eIndex] == -1)
+-		m_GwYieldCache[eIndex] = GetCityBuildings()->GetYieldFromGreatWorksTimes100(eIndex);
++	{
++		int value = GetCityBuildings()->GetYieldFromGreatWorksTimes100(eIndex);
++#ifdef CIV5_HOST_X64
++		if (cl9ReadOnlyYieldCache)
++			return value;
++#endif
++		m_GwYieldCache[eIndex] = value;
++	}
+ 
+ 	return m_GwYieldCache[eIndex];
+ }

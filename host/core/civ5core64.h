@@ -25,6 +25,12 @@ typedef struct civ5core_options {
 CIV5CORE_API civ5core_handle civ5core_open(const char* game_directory,
     const char* gameplay_db_copy, const char* text_db_copy, const civ5core_options* options);
 CIV5CORE_API int civ5core_load_save(civ5core_handle handle, const char* save_copy);
+/* CL9 opt-in profile service. Once per generation, after open and before load.
+ * Reads [TutorialSettings] TutorialLevel from the caller's read-only copy.
+ * Missing/duplicate/noninteger settings fail; no implicit owner-profile access.
+ * Game.GetTutorialLevel returns that int32. Existing unconfigured behavior stays.
+ */
+CIV5CORE_API int civ5core_set_tutorial_settings(civ5core_handle handle, const char* settings_copy);
 CIV5CORE_API int civ5core_lua_attach(civ5core_handle handle, lua_State* caller_state);
 CIV5CORE_API const char* civ5core_last_error(void);
 CIV5CORE_API int civ5core_close(civ5core_handle handle);
@@ -234,6 +240,65 @@ CIV5CORE_API int civ5core_lua_install_locale(civ5core_handle handle,lua_State* r
  */
 CIV5CORE_API const char* civ5core_ui_select_city_at_plot(civ5core_handle handle,int x,int y);
 CIV5CORE_API int civ5core_lua_install_city_select(civ5core_handle handle,lua_State* root);
+/* CL9: expose an already-loaded native mandatory blocker without advancing a
+ * turn or consuming a sequence. Resume via end_turn_interactive(handle,90000).
+ * Useful after import/reload; refuses when no mandatory blocker is present.
+ */
+CIV5CORE_API const char* civ5core_begin_mandatory_choice(civ5core_handle handle);
+/* Install after CL8 pending + CL6 HUD UI, before contexts cache native bindings.
+ * Explicit mandatory reads and original answer calls only. Answers require the
+ * response below; each original answer call stages exactly one player_v1 tuple.
+ * Callback returns are ignored. Handler errors submit nothing. Otherwise calls
+ * submit in order, stopping on the first refusal (no rollback of accepted calls).
+ * NULL = handler/ABI error; otherwise last command JSON plus choice_commands and
+ * unsubmitted count. No raw mutation is invoked. Refresh after any refusal.
+ */
+CIV5CORE_API int civ5core_lua_install_choices(civ5core_handle handle,lua_State* root);
+CIV5CORE_API const char* civ5core_lua_choice_response(civ5core_handle handle,lua_State* state,int callback_index);
+CIV5CORE_API const char* civ5core_choice_lua_operations(civ5core_handle handle);
+/* CL9 private persistence. Absolute local-drive paths use lossless Windows ANSI;
+ * private-root ancestors must exist and be ordinary directories. Outputs must be
+ * inside that root and new, including .pending/.tmp/.metadata/.journals companions. No implicit
+ * owner folders, overwrite, deletion, cloud or map-preview service.
+ * save_private: healthy active human, idle or mandatory choice; v2 and hash-bound
+ * metadata, borrowed JSON or NULL/error. A publication failure retains new files.
+ * read_save_header: header/file-integrity only, no native load or decompression.
+ * import_save_copy: original layout-8 source copied verbatim into the private root.
+ */
+CIV5CORE_API const char* civ5core_save_private(civ5core_handle handle,const char* private_root,const char* path);
+CIV5CORE_API const char* civ5core_read_save_header(const char* private_root,const char* path);
+CIV5CORE_API const char* civ5core_import_save_copy(const char* private_root,const char* source,const char* path);
+/* Fresh generation only, before Lua attachment. Restore hash-bound gameplay
+ * journal companions; preserve new native-load diagnostics as .jsonl.load files.
+ * The original load_save remains unchanged and does not consume companions.
+ */
+CIV5CORE_API int civ5core_load_private(civ5core_handle handle,const char* private_root,const char* path);
+/* Prevalidate header/current identities and fresh database/registry hashes while
+ * the old game remains healthy. Native compressed payload validation still occurs
+ * at the new load. Never rewrite a producer identity to cross core/EXE boundaries.
+ */
+CIV5CORE_API int civ5core_validate_reload(civ5core_handle handle,const char* private_root,const char* path,
+    const char* database,const char* localization,const char* mods_registry);
+/* Enable once before load. Take only at a saving-permitted human boundary. Each
+ * native AutoSave(initial,postTurn) request retains its original turn/player and
+ * sequence; client chooses cadence/retention. This service never writes a save.
+ */
+CIV5CORE_API int civ5core_enable_autosave_requests(civ5core_handle handle);
+CIV5CORE_API const char* civ5core_take_autosave_requests(civ5core_handle handle);
+/* Disconnect GameEvents, pending response/leader state, AI progress, city input
+ * and Locale in that order. Then only lua_close and core close remain usable.
+ * Caller closes contexts first, calls this at a healthy human boundary, closes
+ * Lua/core, creates fresh DB copies, opens/loads a fresh generation and attaches a
+ * fresh Lua root. Failure after this preparation cannot resume the old game.
+ */
+CIV5CORE_API const char* civ5core_lua_prepare_reload(civ5core_handle handle,lua_State* root);
+/* Optional CIV5_R7_PERF=1 wall-time attribution; healthy idle calls only. Returns
+ * counters before optionally resetting them. Instrumented times include timer cost.
+ * Scopes never span a fiber yield; self times are exclusive of nested scopes.
+ * CIV5_CL9_FAST_JOURNAL=1 caches SUMMARY at generation open, reset at close.
+ * Without that opt-in the historical dynamic environment semantics are unchanged.
+ */
+CIV5CORE_API const char* civ5core_performance(civ5core_handle handle,int reset);
 #ifdef __cplusplus
 }
 #endif

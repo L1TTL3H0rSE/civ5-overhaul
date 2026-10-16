@@ -130,6 +130,8 @@ def main():
             report['m4_turns']=round_; cl3.write(out/'run.json',report)
             print('M4',round_,observation['turn'],flush=True)
         state=core.json('ui_state'); checkpoint=out/'checkpoint.c5rt'
+        if os.environ.get('CIV5_CL9_ROOT'):
+            cl3.memory_gate.disk_wait('CL9 historical CL5 checkpoint writes',out/'disk-gates.jsonl')
         core.checked(core.dll.civ5core_save(core.handle,cl3.encoded(checkpoint)))
         report['save']=cl3.info(checkpoint); core.close()
         report['reload']=core.open(out/'reload',checkpoint,mods)

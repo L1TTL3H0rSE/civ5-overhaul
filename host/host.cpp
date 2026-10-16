@@ -21,10 +21,13 @@
 static ModRegistry activatedMods;
 #ifdef CIV5_HOST_X64
 #include "r1_journal.h"
+#include "cl9_perf.h"
 #include "save_history.h"
-#define R1_ICV(name) r1_call(name);
+#define R1_ICV(name) cl9perf::Scope cl9InterfaceScope(cl9perf::Interface); r1_call(name);
+#define CL9_SCOPE(name) cl9perf::Scope cl9PhaseScope(cl9perf::name);
 #else
 #define R1_ICV(name)
+#define CL9_SCOPE(name)
 #endif
 
 std::string g_logDir;                                   // where fireworks.cpp puts the DLL's log files
@@ -33,6 +36,7 @@ bool loadSave(ICvGameContext1* ctx, const char* path, std::string& error);      
 bool prepareRuntimeSave(const char*, const char*, const char*, const char*, const char*, const char*, std::string&);
 void configureRuntimeSaveVersion(unsigned);
 bool writeRuntimeSave(ICvGameContext1*, const char*, std::string&, int completedAITurn);
+bool writePrivateRuntimeSave(ICvGameContext1*,const char*,std::string&);
 #endif
 static bool readOnlyScalar(lua_State* L, const std::string& expression, int& value);
 
@@ -342,6 +346,7 @@ struct ScriptSystem : ScriptSystemStubs {
     void DestroyArgs(ICvEngineScriptSystemArgs1* a) override { R1_ICV("script.DestroyArgs") delete (Args*)a; }
     // GameEvents[name].<how>(args...) -> handled, value
     bool hook(const char* name, const char* how, ICvEngineScriptSystemArgs1* args, int& handled) {
+        CL9_SCOPE(BaseLua)
         lua_State* T = state();
         int top = lua_gettop(T);
         lua_getglobal(T, "GameEvents"); lua_getfield(T, -1, name); lua_getfield(T, -1, how);
@@ -833,7 +838,20 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 #include "core/lua_bridge_adapters.h"
 #endif
 
+#include "tutorial_settings.h"
 struct Engine : EngineStubs {
+    bool tutorialConfigured;
+    int tutorialLevel;
+    void configureTutorial(const char* path) {
+        if(tutorialConfigured) throw std::runtime_error("tutorial settings already configured");
+        int value=readTutorialSettings(path);
+        tutorialLevel=value; tutorialConfigured=true;
+    }
+    int GetTutorialLevel(void) override {
+        if(!tutorialConfigured) return EngineStubs::GetTutorialLevel();
+        R1_ICV("engine.GetTutorialLevel")
+        return tutorialLevel;
+    }
     bool unavailableBullyStat(const char* operation, ESteamStat stat, int32 value) const {
         FILE* log=fopen((std::string(g.arg("out"))+"\\steam_stat_unavailable.jsonl").c_str(),"a");
         if(!log) { fail("cannot journal unavailable Steam statistic"); return false; }
@@ -893,7 +911,7 @@ struct Engine : EngineStubs {
     int greetingPlayer, greetingSequence;
     CRITICAL_SECTION lock;                              // the game core lock the DLL takes around state changes
     DWORD owner; int depth;
-    Engine() : db(NULL), ctx(NULL), unready(0), greetingPlayer(-1), greetingSequence(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
+    Engine() : tutorialConfigured(false), tutorialLevel(0), db(NULL), ctx(NULL), unready(0), greetingPlayer(-1), greetingSequence(0), owner(0), depth(0) { memset(turnComplete, 0, sizeof turnComplete); InitializeCriticalSection(&lock); }
     void GetGameCoreLock() override { R1_ICV("engine.GetGameCoreLock") EnterCriticalSection(&lock); owner = GetCurrentThreadId(); ++depth; }
     bool TryGameCoreLock() override { R1_ICV("engine.TryGameCoreLock") if (!TryEnterCriticalSection(&lock)) return false; owner = GetCurrentThreadId(); ++depth; return true; }
     void ReleaseGameCoreLock() override { R1_ICV("engine.ReleaseGameCoreLock") if (--depth == 0) owner = 0; LeaveCriticalSection(&lock); }
@@ -1309,7 +1327,7 @@ struct Engine : EngineStubs {
     }
     void update(ICvGame1* game) {
         ++g.nativeUpdateSerial; g.insideNativeUpdate = true;
-        game->Update();
+        { CL9_SCOPE(NativeUpdate) game->Update(); }
         g.insideNativeUpdate = false;
         if (!g.introductions.empty()) ui.diploActive = true;
         if (greetingPlayer < 0 || !g.errMsg.empty()) return;
@@ -1572,6 +1590,7 @@ static int stateHashEvery = 1;
 
 // Diagnostic projection of the game through the DLL's read-only interfaces (CONTRACT.md); consumes no RNG.
 static bool snapshot(ICvGameContext1* ctx, const char* name) {
+    CL9_SCOPE(Snapshot)
     if (!strcmp(g.arg("diagnostics", "full"), "final") && strcmp(name, "final")) return true;
     ICvGame1* game = ctx->GetGame();
     ICvMap1* map = ctx->GetMap();
@@ -1887,7 +1906,7 @@ static int runHost(int argc, char** argv) {
         const char* allowed[] = { "mode", "out", "db", "text", "game", "dll", "save", "map", "seed", "turns", "command", "inject", "actions", "post-load", "diagnostics", "session", "intro-greeting", "observe-players", "observation-version" };
         bool known = key == "profile" || key == "turn-ack" || key == "mods" || key == "state-hash-every";
 #ifdef CIV5_HOST_X64
-        known |= key == "fixture" || key == "save-out" || key == "save-version";
+        known |= key == "fixture" || key == "save-out" || key == "save-version" || key == "tutorial-settings-copy";
 #endif
         for (size_t k = 0; k < sizeof allowed / sizeof *allowed; ++k) known |= key == allowed[k];
         if (!known || g.args.count(key)) return usage("unknown or duplicate option");
@@ -2059,6 +2078,10 @@ static int runHost(int argc, char** argv) {
         }
     }
     Engine engine;
+    if(g.args.count("tutorial-settings-copy")) {
+        try { engine.configureTutorial(g.arg("tutorial-settings-copy")); }
+        catch(const std::exception& error) { stageEnd(false,error.what()); return 2; }
+    }
 #ifdef CIV5_HOST_X64
     saveUI = &engine.ui;
 #endif
@@ -2202,6 +2225,9 @@ static int runHost(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
+#ifdef CIV5_HOST_X64
+    r1_journal_configure();
+#endif
     if (argc > 1 && (!strcmp(argv[1], "--db-read") || !strcmp(argv[1], "--db-bind"))) {
         extern int databaseReadMain(int, char**);
         return databaseReadMain(argc, argv); // isolated read-only database probe; no VP/game initialisation

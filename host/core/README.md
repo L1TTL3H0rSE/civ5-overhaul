@@ -1,6 +1,6 @@
 # CL3 in-process gamecore integration
 
-The additive attached-client extensions are documented in [CL8](#cl8).
+The additive attached-client extensions are documented in [CL8](#cl8) and [CL9](#cl9).
 
 `civ5core64.dll` runs the existing x64 host adapters and VP gamecore inside the
 caller's process. The public C ABI is [civ5core64.h](civ5core64.h). It supports one
@@ -1086,3 +1086,183 @@ The lab export `civ5core_cl8_probe_hooks` is enabled only by
 `CIV5_CL8_HOOK_LAB=1`; it is qualification instrumentation, not a client service.
 No original executable, x86 engine, client renderer, installed game mutation,
 fixture/pin replacement, process termination or deletion is part of this work.
+
+## CL9
+
+CL9 is an additive engine slice. The authoritative measured statuses, binary
+identities and individual NOT RUN rows are in
+[`cl9-m4-engine.json`](../../stand/evidence/cl9-m4-engine.json). An attached Lua
+harness plays the client's role; original answer handlers and native state are
+measured separately from full popup population and rendered client acceptance.
+
+The private bundle is `host/out/cl9`, a junction to
+`E:/civ5-cl9-20261016/host/out/cl9`. Its
+`cl9-snapshot.json` publishes one gameplay/localization/dictionary identity for
+both consumers. Copy that database pair for each generation. The IGE repair
+applies eight missing localization XML actions in declared order and supplies
+196 English rows; all 1224 gameplay tables and their schema are unchanged.
+Every active mod declaration was audited. The completed historical cache has
+no per-action execution journal: 281 SQL declarations were inspected without
+replaying potentially non-idempotent gameplay SQL; two declared files are
+absent, and dynamic addin database effects remain unqualified.
+The omission is already in the copied localization database, before dictionary
+extraction or native formatting. Its historical source was the game's merged
+cache, not a repository action replay; why that cache omitted IGE is unproved.
+Of six text-DB metadata tables, five are unchanged; only `sqlite_sequence`
+advances, exactly by the inserted French/German/Spanish/Russian/Italian/Japanese
+row counts. The only schema additions are `Language_zh_CN` and its unique index.
+For 102 XML actions containing non-language entries, the old audit is only an
+element inventory, not proof of row/schema action execution. Its `Table` and
+`DeleteMissingReferences` labels are XML directives, not SQL table names; their
+raw `exists:false` values must not be interpreted as missing database tables.
+
+`civ5core_set_tutorial_settings` accepts a caller's read-only settings copy once,
+before load. The source is the owner's `UserSettings.ini`, section
+`TutorialSettings`, integer `TutorialLevel`. Missing, fractional, duplicate or
+overflow values are errors. The configured `ICvEngineUtility1::GetTutorialLevel`
+supplies exactly one integer to the original `TutorialEngine.lua`; an unset
+service retains the old explicit failure behavior. The standalone equivalent
+is `--tutorial-settings-copy`.
+
+### Mandatory choices
+
+After the normal attached-root setup, install CL6 HUD UI, CL8 pending, Locale,
+PreGame and city-select providers, then `civ5core_lua_install_choices`. Install
+before contexts retain native functions. `civ5core_begin_mandatory_choice`
+exposes an already loaded active-human blocker without advancing a turn or
+consuming a command sequence. Both this entry and `end_turn_interactive` return
+the existing `pending_decision` shape with `decision_kind=mandatory_choice`.
+
+Use `civ5core_lua_choice_response(handle, root, callback_index)` for the original
+answer handler. Each original answer call stages one shared `player_v1`
+command. Lua errors, forbidden operations and nested transactions submit
+nothing. A successful handler submits its calls in order; a refused command
+stops the remaining sequence and does not roll back earlier accepted commands.
+Refresh state after a refusal. The JSON contains the last command response,
+`choice_commands` and `unsubmitted`. Resume through the same interactive fiber;
+human waits do not consume its engine deadline.
+
+| Original call | Shared command |
+|---|---|
+| `Network.SendResearch` | `research_choice` (including free/stolen/shift tuple) |
+| `Network.SendUpdatePolicies` | `policy` or `policy_branch`; tenets remain policies |
+| `Network.SendIdeologyChoice`, `SendChangeIdeology` | `ideology_choice`, `ideology_switch` |
+| `SendFoundPantheon` | `pantheon` or native reformation belief |
+| `SendFoundReligion`, `SendEnhanceReligion` | `religion_found`, `religion_enhance` |
+| `SendGreatPersonChoice`, `SendFaithGreatPersonChoice` | New `great_person_choice`, `faith_great_person_choice` |
+| `Player.DoEventChoice`, `City.DoCityEventChoice` | `event_choice`, `city_event_choice` |
+| `SendLeagueProposeEnact/Repeal`, `SendLeagueVoteEnact/Repeal/Abstain` | Corresponding `league_*` command, one per call |
+| `Game.CityPushOrder` | `production_push` with original modifier flags |
+| `UI.ActivateNotification`, `UI.RemoveNotification` | Existing notification command; mandatory dismissal still refuses |
+
+The new reward envelopes are
+`1 ID TURN human_active PLAYER -1 great_person_choice -1 -1 UNIT_TYPE` and the
+faith equivalent. Native eligibility, reward counters, source prerequisites
+and an owned spawn capital are required; the response must create one unit and
+consume one reward. No direct Lua gameplay mutator is a fallback.
+
+`civ5core_choice_lua_operations` returns the full explicit read/answer/UI lists.
+The source list is in `lua_bridge_choices.cpp`, composed with CL8's existing
+reads. Pending UI helpers are only head-selected-city, `DoSelectCityAtPlot`,
+city-screen get/set, popup state and semaphore increment/decrement. Locale
+conversion/number formatting and `PreGame.IsVictory` keep their bounded
+permissions. All other wrapped native/UI/Network operations remain refused.
+The appended x64 VP patch prevents lazy Great Work yield-cache writes only
+inside these opt-in reads; the normal native/standalone cache path is unchanged.
+Protected Lua failures restore the previous read scope.
+The final readback probe compares 222 values covering 188 distinct allowed
+names. Another 197 allowed names have no direct idle/pending value comparison
+in that receipt and are individually NOT RUN in the choice evidence. Six
+inherited allowlist names are unregistered; they are not success stubs.
+
+Maya, archaeology, legacy diplomatic votes, the legacy minor-quest blocker,
+human pending-deal, promotion, city-tile and city-fate popup paths are separately
+named NOT RUN. Existing standalone commands do not qualify their original
+pending popups. Full CityView population still has excluded dependencies such
+as state-writing unhappiness forecasts and advisor/visibility mutations.
+
+The launch reconciliation retains all 18 M4 `ABI_gap` rows in
+[`reconciled-m4.md`](../cl9_probe/reconciled-m4.md). C7c's nine named groups have
+the following bounded disposition; a supplied service does not imply that its
+whole original window ran.
+
+| C7c group | CL9 delivery / remaining CL10 boundary |
+|---|---|
+| CL-C4O-CASE | CL10: exact old Unicode/locale case tables are unavailable; no OS/current-Unicode substitute |
+| CL-C7C-SESSION | D4 loaded/header metadata and capabilities; cloud, listing/retention and map preview are not engine services here |
+| CL-C7C-READBACK | D3 explicit pending reads and D4 checkpoint projection; excluded state-writing reads stay refused |
+| CL-C7C-POPUP-PRODUCERS | D3 named notification/typed-popup occurrences and D4 AutoSave requests; unreached producers remain NOT RUN |
+| CL-C7C-GREAT-PERSON | D3 ordinary free/faith rewards; Maya Long Count and its separate history remain CL10 |
+| CL-C7C-CAPTURE | Existing CL7 commands retained; original pending capture/OCC/legacy liberation not qualified, CL10 |
+| CL-C7C-PRODUCTION | D3 blocking production answer and CityView popup entry; project purchase/full CityView dependencies remain CL10 |
+| CL-C7C-ENDGAME | CL10: no reached owner endgame producer or extended-game occurrence |
+| CL-C4O-TOURISM | D3 exact native yield-6 tooltip at the copied checkpoint; zero yield does not qualify nonzero formatting |
+
+### Private persistence and fresh generations
+
+| New C ABI | Contract |
+|---|---|
+| `civ5core_save_private(handle, root, path)` | Healthy active human or returned mandatory choice; v2 checkpoint and hash-bound metadata; never overwrite |
+| `civ5core_read_save_header(root, path)` | Original layout-8 or private v2 metadata and integrity; no decompression or native load |
+| `civ5core_import_save_copy(root, source, path)` | Copy an original save verbatim to a new private file; verify source/copy hashes |
+| `civ5core_load_private(handle, root, path)` | Fresh generation before Lua attachment; load v2 and restore its hash-bound gameplay journals |
+| `civ5core_validate_reload(handle, root, path, db, text, mods)` | Check current producer identities and fresh input copies before teardown; native payload is validated at load |
+| `civ5core_enable_autosave_requests(handle)` | Enable native request delivery once, before load |
+| `civ5core_take_autosave_requests(handle)` | Drain requests only at a saving-permitted human boundary; retain initial/postTurn, request turn/player and sequence |
+| `civ5core_lua_prepare_reload(handle, root)` | Disconnect old services in the documented order, then permit only Lua/core close |
+
+Private-root paths are absolute local-drive paths, shorter than 240 bytes, encoded
+losslessly in Windows ANSI. Existing ordinary parent directories are required. Traversal,
+device names, streams, reparse ancestors, existing outputs and sidecar collisions
+are refused. Resolve worktree junctions to their physical private destination
+before calling this service. Original import reads its source as a bounded regular
+file and never writes through its path. A failed publication retains its new artifacts.
+The engine has no implicit save folder, retention, cloud or map-preview service.
+Header fields explicitly distinguish metadata from native-load validation.
+The `.metadata` companion binds the checkpoint and each file in the new
+`.journals` directory by SHA256. The explicit 25-file gameplay/callback journal
+list has a combined 64 MiB bound. Private load preserves new native-load logs
+as `.jsonl.load` artifacts and restores the checkpoint's exact bytes/presence;
+it does not overwrite or delete an existing artifact. Call tracing, command and
+request ledgers, performance measurements and qualification logs are excluded.
+Command/request sequences start fresh as required by C7b. `save_trace.py` anchors
+the uninterrupted command prefix to the saved header hash, then checks every
+remaining native command field and client request token across both reloads;
+only their generation-local sequence/ID changes. Raw command-ledger bytes are
+not presented as equal.
+
+Close client contexts, then prepare reload. The engine disconnects GameEvents,
+pending responses/leader state, AI progress, city selection/input and Locale in
+that order, balances its UI semaphores, and clears old delivery queues. Cached
+old bindings refuse after preparation. Call `lua_close`, `civ5core_close`, make
+fresh database copies, open/private-load a new generation and attach a fresh Lua root.
+An error after preparation cannot resume the old generation. Runtime saves
+remain bound to their producer identities; no core/EXE identity substitution is
+performed. The client decides when to consume native AutoSave requests and
+which private saves to retain.
+
+### Measurement and reproduction
+
+`CIV5_CL9_FAST_JOURNAL=1` snapshots the summary level at host/core open and resets
+it at close. Without this explicit opt-in the historical dynamic environment
+lookup remains. `civ5core_performance(handle, reset)` returns optional
+`CIV5_R7_PERF=1` phase and journal counters at an idle boundary. Self times exclude
+nested scopes; no scope spans a fiber yield. Native-update self time includes
+uncovered adapter work and must not be presented as pure DLL CPU time.
+Uninstrumented before/after rounds, instrumented attribution and synthetic
+journal-level controls are distinct records.
+
+Use the small scripts in `host/cl9_probe`: `choice_matrix.py`, `readbacks.py`,
+`producers.py`, `organic.py`, `save_reload.py`, `choice_checkpoint.py`,
+`performance.py` and `journal_controls.py`. Every run name must be fresh.
+`regressions.py` uses CL8's receipt ledger with `--workers 1` and an explicit
+final `--bundle`; prepare inputs first. Missing inputs and inherited cleanup or
+process-termination tests are NOT RUN, never repaired during the queue.
+
+The r4 disk policy supersedes the historical CL8 placement above: C free
+>=30 GiB, E free >=100 GiB, combined CL9 E usage <80 GiB. Preserve the existing
+`host/work/cl9` junction and count its moved data as well as the new E output
+root. Compiler/load commit is >=6144 MiB; the 43-civ link requires >=8192 MiB.
+Use jobs 2 with one heavy/native step at a time. A failed gate waits 60 seconds
+and records each recheck. Normal owner loads keep SUMMARY=2, PERSISTENT=1 and
+PERF=0; only the measured performance runs vary those settings.

@@ -1,5 +1,11 @@
 // Included in civ5core64.cpp to share its handle/thread/error boundary, not the command parser.
 namespace {
+void cl8WrapTypes(lua_State* L);
+bool cl9ChoiceWindow() {
+    return core && core->engine.choiceLuaEnabled && core->turnFiber && core->pendingDiplomacy
+        && g.diplomacyFrom<0 && GetCurrentFiber()==core->callerFiber
+        && !core->engine.hooks.executing && !core->engine.progressExecuting;
+}
 void checkClientLua(civ5core_handle id, lua_State* L, bool pendingRead = false) {
     checkLoaded(id, pendingRead && core && core->engine.pendingLuaEnabled && core->turnFiber, pendingRead);
     requireCore(L && core->attached && core->attachmentReady, "CL4 requires attached client Lua");
@@ -109,3 +115,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 #include "lua_bridge_progress.cpp"
 #include "lua_bridge_locale.cpp"
 #include "lua_bridge_city_select.cpp"
+#include "lua_bridge_choices.cpp"

@@ -29,11 +29,12 @@ struct Core {
     void* turnFiber;
     void* callerFiber;
     bool convertedThread, cancelTurn, turnFinished;
+    bool choiceOnly, reloadPrepared;
     uint32_t interactiveTimeout;
     std::string interactiveReply;
     Core() : module(NULL), zlib(NULL), context(NULL), initialized(false), localized(false), loaded(false), attachmentReady(false),
         busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1),
-        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), interactiveTimeout(0) {}
+        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), reloadPrepared(false), interactiveTimeout(0) {}
 };
 Core* core = NULL;
 civ5core_handle generation = 0;
@@ -44,9 +45,10 @@ char attachedKey;
 void requireCore(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
 }
-void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
+void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false, bool allowPrepared = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+    requireCore(allowPrepared || !core->reloadPrepared,"old generation is prepared for reload; close Lua then core");
     requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && (core->engine.hooks.executing || core->engine.progressExecuting)), "core calls cannot reenter an engine operation");
 }
 void checkLoaded(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
@@ -222,7 +224,12 @@ void WINAPI interactiveTurnFiber(void*) {
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         std::string request = "1 " + num(core->sequence + 1) + " " + num(game->GetGameTurn())
             + " human_active " + num(core->player) + " -1 end_turn -1 -1 -";
-        core->interactiveReply = submitRequest(request.c_str());
+        if(core->choiceOnly) {
+            // Opening a choice is not an accepted player command. Preserve the
+            // historical protocol phase, including the first rejected answer.
+            ensureBoundary();
+            core->interactiveReply=commandReply("ok",core->boundary,"");
+        } else core->interactiveReply = submitRequest(request.c_str());
         if (!core->failed && core->interactiveReply.find("\"status\":\"ok\"") != std::string::npos) {
             for (;;) {
                 int blocking = -1;
@@ -373,6 +380,7 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         requireCore(journalSize < sizeof journal, "journal environment path too long");
         core->hadJournal = journalSize != 0; if (journalSize) core->previousJournal = journal;
         requireCore(SetEnvironmentVariableA("CIV5_R1_JOURNAL", (out + "\\calls.jsonl").c_str()) != FALSE, "cannot set journal destination");
+        r1_journal_configure();
         g = Run(); g.args["out"] = out; g.args["db"] = dbPath; g.args["text"] = textPath;
         g.args["dll"] = dll; g.args["mode"] = "load"; g.args["session"] = "core"; g_logDir = out;
         if (options->mods_registry && *options->mods_registry) {
@@ -401,6 +409,16 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         requireCore(g.status != "fail", g.errMsg.c_str());
         return core->id;
     } catch (const std::exception& error) { coreError = error.what(); destroyCore(); return 0; }
+}
+
+extern "C" int civ5core_set_tutorial_settings(civ5core_handle id, const char* path) {
+    coreError.clear();
+    try {
+        checkHandle(id);
+        requireCore(!core->initialized && !core->loaded,"tutorial settings must be supplied before load");
+        core->engine.configureTutorial(path);
+        return 1;
+    } catch(const std::exception& error) { coreError=error.what(); return 0; }
 }
 
 extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
@@ -478,7 +496,8 @@ extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) 
     bool entered = false;
     try {
         checkLoaded(id, true);
-        requireCore(!core->engine.response.active, "submit is unavailable inside a pending response handler");
+        if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        requireCore(!core->engine.response.active && !core->engine.choiceResponseActive, "submit is unavailable inside a pending response handler");
         entered = true;
         bool diplomacy = core->pendingDiplomacy && g.diplomacyFrom >= 0;
         bool held=core->turnFiber && core->pendingDiplomacy;
@@ -510,7 +529,7 @@ extern "C" const char* civ5core_end_turn(civ5core_handle id, uint32_t timeout,
         return result;
     } catch (const std::exception& error) { if (entered) { coreTurnControl = NULL; core->failed = true; } coreError = error.what(); return NULL; }
 }
-extern "C" int civ5core_save(civ5core_handle id, const char* path) {
+static int saveCoreCheckpoint(civ5core_handle id, const char* path, bool retainFailed) {
     coreError.clear();
     try {
         checkLoaded(id,core && core->turnFiber && core->pendingDiplomacy && g.diplomacyFrom<0); CoreOperation operation; ensureBoundary();
@@ -522,15 +541,18 @@ extern "C" int civ5core_save(civ5core_handle id, const char* path) {
         requireCore(GetFileAttributesA(save.c_str()) == INVALID_FILE_ATTRIBUTES, "save output already exists");
         requireCore(snapshot(core->context, "final"), "save checkpoint audit failed");
         configureRuntimeSaveVersion(2);
-        if (!writeRuntimeSave(core->context, save.c_str(), coreError, -1)) throw std::runtime_error(coreError);
+        bool saved=retainFailed?writePrivateRuntimeSave(core->context,save.c_str(),coreError):writeRuntimeSave(core->context,save.c_str(),coreError,-1);
+        if (!saved) throw std::runtime_error(coreError);
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
+extern "C" int civ5core_save(civ5core_handle id,const char* path) {return saveCoreCheckpoint(id,path,false);}
 extern "C" const char* civ5core_drain_events(civ5core_handle id) {
     coreError.clear();
     try {
         requireCore(core && id && core->id == id, "invalid or closed core handle");
         requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+        requireCore(!core->reloadPrepared,"old generation is prepared for reload; close Lua then core");
         coreJson = core->events.drain();
         return coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
@@ -538,7 +560,7 @@ extern "C" const char* civ5core_drain_events(civ5core_handle id) {
 extern "C" int civ5core_close(civ5core_handle id) {
     coreError.clear();
     try {
-        checkHandle(id, core && core->turnFiber); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
+        checkHandle(id, core && core->turnFiber, false, true); requireCore(!core->attached, "close the caller Lua state with lua_close before closing the core");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume/close must use the original caller fiber");
             core->cancelTurn = true;
@@ -582,7 +604,8 @@ extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_
     coreError.clear();
     try {
         checkLoaded(id, true);
-        requireCore(!core->engine.response.active, "resume is unavailable inside a pending response handler");
+        if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        requireCore(!core->engine.response.active && !core->engine.choiceResponseActive, "resume is unavailable inside a pending response handler");
         requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms of engine execution");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume must use the original caller fiber");
@@ -603,9 +626,41 @@ extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_
         }
         SwitchToFiber(core->turnFiber);
         coreJson = core->interactiveReply;
-        if (core->turnFinished) releaseTurnFiber();
+        if (core->turnFinished) { releaseTurnFiber(); core->choiceOnly=false; }
         return coreJson.empty() ? NULL : coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
 
+extern "C" const char* civ5core_begin_mandatory_choice(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkLoaded(id);
+        requireCore(!core->turnFiber,"mandatory choice continuation already exists");
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)core->player));
+        requireCore(game->GetActivePlayer()==core->player && player && player->IsHuman() && player->IsTurnActive(),
+            "mandatory choice requires active human control");
+        int blocking=-1;
+        requireCore(readOnlyScalar(core->engine.script.state(),"Players["+num(core->player)+"]:GetEndTurnBlockingType()",blocking),"mandatory blocker unavailable");
+        requireCore(blocking>=0 && blocking!=ENDTURN_BLOCKING_UNITS && blocking!=ENDTURN_BLOCKING_STACKED_UNITS
+            && blocking!=ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS && blocking!=ENDTURN_BLOCKING_CITY_RANGE_ATTACK,
+            "no mandatory human choice is pending");
+        core->choiceOnly=true;
+        const char* result=civ5core_end_turn_interactive(id,90000);
+        if(!result && !core->turnFiber) core->choiceOnly=false;
+        return result;
+    } catch(const std::exception& error) { coreError=error.what(); return NULL; }
+}
+
 #include "lua_bridge.cpp"
+#include "private_services.cpp"
+
+extern "C" const char* civ5core_performance(civ5core_handle id,int reset) {
+    coreError.clear();
+    try {
+        checkLoaded(id);requireCore(reset==0 || reset==1,"performance reset must be zero or one");
+        coreJson="{\"enabled\":"+cl3events::boolean(perfEnabled())+",\"phases\":"+cl9perf::json()
+            +",\"journal_groups\":"+r1_perf_json()+"}";
+        if(reset) r1_perf_reset();return coreJson.c_str();
+    } catch(const std::exception& error) {coreError=error.what();return NULL;}
+}

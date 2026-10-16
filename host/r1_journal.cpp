@@ -5,6 +5,7 @@
 #include <map>
 #include "r1_journal.h"
 #include "perf.h"
+#include "cl9_perf.cpp"
 
 std::string r1_quote(const char* text) {
     if (!text) return "null";
@@ -18,6 +19,16 @@ std::string r1_quote(const char* text) {
     return out + "\"";
 }
 
+// Explicit opt-in: snapshot SUMMARY only at host/core open. Legacy callers still
+// consult their environment on every call, and close resets the cached generation.
+static int fixedSummary = -1;
+void r1_journal_configure() {
+    char fast[2],mode[2];fixedSummary=-1;
+    if(GetEnvironmentVariableA("CIV5_CL9_FAST_JOURNAL",fast,2)==1 && fast[0]=='1') {
+        DWORD size=GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY",mode,2);
+        fixedSummary=size==1 && (mode[0]=='1' || mode[0]=='2')?mode[0]-'0':0;
+    }
+}
 static int persistent = -1;
 static HANDLE kept = INVALID_HANDLE_VALUE;
 static void write_record(const char* event, const char* symbol, const char* args) {
@@ -69,8 +80,10 @@ static void flush_summary(Summary& summary) {
 
 // Exported by the host: host and VP must flush the same pending calls before any refusal.
 static void record_impl(const char* event, const char* symbol, const char* args) {
-    char mode[2];
-    bool compact = GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY", mode, sizeof mode) == 1 && (mode[0] == '1' || mode[0] == '2');
+    char mode[2]={0,0};
+    if(fixedSummary>=0) mode[0]=(char)('0'+fixedSummary);
+    else if(GetEnvironmentVariableA("CIV5_R1_JOURNAL_SUMMARY",mode,sizeof mode)!=1) mode[0]=0;
+    bool compact=mode[0]=='1' || mode[0]=='2';
     if (!compact) { write_record(event, symbol, args); return; }
     LONG thread = (LONG)GetCurrentThreadId();
     LONG previous = InterlockedCompareExchange(&owner, thread, 0);
@@ -97,6 +110,7 @@ static void record_impl(const char* event, const char* symbol, const char* args)
 static double journalSeconds[5] = {};
 static unsigned __int64 journalCalls[5] = {};
 void r1_perf_reset() {
+    cl9perf::reset();
     memset(journalSeconds, 0, sizeof journalSeconds);
     memset(journalCalls, 0, sizeof journalCalls);
 }
@@ -116,7 +130,9 @@ extern "C" void r1_record(const char* event, const char* symbol, const char* arg
         !strncmp(symbol, "Localization::", 14) ? 2 : symbol[0] == 'F' ? 3 : 4;
     double started = perfNow();
     record_impl(event, symbol, args);
-    journalSeconds[group] += perfNow() - started;
+    double elapsed=perfNow()-started;
+    journalSeconds[group] += elapsed;
+    cl9perf::journal(elapsed);
     ++journalCalls[group];
 }
 
@@ -133,7 +149,7 @@ static void record(const char* event, const char* symbol, const char* args) {
 void r1_journal_close() {
     if (summary) { flush_summary(*summary); delete summary; summary = NULL; }
     if (kept != INVALID_HANDLE_VALUE) { CloseHandle(kept); kept = INVALID_HANDLE_VALUE; }
-    persistent = -1; owner = 0;
+    persistent = -1; owner = 0; fixedSummary = -1;
     r1_perf_reset();
 }
 

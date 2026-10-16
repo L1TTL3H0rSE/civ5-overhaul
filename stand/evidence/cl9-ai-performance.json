@@ -1,0 +1,953 @@
+{
+  "task": "CL9 D5 owner AI overhead",
+  "status": "PASS",
+  "receipt": {
+    "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02\\run.json",
+    "bytes": 52559,
+    "sha256": "5b8b23b4ef5659f03f7444a464036243a8c8efed25c5adc7c2a543f071b328a3"
+  },
+  "build": {
+    "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-build-final-01.json",
+    "bytes": 45152,
+    "sha256": "12d85a85560c60a90c581e3c5c48265e4249de3dfc1d39918646e8599d06886a"
+  },
+  "before_seconds": [
+    12.17648210000334,
+    12.2356002000015,
+    19.195692799992685
+  ],
+  "after_seconds": [
+    8.13104390000808,
+    8.167572099999234,
+    10.802037200002815
+  ],
+  "before_mean_seconds": 14.535925033332509,
+  "after_mean_seconds": 9.033551066670043,
+  "reduction_percent": 37.85362097042262,
+  "scope": "Three H129-H132 owner rounds per run. Wall comparisons use PERF=0; instrumented attribution is separate.",
+  "limits": [
+    "native_update self includes DLL work and uncovered adapter work; it is not pure-DLL CPU time",
+    "Synthetic journal controls cover SUMMARY=0/1/2 and persistent=0/1; owner rounds use required SUMMARY=2",
+    "External owner workload can affect wall time; process CPU and individual rounds are retained",
+    "Each measured boundary finishes mandatory answers before idle-only phase reads; answer/read ABI costs are listed separately",
+    "The brief's 50-90 s range was not reproduced on these H129-H132 rounds; reported values are measured C ABI turn time under this owner workload.",
+    "Native update self includes uncovered adapter work; no gameplay/DLL optimization was applied."
+  ],
+  "profiles": {
+    "profile-before": [
+      {
+        "turn": 130,
+        "abi": {
+          "observe": {
+            "calls": 7,
+            "seconds": 0.639104200010479,
+            "cpu_seconds": 0.609375
+          },
+          "legal_commands": {
+            "calls": 4,
+            "seconds": 0.7263968999832286,
+            "cpu_seconds": 0.71875
+          },
+          "end_turn_interactive": {
+            "calls": 2,
+            "seconds": 13.336209099994448,
+            "cpu_seconds": 13.234375
+          },
+          "lua_choice_response": {
+            "calls": 1,
+            "seconds": 8.349534000000858,
+            "cpu_seconds": 8.328125
+          }
+        },
+        "attribution": {
+          "instrumented_api_seconds": 23.051244199989014,
+          "accounted_self_seconds": 22.9206749,
+          "unattributed_api_seconds": 0.13056929998901268
+        },
+        "enabled": true,
+        "phases": {
+          "native_update": {
+            "inclusive_seconds": 4.8351273,
+            "self_seconds": 4.083971998,
+            "calls": 44
+          },
+          "host_interfaces": {
+            "inclusive_seconds": 0.6967735,
+            "self_seconds": 0.072773702,
+            "calls": 578755
+          },
+          "base_lua_hooks": {
+            "inclusive_seconds": 0.0,
+            "self_seconds": 0.0,
+            "calls": 0
+          },
+          "attached_lua_hooks": {
+            "inclusive_seconds": 0.417321401,
+            "self_seconds": 0.417321401,
+            "calls": 37097
+          },
+          "ai_progress": {
+            "inclusive_seconds": 0.0001202,
+            "self_seconds": 0.0001202,
+            "calls": 45
+          },
+          "snapshot": {
+            "inclusive_seconds": 16.4496734,
+            "self_seconds": 3.808797395,
+            "calls": 2
+          },
+          "observation": {
+            "inclusive_seconds": 0.8918679,
+            "self_seconds": 0.812957402,
+            "calls": 10
+          },
+          "legal_commands": {
+            "inclusive_seconds": 0.9107802,
+            "self_seconds": 0.674011701,
+            "calls": 5
+          },
+          "call_journal": {
+            "inclusive_seconds": 13.050721101,
+            "self_seconds": 13.050721101,
+            "calls": 44507306
+          }
+        },
+        "journal_groups": {
+          "database": {
+            "seconds": 0.109018599,
+            "calls": 242571
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 0.290957401,
+            "calls": 64578
+          },
+          "fireworks": {
+            "seconds": 12.442561403,
+            "calls": 43618378
+          },
+          "other": {
+            "seconds": 0.208183697,
+            "calls": 581779
+          }
+        }
+      },
+      {
+        "turn": 131,
+        "abi": {
+          "observe": {
+            "calls": 4,
+            "seconds": 0.3494305000131135,
+            "cpu_seconds": 0.328125
+          },
+          "legal_commands": {
+            "calls": 2,
+            "seconds": 0.34862660000362666,
+            "cpu_seconds": 0.328125
+          },
+          "end_turn_interactive": {
+            "calls": 1,
+            "seconds": 13.264347200005432,
+            "cpu_seconds": 13.234375
+          }
+        },
+        "attribution": {
+          "instrumented_api_seconds": 13.962404300022172,
+          "accounted_self_seconds": 13.908869399,
+          "unattributed_api_seconds": 0.05353490102217151
+        },
+        "enabled": true,
+        "phases": {
+          "native_update": {
+            "inclusive_seconds": 4.9697134,
+            "self_seconds": 4.2985304,
+            "calls": 43
+          },
+          "host_interfaces": {
+            "inclusive_seconds": 0.545862,
+            "self_seconds": 0.0565768,
+            "calls": 434830
+          },
+          "base_lua_hooks": {
+            "inclusive_seconds": 0.0,
+            "self_seconds": 0.0,
+            "calls": 0
+          },
+          "attached_lua_hooks": {
+            "inclusive_seconds": 0.3335578,
+            "self_seconds": 0.3335578,
+            "calls": 30511
+          },
+          "ai_progress": {
+            "inclusive_seconds": 0.0001472,
+            "self_seconds": 0.0001472,
+            "calls": 45
+          },
+          "snapshot": {
+            "inclusive_seconds": 8.239394,
+            "self_seconds": 1.953760701,
+            "calls": 1
+          },
+          "observation": {
+            "inclusive_seconds": 0.4479972,
+            "self_seconds": 0.407741899,
+            "calls": 5
+          },
+          "legal_commands": {
+            "inclusive_seconds": 0.3485006,
+            "self_seconds": 0.256756099,
+            "calls": 2
+          },
+          "call_journal": {
+            "inclusive_seconds": 6.6017985,
+            "self_seconds": 6.6017985,
+            "calls": 22439429
+          }
+        },
+        "journal_groups": {
+          "database": {
+            "seconds": 0.062983001,
+            "calls": 129095
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 0.2108515,
+            "calls": 45896
+          },
+          "fireworks": {
+            "seconds": 6.170803699,
+            "calls": 21826608
+          },
+          "other": {
+            "seconds": 0.1571603,
+            "calls": 437830
+          }
+        }
+      },
+      {
+        "turn": 132,
+        "abi": {
+          "observe": {
+            "calls": 5,
+            "seconds": 0.44865089999802876,
+            "cpu_seconds": 0.453125
+          },
+          "legal_commands": {
+            "calls": 4,
+            "seconds": 0.34682609999435954,
+            "cpu_seconds": 0.34375
+          },
+          "end_turn_interactive": {
+            "calls": 2,
+            "seconds": 21.23230229999899,
+            "cpu_seconds": 21.1875
+          },
+          "submit": {
+            "calls": 1,
+            "seconds": 8.184615499994834,
+            "cpu_seconds": 8.15625
+          }
+        },
+        "attribution": {
+          "instrumented_api_seconds": 30.212394799986214,
+          "accounted_self_seconds": 30.074311101000003,
+          "unattributed_api_seconds": 0.1380836989862111
+        },
+        "enabled": true,
+        "phases": {
+          "native_update": {
+            "inclusive_seconds": 4.6213474,
+            "self_seconds": 3.900941899,
+            "calls": 43
+          },
+          "host_interfaces": {
+            "inclusive_seconds": 0.601057601,
+            "self_seconds": 0.070636199,
+            "calls": 455200
+          },
+          "base_lua_hooks": {
+            "inclusive_seconds": 0.0,
+            "self_seconds": 0.0,
+            "calls": 0
+          },
+          "attached_lua_hooks": {
+            "inclusive_seconds": 0.3678959,
+            "self_seconds": 0.3678959,
+            "calls": 33467
+          },
+          "ai_progress": {
+            "inclusive_seconds": 0.0001067,
+            "self_seconds": 0.0001067,
+            "calls": 45
+          },
+          "snapshot": {
+            "inclusive_seconds": 24.5613456,
+            "self_seconds": 5.722313908,
+            "calls": 3
+          },
+          "observation": {
+            "inclusive_seconds": 0.8152103,
+            "self_seconds": 0.7470692,
+            "calls": 9
+          },
+          "legal_commands": {
+            "inclusive_seconds": 0.3467189,
+            "self_seconds": 0.255822501,
+            "calls": 5
+          },
+          "call_journal": {
+            "inclusive_seconds": 19.009524794,
+            "self_seconds": 19.009524794,
+            "calls": 66195040
+          }
+        },
+        "journal_groups": {
+          "database": {
+            "seconds": 0.0839884,
+            "calls": 186111
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 0.2374166,
+            "calls": 51408
+          },
+          "fireworks": {
+            "seconds": 18.524469791,
+            "calls": 65499485
+          },
+          "other": {
+            "seconds": 0.163650002,
+            "calls": 458036
+          }
+        }
+      }
+    ],
+    "profile-after": [
+      {
+        "turn": 130,
+        "abi": {
+          "observe": {
+            "calls": 7,
+            "seconds": 0.6339290999967488,
+            "cpu_seconds": 0.578125
+          },
+          "legal_commands": {
+            "calls": 4,
+            "seconds": 0.660494199997629,
+            "cpu_seconds": 0.671875
+          },
+          "end_turn_interactive": {
+            "calls": 2,
+            "seconds": 9.091447099992365,
+            "cpu_seconds": 9.0625
+          },
+          "lua_choice_response": {
+            "calls": 1,
+            "seconds": 4.143494399999327,
+            "cpu_seconds": 4.140625
+          }
+        },
+        "attribution": {
+          "instrumented_api_seconds": 14.52936479998607,
+          "accounted_self_seconds": 14.397714500000001,
+          "unattributed_api_seconds": 0.13165029998606848
+        },
+        "enabled": true,
+        "phases": {
+          "native_update": {
+            "inclusive_seconds": 4.7220165,
+            "self_seconds": 4.071332401,
+            "calls": 44
+          },
+          "host_interfaces": {
+            "inclusive_seconds": 0.568316901,
+            "self_seconds": 0.0717537,
+            "calls": 578755
+          },
+          "base_lua_hooks": {
+            "inclusive_seconds": 0.0,
+            "self_seconds": 0.0,
+            "calls": 0
+          },
+          "attached_lua_hooks": {
+            "inclusive_seconds": 0.415293201,
+            "self_seconds": 0.415293201,
+            "calls": 37097
+          },
+          "ai_progress": {
+            "inclusive_seconds": 0.0001031,
+            "self_seconds": 0.0001031,
+            "calls": 45
+          },
+          "snapshot": {
+            "inclusive_seconds": 8.1284035,
+            "self_seconds": 3.777909894,
+            "calls": 2
+          },
+          "observation": {
+            "inclusive_seconds": 0.880433,
+            "self_seconds": 0.821489199,
+            "calls": 10
+          },
+          "legal_commands": {
+            "inclusive_seconds": 0.8277327,
+            "self_seconds": 0.663823401,
+            "calls": 5
+          },
+          "call_journal": {
+            "inclusive_seconds": 4.576009604,
+            "self_seconds": 4.576009604,
+            "calls": 44507306
+          }
+        },
+        "journal_groups": {
+          "database": {
+            "seconds": 0.052231099,
+            "calls": 242571
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 0.2720597,
+            "calls": 64578
+          },
+          "fireworks": {
+            "seconds": 4.169699706,
+            "calls": 43618378
+          },
+          "other": {
+            "seconds": 0.082019099,
+            "calls": 581779
+          }
+        }
+      },
+      {
+        "turn": 131,
+        "abi": {
+          "observe": {
+            "calls": 4,
+            "seconds": 0.3681752999982564,
+            "cpu_seconds": 0.359375
+          },
+          "legal_commands": {
+            "calls": 2,
+            "seconds": 0.32913140000164276,
+            "cpu_seconds": 0.328125
+          },
+          "end_turn_interactive": {
+            "calls": 1,
+            "seconds": 9.173086899994814,
+            "cpu_seconds": 9.078125
+          }
+        },
+        "attribution": {
+          "instrumented_api_seconds": 9.870393599994713,
+          "accounted_self_seconds": 9.815825500999999,
+          "unattributed_api_seconds": 0.054568098994714376
+        },
+        "enabled": true,
+        "phases": {
+          "native_update": {
+            "inclusive_seconds": 5.051316,
+            "self_seconds": 4.461931301,
+            "calls": 43
+          },
+          "host_interfaces": {
+            "inclusive_seconds": 0.467825499,
+            "self_seconds": 0.057012199,
+            "calls": 434830
+          },
+          "base_lua_hooks": {
+            "inclusive_seconds": 0.0,
+            "self_seconds": 0.0,
+            "calls": 0
+          },
+          "attached_lua_hooks": {
+            "inclusive_seconds": 0.348498801,
+            "self_seconds": 0.348498801,
+            "calls": 30511
+          },
+          "ai_progress": {
+            "inclusive_seconds": 0.0001645,
+            "self_seconds": 0.0001645,
+            "calls": 45
+          },
+          "snapshot": {
+            "inclusive_seconds": 4.0669726,
+            "self_seconds": 1.902046285,
+            "calls": 1
+          },
+          "observation": {
+            "inclusive_seconds": 0.4521191,
+            "self_seconds": 0.4210126,
+            "calls": 5
+          },
+          "legal_commands": {
+            "inclusive_seconds": 0.3289993,
+            "self_seconds": 0.263391899,
+            "calls": 2
+          },
+          "call_journal": {
+            "inclusive_seconds": 2.361767916,
+            "self_seconds": 2.361767916,
+            "calls": 22439429
+          }
+        },
+        "journal_groups": {
+          "database": {
+            "seconds": 0.030754502,
+            "calls": 129095
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 0.1976042,
+            "calls": 45896
+          },
+          "fireworks": {
+            "seconds": 2.070353215,
+            "calls": 21826608
+          },
+          "other": {
+            "seconds": 0.063055999,
+            "calls": 437830
+          }
+        }
+      },
+      {
+        "turn": 132,
+        "abi": {
+          "observe": {
+            "calls": 5,
+            "seconds": 0.4400949000046239,
+            "cpu_seconds": 0.453125
+          },
+          "legal_commands": {
+            "calls": 4,
+            "seconds": 0.32830890000332147,
+            "cpu_seconds": 0.328125
+          },
+          "end_turn_interactive": {
+            "calls": 2,
+            "seconds": 12.824900700004946,
+            "cpu_seconds": 12.734375
+          },
+          "submit": {
+            "calls": 1,
+            "seconds": 4.117088400002103,
+            "cpu_seconds": 4.109375
+          }
+        },
+        "attribution": {
+          "instrumented_api_seconds": 17.710392900014995,
+          "accounted_self_seconds": 17.565342901,
+          "unattributed_api_seconds": 0.1450499990149936
+        },
+        "enabled": true,
+        "phases": {
+          "native_update": {
+            "inclusive_seconds": 4.5546572,
+            "self_seconds": 3.9240962,
+            "calls": 43
+          },
+          "host_interfaces": {
+            "inclusive_seconds": 0.505580399,
+            "self_seconds": 0.070347898,
+            "calls": 455200
+          },
+          "base_lua_hooks": {
+            "inclusive_seconds": 0.0,
+            "self_seconds": 0.0,
+            "calls": 0
+          },
+          "attached_lua_hooks": {
+            "inclusive_seconds": 0.3704838,
+            "self_seconds": 0.3704838,
+            "calls": 33467
+          },
+          "ai_progress": {
+            "inclusive_seconds": 0.000112,
+            "self_seconds": 0.000112,
+            "calls": 45
+          },
+          "snapshot": {
+            "inclusive_seconds": 12.1515408,
+            "self_seconds": 5.634758112,
+            "calls": 3
+          },
+          "observation": {
+            "inclusive_seconds": 0.7812181,
+            "self_seconds": 0.7327036,
+            "calls": 9
+          },
+          "legal_commands": {
+            "inclusive_seconds": 0.3281875,
+            "self_seconds": 0.263303301,
+            "calls": 5
+          },
+          "call_journal": {
+            "inclusive_seconds": 6.56953799,
+            "self_seconds": 6.56953799,
+            "calls": 66195040
+          }
+        },
+        "journal_groups": {
+          "database": {
+            "seconds": 0.040486099,
+            "calls": 186111
+          },
+          "lua": {
+            "seconds": 0.0,
+            "calls": 0
+          },
+          "localization": {
+            "seconds": 0.225737001,
+            "calls": 51408
+          },
+          "fireworks": {
+            "seconds": 6.238084189,
+            "calls": 65499485
+          },
+          "other": {
+            "seconds": 0.065230701,
+            "calls": 458036
+          }
+        }
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "run": "after",
+      "turn": 130,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "after",
+      "turn": 131,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "after",
+      "turn": 132,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "profile-before",
+      "turn": 130,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "profile-before",
+      "turn": 131,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "profile-before",
+      "turn": 132,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "profile-after",
+      "turn": 130,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "profile-after",
+      "turn": 131,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    },
+    {
+      "run": "profile-after",
+      "turn": 132,
+      "observation_bytes_equal": true,
+      "gameplay_journals_equal": true
+    }
+  ],
+  "workers": [
+    {
+      "name": "before",
+      "exit": 0,
+      "status": "PASS",
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-before\\run.json",
+        "bytes": 310819,
+        "sha256": "6fad254508da252059865728082e75c9235ac5a8fc7e1cbf3b2c7877cdaff2ec"
+      },
+      "error": null
+    },
+    {
+      "name": "after",
+      "exit": 0,
+      "status": "PASS",
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-after\\run.json",
+        "bytes": 310774,
+        "sha256": "580fef3c414bf418b73a711dcb30ef50decb1af84456220d64f5338a1b742832"
+      },
+      "error": null
+    },
+    {
+      "name": "profile-before",
+      "exit": 0,
+      "status": "PASS",
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-profile-before\\run.json",
+        "bytes": 312263,
+        "sha256": "d5ebe9160658f09a3ab49e2666bda3202320421356582a089215eb4f10fde311"
+      },
+      "error": null
+    },
+    {
+      "name": "profile-after",
+      "exit": 0,
+      "status": "PASS",
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-profile-after\\run.json",
+        "bytes": 312242,
+        "sha256": "a06d88293a561c12f2cacbccf617ba81e1b958be682302d907039a8360578d98"
+      },
+      "error": null
+    }
+  ],
+  "journal_controls": {
+    "receipt": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\run.json",
+      "bytes": 9622,
+      "sha256": "ea2345bec6550464c69d53a80871c17a1853c26da29993eecdc977894f88653a"
+    },
+    "rows": [
+      {
+        "name": "mode0-persistent0-fast0",
+        "status": "PASS",
+        "seconds": 35.24385319999419,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode0-persistent0-fast0.jsonl",
+          "bytes": 6619864,
+          "sha256": "046de7709b39b001b569f32352167b53d66e320585520b5ea5f8b6d64e806ffc"
+        },
+        "records": 131085,
+        "same_as_legacy": false
+      },
+      {
+        "name": "mode0-persistent0-fast1",
+        "status": "PASS",
+        "seconds": 34.28395919999457,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode0-persistent0-fast1.jsonl",
+          "bytes": 6619864,
+          "sha256": "046de7709b39b001b569f32352167b53d66e320585520b5ea5f8b6d64e806ffc"
+        },
+        "records": 131085,
+        "same_as_legacy": true
+      },
+      {
+        "name": "mode0-persistent1-fast0",
+        "status": "PASS",
+        "seconds": 0.7049164999989443,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode0-persistent1-fast0.jsonl",
+          "bytes": 6619864,
+          "sha256": "046de7709b39b001b569f32352167b53d66e320585520b5ea5f8b6d64e806ffc"
+        },
+        "records": 131085,
+        "same_as_legacy": false
+      },
+      {
+        "name": "mode0-persistent1-fast1",
+        "status": "PASS",
+        "seconds": 0.6706730000005336,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode0-persistent1-fast1.jsonl",
+          "bytes": 6619864,
+          "sha256": "046de7709b39b001b569f32352167b53d66e320585520b5ea5f8b6d64e806ffc"
+        },
+        "records": 131085,
+        "same_as_legacy": true
+      },
+      {
+        "name": "mode1-persistent0-fast0",
+        "status": "PASS",
+        "seconds": 0.24977779999608174,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode1-persistent0-fast0.jsonl",
+          "bytes": 1216,
+          "sha256": "f5d92fb9abbbf23bd998385956abf4e2154d5129bdce4e079b94afb31fba2f50"
+        },
+        "records": 14,
+        "same_as_legacy": false
+      },
+      {
+        "name": "mode1-persistent0-fast1",
+        "status": "PASS",
+        "seconds": 0.2249184000029345,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode1-persistent0-fast1.jsonl",
+          "bytes": 1216,
+          "sha256": "f5d92fb9abbbf23bd998385956abf4e2154d5129bdce4e079b94afb31fba2f50"
+        },
+        "records": 14,
+        "same_as_legacy": true
+      },
+      {
+        "name": "mode1-persistent1-fast0",
+        "status": "PASS",
+        "seconds": 0.24262099999759812,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode1-persistent1-fast0.jsonl",
+          "bytes": 1216,
+          "sha256": "f5d92fb9abbbf23bd998385956abf4e2154d5129bdce4e079b94afb31fba2f50"
+        },
+        "records": 14,
+        "same_as_legacy": false
+      },
+      {
+        "name": "mode1-persistent1-fast1",
+        "status": "PASS",
+        "seconds": 0.23080220000701956,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode1-persistent1-fast1.jsonl",
+          "bytes": 1216,
+          "sha256": "f5d92fb9abbbf23bd998385956abf4e2154d5129bdce4e079b94afb31fba2f50"
+        },
+        "records": 14,
+        "same_as_legacy": true
+      },
+      {
+        "name": "mode2-persistent0-fast0",
+        "status": "PASS",
+        "seconds": 0.2580675999997766,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode2-persistent0-fast0.jsonl",
+          "bytes": 695,
+          "sha256": "42bfab2f591ec62f3ddb5a1069846c8cc524a52d125061cdf48f1101d0762545"
+        },
+        "records": 6,
+        "same_as_legacy": false
+      },
+      {
+        "name": "mode2-persistent0-fast1",
+        "status": "PASS",
+        "seconds": 0.22283819999574916,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode2-persistent0-fast1.jsonl",
+          "bytes": 695,
+          "sha256": "42bfab2f591ec62f3ddb5a1069846c8cc524a52d125061cdf48f1101d0762545"
+        },
+        "records": 6,
+        "same_as_legacy": true
+      },
+      {
+        "name": "mode2-persistent1-fast0",
+        "status": "PASS",
+        "seconds": 0.2723977999994531,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode2-persistent1-fast0.jsonl",
+          "bytes": 695,
+          "sha256": "42bfab2f591ec62f3ddb5a1069846c8cc524a52d125061cdf48f1101d0762545"
+        },
+        "records": 6,
+        "same_as_legacy": false
+      },
+      {
+        "name": "mode2-persistent1-fast1",
+        "status": "PASS",
+        "seconds": 0.224393800002872,
+        "file": {
+          "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-02\\mode2-persistent1-fast1.jsonl",
+          "bytes": 695,
+          "sha256": "42bfab2f591ec62f3ddb5a1069846c8cc524a52d125061cdf48f1101d0762545"
+        },
+        "records": 6,
+        "same_as_legacy": true
+      }
+    ]
+  },
+  "retained_failures": [
+    {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-journal-controls-01\\run.json",
+      "bytes": 4448,
+      "sha256": "b1f01237d27def1bf612cbc951a275297ad2f026ef06a9d6650020d887a927f8"
+    },
+    {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-01\\run.json",
+      "bytes": 967,
+      "sha256": "27b832e4d775755c5195637e9d0c450b01a3b391ba86f865ad9201c339553b6c"
+    }
+  ],
+  "complete_gameplay_journals": {
+    "receipt": {
+      "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-final-performance-journals\\run.json",
+      "bytes": 26060,
+      "sha256": "4b8ad00eba02a988d219bac808992b0f7a28c7526aeb355f5675c0eb6aa7fe73"
+    },
+    "includes_commands": true,
+    "comparisons": [
+      {
+        "run": "after",
+        "files": 13,
+        "all_bytes_equal": true
+      },
+      {
+        "run": "profile-before",
+        "files": 13,
+        "all_bytes_equal": true
+      },
+      {
+        "run": "profile-after",
+        "files": 13,
+        "all_bytes_equal": true
+      }
+    ]
+  },
+  "complete_round_wall": {
+    "scope": "Complete measured harness round including admission waits and Python policy work; distinct from end-turn C ABI timing.",
+    "before": {
+      "seconds": [
+        24.89722769999935,
+        14.251036299996485,
+        32.67523430000438
+      ],
+      "mean_seconds": 23.94116610000007,
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-before\\run.json",
+        "bytes": 310819,
+        "sha256": "6fad254508da252059865728082e75c9235ac5a8fc7e1cbf3b2c7877cdaff2ec"
+      }
+    },
+    "after": {
+      "seconds": [
+        16.76590379999834,
+        10.203662500003702,
+        20.644812899998215
+      ],
+      "mean_seconds": 15.871459733333419,
+      "receipt": {
+        "path": "E:\\civ5-moved\\civ5-cl9\\host\\work\\cl9\\r4-performance-02-after\\run.json",
+        "bytes": 310774,
+        "sha256": "580fef3c414bf418b73a711dcb30ef50decb1af84456220d64f5338a1b742832"
+      }
+    }
+  }
+}

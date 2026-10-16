@@ -93,8 +93,9 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--workers',type=int,choices=[1],required=True)
     parser.add_argument('--deadline-utc',required=True)
+    parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl8')
     parser.add_argument('--only',nargs='*')
-    args=parser.parse_args();out=args.out.resolve();bundle=(ROOT/'host/out/cl8').resolve()
+    args=parser.parse_args();out=args.out.resolve();bundle=args.bundle.resolve()
     deadline=datetime.fromisoformat(args.deadline_utc).timestamp()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
     out.mkdir()
@@ -128,7 +129,7 @@ def main():
             canonical=next(r for r in report['results'] if r['name']=='cl5-canonical')
             if canonical['status']!='PASS':
                 row['reason']='Canonical checkpoint did not pass in this batch'; continue
-        family='cl3' if name=='cl2' or name.startswith('cl3-') else 'cl4' if name.startswith('cl4-') else 'cl5' if name.startswith('cl5-') else 'cl6' if name.startswith('cl6-') else 'cl7' if name.startswith('cl7-') else 'r12'
+        family='cl3' if name=='cl2' or name.startswith('cl3-') else 'cl4' if name.startswith('cl4-') else 'cl5' if name.startswith('cl5-') else 'cl6' if name.startswith('cl6-') else 'cl7' if name.startswith('cl7-') else 'cl8' if name.startswith('cl8-') else 'r12'
         target=ROOT/'host/work'/family/(out.name+'-'+name)
         assert not target.exists()
         argv=[a.replace('host/work/r12/integration/r12_with_cl4.py','host/r12_cl4_probe.py') for a in task['argv']]
@@ -142,8 +143,8 @@ def main():
         except TimeoutError:
             row.update(reason='Admission budget expired before row launch',admission_expired=cl3.info(expired))
             break
-        if disk['task_used_gb']+2>=59.5:
-            row['reason']='Private D usage plus conservative run reserve reaches cap'; continue
+        if disk['task_used_gb']+2>=disk.get('task_limit_gb',60)-0.5:
+            row['reason']='Private task usage plus conservative run reserve reaches cap'; continue
         env=dict(os.environ,**cl3.ENVIRONMENT,PYTHONIOENCODING='utf-8',CIV5_CL7_DEADLINE_LOG=str(out/(name+'-deadlines.jsonl')))
         env.update(CIV5_CL8_ADMISSION_DEADLINE=str(deadline),CIV5_CL8_ADMISSION_EXPIRED=str(expired))
         for key in ('CIV5_CL7_LAB_CASE','CIV5_CL5_LAB_CASE','CIV5_R12_LAB_SCRIPT','CIV5_R12_LAB_CASE','CIV5_CL6_SELECTION_LAB','CIV5_CL8_HOOK_LAB','CIV5_STATE_DUMP','CIV5_STATE_TRACE'):

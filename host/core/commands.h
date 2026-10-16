@@ -66,6 +66,10 @@ struct CoreCommandList {
             if(count>0) registry("research_choice","Technologies",0,0,victim);
         }
         registry("ideology_choice","PolicyBranchTypes"); add("ideology_switch");
+        if(!readOnlyScalar(engine.script.state(),lp+":GetNumFreeGreatPeople()",count)) throw std::runtime_error("free great-person count unavailable");
+        if(count>0) registry("great_person_choice","Units");
+        if(!readOnlyScalar(engine.script.state(),lp+":GetNumFaithGreatPeople()",count)) throw std::runtime_error("faith great-person count unavailable");
+        if(count>0) registry("faith_great_person_choice","Units");
         registry("pantheon","Beliefs"); registry("reformation","Beliefs");
         typedef const char* (*Candidates)(int);
         Candidates candidates=(Candidates)GetProcAddress(GetModuleHandleA("CvGameCore_Expansion2.dll"),"Civ5CL5CandidateTuples");
@@ -115,6 +119,7 @@ struct CoreCommandList {
 };
 
 static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int nextSequence) {
+    CL9_SCOPE(Legal)
     if (nextSequence <= 0) throw std::runtime_error("legal command sequence exhausted");
     CvInterfacePtr<ICvGame1> game(ctx->GetGame());
     int turn = game->GetGameTurn(), active = game->GetActivePlayer();

@@ -6,6 +6,7 @@ int cl8ProgressCall(lua_State* L) {
     lua_pushstring(L,json); lua_call(L,1,0); return 0;
 }
 void cl8AiProgress(void*,const char* json) {
+    CL9_SCOPE(Progress)
     if(!core->attached || core->engine.progressRef==LUA_NOREF) return;
     lua_State* root=core->attached; int top=lua_gettop(root);
     lua_State* thread=lua_newthread(root);

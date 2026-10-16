@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "inputs": [
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\UserSettings.ini",
+      "bytes": 1582,
+      "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+    },
+    {
+      "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Assets\\Tutorial\\lua\\TutorialEngine.lua",
+      "bytes": 22296,
+      "sha256": "bb30516b7a9e567b29525b8f39c296c76c28cf9e4307f40edcff32d80ec81d3e"
+    },
+    {
+      "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Assets\\Gameplay\\Lua\\FLuaVector.lua",
+      "bytes": 1383,
+      "sha256": "e9170f61fc4bb070ee8d1617c547f2cb56b47937db00ccd8b184ad2a15bfb2f6"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    }
+  ],
+  "setting_source": "UserSettings.ini [TutorialSettings] TutorialLevel",
+  "refusals": [
+    {
+      "kind": "missing",
+      "error": "TutorialSettings.TutorialLevel unavailable"
+    },
+    {
+      "kind": "fraction",
+      "error": "TutorialSettings.TutorialLevel must be an int32"
+    },
+    {
+      "kind": "duplicate",
+      "error": "duplicate TutorialSettings.TutorialLevel"
+    },
+    {
+      "kind": "overflow",
+      "error": "TutorialSettings.TutorialLevel must be an int32"
+    },
+    {
+      "kind": "repeat",
+      "error": "tutorial settings already configured"
+    },
+    {
+      "kind": "after-load",
+      "error": "tutorial settings must be supplied before load"
+    }
+  ],
+  "load": {
+    "open_seconds": 0.022536399999808054,
+    "load_seconds": 10.543015499999456,
+    "private_loaded_bytes": 212365312,
+    "cl4_ui_enabled": true
+  },
+  "original_lua": {
+    "enabled": true,
+    "subscriptions": [
+      "SequenceGameInitComplete",
+      "TryQueueTutorial",
+      "TryDismissTutorial"
+    ],
+    "hotseat": false,
+    "multiplayer": false,
+    "level": 0.0,
+    "static": false,
+    "no_tutorial": false
+  },
+  "standalone": {
+    "status": "PASS",
+    "result": {
+      "available": true,
+      "level": 0
+    },
+    "seconds": 47.77866730000096
+  },
+  "inputs_after": [
+    {
+      "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\UserSettings.ini",
+      "bytes": 1582,
+      "sha256": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f"
+    },
+    {
+      "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Assets\\Tutorial\\lua\\TutorialEngine.lua",
+      "bytes": 22296,
+      "sha256": "bb30516b7a9e567b29525b8f39c296c76c28cf9e4307f40edcff32d80ec81d3e"
+    },
+    {
+      "path": "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\Assets\\Gameplay\\Lua\\FLuaVector.lua",
+      "bytes": 1383,
+      "sha256": "e9170f61fc4bb070ee8d1617c547f2cb56b47937db00ccd8b184ad2a15bfb2f6"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\work\\cl9\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\civ5host64.exe",
+      "bytes": 1347584,
+      "sha256": "47d35db3cf2b010e0f4d99bca038793354c7908df91e0d50b85446cb58844872"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\civ5core64.dll",
+      "bytes": 1628160,
+      "sha256": "dcf4cbb6b3ff7490c2d12d5280594a6d37abb3131362a1c588f139adfee2a9ea"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\CvGameCore_Expansion2.dll",
+      "bytes": 17363456,
+      "sha256": "365ad6348f59f3dc14902f6d2a775e3df9b94a15dc944a127ce48ab183d96f96"
+    },
+    {
+      "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl9\\host\\out\\cl9\\r1_lua.dll",
+      "bytes": 126464,
+      "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+    }
+  ],
+  "retained_attempts": [
+    {
+      "path": "host/work/cl9/tutorial-01/run.json",
+      "status": "FAIL",
+      "reason": "standalone harness used session=player_v1 instead of stdio; original attached Lua passed"
+    }
+  ],
+  "build": "host/work/cl9/build-tutorial-02.json"
+}

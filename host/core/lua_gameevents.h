@@ -32,6 +32,7 @@ struct Cl8ScriptSystem : ScriptSystem {
         return 0;
     }
     bool invoke(Dispatch& call) {
+        CL9_SCOPE(AttachedLua)
         if(!root) return false;
         const int top=lua_gettop(root);
         lua_State* thread=lua_newthread(root);

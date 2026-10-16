@@ -231,6 +231,8 @@ class Core:
         return ok
 
     def json(self, name, *args):
+        if os.environ.get('CIV5_CL9_ROOT') and name in ('submit', 'end_turn', 'end_turn_interactive', 'begin_mandatory_choice', 'save_private'):
+            memory_gate.disk_wait('cl9-core-write-' + name, self.out / 'disk-gates.jsonl')
         # c_char_p restype copies the borrowed bytes before any other ABI call.
         value = getattr(self.dll, 'civ5core_' + name)(self.handle, *args)
         self.checked(value is not None)
@@ -595,6 +597,8 @@ def replay(host, out, save, mods, core_result):
             return reply
 
         def send(request):
+            if os.environ.get('CIV5_CL9_ROOT') and request.startswith('1 '):
+                memory_gate.disk_wait('cl9-host-command-write', out / 'disk-gates.jsonl')
             child.stdin.write((request + '\n').encode('ascii'))
             child.stdin.flush()
 

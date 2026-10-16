@@ -3,7 +3,8 @@ static bool cl5Action(const std::string& type) {
     const char* names[]={"notification_activate","notification_dismiss","research_choice","production_push","production_pop","production_swap",
         "automate","automation_stop","mission_cancel","mission_cancel_all","unit_link","unit_unlink","end_ready_units","unit_cycle",
         "ideology_choice","ideology_switch","pantheon","reformation","religion_found","religion_enhance",
-        "league_vote_enact","league_vote_repeal","league_vote_abstain","city_event_choice","group_move_to","build_append","skip_append"};
+        "league_vote_enact","league_vote_repeal","league_vote_abstain","city_event_choice","group_move_to","build_append","skip_append",
+        "great_person_choice","faith_great_person_choice"};
     for(size_t i=0;i<sizeof(names)/sizeof(*names);++i) if(type==names[i]) return true;
     return false;
 }

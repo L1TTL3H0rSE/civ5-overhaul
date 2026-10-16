@@ -66,6 +66,7 @@ static std::string observationCity(ICvCity1* city, lua_State* L, DiagnosticCover
 
 static bool playerObservation(ICvGameContext1* ctx, lua_State* L, Database::Connection* db, int viewer,
                               std::string& out, std::string& err) {
+    CL9_SCOPE(Observe)
     int debug = -1;
     if (!readOnlyScalar(L, "Game.IsDebugMode()", debug) || debug) { err = "player observation requires non-debug game"; return false; }
     Database::Results flags;
