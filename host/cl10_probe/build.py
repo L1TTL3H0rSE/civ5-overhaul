@@ -7,12 +7,12 @@ from common import ROOT, WORK, BUNDLE, cl3, configure, gate
 from host.cl5_probe.build import validate_output
 
 
-def main():
+def main(additional_commands=(),source_probe='cl10_probe'):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--name',required=True)
     parser.add_argument('--jobs',type=int,choices=[2],required=True)
     parser.add_argument('commands',nargs='+',choices=['host','civ5core64','cl4_native','r1_closed_data',
-        'civ5host64-link-final','civ5core64-link-final','CvGameCore_Expansion2-link-final'])
+        'civ5host64-link-final','civ5core64-link-final','CvGameCore_Expansion2-link-final']+list(additional_commands))
     args=parser.parse_args();configure()
     bundle=BUNDLE.resolve();recipe=cl3.read(bundle/'build.json')
     assert recipe['completed'] and recipe['jobs']==2 and recipe['major_civs']==43
@@ -20,7 +20,7 @@ def main():
     tc=ROOT.with_name('civ5')/'toolchain'
     env=dict(os.environ,INCLUDE=str(tc/'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0/Include')+';'+str(tc/'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7/include'),CIV5_VP_SRC=recipe['vp'])
     report=dict(status='RUNNING',jobs=2,native_slots=1,commands=[],recipe=cl3.info(bundle/'build.json'))
-    sources=sorted(p for folder in (ROOT/'host',ROOT/'host/core',ROOT/'host/cl10_probe') for pattern in ('*.cpp','*.h','*.patch') for p in folder.glob(pattern))
+    sources=sorted(p for folder in (ROOT/'host',ROOT/'host/core',ROOT/'host'/source_probe) for pattern in ('*.cpp','*.h','*.patch') for p in folder.glob(pattern))
     report['sources']=[cl3.info(p) for p in sources]
     try:
         if any(n in args.commands for n in ('host','civ5core64')):

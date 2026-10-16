@@ -54,6 +54,7 @@ bool Connection::Execute(Results& results,const char* query,int length) const { 
     return results.SetCommand(command);
 }
 int Connection::ErrorCode() const { R1_DB_CALL("Connection::ErrorCode"); return m_db ? sqlite3_errcode(m_db) : -1; }
+sqlite3* Connection::GetSQLite3() const { return m_db; }
 #ifdef CIV5_HOST_X64
 int Connection::Count(const char* table, bool cache) {
     R1_DB_CALL("Connection::Count");
