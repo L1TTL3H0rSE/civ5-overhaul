@@ -35,6 +35,16 @@ static void edited(UI &ui,Node *n,bool enter) {
         ui.hooks->invoke(n,n->handlers["RegisterCallback"],args);
     }
 }
+static bool menuKey(LuaHost &lua,const MSG &msg) {
+    if((msg.message!=WM_KEYDOWN && msg.message!=WM_KEYUP) || (msg.wParam!=VK_ESCAPE && msg.wParam!=VK_RETURN)) return false;
+    UI &ui=lua.ui;Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
+    std::string source=basename(receiver->source);
+    if((source!="loadmenu.xml" && source!="savemenu.xml" && source!="gamemenu.xml") || !receiver->handlers.count("input")) return false;
+    // These original context handlers own Escape/Return. Child mouse-consuming
+    // decoration must not swallow keyboard messages before they reach them.
+    J args=J::array();args.add((int)msg.message);args.add((int)msg.wParam);args.add((int)msg.lParam);
+    lua.invoke(receiver,receiver->handlers["input"],args);return true;
+}
 bool m4WindowInput(LuaHost &lua,const MSG &msg) {
     UI &ui=lua.ui;
     if(!ui.vfs.profile.has("private_saves")) return false;
@@ -75,12 +85,12 @@ bool m4WindowInput(LuaHost &lua,const MSG &msg) {
         }
     }
     Node *n=ui.focus;
-    if(!n || !n->visible() || n->disabled || n->type!="EditBox") return false;
+    if(!n || !n->visible() || n->disabled || n->type!="EditBox") return menuKey(lua,msg);
     Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
     bool active=false;
     for(Node *p=n;p;p=p->parent) { if(!p->visible()) break;if(p==receiver) { active=true;break; } }
-    if(!active) { n->focused=false;ui.focus=NULL;return false; }
-    if(msg.message!=WM_CHAR && msg.message!=WM_KEYDOWN) return false;
+    if(!active) { n->focused=false;ui.focus=NULL;return menuKey(lua,msg); }
+    if(msg.message!=WM_CHAR && msg.message!=WM_KEYDOWN) return menuKey(lua,msg);
     std::vector<unsigned> points=codepoints(n->text);
     size_t cursor=std::min(points.size(),(size_t)atoi(n->xml.get("CursorPosition","0").c_str()));
     size_t selection=std::min(points.size(),(size_t)atoi(n->xml.get("SelectionPosition","0").c_str()));
@@ -88,7 +98,7 @@ bool m4WindowInput(LuaHost &lua,const MSG &msg) {
         n->xml.attr["SelectionPosition"]="0";n->xml.attr["CursorPosition"]=J((int)points.size()).dump();return true;
     }
     if(msg.message==WM_KEYDOWN && msg.wParam==VK_RETURN) { edited(ui,n,true);return true; }
-    if(msg.message==WM_KEYDOWN && msg.wParam!=VK_BACK && msg.wParam!=VK_DELETE) return false;
+    if(msg.message==WM_KEYDOWN && msg.wParam!=VK_BACK && msg.wParam!=VK_DELETE) return menuKey(lua,msg);
     unsigned cp=(unsigned)msg.wParam;
     if(msg.message==WM_CHAR && (cp<32 || cp==127)) return true;
     require(cp<0xd800 || cp>0xdfff,"private edit supplementary UTF-16 input is not qualified");

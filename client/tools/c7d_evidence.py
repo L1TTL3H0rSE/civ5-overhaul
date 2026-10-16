@@ -69,6 +69,12 @@ def assemble(notes):
         row['loadscreens'] = [dict(receipt=identity(p), value=read(p)) for p in sorted(output.rglob('c7d-loadscreen.json'))]
         row['native_loadscreen_options'] = [dict(receipt=identity(p), value=read(p))
             for p in sorted(output.rglob('c7d-loadscreen-options.json'))]
+        row['frontends'] = []
+        for frontend_path in sorted(output.rglob('c7d-frontend.json')):
+            frontend = read(frontend_path)
+            row['frontends'].append(dict(receipt=identity(frontend_path), missing=frontend['missing'],
+                next=frontend.get('next'), header_reads=[call for call in frontend['calls']
+                    if call.get('api') == 'PreGame.GetFileHeader']))
         row['autosave'] = [dict(receipt=identity(p), value=read(p)) for p in sorted(output.rglob('m4-autosave.json'))]
         row['previews'] = [dict(receipt=identity(p), frames=read(p)) for p in sorted(output.rglob('c7d-previews.json'))]
         row['comparisons'] = [dict(receipt=identity(p), value=read(p)) for p in sorted(output.rglob('c7d-*-equality.json'))]
