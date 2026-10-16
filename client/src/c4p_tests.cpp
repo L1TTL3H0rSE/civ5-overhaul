@@ -5,7 +5,11 @@ void c4pSelfTest(UI &base) {
     UI ui(base.vfs, 1920, 1060, 2, assets); MenuProbe p(ui);
     p.lua.providerState["native_surface"] = true;
     p.context = ui.create(parseXml(assets ? "<Context ID='C4p' ColorSet='Beige_Black_Alpha'><Button ID='Button'/>"
-        "<Label ID='Name' String='Name'/></Context>" : "<Context ID='C4p'><Button ID='Button'/></Context>"), NULL, NULL, "C4p"); p.start();
+        "<Label ID='Name' String='Name'/>"
+        "<Container ID='Bounds' Size='200,80'><TextButton ID='Extent' Anchor='R,C' Font='TwCenMT16'/></Container>"
+        "<Stack ID='Values' StackGrowth='Right' Padding='10'><TextButton ID='ValueA' Font='TwCenMT16'/>"
+        "<TextButton ID='ValueB' Font='TwCenMT16'/></Stack><Box ID='Bar' Size='1,2'/></Context>"
+        : "<Context ID='C4p'><Button ID='Button'/></Context>"), NULL, NULL, "C4p"); p.start();
     require(p.run("Locale.GetHotKeyDescription('KB_F10',true,{},0)").dump() ==
         "[{\"type\":\"string\",\"value\":\"F10\"}]", "C4o exact F10, ignored modifiers");
     require(p.run("Locale.GetHotKeyDescription()").a.empty() && p.run("Locale.GetHotKeyDescription('')").a.empty() &&
@@ -19,6 +23,15 @@ void c4pSelfTest(UI &base) {
     require(!p.run("pcall(function() Controls.Button:SetColor({x=1,y=0/0,z=1,w=1}) end)")[0]["value"].boolean(),
         "C4o Button rejects nonfinite color components");
     if (!assets) return;
+    p.run("Controls.Extent:SetText('Turn: 128'); Controls.ValueA:SetText('+16'); Controls.ValueB:SetText('800 BC'); "
+        "Controls.Values:CalculateSize(); Controls.Values:ReprocessAnchoring(); Controls.Bar:SetSizeX(Controls.Values:GetSizeX()+15)");
+    Node *extent = p.context->controls["Extent"], *a = p.context->controls["ValueA"], *b = p.context->controls["ValueB"];
+    require(extent->size.json().dump() == extent->run.size.json().dump() && extent->size.x > 0 && extent->size.y > 0,
+        "C7-MTAIL-01 TextButton copies measured extent into bounds");
+    require(extent->rect.x == extent->parent->rect.x + 200 - extent->size.x &&
+        extent->rect.y == extent->parent->rect.y + floor((80 - extent->size.y)/2 + .5), "C7-MTAIL-01 setter reanchors");
+    require(b->rect.x == a->rect.x + a->size.x + 10 && p.context->controls["Bar"]->size.x == a->size.x + b->size.x + 25,
+        "C7-MTAIL-02 source stack/reanchor/bar sequence uses current text extents");
     const char *names[] = {"White", "COLOR_NEGATIVE_TEXT", "Green_Chat", "White"};
     Node *label = p.context->controls["Name"];
     for (int i = 0; i < 4; ++i) {
