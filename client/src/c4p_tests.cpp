@@ -23,8 +23,8 @@ void c4pSelfTest(UI &base) {
     require(!p.run("pcall(function() Controls.Button:SetColor({x=1,y=0/0,z=1,w=1}) end)")[0]["value"].boolean(),
         "C4o Button rejects nonfinite color components");
     if (!assets) return;
-    p.run("Controls.Extent:SetText('Turn: 128'); Controls.ValueA:SetText('+16'); Controls.ValueB:SetText('800 BC'); "
-        "Controls.Values:CalculateSize(); Controls.Values:ReprocessAnchoring(); Controls.Bar:SetSizeX(Controls.Values:GetSizeX()+15)");
+    p.run("(function() Controls.Extent:SetText('Turn: 128'); Controls.ValueA:SetText('+16'); Controls.ValueB:SetText('800 BC'); "
+        "Controls.Values:CalculateSize(); Controls.Values:ReprocessAnchoring(); Controls.Bar:SetSizeX(Controls.Values:GetSizeX()+15) end)()");
     Node *extent = p.context->controls["Extent"], *a = p.context->controls["ValueA"], *b = p.context->controls["ValueB"];
     require(extent->size.json().dump() == extent->run.size.json().dump() && extent->size.x > 0 && extent->size.y > 0,
         "C7-MTAIL-01 TextButton copies measured extent into bounds");
