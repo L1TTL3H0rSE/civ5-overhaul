@@ -20,7 +20,7 @@ def main():
     tc=ROOT.with_name('civ5')/'toolchain'
     env=dict(os.environ,INCLUDE=str(tc/'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0/Include')+';'+str(tc/'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7/include'),CIV5_VP_SRC=recipe['vp'])
     report=dict(status='RUNNING',jobs=2,native_slots=1,commands=[],recipe=cl3.info(bundle/'build.json'))
-    sources=sorted(p for folder in (ROOT/'host',ROOT/'host/core') for pattern in ('*.cpp','*.h','*.patch') for p in folder.glob(pattern))
+    sources=sorted(p for folder in (ROOT/'host',ROOT/'host/core',ROOT/'host/cl10_probe') for pattern in ('*.cpp','*.h','*.patch') for p in folder.glob(pattern))
     report['sources']=[cl3.info(p) for p in sources]
     try:
         if any(n in args.commands for n in ('host','civ5core64')):

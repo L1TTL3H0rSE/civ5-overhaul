@@ -79,8 +79,17 @@ static bool parseDiplomacyChoice(const std::string& version, const std::string& 
     return valid;
 }
 
+#include "cl10_probe/session.h"
 static bool sessionRequestLine(ICvGameContext1* ctx, Engine& engine, std::string& line, std::string& error) {
     while(sessionLine(line,error)) {
+        if(cl10LabEnabled() && line.compare(0,17,"cl10_cache_probe ")==0) {
+            std::string result;
+            const std::string number=line.substr(17);
+            int index=number.size()==1 && number[0]>='1' && number[0]<='9'?number[0]-'0':number=="10"?10:number=="11"?11:0;
+            bool ok=cl10LabRead(ctx,engine,index,result);
+            if(!sessionWrite("{\"ok\":"+std::string(ok?"true":"false")+",\"value\":"+jstr(result)+"}\n")) return false;
+            continue;
+        }
         if(line=="tutorial_level") {
             int level=0;
             if(!engine.tutorialConfigured || !readOnlyScalar(engine.script.state(),"Game.GetTutorialLevel()",level)) {

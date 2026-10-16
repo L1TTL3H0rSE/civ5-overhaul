@@ -100,7 +100,7 @@ def main():
                 before_bytes=before.read_bytes()
                 values=core.execute('return CL10Reads()',1)[0];assert values==report['idle']
                 refused=core.execute('return CL10Refusals()',1)[0]
-                native_refused=native_refusals(core,core.json('pending_lua_operations'))
+                native_refused=native_refusals(core,core.json('pending_lua_operations'),cl10=True)
                 legal=core.json('legal_commands');seq=legal['next_sequence']
                 rejection=core.json('submit',f'1 {seq} 128 diplomacy 0 -1 diplomacy_choice {speaker} 99 -'.encode())
                 assert rejection['status']=='rejected',rejection

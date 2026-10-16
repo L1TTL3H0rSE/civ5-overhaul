@@ -16,6 +16,7 @@ from host.cl7_probe.localization import Argument,argument
 def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl8')
+    parser.add_argument('--cl10',action='store_true',help='explicit audited GetGameSpeed pending read; legacy default unchanged')
     args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
     out.mkdir(); os.environ.update(cl3.ENVIRONMENT,CIV5_CL8_ROOT='D:/civ5-cl8-20261012',CIV5_CL4_DISK_GATE_LOG=str(out/'disk-gates.jsonl'))
@@ -56,12 +57,14 @@ def main():
             ok,error=core.execute('return pcall(Locale.ToNumber,'+args+')',2)
             assert ok is False
             report['number_refusals'].append(dict(arguments=args,error=error))
+        idle_speed=core.execute('return PreGame.GetGameSpeed()',1)[0]
         reply=core.json('end_turn_interactive',90000)
         assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==9
         before=core.json('observe')
         assert core.execute('return Locale.ToNumber(1234567,"#,##0"),Locale.ConvertTextKey("TXT_KEY_CIV_ROME_SHORT_DESC")',2)==['1,234,567','Rome']
         assert core.execute('return PreGame.IsVictory(0)',1)==[rows[0]['enabled']]
-        assert core.execute('return pcall(PreGame.GetGameSpeed)',2)[0] is False
+        if args.cl10:assert core.execute('return PreGame.GetGameSpeed()',1)==[idle_speed]
+        else:assert core.execute('return pcall(PreGame.GetGameSpeed)',2)[0] is False
         assert not core.dll.civ5core_lua_install_locale(core.handle,core.state)
         arg=argument(1234.0); assert not core.dll.civ5core_localize(core.handle,b'{1:number #,##0}',c.byref(arg),1,1)
         assert core.json('observe')==before

@@ -153,8 +153,11 @@ def action_for(case,legal,observation=None):
     return candidates[0] if candidates else None
 
 
-def refusal_inventory(client,operations):
+def refusal_inventory(client,operations,cl10=False):
     allowed={name:True for name in operations['reads']+operations['answers']}
+    if cl10:
+        from host.cl8_probe.pending import cl10_cache_reads
+        allowed.update({name:True for name in cl10_cache_reads(client.json('pending_lua_operations'))})
     code='local allowed={'+','.join('['+json.dumps(k)+']=true' for k in allowed)+'};'
     code+='''local refused={};local inventory={};
       local function scan(ns,t) for name,f in pairs(t) do
@@ -204,6 +207,7 @@ class Client(PendingClient):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--name',required=True);parser.add_argument('--case',required=True)
+    parser.add_argument('--cl10',action='store_true',help='explicit audited CL10 cache-read profile')
     args=parser.parse_args();configure();cl3.WORK=WORK/'snapshot-04'
     out=WORK/args.name;out.mkdir();save=WORK/'inputs/astra-cl0-20261010.Civ5Save'
     os.environ['CIV5_CL9_LAB_CASE']='league_vote' if args.case in ('league_abstain','league_sequence','league_sequence_refusal') else args.case
@@ -232,7 +236,7 @@ def main():
         if args.case=='tenet':
             report['free_tenets_before']=client.execute('return Players[0]:GetNumFreeTenets()',1)[0]
             assert report['free_tenets_before']>0
-        if args.case=='research_free':report['refusals']=refusal_inventory(client,report['operations'])
+        if args.case=='research_free':report['refusals']=refusal_inventory(client,report['operations'],args.cl10)
         db=sqlite3.connect((cl3.WORK/'modded.db').as_uri()+'?mode=ro',uri=True)
         try:source,report['source']=original_answer(action,db,args.case)
         finally:db.close()

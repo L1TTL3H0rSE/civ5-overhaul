@@ -45,8 +45,17 @@ class Client(Core):
             self.lua.lua_settop(self.state,top)
 
 
-def native_refusals(core, operations):
+def cl10_cache_reads(operations):
+    expected={'Player.GetTotalValueToMe','Player.GetTotalValueToMeNormal','Player.IsTradeItemValuedImpossible',
+              'Deal.GetRenewDealMessage','Player.GetUnhappinessForecast','Game.SetAdvisorRecommenderCity',
+              'Player.CanMajorBullyGold','Player.GetMajorBullyValue','Player.CanMajorStartProtection','Player.CountAggressiveMilitaryScore','Player.GetFriendshipChangePerTurnTimes100'}
+    assert set(operations['cache_reads'])==expected,operations['cache_reads']
+    return expected
+
+
+def native_refusals(core, operations, cl10=False):
     allowed = set(operations['reads']+operations['answers'])
+    if cl10:allowed.update(cl10_cache_reads(operations))
     source = '''local rows={}; for _,ns in ipairs({'Game','Map','Fractal'}) do
         for name,f in pairs(_G[ns] or {}) do if type(f)=='function' and name:sub(1,2)~='__' then
         rows[#rows+1]={name=ns..'.'..name,expression=ns..'['..string.format('%q',name)..']'} end end end
@@ -119,6 +128,7 @@ def main():
     parser.add_argument('--bundle', type=Path, default=ROOT/'host/out/cl8')
     parser.add_argument('--ai-progress', action='store_true')
     parser.add_argument('--full-handlers', action='store_true')
+    parser.add_argument('--cl10',action='store_true',help='explicit audited CL10 cache-read profile; historical default unchanged')
     args = parser.parse_args()
     out = args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
@@ -189,7 +199,7 @@ def main():
                     core.lua.lua_settop(core.state,0)
                     report['progress_pending_set_refusal']=core.dll.civ5core_last_error().decode()
                     assert core.execute('return #CL8Progress',1)[0]==count
-                report['native_refusals'] = native_refusals(core,report['operations'])
+                report['native_refusals'] = native_refusals(core,report['operations'],args.cl10)
                 report['abi_refusals'] = abi_refusals(core,out)
                 assert core.json('observe') == observation and core.json('legal_commands') == legal
                 ok,error = core.execute('return pcall(Game.DoFromUIDiploEvent,-1,9,0,0)',2)

@@ -236,8 +236,8 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
                 while(names>>name) {if(coreJson[coreJson.size()-1]!='[') coreJson+=',';coreJson+=jstr(std::string(rows[i].type)+"."+name);}
             }
         }
-        coreJson+="],\"answers\":[\"Game.CityPushOrder\",\"Player.DoEventChoice\",\"City.DoCityEventChoice\",\"UI.ActivateNotification\",\"UI.RemoveNotification\"";
+        coreJson+="],\"cache_reads\":[\"Player.GetTotalValueToMe\",\"Player.GetTotalValueToMeNormal\",\"Player.IsTradeItemValuedImpossible\",\"Deal.GetRenewDealMessage\",\"Player.GetUnhappinessForecast\",\"Game.SetAdvisorRecommenderCity\",\"Player.CanMajorBullyGold\",\"Player.GetMajorBullyValue\",\"Player.CanMajorStartProtection\",\"Player.CountAggressiveMilitaryScore\",\"Player.GetFriendshipChangePerTurnTimes100\"],\"answers\":[\"Game.CityPushOrder\",\"Player.DoEventChoice\",\"City.DoCityEventChoice\",\"UI.ActivateNotification\",\"UI.RemoveNotification\"";
         for(unsigned i=0;i<sizeof cl9NetworkNames/sizeof *cl9NetworkNames;++i) coreJson+=","+jstr(std::string("Network.")+cl9NetworkNames[i]);
-        coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"PreGame.IsVictory\"]}";return coreJson.c_str();
+        coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\",\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"]}";return coreJson.c_str();
     } catch(const std::exception& error) {coreError=error.what();return NULL;}
 }
