@@ -31,30 +31,38 @@ def usage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('step')
+    parser.add_argument('--existing', action='store_true', help='finish reporting and M3 after fully completed M1/M2/SV/C4 outputs')
     args = parser.parse_args()
     assert args.step.replace('-', '').isalnum()
     assert REPO.name == 'civ5-c4p'
     assert subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() == 'codex/C4p'
     # M1/vector fixtures also create guarded DB copies: run every native process
     # below a physical E: cwd, keeping the no-reparse-point guard unchanged.
-    root, out, _ = prepare_run('checks-' + args.step, 'm2-profile.json', ('c3c-profile.json', 'sv-profile.json'))
-    (root / 'client/tools').mkdir()
-    for source in (REPO / 'client/tools').glob('*.py'):
-        copy_file(source, root / 'client/tools' / source.name)
-    for name in ('client.exe', 'r1_lua.dll', 'build.json', 'm2-source-freeze.json', 'm2-deployment.json', 'sv-camera.json', 'sv-c4f-camera.json'):
-        copy_file(OUT / name, out / name)
-    # Some historical vector snapshots are deliberately older than M1's profile.
-    # Preserve all retained immutable inputs rather than reading the drifting live cache.
-    for folder in ('data', 'userdata'):
-        (out / folder).mkdir(exist_ok=True)
-        for source in (OUT / folder).glob('*.db'):
-            target = out / folder / source.name
-            if target.exists():
-                assert identity(target)['sha256'] == identity(source)['sha256']
-            else:
-                copy_file(source, target)
+    alias = OUT / 'core/runs' / ('checks-' + args.step)
+    if args.existing:
+        root = alias.resolve()
+        out = root / 'client/out'
+        assert read(out / ('m2-' + args.step) / 'm2-core.json')['close_success']
+    else:
+        root, out, _ = prepare_run('checks-' + args.step, 'm2-profile.json', ('c3c-profile.json', 'sv-profile.json'))
+        (root / 'client/tools').mkdir()
+        for source in (REPO / 'client/tools').glob('*.py'):
+            copy_file(source, root / 'client/tools' / source.name)
+        for name in ('client.exe', 'r1_lua.dll', 'build.json', 'm2-source-freeze.json', 'm2-deployment.json', 'sv-camera.json', 'sv-c4f-camera.json'):
+            copy_file(OUT / name, out / name)
+        # Historical vector snapshots can be older than M1's profile.
+        for folder in ('data', 'userdata'):
+            (out / folder).mkdir(exist_ok=True)
+            for source in (OUT / folder).glob('*.db'):
+                target = out / folder / source.name
+                if target.exists():
+                    assert identity(target)['sha256'] == identity(source)['sha256']
+                else:
+                    copy_file(source, target)
     env = dict(os.environ, GIT_DIR=subprocess.check_output(['git', 'rev-parse', '--absolute-git-dir'], cwd=REPO, text=True).strip())
-    commands = []
+    commands = [dict(name='reuse completed checks', artifacts=[identity(out / name) for name in
+        ('sv-vectors.json', 'm2-c4-vectors.json', 'm2-' + args.step + '/commands.json')])] if args.existing else []
+    assert identity(out / 'client.exe')['sha256'] == identity(OUT / 'client.exe')['sha256']
 
     def run(name, argv, allowed=(0,)):
         reserve = 1024**3 if name in ('m2', 'm3') else 64 * 1024**2
@@ -67,31 +75,35 @@ def main():
             result = subprocess.run(list(map(str, argv)), cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT)
         commands.append(dict(name=name, argv=list(map(str, argv)), exit=result.returncode,
                              seconds=time.time()-started, log=identity(log)))
+        write(OUT / ('c4p-' + args.step + ('-resume' if args.existing else '') + '-commands.json'), commands)
         print(name, result.returncode, flush=True)
         assert result.returncode in allowed, str(log)
 
-    run('m2', [sys.executable, 'client/tools/c4b_check.py', args.step, '--no-build'])
+    if not args.existing:
+        run('m2', [sys.executable, 'client/tools/c4b_check.py', args.step, '--no-build'])
     directory = out / ('m2-' + args.step)
     executable = identity(out / 'client.exe')
     m1 = read(directory / 'm1.json')
     assert m1['executable']['sha256'] == executable['sha256']
     assert m1['vectors']['PASS'] == 707 and m1['vectors']['FAIL'] == 0
     assert m1['self_test_exit'] == 0 and m1['matches_c3f']
-    run('sv', [sys.executable, 'client/tools/run_sv_vectors.py'], (0, 1))
+    if not args.existing:
+        run('sv', [sys.executable, 'client/tools/run_sv_vectors.py'], (0, 1))
     sv = read(out / 'sv-vectors.json')
     assert len(sv['vectors']) == 1068 and sv['executable']['sha256'] == executable['sha256']
     assert sv['PASS'] >= 915 and sv['FAIL'] <= 22 and sv['NOT RUN'] <= 131
     copy_file(out / 'sv-vectors.json', directory / 'sv-vectors.json')
     for suite in ('default', 'c4o', 'c7c'):
         for self_test in (False, True):
-            run('schema-' + suite + ('-self' if self_test else ''),
+            run('schema-' + suite + ('-self' if self_test else '') + ('-resume' if args.existing else ''),
                 [sys.executable, 'client/tools/contract_vectors.py'] + ([] if suite == 'default' else ['--suite', suite]) +
                 (['--self-test'] if self_test else []))
-    run('c4', [sys.executable, 'client/tools/run_c4_vectors.py', '--all', '--loaded-checkpoint', args.step], (0, 1))
+    if not args.existing:
+        run('c4', [sys.executable, 'client/tools/run_c4_vectors.py', '--all', '--loaded-checkpoint', args.step], (0, 1))
     c4 = read(out / 'm2-c4-vectors.json')
     assert len(c4['vectors']) == 1840 and c4['FAIL'] == 0 and c4['PASS'] >= 1607
     copy_file(out / 'm2-c4-vectors.json', directory / 'c4-vectors.json')
-    observed = summarize(directory)
+    observed = summarize(alias / 'client/out' / ('m2-' + args.step))
     write(directory / 'c4p-observed.json', observed)
     complete = sorted(r['manifest_id'] for r in observed['contexts']['ledger'] if r['complete'])
     inherited = read(REPO / 'stand/evidence/c5d-m3.json')['checkpoints'][-1]['m2']['complete']
@@ -126,7 +138,7 @@ def main():
         target = REPO / 'stand/evidence/c4p-m2.json'
         evidence = read(target) if target.exists() else dict(schema='C4p-M2-1', status='PARTIAL',
             branch='codex/C4p', launch_head='59047bbddb41cd13b8207860e056a400c972808f',
-            started_utc='2026-10-16T01:00:13Z', checkpoints=[])
+            started_utc='2026-10-16T01:43:46Z', checkpoints=[])
         assert not any(c['step'] == args.step for c in evidence['checkpoints'])
         evidence['checkpoints'].append(record)
         data = json.dumps(evidence, indent=2) + '\n'
