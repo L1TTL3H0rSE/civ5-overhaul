@@ -114,12 +114,17 @@ def main():
         phases[phase]['top_panel_geometry'] = geometry
     evidence['frame_deliverables'] = dict(physical=[3834, 2120], preview_size=[1917, 1060],
         preview_directory=str(link), phases=phases, visual_inspection='PENDING')
-    evidence.setdefault('frame_checkpoints', {})[args.checkpoint] = evidence['frame_deliverables']
+    # Full current values occur once; historical captures retain their hashed value files.
+    history = evidence.setdefault('frame_checkpoints', {})
+    history[args.checkpoint] = json.loads(json.dumps(evidence['frame_deliverables']))
+    for checkpoint in history.values():
+        for phase in checkpoint['phases'].values():
+            phase.pop('last_frame_visible_controls', None)
     data = json.dumps(evidence, indent=2) + '\n'
     assert len(data.encode()) <= 1 << 20
     evidence_path.write_text(data, encoding='utf-8')
     write(target / 'c4t-frames.json', evidence['frame_deliverables'])
-    print('PASS six immutable captures/previews and visible control values; visual inspection still required')
+    print('PASS', 3 * len(phases), 'immutable captures/previews and visible control values; visual inspection still required')
 
 
 if __name__ == '__main__':

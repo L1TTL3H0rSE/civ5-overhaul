@@ -18,6 +18,7 @@ struct Texture {
     unsigned w, h, tile, bpp;
     std::string format;
     Bytes raw, rgba;
+    std::vector<Bytes> rgbaMips; // Optional lower levels, loaded only for regular progress resources.
     J header;
     Texture() : w(0), h(0), tile(0), bpp(0) {}
 };
@@ -63,6 +64,7 @@ class Vfs {
     void configureMounts(const J &state);
     J mountReport() const;
     Texture &texture(const std::string &request);
+    Texture &progressTexture(const std::string &request);
     Font &font(const std::string &name);
     Xml xml(const std::string &path);
     const J *context(const std::string &instance) const;

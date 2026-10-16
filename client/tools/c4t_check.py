@@ -32,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('step')
     parser.add_argument('--build-source', type=Path, help='preserved build directory; default current client/out')
+    parser.add_argument('--c4s', action='store_true', help='require the native C4s control/submission/GPU receipt')
     parser.add_argument('--existing', action='store_true', help='finish reporting and M3 after fully completed M1/M2/SV/C4 outputs')
     args = parser.parse_args()
     build_source = (args.build_source or OUT).resolve()
@@ -129,6 +130,12 @@ def main():
     copy_file(out / 'm2-c4-vectors.json', directory / 'c4-vectors.json')
     if not args.step.startswith('baseline'):
         run('c4q-lua', [sys.executable, 'client/tools/c4r_vectors.py'])
+    if args.c4s:
+        run('c4s-renderer', [sys.executable, 'client/tools/c4t_vectors.py'])
+        c4s = read(out / 'c4t-vectors/summary.json')
+        assert c4s['executable']['sha256'] == executable['sha256']
+        assert (c4s['PASS'],c4s['FAIL'],c4s['NOT RUN']) == (136,0,5)
+        assert all(r['status'] == 'PASS' for r in c4s['regular_mip_checks'])
     observed = summarize(alias / 'client/out' / ('m2-' + args.step))
     write(directory / 'c4t-observed.json', observed)
     complete = sorted(r['manifest_id'] for r in observed['contexts']['ledger'] if r['complete'])
@@ -147,6 +154,8 @@ def main():
         frames=observed['frames'], status='PARTIAL')
     if not args.step.startswith('baseline'):
         record['c4q_lua'] = identity(out / 'c4r-vectors/summary.json')
+    if args.c4s:
+        record['c4s_renderer'] = identity(out / 'c4t-vectors/summary.json')
     try:
         name = args.step + '-m3'
         run('m3', [sys.executable, 'client/tools/c4b_check.py', name, '--no-build', '--reuse-m1', args.step, '--resume', '--m3'])

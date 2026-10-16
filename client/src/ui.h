@@ -97,6 +97,12 @@ struct Node {
     bool hasShadow, explicitFlipFrame;
     J replay;
     bool percentAssigned, nextPercentAssigned;
+    ImageRegions progressPieces[2];
+    Vec progressTextureExtent;
+    Color progressShadowColor;
+    bool progressReady;
+    std::string progressResource;
+    J progressHistory;
     bool hidden, disabled, hoverOnly, hover, armed, defer, initialized, luaFailed, alive, popupActive, noClip,
         needsMouse, consume, consumeButton, consumeOver, consumeWheel, noStateChange, assigned;
     bool outsideX, outsideY;
@@ -129,8 +135,14 @@ struct DrawItem {
     Rect clip;
     bool caption;
     double opacity;
-    DrawItem(Node *n, const Rect &c, bool text, double a) : node(n), clip(c), caption(text), opacity(a) {}
+    bool clipped;
+    DrawItem(Node *n, const Rect &c, bool text, double a, bool hasClip = false)
+        : node(n), clip(c), caption(text), opacity(a), clipped(hasClip) {}
 };
+void initializeTextureBar(Node *node, Vec textureExtent);
+void cropTextureBar(Node *node, double percent, bool second);
+Rect textureBarUV(const Node &node, const Rect &source);
+J textureBarSubmission(const Node &node, double opacity);
 bool scrollsWithParent(const Node *node);
 Rect captionRect(const Node &button);
 class UI {
