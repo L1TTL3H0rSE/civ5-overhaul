@@ -1,5 +1,8 @@
 // Explicit suspended-diplomacy surface. Never infer permission from a Get/Is prefix.
 namespace {
+bool cl9ReadAllowed(const std::string&,const char*);
+bool cl9NativeAnswerName(const std::string&,const char*);
+int cl9NativeAnswer(lua_State*,const std::string&,const char*);
 struct Cl8ReadList { const char* type; const char* names; };
 const Cl8ReadList cl8Reads[] = {
     {"Game", " GetActivePlayer GetActiveTeam GetGameTurn GetGameState GetGameSpeedType GetDealDuration GetPeaceDuration GetNumActiveLeagues GetActiveLeague GetSpyThreshold GetVassalageEnabledEra IsGameMultiPlayer IsHotSeat IsInternetGame IsOption IsUnitedNationsActive IsVictoryValid GetMinimumVassalTurns GetMinimumVoluntaryVassalTurns GetResearchAgreementCost GetRenewDeal GetRenewDealGoldPerTurn GetRenewDealResourceCount IsExeWantForceResyncAvailable "},
@@ -98,18 +101,30 @@ void cl8NativeAnswer(lua_State* L,const std::string& type,const char* name) {
 }
 void cl8WrapTypes(lua_State* L);
 int cl8NativeCall(lua_State* L) {
+    typedef int (*ReadScope)(int);ReadScope readScope=NULL;
     bool failed=false;
     try {
         checkClientLua(bridgeHandle(L),L,true);
         const char* type=lua_tostring(L,lua_upvalueindex(3));
         const char* name=lua_tostring(L,lua_upvalueindex(4));
+        if(core->engine.choiceLuaEnabled && (!core->busy || cl9ChoiceWindow()) && cl9ReadAllowed(type,name)) {
+            readScope=(ReadScope)GetProcAddress(core->module,"Civ5CL9ReadOnlyYieldCache");
+            requireCore(readScope!=NULL,"CL9 read-cache patch is absent");
+        }
+        if(core->engine.choiceResponseActive) {
+            requireCore(cl9ChoiceWindow(),"CL9 answer requires the returned mandatory-choice window");
+            if(cl9NativeAnswerName(type,name)) return cl9NativeAnswer(L,type,name);
+            requireCore(cl9ReadAllowed(type,name),"CL9 operation refused inside a mandatory-choice response");
+        } else if(core->engine.choiceLuaEnabled && cl9NativeAnswerName(type,name)) {
+            requireCore(false,"CL9 choice answer requires civ5core_lua_choice_response");
+        }
         if(core->engine.progressExecuting) {
             requireCore(cl8ReadAllowed(type,name) || (!strcmp(type,"Game") && !strcmp(name,"GetNumGameTurnActive")),
                         "CL8 operation refused inside an AI-progress callback");
         } else if(core->engine.hooks.executing) {
             requireCore(cl8HookRead(type,name),"CL8 operation refused inside a synchronous GameEvents hook");
         } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0) {
-            requireCore((!strcmp(type,"City") && !strcmp(name,"Plot"))
+            requireCore((cl9ChoiceWindow() && cl9ReadAllowed(type,name)) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
                 || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
                 "CL8 operation refused during a mandatory human choice");
         } else if(core->busy) {
@@ -123,12 +138,19 @@ int cl8NativeCall(lua_State* L) {
         }
     } catch(const std::exception& error) {
         if(core && core->engine.response.active) core->engine.response.invalid=true;
+        if(core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         coreError=error.what(); failed=true;
     }
     if(failed) return luaL_error(L,"%s",coreError.c_str());
     int count=lua_gettop(L);
     lua_pushvalue(L,lua_upvalueindex(2)); lua_insert(L,1);
-    if(lua_pcall(L,count,LUA_MULTRET,0)) return lua_error(L);
+    int previousReadScope=readScope?readScope(1):0;
+    int error=lua_pcall(L,count,LUA_MULTRET,0);
+    if(readScope) readScope(previousReadScope); // Also restore after a protected Lua failure.
+    if(error) {
+        if(core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        return lua_error(L);
+    }
     cl8WrapTypes(L);
     return lua_gettop(L);
 }

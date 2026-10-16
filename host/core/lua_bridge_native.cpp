@@ -5,6 +5,7 @@
 #include "../cl5_turn_native.cpp"
 #include "../cl5_native.cpp"
 #include "../cl5_lab.cpp"
+#include "../cl9_probe/lab.cpp"
 #include "../cl5_readback.cpp"
 #include "../cl7_native.cpp"
 #include "../cl7_readback.cpp"

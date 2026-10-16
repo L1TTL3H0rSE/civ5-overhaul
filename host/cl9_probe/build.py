@@ -12,7 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--name', required=True)
     parser.add_argument('--jobs', type=int, choices=[2], required=True)
-    parser.add_argument('commands', nargs='+', choices=['host','civ5core64','cl4_native','r1_closed_data',
+    parser.add_argument('commands', nargs='+', choices=['host','civ5core64','cl4_native','cl9_city','r1_closed_data',
         'civ5host64-link-final','civ5core64-link-final','CvGameCore_Expansion2-link-final'])
     args=parser.parse_args(); configure()
     recipe=cl3.read(BUNDLE/'build.json')
@@ -24,6 +24,13 @@ def main():
     try:
         if any(n in args.commands for n in ('host','civ5core64')):
             subprocess.run([sys.executable,ROOT/'host/gen_stubs.py'],env=env,check=True)
+        sources = {p for directory in (ROOT/'host', ROOT/'host/core', ROOT/'host/cl9_probe')
+                   for pattern in ('*.cpp','*.h','*.patch') for p in directory.glob(pattern)}
+        if recipe.get('cl9_native_patch'):
+            from pathlib import Path
+            sources.add(Path(recipe['cl9_native_patch']['patched_source']['path']))
+        sources=sorted(sources)
+        report['sources'] = [cl3.info(p) for p in sources]
         for name in args.commands:
             row=next(r for r in recipe['commands'] if r['name']==name)
             validate_output(row,BUNDLE)
@@ -35,6 +42,7 @@ def main():
                 seconds=time.perf_counter()-start,log=cl3.info(log)))
             if child.returncode: raise RuntimeError((child.stdout+child.stderr).decode('utf-8','replace')[-6000:])
         report['binaries']=[cl3.info(BUNDLE/n) for n in ('civ5host64.exe','civ5core64.dll','CvGameCore_Expansion2.dll','r1_lua.dll')]
+        assert report['sources'] == [cl3.info(p) for p in sources], 'Sources changed during the serial build'
         report['status']='PASS'
     finally:
         if report['status']=='RUNNING': report['status']='FAIL'

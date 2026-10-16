@@ -240,6 +240,22 @@ CIV5CORE_API int civ5core_lua_install_locale(civ5core_handle handle,lua_State* r
  */
 CIV5CORE_API const char* civ5core_ui_select_city_at_plot(civ5core_handle handle,int x,int y);
 CIV5CORE_API int civ5core_lua_install_city_select(civ5core_handle handle,lua_State* root);
+/* CL9: expose an already-loaded native mandatory blocker without advancing a
+ * turn or consuming a sequence. Resume via end_turn_interactive(handle,90000).
+ * Useful after import/reload; refuses when no mandatory blocker is present.
+ */
+CIV5CORE_API const char* civ5core_begin_mandatory_choice(civ5core_handle handle);
+/* Install after CL8 pending + CL6 HUD UI, before contexts cache native bindings.
+ * Explicit mandatory reads and original answer calls only. Answers require the
+ * response below; each original answer call stages exactly one player_v1 tuple.
+ * Callback returns are ignored. Handler errors submit nothing. Otherwise calls
+ * submit in order, stopping on the first refusal (no rollback of accepted calls).
+ * NULL = handler/ABI error; otherwise last command JSON plus choice_commands and
+ * unsubmitted count. No raw mutation is invoked. Refresh after any refusal.
+ */
+CIV5CORE_API int civ5core_lua_install_choices(civ5core_handle handle,lua_State* root);
+CIV5CORE_API const char* civ5core_lua_choice_response(civ5core_handle handle,lua_State* state,int callback_index);
+CIV5CORE_API const char* civ5core_choice_lua_operations(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

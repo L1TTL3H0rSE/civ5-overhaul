@@ -10,7 +10,7 @@ int pushSelection(lua_State* L) {
 int pushSelected(civ5core_handle id, lua_State* L, int kind) {
     coreError.clear();
     try {
-        checkClientLua(id, L);
+        checkClientLua(id, L, kind==1 && cl9ChoiceWindow());
         core->engine.ui.clientUiEnabled = true;
         ICvUnknown* object = NULL;
         if (kind == 0) {
@@ -26,11 +26,12 @@ int pushSelected(civ5core_handle id, lua_State* L, int kind) {
             coreError = lua_tostring(L, -1) ? lua_tostring(L, -1) : "native selection push failed";
             lua_pop(L, 1); return 0;
         }
+        if(core->engine.choiceLuaEnabled) cl8WrapTypes(L);
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
-void checkUi(civ5core_handle id) {
-    checkLoaded(id);
+void checkUi(civ5core_handle id, bool pending=false) {
+    checkLoaded(id,pending);
     requireCore(core->engine.ui.clientUiEnabled, "install CL4 UI before setting client input");
 }
 void checkPlayer(int player) {

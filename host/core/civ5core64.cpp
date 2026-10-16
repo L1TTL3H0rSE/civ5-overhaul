@@ -29,11 +29,12 @@ struct Core {
     void* turnFiber;
     void* callerFiber;
     bool convertedThread, cancelTurn, turnFinished;
+    bool choiceOnly;
     uint32_t interactiveTimeout;
     std::string interactiveReply;
     Core() : module(NULL), zlib(NULL), context(NULL), initialized(false), localized(false), loaded(false), attachmentReady(false),
         busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1),
-        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), interactiveTimeout(0) {}
+        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), interactiveTimeout(0) {}
 };
 Core* core = NULL;
 civ5core_handle generation = 0;
@@ -222,7 +223,12 @@ void WINAPI interactiveTurnFiber(void*) {
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         std::string request = "1 " + num(core->sequence + 1) + " " + num(game->GetGameTurn())
             + " human_active " + num(core->player) + " -1 end_turn -1 -1 -";
-        core->interactiveReply = submitRequest(request.c_str());
+        if(core->choiceOnly) {
+            // Opening a choice is not an accepted player command. Preserve the
+            // historical protocol phase, including the first rejected answer.
+            ensureBoundary();
+            core->interactiveReply=commandReply("ok",core->boundary,"");
+        } else core->interactiveReply = submitRequest(request.c_str());
         if (!core->failed && core->interactiveReply.find("\"status\":\"ok\"") != std::string::npos) {
             for (;;) {
                 int blocking = -1;
@@ -488,7 +494,8 @@ extern "C" const char* civ5core_submit(civ5core_handle id, const char* request) 
     bool entered = false;
     try {
         checkLoaded(id, true);
-        requireCore(!core->engine.response.active, "submit is unavailable inside a pending response handler");
+        if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        requireCore(!core->engine.response.active && !core->engine.choiceResponseActive, "submit is unavailable inside a pending response handler");
         entered = true;
         bool diplomacy = core->pendingDiplomacy && g.diplomacyFrom >= 0;
         bool held=core->turnFiber && core->pendingDiplomacy;
@@ -592,7 +599,8 @@ extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_
     coreError.clear();
     try {
         checkLoaded(id, true);
-        requireCore(!core->engine.response.active, "resume is unavailable inside a pending response handler");
+        if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        requireCore(!core->engine.response.active && !core->engine.choiceResponseActive, "resume is unavailable inside a pending response handler");
         requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms of engine execution");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume must use the original caller fiber");
@@ -613,9 +621,30 @@ extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_
         }
         SwitchToFiber(core->turnFiber);
         coreJson = core->interactiveReply;
-        if (core->turnFinished) releaseTurnFiber();
+        if (core->turnFinished) { releaseTurnFiber(); core->choiceOnly=false; }
         return coreJson.empty() ? NULL : coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
+}
+
+extern "C" const char* civ5core_begin_mandatory_choice(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkLoaded(id);
+        requireCore(!core->turnFiber,"mandatory choice continuation already exists");
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)core->player));
+        requireCore(game->GetActivePlayer()==core->player && player && player->IsHuman() && player->IsTurnActive(),
+            "mandatory choice requires active human control");
+        int blocking=-1;
+        requireCore(readOnlyScalar(core->engine.script.state(),"Players["+num(core->player)+"]:GetEndTurnBlockingType()",blocking),"mandatory blocker unavailable");
+        requireCore(blocking>=0 && blocking!=ENDTURN_BLOCKING_UNITS && blocking!=ENDTURN_BLOCKING_STACKED_UNITS
+            && blocking!=ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS && blocking!=ENDTURN_BLOCKING_CITY_RANGE_ATTACK,
+            "no mandatory human choice is pending");
+        core->choiceOnly=true;
+        const char* result=civ5core_end_turn_interactive(id,90000);
+        if(!result && !core->turnFiber) core->choiceOnly=false;
+        return result;
+    } catch(const std::exception& error) { coreError=error.what(); return NULL; }
 }
 
 #include "lua_bridge.cpp"
